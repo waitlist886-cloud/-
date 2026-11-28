@@ -17,9 +17,10 @@ for f in sys.argv[1:]:
     s = open(f, encoding='utf-8').read().replace('\r', '')
     for title, body in entries(s):
         hits = []
+        pbody = re.sub(r'“[^”\n]*”', lambda m: m.group(0).replace('！', '').replace('…', ''), body)   # 11-28 引号里的台词放开 ！ 和 ……
         for p in BAN_PUNCT:
-            if p in body:
-                hits.append('标点' + p + '×%d' % body.count(p))
+            if p in pbody:
+                hits.append('标点' + p + '×%d' % pbody.count(p))
         for rx, tag in ((MOON, '月相'), (CN, '口径'), (FORBID, '禁名')):
             for mm in re.finditer(rx, body):
                 ctx = body[max(0, mm.start()-12):mm.end()+12].replace('\n', ' ')

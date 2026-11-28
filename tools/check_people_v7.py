@@ -35,9 +35,10 @@ for sec in secs[1:]:
     text = '\n'.join(body)
     han = len(re.findall(r'[一-鿿]', text))
     out = []
+    ptext = re.sub(r'“[^”\n]*”', lambda m: m.group(0).replace('！', '').replace('…', ''), text)   # 11-28 引号里的台词放开 ！ 和 ……
     for p in BAN_P:
-        if p in text:
-            hard += text.count(p); out.append(f'标点 {p}×{text.count(p)}')
+        if p in ptext:
+            hard += ptext.count(p); out.append(f'标点 {p}×{ptext.count(p)}')
     for w in BAN_W + MOON + TECH:
         if w in text:
             hard += 1; out.append(f'词 {w}')
