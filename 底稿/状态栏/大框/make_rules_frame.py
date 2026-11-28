@@ -166,7 +166,8 @@ while _terms:
 # 开头那两个标签单占一行（行尾 ⓔ，并成一整块时跟下一行接上，出来的 HTML 一个字不变），头一条照旧在行首，跟别的几条一样认
 rule('分支开头', r'/^§分支｜/m', '<div class="sz-choices"><ol>ⓔ\n§分支｜')
 rule('分支·自定义', r'/§分支｜(自定义行动[^\n]{0,80})/g', '<li class="sz-free"><span>$1</span></li>ⓔ')
-rule('分支·可点', r'/^§分支｜([^\n"<]{1,300})$/gm', '<li data-action="set-textinput" data-value="$1"><span>$1</span></li>ⓔ')
+# 11-28 玩家反馈：点一条分支，输入框里打好的几百字叫它整个换掉了。改成 append-textinput，接在输入框现有的字后头（空着就跟原来一样）
+rule('分支·可点', r'/^§分支｜([^\n"<]{1,300})$/gm', '<li data-action="append-textinput" data-value="$1"><span>$1</span></li>ⓔ')
 rule('分支·带引号', r'/§分支｜([^\n]{1,300})/g', '<li><span>$1</span></li>ⓔ')
 
 # ---- 七页模块，先把页开好：开页时收上一页（多出来的收尾符平台会忽略） ----

@@ -1034,7 +1034,7 @@
  {
   "name": "分支·可点",
   "regex": "/^§分支｜([^\\n\"<]{1,300})$/gm",
-  "replaceString": "<li data-action=\"set-textinput\" data-value=\"$1\"><span>$1</span></li>ⓔ",
+  "replaceString": "<li data-action=\"append-textinput\" data-value=\"$1\"><span>$1</span></li>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
