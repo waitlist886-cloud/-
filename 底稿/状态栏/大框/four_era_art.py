@@ -99,6 +99,13 @@ def _page(era, f, src):
     return PAGES.get(era, {}).get(n, 1)
 
 
+# 1001 年那一局里露面、又没有 1001 年那一套立绘的人，借别的纪最晚的那一套（名字 → 立绘键）。
+# 玛丽贝尔：前传那一版就是迷宫纪重生以后的样子（背上没有钥匙），1001 年她是研究院的顾问（底卡新条目_四纪大框/归火.md）。
+# 露希亚：1001 年的任务人物（从深层归来的少女），图画在前传第六页。桑托：三位旅伴羁绊线里的人，图画在前传第六页。
+# 往后四纪的人写进 1001 年的条目、要他在 1001 年的局里有头像，在这里添一行。
+MAZE_BORROW = {'玛丽贝尔': 'q1_maribel', '露希亚': 'q6_lucia', '桑托': 'q6x_santo'}
+
+
 def people():
     """[(纪, 名字, 键, 这一页从哪年起, 凝名以后的那一套)]"""
     out = []
@@ -113,8 +120,25 @@ def people():
                 if e['en'].endswith('_bare'):
                     nm += '（真容）'       # 诺伦摘了盔的那一套，模型写 立绘:诺伦（真容） 才露
                 out.append((era, nm, e['en'], _page(era, f, e.get('src', '')), str(e.get('legend')) == 'True'))
-    for k, en in json.load(open(os.path.join(HERE, 'roster.json'), encoding='utf-8')).items():
+    roster = json.load(open(os.path.join(HERE, 'roster.json'), encoding='utf-8'))
+    for k, en in roster.items():
         out.append(('maze', k, en, 1001, False))
+    # 11-29（用户在 1001 年的局里碰上玛丽贝尔，对话框没有头像）：1001 年那一局认的人不止 roster.json 那七十位，补两种。
+    # 一、1001 年那几批资料（cast_*.json）里画了、roster 没收的：活到今天的旧人六位（cast_E，11-17 画的，图一直在图床上，没接进来）。
+    seen = set(roster)
+    for f in sorted(glob.glob(os.path.join(CAST, 'cast_*.json'))):
+        for e in json.load(open(f, encoding='utf-8')):
+            if not isinstance(e, dict) or 'en' not in e:
+                continue
+            nm = re.split(r'[·（(]', e['name'])[0].strip()
+            if nm not in seen:
+                seen.add(nm)
+                out.append(('maze', nm, e['en'], 1001, False))
+    # 二、没有 1001 年那一套、人却在 1001 年露面的，指给他最晚的那一套（MAZE_BORROW）。
+    for nm, en in MAZE_BORROW.items():
+        if nm not in seen:
+            seen.add(nm)
+            out.append(('maze', nm, en, 1001, False))
     return out
 
 
