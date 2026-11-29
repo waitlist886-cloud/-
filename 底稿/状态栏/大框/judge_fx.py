@@ -378,7 +378,12 @@ box-shadow:0 0 0 2px var(--fm-acc2), 0 0 16px color-mix(in srgb, var(--fm-glow, 
 @R@ .jg-dn::before{content:"命运骰";letter-spacing:.14em}
 @R@ .jg-dn em:last-of-type,@R@ .jg-dn em:empty{display:none}
 @R@ .jg-dn u{font-family:var(--fm-serif);font-size:14px;font-weight:800;color:var(--jl)}
-@R@ .jg-dn::after{content:"照定的那一档";padding:0 9px;border-radius:999px;line-height:18px;color:var(--jg-dc, var(--fm-ink2));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 60%, transparent);background:color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 10%, transparent)}
+/* 11-29 用户：五格的档位尺跟骰子摆在一起，看着像骰子 9 点该落在第三格。骰子另给一条自己的刻度（1 到 20）：
+   红 1、橙 2 到 5（坏一档）、灰 6 到 15（照定）、绿 16 到 19（好一档）、金 20，白线是这一颗落的地方 */
+@R@ .jg-dn u{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+@R@ .jg-dn u::after{content:"";width:150px;height:10px;border-radius:5px;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .22);background:linear-gradient(#fff, #fff) calc(var(--dp, 50) * 1%) 50%/3px 100% no-repeat,linear-gradient(90deg, #c8554c 0 5%, #cf8f58 5% 25%, rgb(255 255 255 / .16) 25% 75%, #9fc66e 75% 95%, #f0c860 95% 100%)}
+@R@ .sz-judge[data-d=""] .jg-dn u::after{content:none}
+@R@ .jg-dn::after{content:"6 到 15 · 照定的那一档";padding:0 9px;border-radius:999px;line-height:18px;color:var(--jg-dc, var(--fm-ink2));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 60%, transparent);background:color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 10%, transparent)}
 /* 绶带和后果 */
 @R@ .jg-rb{grid-area:rb;justify-self:center;display:grid;place-items:center;width:min(100%, 330px);aspect-ratio:480 / 106;margin-top:12px;
 background:var(--jg-rib, none) center/contain no-repeat, linear-gradient(var(--jg-rbf, #1c2f8a), var(--jg-rbf, #1c2f8a)) 50% 40%/64% 54% no-repeat;filter:var(--jg-rf, drop-shadow(0 4px 8px rgb(0 0 0 / .45)));animation:sz-jg-unfurl .45s cubic-bezier(.2,1.2,.4,1) 2.05s both}
@@ -527,10 +532,12 @@ def css(art=True):
         w('%s.sz-judge[data-t="%s"]{--t:%d}' % (P, name, i + 1))
     w('%s.sz-judge:is(%s){--s:1;--jg-dc:var(--jup)}' % (P, _attr('data-d', D_UP, '=')))
     w('%s.sz-judge:is(%s){--s:-1;--jg-dc:var(--jdn)}' % (P, _attr('data-d', D_DN + ['0%d' % n for n in range(1, 6)], '=')))
-    w('%s.sz-judge:is(%s) .jg-dn::after{content:"好一档"}' % (P, _attr('data-d', D_UP[:-1], '=')))
-    w('%s.sz-judge:is(%s) .jg-dn::after{content:"坏一档"}' % (P, _attr('data-d', D_DN[1:] + ['0%d' % n for n in range(2, 6)], '=')))
-    w('%s.sz-judge[data-d="20"] .jg-dn::after{content:"大成功 · 好一档，再添一样好处"}' % P)
-    w('%s.sz-judge:is([data-d="1"],[data-d="01"]) .jg-dn::after{content:"大失手 · 坏一档，再添一样麻烦"}' % P)
+    for _d in range(1, 21):          # 11-29 骰子自己那条刻度上的白线
+        w('%s.sz-judge:is([data-d="%d"],[data-d="%02d"]){--dp:%s}' % (P, _d, _d, ('%.1f' % ((_d - .5) * 5)).rstrip('0').rstrip('.')))
+    w('%s.sz-judge:is(%s) .jg-dn::after{content:"16 到 19 · 好一档"}' % (P, _attr('data-d', D_UP[:-1], '=')))
+    w('%s.sz-judge:is(%s) .jg-dn::after{content:"2 到 5 · 坏一档"}' % (P, _attr('data-d', D_DN[1:] + ['0%d' % n for n in range(2, 6)], '=')))
+    w('%s.sz-judge[data-d="20"] .jg-dn::after{content:"20 · 大成功，好一档，再添一样好处"}' % P)
+    w('%s.sz-judge:is([data-d="1"],[data-d="01"]) .jg-dn::after{content:"1 · 大失手，坏一档，再添一样麻烦"}' % P)
     up_d, dn_d, mid_d = _attr('data-d', D_UP, '='), _attr('data-d', D_DN + ['0%d' % n for n in range(1, 6)], '='), _attr('data-d', D_MID, '=')
     for f in range(1, 6):
         sels = []

@@ -2781,6 +2781,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-prose{position:relative}
 @media (min-width:901px){.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-prose:has(.sz-pfm[data-v="同行"]){padding-right:78px}}
 .rili-markdown-renderer:has(.sz-hud) .sz-pf{position:absolute;z-index:6;top:0;bottom:0;right:0;width:64px;pointer-events:none}
+*:has(.sz-zoom[open]) .sz-pf{visibility:hidden!important}
 .rili-markdown-renderer:has(.sz-hud) .sz-pf-in{position:sticky;top:132px;display:flex;flex-direction:column;gap:12px;width:64px;pointer-events:auto;animation:sz-pf-in .5s ease-out both}
 .rili-markdown-renderer:has(.sz-hud) .sz-pfc{position:relative;display:grid;justify-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rili-markdown-renderer:has(.sz-hud) .sz-pfc:not(:has(>.sz-pfk>.sz-pfm[data-v="同行"])){display:none}
@@ -2979,7 +2980,12 @@ box-shadow:0 0 0 2px var(--fm-acc2), 0 0 16px color-mix(in srgb, var(--fm-glow, 
 .rili-markdown-renderer:has(.sz-hud) .jg-dn::before{content:"命运骰";letter-spacing:.14em}
 .rili-markdown-renderer:has(.sz-hud) .jg-dn em:last-of-type,.rili-markdown-renderer:has(.sz-hud) .jg-dn em:empty{display:none}
 .rili-markdown-renderer:has(.sz-hud) .jg-dn u{font-family:var(--fm-serif);font-size:14px;font-weight:800;color:var(--jl)}
-.rili-markdown-renderer:has(.sz-hud) .jg-dn::after{content:"照定的那一档";padding:0 9px;border-radius:999px;line-height:18px;color:var(--jg-dc, var(--fm-ink2));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 60%, transparent);background:color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 10%, transparent)}
+/* 11-29 用户：五格的档位尺跟骰子摆在一起，看着像骰子 9 点该落在第三格。骰子另给一条自己的刻度（1 到 20）：
+   红 1、橙 2 到 5（坏一档）、灰 6 到 15（照定）、绿 16 到 19（好一档）、金 20，白线是这一颗落的地方 */
+.rili-markdown-renderer:has(.sz-hud) .jg-dn u{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.rili-markdown-renderer:has(.sz-hud) .jg-dn u::after{content:"";width:150px;height:10px;border-radius:5px;box-shadow:inset 0 0 0 1px rgb(255 255 255 / .22);background:linear-gradient(#fff, #fff) calc(var(--dp, 50) * 1%) 50%/3px 100% no-repeat,linear-gradient(90deg, #c8554c 0 5%, #cf8f58 5% 25%, rgb(255 255 255 / .16) 25% 75%, #9fc66e 75% 95%, #f0c860 95% 100%)}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-d=""] .jg-dn u::after{content:none}
+.rili-markdown-renderer:has(.sz-hud) .jg-dn::after{content:"6 到 15 · 照定的那一档";padding:0 9px;border-radius:999px;line-height:18px;color:var(--jg-dc, var(--fm-ink2));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 60%, transparent);background:color-mix(in srgb, var(--jg-dc, var(--fm-ink2)) 10%, transparent)}
 /* 绶带和后果 */
 .rili-markdown-renderer:has(.sz-hud) .jg-rb{grid-area:rb;justify-self:center;display:grid;place-items:center;width:min(100%, 330px);aspect-ratio:480 / 106;margin-top:12px;
 background:var(--jg-rib, none) center/contain no-repeat, linear-gradient(var(--jg-rbf, #1c2f8a), var(--jg-rbf, #1c2f8a)) 50% 40%/64% 54% no-repeat;filter:var(--jg-rf, drop-shadow(0 4px 8px rgb(0 0 0 / .45)));animation:sz-jg-unfurl .45s cubic-bezier(.2,1.2,.4,1) 2.05s both}
@@ -3110,10 +3116,30 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="稳"]{--t:5}
 .rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="16"],[data-d="17"],[data-d="18"],[data-d="19"],[data-d="20"]){--s:1;--jg-dc:var(--jup)}
 .rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="1"],[data-d="2"],[data-d="3"],[data-d="4"],[data-d="5"],[data-d="01"],[data-d="02"],[data-d="03"],[data-d="04"],[data-d="05"]){--s:-1;--jg-dc:var(--jdn)}
-.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="16"],[data-d="17"],[data-d="18"],[data-d="19"]) .jg-dn::after{content:"好一档"}
-.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="2"],[data-d="3"],[data-d="4"],[data-d="5"],[data-d="02"],[data-d="03"],[data-d="04"],[data-d="05"]) .jg-dn::after{content:"坏一档"}
-.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-d="20"] .jg-dn::after{content:"大成功 · 好一档，再添一样好处"}
-.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="1"],[data-d="01"]) .jg-dn::after{content:"大失手 · 坏一档，再添一样麻烦"}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="1"],[data-d="01"]){--dp:2.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="2"],[data-d="02"]){--dp:7.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="3"],[data-d="03"]){--dp:12.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="4"],[data-d="04"]){--dp:17.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="5"],[data-d="05"]){--dp:22.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="6"],[data-d="06"]){--dp:27.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="7"],[data-d="07"]){--dp:32.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="8"],[data-d="08"]){--dp:37.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="9"],[data-d="09"]){--dp:42.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="10"],[data-d="10"]){--dp:47.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="11"],[data-d="11"]){--dp:52.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="12"],[data-d="12"]){--dp:57.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="13"],[data-d="13"]){--dp:62.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="14"],[data-d="14"]){--dp:67.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="15"],[data-d="15"]){--dp:72.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="16"],[data-d="16"]){--dp:77.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="17"],[data-d="17"]){--dp:82.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="18"],[data-d="18"]){--dp:87.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="19"],[data-d="19"]){--dp:92.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="20"],[data-d="20"]){--dp:97.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="16"],[data-d="17"],[data-d="18"],[data-d="19"]) .jg-dn::after{content:"16 到 19 · 好一档"}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="2"],[data-d="3"],[data-d="4"],[data-d="5"],[data-d="02"],[data-d="03"],[data-d="04"],[data-d="05"]) .jg-dn::after{content:"2 到 5 · 坏一档"}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-d="20"] .jg-dn::after{content:"20 · 大成功，好一档，再添一样好处"}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:is([data-d="1"],[data-d="01"]) .jg-dn::after{content:"1 · 大失手，坏一档，再添一样麻烦"}
 .rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="几乎不可能"]:is([data-d="1"],[data-d="2"],[data-d="3"],[data-d="4"],[data-d="5"],[data-d="01"],[data-d="02"],[data-d="03"],[data-d="04"],[data-d="05"]) .jg-tr .t1::after,.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="几乎不可能"]:is([data-d=""],[data-d="6"],[data-d="7"],[data-d="8"],[data-d="9"],[data-d="10"],[data-d="11"],[data-d="12"],[data-d="13"],[data-d="14"],[data-d="15"],[data-d="06"],[data-d="07"],[data-d="08"],[data-d="09"]) .jg-tr .t1::after,.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="不利"]:is([data-d="1"],[data-d="2"],[data-d="3"],[data-d="4"],[data-d="5"],[data-d="01"],[data-d="02"],[data-d="03"],[data-d="04"],[data-d="05"]) .jg-tr .t1::after{content:"几乎不可能"}
 .rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="几乎不可能"]:is([data-d="16"],[data-d="17"],[data-d="18"],[data-d="19"],[data-d="20"]) .jg-tr .t2::after,.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="不利"]:is([data-d=""],[data-d="6"],[data-d="7"],[data-d="8"],[data-d="9"],[data-d="10"],[data-d="11"],[data-d="12"],[data-d="13"],[data-d="14"],[data-d="15"],[data-d="06"],[data-d="07"],[data-d="08"],[data-d="09"]) .jg-tr .t2::after,.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="五五"]:is([data-d="1"],[data-d="2"],[data-d="3"],[data-d="4"],[data-d="5"],[data-d="01"],[data-d="02"],[data-d="03"],[data-d="04"],[data-d="05"]) .jg-tr .t2::after{content:"不利"}
 .rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="不利"]:is([data-d="16"],[data-d="17"],[data-d="18"],[data-d="19"],[data-d="20"]) .jg-tr .t3::after,.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="五五"]:is([data-d=""],[data-d="6"],[data-d="7"],[data-d="8"],[data-d="9"],[data-d="10"],[data-d="11"],[data-d="12"],[data-d="13"],[data-d="14"],[data-d="15"],[data-d="06"],[data-d="07"],[data-d="08"],[data-d="09"]) .jg-tr .t3::after,.rili-markdown-renderer:has(.sz-hud) .sz-judge[data-t="有利"]:is([data-d="1"],[data-d="2"],[data-d="3"],[data-d="4"],[data-d="5"],[data-d="01"],[data-d="02"],[data-d="03"],[data-d="04"],[data-d="05"]) .jg-tr .t3::after{content:"五五"}

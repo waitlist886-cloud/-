@@ -120,6 +120,9 @@ def css():
     w('@media (min-width:901px){' + R + ' .sz-page.sz-prose:has(.sz-pfm[data-v="同行"]){padding-right:78px}}')
     # 电脑：贴在框里右边那一道空里，跟着滚
     w(P + '.sz-pf{position:absolute;z-index:6;top:0;bottom:0;right:0;width:64px;pointer-events:none}')
+    # 11-29 玩家截图：手机上立绘点开放大，浮栏那一排头像压在大图上。放大层是钉在屏幕上的，可它出不了自己那一层叠放上下文，
+    # 浮栏在外头一层、序号又高，就盖上来了（本地复刻台上不出，日里真页面上出）。有立绘放大着的时候浮栏先收起来。
+    w('*:has(.sz-zoom[open]) .sz-pf{visibility:hidden!important}')
     w(P + '.sz-pf-in{position:sticky;top:132px;display:flex;flex-direction:column;gap:12px;width:64px;pointer-events:auto;animation:sz-pf-in .5s ease-out both}')
     w(P + '.sz-pfc{position:relative;display:grid;justify-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}')
     w(P + '.sz-pfc:not(:has(>.sz-pfk>.sz-pfm[data-v="同行"])){display:none}')

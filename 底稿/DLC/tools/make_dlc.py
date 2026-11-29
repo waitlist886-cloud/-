@@ -390,10 +390,21 @@ def main():
     if also:
         todo.append(make_body(json.load(open(also, encoding='utf-8')), also, '原介绍页'))
     for row, path_in, full, dst, txt in todo:
-        if full:
-            shutil.copyfile(path_in, full)      # 原地切：先留全本
-        with open(dst, 'wb') as f:
-            f.write(txt)
+        # 11-29：进了库的大卡常被 git 映射着读（桌面端刷状态），这时候重写 Windows 回 Errno 22。等五秒再试，试八回
+        import time
+        for k in range(8):
+            try:
+                if full:
+                    shutil.copyfile(path_in, full)      # 原地切：先留全本
+                    full = None
+                with open(dst, 'wb') as f:
+                    f.write(txt)
+                break
+            except OSError as e:
+                if k == 7:
+                    raise
+                print('写不进去，等五秒再试', e)
+                time.sleep(5)
     bodies = [t[0] for t in todo]
 
     # 五、跟上一回发出去的比

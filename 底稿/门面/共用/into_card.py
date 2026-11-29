@@ -41,11 +41,19 @@ def main():
             cl2 = cl2[:2048]
         card['changelog'] = cl2
     compact = ', ' not in raw[:20000] and '": ' not in raw[:20000]
-    with open(dst, 'w', encoding='utf-8', newline='') as f:
-        if compact:
-            json.dump(card, f, ensure_ascii=False, separators=(',', ':'))
-        else:
-            json.dump(card, f, ensure_ascii=False)
+    # 11-29：进了库的大卡常被 git 映射着读，这时候重写 Windows 回 Errno 22，等五秒再试
+    import time
+    data = json.dumps(card, ensure_ascii=False, separators=(',', ':')) if compact else json.dumps(card, ensure_ascii=False)
+    for k in range(8):
+        try:
+            with open(dst, 'w', encoding='utf-8', newline='') as f:
+                f.write(data)
+            break
+        except OSError as e:
+            if k == 7:
+                raise
+            print('写不进去，等五秒再试', e)
+            time.sleep(5)
     back = json.load(open(dst, encoding='utf-8'))
     src_card = json.loads(raw)
     diff = sorted(k for k in set(back) | set(src_card) if back.get(k) != src_card.get(k))
