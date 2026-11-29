@@ -56,6 +56,13 @@ def olds():
     return sorted(frag)
 
 
+def resident_terms():
+    """四纪常驻那四条专有的：adapt_lore 里通用替换的旧串（GENERIC），和改完不许再有的旧叫法（OLD_TERMS）。
+    洗稿把带这些字的句子换了说法，通用替换就对不上，旧叫法就剩在卡里，打卡会停"""
+    import four_era_prompt as F
+    return sorted(set([x for x, _ in F.GENERIC] + list(F.OLD_TERMS)))
+
+
 def show(rev, p):
     r = subprocess.run(['git', '-c', 'core.quotepath=off', 'show', '%s:%s' % (rev, p)], capture_output=True)
     return r.stdout.decode('utf-8').replace('\r\n', '\n') if r.returncode == 0 else None
@@ -108,7 +115,7 @@ def main():
     a = sys.argv[1:]
     S = olds()
     if not a or a[0] == 'list':
-        json.dump(S, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+        json.dump({'旧串': S, '常驻专有': resident_terms(), '常驻文件': SRC[:4]}, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
         print('按原句替换的旧串', len(S), '条，写到', os.path.relpath(OUT, ROOT))
         return
     rev = a[1]
@@ -121,13 +128,16 @@ def main():
         raw = open(p, encoding='utf-8', newline='').read()
         crlf = '\r\n' in raw
         new = raw.replace('\r\n', '\n')
-        lost = [s for s in S if s in strip(old) and s not in strip(new)]
+        S2 = S + (resident_terms() if p in SRC[:4] else [])     # 四纪常驻那四份另有一批不许动的旧叫法
         if a[0] == 'fixdk':
             fix_dk(p, old, new, crlf, apply, S)
             continue
+        ol, nl = old.split('\n'), new.split('\n')
+        # 一行一行比：哪一行里护栏串的个数跟基准不一样，就是洗动了
+        lost = sorted({s for i in range(min(len(ol), len(nl))) for s in S2 if s in strip(ol[i]) and strip(ol[i]).count(s) != strip(nl[i]).count(s)} |
+                      {s for s in S2 if s in strip(old) and s not in strip(new)})
         if not lost:
             continue
-        ol, nl = old.split('\n'), new.split('\n')
         # 行数不一样的（示范条换成定稿以后多了几行）：示范条标题以前的行号还对得上，只放回那以前的
         lim = len(ol) if len(ol) == len(nl) else 0
         if not lim:
@@ -138,7 +148,7 @@ def main():
         print('%s　少了 %d 条旧串%s' % (p, len(lost), '' if len(ol) == len(nl) else '　（行数 %d→%d，第 %d 行以前对得上）' % (len(ol), len(nl), lim)))
         tot += len(lost)
         for s in lost:
-            k = [i for i, l in enumerate(ol) if s in strip(l)]
+            k = [i for i, l in enumerate(ol) if s in strip(l) and (i >= len(nl) or strip(l).count(s) != strip(nl[i]).count(s))]
             print('   第 %s 行　%s' % ('、'.join(str(i + 1) for i in k) or '跨行', s[:36]))
             if a[0] == 'restore':
                 for i in k:
