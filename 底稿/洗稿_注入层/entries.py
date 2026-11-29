@@ -143,8 +143,11 @@ def recv_lines(name, job, apply, done):
     L = raw.replace('\r\n', NL).split(NL)
     a, b = job['lines']
     src_in = open(os.path.join(IN, name + '.md'), encoding='utf-8').read().rstrip(NL).split(NL)
-    if [x for x in L[a:b] if x.strip()] != [x for x in src_in if x.strip()]:
-        print(name, '✗ 源稿这几行跟切活的时候不一样了（换过了，或者别处改了），不动'); return
+    cur_in = [x for x in L[a:b] if x.strip()]
+    cut_in = [x for x in src_in if x.strip()]
+    if len(cur_in) != len(cut_in):
+        print(name, '✗ 源稿这几行的行数跟切活的时候不一样了，不动'); return
+    stale = {i for i, (x, y) in zip([i for i in range(a, b) if L[i].strip()], zip(cur_in, cut_in)) if x != y}      # 已经换过的行（再收一回的时候跳过）
     idx = [i for i in range(a, b) if L[i].strip()]
     nl = [l for l in new.split(NL) if l.strip()]
     md = ['# %s（%s 第 %d 到 %d 行）' % (name, job['src'], a + 1, b), '']
@@ -154,7 +157,7 @@ def recv_lines(name, job, apply, done):
     s0 = sum(L[i].count(w) for i in idx for w in SLANG)
     for i, y in zip(idx, nl):
         x = L[i]
-        if x.strip() == y.strip():
+        if x.strip() == y.strip() or i in stale:
             continue
         y = fix_colon(x, y)
         bad = check_line(x, y, main=True)
@@ -336,6 +339,18 @@ def ban_words():
 _BAN = None
 
 
+_GUARD = None
+
+
+def guard():
+    """打卡时按原句替换的旧串（edit_guard.py list 出的），带这些串的行不洗"""
+    global _GUARD
+    if _GUARD is None:
+        p = os.path.join(HERE, '护栏_旧串.json')
+        _GUARD = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
+    return _GUARD
+
+
 def check_line(old, new, main=False):
     """一行的核对。带 △ 的是提醒，不拦。main=True 是主提示词那一档：带 § 的行可以洗反引号外头的字，
     可 § 记号、圈号、引号里的示范句、标题行一个字不许动"""
@@ -369,6 +384,13 @@ def check_line(old, new, main=False):
             bad.append('锁住的行（用户手改过的）')
     elif '§' in old and old.strip() != new.strip():
         bad.append('带 § 的行变了')
+    if any(s in old.replace('（★）', '') for s in guard()) and old.strip() != new.strip():
+        bad.append('打卡脚本按原句替换的行（edit_guard.py）')
+    lab = lambda l: re.sub('[*]{2}|（[^）]*）|[ 	]', '', l.split('：', 1)[0]) if '：' in l else ''
+    if not main and lab(new) != lab(old) and len(lab(new)) > 8:      # 主提示词不是卡面条目，不受八个字的限
+        bad.append('冒号前头的标签洗长了（洗稿层的检查只许八个字）')
+    if sum(new.count(w) for w in ('新月', '满月', '残月', '月牙', '弦月', '月亮', '月光', '月相')) > sum(old.count(w) for w in ('新月', '满月', '残月', '月牙', '弦月', '月亮', '月光', '月相')):
+        bad.append('新添了月相字')
     if old.count('账') != new.count('账'):
         bad.append('带“账”字的词动了 %d→%d' % (old.count('账'), new.count('账')))
     if old.count('★') != new.count('★'):
