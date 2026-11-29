@@ -257,7 +257,7 @@ rule('主角·立绘·地址', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14
 # 11-25 检定面板主角那一边也用这一套（judge_fx.py「判·主角」给那一边挂了 jg-pc）：上面三条放的样式多认一个 .jg-w.jg-pc
 for _r in R[-3:]:
     assert _r['name'].startswith('主角·立绘·') and _r['replaceString'].count('.custom-styles .sz-say[data-portrait="$2"]{') == 1, _r['name']
-    _r['replaceString'] = _r['replaceString'].replace('.custom-styles .sz-say[data-portrait="$2"]{', '.custom-styles .sz-say[data-portrait="$2"],.custom-styles .jg-w.jg-pc{')
+    _r['replaceString'] = _r['replaceString'].replace('.custom-styles .sz-say[data-portrait="$2"]{', '.custom-styles .sz-say[data-portrait="$2"],.custom-styles .sz-pfc[data-portrait="$2"],.custom-styles .jg-w.jg-pc{')
 rule('主角·衣着', r'/<i class="sz-doll-fig">(?=[\s\S]*?§面板｜立绘｜[^\n]*?衣着[:：]([^｜\n]{1,4}))/', '<i class="sz-doll-fig" data-o="$1">')
 rule('主角·立绘·收', r'/§面板｜立绘｜[^\n]*\n?/g', '')
 rule('容貌·去空杯', r'/(§面板｜容貌｜[^\n]*) · -(?=｜)/', '$1')

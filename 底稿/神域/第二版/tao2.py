@@ -19,7 +19,10 @@ sys.path.insert(0, HERE)
 import dom2 as D
 
 NL = chr(10)
-OUT2 = os.path.join(HERE, '讨词二')
+R3 = '--r3' in sys.argv          # 第三稿：用户看了第二稿说“放开重写”（句子压得太紧像电报），在第二稿上放开字数
+OUT2 = os.path.join(HERE, '讨词三' if R3 else '讨词二')
+PRE = '讨词三_' if R3 else '讨词二_'
+LIM = (7, 9, 32, 220) if R3 else (6, 8, 26, 150)      # 最少行、最多行、一行几个字、合计几个字
 PACK = os.path.join(HERE, '包')
 SKIP = {'战'}          # 薇瑟兰不重写
 FORMS = [
@@ -68,12 +71,27 @@ BRIEF = '''# 派活说明｜讨词第二稿：邪神献祭的念法（11-29 夜�
 '''
 
 
+BRIEF3 = '''
+
+## 这一回是第三稿：放开写
+
+第二稿的方向用户认了（是献祭、赞祂的害、座前的东西自己动、末了有反噬），毛病是为了压字数把话挤成了电报：一句里塞三件事，缺主语，缺连词，要读两遍才懂（“敬你叫稳刀落空、箭偏自己人背，没开的门不推。”）。用户说放开重写。这一回在第二稿上放开：
+
+- 每一行是一句完整的话，有主语，读一遍就懂。一行只说一件事，至多两件。第二稿里挤在一行的拆成两行。
+- 第二稿的意象、动作、忌讳、反噬都留着，不换一套。写得不通、读不懂的地方照意思重写。
+- 一行不过三十个字。连头带尾七到九行，合起来两百字以内。别为了凑长添新东西，也别把每一行都写满。
+- 长短错开。最要紧的那一句（念的人知道自己回不去了）单独成一行，写短。
+- 头一行照旧：高座、尊号原样、一个短的收尾。“我向你讨某一样”那一句照旧要有。末一行术名不改。
+- 上头「样子」一节里的行数和字数以这一节为准。
+'''
+
+
 def doms():
     return [d for d in D.data()['doms'] if d['域'] not in SKIP]
 
 
 def pack(pillar):
-    L = [BRIEF, '', '=================== 材料：%s一柱 ===================' % pillar, '']
+    L = [BRIEF + (BRIEF3 if R3 else ''), '', '=================== 材料：%s一柱 ===================' % pillar, '']
     for d in doms():
         if d['柱'] != pillar:
             continue
@@ -86,7 +104,7 @@ def pack(pillar):
               '【许】' + g['许'], '【收】' + g['收'],
               '【术名】' + g['讨词'][-1],
               '【走法】%s。%s' % f,
-              '【第一稿，只给你看讨的是什么，别照它的句子】' + '／'.join(g['讨词'][:-1]),
+              ('【第二稿，在它上头放开】' if R3 else '【第一稿，只给你看讨的是什么，别照它的句子】') + '／'.join(g['讨词'][:-1]),
               '【这一域正位那一句】' + re.search(r'(?m)^- 正位：([^' + NL + r']+)', d['域条']).group(1),
               '【祂的条目】', d['逆条'].strip(), '']
     return NL.join(L)
@@ -99,12 +117,12 @@ def cmd_cut(a):
     os.makedirs(PACK, exist_ok=True)
     for p in PILLARS:
         t = pack(p)
-        open(os.path.join(PACK, '讨词二_%s.md' % p), 'w', encoding='utf-8', newline=NL).write(t)
+        open(os.path.join(PACK, PRE + '%s.md' % p), 'w', encoding='utf-8', newline=NL).write(t)
         print(p, len(t), '字')
 
 
 def one(p):
-    src, dst = os.path.join(PACK, '讨词二_%s.md' % p), os.path.join(OUT2, p + '.md')
+    src, dst = os.path.join(PACK, PRE + '%s.md' % p), os.path.join(OUT2, p + '.md')
     if os.path.exists(dst) and os.path.getsize(dst) > 300:
         return p, '已有'
     model = os.environ.get('GEMINI_MODEL', 'gemini-4-carbon-high')
@@ -153,12 +171,12 @@ def check(d, tr, old):
         bad.append('头一行没带尊号')
     if tr[-1] != old[-1]:
         bad.append('术名改了：' + tr[-1])
-    if not 6 <= len(tr) <= 8:
+    if not LIM[0] <= len(tr) <= LIM[1]:
         bad.append('%d 行' % len(tr))
     for ln in tr[1:-1]:
-        if D.han(ln) > 26:
+        if D.han(ln) > LIM[2]:
             bad.append('一行 %d 字：%s' % (D.han(ln), ln[:12]))
-    if D.han(''.join(tr)) > 150:
+    if D.han(''.join(tr)) > LIM[3]:
         bad.append('合计 %d 字' % D.han(''.join(tr)))
     body = NL.join(tr)
     bad += ['标点 ' + x for x in BAD_P if x in body]
@@ -226,4 +244,5 @@ def cmd_merge(a):
 if __name__ == '__main__':
     os.chdir(D.ROOT)
     a = sys.argv[1:]
+    a = [x for x in a if x != '--r3']
     {'cut': cmd_cut, 'run': cmd_run, 'recv': cmd_recv, 'show': cmd_show, 'merge': cmd_merge}[a[0] if a else 'recv'](a[1:])

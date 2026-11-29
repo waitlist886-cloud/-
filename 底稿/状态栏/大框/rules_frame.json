@@ -745,8 +745,16 @@
  },
  {
   "name": "浮栏·抄",
-  "regex": "/ⓓ(?=[\\s\\S]*?\\n(§(?:角色|宠)｜[\\s\\S]*?)(?=\\n(?!§(?:角色|宠)|\\n))[\\s\\S]*?\\n§(?:见闻|MOD|记忆|家业)｜)/",
+  "regex": "/ⓓ(?=[\\s\\S]*?\\n(§(?:角色|宠)｜[\\s\\S]*?)(?=\\n(?!§(?:角色|宠)|\\n))[\\s\\S]*?\\n§(?:见闻|MOD|记忆|家业)｜|)/",
   "replaceString": "ⓓ\nⓟ始\n$1\nⓟ终\n",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "浮栏·主角",
+  "regex": "/ⓟ始\\n(?=[\\s\\S]*?\\n§面板｜身份｜([^｜\\n\"<>]{1,14})[^\\n]*\\n)(?=[\\s\\S]*?\\n§面板｜资源｜(HP \\d{1,6}\\/\\d{1,6} MP \\d{1,6}\\/\\d{1,6} SP \\d{1,6}\\/\\d{1,6} 架势 \\d{1,6}\\/\\d{1,6}))/",
+  "replaceString": "ⓟ始\n§角色｜$1｜主角\n§角色签｜主角｜主角\n§角色行｜状态｜$2\n",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1298,7 +1306,7 @@
  {
   "name": "主角·立绘·预设",
   "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4}))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5);--init:var(--pci-$3-$4-$5)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5);--pcsz:var(--pcs-$3-$4-$5);--pcon:var(--pcn-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)}</style>$1",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5);--init:var(--pci-$3-$4-$5)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5);--pcsz:var(--pcs-$3-$4-$5);--pcon:var(--pcn-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1306,7 +1314,7 @@
  {
   "name": "主角·立绘·地址·头像",
   "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})｜头像[:：](https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜]))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$4\");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url(\"$3\");--por:none}.custom-styles .sz-doll-fig{--pcd:url(\"$3\");--pcsz:contain;--pcon:0;--art:url(\"$3\");--por:none;--pczd:block}</style>$1",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$4\");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url(\"$3\");--por:none}.custom-styles .sz-doll-fig{--pcd:url(\"$3\");--pcsz:contain;--pcon:0;--art:url(\"$3\");--por:none;--pczd:block}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1314,7 +1322,7 @@
  {
   "name": "主角·立绘·地址",
   "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜])(?!｜头像))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$3\");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url(\"$3\");--por:none}.custom-styles .sz-doll-fig{--pcd:url(\"$3\");--pcsz:contain;--pcon:0;--art:url(\"$3\");--por:none;--pczd:block}</style>$1",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$3\");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url(\"$3\");--por:none}.custom-styles .sz-doll-fig{--pcd:url(\"$3\");--pcsz:contain;--pcon:0;--art:url(\"$3\");--por:none;--pczd:block}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

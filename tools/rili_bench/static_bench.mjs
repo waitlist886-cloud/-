@@ -107,7 +107,8 @@ fs.writeFileSync(htmlPath, page);
 // ---- 无头浏览器：--window-size 在新版无头里含窗口边框，这里走 DevTools 协议定视口，node 24 自带 WebSocket
 const chrome = opt.chrome || ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find((p) => fs.existsSync(p));
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'rili_bench_'));
-const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+const proc = spawn(chrome, ['--headless=new', '--disable-gpu', ...(opt.scrollbars ? [] : ['--hide-scrollbars']),      // scrollbars=1：不藏滚动条（看横滚条画得对不对）
+  '--allow-file-access-from-files', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let port = null;
 for (let i = 0; i < 200 && !port; i++) { await sleep(100); try { port = fs.readFileSync(path.join(prof, 'DevToolsActivePort'), 'utf8').split(/\s+/)[0].trim(); } catch {} }

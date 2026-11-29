@@ -339,14 +339,17 @@ def check(d, g):
         bad.append('讨词头一行没带尊号')
     if not re.match(r'^【[一-鿿]{2,4}】$', tr[-1]):
         bad.append('讨词末行不是术名：' + tr[-1])
-    if not 4 <= len(tr) <= 8:       # 讨词第二稿（tao2.py）放到六到八行
+    if not 4 <= len(tr) <= 9:       # 讨词第二稿（tao2.py）放到六到八行
         bad.append('讨词 %d 行' % len(tr))
-    for ln in pr[1:-1] + tr[1:-1]:
+    for ln in tr[1:-1]:          # 讨词第三稿放开到一行三十来个字
+        if han(ln) > 32:
+            bad.append('讨词一行 %d 字：%s' % (han(ln), ln[:14]))
+    for ln in pr[1:-1]:
         if han(ln) > 26:
             bad.append('一行 %d 字：%s' % (han(ln), ln[:14]))
     if han(''.join(pr[1:])) > 120:
         bad.append('祷词称呼以后 %d 字' % han(''.join(pr[1:])))
-    if han(''.join(tr)) > 150:
+    if han(''.join(tr)) > 220:
         bad.append('讨词 %d 字' % han(''.join(tr)))
     soft = sum(''.join(pr + tr).count(w) for w in ('皆', '唯', '乃', '亦', '今将', '便'))
     if soft > 5:

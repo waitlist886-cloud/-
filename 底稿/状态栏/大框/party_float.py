@@ -42,7 +42,12 @@ ST = r'§浮行｜状态｜HP (\d{1,6})\/(\d{1,6}) MP (\d{1,6})\/(\d{1,6}) SP (\
 COND = '<span class="k-c" data-k="%s" data-v="$%d"><b>%s</b>$%d</span>'
 RULES = [
     # 抄一份：§正文 那一行后头接上 §角色 一整段（到 §见闻、§MOD、§记忆 为止）。没有同行的人、没写见闻的那一轮对不上，就没有浮栏
-    ('浮栏·抄', r'/ⓓ(?=[\s\S]*?\n(§角色｜[\s\S]*?)\n§(?:见闻|MOD|记忆)｜)/', 'ⓓ\nⓟ始\n$1\nⓟ终\n'),
+    # 11-29 夜（用户：“把主角也放进去”）：没有同行的人那一轮也开壳子（后一支是空的），里头只有主角那一格
+    ('浮栏·抄', r'/ⓓ(?=[\s\S]*?\n(§角色｜[\s\S]*?)\n§(?:见闻|MOD|记忆)｜|)/', 'ⓓ\nⓟ始\n$1\nⓟ终\n'),
+    # 主角那一格：照 §面板｜身份 的名字和 §面板｜资源 的四条拼成一组 §角色 行，排在头一位，相遇状态那一格写「主角」（样式里电脑上出、手机上不出）。
+    # 没写面板的回复（功能轮）对不上，壳子里就是空的。
+    ('浮栏·主角', r'/ⓟ始\n(?=[\s\S]*?\n§面板｜身份｜([^｜\n"<>]{1,14})[^\n]*\n)(?=[\s\S]*?\n§面板｜资源｜(HP \d{1,6}\/\d{1,6} MP \d{1,6}\/\d{1,6} SP \d{1,6}\/\d{1,6} 架势 \d{1,6}\/\d{1,6}))/',
+     'ⓟ始\n§角色｜$1｜主角\n§角色签｜主角｜主角\n§角色行｜状态｜$2\n'),
     ('浮栏·改名', r'/^§角色(?=[\s\S]*\nⓟ终)/gm', '§浮'),
     ('浮栏·人·立绘', r'/^§浮｜' + NAME + r'｜[^｜\n]{1,40}｜立绘[:：]([^｜\n·"<>]{1,8})[^\n]*$' + SEE_ST + SEE_NOW + '/gm', opener('$3', 4)),
     ('浮栏·人', r'/^§浮｜' + NAME + r'[^\n]*$' + SEE_ST + SEE_NOW + '/gm', opener('$2', 3)),
@@ -117,7 +122,12 @@ def css():
     w(':is(.sz-npc,.sz-say,.sz-pfc):not([data-portrait]){}')   # 占位：立绘表的选择器在 modules_css、four_era_art 里添了 .sz-pfc
     w(R + ' .sz-page.sz-prose{position:relative}')
     # 每条回复那个内框横向是裁掉的（history_far），框外头那一道空又叫两扇浮雕盖着一半，所以浮栏放在内框里头靠右一列，有同行的人时正文让出这一列
-    w('@media (min-width:901px){' + R + ' .sz-page.sz-prose:has(.sz-pfm[data-v="同行"]){padding-right:78px}}')
+    # 11-29 夜（玩家：“正文右边的小头像，他会突然冒出来然后改变正文宽度……已经看到十行了他突然改变格式，原来的内容跑到十一行”）：
+    # 原来只在这一条回复里有同行的人时才让位，回复是一边出一边显示的，§角色 排在正文后头，头像一到正文就窄一截、整段重排。
+    # 改成电脑上一律留着这一道，宽度从头一个字起就是定的；没有同行的人时这一道空着。不认“别的回复里有没有同行”，
+    # 平台的虚拟列表会把上一条卸掉，那样认宽度还是会跳（11-26 点界面卡死那一回吃过亏）。
+    # 同一夜用户又定了排法（看了玩家截图以后）：“可以再正文下面状态栏上面腾一块地，专门放头像，没有队友就只是主角，有队友就往边上扩，
+    # 宽度固定，超过宽度可以通过鼠标点击拉动一个单独的滑轮ui交互滚动”。右边那一列不要了，正文不再让位，电脑上的排法在这个函数末尾 BAND 那一段。
     # 电脑：贴在框里右边那一道空里，跟着滚
     w(P + '.sz-pf{position:absolute;z-index:6;top:0;bottom:0;right:0;width:64px;pointer-events:none}')
     # 11-29 玩家截图：手机上立绘点开放大，浮栏那一排头像压在大图上。放大层是钉在屏幕上的，可它出不了自己那一层叠放上下文，
@@ -125,7 +135,12 @@ def css():
     w('*:has(.sz-zoom[open]) .sz-pf{visibility:hidden!important}')
     w(P + '.sz-pf-in{position:sticky;top:132px;display:flex;flex-direction:column;gap:12px;width:64px;pointer-events:auto;animation:sz-pf-in .5s ease-out both}')
     w(P + '.sz-pfc{position:relative;display:grid;justify-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}')
-    w(P + '.sz-pfc:not(:has(>.sz-pfk>.sz-pfm[data-v="同行"])){display:none}')
+    w(P + '.sz-pfc:not(:has(>.sz-pfk>.sz-pfm:is([data-v="同行"],[data-v="主角"]))){display:none}')
+    # 主角那一格：排在头一位，头像的圈换成亮一档的颜色，底下一道细线跟队友隔开；卡片里不出那一行空的位阶
+    w(P + '.sz-pfc:has(>.sz-pfk>.sz-pfm[data-v="主角"]) .sz-pfa{box-shadow:0 0 0 2px var(--fm-acc2), 0 0 0 4px color-mix(in srgb, var(--fm-base, #0d0d2a) 80%, transparent), 0 6px 14px rgb(0 0 0 / .5)}')
+    w(P + '.sz-pfc:has(>.sz-pfk>.sz-pfm[data-v="主角"]) .k-lv{display:none}')
+    # 手机上浮栏是正文顶上一横排，地方紧，主角那一格不出（照旧只有同行的人）
+    w('@media (max-width:900px){' + P + '.sz-pfc:has(>.sz-pfk>.sz-pfm[data-v="主角"]){display:none}}')
     w(P + '.sz-pfc{--p:calc(var(--hv) / max(var(--hm), 1))}')
     w(P + '.sz-pfc>input{position:absolute;opacity:0;pointer-events:none}')
     # 头像：九格表情的头一格，外头一圈照这一纪的金线，血少了转红、一下一下亮
@@ -229,6 +244,36 @@ def css():
       + P + '.sz-pfc:has(>input:checked) .sz-pfa{box-shadow:0 0 0 2px var(--fm-acc), 0 0 10px var(--fm-acc)}'
       + '}')
     w('@media (prefers-reduced-motion:reduce){' + P + '.sz-pf-in,' + P + '.sz-pfi i,' + P + '.sz-pfi i::after{animation:none!important}}')
+    # ---- 电脑：正文底下、页签上头一横排（BAND）----
+    # 壳子在正文页里是绝对定位贴底的，正文页底下留出它的高；只在里头有人（主角或同行）的时候留，功能轮没有面板就不留。
+    # 这一截高是在正文最底下添的，上头的字不动。一格是头像在左，名字、三条、小标在右；主角打头，后头一道竖线，队友往右排。
+    # 一排放不下横着滚，底下一条细滚动条可以拿鼠标拖。横滚的那一层不能带 transform（小卡的定位会认它、被裁掉），所以入场动画在这里关掉；
+    # 格子不设定位，小卡认的是外头的壳子，开在这一排上头靠左。
+    HAS = ':has(.sz-pfm:is([data-v="同行"],[data-v="主角"]))'
+    ME = '.sz-pfc:has(>.sz-pfk>.sz-pfm[data-v="主角"])'
+    w('@media (min-width:901px){'
+      + R + ' .sz-page.sz-prose:has(.sz-pf .sz-pfm:is([data-v="同行"],[data-v="主角"])){padding-bottom:104px}'      # :has 里头不能再套 :has，浏览器整条不认
+      + P + '.sz-pf{top:auto;left:0;right:0;bottom:0;width:auto;height:92px;pointer-events:auto}'
+      + P + '.sz-pf:not(' + HAS + '){display:none}'
+      + P + '.sz-pf-in{position:static;flex-direction:row;align-items:center;gap:10px;width:auto;height:100%;box-sizing:border-box;padding:9px 14px 7px;border-radius:14px;'
+            'overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;animation:none!important;transform:none!important;'
+            'background:linear-gradient(180deg, rgb(255 255 255 / .04), transparent 70%), color-mix(in srgb, var(--fm-matc, #15153a) 94%, transparent);'
+            'box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 42%, transparent), 0 6px 16px rgb(0 0 0 / .35);'
+            'scrollbar-width:auto}'      # 不写 scrollbar-color：写了它，下面那几条自己画的滚动条浏览器就不认了
+      + P + '.sz-pf-in::-webkit-scrollbar{display:block;height:8px}'
+      + P + '.sz-pf-in::-webkit-scrollbar-track{margin:0 14px;border-radius:4px;background:rgb(0 0 0 / .28)}'
+      + P + '.sz-pf-in::-webkit-scrollbar-thumb{border-radius:4px;background:color-mix(in srgb, var(--fm-acc) 72%, transparent)}'
+      + P + '.sz-pf-in::-webkit-scrollbar-thumb:hover{background:var(--fm-acc2)}'
+      + P + '.sz-pfc{position:static;flex:none;grid-template-columns:48px auto;grid-template-rows:auto auto auto;justify-items:start;align-content:center;column-gap:9px;row-gap:4px;'
+            'padding:5px 13px 5px 6px;border-radius:32px;background:rgb(0 0 0 / .18);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 18%, transparent)}'
+      + P + '.sz-pfa{grid-row:1 / span 3;align-self:center}'
+      + P + '.sz-pfn{max-width:6em;font-size:13px!important;text-shadow:none}'
+      + P + '.sz-pfb{width:78px;gap:3px}'
+      + P + '.sz-pfi{justify-content:flex-start;flex-wrap:nowrap;max-width:78px;overflow:hidden}'
+      + P + '.sz-pfc:has(>.sz-pfb[data-hp=""]){grid-template-rows:auto}'
+      + P + ME + '{margin-right:12px;background:color-mix(in srgb, var(--fm-acc) 10%, rgb(0 0 0 / .2));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc2) 55%, transparent)}'
+      + P + '.sz-pfc:is(:hover,:has(>input:checked)) .sz-pfk{left:14px;right:auto;top:auto;bottom:calc(100% + 8px);width:264px;animation:none}'
+      + '}')
     return '\n'.join(o) + '\n'
 
 

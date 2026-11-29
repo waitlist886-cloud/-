@@ -482,7 +482,7 @@ CSS = r'''
 @PETS@
 /* 进队友浮栏：状态写同行（或者没写）的那几只 */
 @R@ .sz-pfc.sz-pfp:has(>.sz-pfk>.sz-pfm:is([data-v=""],[data-v="同行"])){display:grid}
-@media (min-width:901px){@R@ .sz-page.sz-prose:has(.sz-pfp .sz-pfm:is([data-v=""],[data-v="同行"])){padding-right:78px}}
+/* 11-29 夜：电脑上浮栏改成正文底下一横排（party_float.py 末尾 BAND），正文不再给右边一列让位，这里原来那一条 padding-right:78px 拿掉了 */
 @R@ .sz-pfp .sz-pfa{overflow:hidden;background:radial-gradient(circle at 50% 28%, var(--fm-por1), var(--fm-por2));box-shadow:0 0 0 1.5px color-mix(in srgb, var(--fm-acc) 60%, #8fc0ff), 0 0 0 4px color-mix(in srgb, var(--fm-base, #0d0d2a) 80%, transparent), 0 6px 14px rgb(0 0 0 / .5)}
 @R@ .sz-pfp .sz-pfa{width:40px;height:40px;margin:4px 0}
 @R@ .sz-pfp .sz-pfa::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:88%;background:var(--pet, none) var(--px, 0) var(--py, 0)/400% 400% no-repeat}
