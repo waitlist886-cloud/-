@@ -182,7 +182,7 @@ def main():
                 if by_id[k]['desc'] != r['desc']:
                     by_id[k]['desc'] = r['desc']; n += 1
         json.dump(old, open(keep, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
-        json.dump(data, open(STARS, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        json.dump(data, open(STARS, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
         print('写回', n, '颗；机器核出毛病的没写，照旧是原稿')
     else:
         print(__doc__ or '用法见文件头')
