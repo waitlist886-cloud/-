@@ -42,11 +42,12 @@ def main():
     for dom, side, old, new in rows:
         d = data[dom]
         zun = d['正尊号'] if side == '正' else d['逆尊号']
-        assert old in zun, (dom, side, old, zun)
+        assert old in zun or new in zun, (dom, side, old, zun)      # 重跑的时候条目里已经是新的了
         assert new and new != old and '，' not in new, (dom, new)
-        assert whole.count(new) == 0, ('新的一段卷里已经有了', dom, new)
-        k = zun.find(old)
-        pair_old = zun[:k + len(old)]
+        k = zun.find(old) if old in zun else zun.find(new)
+        pair_old = zun[:k] + old
+        # 新的一段只许出现在换好的那一串里（重跑的时候卷里已经有了，算数）
+        assert whole.count(new) == whole.count(zun[:k] + new), ('新的一段卷里别处已经有了', dom, new)
         plan.append((dom, side, old, new, pair_old, zun[:k] + new))
     assert len(set(p[3] for p in plan)) == len(plan), '新的一段有重的'
     n_all = 0
@@ -54,9 +55,10 @@ def main():
         n = solo = 0
         for f in files:
             t = txt[f]
-            a = t.count(po)
+            t2 = t.replace(pn, chr(1))        # 已经换好的先藏起来（新的一段有的就是旧的后头添字，不藏会再添一遍）
+            a = t2.count(po)
             if a:
-                txt[f] = t.replace(po, pn)
+                txt[f] = t2.replace(po, pn).replace(chr(1), pn)
                 n += a
             solo += txt[f].count(old)
         n_all += n
