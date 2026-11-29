@@ -11,7 +11,7 @@ import os
 import re
 
 import prompt_stage2 as S2
-from prompt_stage1 import BLACK, CRED, ERA_1001, HEAD_1001, HEAD_PRE, check, wakes  # noqa: F401
+from prompt_stage1 import BLACK, CRED, ERA_1001, FREE, HEAD_1001, HEAD_PRE, check, wakes  # noqa: F401
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '主提示词')
@@ -101,7 +101,7 @@ def apply(card, cases=None):
     pre = [e for e in lb if (e.get('content') or '').startswith(HEAD_PRE + '\n')]
     assert len(pre) == 1 and not [e for e in lb if (e.get('content') or '').startswith(HEAD_1001)]
     e = copy.deepcopy(pre[0])
-    e.update({'content': res, 'triggerWords': [ERA_1001, CRED], 'triggerWordsType': 'OR', 'blackListWords': list(BLACK), 'blackListWordsType': 'OR',
+    e.update({'content': res, 'triggerWords': [ERA_1001, CRED, FREE], 'triggerWordsType': 'OR', 'blackListWords': list(BLACK), 'blackListWordsType': 'OR',
               'triggerRange': ['user', 'assistant'], 'impactRange': ['system'], 'scanDepth': 4, 'priority': pre[0]['priority'] + 1})
     assert not [x for x in lb if x.get('priority') == e['priority'] and x.get('folder') == e.get('folder')], '优先级撞了'
     lb.append(e)

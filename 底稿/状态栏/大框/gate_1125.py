@@ -235,7 +235,7 @@ def index_1001(lb):
     n = 0
     for e in lb:
         if INDEX_1001.search(title_of(e)):
-            e['triggerWords'] = [PS1.ERA_1001, PS1.CRED]
+            e['triggerWords'] = [PS1.ERA_1001, PS1.CRED, PS1.FREE]
             e['triggerWordsType'] = 'OR'
             e['blackListWords'] = list(PS1.BLACK)
             e['blackListWordsType'] = 'OR'
@@ -416,6 +416,13 @@ def apply(lb, nb=NB, root=None, outdir=None):
     st['1001老凭证'] = cred_1001(lb, nb)
     st['1001目录条'] = index_1001(lb)
     if root:
+        # 11-29b：1001 年的门不许中别纪的凭证和回复。自由开局那一支头一回写的是裸的“迷宫纪1001”，别纪凭证的命星说明里
+        # “迷宫纪1001年叫另一个名字”把它叫醒了，下面那张单子只报不停，是对账时才看见的；这里直接停。
+        import general_entries as GE
+        g1, g2 = re.compile(GE.ERA_1001[1:-1]), re.compile(PS1.FREE[1:-1])
+        leak = [(era, name) for era, name, cred, reply in creds(root) if era in ERAS and (
+            g1.search(cred) or g2.search(cred) or (reply and (g1.search(reply) or g2.search(reply))))]
+        assert not leak, ('1001 年的门中了别纪的凭证或回复', len(leak), leak[:6])
         L, unknown = report(lb, root, os.path.join(outdir, '别纪头一轮_底卡.txt') if outdir else None)
         st['别纪头一轮还醒'] = len([x for x in L if x.startswith('#') and not x.startswith('# ')])
         st['没分过类'] = unknown

@@ -1,31 +1,44 @@
 #!/usr/bin/env python3
-# 卡的封面、背景照一份配置写进打好的卡（11-28）。卡里的 cover / background 是平台图库里的文件名（不是地址），
-# 原来每回打卡都带着底本 11-08 那一张旧封面，导进去以后用户得手动再换一遍。
-# 用户在平台上换好封面以后，把平台导出的卡里 cover、coverWidth、coverHeight（背景同理）抄进 out/发布卡_四纪大框/封面/平台封面.json，
-# 往后打卡这一步照它写，不用再换。配置里没有的字段不动；配置文件不存在就什么也不做。
+# 平台那一头的字段照配置写进打好的卡。
+# 11-28：封面、背景。卡里的 cover / background 是平台图库里的文件名（不是地址），原来每回打卡都带着底本 11-08 那一张旧封面，
+#   导进去以后用户得手动再换一遍。out/发布卡_四纪大框/封面/平台封面.json 里填了的照它写，空着的不改。
+# 11-29：用户把平台导出的卡放进了仓库（“直接把新的修改并入覆盖吧”）。平台那一头的字段不止封面：卡的 id、标题、简介、标签、
+#   语言和几个开关、统计数，原来也都是底本那张老卡的，一导入就把用户在平台上改好的标题简介盖回去。
+#   take_platform.py 从导出的卡里收成 封面/平台字段.json，这里原样写进卡（空值也照写，导出是什么就是什么）；
+#   平台封面.json 里填了的再盖在上头（往后单独换封面用）。两份配置都没有就什么也不做。
 #   python -I -X utf8 底稿/门面/共用/set_cover.py <卡.json> [<卡.json> …]
 import json
 import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-CONF = os.path.join(ROOT, 'out', '发布卡_四纪大框', '封面', '平台封面.json')
+DIR = os.path.join(ROOT, 'out', '发布卡_四纪大框', '封面')
+CONF = os.path.join(DIR, '平台封面.json')
+PLAT = os.path.join(DIR, '平台字段.json')
 KEYS = ('cover', 'coverWidth', 'coverHeight', 'background', 'backgroundWidth', 'backgroundHeight')
+CONTENT = ('prompt', 'assistantRegexReplace', 'injectStyles', 'introPage', 'options')   # 内容那一头，配置里就算有也不写
 
 
 def main():
-    if not os.path.exists(CONF):
-        print('没有 平台封面.json，封面照底本')
+    plat, conf = {}, {}
+    if os.path.exists(PLAT):
+        plat = {k: v for k, v in json.load(open(PLAT, encoding='utf-8')).items() if not k.startswith('_') and k not in CONTENT}
+    if os.path.exists(CONF):
+        conf = {k: v for k, v in json.load(open(CONF, encoding='utf-8')).items() if k in KEYS and v not in ('', None)}
+    if not plat and not conf:
+        print('没有 平台字段.json 和 平台封面.json，平台那一头照底本')
         return
-    conf = {k: v for k, v in json.load(open(CONF, encoding='utf-8')).items() if k in KEYS and v not in ('', None)}
+    want = dict(plat)
+    want.update(conf)
     for p in sys.argv[1:]:
         card = json.load(open(p, encoding='utf-8'))
-        ch = {k: v for k, v in conf.items() if card.get(k) != v}
+        ch = {k: v for k, v in want.items() if k not in card or card.get(k) != v}
         if not ch:
             continue
         card.update(ch)
         json.dump(card, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        print('封面', os.path.basename(p), ch)
+        show = {k: (v if not isinstance(v, (str, list, dict)) or len(str(v)) < 40 else str(v)[:36] + '…') for k, v in ch.items() if k in ('title', 'cover', 'background', 'id')}
+        print('平台字段', os.path.basename(p), '改了 %d 个' % len(ch), show)
 
 
 if __name__ == '__main__':
