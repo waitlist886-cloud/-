@@ -28,9 +28,14 @@ def check(old, new):
     q = lambda t: sorted(set(re.findall(r'「[^」]+」', t)))
     if q(old) != q(new):
         bad.append('「」条目名对不上：%s / %s' % (q(old), q(new)))
-    for p in ('——', '；', '！', '…'):
+    # 11-28 起引号里的台词放开 ！ 和 ……（写作口径「卡面」），这两样只查引号外头；—— 和 ； 照旧哪里都不许
+    bare = re.sub(r'“[^”\n]*”', '', new)
+    for p in ('——', '；'):
         if p in new:
             bad.append('有 ' + p)
+    for p in ('！', '…'):
+        if p in bare:
+            bad.append('引号外头有 ' + p)
     return bad
 
 
