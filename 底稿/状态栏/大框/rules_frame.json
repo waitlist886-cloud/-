@@ -456,6 +456,38 @@
   "applyMode": "front-end"
  },
  {
+  "name": "稳·次序·家业并行",
+  "regex": "/(§家业｜[^\\n]*)\\n{1,3}(?=§家业｜)/g",
+  "replaceString": "$1Ⓖ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "稳·次序·家业挪后",
+  "regex": "/^([\\s\\S]*?\\n|)(§家业｜[^\\n]*)\\n(|[\\s\\S]*?\\n)(?=§(?:角色|宠|见闻|MOD|记忆|预载)｜[\\s\\S]*ⓩ)/",
+  "replaceString": "$1$3$2\n",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "稳·次序·家业挪前",
+  "regex": "/^([\\s\\S]*?\\n)(§(?:角色|宠|见闻|MOD|记忆)｜[\\s\\S]*?\\n)(§家业｜[^\\n]*)(?=\\n|$)(?=[\\s\\S]*ⓩ)/",
+  "replaceString": "$1$3\n$2",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "稳·次序·家业拆行",
+  "regex": "/Ⓖ/g",
+  "replaceString": "\n",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "记录行的尖括号",
   "regex": "/^(§[^\\n<]{0,400})<(?=[\\s\\S]*ⓩ)/gm",
   "replaceString": "$1＜",

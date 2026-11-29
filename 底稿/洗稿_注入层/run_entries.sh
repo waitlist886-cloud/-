@@ -7,7 +7,7 @@ N="${2:-3}"
 D=底稿/洗稿_注入层
 OUT="$D/交稿"
 LOG="$D/_日志"
-MODEL="${GEMINI_MODEL:-gemini-4-argon-medium}"
+MODEL="${GEMINI_MODEL:-gemini-4-carbon-medium}"
 CODEX="$(ls -t "$LOCALAPPDATA"/OpenAI/Codex/bin/*/codex.exe 2>/dev/null | head -1)"
 mkdir -p "$OUT" "$LOG"
 

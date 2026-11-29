@@ -253,7 +253,7 @@ CSS = r'''
 @R@ :is(.t-estate,.p-estate){--ic:@TABIC@}
 @L@:has(.t-estate input:checked) .p-estate{display:block}
 @L@:has(.t-estate input:checked) .sz-prose{display:none}
-@R@:has(.t-estate input:checked) .sz-page.sz-prose{display:block!important;opacity:.14;pointer-events:none;user-select:none}
+@R@:has(.t-estate input:checked) .sz-page.sz-prose{display:block!important;opacity:.14;visibility:hidden;pointer-events:none;user-select:none}
 @L@:has(.sz-es) .p-es0{display:none!important}
 @R@:not(:has(.sz-es)) .t-estate{opacity:.42}
 @R@ .es-none{margin:26px auto 30px!important;max-width:30em;padding:22px 20px;text-align:center;font-family:var(--fm-serif);font-size:14.5px;line-height:1.9;color:var(--fm-ink2);border-block:1px solid var(--fm-line);background:radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--fm-acc) 9%, transparent), transparent)}

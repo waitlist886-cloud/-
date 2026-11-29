@@ -65,7 +65,7 @@ CSS_ADD = '\n'.join([
     '@R@ .sz-tabs::before,@R@ .sz-tabs::after{content:none!important;animation:none!important}',
     '@R@ .t-war{animation:none!important}',
     # 点了页签：手札淡下去垫在底下（还占着高，页签不动），那一页贴着页签从右边滑进来；那一页比正文长就往下撑开
-    '@R@:has(:is(' + PAGES + ') input:checked) .sz-page.sz-prose{display:block!important;opacity:.14;pointer-events:none;user-select:none}',
+    '@R@:has(:is(' + PAGES + ') input:checked) .sz-page.sz-prose{display:block!important;opacity:.14;visibility:hidden;pointer-events:none;user-select:none}',
     '@R@ .sz-page.sz-prose{transition:opacity .22s ease}',
     '@R@ .sz-pane{min-height:0!important}',
     '@R@ .sz-page.sz-pane{align-self:end;position:relative;z-index:2;margin:0 -4px!important;padding:12px 14px 14px!important;border:1px solid color-mix(in srgb, var(--fm-edge2) 80%, transparent);border-radius:14px;'

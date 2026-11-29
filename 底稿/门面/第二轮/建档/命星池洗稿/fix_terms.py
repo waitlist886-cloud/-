@@ -97,7 +97,7 @@ def cmd_run(who):
     rel = lambda x: os.path.relpath(x, ROOT).replace(os.sep, '/')
     if who == 'gemini':
         msg = '读 %s 这一个文件，说明和要改的星都在里面。照说明把每颗星的牌面改好，成稿写到 %s。不许运行任何终端命令，只读这一个文件，只写这一个文件。' % (rel(p), rel(out))
-        subprocess.run(['agy', '--model', os.environ.get('GEMINI_MODEL', 'gemini-4-argon-medium'), '--mode', 'accept-edits', '--print-timeout', '25m', '-p', msg], cwd=ROOT, shell=True)
+        subprocess.run(['agy', '--model', os.environ.get('GEMINI_MODEL', 'gemini-4-carbon-medium'), '--mode', 'accept-edits', '--print-timeout', '25m', '-p', msg], cwd=ROOT, shell=True)
     else:
         import glob
         cx = sorted(glob.glob(os.path.join(os.environ['LOCALAPPDATA'], 'OpenAI', 'Codex', 'bin', '*', 'codex.exe')), key=os.path.getmtime)[-1]

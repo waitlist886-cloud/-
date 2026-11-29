@@ -59,7 +59,9 @@ SPECIAL = {'## 防抢话开关': {'scanDepth': 2, 'add': ['/防抢话[ ：:]{0,2
            # 城区分层只认「· 阿卡迪亚·」和问话，场景演出只认设施词），开场写成了栅口收费吵架。钮上那一句也叫醒这三条
            '# 城区分层｜迷宫都市·阿卡迪亚（玩家待得最久的地方）': {'scanDepth': 2, 'add': ['开局时段：阿卡迪亚']},
            '## 场景演出·阿卡迪亚迷宫都市与冒险者公会': {'scanDepth': 1, 'add': ['开局时段：阿卡迪亚']},
-           '# 冒险者生态·迷宫纪1001年｜下面有什么，和谁下去过': {'scanDepth': 2, 'add': ['开局时段：阿卡迪亚']}}
+           # 11-29q 这一条在底卡里只扫玩家（v12 那一头），到了四纪大框挂上纪元的门以后才连 AI 一起扫，深度跟着范围走：'auto' 是带 AI 的 2、只扫玩家的 1。
+           # 原来写死 2，11-29p 没重跑 v12 没露，11-29q 重跑 v12 在下面那一句核对上停了
+           '# 冒险者生态·迷宫纪1001年｜下面有什么，和谁下去过': {'scanDepth': 'auto', 'add': ['开局时段：阿卡迪亚']}}
 
 
 def head_of(e):
@@ -72,6 +74,8 @@ def apply(lorebook, nb=None):
     rep = {'名（': NP.fix_rili(lb), '深度0改1': [], '深度1改2': [], '守住的词': [], '防抢话开关': []}
     for i, e in enumerate(lb):
         sp = SPECIAL.get(head_of(e))
+        if sp and sp['scanDepth'] == 'auto':
+            sp = dict(sp, scanDepth=2 if 'assistant' in e['triggerRange'] else 1)
         if sp:
             if sp.get('range') and sp['range'] not in e['triggerRange']:
                 e['triggerRange'] = list(e['triggerRange']) + [sp['range']]

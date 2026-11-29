@@ -49,7 +49,9 @@ lb = copy.deepcopy(vl)
 n_trig = 0
 for i in range(NB):
     if pl[i]['triggerWords'] != sl[i]['triggerWords']:
-        assert vl[i]['triggerWords'] == sl[i]['triggerWords'], ('v12 也改了这一条的触发', i)
+        # 11-29q：base_triggers.SPECIAL 里带 add 的条目，v12 那一头已经把那几个词添上了（下面第 148 行这里还会再添一回），这种多出来的词不算 v12 改了触发
+        _sp_add = __import__('base_triggers').SPECIAL.get(vl[i]['content'].split('\n', 1)[0].strip(), {}).get('add', [])
+        assert [w for w in vl[i]['triggerWords'] if w not in _sp_add] == sl[i]['triggerWords'], ('v12 也改了这一条的触发', i)
         lb[i]['triggerWords'] = copy.deepcopy(pl[i]['triggerWords'])
         n_trig += 1
     # 别的设置发布卡没动过，照 v12（四纪的黑名单在这里）

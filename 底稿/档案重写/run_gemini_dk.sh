@@ -11,7 +11,7 @@ LIST="$1"
 N="${2:-3}"
 OUT=底稿/档案重写/交稿_Gemini
 LOG="$OUT/_日志"
-MODEL="${GEMINI_MODEL:-gemini-4-argon-medium}"
+MODEL="${GEMINI_MODEL:-gemini-4-carbon-medium}"
 CODEX="$(ls -t "$LOCALAPPDATA"/OpenAI/Codex/bin/*/codex.exe 2>/dev/null | head -1)"
 mkdir -p "$LOG" "$OUT/输入"
 

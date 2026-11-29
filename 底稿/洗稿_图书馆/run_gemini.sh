@@ -9,7 +9,7 @@ set -u
 LIST="$1"
 N="${2:-3}"
 LOG="${3:-底稿/洗稿_图书馆/重写_Gemini/_日志}"
-MODEL="${GEMINI_MODEL:-gemini-4-argon-high}"
+MODEL="${GEMINI_MODEL:-gemini-4-carbon-high}"
 OUT=底稿/洗稿_图书馆/重写_Gemini
 SRC=底稿/门面/第二轮/大图书馆/书稿
 mkdir -p "$LOG" "$OUT"

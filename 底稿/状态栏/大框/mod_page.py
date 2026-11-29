@@ -62,7 +62,7 @@ CSS = '\n'.join([
     '@R@ :is(.t-mod,.p-mod){--ic:' + ICON + '}',
     '@L@:has(.t-mod input:checked) .p-mod{display:block}',
     '@L@:has(.t-mod input:checked) .sz-prose{display:none}',
-    '@R@:has(.t-mod input:checked) .sz-page.sz-prose{display:block!important;opacity:.14;pointer-events:none;user-select:none}',
+    '@R@:has(.t-mod input:checked) .sz-page.sz-prose{display:block!important;opacity:.14;visibility:hidden;pointer-events:none;user-select:none}',
     '@L@:not(:has(.p-mod)) .t-mod{display:none!important}',
     '@R@ .p-mod .sz-pane-body{display:grid;gap:16px;align-items:start}',
     '@R@ .p-mod .sz-mods{margin:0;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}',

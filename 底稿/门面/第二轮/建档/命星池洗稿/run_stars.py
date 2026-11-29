@@ -6,7 +6,7 @@
 #   python -I -X utf8 …/run_stars.py apply                                                  核过的批写回 stars.json（旧的 desc 留在 交稿/_原稿.json）
 # 模型都不自己读写文件：说明和这一批的星拼成一份提示喂进去，它把 JSON 数组当回复吐出来。
 #   gpt：本机 Codex，`codex exec --sandbox read-only -o 末条`，提示走标准输入。
-#   gemini：本机 agy，`agy --model gemini-4-argon-medium --mode plan -p "读文件 X……只输出"`（提示先写成文件）。
+#   gemini：本机 agy，`agy --model gemini-4-carbon-medium --mode plan -p "读文件 X……只输出"`（提示先写成文件）。
 import glob
 import json
 import os
@@ -89,7 +89,7 @@ def one(who, bid):
         text = open(last, encoding='utf-8').read() if os.path.exists(last) else ''
     else:
         rel = os.path.relpath(pf, ROOT).replace(os.sep, '/')
-        r = subprocess.run(['agy', '--model', os.environ.get('GEMINI_MODEL', 'gemini-4-argon-medium'), '--mode', 'plan', '--print-timeout', '20m', '-p',
+        r = subprocess.run(['agy', '--model', os.environ.get('GEMINI_MODEL', 'gemini-4-carbon-medium'), '--mode', 'plan', '--print-timeout', '20m', '-p',
                             '读文件 %s ，照里面的派活说明把那一批命星洗了。不许运行任何终端命令，不许改任何文件。回复里只输出那个 JSON 数组，不要别的话。' % rel],
                            cwd=ROOT, capture_output=True, shell=(os.name == 'nt'))
         text = r.stdout.decode('utf-8', 'replace')
