@@ -4635,3 +4635,11 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
   .rili-markdown-renderer:has(.sz-hud) .dz-r::after{content:none}
   .rili-markdown-renderer:has(.sz-hud) .dz:is([data-v="1"],[data-v="01"]) .dz-f::after{opacity:1}
 }
+
+/* ---------- 固定栏高（11-28）：每一页的身子封顶一屏，超出来的在页里滚 ---------- */
+.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(260px, calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px));overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--fm-edge2) 75%, transparent) transparent;margin-right:-8px;padding-right:8px;padding-bottom:18px;-webkit-mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%);mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%)}
+.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar{width:6px}
+.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar-thumb{border-radius:3px;background:color-mix(in srgb, var(--fm-edge2) 75%, transparent)}
+.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar-track{background:transparent}
+.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-gridit .sz-tip,.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-abs .sz-tip,.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-npc-b>.sz-por{top:4px}
+@media (max-width:639px){.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(240px, calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px));margin-right:-4px;padding-right:4px}}

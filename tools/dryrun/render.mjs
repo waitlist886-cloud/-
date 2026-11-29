@@ -1,6 +1,6 @@
 // 本地干跑·渲染：把一条回复套上卡里的显示正则和样式，在日里聊天页的复刻版面里截图，一页签一张，并把每一页看得见的字抄出来查残留。
 // 版面、作用域、无头出图的做法照 tools/rili_bench/static_bench.mjs（那一支吃的是样式文件和规则文件，这一支直接吃卡）。
-// 用法：node tools/dryrun/render.mjs <回复.txt[,更早的回复.txt…]> <输出目录> [card=卡.json] [md=1 粗过一遍 markdown，看功能轮的代码块；md=某.mjs 照它过 markdown] [theme=light 浅色主题] [pages=1 最新一条一屏一张] [w=1920] [h=1080] [mobile=1] [tabs=panel,deed,…] [css=本地样式.css] [chrome=路径] [wait=毫秒]
+// 用法：node tools/dryrun/render.mjs <回复.txt[,更早的回复.txt…]> <输出目录> [card=卡.json] [md=1 粗过一遍 markdown，看功能轮的代码块；md=某.mjs 照它过 markdown] [theme=light 浅色主题] [panescroll=像素 页里往下滚这么多再截一张] [pages=1 最新一条一屏一张] [w=1920] [h=1080] [mobile=1] [tabs=panel,deed,…] [css=本地样式.css] [chrome=路径] [wait=毫秒]
 //   回复写几条用逗号隔开，末一条是最新的（页签只挂在最新一条上）。
 //   出：<输出目录>/00_正文.png、00_正文_末尾.png、NN_<页签>.png、展开.html（过完正则的结果）、页面.html、检查.txt（各页的字、残留的 § 和竖线、没取到的图）。
 //   mobile=1 另按 390×844 截 m_ 开头的几张（浮栏在手机上是正文顶上一横排）。
@@ -223,6 +223,10 @@ async function pass(w, h, mobile, pre) {
     if (!r) { if (!mobile) report.push(`\n━━ 页 ${k}：点不到页签`); continue; }
     const tag = String(n++).padStart(2, '0');
     await shot(`${pre}${tag}_${k}.png`);
+    if (opt.panescroll) {
+      const sc = await evalJs(`(()=>{const last=[...document.querySelectorAll('.rili-markdown-renderer')].pop();const b=[...last.querySelectorAll('.sz-pane>.sz-pane-body')].find((x)=>x.offsetParent);if(!b||b.scrollHeight<=b.clientHeight+4)return 0;b.scrollTop=${Number(opt.panescroll)};return b.scrollTop})()`);
+      if (sc) { await sleep(300); await shot(`${pre}${tag}_${k}_页里滚.png`); await evalJs(`(()=>{const last=[...document.querySelectorAll('.rili-markdown-renderer')].pop();const b=[...last.querySelectorAll('.sz-pane>.sz-pane-body')].find((x)=>x.offsetParent);if(b)b.scrollTop=0;return 1})()`); }
+    }
     if (!mobile && r.h > h - 150) { await evalJs(`(()=>{const c=document.getElementById('conversation');c.scrollTop+=${h - 260};return 1})()`); await sleep(250); await shot(`${pre}${tag}_${k}_下一屏.png`); }
     if (!mobile) report.push(`\n━━ 页 ${k}（高 ${r.h}px）看得见的字：\n` + (r.text || '（空）').replace(/\n{2,}/g, '\n').trim());
   }
@@ -233,7 +237,7 @@ const chk = await evalJs(`(()=>{const last=[...document.querySelectorAll('.rili-
 const lines=all.split('\\n');const sect=lines.filter((l)=>l.includes('§')).slice(0,40);const bars=lines.filter((l)=>/[｜|]/.test(l)).slice(0,40);
 const imgs=[...last.querySelectorAll('*')].map((el)=>getComputedStyle(el).backgroundImage).filter((b)=>b&&b!=='none'&&b.includes('url(')).map((b)=>b.replace(/^.*?url\\("?/,'').replace(/"?\\).*$/,'')).filter((u)=>!u.startsWith('data:'));
 const q=(s)=>last.querySelectorAll(s).length;
-return {sect,bars,nimg:new Set(imgs).size,cnt:{'对话 sz-say':q('.sz-say'),'浮栏的人 sz-pfc':q('.sz-pfc'),'技 sz-waza':q('.sz-waza'),'起手 sz-rite':q('.sz-rite'),'角色卡 sz-npc':q('.sz-npc'),'背包格 sz-cell':q('.sz-cell'),'分支':q('[data-action="set-textinput"]'),'代码块 pre':q('pre')},pre:[...last.querySelectorAll('pre')].map((p)=>{const s=getComputedStyle(p);return {lines:p.innerText.split('\\n').length,head:p.innerText.slice(0,80).split('\\n').join(' / '),ws:s.whiteSpace,font:s.fontFamily.slice(0,40),bg:s.backgroundColor,display:s.display}}),prose:(prose.innerText||'').slice(0,6000)}})()`);
+return {sect,bars,nimg:new Set(imgs).size,cnt:{'对话 sz-say':q('.sz-say'),'浮栏的人 sz-pfc':q('.sz-pfc'),'技 sz-waza':q('.sz-waza'),'起手 sz-rite':q('.sz-rite'),'角色卡 sz-npc':q('.sz-npc'),'背包格 sz-cell':q('.sz-cell'),'分支':q('[data-action="set-textinput"],[data-action="append-textinput"]'),'代码块 pre':q('pre')},pre:[...last.querySelectorAll('pre')].map((p)=>{const s=getComputedStyle(p);return {lines:p.innerText.split('\\n').length,head:p.innerText.slice(0,80).split('\\n').join(' / '),ws:s.whiteSpace,font:s.fontFamily.slice(0,40),bg:s.backgroundColor,display:s.display}}),prose:(prose.innerText||'').slice(0,6000)}})()`);
 const proseTxt = chk?.prose || '';
 report.unshift(`渲染：${fxList}\n视口 ${W}×${H}\n` + notes.join('\n'));
 report.push('\n━━ 残留的 §（看得见的字里，至多四十行）：' + (chk.sect.length ? '\n' + chk.sect.map((l) => '  ' + l.slice(0, 160)).join('\n') : ' 无'));

@@ -400,9 +400,13 @@ OPENERS = [('开局·月银纪', '纪元：月银纪1690年｜开局时段：万
            ('开局·山铜纪', '纪元：山铜纪2年｜开局时段：雨城清查'), ('开局·迷宫纪前传', '纪元：迷宫纪2年｜开局时段：寻人')]
 
 
+# 11-28 夜用户要的快捷指令「核心结算」（通用条目/功能_核心结算.md）。结算只搬核心，长期要先【核心记忆归纳】才成核心，原来那条命令没有钮，一并添上
+MEMORY_CMDS = [('核心归纳', '【核心记忆归纳】'), ('核心结算', '【结算核心记忆】')]
+
+
 def options(o):
     items = [dict(x) for x in o['items']]
-    for label, value in OPENERS:
+    for label, value in MEMORY_CMDS + OPENERS:
         items.append({'order': len(items), 'label': label, 'type': 'SET-INPUT', 'value': value})
     return {'items': items}
 
