@@ -211,6 +211,22 @@ def css():
       + P + '.sz-pfi i{width:11px;height:11px;border-radius:3px}' + P + '.sz-pfi i.a{width:12px;height:12px}'
       + P + '.sz-pfi i::after{inset:1.5px}'
       + P + '.sz-pfc:is(:hover,:has(>input:checked)) .sz-pfk{left:0;right:0;top:calc(100% + 6px);width:auto}'
+      # 11-29：玩家截图里七位同行折成三排（336×136），跟着滚的时候压在正文上。窄屏改成一行：头像底下叠三条，
+      #   一位 30px 宽，八位并排 305×61，再多横着划；整排垫一块实底，正文不从缝里透出来；往下挪到楣底下（原来头一排有一半钻在楣后头）。
+      #   增益减益的小标收进点开的小卡，头像角上只留动作那一枚。
+      #   入场动画要关：它收尾留着 transform，小卡的定位就认 .sz-pf-in，横向滚动一开小卡整张被裁（pf_probe.mjs 量出来看得见 0%）。
+      + P + '.sz-pf{top:82px;margin:0 0 8px}'
+      + P + '.sz-pf-in{flex-wrap:nowrap;justify-content:flex-start;gap:7px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 auto;padding:4px 8px;border-radius:16px;'
+            'overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;animation:none!important;transform:none!important;'
+            'background:color-mix(in srgb, var(--fm-matc, #15153a) 97%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 38%, transparent), 0 6px 14px rgb(0 0 0 / .5)}'
+      + P + '.sz-pf-in::-webkit-scrollbar{display:none}'
+      + P + '.sz-pfc{flex:none;grid-template-columns:30px;grid-template-rows:30px auto;justify-items:center;column-gap:0;row-gap:3px;padding:0;border-radius:0;background:none;box-shadow:none}'
+      + P + '.sz-pfa{grid-area:1 / 1;width:30px;height:30px}'
+      + P + '.sz-pfb{grid-area:2 / 1;width:30px}'
+      + P + '.sz-pfc:has(>.sz-pfb[data-hp=""])>.sz-pfn{grid-area:2 / 1;max-width:30px;font-size:9.5px!important;letter-spacing:0;text-overflow:clip}'
+      + P + '.sz-pfi{grid-area:1 / 1;align-self:end;justify-self:end;margin:0 -4px -2px 0;max-width:12px;z-index:1}'
+      + P + '.sz-pfi i:not(.a){display:none}'
+      + P + '.sz-pfc:has(>input:checked) .sz-pfa{box-shadow:0 0 0 2px var(--fm-acc), 0 0 10px var(--fm-acc)}'
       + '}')
     w('@media (prefers-reduced-motion:reduce){' + P + '.sz-pf-in,' + P + '.sz-pfi i,' + P + '.sz-pfi i::after{animation:none!important}}')
     return '\n'.join(o) + '\n'

@@ -26,7 +26,9 @@ one() {
   if [ -s "$OUT/$name.md" ]; then echo "写完（Gemini）：$name $(date +%H:%M)"; return; fi
   if [ -n "$CODEX" ]; then
     echo "Gemini 没写出来，转 GPT：$name $(date +%H:%M)"
-    printf '%s\n（你可以读写这个仓库里的文件，洗好的那一份自己写到上面说的路径。不要运行 git，不要改别的文件。）\n' "$P" | "$CODEX" exec --skip-git-repo-check --sandbox workspace-write -C . -c 'model_reasoning_effort="medium"' -o "$LOG/$name.gpt.last.txt" - > "$LOG/$name.gpt.log" 2>&1
+    # Codex 读文件只有终端这一条路：照搬“不许运行任何终端命令”它一个字都读不到（11-29 头一回十七份全白跑），所以这一头要把那一条明着解开
+    local PG="照 底稿/档案重写/派活说明_Gemini_台词_11-29.md 干活，先把它读完。你这一份的名字是 $name：输入稿 $OUT/输入/$name.md，洗好的写到 $OUT/$name.md。$hint"
+    printf '%s\n（说明里“不运行任何终端命令”那一条是写给另一个工具的，对你不作数：你照常用终端命令读文件、用补丁或终端把洗好的那一份写到上面说的路径，文件用 UTF-8。不要运行 git，不要改别的文件，不要跑仓库里的脚本。）\n' "$PG" |"$CODEX" exec --skip-git-repo-check --sandbox workspace-write -C . -c 'model_reasoning_effort="medium"' -o "$LOG/$name.gpt.last.txt" - > "$LOG/$name.gpt.log" 2>&1
     if [ -s "$OUT/$name.md" ]; then echo "写完（GPT）：$name $(date +%H:%M)"; echo "$name" >> "$LOG/_GPT写的.txt"; return; fi
   fi
   echo "没写成：$name $(date +%H:%M)"
