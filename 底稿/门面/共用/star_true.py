@@ -41,12 +41,23 @@ def walk(o):
             yield from walk(v)
 
 
+# 11-29：卡里凡世至强的星条洗过稿以后，“头一点／那时候叫／当时只叫”换成了十几种说法（最开始是、第一次显出来是、
+# 先显出来的是、早先是、起头是、第一点是、最初是、起初是、最早显露出来的……、当时称为、管它叫……），原来那三个词切不掉，
+# tx 长了一倍、带进了“判定获得优势，MIND／DEX +100%”这类机制字。这里把讲“头一回露出来、那时候叫什么”的说法收成一张表（FIRST），
+# 另加一道保底（MECH）：切到讲判定、加成、按几个位阶算的那一句为止，机制字不进门面。
+FIRST = re.compile(r'头一点|第一点|那时候叫|当时只?叫|当时称为|称之为|最开始|最初|起初|起头是|早先|最早|最先|先显出来|'
+                   r'第一次(?:显|露|看)|头一回(?:显|露)|只见过|管(?:它|这|这一点|这双)?叫|叫它|面板上显示的名字|年觉醒时')
+MECH = re.compile(r'判定|[+＋]\s*\d|\d\s*[%％]|位阶(?:算|计算)|优势')
+
+
 def gist(desc):
-    """卡里那颗星的头一段，拿掉“头一点是……那时候叫……”那一截。"""
+    """卡里那颗星的头一段，拿掉“头一点是……那时候叫……”那一截（说法见 FIRST），讲机制的句子起往后都不要（MECH）。"""
     out = []
     for sent in [s for s in desc.split('。') if s.strip()]:
+        if MECH.search(sent):
+            break
         parts = sent.split('，')
-        cut = next((i for i, p in enumerate(parts) if '头一点' in p or '那时候叫' in p or '当时只叫' in p), None)
+        cut = next((i for i, p in enumerate(parts) if FIRST.search(p)), None)
         if cut is not None:
             if cut:
                 out.append('，'.join(parts[:cut]))
