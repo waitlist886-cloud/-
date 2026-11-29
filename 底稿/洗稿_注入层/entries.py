@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+# 注入层洗稿（11-29，用户：“一些会注入给ai的条目也可以洗一下，比如像是场景，剧情，一些基本的描写相关条目，战斗规则之类的。
+# ai每轮都会收到的那些条目也会导致模型的输出文风偏移”）。洗的是各纪分段源稿、补卷里「## 标题 … > 条目设置」这样的条目。
+# 底卡洗稿层（底卡洗稿/批次_*.md 里 #号 的那些）不走这一支，走 底稿/档案重写/tools/extract_dk.py、splice_dk.py 那一套。
+#   python -I -X utf8 底稿/洗稿_注入层/entries.py cut <单子.tsv>          照单子切活：输入/<活名>.md
+#   python -I -X utf8 底稿/洗稿_注入层/entries.py pack <活名>            拼包（说明、输入稿）到 包/<活名>.md
+#   python -I -X utf8 底稿/洗稿_注入层/entries.py recv [--apply] [活名 …]  收稿：一条一条核，核过的换回源稿，对照写 收稿/<活名>.md
+# 单子一行：活名<TAB>源稿（相对仓库根）<TAB>条目标题用｜隔开（空着就是这个文件里所有带条目设置的条目；标题只写“## ”后头那一截的开头几个字也行）。
+# 换回的规矩：标题行、【调用】行、条目设置行一律用源稿的；正文整块换，行数要跟原来一样（一行对一行，好对照）。
+# 一条核不过就整条留原样。
+import json
+import os
+import re
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
+IN, OUT, PACK, RECV = (os.path.join(HERE, d) for d in ('输入', '交稿', '包', '收稿'))
+DONE = os.path.join(HERE, '已换.json')
+JOBS = os.path.join(HERE, '活.json')
+NL = '\n'
+BAD_ANY = ['——', '—', '；']
+BAD_BARE = ['！', '…']
+SLANG = ['头一回', '头一个', '头一件', '头一条', '后头', '前头', '里头', '外头', '上头', '底下那', '咱们', '好家伙', '俺', '啥', '压根', '大伙儿',
+         '照旧', '作数', '认了', '记下了', '就够了', '立住了']
+CARD = os.path.join(ROOT, 'out', '发布卡_四纪大框', '奥尔德兰_四纪大框.json')
+
+
+def split_entries(t):
+    pos = [m.start() for m in re.finditer(r'(?m)^(?:## |=== )', t)]
+    return [(s, pos[i + 1] if i + 1 < len(pos) else len(t)) for i, s in enumerate(pos)]
+
+
+def title(e):
+    return e.split(NL, 1)[0].strip()
+
+
+def key(e):
+    """标题去掉行头的记号，两种格式（## 和 ===）对得上"""
+    return re.sub(r'^(?:## |=== )', '', title(e))
+
+
+def body_span(e):
+    """正文：标题行（和紧跟着的【调用】行）以后，到条目设置以前。
+    月银纪三批旧稿是另一种格式：=== 标题、几行设置、--- 、正文一直到下一条，没有条目设置那一行。"""
+    if e.startswith('=== '):
+        m = re.match(r'=== [^\n]*\n(?:(?!---)[^\n]*\n)*---[ \t]*\n(?:\s*\n)*(?:【调用】[^\n]*\n)?', e)
+        return (m.end(), len(e)) if m else (0, None)
+    m = re.match(r'## [^\n]*\n(?:\s*\n)*(?:【调用】[^\n]*\n)?', e)
+    s = m.end()
+    n = re.search(r'^> 条目设置', e[s:], re.M)
+    return s, (s + n.start()) if n else None
+
+
+def new_body(e):
+    """交稿里一条的正文：去掉标题行、照抄回来的设置行和【调用】行、条目设置行"""
+    b = e.split(NL, 1)[1] if NL in e else ''
+    if re.match(r'\s*(?:文件夹|触发)[：:]', b):
+        m = re.search(r'^---[ \t]*\n', b, re.M)
+        if m:
+            b = b[m.end():]
+    b = re.sub(r'\A(?:\s*\n)*【调用】[^\n]*\n', '', b)
+    n = re.search(r'^> 条目设置', b, re.M)
+    return b[:n.start()] if n else b
+
+
+def load_jobs():
+    return json.load(open(JOBS, encoding='utf-8')) if os.path.exists(JOBS) else {}
+
+
+def pick(t, want):
+    es = [(s, e, t[s:e]) for s, e in split_entries(t)]
+    es = [x for x in es if body_span(x[2])[1] is not None]      # 没有条目设置的（设计备注）不洗
+    if not want:
+        return es
+    got = []
+    for w in want:
+        k = [x for x in es if key(x[2]).startswith(w)]
+        assert len(k) == 1, (w, len(k))
+        got.append(k[0])
+    return got
+
+
+def cmd_cut(listfile):
+    os.makedirs(IN, exist_ok=True)
+    jobs = load_jobs()
+    for line in open(listfile, encoding='utf-8').read().splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        p = line.split('\t') + ['', '']
+        name, src, want = p[0], p[1], [x for x in p[2].split('｜') if x]
+        t = open(os.path.join(ROOT, src), encoding='utf-8').read().replace('\r\n', NL)
+        es = pick(t, want)
+        if not want:
+            es = [x for x in es if '示范' not in title(x[2])]     # 示范条是文风的样子，另起一份说明重写，不走洗规矩这一路
+        # 没点名的一条一份活（常驻、纪元钟一条就上万字，放一起太长）；点了名的几条放一份
+        groups = [(name, es)] if want else [('%s_%d' % (name, i + 1), [x]) for i, x in enumerate(es)]
+        for jn, g in groups:
+            open(os.path.join(IN, jn + '.md'), 'w', encoding='utf-8', newline=NL).write(NL.join(x[2].rstrip() + NL for x in g))
+            jobs[jn] = {'src': src, 'titles': [key(x[2]) for x in g]}
+            print(jn, len(g), '条', sum(han(x[2]) for x in g), '字', '｜'.join(key(x[2])[:16] for x in g))
+    json.dump(jobs, open(JOBS, 'w', encoding='utf-8', newline=NL), ensure_ascii=False, indent=1)
+
+
+def cmd_pack(name):
+    os.makedirs(PACK, exist_ok=True)
+    demo = name.startswith('示范')          # 示范条是重写，另一份说明，带上主提示词里现行的写法
+    brief = open(os.path.join(HERE, '派活说明_示范.md' if demo else '派活说明_注入层.md'), encoding='utf-8').read()
+    if demo:
+        p07 = open(os.path.join(ROOT, '底稿/状态栏/大框/主提示词/07_正文怎么写.md'), encoding='utf-8').read().replace('\r\n', NL)
+        a, b, c, d = p07.index('## 旁白怎么写'), p07.index('## 设定怎么用'), p07.index('## 示范'), len(p07)
+        brief += '\n\n=================== 主提示词里现行的写法（节选） ===================\n' + p07[a:b] + p07[c:d]
+    txt = '\n=================== 派活说明 ===================\n%s\n\n=================== 输入稿（活名：%s） ===================\n%s\n' % (
+        brief, name, open(os.path.join(IN, name + '.md'), encoding='utf-8').read())
+    open(os.path.join(PACK, name + '.md'), 'w', encoding='utf-8', newline=NL).write(txt)
+    print(len(txt))
+
+
+# ---------------- 核 ----------------
+def han(s):
+    return len(re.findall(r'[一-鿿]', s))
+
+
+def nums(s):
+    return sorted(re.findall(r'\d+', s))
+
+
+def spans(s):
+    """【】「」《》和反引号里的东西"""
+    return sorted(re.findall(r'【[^】\n]+】|「[^」\n]+」|《[^》\n]+》|`[^`\n]+`', s))
+
+
+def bare(s):
+    return re.sub(r'“[^”\n]*”', '', s)
+
+
+_LEX = None
+
+
+def lex():
+    """卡里条目标题上的专名（竖线、冒号、间隔号隔出来的两到八个字），拿来核专名有没有丢、有没有添"""
+    global _LEX
+    if _LEX is None:
+        s = set()
+        try:
+            want = ('人物', '旅伴', '地点', '城邦', '势力', '传奇', '至强', '神谱', '魔兽', '魔物', '国家', '城区', '遗迹', '迷宫')
+            for e in json.load(open(CARD, encoding='utf-8'))['prompt']['lorebook']:
+                if not any(w in (e.get('folder') or '') for w in want):
+                    continue
+                first = (e.get('content') or '').split('\n', 1)[0]
+                for x in re.split(r'[^一-鿿]+', first):
+                    # 只要像名字的：两到六个字，不带虚字和年月方位这类字
+                    if 2 <= len(x) <= 6 and not re.search(r'[的这那一年以后前在是与和里上下中时段期纪局条节幕章页人城国家族]', x):
+                        s.add(x)
+        except Exception as ex:      # 没有打好的卡就不核专名
+            print('（专名表没建成：%s）' % ex)
+        _LEX = s
+    return _LEX
+
+
+def names(s):
+    toks = set()
+    for n in (2, 3, 4, 5, 6, 7, 8):
+        for i in range(len(s) - n + 1):
+            w = s[i:i + n]
+            if w in lex():
+                toks.add(w)
+    return toks
+
+
+def check(old, new):
+    bad = []
+    a, b = nums(old), list(nums(new))
+    miss = []
+    for v in a:
+        if v in b:
+            b.remove(v)
+        else:
+            miss.append(v)
+    if miss:
+        bad.append('少了数 ' + '、'.join(miss[:8]))
+    if b:
+        bad.append('多了数 ' + '、'.join(b[:8]))
+    if spans(old) != spans(new):
+        d = sorted(set(spans(old)) ^ set(spans(new)))
+        bad.append('【】「」《》反引号对不上 %s' % (d[:6] or '（次数不一样）'))
+    ol = [l for l in old.split(NL) if l.strip()]
+    nl = [l for l in new.split(NL) if l.strip()]
+    if len(ol) != len(nl):
+        bad.append('行数 %d→%d' % (len(ol), len(nl)))
+    else:
+        for x, y in zip(ol, nl):
+            if ('§' in x or '｜' in x and re.match(r'^[-\s]*[^，。]{0,12}[：｜]', x) and '§' in x) and x.strip() != y.strip():
+                bad.append('带 § 的行变了：' + x.strip()[:30])
+            hx = re.match(r'^(\s*(?:[-*]|\d+[.、])\s+|\*\*[^*]+\*\*|#+ )', x)
+            hy = re.match(r'^(\s*(?:[-*]|\d+[.、])\s+|\*\*[^*]+\*\*|#+ )', y)
+            if (hx.group(1) if hx else '') != (hy.group(1) if hy else ''):
+                bad.append('行头变了：' + x.strip()[:20])
+    lost, add = sorted(names(old) - names(new)), sorted(names(new) - names(old))
+    if lost:
+        bad.append('专名少了 ' + '、'.join(lost[:8]))
+    if add:
+        bad.append('专名多了 ' + '、'.join(add[:8]))
+    for p in BAD_ANY:
+        if p in new and p not in old:
+            bad.append('有 ' + p)
+    for p in BAD_BARE:
+        if p in bare(new) and p not in bare(old):
+            bad.append('引号外头有 ' + p)
+    for w in SLANG:
+        if new.count(w) > old.count(w):
+            bad.append('新添了“%s”' % w)
+    if han(new) > han(old) * 1.1 + 30:
+        bad.append('长了 %d→%d' % (han(old), han(new)))
+    if han(new) < han(old) * 0.82 - 20:
+        bad.append('短了 %d→%d' % (han(old), han(new)))
+    return bad
+
+
+def protected(t):
+    return [l for l in t.split(NL) if l.startswith(('## ', '=== ', '> 条目设置', '【调用】', '文件夹：', '触发：', '黑名单：', '优先级：'))]
+
+
+def cmd_recv(namesel, apply):
+    os.makedirs(RECV, exist_ok=True)
+    jobs = load_jobs()
+    done = json.load(open(DONE, encoding='utf-8')) if os.path.exists(DONE) else {}
+    if not namesel:
+        namesel = [n for n in jobs if os.path.exists(os.path.join(OUT, n + '.md')) and n not in done]
+    for name in namesel:
+        job = jobs[name]
+        f = os.path.join(OUT, name + '.md')
+        if not os.path.exists(f):
+            print(name, '没有交稿'); continue
+        new = open(f, encoding='utf-8').read().replace('\r\n', NL)
+        note = ''
+        m = re.search(r'^## 备注[^\n]*\n', new, re.M)
+        if m:
+            note, new = new[m.end():].strip(), new[:m.start()]
+        ne = {key(new[s:e]): new[s:e] for s, e in split_entries(new)}
+        p = os.path.join(ROOT, job['src'])
+        raw = open(p, encoding='utf-8', newline='').read()
+        crlf = '\r\n' in raw
+        t = raw.replace('\r\n', NL)
+        before = protected(t)
+        md = ['# %s（%s）' % (name, job['src']), '']
+        nok = nbad = 0
+        slang0 = slang1 = 0
+        for s, e in sorted(split_entries(t), key=lambda x: -x[0]):
+            ent = t[s:e]
+            ti = key(ent)
+            if ti not in job['titles']:
+                continue
+            if ti not in ne:
+                md += ['## ' + ti, '', '缺　交稿里没有这一条', '']
+                nbad += 1
+                continue
+            bs, be = body_span(ent)
+            old = ent[bs:be]
+            nb = new_body(ne[ti])
+            lead = old[:len(old) - len(old.lstrip(NL))]
+            tail = old[len(old.rstrip()):]
+            nb = lead + nb.strip(NL).rstrip() + tail
+            bad = check(old, nb)
+            slang0 += sum(old.count(w) for w in SLANG)
+            slang1 += sum((old if bad else nb).count(w) for w in SLANG)
+            md += ['## ' + ti, '', ('✗ ' + '；'.join(bad)) if bad else '✓', '']
+            ol, nl = [l for l in old.split(NL) if l.strip()], [l for l in nb.split(NL) if l.strip()]
+            if len(ol) == len(nl):
+                for x, y in zip(ol, nl):
+                    if x.strip() != y.strip():
+                        md += ['- 原：' + x.strip(), '- 洗：' + y.strip(), '']
+            else:
+                md += ['（行数对不上，不逐行列）', '']
+            if bad:
+                nbad += 1
+            else:
+                nok += 1
+                t = t[:s] + ent[:bs] + nb + ent[be:] + t[e:]
+        if protected(t) != before:
+            print(name, '✗ 受保护的行变了，不写'); continue
+        if note:
+            md += ['## 模型的备注', '', note, '']
+        print('%s　换 %d 条，没过 %d 条；方言腔的词 %d→%d' % (name, nok, nbad, slang0, slang1))
+        open(os.path.join(RECV, name + '.md'), 'w', encoding='utf-8', newline=NL).write(NL.join(md))
+        if apply:
+            open(p, 'w', encoding='utf-8', newline='').write(t.replace(NL, '\r\n') if crlf else t)
+            done[name] = {'换': nok, '没过': nbad}
+            json.dump(done, open(DONE, 'w', encoding='utf-8', newline=NL), ensure_ascii=False, indent=1)
+
+
+if __name__ == '__main__':
+    os.chdir(ROOT)
+    a = sys.argv[1:]
+    if not a:
+        print('用法见文件头')
+    elif a[0] == 'cut':
+        cmd_cut(a[1])
+    elif a[0] == 'pack':
+        cmd_pack(a[1])
+    elif a[0] == 'recv':
+        cmd_recv([x for x in a[1:] if not x.startswith('--')], '--apply' in a)
