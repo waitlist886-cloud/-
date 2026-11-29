@@ -52,6 +52,14 @@ def main():
         "    if (t && (t.scrollTop || t.scrollLeft)) { t.scrollTop = 0; t.scrollLeft = 0; }")
     # 8. 第五张牌（11-24，此刻）：四条画带铺开以后，外壳在正中落一张正面朝上的牌（shell.js 的 nowCard），底下那一句跟着改
     rep("    say('四张牌，四个纪元。', '点一个纪元');", "    say('四张是她给你看的过去。正中那一张，是你本来要去的地方。', '点一个纪元，或者翻开亮着的那一张');")
+    # 9. 11-29 介绍页洗稿第一层：四纪各添白话（plain 横屏用、brief 竖屏用），点开哪一条画带，底下那行字出这一纪的。她开场那一句是题签，不动
+    rep("  /* 四纪。牌下面那一句是占位的；", "  /* 四纪。牌下面那一句是占位的，plain、brief 是这一纪的白话（11-29，点开这一条的时候写在底下那行字里，横屏 plain、竖屏 brief）；")
+    rep("line: '天亮以前，人只有火。', fx:", "line: '天亮以前，人只有火。', plain: '魔兽横行的一万年。人从火堆边走到王国，再走到浮空的帝国。', brief: '魔兽横行一万年，人从火堆走到帝国。', fx:")
+    rep("line: '神和魔神倒在墙的两边，墙还站着。', fx:", "line: '神和魔神倒在墙的两边，墙还站着。', plain: '神和魔神开战的一万年。人在横贯大陆的长墙上守到最后。', brief: '神和魔神开战一万年，人守在长墙上。', fx:")
+    rep("line: '机器睡了，剑醒了。两个王背对背走远。', fx:", "line: '机器睡了，剑醒了。两个王背对背走远。', plain: '大战停了的九百年。两个女孩各自长成了东边和西边的王。', brief: '大战停了九百年，两个女孩长成了王。', fx:")
+    rep("line: '地开了。人一层一层往下走。', fx:", "line: '地开了。人一层一层往下走。', plain: '大地裂开一口深井。冒险者结成公会，一层一层往下探了一千年。', brief: '大地裂开深井，冒险者探了一千年。', fx:")
+    rep("    say('', `${ERAS[k].name} · ${hover ? '点一下' : '再点一下'}，选定这一纪`);",
+        "    say(WIDE ? ERAS[k].plain : ERAS[k].brief, `${ERAS[k].name} · ${hover ? '点一下' : '再点一下'}，选定这一纪`);          /* 11-29 这一纪的白话：诗底下放不下，点开哪一条，底下那行字出哪一条的。横屏出 plain，竖屏出短的 brief（一行放得下，不往上顶到底下那条画带的字） */")
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8', newline='\n').write(s)
     # 牌桌用的图（index_v*.html 那些旧图不拷）
     need = ['table.webp', 'hand9_open.webp', 'hand9_take.webp'] + ['%s_%d.webp' % (p, i) for p in ('era', 'back', 'bb') for i in range(4)]
