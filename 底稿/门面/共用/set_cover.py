@@ -10,6 +10,7 @@
 import json
 import os
 import sys
+import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 DIR = os.path.join(ROOT, 'out', '发布卡_四纪大框', '封面')
@@ -36,7 +37,18 @@ def main():
         if not ch:
             continue
         card.update(ch)
-        json.dump(card, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        # 11-29：刚写完的大卡常被 git（桌面端刷状态、别的会话）映射着读，这时候截断重写 Windows 回 Errno 22。等一等再试，试六回
+        data = json.dumps(card, ensure_ascii=False, separators=(',', ':'))
+        for k in range(6):
+            try:
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write(data)
+                break
+            except OSError as e:
+                if k == 5:
+                    raise
+                print('写不进去，等五秒再试', p, e)
+                time.sleep(5)
         show = {k: (v if not isinstance(v, (str, list, dict)) or len(str(v)) < 40 else str(v)[:36] + '…') for k, v in ch.items() if k in ('title', 'cover', 'background', 'id')}
         print('平台字段', os.path.basename(p), '改了 %d 个' % len(ch), show)
 

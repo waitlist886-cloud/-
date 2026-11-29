@@ -26,7 +26,7 @@ step 薄壳
 cp "$F/奥尔德兰_四纪大框_css.json" "$O/奥尔德兰_四纪大框_原介绍页.json" || exit 1
 $PY 底稿/门面/共用/make_thin.py 2>&1 | tail -1
 $PY 底稿/门面/共用/into_card.py "$O/奥尔德兰_四纪大框_原介绍页.json" "$O/奥尔德兰_四纪大框.json" 2>&1 | tail -2 | cut -c1-240 || exit 1
-$PY 底稿/门面/共用/set_cover.py "$O/奥尔德兰_四纪大框_原介绍页.json" "$O/奥尔德兰_四纪大框.json" 2>&1 | tail -2   # 11-28 封面照 封面/平台封面.json
+$PY 底稿/门面/共用/set_cover.py "$O/奥尔德兰_四纪大框_原介绍页.json" "$O/奥尔德兰_四纪大框.json" 2>&1 | tail -2; [ "${PIPESTATUS[0]}" = 0 ] || { echo "平台字段没写进去，停"; exit 1; }   # 11-28 封面照 封面/平台封面.json；11-29 写不进去就停，原来报了错照样往下走
 step 切DLC
 $PY 底稿/DLC/tools/make_dlc.py "$O/奥尔德兰_四纪大框.json" --also "$O/奥尔德兰_四纪大框_原介绍页.json" --ver "${VER:-11-25b}" > "$F/dlc.log" 2>&1
 rc=$?
