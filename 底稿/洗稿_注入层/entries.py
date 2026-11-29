@@ -199,10 +199,14 @@ def check(old, new):
             if (hx.group(1) if hx else '') != (hy.group(1) if hy else ''):
                 bad.append('行头变了：' + x.strip()[:20])
     lost, add = sorted(names(old) - names(new)), sorted(names(new) - names(old))
-    if lost:
-        bad.append('专名少了 ' + '、'.join(lost[:8]))
-    if add:
-        bad.append('专名多了 ' + '、'.join(add[:8]))
+    # 专名表是从条目标题上粗抠的，常用词也混在里头，所以对不上只当提醒（△ 起头），照换，收稿的人逐处看
+    def ctx(s, w):
+        i = s.find(w)
+        return s[max(0, i - 14):i + len(w) + 14].replace(NL, ' ')
+    for w in lost[:8]:
+        bad.append('△专名少了「%s」：原…%s…' % (w, ctx(old, w)))
+    for w in add[:8]:
+        bad.append('△专名多了「%s」：洗…%s…' % (w, ctx(new, w)))
     for p in BAD_ANY:
         if p in new and p not in old:
             bad.append('有 ' + p)
@@ -216,6 +220,97 @@ def check(old, new):
         bad.append('长了 %d→%d' % (han(old), han(new)))
     if han(new) < han(old) * 0.82 - 20:
         bad.append('短了 %d→%d' % (han(old), han(new)))
+    return bad
+
+
+def fix_colon(old, new):
+    """卡面的冒号只跟在栏名后头。洗稿里新添的冒号（“三种力量：……”）换成逗号，原来有的（靠左的那几个）留着"""
+    keep = old.count('：')
+    out, n = [], 0
+    for ch in new:
+        if ch == '：':
+            n += 1
+            out.append('：' if n <= keep else '，')
+        else:
+            out.append(ch)
+    return ''.join(out)
+
+
+def ban_words():
+    """卡面检查那两支脚本的禁词表（tools/check_people_v7.py 的 BAN_W、MOON、TECH，tools/cardscan.py 的 CN）"""
+    global _BAN
+    if _BAN is None:
+        import importlib.util
+        s = set()
+        for f in ('check_people_v7.py', 'cardscan.py'):
+            src = open(os.path.join(ROOT, 'tools', f), encoding='utf-8').read()
+            for name in ('BAN_W', 'MOON', 'TECH'):
+                m = re.search(r'^' + name + r' = (\[[^\]]*\])', src, re.M)
+                if m:
+                    s.update(eval(m.group(1)))
+            m = re.search(r"^CN = r'([^']*)'", src, re.M)
+            if m:
+                s.update(x for x in m.group(1).split('|') if x)
+        _BAN = sorted(x for x in s if len(x) >= 2)
+    return _BAN
+
+
+_BAN = None
+
+
+def check_line(old, new):
+    """一行的核对。带 △ 的是提醒，不拦"""
+    bad = []
+    a, b = nums(old), list(nums(new))
+    miss = []
+    for v in a:
+        if v in b:
+            b.remove(v)
+        else:
+            miss.append(v)
+    if miss:
+        bad.append('少了数 ' + '、'.join(miss[:6]))
+    if b:
+        bad.append('多了数 ' + '、'.join(b[:6]))
+    if spans(old) != spans(new):
+        bad.append('【】「」《》反引号对不上')
+    if '§' in old and old.strip() != new.strip():
+        bad.append('带 § 的行变了')
+    if old.count('账') != new.count('账'):
+        bad.append('带“账”字的词动了 %d→%d' % (old.count('账'), new.count('账')))
+    if old.count('★') != new.count('★'):
+        bad.append('★ 少了')
+    hd = r'^(\s*(?:[-*]|\d+[.、])\s+|\*\*[^*]+\*\*|#+ )'
+    hx, hy = re.match(hd, old), re.match(hd, new)
+    if (hx.group(1) if hx else '') != (hy.group(1) if hy else ''):
+        bad.append('行头变了')
+    for p in BAD_ANY:
+        if new.count(p) > old.count(p):
+            bad.append('有 ' + p)
+    for p in BAD_BARE:
+        if bare(new).count(p) > bare(old).count(p):
+            bad.append('引号外头有 ' + p)
+    for w in ban_words():
+        if new.count(w) > old.count(w):
+            bad.append('新添了禁词“%s”' % w)
+    for w in SLANG:
+        if new.count(w) > old.count(w):
+            bad.append('新添了“%s”' % w)
+    if new.count('“') != new.count('”'):
+        bad.append('引号不成对')
+    if han(new) > han(old) * 1.25 + 15:
+        bad.append('长了 %d→%d' % (han(old), han(new)))
+    if han(new) < han(old) * 0.75 - 10:
+        bad.append('短了 %d→%d' % (han(old), han(new)))
+
+    def ctx(s, w):
+        i = s.find(w)
+        return s[max(0, i - 14):i + len(w) + 14]
+    lost, add = sorted(names(old) - names(new)), sorted(names(new) - names(old))
+    for w in lost[:6]:
+        bad.append('△专名少了「%s」：原…%s…' % (w, ctx(old, w)))
+    for w in add[:6]:
+        bad.append('△专名多了「%s」：洗…%s…' % (w, ctx(new, w)))
     return bad
 
 
@@ -246,7 +341,7 @@ def cmd_recv(namesel, apply):
         t = raw.replace('\r\n', NL)
         before = protected(t)
         md = ['# %s（%s）' % (name, job['src']), '']
-        nok = nbad = 0
+        nok = nbad = nkept = 0
         slang0 = slang1 = 0
         for s, e in sorted(split_entries(t), key=lambda x: -x[0]):
             ent = t[s:e]
@@ -263,27 +358,44 @@ def cmd_recv(namesel, apply):
             lead = old[:len(old) - len(old.lstrip(NL))]
             tail = old[len(old.rstrip()):]
             nb = lead + nb.strip(NL).rstrip() + tail
-            bad = check(old, nb)
+            # 11-29 改成逐行核：行数对得上就一行一行并，哪一行核不过那一行留原样（头一回整条核，一处不对整条白洗）
+            ol, nl = old.split(NL), [l for l in nb.split(NL) if l.strip()]
+            idx = [i for i, l in enumerate(ol) if l.strip()]
             slang0 += sum(old.count(w) for w in SLANG)
-            slang1 += sum((old if bad else nb).count(w) for w in SLANG)
-            md += ['## ' + ti, '', ('✗ ' + '；'.join(bad)) if bad else '✓', '']
-            ol, nl = [l for l in old.split(NL) if l.strip()], [l for l in nb.split(NL) if l.strip()]
-            if len(ol) == len(nl):
-                for x, y in zip(ol, nl):
-                    if x.strip() != y.strip():
-                        md += ['- 原：' + x.strip(), '- 洗：' + y.strip(), '']
-            else:
-                md += ['（行数对不上，不逐行列）', '']
-            if bad:
+            if len(idx) != len(nl):
+                md += ['## ' + ti, '', '✗ 行数 %d→%d，整条留原样' % (len(idx), len(nl)), '']
+                slang1 += sum(old.count(w) for w in SLANG)
                 nbad += 1
-            else:
-                nok += 1
-                t = t[:s] + ent[:bs] + nb + ent[be:] + t[e:]
+                continue
+            kept = 0
+            md += ['## ' + ti, '']
+            for i, y in zip(idx, nl):
+                x = ol[i]
+                if x.strip() == y.strip():
+                    continue
+                y = fix_colon(x, y)
+                bad = check_line(x, y)
+                warn = [b for b in bad if b.startswith('△')]
+                bad = [b for b in bad if not b.startswith('△')]
+                if bad:
+                    kept += 1
+                    md += ['✗ 这一行留原样：' + '；'.join(bad), '- 原：' + x.strip(), '- 洗：' + y.strip(), '']
+                else:
+                    md += warn + ['- 原：' + x.strip(), '- 洗：' + y.strip(), '']
+                    for w in warn:
+                        print('   ', name, w)
+                    ol[i] = x[:len(x) - len(x.lstrip())] + y.strip()
+            nb = NL.join(ol)
+            slang1 += sum(nb.count(w) for w in SLANG)
+            nok += 1
+            nkept += kept
+            md.insert(len(md) - 0, '（这一条有 %d 行留了原样）' % kept if kept else '')
+            t = t[:s] + ent[:bs] + nb + ent[be:] + t[e:]
         if protected(t) != before:
             print(name, '✗ 受保护的行变了，不写'); continue
         if note:
             md += ['## 模型的备注', '', note, '']
-        print('%s　换 %d 条，没过 %d 条；方言腔的词 %d→%d' % (name, nok, nbad, slang0, slang1))
+        print('%s　换 %d 条（里头 %d 行留原样），没过 %d 条；方言腔的词 %d→%d' % (name, nok, nkept, nbad, slang0, slang1))
         open(os.path.join(RECV, name + '.md'), 'w', encoding='utf-8', newline=NL).write(NL.join(md))
         if apply:
             open(p, 'w', encoding='utf-8', newline='').write(t.replace(NL, '\r\n') if crlf else t)

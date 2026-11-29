@@ -131,6 +131,28 @@ def han(s):
     return len(re.findall(r'[一-鿿]', s))
 
 
+def ban_words():
+    """卡面检查那两支脚本的禁词表（tools/check_people_v7.py 的 BAN_W、MOON、TECH，tools/cardscan.py 的 CN）"""
+    global _BAN
+    if _BAN is None:
+        import importlib.util
+        s = set()
+        for f in ('check_people_v7.py', 'cardscan.py'):
+            src = open(os.path.join(ROOT, 'tools', f), encoding='utf-8').read()
+            for name in ('BAN_W', 'MOON', 'TECH'):
+                m = re.search(r'^' + name + r' = (\[[^\]]*\])', src, re.M)
+                if m:
+                    s.update(eval(m.group(1)))
+            m = re.search(r"^CN = r'([^']*)'", src, re.M)
+            if m:
+                s.update(x for x in m.group(1).split('|') if x)
+        _BAN = sorted(x for x in s if len(x) >= 2)
+    return _BAN
+
+
+_BAN = None
+
+
 _NAMES = None
 
 
@@ -181,6 +203,9 @@ def check(old, new, what, loose=1.2, ctx=''):
     for p in BAD_BARE:
         if p in bare(new):
             bad.append('引号外头有 ' + p)
+    for w in ban_words():
+        if new.count(w) > old.count(w):
+            bad.append('新添了禁词“%s”' % w)
     for w in SLANG:
         if w in new and w not in old:
             bad.append('新添了“%s”' % w)
