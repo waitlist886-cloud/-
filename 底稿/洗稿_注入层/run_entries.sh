@@ -11,7 +11,7 @@ MODEL="${GEMINI_MODEL:-gemini-4-argon-medium}"
 CODEX="$(ls -t "$LOCALAPPDATA"/OpenAI/Codex/bin/*/codex.exe 2>/dev/null | head -1)"
 mkdir -p "$OUT" "$LOG"
 
-ok() { [ -s "$OUT/$1.md" ] && grep -q '^## ' "$OUT/$1.md"; }
+ok() { [ -s "$OUT/$1.md" ]; }
 
 one() {
   local name="$1"
@@ -33,7 +33,7 @@ one() {
     } > "$LOG/$name.gpt.prompt.txt"
     "$CODEX" exec --skip-git-repo-check --sandbox read-only -C "$LOG" -c 'model_reasoning_effort="medium"' -o "$LOG/$name.gpt.last.txt" - < "$LOG/$name.gpt.prompt.txt" > "$LOG/$name.gpt.log" 2>&1
     rm -f "$LOG/$name.gpt.prompt.txt"
-    if grep -q '^## ' "$LOG/$name.gpt.last.txt" 2>/dev/null; then
+    if [ -s "$LOG/$name.gpt.last.txt" ]; then
       cp "$LOG/$name.gpt.last.txt" "$OUT/$name.md"
       echo "$name" >> "$LOG/_GPT写的.txt"
       echo "写完（GPT）：$name $(date +%H:%M)"; return

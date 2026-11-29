@@ -3,6 +3,7 @@
 # ai每轮都会收到的那些条目也会导致模型的输出文风偏移”）。洗的是各纪分段源稿、补卷里「## 标题 … > 条目设置」这样的条目。
 # 底卡洗稿层（底卡洗稿/批次_*.md 里 #号 的那些）不走这一支，走 底稿/档案重写/tools/extract_dk.py、splice_dk.py 那一套。
 #   python -I -X utf8 底稿/洗稿_注入层/entries.py cut <单子.tsv>          照单子切活：输入/<活名>.md
+#   python -I -X utf8 底稿/洗稿_注入层/entries.py cutlines <活名前缀> <源稿> [一块几个字=2400]   没有条目设置的文件（主提示词各节）照空行切块
 #   python -I -X utf8 底稿/洗稿_注入层/entries.py pack <活名>            拼包（说明、输入稿）到 包/<活名>.md
 #   python -I -X utf8 底稿/洗稿_注入层/entries.py recv [--apply] [活名 …]  收稿：一条一条核，核过的换回源稿，对照写 收稿/<活名>.md
 # 单子一行：活名<TAB>源稿（相对仓库根）<TAB>条目标题用｜隔开（空着就是这个文件里所有带条目设置的条目；标题只写“## ”后头那一截的开头几个字也行）。
@@ -104,10 +105,82 @@ def cmd_cut(listfile):
     json.dump(jobs, open(JOBS, 'w', encoding='utf-8', newline=NL), ensure_ascii=False, indent=1)
 
 
+def cmd_cutlines(prefix, src, maxhan=2400):
+    """没有条目设置的文件（主提示词各节、1001 年常驻）：照空行切成几块，一块一份活，收稿时一行对一行并回去"""
+    os.makedirs(IN, exist_ok=True)
+    jobs = load_jobs()
+    L = open(os.path.join(ROOT, src), encoding='utf-8').read().replace('\r\n', NL).split(NL)
+    chunks, a, n = [], 0, 0
+    for i, l in enumerate(L):
+        n += han(l)
+        if n >= maxhan and not l.strip() and i + 1 < len(L):
+            chunks.append((a, i + 1))
+            a, n = i + 1, 0
+    if a < len(L):
+        chunks.append((a, len(L)))
+    chunks = [(x, y) for x, y in chunks if han(NL.join(L[x:y]))]      # 末尾只剩空行的那一块不算
+    for k, (a, b) in enumerate(chunks):
+        name = prefix if len(chunks) == 1 else '%s_%d' % (prefix, k + 1)
+        txt = NL.join(L[a:b])
+        open(os.path.join(IN, name + '.md'), 'w', encoding='utf-8', newline=NL).write(txt.rstrip(NL) + NL)
+        jobs[name] = {'src': src, 'lines': [a, b]}
+        print(name, '行 %d-%d' % (a + 1, b), han(txt), '字')
+    json.dump(jobs, open(JOBS, 'w', encoding='utf-8', newline=NL), ensure_ascii=False, indent=1)
+
+
+def recv_lines(name, job, apply, done):
+    f = os.path.join(OUT, name + '.md')
+    new = open(f, encoding='utf-8').read().replace('\r\n', NL)
+    note = ''
+    m = re.search(r'^## 备注[^\n]*\n', new, re.M)
+    if m and '备注' not in open(os.path.join(IN, name + '.md'), encoding='utf-8').read():
+        note, new = new[m.end():].strip(), new[:m.start()]
+    p = os.path.join(ROOT, job['src'])
+    raw = open(p, encoding='utf-8', newline='').read()
+    crlf = '\r\n' in raw
+    L = raw.replace('\r\n', NL).split(NL)
+    a, b = job['lines']
+    src_in = open(os.path.join(IN, name + '.md'), encoding='utf-8').read().rstrip(NL).split(NL)
+    if [x for x in L[a:b] if x.strip()] != [x for x in src_in if x.strip()]:
+        print(name, '✗ 源稿这几行跟切活的时候不一样了（换过了，或者别处改了），不动'); return
+    idx = [i for i in range(a, b) if L[i].strip()]
+    nl = [l for l in new.split(NL) if l.strip()]
+    md = ['# %s（%s 第 %d 到 %d 行）' % (name, job['src'], a + 1, b), '']
+    if len(idx) != len(nl):
+        print('%s　✗ 行数 %d→%d，整块留原样' % (name, len(idx), len(nl))); return
+    kept = changed = 0
+    s0 = sum(L[i].count(w) for i in idx for w in SLANG)
+    for i, y in zip(idx, nl):
+        x = L[i]
+        if x.strip() == y.strip():
+            continue
+        y = fix_colon(x, y)
+        bad = check_line(x, y, main=True)
+        warn = [k for k in bad if k.startswith('△')]
+        bad = [k for k in bad if not k.startswith('△')]
+        if bad:
+            kept += 1
+            md += ['✗ 这一行留原样：' + '；'.join(bad), '- 原：' + x.strip(), '- 洗：' + y.strip(), '']
+        else:
+            changed += 1
+            md += warn + ['- 原：' + x.strip(), '- 洗：' + y.strip(), '']
+            L[i] = x[:len(x) - len(x.lstrip())] + y.strip()
+    s1 = sum(L[i].count(w) for i in idx for w in SLANG)
+    if note:
+        md += ['## 模型的备注', '', note, '']
+    print('%s　换 %d 行，留原样 %d 行；方言腔的词 %d→%d' % (name, changed, kept, s0, s1))
+    open(os.path.join(RECV, name + '.md'), 'w', encoding='utf-8', newline=NL).write(NL.join(md))
+    if apply:
+        out = NL.join(L)
+        open(p, 'w', encoding='utf-8', newline='').write(out.replace(NL, '\r\n') if crlf else out)
+        done[name] = {'换行': changed, '留原样': kept}
+        json.dump(done, open(DONE, 'w', encoding='utf-8', newline=NL), ensure_ascii=False, indent=1)
+
+
 def cmd_pack(name):
     os.makedirs(PACK, exist_ok=True)
     demo = name.startswith('示范')          # 示范条是重写，另一份说明，带上主提示词里现行的写法
-    brief = open(os.path.join(HERE, '派活说明_示范.md' if demo else '派活说明_注入层.md'), encoding='utf-8').read()
+    brief = open(os.path.join(HERE, '派活说明_示范.md' if demo else '派活说明_主提示词.md' if 'lines' in load_jobs().get(name, {}) else '派活说明_注入层.md'), encoding='utf-8').read()
     if demo:
         p07 = open(os.path.join(ROOT, '底稿/状态栏/大框/主提示词/07_正文怎么写.md'), encoding='utf-8').read().replace('\r\n', NL)
         a, b, c, d = p07.index('## 旁白怎么写'), p07.index('## 设定怎么用'), p07.index('## 示范'), len(p07)
@@ -223,6 +296,9 @@ def check(old, new):
     return bad
 
 
+LOCK = ['内容的边界', '性描写', '十八岁', '裸露', '圣文经卷', '不滥用如记账']      # 主提示词里用户在平台上手改过的句子，带这些字的行不洗
+
+
 def fix_colon(old, new):
     """卡面的冒号只跟在栏名后头。洗稿里新添的冒号（“三种力量：……”）换成逗号，原来有的（靠左的那几个）留着"""
     keep = old.count('：')
@@ -258,8 +334,9 @@ def ban_words():
 _BAN = None
 
 
-def check_line(old, new):
-    """一行的核对。带 △ 的是提醒，不拦"""
+def check_line(old, new, main=False):
+    """一行的核对。带 △ 的是提醒，不拦。main=True 是主提示词那一档：带 § 的行可以洗反引号外头的字，
+    可 § 记号、圈号、引号里的示范句、标题行一个字不许动"""
     bad = []
     a, b = nums(old), list(nums(new))
     miss = []
@@ -274,7 +351,21 @@ def check_line(old, new):
         bad.append('多了数 ' + '、'.join(b[:6]))
     if spans(old) != spans(new):
         bad.append('【】「」《》反引号对不上')
-    if '§' in old and old.strip() != new.strip():
+    if main:
+        sec = lambda s: sorted(re.findall(r'§[^\s，。、；（）`“”]*', s))
+        if sec(old) != sec(new):
+            bad.append('§ 记号对不上')
+        circ = lambda s: sorted(re.findall(r'[\u2460-\u2473]|【\d+】', s))
+        if circ(old) != circ(new):
+            bad.append('圈号对不上')
+        quo = lambda s: sorted(re.findall(r'“[^”\n]*”', s))
+        if quo(old) != quo(new):
+            bad.append('引号里的字动了')
+        if old.lstrip().startswith('#') and old.strip() != new.strip():
+            bad.append('标题行变了')
+        if any(k in old for k in LOCK) and old.strip() != new.strip():
+            bad.append('锁住的行（用户手改过的）')
+    elif '§' in old and old.strip() != new.strip():
         bad.append('带 § 的行变了')
     if old.count('账') != new.count('账'):
         bad.append('带“账”字的词动了 %d→%d' % (old.count('账'), new.count('账')))
@@ -326,6 +417,12 @@ def cmd_recv(namesel, apply):
         namesel = [n for n in jobs if os.path.exists(os.path.join(OUT, n + '.md')) and n not in done]
     for name in namesel:
         job = jobs[name]
+        if 'lines' in job:
+            if os.path.exists(os.path.join(OUT, name + '.md')):
+                recv_lines(name, job, apply, done)
+            else:
+                print(name, '没有交稿')
+            continue
         f = os.path.join(OUT, name + '.md')
         if not os.path.exists(f):
             print(name, '没有交稿'); continue
@@ -412,5 +509,7 @@ if __name__ == '__main__':
         cmd_cut(a[1])
     elif a[0] == 'pack':
         cmd_pack(a[1])
+    elif a[0] == 'cutlines':
+        cmd_cutlines(a[1], a[2], int(a[3]) if len(a) > 3 else 2400)
     elif a[0] == 'recv':
         cmd_recv([x for x in a[1:] if not x.startswith('--')], '--apply' in a)
