@@ -147,8 +147,14 @@ def main():
             json.dump(data, open(R.STARS, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
         print('错数', n, '颗', '（已改）' if '--apply' in args else '（没写，加 --apply）')
     elif cmd == 'cut':
-        n = int(args[0]) if args else 40
+        n = int(args[0]) if args and args[0].isdigit() else 40
         os.makedirs(BATCH, exist_ok=True)
+        if '--missing' in args:
+            # 写回以后还缺加成的另切一批（9 开头的批号），再跑一回
+            rows = [{k: s[k] for k in ('id', 'name', 'type', 'tier', 'desc')} for s in ss if state(s) == '缺']
+            for b in range(0, len(rows), 40):
+                json.dump(rows[b:b + 40], open(os.path.join(BATCH, '9%02d.json' % (b // 40 + 1)), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('还缺加成的', len(rows), '颗，另切了', (len(rows) + 39) // 40, '批'); return
         if glob.glob(os.path.join(BATCH, '*.json')):
             print('批2 已经切过了，不重切'); return
         order = sorted(range(len(ss)), key=lambda i: (ss[i]['tier'] == 'Rare', i))
@@ -185,6 +191,8 @@ def main():
                     k = str(s['id'])
                     if k in skip or not r.get('desc') or k not in by_id:
                         continue
+                    if r.get('fit') == '偏强' and '--no-nerf' in args:
+                        continue   # 11-29：判偏强的不往下收（用户的口径是不硬往下压），只列单子
                     if by_id[k]['desc'] != r['desc']:
                         by_id[k]['desc'] = r['desc']; nw += 1
         print('合计：要看的 %d，偏弱偏强 %d，补加成 %d' % (bad, nm, na))
