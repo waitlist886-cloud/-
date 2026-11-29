@@ -2515,9 +2515,12 @@ def _colon_bad(text):
 wash_check_lines = []
 for i, f_, old_c, new_c, added_ in WASHED:
     probs_ = []
+    # 11-28 起引号里的台词放开 ！ 和 ……（写作口径「卡面」），这两样只数引号外头的；别的禁用标点照旧哪里都数
+    _noq = lambda s_: re.sub(r'“[^”]*”', '', s_)
     for bad in BAD_CHARS:
-        if new_c.count(bad) > old_c.count(bad):
-            probs_.append('「%s」%d→%d' % (bad, old_c.count(bad), new_c.count(bad)))
+        o_n, n_n = ((_noq(old_c).count(bad), _noq(new_c).count(bad)) if bad in ('！', '…') else (old_c.count(bad), new_c.count(bad)))
+        if n_n > o_n:
+            probs_.append('「%s」%d→%d' % (bad, o_n, n_n))
     cb_o, cb_n = _colon_bad(old_c), _colon_bad(new_c)
     for lab_, n_ in cb_n.items():
         if n_ > cb_o.get(lab_, 0):
