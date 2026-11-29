@@ -22,6 +22,17 @@
 #      电脑上点住的小卡右上角也出叉（原来只有手机有），点一下收起。
 #   3. 面板一列的版面（1099px 以下）下限另算（小卡开在头一排底下，要多 62px）。
 #   背包右边粘住的详情卡同样至多跟页一样高。
+#
+# 11-29 手机真机上的四处（玩家截图在 截图/手机适配_11-29/，备注.md 第八节），都在末尾 MOBILE_1129 那一段：
+#   1. 页头：标题的行高吃的是平台正文那 20px，21px 的字一折行两行就叠在一起；月银纪、纷争纪、山铜纪的标题十来个字，手机上一定折。
+#      modules_css 里“手机上这几纪的页头字收到 17px”那一条没带 !important，叫 21px!important 压着，从来没生效。返回钮也跟着折成两三行。
+#   2. 右排的装备格比骨架格偏右 4px（640 到 1099 宽偏 8px），格名印成两层：装备格是挂在页的身子上的，11-28i 给身子右边留了一道滚动条的空，
+#      “100% 减 58px”就多算了这一道。同一条负边距还把一列版面里本该居中的身子挤到了右边（488 到 1099 宽）。
+#   3. 手机上开着一页的时候，垫在底下的手札（淡到一成四）整个隐掉：页封了顶比手札矮，顶上透出一条字，还有钉在屏幕顶上的队友浮栏。
+#   4. 状态小签的说明卡：手机上往下开，开在那一排签底下、跟那一排一样宽；卡改挂在那一排签上，靠右的签的卡不再伸出页外被裁（电脑上也裁，一并治了）。
+#   电脑上顺带：装备小卡的 top 从 -8px 改 0px（顶上 8px 被页的身子裁掉）。
+# 苹果那两张（主手的小卡右半截被裁、饰品的小卡左边裁掉半个字）量下来是 11-28i 的样式在 320 宽的屏上（放大显示的 iPhone）：页的身子 240px 高、
+#   小卡挂在自己那一格底下、272 宽比身子的 252 还宽。11-29c 改过以后在 320 宽上是整张看得见的，这一回没再动它的位置。
 
 INNER = 'calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px)'
 INNER_M = 'calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px)'
@@ -47,7 +58,7 @@ CSS_ADD = '\n'.join([
     '@R@ .sz-pane-body .sz-gridit .sz-tip,@R@ .sz-pane-body .sz-abs .sz-tip,@R@ .sz-pane-body .sz-npc-b>.sz-por{top:4px}',
     '/* 11-29 面板的装备小卡：整张落在页里（电脑开在右栏顶上，手机开在头一排底下），卡自己至多跟页一样高 */',
     '@media (min-width:1100px){',
-    '  ' + TIP + '{left:calc(318px - var(--x, 0) * 242px);top:calc(-8px - var(--y, 0) * 84px)}',
+    '  ' + TIP + '{left:calc(318px - var(--x, 0) * 242px);top:calc(0px - var(--y, 0) * 84px)}',   # 11-29 原来是 -8px，顶上 8px 伸在页的身子外头，圆角被裁
     '  ' + TIP + '-in,@R@ .sz-pane-body .sz-gridit .sz-tip-in{max-height:calc(' + CAP + ' - 44px);overflow-y:auto;scrollbar-width:thin}',
     '  ' + PIN_X + '{display:block;position:absolute;z-index:3;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgb(0 0 0 / .42);cursor:pointer}',
     '  ' + PIN_X + ' input{display:none!important}',
@@ -65,3 +76,44 @@ CSS_ADD = '\n'.join([
     '  ' + TIP + '-in{max-height:calc(' + CAP_P1M + ' - 82px)}',
     '}',
 ])
+
+# ---- 11-29 手机真机上的四处 ----
+PBODY = '@R@ .sz-page.sz-pane.p-panel>.sz-pane-body'
+ERA3 = ','.join(p + ' .sz-pane-head>b' for p in ('@RM@', '@RS@', '@RB@'))
+OPEN = '@R@:has(.sz-tab:not(.t-prose) input:checked)'
+
+MOBILE_1129 = '\n'.join([
+    '/* ---------- 11-29 手机真机上的四处（固定栏高/备注.md 第八节） ---------- */',
+    '/* 状态小签的说明卡：不再挂在那一颗签上（靠右的签，卡伸出页外被裁），改挂在那一排签上，至多跟那一排一样宽；亮着的那一颗描一圈。电脑照旧往上开 */',
+    '@R@ .sz-buffs{position:relative}',
+    '@R@ .sz-buffs>.sz-buff{position:static}',
+    '@R@ .sz-buffs>.sz-buff:is(:hover,:focus){box-shadow:inset 0 0 0 1.5px var(--bc), 0 0 12px color-mix(in srgb, var(--bc) 55%, transparent)}',
+    '@R@ .sz-buffs .sz-btip{max-width:min(260px, 100%)}',
+    '@R@ .sz-buffs .sz-btip::after{content:none}',
+    '@media (max-width:1099px){',
+    '  /* 面板一列的版面：身子照旧居中（封顶那一条的负边距把它挤到了右边）；右排的装备格是挂在身子上的，身子右边那一道留给滚动条的空（--pg）要减掉，不然比骨架格偏右，格名印成两层 */',
+    '  ' + PBODY + '{--pg:8px;max-width:428px;margin-left:auto;margin-right:max(-8px, calc((100% - 436px) / 2))}',
+    '  @R@ .p-panel .sz-pane-body>.sz-sl{left:calc(var(--x, 0) * (100% - 58px - var(--pg, 0px)))}',
+    '  /* 状态小签的说明卡往下开，开在那一排签底下、跟那一排一样宽，不压 HP、MP 那几条和别的签 */',
+    '  @R@ .sz-buffs .sz-btip{right:0;top:calc(100% + 8px);bottom:auto;width:auto;max-width:none}',
+    '}',
+    '@media (max-width:359px){',
+    '  /* 320 宽的屏（放大显示的 iPhone、老的小屏机）：迷宫纪那几个五个字的标题也收一号，不折行。排在下面 639 那一段前头，三纪的 17px 照旧盖它 */',
+    '  @R@ .sz-pane-head>b{font-size:18px!important;letter-spacing:.08em}',
+    '}',
+    '@media (max-width:639px){',
+    '  ' + PBODY + '{--pg:4px;max-width:424px;margin-right:max(-4px, calc((100% - 428px) / 2))}',
+    '  /* 页头：标题折行的时候行距照字号算（原来吃的是平台正文的 20px，两行叠在一起）；返回钮不折行、靠右；三纪的长标题收到 17px（原来那一条没带 !important，没生效）；标题后头那道线和徽记让出地方 */',
+    '  @R@ .sz-pane-head{gap:9px}',
+    '  @R@ .sz-pane-head::after{display:none}',
+    '  @R@ .sz-pane-head>i{width:32px;height:32px}',
+    '  @R@ .sz-pane-head>i::before{inset:7px}',
+    '  @R@ .sz-pane-head>b{min-width:0;line-height:1.3;text-wrap:balance}',
+    '  ' + ERA3 + '{font-size:17px!important;letter-spacing:.05em}',
+    '  @R@ .sz-pane-head>.sz-x{flex:none;margin-left:auto;white-space:nowrap}',
+    '  /* 开着一页的时候，垫在底下的手札整个隐掉（电脑上是淡到一成四垫着；手机上那一页封了顶，比手札矮，顶上会透出一条字和钉在屏幕顶上的队友浮栏） */',
+    '  ' + OPEN + ' .sz-page.sz-prose{opacity:0}',
+    '}',
+])
+
+CSS_ADD += '\n' + MOBILE_1129
