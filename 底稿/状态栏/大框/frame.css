@@ -4637,9 +4637,27 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 }
 
 /* ---------- 固定栏高（11-28）：每一页的身子封顶一屏，超出来的在页里滚 ---------- */
-.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(260px, calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px));overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--fm-edge2) 75%, transparent) transparent;margin-right:-8px;padding-right:8px;padding-bottom:18px;-webkit-mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%);mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%)}
+.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(clamp(260px, calc(100dvh - 200px), 440px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px));overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--fm-edge2) 75%, transparent) transparent;margin-right:-8px;padding-right:8px;padding-bottom:18px;-webkit-mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%);mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%)}
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar{width:6px}
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar-thumb{border-radius:3px;background:color-mix(in srgb, var(--fm-edge2) 75%, transparent)}
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar-track{background:transparent}
 .rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-gridit .sz-tip,.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-abs .sz-tip,.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-npc-b>.sz-por{top:4px}
-@media (max-width:639px){.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(240px, calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px));margin-right:-4px;padding-right:4px}}
+/* 11-29 面板的装备小卡：整张落在页里（电脑开在右栏顶上，手机开在头一排底下），卡自己至多跟页一样高 */
+@media (min-width:1100px){
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip{left:calc(318px - var(--x, 0) * 242px);top:calc(-8px - var(--y, 0) * 84px)}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip-in,.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-gridit .sz-tip-in{max-height:calc(max(clamp(260px, calc(100dvh - 200px), 440px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px)) - 44px);overflow-y:auto;scrollbar-width:thin}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x{display:block;position:absolute;z-index:3;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgb(0 0 0 / .42);cursor:pointer}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x input{display:none!important}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x::before,.rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x::after{content:"";position:absolute;left:6px;right:6px;top:11px;height:2px;background:#fff;transform:rotate(45deg)}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x::after{transform:rotate(-45deg)}
+}
+@media (max-width:1099px){
+  .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane.p-panel>.sz-pane-body{max-height:max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px))}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip{--tw:min(280px, calc(100vw - 76px));width:var(--tw);left:calc(var(--x, 0) * (58px - var(--tw)));right:auto;top:calc(62px - var(--y, 0) * 84px)}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip-in{max-height:calc(max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px)) - 82px);overflow-y:auto;scrollbar-width:thin}
+}
+@media (max-width:639px){
+  .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(240px, calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px));margin-right:-4px;padding-right:4px}
+  .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane.p-panel>.sz-pane-body{max-height:max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px))}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip-in{max-height:calc(max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px)) - 82px)}
+}
