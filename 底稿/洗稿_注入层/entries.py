@@ -105,7 +105,7 @@ def cmd_cut(listfile):
     json.dump(jobs, open(JOBS, 'w', encoding='utf-8', newline=NL), ensure_ascii=False, indent=1)
 
 
-def cmd_cutlines(prefix, src, maxhan=2400):
+def cmd_cutlines(prefix, src, maxhan=2400, upto=0):
     """没有条目设置的文件（主提示词各节、1001 年常驻）：照空行切成几块，一块一份活，收稿时一行对一行并回去"""
     os.makedirs(IN, exist_ok=True)
     jobs = load_jobs()
@@ -119,6 +119,8 @@ def cmd_cutlines(prefix, src, maxhan=2400):
     if a < len(L):
         chunks.append((a, len(L)))
     chunks = [(x, y) for x, y in chunks if han(NL.join(L[x:y]))]      # 末尾只剩空行的那一块不算
+    if upto:                                  # 只洗前 upto 行（07 后半是词表和示范，不洗）
+        chunks = [(x, min(y, upto)) for x, y in chunks if x < upto]
     for k, (a, b) in enumerate(chunks):
         name = prefix if len(chunks) == 1 else '%s_%d' % (prefix, k + 1)
         txt = NL.join(L[a:b])
@@ -510,6 +512,6 @@ if __name__ == '__main__':
     elif a[0] == 'pack':
         cmd_pack(a[1])
     elif a[0] == 'cutlines':
-        cmd_cutlines(a[1], a[2], int(a[3]) if len(a) > 3 else 2400)
+        cmd_cutlines(a[1], a[2], int(a[3]) if len(a) > 3 else 2400, int(a[4]) if len(a) > 4 else 0)
     elif a[0] == 'recv':
         cmd_recv([x for x in a[1:] if not x.startswith('--')], '--apply' in a)
