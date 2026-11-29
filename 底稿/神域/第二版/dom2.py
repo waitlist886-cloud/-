@@ -511,7 +511,7 @@ def cmd_fix(args):
         d = D['by'][c[0]]
         p = os.path.join(OUT, fname(d))
         t = read(p)
-        if c[1] not in t and c[2] in t:
+        if c[2] in t:      # 改后已经在了就算改过（改前是改后的一截的，原来会回回再添一遍）
             skip += 1
             continue
         assert t.count(c[1]) == 1, ('第 %d 条，改前在 %s 里有 %d 处' % (k + 1, c[0], t.count(c[1])), c[1][:30])
