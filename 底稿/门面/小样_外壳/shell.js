@@ -127,6 +127,16 @@
   } else if (window.Codex) wbBtn.addEventListener('click', () => Codex.open('general', ''));
   else wbBtn.hidden = true;
 
+  /* ---------- 世界观速览（11-29，common/quickref.js）：牌桌上常在的一枚（横屏左上角，竖屏右边贴边、排在喇叭底下），点开盖一层整页，八节。
+     不自动弹（沙箱里记不住看没看过）。开着的时候牌桌停画；书、建档开着的时候这一枚跟大图书馆那一枚一起收起（样子在 common/quickref.css 的 #qrBtn）。 ---------- */
+  if (window.QuickRef) {
+    const qrBtn = mk('button', 'qrBtn', QuickRef.entryHTML);
+    qrBtn.type = 'button'; qrBtn.setAttribute('aria-label', '世界观速览：头一回来，先看这里');
+    QuickRef.init({ onOpen: () => { window.__tbPause = true; }, onClose: () => { if (!cur && buildEl.hidden && !libOpen() && !(window.Codex && Codex.isOpen())) window.__tbPause = false; } });
+    qrBtn.addEventListener('click', () => QuickRef.open());
+    setTimeout(() => qrBtn.classList.add('on'), 1500);
+  }
+
   /* ---------- 装书 ---------- */
   const abs = (u) => new URL(u, HERE).href;
   // 图床的几个镜像（跟薄壳那一份一样）：书里一张图载不下来，换下一个镜像再载（11-17 夜）
