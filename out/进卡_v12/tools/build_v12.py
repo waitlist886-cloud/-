@@ -2431,10 +2431,12 @@ all_titles = set(titles) | old_titles
 BAD_CHARS = ['——', '—', '；', '…', '！', '★', '（#']
 def text_bad(c):
     out = []
+    # 11-28 起引号里的台词放开 ！ 和 ……（写作口径「卡面」），这两样只数引号外头的；洗稿层那一头 11-29i 改过，各页这一头 11-29o 跟上
+    bare = re.sub(r'“[^”\n]*”', '', c)
     for bad in BAD_CHARS:
         if bad == '！' and c.count('！') == c.count(LAST_WORDS) * 2:
             continue
-        if bad in c:
+        if bad in (bare if bad in ('！', '…', '...') else c):
             out.append(bad)
     return out
 for e in entries:
