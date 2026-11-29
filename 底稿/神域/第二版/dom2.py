@@ -8,6 +8,7 @@
 #   python -I -X utf8 底稿/神域/第二版/dom2.py recv [域…]         机器核，一域一行，带△的是要人看的
 #   python -I -X utf8 底稿/神域/第二版/dom2.py show <域>          把一域的成稿和它引的出处并排印出来，给人验收用
 #   python -I -X utf8 底稿/神域/第二版/dom2.py entry <域>         照成稿拼出这一域的新条目（预览）
+#   python -I -X utf8 底稿/神域/第二版/dom2.py preview [柱…]      一柱拼好的新条目写成 预览_<柱>.md
 #   python -I -X utf8 底稿/神域/第二版/dom2.py fix                照 收稿改动.py 改成稿（FIX 里一条一处：域、改前、改后、缘故，改前在那一份里要正好一处；改过的跳过）
 #   python -I -X utf8 底稿/神域/第二版/dom2.py apply [--apply]    验收过的成稿拼成新条目，写回 底稿/神域/交稿/ 各份的「## 域｜」，再跑 build_shenyu.py --apply 就进了 通用条目/
 import concurrent.futures as cf
@@ -402,15 +403,26 @@ def cmd_recv(args):
     print('过了 %d，有硬伤 %d，还没交 %d' % (ok, nbad, nmiss))
 
 
+TRI_FIX = {     # 真撞的两处：三迹那一行换一句，名字不动（方向稿 5.6、第十节）
+    '盲暗': ('代目，借旁人或者鸟兽的眼睛看一刻钟。', '代目，一个人把自己的眼、耳、舌借给另一个人一刻钟，借出去的那一刻钟他自己没有。'),
+    '兽乳': ('安产，母兽和母亲难产的时候顺下来。', '安产，母兽难产的时候顺下来，一夜接得了一整圈的羔。'),
+}
+
+
 def entry_text(d, g):
     """照成稿拼这一域的新条目（栏目照样稿）"""
     where, pos, law = line_head(d)
     old = d['域条']
+    if d['域'] in TRI_FIX:
+        a, b = TRI_FIX[d['域']]
+        assert old.count(a) == 1 or b in old, (d['域'], '三迹原句对不上')
+        old = old.replace(a, b)
     get = lambda k: re.search(r'^- %s：([^\n]+)' % k, old, re.M).group(1)
-    first = get('这一域').split('。')[0]
-    first = re.sub(r'，在%s一柱底下.*$' % d['柱'], '', first)
+    parts = [x for x in get('这一域').split('。') if x]
+    first = re.sub(r'，(?:在%s一柱底下|%s一柱的本域).*$' % (d['柱'], d['柱']), '', parts[0])
+    rest = ''.join(re.sub(r'^这是柱神的本域，', '', x) + '。' for x in parts[1:])      # 原来头一行第一句以后的话照留（长眠的亡魂归谁、盾和渊垒同源）
     share = re.search(r'占([两三一])份', get('这一域')).group(1)
-    L = ['- 这一域：%s，%s，占%s份。%s。' % (first, where, share, pos),
+    L = ['- 这一域：%s，%s，占%s份。%s。%s' % (first, where, share, pos, rest),
          '- 象：%s。正位的圣印上，%s逆位的座印上，%s术名写【%s·%s】。' % (g['象'], g['圣印'].rstrip('。') + '。', g['座印'].rstrip('。') + '。', d['域'], g['象']),
          '- 正位：' + get('正位'), '- 逆位：' + get('逆位'), '- 两条律：' + law,
          '- 许与收：%s%s' % (g['许'].rstrip('。') + '。', g['收'].rstrip('。') + '。'),
@@ -462,6 +474,25 @@ def cmd_entry(args):
         print('## 奥尔德兰·神域｜%s之域（%d 个汉字，现行 %d）' % (d['域'], han(t), han(d['域条'])))
         print(t)
         print()
+
+
+def cmd_preview(args):
+    """一柱十域（翻页十二域）拼好的新条目写成 预览_<柱>.md，给用户看"""
+    for pillar in (args or [x[0] for x in TL.PILLARS]):
+        ds = [d for d in data()['doms'] if d['柱'] == pillar]
+        ds.sort(key=lambda d: (0 if d['枝'] == '本域' else 1 if d['枝'] == '大域' else 2, d['坛号']))
+        L = ['# 七十二域第二版｜%s一柱（Gemini 4 Carbon 写，主会话验收过）' % pillar, '',
+             '正位、逆位、三迹、相克、归属是卡里原来的字，两条律是脚本从各位神的条目里提的。象、圣印、座印、许与收、坛日、祷词、讨词是 Gemini 写的，主会话改过的地方记在 收稿改动.py。', '']
+        n = 0
+        for d in ds:
+            op = os.path.join(OUT, fname(d))
+            if not os.path.exists(op):
+                continue
+            tx = entry_text(d, parse(read(op)))
+            L += ['## 奥尔德兰·神域｜%s之域（%d 个汉字，现行 %d）' % (d['域'], han(tx), han(d['域条'])), tx, '']
+            n += 1
+        open(os.path.join(HERE, '预览_%s.md' % pillar), 'w', encoding='utf-8', newline=NL).write(NL.join(L))
+        print('预览_%s.md %d 域' % (pillar, n))
 
 
 FIXES = os.path.join(HERE, '收稿改动.py')
@@ -554,4 +585,4 @@ if __name__ == '__main__':
     os.chdir(ROOT)
     a = sys.argv[1:]
     cmd = a[0] if a else 'mech'
-    {'mech': cmd_mech, 'cut': cmd_cut, 'run': cmd_run, 'recv': cmd_recv, 'show': cmd_show, 'entry': cmd_entry, 'fix': cmd_fix, 'apply': cmd_apply}[cmd](a[1:])
+    {'mech': cmd_mech, 'cut': cmd_cut, 'run': cmd_run, 'recv': cmd_recv, 'show': cmd_show, 'entry': cmd_entry, 'fix': cmd_fix, 'apply': cmd_apply, 'preview': cmd_preview}[cmd](a[1:])

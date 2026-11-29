@@ -24,6 +24,10 @@ TRIG_DROP = set('头一把火 我来借水 把名字刻进石头 迎日祷 解�
                 '接上去要能受力 先尝三分 替人疼 认输就停 最后一个走 交给空鞘的老人 收尸日 头一回上阵 头一回挂彩 谁来都给一碗'.split())
 
 
+CALL1 = '【调用】说到%s归谁、这一域的祭司求得来什么、朝这一域起的誓作不作数的时候用。'
+CALL2 = '【调用】说到%s归谁、这一域的祭司求得来什么、朝这一域起的誓作不作数的时候用。写这一域的圣印和座印、它的坛日、朝正位祷告和朝逆位讨东西的场面也用。'
+
+
 def read(p):
     return open(p, encoding='utf-8').read().replace('\r', '')
 
@@ -100,8 +104,10 @@ def main():
         trig = [w for w in trig if w not in TRIG_DROP]
         if d not in trig:
             trig.insert(0, d)
+        if any(l.startswith('- 象：') for l in body):      # 第二版的条目带象：咏唱末一行的术名【域·象】也叫得醒它
+            trig.append('【%s·' % d[:-2])
         assert all('`' not in w and '/' not in w for w in trig), (d, trig)
-        out += ['## 奥尔德兰·神域｜%s' % d, '', '【调用】说到%s归谁、这一域的祭司求得来什么、朝这一域起的誓作不作数的时候用。' % d.replace('之域', '这一域'), '']
+        out += ['## 奥尔德兰·神域｜%s' % d, '', CALL2 % d.replace('之域', '这一域') if any(l.startswith('- 象：') for l in body) else CALL1 % d.replace('之域', '这一域'), '']
         out += body
         out += ['', '> 条目设置：文件夹 %s，触发 %s，黑名单 无，范围 用户与AI，深度 2。' % (FOLDER_GOD, '、'.join(trig)), '']
     write(os.path.join(ROOT, '通用条目', '神域_七十二域.md'), '\n'.join(out))
