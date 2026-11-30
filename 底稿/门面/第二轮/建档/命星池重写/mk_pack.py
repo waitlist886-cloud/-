@@ -7,7 +7,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 HERE = '底稿/门面/第二轮/建档/命星池重写/'
 NL = chr(10)
 pool = {}
-for s in json.load(open('底稿/门面/小样_外壳/data/stars.json', encoding='utf-8'))['stars']:
+_SRC = HERE + '改前_stars.json' if os.path.exists(HERE + '改前_stars.json') else '底稿/门面/小样_外壳/data/stars.json'          # 写回过以后，原来的牌面字在 改前_stars.json
+for s in json.load(open(_SRC, encoding='utf-8'))['stars']:
     pool.setdefault(s['name'], s)
 
 
@@ -122,11 +123,12 @@ C = [
      '要的是给它一个真主动，做一件被动做不到的、更大的事。可以抓的方向：一脚踏下去，方圆一大片的地脉在地面上亮出走向，所有人都看得见；或者让一处要断、要喷的地脉推迟一夜、改一回道。' + NL + NL + old('大地之聆')),
 ]
 
-os.makedirs(HERE + '包', exist_ok=True)
-os.makedirs(HERE + '交稿', exist_ok=True)
-for key, lst in (('A', A), ('B', B), ('C', C)):
-    out = [RULES, '', '# 这一份要写的星', '']
-    for name, note in lst:
-        out += ['## ' + name, '', note, '']
-    open(HERE + '包/样稿_%s.md' % key, 'w', encoding='utf-8', newline=NL).write(NL.join(out))
-    print(key, len(lst), '颗', len(NL.join(out)), '字')
+if __name__ == "__main__":
+    os.makedirs(HERE + '包', exist_ok=True)
+    os.makedirs(HERE + '交稿', exist_ok=True)
+    for key, lst in (('A', A), ('B', B), ('C', C)):
+        out = [RULES, '', '# 这一份要写的星', '']
+        for name, note in lst:
+            out += ['## ' + name, '', note, '']
+        open(HERE + '包/样稿_%s.md' % key, 'w', encoding='utf-8', newline=NL).write(NL.join(out))
+        print(key, len(lst), '颗', len(NL.join(out)), '字')

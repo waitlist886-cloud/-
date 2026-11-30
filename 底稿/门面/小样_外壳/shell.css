@@ -101,6 +101,12 @@ body.sh-busy #oldBtn{opacity:0;pointer-events:none;transition:opacity .3s}
 .b2-gh{margin:24px 0 10px;font-size:13px;font-weight:400;letter-spacing:.4em;color:var(--dim)}
 .b2-gh small{margin-left:12px;letter-spacing:.1em;font-size:11.5px;color:#8f877a}
 .b2-note{margin:10px 0 0;font-size:12.5px;line-height:1.85;color:#b9b09c;max-width:900px}
+/* 11-30 命星牌面：描述、稀有度、持有者 */
+.bx-detail p.bx-sbrief,.bx-sbrief{margin:12px 0 0;font-size:15.5px;line-height:1.75;color:#f6ecd2;font-weight:600}
+.bx-detail p.bx-srare,.bx-srare{margin:8px 0 12px;padding-left:10px;border-left:2px solid rgba(214,184,116,.45);font-size:12.5px;line-height:1.8;color:#a89f8b}
+.bx-shold{margin:12px 0 0;padding:9px 12px;border:1px solid rgba(214,184,116,.32);border-radius:8px;font-size:12.5px;line-height:1.8;color:#b9b09c;background:rgba(214,184,116,.06)}
+.bx-shold b{display:block;color:#efe1bf;font-weight:600;letter-spacing:.04em}
+.bx-shold span{display:block}
 .b2-note b{color:#efe1bf;font-weight:600}
 /* 卡 */
 .b2-grid{display:grid;gap:10px}

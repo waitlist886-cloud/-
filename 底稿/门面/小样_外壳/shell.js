@@ -585,6 +585,26 @@
     if (!F.race || F.race === 'custom') return true;
     return need.some((t) => { const [r, sb] = String(t).split(':'); return r === F.race && (!sb || !F.sub || sb === F.sub); });
   };
+  // Unique 的原主人：h = { who, era, b, d, lost }，b、d 是总纪年。存世还是已故照玩家这一局开局那一年算；
+  // lost 是卡里写着失踪、不详的，换了纪就写下落不明。数据是 命星池重写/holders.py 从四本书的生卒表算的。
+  const ERA_OFF = { moon: 0, strife: 10080, bronze: 21113, maze: 22059, now: 22059 };
+  const holderState = (h) => {
+    if (!h || !h.who) return '';
+    const y = oyear(), abs = y == null ? null : (ERA_OFF[BS.book] || 0) + y;
+    if (abs == null) return '';
+    if (h.d && h.d <= abs) return '已故';
+    if (h.b && h.b > abs) return '尚未降生';
+    if (h.lost && h.era !== (BS.book === 'now' ? 'maze' : BS.book)) return '下落不明';
+    return '存世';
+  };
+  const holderLine = (h) => { if (!h || !h.who) return ''; const st = holderState(h); return `持有者：${h.who}｜${ERA[h.era] || ''}${st ? '｜' + st : ''}`; };
+  const holderNote = (h) => {          // 这一句也写进凭证，不用“你”
+    if (!h || !h.who) return '';
+    const st = holderState(h);
+    if (st === '存世') return `这颗星古今只属于${h.who}一人，${h.who}眼下在世。它亮了第二回，那个人和世界都会察觉。`;
+    if (st === '已故') return `这颗星古今只属于${h.who}一人，${h.who}已经故去。它是第二回亮起，认得它的人和神会察觉。`;
+    return `这颗星古今只属于${h.who}一人。它亮了第二回，世界会察觉。`;
+  };
   function starPool(kind) {
     const y = oyear(), S = (DATA.stars && DATA.stars.stars) || [];
     const want = KIND_TYPES[kind] || KIND_TYPES.A;
@@ -594,7 +614,7 @@
       if (s.eras) { e = eraVer(s.eras[BS.book], y); if (!e) continue; if (y != null && ((e.from != null && y < e.from) || (e.to != null && y > e.to))) continue; }
       const type = e.type || s.type; if (!want.includes(type)) continue;
       if (s.need && !raceFits(s.need)) continue;
-      out.push({ id: String(s.id != null ? s.id : s.name), name: e.name || s.name, base: s.name, type, tier: e.tier || s.tier || 'Rare', desc: e.desc || s.desc || '', note: e.note || '' });
+      out.push({ id: String(s.id != null ? s.id : s.name), name: e.name || s.name, base: s.name, type, tier: e.tier || s.tier || 'Rare', desc: e.desc || s.desc || '', note: e.note || '', brief: s.brief || '', rare: s.rare || '', holder: s.holder || null });
     }
     return out;
   }
@@ -769,7 +789,7 @@
     守序邪恶: '规矩是梯子，我踩着它往上走。', 中立邪恶: '我等得起，等到该推的那个人自己站到崖边。', 混乱邪恶: '他们怕我，这就够了。' };
   const ID_TITLE = { moon: ['火歌里的名字', '一块木牌，火边的人唱到它'], strife: ['军册的一页', '名字、姓或家、族，三栏'], bronze: ['段城的兵册', '佣兵碑上刻名的那一格'], maze: ['旅印', '公会挂号册上按的那一枚'], now: ['旅印', '黄铜铸的那一版'] };
   const PAPER = { moon: 'hide', strife: 'report', bronze: 'rubbing', maze: 'form', now: 'print' };
-  const TIER_SAY = { Unique: ['这一颗，世上同一时刻只亮在一个人身上。', '你运气倒好。别急着高兴，它要的也多。'], Legend: ['歌里有人带过这一颗。', '留不留，看你。'], Epic: ['还算像样，撑得起一路的本事。', '再往上的，就看你肯不肯再抽。'], Rare: ['都是寻常的星。', '寻常的也能走很远，只是走得辛苦些。'] };
+  const TIER_SAY = { Unique: ['这一颗，从古至今只亮在一个人身上。', '你运气倒好。别急着高兴，它要的也多。'], Legend: ['歌里有人带过这一颗。', '留不留，看你。'], Epic: ['还算像样，撑得起一路的本事。', '再往上的，就看你肯不肯再抽。'], Rare: ['都是寻常的星。', '寻常的也能走很远，只是走得辛苦些。'] };
   /* 她每一步说的话（★，从容、有一点促狭、会催） */
   const LINES = {
     gate: { in: ['要不要我先翻一翻你的前半生？', '翻的话多几章，后面几步我照着先替你填上，到了那一步你再改。'], idle: ['翻不翻，十一步都一样走到门口。别站在门槛上想一整夜。'] },
@@ -1406,7 +1426,7 @@ ${job ? `<p class="b2-note">${esc(yText(y))}公会的秘仪还不替人就职，
   const starOn = (k, id) => !!(BS.focus && BS.focus.k === 'star' && BS.focus.v === k + '|' + id);
   function starCardHTML(t, k, sel, up) {
     const fr = hasArt('star_' + t.tier.toLowerCase()) ? `url('${artUrl('star_' + t.tier.toLowerCase())}')` : 'none';
-    return `<button type="button" class="bx-card bx-star${sel === t.id ? ' picked' : ''}${starOn(k, t.id) ? ' on' : ''}${up ? ' up' : ''}${up && t.tier !== 'Rare' && t.tier !== 'Normal' ? ' lit' : ''}" data-t="${esc(t.tier)}" data-deal data-a="star" data-v="${k}|${esc(t.id)}"><span class="rays"></span><span class="glow"></span><span class="lift"><span class="flip"><span class="face a" style="background-image:var(--sback)"></span><span class="face b" style="background-image:${fr}"><span class="txt"><span class="ty">${esc(t.type)} · ${esc(t.tier)}</span><span class="nm">${esc(t.name)}</span><span class="ds">${esc(clean(t.desc).replace(/^(Passive|Special|Art|Active)。/, ''))}</span></span></span></span></span></button>`;
+    return `<button type="button" class="bx-card bx-star${sel === t.id ? ' picked' : ''}${starOn(k, t.id) ? ' on' : ''}${up ? ' up' : ''}${up && t.tier !== 'Rare' && t.tier !== 'Normal' ? ' lit' : ''}" data-t="${esc(t.tier)}" data-deal data-a="star" data-v="${k}|${esc(t.id)}"><span class="rays"></span><span class="glow"></span><span class="lift"><span class="flip"><span class="face a" style="background-image:var(--sback)"></span><span class="face b" style="background-image:${fr}"><span class="txt"><span class="ty">${esc(t.type)} · ${esc(t.tier)}</span><span class="nm">${esc(t.name)}</span><span class="ds">${esc(t.brief ? clean(t.brief) : clean(t.desc).replace(/^(Passive|Special|Art|Active)。/, ''))}</span></span></span></span></span></button>`;
   }
   STEP[8] = () => {
     const empty = !((DATA.stars && DATA.stars.stars) || []).length;
@@ -1507,7 +1527,7 @@ ${F['star' + k] === '*' ? `<div class="bx-sact"><span class="at">留下的</span
           : at === 'keep-off' ? b('shold', `改放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dimmed' : '') + b('sdrop', `撤下，落进${TRAY.gone}`) : '';
     const tip = at === 'gone' ? `<p class="b2-note">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class="b2-note">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class="b2-note">已经留下，不在台面上，再抽不动它。</p>` : '';
     return { html: `<h2>${esc(t.name)}</h2><span class="tag">${esc(t.type)}</span><span class="tag g t-${t.tier}">${esc(t.tier)}</span>
-<div class="bx-sact"><span class="at">${AT}</span>${acts}</div>${tip}${t.name !== t.base ? `<p class="b2-note">迷宫纪1001年叫它${esc(t.base)}。</p>` : ''}${t.note ? `<h5>在${esc(BS.era)}</h5><p>${esc(clean(t.note))}</p>` : ''}<p>${esc(clean(t.desc))}</p>`, primary: at === 'hand' || at === 'hold' ? '留下这一颗' : undefined };
+<div class="bx-sact"><span class="at">${AT}</span>${acts}</div>${tip}${t.name !== t.base ? `<p class="b2-note">迷宫纪1001年叫它${esc(t.base)}。</p>` : ''}${t.brief ? `<p class="bx-sbrief">${esc(clean(t.brief))}</p>` : ''}${t.rare ? `<p class="bx-srare">${esc(clean(t.rare))}</p>` : ''}${t.note ? `<h5>在${esc(BS.era)}</h5><p>${esc(clean(t.note))}</p>` : ''}<p>${esc(clean(t.desc))}</p>${t.holder ? `<p class="bx-shold"><b>${esc(holderLine(t.holder))}</b><span>${esc(holderNote(t.holder))}</span></p>` : ''}`, primary: at === 'hand' || at === 'hold' ? '留下这一颗' : undefined };
   };
 
   // 九、誓心与出身：九张誓心牌，一张一句誓词；底下是这一纪的册子
@@ -1773,7 +1793,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
       const s = starOf(k);
       if (!s) return '';
       if (s.custom) { const ty = F['sc' + k + 't'] || (KIND_TYPES[k] || KIND_TYPES.A)[0]; return `【自定义${ty}】${clean(F['sc' + k + 'n'] || '未命名')}(${ty} | ${F['sc' + k + 'r'] || 'Rare'})：${clean(F['sc' + k + 'd'] || '未详述')}`; }
-      return `${s.name}(${s.type} | ${s.tier})：${clean(s.desc)}${s.note ? '　' + era + '：' + clean(s.note) : ''}${s.base && s.base !== s.name ? '　迷宫纪1001年叫' + s.base : ''}`;
+      return `${s.name}(${s.type} | ${s.tier})：${clean(s.desc)}${s.note ? '　' + era + '：' + clean(s.note) : ''}${s.holder ? '　' + holderNote(s.holder) : ''}${s.base && s.base !== s.name ? '　迷宫纪1001年叫' + s.base : ''}`;
     };
     const NOPICK = '未选择（照这一纪的规矩来，由 AI 补一颗，开场说明）';
     const ps = ['S', 'P'].map((k) => st1(k) || (KIND_NAME[k] + ' ' + NOPICK));
