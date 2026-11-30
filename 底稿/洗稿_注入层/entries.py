@@ -185,7 +185,7 @@ def recv_lines(name, job, apply, done):
 def cmd_pack(name):
     os.makedirs(PACK, exist_ok=True)
     demo = name.startswith('示范')          # 示范条是重写，另一份说明，带上主提示词里现行的写法
-    brief = open(os.path.join(HERE, '派活说明_示范.md' if demo else '派活说明_照命定之诗.md' if name.startswith(('主二', '条二')) else '派活说明_主提示词.md' if 'lines' in load_jobs().get(name, {}) else '派活说明_注入层.md'), encoding='utf-8').read()
+    brief = open(os.path.join(HERE, '派活说明_示范.md' if demo else '派活说明_照命定之诗.md' if name.startswith(('主二', '条二', '条三')) else '派活说明_主提示词.md' if 'lines' in load_jobs().get(name, {}) else '派活说明_注入层.md'), encoding='utf-8').read()
     if demo:
         p07 = open(os.path.join(ROOT, '底稿/状态栏/大框/主提示词/07_正文怎么写.md'), encoding='utf-8').read().replace('\r\n', NL)
         a, b, c, d = p07.index('## 旁白怎么写'), p07.index('## 设定怎么用'), p07.index('## 示范'), len(p07)
