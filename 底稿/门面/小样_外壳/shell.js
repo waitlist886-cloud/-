@@ -1861,19 +1861,44 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
   const loadQuick = () => (QK ? Promise.resolve(QK) : getJSON('data/quick.json', null).then((d) => (QK = d && d.books ? d : { books: {}, templates: [] })));
   const QK_BOOKS = ['now', 'moon', 'strife', 'bronze', 'maze'];
   const QK_SEX = ['男', '女', '无性', '自定义'];
-  // 皮（11-30 样张）：快速建档照纪元换一身，栏名换成那一纪手里那一张的叫法，底下小字配白话。眼下只有此刻（车票），别的纪照 _ 那一套
+  // 皮（11-30）：快速建档照纪元换一身，五纪各拿那一纪手里那一张（此刻车票、前传公会挂号表、山铜纪兵册拓片、纷争纪军册、月银纪火边木牌），
+  // 栏名换那一张上的叫法、底下小字配白话；票面图 assets/qk/head_<纪>.webp（此刻用 ticket_now.webp），地标 quick.json 里的 land；印照 SEAL_NAME 那一套。
+  // rows 是票根上那几行的名目（乘车人、纪年、下车站、族、命路、本事、须知、进门）；doc 是票面签字栏上头那一行小字。
   const QK_LAB = {
     _: { hd: ['建 档 · 快 速', '一张表填完就进'], tpl: ['从一个现成的人开始', '点一张，表就填好了，还能改'], where: ['从哪里开始', ''], who: ['你是谁', ''], skill: ['本事', ''], go: ['上路', ''], btn: '带着这张牌进门', prev: ['凭证预览', '带进门的就是这一段'] },
-    now: { hd: ['乘 车 凭 证', '一张票填完就进站'], tpl: ['常用的票', '点一张，票面就填好了，还能改'], where: ['出发站', '从哪里开始'], who: ['乘车人', '你是谁'], skill: ['随身行李', '本事和命星'], go: ['乘车须知', '为什么上路、世界设置、怎么进站'], btn: '检票进站', prev: ['票 根', '沿虚线撕下的这一截'] },
+    now: { hd: ['乘 车 凭 证', '一张票填完就进站'], tpl: ['常用的票', '点一张，票面就填好了，还能改'], where: ['出发站', '从哪里开始'], who: ['乘车人', '你是谁'], skill: ['随身行李', '本事和命星'], go: ['乘车须知', '为什么上路、世界设置、怎么进站'], btn: '检票进站', prev: ['票 根', '沿虚线撕下的这一截'],
+      rows: ['乘车人', '纪年', '下车站', '族', '命路', '随身', '须知', '进站'], stamp: ['已检', '迷宫纪 1001'], land: '下车站的风景', face: 'ticket_now' },
+    maze: { hd: ['挂 号 表', '一张表填完就去按印'], tpl: ['常用的挂号表', '点一张，表就填好了，还能改'], where: ['开局', '从哪里开始'], who: ['挂号人', '你是谁'], skill: ['本事登记', '本事和命星'], go: ['入会须知', '为什么上路、世界设置、怎么进门'], btn: '按印进门', prev: ['存 根', '公会留底的这一截'],
+      rows: ['挂号人', '纪年', '开局', '族', '命路', '本事', '须知', '进门'], stamp: ['公会', '蜡印'], land: '井口这些年的样子', doc: '冒险者公会 · 挂号表' },
+    bronze: { hd: ['兵 册', '一页拓片填完就进'], tpl: ['常用的兵册', '点一张，这一页就填好了，还能改'], where: ['入册', '从哪里开始'], who: ['名下', '你是谁'], skill: ['手上的本事', '本事和命星'], go: ['册后的话', '为什么上路、世界设置、怎么进门'], btn: '凿印进门', prev: ['碑 角', '拓下来的这一角'],
+      rows: ['名下', '纪年', '入册', '族', '命路', '本事', '册后', '进门'], stamp: ['凿印', '山铜纪'], land: '碑立着的地方', doc: '段城兵册 · 佣兵碑拓' },
+    strife: { hd: ['军 册', '一页军册填完就上墙'], tpl: ['常用的军册', '点一张，这一页就填好了，还能改'], where: ['上墙', '从哪里开始'], who: ['名字栏', '你是谁'], skill: ['兵器与本事', '本事和命星'], go: ['军令', '为什么上路、世界设置、怎么进门'], btn: '按红印进门', prev: ['存 根', '军册撕下的这一角'],
+      rows: ['名字', '纪年', '上墙', '族', '命路', '本事', '军令', '进门'], stamp: ['红印', '纷争纪'], land: '那一道墙', doc: '长垒军册' },
+    moon: { hd: ['火 边 木 牌', '刻完名字就走'], tpl: ['常用的木牌', '点一张，木牌就刻好了，还能改'], where: ['哪一堆火', '从哪里开始'], who: ['刻名', '你是谁'], skill: ['手里的兵器', '本事和命星'], go: ['火边的话', '为什么上路、世界设置、怎么进门'], btn: '烙下炭痕进门', prev: ['木 牌 背 面', '带在身上的这一面'],
+      rows: ['名字', '纪年', '哪一堆火', '族', '兵器', '本事', '火边的话', '进门'], stamp: ['炭痕', '月银纪'], land: '火光照不到的远处', doc: '火边木牌' },
   };
   // 此刻那一张票印的车次（★）：照下车的地方挑。黑耀那边是渊月列车，东陆是星纱列车（卡里两条都有），空港、海港、河镇换成空艇、客船、河船
   const QK_TRAIN = [[/烬灭之都/, '渊月列车'], [/风铃空港/, '风铃空港 · 空艇'], [/银帆海港/, '银帆海港 · 客船'], [/河灯镇/, '河灯镇 · 河船']];
-  const qkSkin = () => (BS && BS.vis === 'now' ? 'now' : '');
+  const qkSkin = () => (!BS ? '' : BS.vis === 'now' ? 'now' : QK_LAB[BS.book] ? BS.book : '');
   const qkH2 = (l, extra) => `<h2>${esc(l[0])}${l[1] || extra ? `<small>${esc(l[1] || extra)}</small>` : ''}</h2>`;
-  function qkTicketHTML() {
-    const site = BS.m.site || '', tr = (QK_TRAIN.find((x) => x[0].test(site)) || [0, '星纱列车'])[1];
-    return `<div class="bq-tkf" style="background-image:url('${absA('assets/qk/ticket_now.webp')}')"><div class="tk-to"><small>${esc(tr)} · 乘车凭证</small><b>${esc(site || '下车站未定')}</b><i>迷宫纪一〇〇一年　<span class="tk-who">${esc(F.name ? clean(F.name) : '乘车人未填')}</span></i></div></div>`;
+  const qkWhere = () => (BS.m.site || (BS.free ? (F.place ? clean(F.place) : '自己报的那一年') : String(BS.m.line || '').split('·').pop()));
+  const qkLand = () => {
+    if (BS.vis === 'now') { const s = ((QK.books.now || {}).sites || []).find((x) => x.n === BS.m.site); return s && s.land ? s : null; }
+    const b = QK.books[BS.book]; return b && b.land ? b : null;
+  };
+  // 票面：上半截一幅版画、签字栏里写到哪去、谁
+  function qkFaceHTML() {
+    const sk = qkSkin(), L = QK_LAB[sk], y = oyear();
+    const doc = sk === 'now' ? (QK_TRAIN.find((x) => x[0].test(BS.m.site || '')) || [0, '星纱列车'])[1] + ' · 乘车凭证' : L.doc;
+    const when = sk === 'now' ? '迷宫纪一〇〇一年' : BS.era + (y != null ? yText(y) : '');
+    return `<div class="bq-tkf" style="background-image:url('${absA('assets/qk/' + (L.face || 'head_' + sk) + '.webp')}')"><div class="tk-to"><small>${esc(doc)}</small><b>${esc(qkWhere() || '未定')}</b><i>${esc(when)}　<span class="tk-who">${esc(F.name ? clean(F.name) : L.rows[0] + '未填')}</span></i></div></div>`;
   }
+  // 表头那一条地标版画（照那一纪的墨色压成单色）
+  function qkVigHTML() {
+    const l = qkLand(), L = QK_LAB[qkSkin()]; if (!l) return '';
+    return `<figure class="qk-vig"><span class="vi"><img src="${absA(l.land)}" alt="" loading="lazy"></span><figcaption>${esc(L.land)}<b>${esc(l.cap || '')}</b></figcaption></figure>`;
+  }
+  const QK_ORN = '<i class="qk-cn tl"></i><i class="qk-cn tr"></i><i class="qk-cn bl"></i><i class="qk-cn br"></i><i class="qk-ros"></i>';
   // 起点 → 跟书里“从这里进”交给外壳的那一份 m 一样
   function qkM(bk, st) {
     if (bk === 'now') {
@@ -1940,12 +1965,12 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     const tiers = TIERS.filter((t) => t[0] !== '传奇·凡极' || (BS.book === 'maze' && (y || 0) >= 318)).map((t) => qkOpt(t[0], t[0] + '　' + t[1], tierKey() === t[0])).join('');
     const wishes = (WISH[BS.book] || []).concat(WISH_ALL).map((w) => qkOpt(w[0], w[0], F.wishPick === w[0])).join('');
     const [qc, qb] = qkExtra(), sk = qkSkin(), L = QK_LAB[sk] || QK_LAB._;
-    return `<div class="bx bq" data-era="${v}" data-skin="${sk}" style="--bb:url('${absA('assets/bb_' + k + '.webp')}')">
+    return `<div class="bx bq${sk ? ' sk' : ''}" data-era="${v}" data-skin="${sk}" style="--bb:url('${absA('assets/bb_' + k + '.webp')}')">
 <div class="bx-bg" style="background-image:url('${absA('assets/era_' + k + '.webp')}')"></div><div class="bx-mat"></div><div class="bx-vig"></div>
 <div class="bq-scroll"><div class="bq-in">
-${sk === 'now' ? qkTicketHTML() : ''}<header class="bq-hd"><small>${esc(L.hd[0])}</small><h1>${esc(L.hd[1])}</h1><p>只有名字一定要写，别的空着，她照这一纪的规矩替你补上，凭证里会写明哪几样是她补的。想一步一步慢慢捏人，点底下的“改走十一步”。</p></header>
+${sk ? qkFaceHTML() : ''}<header class="bq-hd"><small>${esc(L.hd[0])}</small><h1>${esc(L.hd[1])}</h1><p>只有名字一定要写，别的空着，她照这一纪的规矩替你补上，凭证里会写明哪几样是她补的。想一步一步慢慢捏人，点底下的“改走十一步”。</p></header>
 ${T.length ? `<section class="bq-tpl">${qkH2(L.tpl)}<div class="bq-tps">${T.map((t, i) => `<button type="button" class="bq-tp" data-q="tpl" data-i="${(QK.templates || []).indexOf(t)}"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></button>`).join('')}</div></section>` : ''}
-<div class="bq-grid"><div class="bq-form">
+<div class="bq-grid">${sk ? QK_ORN : ''}<div class="bq-form">${sk ? qkVigHTML() : ''}
 <section class="bq-sec">${qkH2(L.where)}
 <div class="bq-row"><label class="bq-f"><span>时代</span><select data-q="book">${QK_BOOKS.map((b) => qkOpt(b, b === 'now' ? '迷宫纪 · 此刻（1001年）' : (QK.books[b] || {}).name || ERA[b], b === bk)).join('')}</select></label>
 <label class="bq-f w2"><span>${bk === 'now' ? '落在哪' : '从哪一条主线开局'}</span><select data-q="start">${qkStartHTML()}</select></label></div>
@@ -1978,7 +2003,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
 <label class="bq-chk"><input type="checkbox" data-q="entry"${entryOf() === 'life' ? ' checked' : ''}><span>先在殿里听她念一遍前半生，再推门<small>不勾就跳过那一轮，第一条回复直接是第一幕。跳过的话少一段前半生和旅印代码块，进了局随时说“给我一份旅印”就补。</small></span></label>
 </section>
 </div>
-<aside class="bq-prev">${sk === 'now' ? `<div class="bq-stub"><div class="st-hd">${esc(L.prev[0])}<small>${esc(L.prev[1])}</small></div><dl class="st-dl"></dl><div class="st-stamp" aria-hidden="true"><b>已检</b><i>迷宫纪 1001</i></div></div><details class="st-full"><summary>凭证全文</summary><pre class="bq-pre"></pre></details>` : `${qkH2(L.prev)}<pre class="bq-pre"></pre>`}</aside></div>
+<aside class="bq-prev">${sk ? `<div class="bq-stub"><div class="st-hd">${esc(L.prev[0])}<small>${esc(L.prev[1])}</small></div><dl class="st-dl"></dl><div class="st-stamp" aria-hidden="true"><b>${esc(L.stamp[0])}</b><i>${esc(L.stamp[1])}</i></div></div><details class="st-full"><summary>凭证全文</summary><pre class="bq-pre"></pre></details>` : `${qkH2(L.prev)}<pre class="bq-pre"></pre>`}</aside></div>
 <p class="bq-err" aria-live="polite"></p>
 </div></div>
 <nav class="bq-ctl"><button type="button" class="bt" data-q="out">${frame ? '回到书里' : '回到牌桌'}</button><button type="button" class="bt" data-q="full">改走十一步</button><button type="button" class="bt pri" data-q="go">${esc(L.btn)}</button></nav>
@@ -1996,11 +2021,11 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     const dl = $b('.st-dl');
     if (dl) {
       const st = (k) => { const s = starOf(k); return s ? (s.custom ? '自定义' : s.name) : '由她补'; }, y = oyear();
-      const rows = [['乘车人', F.name ? clean(F.name) : '未填'], ['纪年', BS.era + (y != null ? yText(y) : '')], ['下车站', BS.m.site || (BS.free ? (F.place || '自己报的那一年') : BS.m.line || '')],
-        ['族', raceText() || '由她定'], [BS.book === 'moon' ? '兵器' : '命路', (BS.book === 'moon' ? F.weapon : F.path) || '由她定'], ['随身', STAR_KINDS.map(st).join('　')],
-        ['须知', OPTS.map(([k]) => optOf(k)).join('·')], ['进站', entryOf() === 'life' ? '先在殿里听前半生' : '直接开场']];
-      dl.innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
-      const w = $b('.tk-who'); if (w) w.textContent = F.name ? clean(F.name) : '乘车人未填';
+      const R = (QK_LAB[qkSkin()] || {}).rows || ['名字', '纪年', '起点', '族', '命路', '命星', '设置', '进门'];
+      const vals = [F.name ? clean(F.name) : '未填', BS.era + (y != null ? yText(y) : ''), qkWhere(), raceText() || '由她定', (BS.book === 'moon' ? F.weapon : F.path) || '由她定',
+        STAR_KINDS.map(st).join('　'), OPTS.map(([k]) => optOf(k)).join('·'), entryOf() === 'life' ? '先在殿里听前半生' : '直接开场'];
+      dl.innerHTML = R.map((a, i) => `<dt>${esc(a)}</dt><dd>${esc(vals[i])}</dd>`).join('');
+      const w = $b('.tk-who'); if (w) w.textContent = F.name ? clean(F.name) : R[0] + '未填';
     }
   }
   async function qkRedo(keepScroll) {
@@ -2052,7 +2077,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
         const why = qkCheck(); if (why) { err(why); const n = !String(F.name || '').trim() && $b('[data-f="name"]'); if (n) n.focus(); return; }
         err(''); validate(); F._sealed = 1; pend = BS.m;
         (window.__sfx || (() => {}))('seal');
-        const stub = $b('.bq-stub'); if (stub) { stub.classList.add('stamped'); await T(950); }          // 此刻那一张：票根上盖一枚检票戳
+        const stub = $b('.bq-stub'); if (stub) { stub.classList.add('stamped'); await T(950); }          // 票根上盖那一纪的印（检票戳、蜡印、凿印、红印、炭痕）
         leave(credential());
       }
     };
