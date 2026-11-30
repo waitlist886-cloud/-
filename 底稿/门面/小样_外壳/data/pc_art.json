@@ -1,35 +1,995 @@
 {
  "about": "建档体格与立绘的预览，照状态栏主角预设（gh_pc.json）出的，pc_art.py 写",
  "pc": {
+  "丘陵半身人·女·小个子": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_hf_ql_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_hf_ql_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_hf_ql_f1.webp"
+  },
+  "丘陵半身人·男·小个子": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_hf_ql_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_hf_ql_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_hf_ql_m1.webp"
+  },
+  "列车提夫林·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_lc_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_lc_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_lc_f1.webp"
+  },
+  "列车提夫林·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_lc_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_lc_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_lc_f2.webp"
+  },
+  "列车提夫林·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_lc_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_lc_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_lc_m1.webp"
+  },
+  "列车提夫林·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_lc_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_lc_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_lc_m2.webp"
+  },
+  "半精灵·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_bj_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_bj_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_bj_f1.webp"
+  },
+  "半精灵·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_bj_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_bj_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_bj_f2.webp"
+  },
+  "半精灵·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_bj_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_bj_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_bj_m1.webp"
+  },
+  "半精灵·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_bj_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_bj_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_bj_m2.webp"
+  },
+  "商旅半身人·女·小个子": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_hf_sl_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_hf_sl_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_hf_sl_f1.webp"
+  },
+  "商旅半身人·男·小个子": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_hf_sl_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_hf_sl_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_hf_sl_m1.webp"
+  },
+  "圣域之卵·女·化形": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_td_sy_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_td_sy_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_td_sy_f1.webp"
+  },
+  "圣域之卵·男·化形": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_td_sy_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_td_sy_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_td_sy_m1.webp"
+  },
+  "圣堂属民·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_st_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_st_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_st_f1.webp"
+  },
+  "圣堂属民·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_st_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_st_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_st_f2.webp"
+  },
+  "圣堂属民·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_st_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_st_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_st_f3.webp"
+  },
+  "圣堂属民·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_st_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_st_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_st_m2.webp"
+  },
+  "圣堂属民·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_st_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_st_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_st_m3.webp"
+  },
+  "圣堂属民·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_st_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_st_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_st_m1.webp"
+  },
+  "垒工矮人·女·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_lg_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_lg_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_lg_f1.webp"
+  },
+  "垒工矮人·男·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_lg_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_lg_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_lg_m1.webp"
+  },
+  "垒民·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_lm_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_lm_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_lm_f1.webp"
+  },
+  "垒民·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_lm_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_lm_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_lm_f2.webp"
+  },
+  "垒民·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_lm_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_lm_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_lm_f3.webp"
+  },
+  "垒民·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_lm_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_lm_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_lm_m2.webp"
+  },
+  "垒民·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_lm_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_lm_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_lm_m3.webp"
+  },
+  "垒民·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_lm_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_lm_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_lm_m1.webp"
+  },
+  "垒生半兽人·女·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_ls_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_ls_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_ls_f1.webp"
+  },
+  "垒生半兽人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_ls_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_ls_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_ls_f2.webp"
+  },
+  "垒生半兽人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_ls_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_ls_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_ls_m2.webp"
+  },
+  "垒生半兽人·男·魁梧": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_ls_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_ls_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_ls_m1.webp"
+  },
+  "城市兽耳·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_cs_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_cs_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_cs_f1.webp"
+  },
+  "城市兽耳·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_cs_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_cs_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_cs_f2.webp"
+  },
+  "城市兽耳·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_cs_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_cs_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_cs_m2.webp"
+  },
+  "城市兽耳·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_cs_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_cs_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_cs_m1.webp"
+  },
+  "夜翼系·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_ye_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_ye_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_ye_f1.webp"
+  },
+  "夜翼系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_ye_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_ye_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_ye_f2.webp"
+  },
+  "夜翼系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_ye_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_ye_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_ye_f3.webp"
+  },
+  "夜翼系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_ye_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_ye_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_ye_m2.webp"
+  },
+  "夜翼系·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_ye_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_ye_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_ye_m3.webp"
+  },
+  "夜翼系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_ye_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_ye_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_ye_m1.webp"
+  },
+  "天脊龙裔·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_tj_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_tj_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_tj_f1.webp"
+  },
+  "天脊龙裔·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_tj_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_tj_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_tj_f2.webp"
+  },
+  "天脊龙裔·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_tj_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_tj_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_tj_m2.webp"
+  },
+  "天脊龙裔·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_tj_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_tj_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_tj_m1.webp"
+  },
+  "契约民·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qy_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qy_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qy_f1.webp"
+  },
+  "契约民·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qy_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qy_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qy_f2.webp"
+  },
+  "契约民·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qy_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qy_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qy_f3.webp"
+  },
+  "契约民·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qy_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qy_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qy_m2.webp"
+  },
+  "契约民·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qy_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qy_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qy_m3.webp"
+  },
+  "契约民·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qy_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qy_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qy_m1.webp"
+  },
+  "契约矮人·女·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_qy_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_qy_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_qy_f1.webp"
+  },
+  "契约矮人·男·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_qy_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_qy_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_qy_m1.webp"
+  },
+  "市集半身人·女·小个子": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_hf_sj_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_hf_sj_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_hf_sj_f1.webp"
+  },
+  "市集半身人·男·小个子": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_hf_sj_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_hf_sj_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_hf_sj_m1.webp"
+  },
+  "帝都魔族·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_dd_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_dd_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_dd_f1.webp"
+  },
+  "帝都魔族·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_dd_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_dd_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_dd_f2.webp"
+  },
+  "帝都魔族·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_dd_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_dd_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_dd_f3.webp"
+  },
+  "帝都魔族·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_dd_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_dd_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_dd_m2.webp"
+  },
+  "帝都魔族·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_dd_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_dd_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_dd_m3.webp"
+  },
+  "帝都魔族·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_dd_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_dd_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_dd_m1.webp"
+  },
+  "断崖矮人·女·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_dy_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_dy_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_dy_f1.webp"
+  },
+  "断崖矮人·男·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_dy_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_dy_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_dy_m1.webp"
+  },
   "晨曦人·女·丰腴": {
-   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/por_pc_h_cx_f1.webp",
-   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/face_pc_h_cx_f1.webp",
-   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/art_pc_h_cx_f1.webp"
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_cx_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_cx_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_cx_f1.webp"
   },
   "晨曦人·女·均匀": {
-   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/por_pc_h_cx_f2.webp",
-   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/face_pc_h_cx_f2.webp",
-   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/art_pc_h_cx_f2.webp"
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_cx_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_cx_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_cx_f2.webp"
   },
   "晨曦人·女·纤细": {
-   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/por_pc_h_cx_f3.webp",
-   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/face_pc_h_cx_f3.webp",
-   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/art_pc_h_cx_f3.webp"
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_cx_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_cx_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_cx_f3.webp"
   },
   "晨曦人·男·中等": {
-   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/por_pc_h_cx_m2.webp",
-   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/face_pc_h_cx_m2.webp",
-   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/art_pc_h_cx_m2.webp"
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_cx_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_cx_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_cx_m2.webp"
   },
   "晨曦人·男·偏瘦": {
-   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/por_pc_h_cx_m3.webp",
-   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/face_pc_h_cx_m3.webp",
-   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/art_pc_h_cx_m3.webp"
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_cx_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_cx_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_cx_m3.webp"
   },
   "晨曦人·男·健壮": {
-   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/por_pc_h_cx_m1.webp",
-   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/face_pc_h_cx_m1.webp",
-   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d155154e131e62b67b0b7be3612cfeeca7bf6bc4/art_pc_h_cx_m1.webp"
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_cx_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_cx_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_cx_m1.webp"
+  },
+  "暗精灵·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_an_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_an_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_an_f1.webp"
+  },
+  "暗精灵·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_an_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_an_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_an_f2.webp"
+  },
+  "暗精灵·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_an_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_an_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_an_m1.webp"
+  },
+  "暗精灵·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_an_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_an_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_an_m2.webp"
+  },
+  "月镜人·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_yj_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_yj_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_yj_f1.webp"
+  },
+  "月镜人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_yj_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_yj_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_yj_f2.webp"
+  },
+  "月镜人·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_yj_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_yj_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_yj_f3.webp"
+  },
+  "月镜人·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_yj_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_yj_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_yj_m2.webp"
+  },
+  "月镜人·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_yj_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_yj_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_yj_m3.webp"
+  },
+  "月镜人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_yj_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_yj_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_yj_m1.webp"
+  },
+  "木精灵·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_mu_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_mu_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_mu_f1.webp"
+  },
+  "木精灵·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_mu_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_mu_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_mu_f2.webp"
+  },
+  "木精灵·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_mu_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_mu_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_mu_m1.webp"
+  },
+  "木精灵·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_mu_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_mu_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_mu_m2.webp"
+  },
+  "林猎支系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_ll_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_ll_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_ll_f1.webp"
+  },
+  "林猎支系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_ll_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_ll_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_ll_f2.webp"
+  },
+  "林猎支系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_ll_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_ll_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_ll_m2.webp"
+  },
+  "林猎支系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_ll_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_ll_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_ll_m1.webp"
+  },
+  "梦魇系·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_my_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_my_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_my_f1.webp"
+  },
+  "梦魇系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_my_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_my_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_my_f2.webp"
+  },
+  "梦魇系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_my_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_my_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_my_f3.webp"
+  },
+  "梦魇系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_my_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_my_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_my_m2.webp"
+  },
+  "梦魇系·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_my_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_my_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_my_m3.webp"
+  },
+  "梦魇系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_my_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_my_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_my_m1.webp"
+  },
+  "海港人·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_hg_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_hg_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_hg_f1.webp"
+  },
+  "海港人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_hg_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_hg_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_hg_f2.webp"
+  },
+  "海港人·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_hg_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_hg_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_hg_f3.webp"
+  },
+  "海港人·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_hg_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_hg_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_hg_m2.webp"
+  },
+  "海港人·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_hg_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_hg_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_hg_m3.webp"
+  },
+  "海港人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_hg_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_hg_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_hg_m1.webp"
+  },
+  "深潮系·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_sc_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_sc_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_sc_f1.webp"
+  },
+  "深潮系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_sc_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_sc_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_sc_f2.webp"
+  },
+  "深潮系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_sc_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_sc_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_sc_f3.webp"
+  },
+  "深潮系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_sc_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_sc_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_sc_m2.webp"
+  },
+  "深潮系·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_sc_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_sc_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_sc_m3.webp"
+  },
+  "深潮系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_sc_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_sc_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_sc_m1.webp"
+  },
+  "混居半兽人·女·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_hj_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_hj_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_hj_f1.webp"
+  },
+  "混居半兽人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_hj_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_hj_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_hj_f2.webp"
+  },
+  "混居半兽人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_hj_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_hj_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_hj_m2.webp"
+  },
+  "混居半兽人·男·魁梧": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_hj_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_hj_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_hj_m1.webp"
+  },
+  "火门提夫林·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_hm_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_hm_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_hm_f1.webp"
+  },
+  "火门提夫林·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_hm_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_hm_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_hm_f2.webp"
+  },
+  "火门提夫林·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_hm_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_hm_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_hm_m1.webp"
+  },
+  "火门提夫林·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_hm_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_hm_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_hm_m2.webp"
+  },
+  "炉脉矮人·女·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_lm_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_lm_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_lm_f1.webp"
+  },
+  "炉脉矮人·男·敦实": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_d_lm_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_d_lm_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_d_lm_m1.webp"
+  },
+  "炎角系·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_yan_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_yan_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_yan_f1.webp"
+  },
+  "炎角系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_yan_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_yan_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_yan_f2.webp"
+  },
+  "炎角系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_yan_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_yan_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_yan_f3.webp"
+  },
+  "炎角系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_yan_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_yan_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_yan_m2.webp"
+  },
+  "炎角系·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_yan_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_yan_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_yan_m3.webp"
+  },
+  "炎角系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_yan_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_yan_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_yan_m1.webp"
+  },
+  "白骸系·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_bh_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_bh_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_bh_f1.webp"
+  },
+  "白骸系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_bh_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_bh_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_bh_f2.webp"
+  },
+  "白骸系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_bh_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_bh_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_bh_f3.webp"
+  },
+  "白骸系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_bh_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_bh_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_bh_m2.webp"
+  },
+  "白骸系·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_bh_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_bh_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_bh_m3.webp"
+  },
+  "白骸系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_bh_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_bh_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_bh_m1.webp"
+  },
+  "绯宴系·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_fy_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_fy_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_fy_f1.webp"
+  },
+  "绯宴系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_fy_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_fy_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_fy_f2.webp"
+  },
+  "绯宴系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_fy_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_fy_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_fy_f3.webp"
+  },
+  "绯宴系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_fy_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_fy_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_fy_m2.webp"
+  },
+  "绯宴系·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_fy_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_fy_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_fy_m3.webp"
+  },
+  "绯宴系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_fy_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_fy_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_fy_m1.webp"
+  },
+  "苍银龙裔·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cg_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cg_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cg_f1.webp"
+  },
+  "苍银龙裔·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cg_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cg_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cg_f2.webp"
+  },
+  "苍银龙裔·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cg_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cg_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cg_m2.webp"
+  },
+  "苍银龙裔·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cg_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cg_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cg_m1.webp"
+  },
+  "营地半兽人·女·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_yd_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_yd_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_yd_f1.webp"
+  },
+  "营地半兽人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_yd_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_yd_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_yd_f2.webp"
+  },
+  "营地半兽人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_yd_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_yd_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_yd_m2.webp"
+  },
+  "营地半兽人·男·魁梧": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_yd_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_yd_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_yd_m1.webp"
+  },
+  "蔷薇人·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qw_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qw_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qw_f1.webp"
+  },
+  "蔷薇人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qw_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qw_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qw_f2.webp"
+  },
+  "蔷薇人·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qw_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qw_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qw_f3.webp"
+  },
+  "蔷薇人·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qw_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qw_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qw_m2.webp"
+  },
+  "蔷薇人·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qw_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qw_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qw_m3.webp"
+  },
+  "蔷薇人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_qw_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_qw_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_qw_m1.webp"
+  },
+  "被捡到的·女·化形": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_td_jd_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_td_jd_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_td_jd_f1.webp"
+  },
+  "被捡到的·男·化形": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_td_jd_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_td_jd_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_td_jd_m1.webp"
+  },
+  "赎罪者之后·女·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_sz_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_sz_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_sz_f1.webp"
+  },
+  "赎罪者之后·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_sz_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_sz_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_sz_f2.webp"
+  },
+  "赎罪者之后·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_sz_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_sz_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_sz_m2.webp"
+  },
+  "赎罪者之后·男·魁梧": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_o_sz_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_o_sz_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_o_sz_m1.webp"
+  },
+  "赤焰龙裔·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cy_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cy_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cy_f1.webp"
+  },
+  "赤焰龙裔·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cy_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cy_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cy_f2.webp"
+  },
+  "赤焰龙裔·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cy_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cy_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cy_m2.webp"
+  },
+  "赤焰龙裔·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_cy_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_cy_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_cy_m1.webp"
+  },
+  "轰狱系·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_hong_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_hong_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_hong_f1.webp"
+  },
+  "轰狱系·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_hong_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_hong_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_hong_f2.webp"
+  },
+  "轰狱系·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_hong_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_hong_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_hong_f3.webp"
+  },
+  "轰狱系·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_hong_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_hong_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_hong_m2.webp"
+  },
+  "轰狱系·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_hong_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_hong_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_hong_m3.webp"
+  },
+  "轰狱系·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dm_hong_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dm_hong_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dm_hong_m1.webp"
+  },
+  "边境提夫林·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_bj_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_bj_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_bj_f1.webp"
+  },
+  "边境提夫林·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_bj_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_bj_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_bj_f2.webp"
+  },
+  "边境提夫林·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_bj_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_bj_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_bj_m1.webp"
+  },
+  "边境提夫林·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_t_bj_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_t_bj_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_t_bj_m2.webp"
+  },
+  "远裔·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_yy_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_yy_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_yy_f1.webp"
+  },
+  "远裔·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_yy_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_yy_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_yy_f2.webp"
+  },
+  "远裔·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_yy_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_yy_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_yy_m2.webp"
+  },
+  "远裔·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_dr_yy_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_dr_yy_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_dr_yy_m1.webp"
+  },
+  "迷宫都市人·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_mg_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_mg_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_mg_f1.webp"
+  },
+  "迷宫都市人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_mg_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_mg_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_mg_f2.webp"
+  },
+  "迷宫都市人·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_mg_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_mg_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_mg_f3.webp"
+  },
+  "迷宫都市人·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_mg_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_mg_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_mg_m2.webp"
+  },
+  "迷宫都市人·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_mg_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_mg_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_mg_m3.webp"
+  },
+  "迷宫都市人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_mg_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_mg_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_mg_m1.webp"
+  },
+  "逐风狼族·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_zf_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_zf_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_zf_f1.webp"
+  },
+  "逐风狼族·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_zf_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_zf_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_zf_f2.webp"
+  },
+  "逐风狼族·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_zf_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_zf_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_zf_m2.webp"
+  },
+  "逐风狼族·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_zf_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_zf_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_zf_m1.webp"
+  },
+  "铃尾狐族·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_lw_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_lw_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_lw_f1.webp"
+  },
+  "铃尾狐族·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_lw_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_lw_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_lw_f2.webp"
+  },
+  "铃尾狐族·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_lw_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_lw_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_lw_m2.webp"
+  },
+  "铃尾狐族·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_k_lw_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_k_lw_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_k_lw_m1.webp"
+  },
+  "风铃人·女·丰腴": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_fl_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_fl_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_fl_f1.webp"
+  },
+  "风铃人·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_fl_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_fl_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_fl_f2.webp"
+  },
+  "风铃人·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_fl_f3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_fl_f3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_fl_f3.webp"
+  },
+  "风铃人·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_fl_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_fl_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_fl_m2.webp"
+  },
+  "风铃人·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_fl_m3.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_fl_m3.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_fl_m3.webp"
+  },
+  "风铃人·男·健壮": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_h_fl_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_h_fl_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_h_fl_m1.webp"
+  },
+  "骨谷孤雏·女·化形": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_td_gg_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_td_gg_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_td_gg_f1.webp"
+  },
+  "骨谷孤雏·男·化形": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_td_gg_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_td_gg_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_td_gg_m1.webp"
+  },
+  "高等精灵·女·均匀": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_gd_f1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_gd_f1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_gd_f1.webp"
+  },
+  "高等精灵·女·纤细": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_gd_f2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_gd_f2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_gd_f2.webp"
+  },
+  "高等精灵·男·中等": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_gd_m1.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_gd_m1.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_gd_m1.webp"
+  },
+  "高等精灵·男·偏瘦": {
+   "por": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/por_pc_e_gd_m2.webp",
+   "face": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/face_pc_e_gd_m2.webp",
+   "art": "https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@35a4f67d153ca1a9fc796dab2285320de23722ff/art_pc_e_gd_m2.webp"
   }
  }
 }

@@ -110,7 +110,8 @@ def check(old, new):
     if '\n' in new:
         p.append('换行')
     # 专名：原文里的中文人名、地名（两个字以上、带·的）要都在
-    for nm in set(re.findall(r'[一-鿿]{1,6}·[一-鿿]{1,6}', old)):
+    for m in re.finditer(r'([一-鿿]{1,6})·([一-鿿]{1,6})', old):
+        nm = m.group(1)[-2:] + '·' + m.group(2)[:2]          # 只认·两边各两个字，前头的字是句子不是名字
         if nm not in new:
             p.append('少了 ' + nm)
     return p
