@@ -407,6 +407,16 @@
     if (go) { const id = go.dataset.go; close(); C.goEra(id); return; }
   }
 
-  const api = { init, open, close, syncSpoil, isOpen: () => opened, missing: false, get ready() { return ready; } };
+  /* 11-30 月银纪那一本：时代页「这一段的灾祸」和「主线对手」要露图、点得开（用户：“月银纪下面似乎无法直接看强敌的立绘”）。
+     foesOf 给这一段的强敌（带在图鉴强敌里的下标），openFoe 打开图鉴、翻到强敌、点开那一张 */
+  function foesOf(eraId) {
+    if (!D) return [];
+    return (D.foes || []).map((f, i) => ({ f, i })).filter(({ f }) => !hiddenFoe(f) && f.at && (Array.isArray(f.at) ? f.at.includes(eraId) : f.at[eraId]));
+  }
+  function openFoe(i, eraId) {
+    if (!D) return;
+    open(eraId); tab = 'foes'; chip = '全部'; renderTabs(); renderList(); openPanel('foes', i);
+  }
+  const api = { init, open, close, syncSpoil, foesOf, openFoe, isOpen: () => opened, missing: false, get ready() { return ready; } };
   window.Atlas = api;
 })();

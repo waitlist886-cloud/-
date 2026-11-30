@@ -145,6 +145,12 @@ details.end p{margin:12px 0 0;font-size:14.5px;line-height:2;letter-spacing:.04e
 .beast small{font-size:12px;letter-spacing:.24em;color:#f08a6c}
 .beast b{display:block;margin-top:6px;font-size:18px;font-weight:600;letter-spacing:.1em}
 .beast p{margin:8px 0 0;font-size:14px;line-height:1.9;color:rgba(236,229,214,.8)}
+/* 11-30 灾祸和主线对手露图，点开翻到图鉴那一张 */
+.beast.pic{display:flex;gap:16px;align-items:flex-start;cursor:pointer;transition:border-color .2s,background .2s}
+.beast.pic:hover,.beast.pic:focus-visible{border-color:rgba(255,140,100,.6);background:rgba(255,80,40,.1);outline:none}
+.beast.pic>img{flex:none;width:96px;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%;border-radius:3px;box-shadow:0 0 0 1px rgba(255,120,90,.35),0 6px 16px rgba(0,0,0,.45)}
+.beast.pic>div{min-width:0}
+@media (max-width:600px){.beast.pic>img{width:72px}}
 ul.places{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:0}
 ul.places li{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:baseline}
 ul.places b{font-size:15.5px;font-weight:600;letter-spacing:.08em}
@@ -1295,7 +1301,13 @@ function openEra(i, keep) {
   if (meetL.length) h += `<h2>相遇</h2><p class="def">${DEF.meet}</p><ul class="meet">` + meetL.map((m) => `<li class="${(porI(e.id, m) ? '' : 'np') + (m.p ? ' has' : '')}"${open(m)}>${porI(e.id, m)}<b>${esc(m.name)}</b>${m.tag || AG(m) ? `<span>${esc([m.tag, AG(m).replace(' · ', '')].filter(Boolean).join(' · '))}</span>` : ''}${m.who ? `<p>${esc(m.who)}</p>` : ''}</li>`).join('') + '</ul>';
   if (legL.length) h += `<h2>传奇</h2><p class="def">${DEF.legends}</p><div class="cast lg">` + legL.map((g) => `<figure${g.p ? ' class="has"' : ''}${open(g)}>${porHTML(e.id, g)}<figcaption><b>${esc(g.name)}</b>${g.title ? `<span>${esc(g.title)}</span>` : ''}${g.tier ? `<i>${esc(g.tier)}</i>` : ''}</figcaption></figure>`).join('') + '</div>';
   if (LV) h += Life.goneHTML(LV.gone, (y) => '月银纪 ' + (y - Life.BASE.moon) + ' 年');
-  if (e.beasts.length) h += `<h2>这一段的灾祸</h2>` + e.beasts.map((b) => `<div class="beast"><small>${esc(b.kind)}${b.tier && b.tier.split('，')[0] !== b.kind ? '　' + esc(b.tier.split('，')[0]) : ''}</small><b>${esc(b.name)}</b>${b.size ? `<p>${esc(b.size)}。</p>` : ''}</div>`).join('');
+  // 11-30 用户：“月银纪下面似乎无法直接看强敌的立绘”。灾祸和这一段的主线对手照图鉴强敌那一张露图，点开翻到图鉴里那一张（大图在那里点得开）
+  const FO = window.Atlas && Atlas.foesOf ? Atlas.foesOf(e.id) : [];
+  const foeImg = (x) => { const p = x && (x.f.ph || [])[0]; return p && p.img ? `<img loading="lazy" alt="" src="${esc(A(p.img))}">` : ''; };
+  const foeAttr = (x) => (x ? ` data-foe="${x.i}" tabindex="0" role="button" aria-label="${esc(x.f.n)}，点开看图"` : '');
+  if (e.beasts.length) h += `<h2>这一段的灾祸</h2>` + e.beasts.map((b) => { const x = FO.find((y) => y.f.n === b.name || y.f.n.indexOf(b.name) >= 0 || b.name.indexOf(y.f.n) >= 0); return `<div class="beast${x && foeImg(x) ? ' pic' : ''}"${foeAttr(x)}>${foeImg(x)}<div><small>${esc(b.kind)}${b.tier && b.tier.split('，')[0] !== b.kind ? '　' + esc(b.tier.split('，')[0]) : ''}</small><b>${esc(b.name)}</b>${b.size ? `<p>${esc(b.size)}。</p>` : ''}</div></div>`; }).join('');
+  const RV = FO.filter((x) => x.f.k === '主线对手');
+  if (RV.length) h += `<h2>这一段的主线对手</h2>` + RV.map((x) => `<div class="beast pic"${foeAttr(x)}>${foeImg(x)}<div><small>${esc(x.f.note || '主线对手')}</small><b>${esc(x.f.n)}</b>${x.f.full ? `<p>${esc(x.f.full)}。</p>` : ''}</div></div>`).join('');
   h += miniHTML(e);
   pgBody.innerHTML = `<div class="col">${h}</div>`;
   page.classList.toggle('cg', !!cg);
@@ -1403,6 +1415,14 @@ function atPos() {            // 摆在世界之书那一枚的左手边
   const w = $('#wbBtn'), r = w ? w.getBoundingClientRect() : null, v = view.getBoundingClientRect();
   if (r && r.width) atBtn.style.right = Math.round(v.right - r.left + 16) + 'px';
 }
+document.addEventListener('click', (ev) => {
+  const f = ev.target.closest && ev.target.closest('.beast[data-foe]');
+  if (f && window.Atlas && Atlas.openFoe && pageOpen >= 0) { const id = ERAS[pageOpen].id; closeEra(); Atlas.openFoe(+f.dataset.foe, id); }      // 时代页压在图鉴上头，先合上时代页
+});
+document.addEventListener('keydown', (ev) => {
+  const f = (ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('.beast[data-foe]');
+  if (f && window.Atlas && Atlas.openFoe && pageOpen >= 0) { ev.preventDefault(); const id = ERAS[pageOpen].id; closeEra(); Atlas.openFoe(+f.dataset.foe, id); }
+});
 if (window.Atlas) {
   Atlas.init({
     vol: 'moon', host: view, A: window.A,
