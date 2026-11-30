@@ -1057,8 +1057,8 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .sz-map:has(.m[data-l="风歌河"] input:checked){--fx:0.693;--fy:0.5649;--n:"风歌河";--r:"风啸高原南缘";--lv:"自然地貌";--d:"高原南缘的风一入谷，芦苇便奏出深浅不同的长音。河水穿过旧木桥，晚霞照着驶向雾铃的篷车，流浪艺人与牧民在背风坡扎营。有人将苇声编入新曲，商人拿热汤请他再唱一遍，第二天，歌和消息又随不同车队走远。熟悉河谷的向导也靠苇声听风，知道何时会落石、何处有动静。若远处忽然传来从未听过的和声，先留在营火旁，不要独自去找唱歌的人。";--art:url("https://i.imgur.com/ZRdqPm5.png");--ad:block}
 .m[data-l="灰契河"]{--x:38.0%;--y:57.0%;--c:#9AA0C0;--t:3}
 .sz-map:has(.m[data-l="灰契河"] input:checked){--fx:0.38;--fy:0.57;--n:"灰契河";--r:"黑耀帝国中部";--lv:"自然地貌";--d:"火山灰让河水颜色略沉，沿岸麦穗却长得结实。灰契河经过灰烬高原和白碑草原西侧，雨后云开，运粮船驶过石仓与村庄，晚炊便从屋后慢慢升起。农户在渡口交换种子，船夫与海魔替客人辨认可用水源。收割完毕，临河农庄也摆长桌款待赶得上的运粮队。河水得先沉了灰、净过一遍才能浇地，深槽走粮船，民船靠岸而行。巡河者还得查看旧战场浅滩，免得污染顺着灌渠流进下一片田地。";--art:url("https://i.imgur.com/mWTIfKM.png");--ad:block}
-.m[data-l="曜沙湾"]{--x:54.39%;--y:77.59%;--c:#C96A6A;--t:3}
-.sz-map:has(.m[data-l="曜沙湾"] input:checked){--fx:0.5439;--fy:0.7759;--n:"曜沙湾";--r:"黑耀帝国南岸 / 双月内海北缘";--lv:"LVL 0-20";--d:"午雨过后，黑曜砂渐渐凉下来，白墙客栈开了窗，睡醒的人才慢慢走向蓝海。风扇树下卖着冰点心，粉红水鸟站在泻湖浅处，鳞民把浪板递给第一次下水的旅人。旧电报站如今也租浪板，钟只在日落响一次。沙宴开席，塞壬便唱起海上的歌。潜游浅礁仍要请深潮裔向导，外海也确有海兽。只在湾内度假的这几天，倒可以什么都不安排，等同伴从水里笑着回来。";--art:url("https://i.imgur.com/ggquMk4.png");--ad:block}
+.m[data-l="曜沙湾"]{--x:54.0%;--y:73.5%;--c:#C96A6A;--t:3}
+.sz-map:has(.m[data-l="曜沙湾"] input:checked){--fx:0.54;--fy:0.735;--n:"曜沙湾";--r:"黑耀帝国南岸 / 双月内海北缘";--lv:"LVL 0-20";--d:"午雨过后，黑曜砂渐渐凉下来，白墙客栈开了窗，睡醒的人才慢慢走向蓝海。风扇树下卖着冰点心，粉红水鸟站在泻湖浅处，鳞民把浪板递给第一次下水的旅人。旧电报站如今也租浪板，钟只在日落响一次。沙宴开席，塞壬便唱起海上的歌。潜游浅礁仍要请深潮裔向导，外海也确有海兽。只在湾内度假的这几天，倒可以什么都不安排，等同伴从水里笑着回来。";--art:url("https://i.imgur.com/ggquMk4.png");--ad:block}
 .m[data-l="掷月城"]{--x:37.0%;--y:70.0%;--c:#C96A6A;--t:3}
 .sz-map:has(.m[data-l="掷月城"] input:checked){--fx:0.37;--fy:0.7;--n:"掷月城";--r:"黑耀帝国南部 / 赤棘荒坡 / 渊月长廊南线一站";--lv:"LVL 10-40";--d:"月轮大道尽头，十余轮电月照着玻璃宫。赤红与幽蓝的灯沿塔身直上夜空，以太喷泉应着乐声起舞，雷夜一来，整座城竟还会更亮几分。赌厅里无窗无钟，幻术将厅顶变作海底，新婚客人和远征归来的旅伴挤在通宵宴席间。有人赢了请酒，有人输了到泉边吹风。回程车费却必须留下，客人押上来的归途钱，庄家也须退回去。旧桌缝中仍立着第一枚便士，艾赫卡托尔神殿始终不开赌桌。";--art:url("https://i.imgur.com/aeRbTnq.png");--ad:block}
 .m[data-l="擂环城"]{--x:76.0%;--y:46.0%;--c:#5CD6D2;--t:3}
@@ -1075,207 +1075,849 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .sz-map:has(.m[data-l="摘星车镇"] input:checked){--fx:0.32;--fy:0.54;--n:"摘星车镇";--r:"黑耀帝国 / 黑曜平原东缘";--lv:"LVL 0-10";--d:"灯火绕着大轮缓缓升高，坐到顶上，旧采石场里的喷泉、歌台与电车都成了脚下的小小光点。摘星车曾是机关迷宫的升降大轮，五代远征者走完迷宫后，轮心刻上了他们的姓名。  如今浅层封了印，开放的是安全轨车，沿途的魔物都由魇镜幻术扮成，孩子们追着焰火跑，昔日的冒险者抱着射靶赢来的布层主去听塞壬歌会。迷宫异常时设施仍会停运，平安的日子则照常开门。提夫林摊主递来冰点心，下一轮摘星车已经在等新乘客。";--art:url("https://i.imgur.com/nlZCbEF.png");--ad:block}
 .m[data-l="羽筝崖"]{--x:75.0%;--y:44.0%;--c:#5CD6D2;--t:3}
 .sz-map:has(.m[data-l="羽筝崖"] input:checked){--fx:0.75;--fy:0.44;--n:"羽筝崖";--r:"诸国联邦 / 风鸣高原南缘";--lv:"LVL 0-25";--d:"纸筝从崖腰升起，长尾一直伸进云海。入夜换上萤石筝，天空便像多了几颗缓缓移动的星。羽筝崖的居民曾用风筝探查崖中迷宫，四代人之后，最后的远征队带回胜讯，山风竟停了整整一天。旧筝线仍保存在镇口，放新筝的人会先绕石一圈。封印之外的风场如今用来滑翔，教员检查装备，潭边渔夫准备接回落水的新手。秋赛落幕时，来客常还攥着线轴，舍不得收起自己的那片晚霞。";--art:url("https://i.imgur.com/tipKaQT.png");--ad:block}
-.sz-map[data-loc*="大迷宫"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="迷宫入口"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="浅层"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="安全层"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="楼层主"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="长垒"]{--hx:0.4527;--hy:0.59;--z0:2;--hd:block}
-.sz-map[data-loc*="晨曦帝国"]{--hx:0.69;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="晨曦帝都"]{--hx:0.69;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="王道平原"]{--hx:0.69;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="原初之森"]{--hx:0.94;--hy:0.22;--z0:2;--hd:block}
-.sz-map[data-loc*="精灵王庭"]{--hx:0.94;--hy:0.22;--z0:2;--hd:block}
-.sz-map[data-loc*="矮人王国"]{--hx:0.71;--hy:0.79;--z0:2;--hd:block}
-.sz-map[data-loc*="炉城"]{--hx:0.71;--hy:0.79;--z0:2;--hd:block}
-.sz-map[data-loc*="黑耀帝国"]{--hx:0.28;--hy:0.51;--z0:2;--hd:block}
-.sz-map[data-loc*="黑耀帝都"]{--hx:0.28;--hy:0.51;--z0:2;--hd:block}
-.sz-map[data-loc*="红莲"]{--hx:0.28;--hy:0.51;--z0:2;--hd:block}
-.sz-map[data-loc*="蔷薇王国"]{--hx:0.8286;--hy:0.7011;--z0:2;--hd:block}
-.sz-map[data-loc*="蔷薇王都"]{--hx:0.8286;--hy:0.7011;--z0:2;--hd:block}
-.sz-map[data-loc*="月镜王国"]{--hx:0.8873;--hy:0.3168;--z0:2;--hd:block}
-.sz-map[data-loc*="月镜王都"]{--hx:0.8873;--hy:0.3168;--z0:2;--hd:block}
-.sz-map[data-loc*="风铃王国"]{--hx:0.7714;--hy:0.3705;--z0:2;--hd:block}
-.sz-map[data-loc*="风铃王都"]{--hx:0.7714;--hy:0.3705;--z0:2;--hd:block}
-.sz-map[data-loc*="阿卡迪亚"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="迷宫都市"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="大迷宫之城"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="星冠"]{--hx:0.63;--hy:0.4;--z0:2;--hd:block}
-.sz-map[data-loc*="圣堂"]{--hx:0.63;--hy:0.4;--z0:2;--hd:block}
-.sz-map[data-loc*="深根林"]{--hx:0.802;--hy:0.427;--z0:2;--hd:block}
-.sz-map[data-loc*="星镜大湖"]{--hx:0.87;--hy:0.35;--z0:2;--hd:block}
-.sz-map[data-loc*="翠冠大湖"]{--hx:0.91;--hy:0.2608;--z0:2;--hd:block}
-.sz-map[data-loc*="双月内海"]{--hx:0.61;--hy:0.7771;--z0:2;--hd:block}
-.sz-map[data-loc*="赤盐内海"]{--hx:0.15;--hy:0.8075;--z0:2;--hd:block}
-.sz-map[data-loc*="金鸢河"]{--hx:0.7293;--hy:0.5633;--z0:2;--hd:block}
-.sz-map[data-loc*="白碑河"]{--hx:0.5555;--hy:0.724;--z0:2;--hd:block}
-.sz-map[data-loc*="黯月河"]{--hx:0.1036;--hy:0.5718;--z0:2;--hd:block}
-.sz-map[data-loc*="熔铁灰河"]{--hx:0.7063;--hy:0.8034;--z0:2;--hd:block}
-.sz-map[data-loc*="曜冠山脉"]{--hx:0.6;--hy:0.2539;--z0:2;--hd:block}
-.sz-map[data-loc*="黑曜环山"]{--hx:0.3;--hy:0.58;--z0:2;--hd:block}
-.sz-map[data-loc*="风鸣高原"]{--hx:0.77;--hy:0.4192;--z0:2;--hd:block}
-.sz-map[data-loc*="雾镜湿地"]{--hx:0.81;--hy:0.54;--z0:2;--hd:block}
-.sz-map[data-loc*="星落群岛"]{--hx:0.63;--hy:0.82;--z0:2;--hd:block}
-.sz-map[data-loc*="静霜北岭"]{--hx:0.6742;--hy:0.12;--z0:2;--hd:block}
-.sz-map[data-loc*="神陨沙海"]{--hx:0.46;--hy:0.789;--z0:2;--hd:block}
-.sz-map[data-loc*="翠冠林海"]{--hx:0.88;--hy:0.25;--z0:2;--hd:block}
-.sz-map[data-loc*="霜眠群峰"]{--hx:0.78;--hy:0.17;--z0:2;--hd:block}
-.sz-map[data-loc*="赤熔断岭"]{--hx:0.31;--hy:0.8;--z0:2;--hd:block}
-.sz-map[data-loc*="灰烬高原"]{--hx:0.35;--hy:0.6603;--z0:2;--hd:block}
-.sz-map[data-loc*="银镜盆地"]{--hx:0.85;--hy:0.34;--z0:2;--hd:block}
-.sz-map[data-loc*="风啸高原"]{--hx:0.74;--hy:0.4192;--z0:2;--hd:block}
-.sz-map[data-loc*="月潮内海"]{--hx:0.87;--hy:0.5747;--z0:2;--hd:block}
-.sz-map[data-loc*="风铃天池"]{--hx:0.79;--hy:0.35;--z0:2;--hd:block}
-.sz-map[data-loc*="圣印湖"]{--hx:0.7;--hy:0.42;--z0:2;--hd:block}
-.sz-map[data-loc*="星泪湖"]{--hx:0.64;--hy:0.36;--z0:2;--hd:block}
-.sz-map[data-loc*="霜羽河"]{--hx:0.7926;--hy:0.3004;--z0:2;--hd:block}
-.sz-map[data-loc*="镜潮河"]{--hx:0.8708;--hy:0.5204;--z0:2;--hd:block}
-.sz-map[data-loc*="风歌河"]{--hx:0.693;--hy:0.5649;--z0:2;--hd:block}
-.sz-map[data-loc*="灰契河"]{--hx:0.38;--hy:0.57;--z0:2;--hd:block}
-.sz-map[data-loc*="渊月长廊"]{--hx:0.37;--hy:0.5;--z0:2;--hd:block}
-.sz-map[data-loc*="极光冰冠"]{--hx:0.55;--hy:0.05;--z0:2;--hd:block}
-.sz-map[data-loc*="南冠寂塔"]{--hx:0.57;--hy:0.94;--z0:2;--hd:block}
-.sz-map[data-loc*="亥珀波瑞亚遗址"]{--hx:0.5;--hy:0.06;--z0:2;--hd:block}
-.sz-map[data-loc*="寒天之钉群"]{--hx:0.56;--hy:0.08;--z0:2;--hd:block}
-.sz-map[data-loc*="化圣雪原"]{--hx:0.45;--hy:0.1941;--z0:2;--hd:block}
-.sz-map[data-loc*="渊月列车总枢纽"]{--hx:0.36;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="星纱列车东陆总枢纽"]{--hx:0.76;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="阿卡迪亚大迷宫"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="白碑长垒"]{--hx:0.4527;--hy:0.59;--z0:2;--hd:block}
-.sz-map[data-loc*="灰雨城遗址"]{--hx:0.44;--hy:0.56;--z0:2;--hd:block}
-.sz-map[data-loc*="白碑断门"]{--hx:0.4641;--hy:0.5364;--z0:2;--hd:block}
-.sz-map[data-loc*="冰脊前哨"]{--hx:0.63;--hy:0.16;--z0:2;--hd:block}
-.sz-map[data-loc*="红契渡口"]{--hx:0.4;--hy:0.55;--z0:2;--hd:block}
-.sz-map[data-loc*="金鸢城"]{--hx:0.69;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="晨曦帝都·金鸢城"]{--hx:0.69;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="碧穹王庭"]{--hx:0.94;--hy:0.22;--z0:2;--hd:block}
-.sz-map[data-loc*="原初之森·碧穹王庭"]{--hx:0.94;--hy:0.22;--z0:2;--hd:block}
-.sz-map[data-loc*="熔铁炉心"]{--hx:0.71;--hy:0.79;--z0:2;--hd:block}
-.sz-map[data-loc*="轰鸣断崖"]{--hx:0.66;--hy:0.84;--z0:2;--hd:block}
-.sz-map[data-loc*="蜜酒丘陵与铃尾市集"]{--hx:0.8545;--hy:0.732;--z0:2;--hd:block}
-.sz-map[data-loc*="龙眠天脊"]{--hx:0.8;--hy:0.11;--z0:2;--hd:block}
-.sz-map[data-loc*="烬灭之都"]{--hx:0.28;--hy:0.51;--z0:2;--hd:block}
-.sz-map[data-loc*="白鸢骑士城"]{--hx:0.64;--hy:0.62;--z0:2;--hd:block}
-.sz-map[data-loc*="金穗王仓城"]{--hx:0.73;--hy:0.61;--z0:2;--hd:block}
-.sz-map[data-loc*="曜石审判庭"]{--hx:0.7108;--hy:0.4603;--z0:2;--hd:block}
-.sz-map[data-loc*="露玫城"]{--hx:0.8286;--hy:0.7011;--z0:2;--hd:block}
-.sz-map[data-loc*="蔷薇王都·露玫城"]{--hx:0.8286;--hy:0.7011;--z0:2;--hd:block}
-.sz-map[data-loc*="银湖城"]{--hx:0.8873;--hy:0.3168;--z0:2;--hd:block}
-.sz-map[data-loc*="月镜王都·银湖城"]{--hx:0.8873;--hy:0.3168;--z0:2;--hd:block}
-.sz-map[data-loc*="高岚城"]{--hx:0.7714;--hy:0.3705;--z0:2;--hd:block}
-.sz-map[data-loc*="风铃王都·高岚城"]{--hx:0.7714;--hy:0.3705;--z0:2;--hd:block}
-.sz-map[data-loc*="蔷薇铁卫城"]{--hx:0.8;--hy:0.79;--z0:2;--hd:block}
-.sz-map[data-loc*="雾铃驿城"]{--hx:0.8;--hy:0.49;--z0:2;--hd:block}
-.sz-map[data-loc*="苍麦公国岭"]{--hx:0.68;--hy:0.72;--z0:2;--hd:block}
-.sz-map[data-loc*="银鹿公国岭"]{--hx:0.77;--hy:0.51;--z0:2;--hd:block}
-.sz-map[data-loc*="晨星公国岭"]{--hx:0.58;--hy:0.67;--z0:2;--hd:block}
-.sz-map[data-loc*="蓝湾公国岭"]{--hx:0.9181;--hy:0.6181;--z0:2;--hd:block}
-.sz-map[data-loc*="迷宫都市·阿卡迪亚"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="曙辉平原"]{--hx:0.72;--hy:0.5;--z0:2;--hd:block}
-.sz-map[data-loc*="星冠圣城"]{--hx:0.63;--hy:0.4;--z0:2;--hd:block}
-.sz-map[data-loc*="苍焰角城"]{--hx:0.24;--hy:0.7;--z0:2;--hd:block}
-.sz-map[data-loc*="血棘红园"]{--hx:0.31;--hy:0.311;--z0:2;--hd:block}
-.sz-map[data-loc*="骸钟墓城"]{--hx:0.17;--hy:0.47;--z0:2;--hd:block}
-.sz-map[data-loc*="魇镜幻都"]{--hx:0.2259;--hy:0.2157;--z0:2;--hd:block}
-.sz-map[data-loc*="黑翼天塔"]{--hx:0.17;--hy:0.14;--z0:2;--hd:block}
-.sz-map[data-loc*="雷狱铁城"]{--hx:0.28;--hy:0.81;--z0:2;--hd:block}
-.sz-map[data-loc*="深潮蓝堡"]{--hx:0.09;--hy:0.62;--z0:2;--hd:block}
-.sz-map[data-loc*="星坠冒险者学院"]{--hx:0.5391;--hy:0.54;--z0:2;--hd:block}
-.sz-map[data-loc*="星环魔导都市"]{--hx:0.62;--hy:0.29;--z0:2;--hd:block}
-.sz-map[data-loc*="银帆海港"]{--hx:0.9408;--hy:0.5338;--z0:2;--hd:block}
-.sz-map[data-loc*="白鹿书堡"]{--hx:0.8999;--hy:0.3993;--z0:2;--hd:block}
-.sz-map[data-loc*="渡鸦监塞"]{--hx:0.39;--hy:0.33;--z0:2;--hd:block}
-.sz-map[data-loc*="灰烬门关"]{--hx:0.41;--hy:0.49;--z0:2;--hd:block}
-.sz-map[data-loc*="断锋黑垒"]{--hx:0.37;--hy:0.61;--z0:2;--hd:block}
-.sz-map[data-loc*="赤棘烽垒"]{--hx:0.4;--hy:0.74;--z0:2;--hd:block}
-.sz-map[data-loc*="镰月商港"]{--hx:0.1095;--hy:0.199;--z0:2;--hd:block}
-.sz-map[data-loc*="黯潮军港"]{--hx:0.07;--hy:0.52;--z0:2;--hd:block}
-.sz-map[data-loc*="赤盐海门"]{--hx:0.1065;--hy:0.849;--z0:2;--hd:block}
-.sz-map[data-loc*="银白古树根脉"]{--hx:0.8;--hy:0.18;--z0:2;--hd:block}
-.sz-map[data-loc*="无名碑林"]{--hx:0.21;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="饥渊枯祭原"]{--hx:0.16;--hy:0.34;--z0:2;--hd:block}
-.sz-map[data-loc*="圣骸井"]{--hx:0.44;--hy:0.84;--z0:2;--hd:block}
-.sz-map[data-loc*="白熄修院"]{--hx:0.5;--hy:0.25;--z0:2;--hd:block}
-.sz-map[data-loc*="霜灯堡"]{--hx:0.41;--hy:0.18;--z0:2;--hd:block}
-.sz-map[data-loc*="圣堂净化封印院"]{--hx:0.64;--hy:0.43;--z0:2;--hd:block}
-.sz-map[data-loc*="白石长垒城防机关阵"]{--hx:0.4564;--hy:0.5;--z0:2;--hd:block}
-.sz-map[data-loc*="星冠丘陵"]{--hx:0.6899;--hy:0.4796;--z0:2;--hd:block}
-.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"]{--hx:0.35;--hy:0.35;--z0:2;--hd:block}
-.sz-map[data-loc*="渊月电网主塔群"]{--hx:0.32;--hy:0.43;--z0:2;--hd:block}
-.sz-map[data-loc*="黑曜电报总站"]{--hx:0.27;--hy:0.46;--z0:2;--hd:block}
-.sz-map[data-loc*="赤雷军械实验场"]{--hx:0.2967;--hy:0.8239;--z0:2;--hd:block}
-.sz-map[data-loc*="帝国电械义肢医院"]{--hx:0.26;--hy:0.55;--z0:2;--hd:block}
-.sz-map[data-loc*="星环奥法总塔"]{--hx:0.6197;--hy:0.2318;--z0:2;--hd:block}
-.sz-map[data-loc*="银镜湖占星塔群"]{--hx:0.8597;--hy:0.4056;--z0:2;--hd:block}
-.sz-map[data-loc*="阿卡迪亚公会以太钟楼"]{--hx:0.5227;--hy:0.4357;--z0:2;--hd:block}
-.sz-map[data-loc*="晨曦金鸢工坊区"]{--hx:0.67;--hy:0.56;--z0:2;--hd:block}
-.sz-map[data-loc*="元素晶匣工坊镇"]{--hx:0.66;--hy:0.34;--z0:2;--hd:block}
-.sz-map[data-loc*="曜沙湾"]{--hx:0.5439;--hy:0.7759;--z0:2;--hd:block}
-.sz-map[data-loc*="掷月城"]{--hx:0.37;--hy:0.7;--z0:2;--hd:block}
-.sz-map[data-loc*="擂环城"]{--hx:0.76;--hy:0.46;--z0:2;--hd:block}
-.sz-map[data-loc*="雪歌城"]{--hx:0.82;--hy:0.39;--z0:2;--hd:block}
-.sz-map[data-loc*="汤鳞城"]{--hx:0.7514;--hy:0.2213;--z0:2;--hd:block}
-.sz-map[data-loc*="鹭影泊"]{--hx:0.8244;--hy:0.5824;--z0:2;--hd:block}
-.sz-map[data-loc*="霞藤庄"]{--hx:0.65;--hy:0.71;--z0:2;--hd:block}
-.sz-map[data-loc*="摘星车镇"]{--hx:0.32;--hy:0.54;--z0:2;--hd:block}
-.sz-map[data-loc*="羽筝崖"]{--hx:0.75;--hy:0.44;--z0:2;--hd:block}
-.sz-map[data-loc*="镜湖未竟城"]{--hx:0.9034;--hy:0.389;--z0:2;--hd:block}
-.sz-map[data-loc*="黑潮螺旋城"]{--hx:0.0663;--hy:0.5851;--z0:2;--hd:block}
-.sz-map[data-loc*="翠冠树海迷宫城"]{--hx:0.84;--hy:0.23;--z0:2;--hd:block}
-.sz-map[data-loc*="赤盐沉宫"]{--hx:0.1624;--hy:0.7678;--z0:2;--hd:block}
-.sz-map[data-loc*="曜冠空环城"]{--hx:0.59;--hy:0.27;--z0:2;--hd:block}
-.sz-map[data-loc*="河灯镇"]{--hx:0.79;--hy:0.57;--z0:2;--hd:block}
-.sz-map[data-loc*="风车灯镇"]{--hx:0.7;--hy:0.66;--z0:2;--hd:block}
-.sz-map[data-loc*="灰岩驿镇"]{--hx:0.51;--hy:0.62;--z0:2;--hd:block}
-.sz-map[data-loc*="蜜酒穴镇"]{--hx:0.8602;--hy:0.6812;--z0:2;--hd:block}
-.sz-map[data-loc*="盐沼灯镇"]{--hx:0.1301;--hy:0.7684;--z0:2;--hd:block}
-.sz-map[data-loc*="星屑桥镇"]{--hx:0.6106;--hy:0.8371;--z0:2;--hd:block}
-.sz-map[data-loc*="林铃营镇"]{--hx:0.8183;--hy:0.3267;--z0:2;--hd:block}
-.sz-map[data-loc*="铁瀑采矿镇"]{--hx:0.6806;--hy:0.7408;--z0:2;--hd:block}
-.sz-map[data-loc*="终北断谷"]{--hx:0.45;--hy:0.1;--z0:2;--hd:block}
-.sz-map[data-loc*="幽暗阶梯"]{--hx:0.802;--hy:0.427;--z0:2;--hd:block}
-.sz-map[data-loc*="葛摩恩碎碑矿坑"]{--hx:0.26;--hy:0.7;--z0:2;--hd:block}
-.sz-map[data-loc*="砂祷镇"]{--hx:0.42;--hy:0.72;--z0:2;--hd:block}
-.sz-map[data-loc*="风蚀驿"]{--hx:0.37;--hy:0.77;--z0:2;--hd:block}
-.sz-map[data-loc*="炽镜村"]{--hx:0.52;--hy:0.82;--z0:2;--hd:block}
-.sz-map[data-loc*="琉火坠坛"]{--hx:0.49;--hy:0.9;--z0:2;--hd:block}
-.sz-map[data-loc*="雪祷村"]{--hx:0.44;--hy:0.28;--z0:2;--hd:block}
-.sz-map[data-loc*="曙禾镇"]{--hx:0.7;--hy:0.56;--z0:2;--hd:block}
-.sz-map[data-loc*="誓桥镇"]{--hx:0.67;--hy:0.42;--z0:2;--hd:block}
-.sz-map[data-loc*="白鹿驿"]{--hx:0.79;--hy:0.43;--z0:2;--hd:block}
-.sz-map[data-loc*="鸢歌村"]{--hx:0.74;--hy:0.35;--z0:2;--hd:block}
-.sz-map[data-loc*="四路庄"]{--hx:0.75;--hy:0.62;--z0:2;--hd:block}
-.sz-map[data-loc*="灰炉镇"]{--hx:0.34;--hy:0.6;--z0:2;--hd:block}
-.sz-map[data-loc*="暮角屯"]{--hx:0.28;--hy:0.64;--z0:2;--hd:block}
-.sz-map[data-loc*="森隙村"]{--hx:0.8416;--hy:0.4184;--z0:2;--hd:block}
-.sz-map[data-loc*="月露集"]{--hx:0.861;--hy:0.488;--z0:2;--hd:block}
-.sz-map[data-loc*="渊月列车"]{--hx:0.36;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="星纱列车"]{--hx:0.76;--hy:0.53;--z0:2;--hd:block}
-.sz-map[data-loc*="大迷宫第"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="大迷宫·第"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="阿卡迪亚·大迷宫"]{--hx:0.5;--hy:0.48;--z0:2;--hd:block}
-.sz-map[data-loc*="灰雨城"]{--hx:0.44;--hy:0.56;--z0:2;--hd:block}
-.sz-map[data-loc*="蜜酒丘陵"]{--hx:0.8545;--hy:0.732;--z0:2;--hd:block}
-.sz-map[data-loc*="铃尾市集"]{--hx:0.8545;--hy:0.732;--z0:2;--hd:block}
-.sz-map[data-loc*="星坠学院"]{--hx:0.5391;--hy:0.54;--z0:2;--hd:block}
-.sz-map[data-loc*="净化封印院"]{--hx:0.64;--hy:0.43;--z0:2;--hd:block}
-.sz-map[data-loc*="城防机关阵"]{--hx:0.4564;--hy:0.5;--z0:2;--hd:block}
-.sz-map[data-loc*="黑耀研究院"]{--hx:0.35;--hy:0.35;--z0:2;--hd:block}
-.sz-map[data-loc*="工程研究院"]{--hx:0.35;--hy:0.35;--z0:2;--hd:block}
-.sz-map[data-loc*="义肢医院"]{--hx:0.26;--hy:0.55;--z0:2;--hd:block}
-.sz-map[data-loc*="奥法总塔"]{--hx:0.6197;--hy:0.2318;--z0:2;--hd:block}
-.sz-map[data-loc*="占星塔"]{--hx:0.8597;--hy:0.4056;--z0:2;--hd:block}
-.sz-map[data-loc*="以太钟楼"]{--hx:0.5227;--hy:0.4357;--z0:2;--hd:block}
-.sz-map[data-loc*="金鸢工坊"]{--hx:0.67;--hy:0.56;--z0:2;--hd:block}
-.sz-map[data-loc*="晶匣工坊"]{--hx:0.66;--hy:0.34;--z0:2;--hd:block}
-.sz-map[data-loc*="未竟城"]{--hx:0.9034;--hy:0.389;--z0:2;--hd:block}
-.sz-map[data-loc*="螺旋城"]{--hx:0.0663;--hy:0.5851;--z0:2;--hd:block}
-.sz-map[data-loc*="树海迷宫城"]{--hx:0.84;--hy:0.23;--z0:2;--hd:block}
-.sz-map[data-loc*="空环城"]{--hx:0.59;--hy:0.27;--z0:2;--hd:block}
-.sz-map[data-loc*="白栎门"]{--hx:0.802;--hy:0.427;--z0:2;--hd:block}
-.sz-map[data-loc*="无光王庭"]{--hx:0.802;--hy:0.427;--z0:2;--hd:block}
-.sz-map[data-loc*="影界边境"]{--hx:0.802;--hy:0.427;--z0:2;--hd:block}
-.sz-map[data-loc*="碎碑矿坑"]{--hx:0.26;--hy:0.7;--z0:2;--hd:block}
+.sz-map[data-loc*="东陆"]{--hx:0.7795;--hy:0.4837;--z0:1.4;--hd:block;--hl:" · 大致在东陆一带"}
+.sz-map[data-loc*="西陆"]{--hx:0.2452;--hy:0.4413;--z0:1.4;--hd:block;--hl:" · 大致在西陆一带"}
+.sz-map[data-loc*="诸国联邦"]{--hx:0.8218;--hy:0.4696;--z0:1.4;--hd:block;--hl:" · 大致在诸国联邦一带"}
+.sz-map[data-loc*="联邦"]{--hx:0.8218;--hy:0.4696;--z0:1.4;--hd:block;--hl:" · 大致在联邦一带"}
+.sz-map[data-loc*="公国岭"]{--hx:0.737;--hy:0.6295;--z0:1.4;--hd:block;--hl:" · 大致在公国岭一带"}
+.sz-map[data-loc*="中央旧战原"]{--hx:0.4642;--hy:0.5433;--z0:1.4;--hd:block;--hl:" · 大致在中央旧战原一带"}
+.sz-map[data-loc*="旧战原"]{--hx:0.4642;--hy:0.5433;--z0:1.4;--hd:block;--hl:" · 大致在旧战原一带"}
+.sz-map[data-loc*="东境"]{--hx:0.39;--hy:0.44;--z0:1.4;--hd:block;--hl:" · 大致在东境一带"}
+.sz-map[data-loc*="黑耀东境"]{--hx:0.39;--hy:0.44;--z0:1.4;--hd:block;--hl:" · 大致在黑耀东境一带"}
+.sz-map[data-loc*="西境"]{--hx:0.1567;--hy:0.54;--z0:1.4;--hd:block;--hl:" · 大致在西境一带"}
+.sz-map[data-loc*="西海"]{--hx:0.0898;--hy:0.4463;--z0:1.4;--hd:block;--hl:" · 大致在西海一带"}
+.sz-map[data-loc*="极北"]{--hx:0.5;--hy:0.07;--z0:1.4;--hd:block;--hl:" · 大致在极北一带"}
+.sz-map[data-loc*="北境"]{--hx:0.4967;--hy:0.178;--z0:1.4;--hd:block;--hl:" · 大致在北境一带"}
+.sz-map[data-loc*="极南"]{--hx:0.53;--hy:0.92;--z0:1.4;--hd:block;--hl:" · 大致在极南一带"}
+.sz-map[data-loc*="南方沙海"]{--hx:0.4633;--hy:0.843;--z0:1.4;--hd:block;--hl:" · 大致在南方沙海一带"}
+.sz-map[data-loc*="雷暴荒地"]{--hx:0.295;--hy:0.805;--z0:1.4;--hd:block;--hl:" · 大致在雷暴荒地一带"}
+.sz-map[data-loc*="王道"]{--hx:0.705;--hy:0.515;--z0:1.4;--hd:block;--hl:" · 大致在王道一带"}
+.sz-map[data-loc*="东海"]{--hx:0.9294;--hy:0.5759;--z0:1.4;--hd:block;--hl:" · 大致在东海一带"}
+.sz-map[data-loc*="内海"]{--hx:0.61;--hy:0.7771;--z0:1.4;--hd:block;--hl:" · 大致在内海一带"}
+.sz-map[data-loc*="天脊前哨"]{--hx:0.6345;--hy:0.16;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="净化圣所"]{--hx:0.9445;--hy:0.22;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="外环林市"]{--hx:0.9422;--hy:0.2261;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="月露议庭"]{--hx:0.9378;--hy:0.2261;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="树冠聚落"]{--hx:0.9355;--hy:0.22;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="根下圣域"]{--hx:0.9378;--hy:0.2139;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="藤桥居所"]{--hx:0.9422;--hy:0.2139;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="迎宾枝环"]{--hx:0.9469;--hy:0.2263;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银枝档案馆"]{--hx:0.94;--hy:0.2326;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="长眠树庭"]{--hx:0.9331;--hy:0.2263;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="双月海门"]{--hx:0.6145;--hy:0.7771;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="沉船场"]{--hx:0.6123;--hy:0.7832;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="锋黑军垒"]{--hx:0.3745;--hy:0.61;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="主祭居所"]{--hx:0.6345;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="圣歌广场"]{--hx:0.6323;--hy:0.4061;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="教皇厅"]{--hx:0.6277;--hy:0.4061;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星冠审判庭"]{--hx:0.6255;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="朝圣者下城"]{--hx:0.6277;--hy:0.3939;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白烛治疗院"]{--hx:0.6323;--hy:0.3939;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赎罪庭"]{--hx:0.6369;--hy:0.4063;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="四大学舍"]{--hx:0.5436;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="地下模拟层"]{--hx:0.5413;--hy:0.5461;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="导师档案室"]{--hx:0.5368;--hy:0.5461;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="封存考场"]{--hx:0.5346;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="旅印记名厅"]{--hx:0.5368;--hy:0.5339;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="潮汐迷宫"]{--hx:0.6151;--hy:0.8371;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="元素晶匣工坊"]{--hx:0.6245;--hy:0.29;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="封存塔区"]{--hx:0.6223;--hy:0.2961;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星盘广场"]{--hx:0.6177;--hy:0.2961;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="术式学院"]{--hx:0.6155;--hy:0.29;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="浮空庭"]{--hx:0.6177;--hy:0.2839;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="魔导工程院"]{--hx:0.6223;--hy:0.2839;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晨星岭"]{--hx:0.5845;--hy:0.67;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="王道中轴"]{--hx:0.6945;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="王道运河"]{--hx:0.6922;--hy:0.5361;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白金台"]{--hx:0.6878;--hy:0.5361;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="芦苇棚区"]{--hx:0.6855;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="倒悬工坊"]{--hx:0.5945;--hy:0.27;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="停泊台"]{--hx:0.5923;--hy:0.2761;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="失重街区"]{--hx:0.5877;--hy:0.2761;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="守值廊"]{--hx:0.5855;--hy:0.27;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="验令关"]{--hx:0.5877;--hy:0.2639;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="公开法庭"]{--hx:0.7153;--hy:0.4603;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="契约复核所"]{--hx:0.713;--hy:0.4664;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="押送廊道"]{--hx:0.7086;--hy:0.4664;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="曜石大阶"]{--hx:0.7063;--hy:0.4603;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="法务官区"]{--hx:0.7086;--hy:0.4542;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="誓言校验室"]{--hx:0.713;--hy:0.4542;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="证物厅"]{--hx:0.7177;--hy:0.4666;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="贵族密案库"]{--hx:0.7108;--hy:0.4729;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="重罪候审层"]{--hx:0.7039;--hy:0.4666;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="北岸高台"]{--hx:0.8918;--hy:0.3168;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="占星水院"]{--hx:0.8895;--hy:0.3229;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="潮汐法庭"]{--hx:0.8851;--hy:0.3229;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="贵族书坊"]{--hx:0.8828;--hy:0.3168;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银湖王宫"]{--hx:0.8851;--hy:0.3107;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="镜面码头"]{--hx:0.8895;--hy:0.3107;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="林下迷宫"]{--hx:0.8228;--hy:0.3267;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="铃营镇"]:where(:not([data-loc*="往林铃营镇"],[data-loc*="→林铃营镇"],[data-loc*="去林铃营镇"],[data-loc*="至林铃营镇"])){--hx:0.8205;--hy:0.3328;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="林隙村"]{--hx:0.8461;--hy:0.4184;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="河底河灯迷宫"]{--hx:0.7945;--hy:0.57;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="半水下城区"]{--hx:0.0945;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="水上城区"]{--hx:0.0922;--hy:0.6261;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="水下城区"]{--hx:0.0878;--hy:0.6261;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="海兽缰场"]{--hx:0.0855;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="潮契议厅"]{--hx:0.0878;--hy:0.6139;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="盐风酒馆"]{--hx:0.0922;--hy:0.6139;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蛇魔药圃"]{--hx:0.0969;--hy:0.6263;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="货检码头"]{--hx:0.09;--hy:0.6326;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="鸦监塞"]:where(:not([data-loc*="往渡鸦监塞"],[data-loc*="→渡鸦监塞"],[data-loc*="去渡鸦监塞"],[data-loc*="至渡鸦监塞"])){--hx:0.3945;--hy:0.33;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="战壕迷宫"]{--hx:0.5145;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="炉镇"]:where(:not([data-loc*="往灰炉镇"],[data-loc*="→灰炉镇"],[data-loc*="去灰炉镇"],[data-loc*="至灰炉镇"])){--hx:0.3445;--hy:0.6;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="烬北炭口"]{--hx:0.3423;--hy:0.6061;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰雨城残响之门"]{--hx:0.4445;--hy:0.56;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="七城使馆区"]{--hx:0.2845;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="南工坊医疗区"]{--hx:0.2823;--hy:0.5161;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="契约民街区"]{--hx:0.2777;--hy:0.5161;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="望风角"]{--hx:0.2755;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="法务院"]{--hx:0.2777;--hy:0.5039;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="红莲工坊区"]{--hx:0.2823;--hy:0.5039;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑曜电灯大道"]{--hx:0.2869;--hy:0.5163;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="大宗匠炉"]{--hx:0.7145;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="封闭古炉心"]{--hx:0.7122;--hy:0.7961;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="山铜合金坊"]{--hx:0.7078;--hy:0.7961;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="氏族矿井"]{--hx:0.7055;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="熔河吊桥"]{--hx:0.7078;--hy:0.7839;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="符文议厅"]{--hx:0.7122;--hy:0.7839;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="麦酒穹厅"]{--hx:0.7169;--hy:0.7963;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="齿轮长街"]{--hx:0.71;--hy:0.8026;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="无火修院"]{--hx:0.5045;--hy:0.25;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="断门"]:where(:not([data-loc*="往白碑断门"],[data-loc*="→白碑断门"],[data-loc*="去白碑断门"],[data-loc*="至白碑断门"])){--hx:0.4686;--hy:0.5364;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="停战碑群"]{--hx:0.4572;--hy:0.59;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="帝国侧守段"]{--hx:0.455;--hy:0.5961;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="归林箭塔"]{--hx:0.4505;--hy:0.5961;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="无名骨坡"]{--hx:0.4482;--hy:0.59;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="老榆驿"]{--hx:0.4505;--hy:0.5839;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="联邦侧守段"]{--hx:0.455;--hy:0.5839;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="长垒分会"]{--hx:0.4596;--hy:0.5963;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="宣誓广场"]{--hx:0.6445;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白鸢军府"]{--hx:0.6422;--hy:0.6261;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="长枪训练场"]{--hx:0.6377;--hy:0.6261;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="骑士团总营"]{--hx:0.6355;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="书商巷"]{--hx:0.9044;--hy:0.3993;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="公开藏书厅"]{--hx:0.9021;--hy:0.4054;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="学士居"]{--hx:0.8977;--hy:0.4054;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="封闭抄本室"]{--hx:0.8954;--hy:0.3993;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="抄写坊"]{--hx:0.8977;--hy:0.3932;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="旧契约层"]{--hx:0.9021;--hy:0.3932;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星象密库"]{--hx:0.9068;--hy:0.4056;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="湖镜讲堂"]{--hx:0.8999;--hy:0.4119;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白鹿主塔"]{--hx:0.893;--hy:0.4056;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="沼灯镇"]:where(:not([data-loc*="往盐沼灯镇"],[data-loc*="→盐沼灯镇"],[data-loc*="去盐沼灯镇"],[data-loc*="至盐沼灯镇"])){--hx:0.1346;--hy:0.7684;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="盐井迷宫"]{--hx:0.1323;--hy:0.7745;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="沙祷镇"]{--hx:0.4245;--hy:0.72;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰契渡口"]{--hx:0.4045;--hy:0.55;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="叶幕层"]{--hx:0.8445;--hy:0.23;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="孢光地窟"]{--hx:0.8422;--hy:0.2361;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="荆垣"]{--hx:0.8378;--hy:0.2361;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="藤桥市街"]{--hx:0.8355;--hy:0.23;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="火山内环"]{--hx:0.2445;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="火脉井"]{--hx:0.2423;--hy:0.7061;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="火门旅舍区"]{--hx:0.2377;--hy:0.7061;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰市街"]{--hx:0.2355;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="熔甲大道"]{--hx:0.2377;--hy:0.6939;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="背风岩窟"]{--hx:0.2423;--hy:0.6939;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="角斗誓场"]{--hx:0.2469;--hy:0.7063;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="重甲铸造区"]{--hx:0.24;--hy:0.7126;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="苍麦坡"]{--hx:0.6845;--hy:0.72;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="金穗公国岭"]{--hx:0.6822;--hy:0.7261;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="决斗庭"]{--hx:0.8331;--hy:0.7011;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="放射大道"]{--hx:0.8308;--hy:0.7072;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="染坊河岸"]{--hx:0.8264;--hy:0.7072;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="王厅"]{--hx:0.8241;--hy:0.7011;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="玫瑰议会"]{--hx:0.8264;--hy:0.695;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="珠宝廊"]{--hx:0.8308;--hy:0.695;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="花农区"]{--hx:0.8355;--hy:0.7074;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="花冠王宫"]{--hx:0.8286;--hy:0.7137;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="香水街"]{--hx:0.8217;--hy:0.7074;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="骑士比武场"]{--hx:0.8217;--hy:0.6948;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="薇铁卫城"]:where(:not([data-loc*="往蔷薇铁卫城"],[data-loc*="→蔷薇铁卫城"],[data-loc*="去蔷薇铁卫城"],[data-loc*="至蔷薇铁卫城"])){--hx:0.8045;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="九岔驿"]{--hx:0.859;--hy:0.732;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="地下酒窖迷宫"]{--hx:0.8647;--hy:0.6812;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="公开花市"]{--hx:0.3145;--hy:0.311;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="外交沙龙"]{--hx:0.3123;--hy:0.3171;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="夜医诊所"]{--hx:0.3077;--hy:0.3171;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="情报交换室"]{--hx:0.3055;--hy:0.311;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="红园站"]{--hx:0.3077;--hy:0.3049;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="绯宴宫"]{--hx:0.3123;--hy:0.3049;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="花农聚落"]{--hx:0.3169;--hy:0.3173;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="血债档案库"]{--hx:0.31;--hy:0.3236;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="血棘议厅"]{--hx:0.3031;--hy:0.3173;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白鸢桥镇"]{--hx:0.6745;--hy:0.42;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="棘烽垒"]:where(:not([data-loc*="往赤棘烽垒"],[data-loc*="→赤棘烽垒"],[data-loc*="去赤棘烽垒"],[data-loc*="至赤棘烽垒"])){--hx:0.4045;--hy:0.74;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="南岸的盐滩"]{--hx:0.1545;--hy:0.8075;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="盐海门"]:where(:not([data-loc*="往赤盐海门"],[data-loc*="→赤盐海门"],[data-loc*="去赤盐海门"],[data-loc*="至赤盐海门"])){--hx:0.111;--hy:0.849;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="上环"]{--hx:0.5045;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="井环"]{--hx:0.5023;--hy:0.4861;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="墙下村"]{--hx:0.4977;--hy:0.4861;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="残响市集"]{--hx:0.4955;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰巷"]{--hx:0.4977;--hy:0.4739;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="钟楼区"]{--hx:0.5023;--hy:0.4739;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="瀑布矿洞迷宫"]{--hx:0.6851;--hy:0.7408;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="瀑采矿镇"]:where(:not([data-loc*="往铁瀑采矿镇"],[data-loc*="→铁瀑采矿镇"],[data-loc*="去铁瀑采矿镇"],[data-loc*="至铁瀑采矿镇"])){--hx:0.6828;--hy:0.7469;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="海军信号塔"]{--hx:0.9453;--hy:0.5338;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白石海关"]{--hx:0.943;--hy:0.5399;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="自由港商埠"]{--hx:0.9386;--hy:0.5399;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="船医街"]{--hx:0.9363;--hy:0.5338;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="远洋行会"]{--hx:0.9386;--hy:0.5277;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白鹿公国岭"]{--hx:0.7745;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星盘青砖"]{--hx:0.9079;--hy:0.389;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白石大道"]{--hx:0.9056;--hy:0.3951;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="花窗拱廊"]{--hx:0.9012;--hy:0.3951;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="铃廊高檐"]{--hx:0.8989;--hy:0.389;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="月商港"]:where(:not([data-loc*="往镰月商港"],[data-loc*="→镰月商港"],[data-loc*="去镰月商港"],[data-loc*="至镰月商港"])){--hx:0.114;--hy:0.199;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="冻祷村"]{--hx:0.4445;--hy:0.28;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="狂化隔离层"]{--hx:0.2845;--hy:0.81;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="监狱井"]{--hx:0.2823;--hy:0.8161;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="第一坑"]{--hx:0.2777;--hy:0.8161;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赎罪军营"]{--hx:0.2755;--hy:0.81;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="重刑法庭"]{--hx:0.2777;--hy:0.8039;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="铁匠街"]{--hx:0.2823;--hy:0.8039;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="锁链廊"]{--hx:0.2869;--hy:0.8163;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雷刑台"]{--hx:0.28;--hy:0.8226;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雷暴荒地"]{--hx:0.2731;--hy:0.8163;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雷暴荒地的头一座塔"]{--hx:0.2731;--hy:0.8037;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雷铸工坊"]{--hx:0.28;--hy:0.7974;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="铃驿城"]:where(:not([data-loc*="往雾铃驿城"],[data-loc*="→雾铃驿城"],[data-loc*="去雾铃驿城"],[data-loc*="至雾铃驿城"])){--hx:0.8045;--hy:0.49;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风铃断崖"]{--hx:0.8022;--hy:0.4961;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="地下机关迷宫"]{--hx:0.7045;--hy:0.66;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="车灯镇"]:where(:not([data-loc*="往风车灯镇"],[data-loc*="→风车灯镇"],[data-loc*="去风车灯镇"],[data-loc*="至风车灯镇"])){--hx:0.7022;--hy:0.6661;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="云阶商街"]{--hx:0.7759;--hy:0.3705;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="兽耳氏族聚落"]{--hx:0.7736;--hy:0.3766;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="牧民冬营"]{--hx:0.7692;--hy:0.3766;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="空域议厅"]{--hx:0.7669;--hy:0.3705;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="索道站"]{--hx:0.7692;--hy:0.3644;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风铃空港"]{--hx:0.7736;--hy:0.3644;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风铃骑士团"]{--hx:0.7783;--hy:0.3768;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="高岚王宫"]{--hx:0.7714;--hy:0.3831;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="鹰哨军校"]{--hx:0.7645;--hy:0.3768;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="磨盘村"]{--hx:0.7745;--hy:0.4192;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="长坐台"]{--hx:0.7722;--hy:0.4253;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="七座白骨钟楼"]{--hx:0.1745;--hy:0.47;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="下层墓廊"]{--hx:0.1723;--hy:0.4761;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="亡档法庭"]{--hx:0.1677;--hy:0.4761;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="合法招魂厅"]{--hx:0.1655;--hy:0.47;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="守墓骑士营"]{--hx:0.1677;--hy:0.4639;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="禁忌苏生井"]{--hx:0.1723;--hy:0.4639;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="人格存放室"]{--hx:0.2304;--hy:0.2157;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="幻术学院"]{--hx:0.2282;--hy:0.2218;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="影市"]{--hx:0.2236;--hy:0.2218;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="影界门"]{--hx:0.2214;--hy:0.2157;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="梦境审查庭"]{--hx:0.2236;--hy:0.2096;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="梦诊院"]{--hx:0.2282;--hy:0.2096;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="睡眠旅馆区"]{--hx:0.2328;--hy:0.222;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="镜桥环"]{--hx:0.2259;--hy:0.2283;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="七钟回廊"]{--hx:0.0708;--hy:0.5851;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="倒生花廊"]{--hx:0.0685;--hy:0.5912;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="冷焰誓场"]{--hx:0.0641;--hy:0.5912;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="垂塔长阶"]{--hx:0.0618;--hy:0.5851;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="沉舷港"]{--hx:0.064;--hy:0.579;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="照梦湖"]{--hx:0.0685;--hy:0.579;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白线铁廊"]{--hx:0.0732;--hy:0.5914;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="夜翼航路局"]{--hx:0.1745;--hy:0.14;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="市集塔"]{--hx:0.1723;--hy:0.1461;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="旅客检验厅"]{--hx:0.1677;--hy:0.1461;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星图台"]{--hx:0.1655;--hy:0.14;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="瞭望座"]{--hx:0.1677;--hy:0.1339;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="禁飞档案库"]{--hx:0.1723;--hy:0.1339;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="空骑军团驻地"]{--hx:0.1769;--hy:0.1463;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="货运平台"]{--hx:0.17;--hy:0.1526;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风索桥"]{--hx:0.1631;--hy:0.1463;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="事故封存库"]{--hx:0.3545;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="军械实验场"]{--hx:0.3523;--hy:0.3561;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="正门"]{--hx:0.3477;--hy:0.3561;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="气球场"]{--hx:0.3455;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="生活区"]{--hx:0.3477;--hy:0.3439;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="电能工程总署"]{--hx:0.3523;--hy:0.3439;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="试验坑"]{--hx:0.3569;--hy:0.3563;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="迷宫逆向解析局"]{--hx:0.35;--hy:0.3626;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白榆城"]{--hx:0.77;--hy:0.315;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晶井城旧址"]{--hx:0.66;--hy:0.19;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="大迷宫"]:where(:not([data-loc*="往大迷宫"],[data-loc*="→大迷宫"],[data-loc*="去大迷宫"],[data-loc*="至大迷宫"],[data-loc*="往阿卡迪亚大迷宫"],[data-loc*="→阿卡迪亚大迷宫"],[data-loc*="去阿卡迪亚大迷宫"],[data-loc*="至阿卡迪亚大迷宫"],[data-loc*="往大迷宫·第"],[data-loc*="→大迷宫·第"],[data-loc*="去大迷宫·第"],[data-loc*="至大迷宫·第"],[data-loc*="往大迷宫第"],[data-loc*="→大迷宫第"],[data-loc*="去大迷宫第"],[data-loc*="至大迷宫第"],[data-loc*="往阿卡迪亚·大迷宫"],[data-loc*="→阿卡迪亚·大迷宫"],[data-loc*="去阿卡迪亚·大迷宫"],[data-loc*="至阿卡迪亚·大迷宫"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="迷宫入口"]:where(:not([data-loc*="往迷宫入口"],[data-loc*="→迷宫入口"],[data-loc*="去迷宫入口"],[data-loc*="至迷宫入口"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="浅层"]:where(:not([data-loc*="往浅层"],[data-loc*="→浅层"],[data-loc*="去浅层"],[data-loc*="至浅层"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="安全层"]:where(:not([data-loc*="往安全层"],[data-loc*="→安全层"],[data-loc*="去安全层"],[data-loc*="至安全层"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="楼层主"]:where(:not([data-loc*="往楼层主"],[data-loc*="→楼层主"],[data-loc*="去楼层主"],[data-loc*="至楼层主"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="长垒"]:where(:not([data-loc*="往长垒"],[data-loc*="→长垒"],[data-loc*="去长垒"],[data-loc*="至长垒"],[data-loc*="往白碑长垒"],[data-loc*="→白碑长垒"],[data-loc*="去白碑长垒"],[data-loc*="至白碑长垒"])){--hx:0.4527;--hy:0.59;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晨曦帝国"]:where(:not([data-loc*="往晨曦帝国"],[data-loc*="→晨曦帝国"],[data-loc*="去晨曦帝国"],[data-loc*="至晨曦帝国"])){--hx:0.69;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晨曦帝都"]:where(:not([data-loc*="往晨曦帝都"],[data-loc*="→晨曦帝都"],[data-loc*="去晨曦帝都"],[data-loc*="至晨曦帝都"],[data-loc*="往晨曦帝都·金鸢城"],[data-loc*="→晨曦帝都·金鸢城"],[data-loc*="去晨曦帝都·金鸢城"],[data-loc*="至晨曦帝都·金鸢城"])){--hx:0.69;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="王道平原"]:where(:not([data-loc*="往王道平原"],[data-loc*="→王道平原"],[data-loc*="去王道平原"],[data-loc*="至王道平原"])){--hx:0.69;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="原初之森"]:where(:not([data-loc*="往原初之森"],[data-loc*="→原初之森"],[data-loc*="去原初之森"],[data-loc*="至原初之森"],[data-loc*="往原初之森·碧穹王庭"],[data-loc*="→原初之森·碧穹王庭"],[data-loc*="去原初之森·碧穹王庭"],[data-loc*="至原初之森·碧穹王庭"])){--hx:0.94;--hy:0.22;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="精灵王庭"]:where(:not([data-loc*="往精灵王庭"],[data-loc*="→精灵王庭"],[data-loc*="去精灵王庭"],[data-loc*="至精灵王庭"])){--hx:0.94;--hy:0.22;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="矮人王国"]:where(:not([data-loc*="往矮人王国"],[data-loc*="→矮人王国"],[data-loc*="去矮人王国"],[data-loc*="至矮人王国"])){--hx:0.71;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="炉城"]:where(:not([data-loc*="往炉城"],[data-loc*="→炉城"],[data-loc*="去炉城"],[data-loc*="至炉城"])){--hx:0.71;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑耀帝国"]:where(:not([data-loc*="往黑耀帝国"],[data-loc*="→黑耀帝国"],[data-loc*="去黑耀帝国"],[data-loc*="至黑耀帝国"])){--hx:0.28;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑耀帝都"]:where(:not([data-loc*="往黑耀帝都"],[data-loc*="→黑耀帝都"],[data-loc*="去黑耀帝都"],[data-loc*="至黑耀帝都"])){--hx:0.28;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="红莲"]:where(:not([data-loc*="往红莲"],[data-loc*="→红莲"],[data-loc*="去红莲"],[data-loc*="至红莲"])){--hx:0.28;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蔷薇王国"]:where(:not([data-loc*="往蔷薇王国"],[data-loc*="→蔷薇王国"],[data-loc*="去蔷薇王国"],[data-loc*="至蔷薇王国"])){--hx:0.8286;--hy:0.7011;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蔷薇王都"]:where(:not([data-loc*="往蔷薇王都"],[data-loc*="→蔷薇王都"],[data-loc*="去蔷薇王都"],[data-loc*="至蔷薇王都"],[data-loc*="往蔷薇王都·露玫城"],[data-loc*="→蔷薇王都·露玫城"],[data-loc*="去蔷薇王都·露玫城"],[data-loc*="至蔷薇王都·露玫城"])){--hx:0.8286;--hy:0.7011;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="月镜王国"]:where(:not([data-loc*="往月镜王国"],[data-loc*="→月镜王国"],[data-loc*="去月镜王国"],[data-loc*="至月镜王国"])){--hx:0.8873;--hy:0.3168;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="月镜王都"]:where(:not([data-loc*="往月镜王都"],[data-loc*="→月镜王都"],[data-loc*="去月镜王都"],[data-loc*="至月镜王都"],[data-loc*="往月镜王都·银湖城"],[data-loc*="→月镜王都·银湖城"],[data-loc*="去月镜王都·银湖城"],[data-loc*="至月镜王都·银湖城"])){--hx:0.8873;--hy:0.3168;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风铃王国"]:where(:not([data-loc*="往风铃王国"],[data-loc*="→风铃王国"],[data-loc*="去风铃王国"],[data-loc*="至风铃王国"])){--hx:0.7714;--hy:0.3705;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风铃王都"]:where(:not([data-loc*="往风铃王都"],[data-loc*="→风铃王都"],[data-loc*="去风铃王都"],[data-loc*="至风铃王都"],[data-loc*="往风铃王都·高岚城"],[data-loc*="→风铃王都·高岚城"],[data-loc*="去风铃王都·高岚城"],[data-loc*="至风铃王都·高岚城"])){--hx:0.7714;--hy:0.3705;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="阿卡迪亚"]:where(:not([data-loc*="往阿卡迪亚"],[data-loc*="→阿卡迪亚"],[data-loc*="去阿卡迪亚"],[data-loc*="至阿卡迪亚"],[data-loc*="往迷宫都市·阿卡迪亚"],[data-loc*="→迷宫都市·阿卡迪亚"],[data-loc*="去迷宫都市·阿卡迪亚"],[data-loc*="至迷宫都市·阿卡迪亚"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="迷宫都市"]:where(:not([data-loc*="往迷宫都市"],[data-loc*="→迷宫都市"],[data-loc*="去迷宫都市"],[data-loc*="至迷宫都市"],[data-loc*="往迷宫都市·阿卡迪亚"],[data-loc*="→迷宫都市·阿卡迪亚"],[data-loc*="去迷宫都市·阿卡迪亚"],[data-loc*="至迷宫都市·阿卡迪亚"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="大迷宫之城"]:where(:not([data-loc*="往大迷宫之城"],[data-loc*="→大迷宫之城"],[data-loc*="去大迷宫之城"],[data-loc*="至大迷宫之城"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星冠"]:where(:not([data-loc*="往星冠"],[data-loc*="→星冠"],[data-loc*="去星冠"],[data-loc*="至星冠"],[data-loc*="往星冠圣城"],[data-loc*="→星冠圣城"],[data-loc*="去星冠圣城"],[data-loc*="至星冠圣城"])){--hx:0.63;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="圣堂"]:where(:not([data-loc*="往圣堂"],[data-loc*="→圣堂"],[data-loc*="去圣堂"],[data-loc*="至圣堂"])){--hx:0.63;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="深根林"]:where(:not([data-loc*="往深根林"],[data-loc*="→深根林"],[data-loc*="去深根林"],[data-loc*="至深根林"])){--hx:0.802;--hy:0.427;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星镜大湖"]:where(:not([data-loc*="往星镜大湖"],[data-loc*="→星镜大湖"],[data-loc*="去星镜大湖"],[data-loc*="至星镜大湖"])){--hx:0.87;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="翠冠大湖"]:where(:not([data-loc*="往翠冠大湖"],[data-loc*="→翠冠大湖"],[data-loc*="去翠冠大湖"],[data-loc*="至翠冠大湖"])){--hx:0.91;--hy:0.2608;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="双月内海"]:where(:not([data-loc*="往双月内海"],[data-loc*="→双月内海"],[data-loc*="去双月内海"],[data-loc*="至双月内海"])){--hx:0.61;--hy:0.7771;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赤盐内海"]:where(:not([data-loc*="往赤盐内海"],[data-loc*="→赤盐内海"],[data-loc*="去赤盐内海"],[data-loc*="至赤盐内海"])){--hx:0.15;--hy:0.8075;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="金鸢河"]:where(:not([data-loc*="往金鸢河"],[data-loc*="→金鸢河"],[data-loc*="去金鸢河"],[data-loc*="至金鸢河"])){--hx:0.7293;--hy:0.5633;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白碑河"]:where(:not([data-loc*="往白碑河"],[data-loc*="→白碑河"],[data-loc*="去白碑河"],[data-loc*="至白碑河"])){--hx:0.5555;--hy:0.724;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黯月河"]:where(:not([data-loc*="往黯月河"],[data-loc*="→黯月河"],[data-loc*="去黯月河"],[data-loc*="至黯月河"])){--hx:0.1036;--hy:0.5718;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="熔铁灰河"]:where(:not([data-loc*="往熔铁灰河"],[data-loc*="→熔铁灰河"],[data-loc*="去熔铁灰河"],[data-loc*="至熔铁灰河"])){--hx:0.7063;--hy:0.8034;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="曜冠山脉"]:where(:not([data-loc*="往曜冠山脉"],[data-loc*="→曜冠山脉"],[data-loc*="去曜冠山脉"],[data-loc*="至曜冠山脉"])){--hx:0.6;--hy:0.2539;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑曜环山"]:where(:not([data-loc*="往黑曜环山"],[data-loc*="→黑曜环山"],[data-loc*="去黑曜环山"],[data-loc*="至黑曜环山"])){--hx:0.3;--hy:0.58;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风鸣高原"]:where(:not([data-loc*="往风鸣高原"],[data-loc*="→风鸣高原"],[data-loc*="去风鸣高原"],[data-loc*="至风鸣高原"])){--hx:0.77;--hy:0.4192;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雾镜湿地"]:where(:not([data-loc*="往雾镜湿地"],[data-loc*="→雾镜湿地"],[data-loc*="去雾镜湿地"],[data-loc*="至雾镜湿地"])){--hx:0.81;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星落群岛"]:where(:not([data-loc*="往星落群岛"],[data-loc*="→星落群岛"],[data-loc*="去星落群岛"],[data-loc*="至星落群岛"])){--hx:0.63;--hy:0.82;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="静霜北岭"]:where(:not([data-loc*="往静霜北岭"],[data-loc*="→静霜北岭"],[data-loc*="去静霜北岭"],[data-loc*="至静霜北岭"])){--hx:0.6742;--hy:0.12;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="神陨沙海"]:where(:not([data-loc*="往神陨沙海"],[data-loc*="→神陨沙海"],[data-loc*="去神陨沙海"],[data-loc*="至神陨沙海"])){--hx:0.46;--hy:0.789;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="翠冠林海"]:where(:not([data-loc*="往翠冠林海"],[data-loc*="→翠冠林海"],[data-loc*="去翠冠林海"],[data-loc*="至翠冠林海"])){--hx:0.88;--hy:0.25;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="霜眠群峰"]:where(:not([data-loc*="往霜眠群峰"],[data-loc*="→霜眠群峰"],[data-loc*="去霜眠群峰"],[data-loc*="至霜眠群峰"])){--hx:0.78;--hy:0.17;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赤熔断岭"]:where(:not([data-loc*="往赤熔断岭"],[data-loc*="→赤熔断岭"],[data-loc*="去赤熔断岭"],[data-loc*="至赤熔断岭"])){--hx:0.31;--hy:0.8;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰烬高原"]:where(:not([data-loc*="往灰烬高原"],[data-loc*="→灰烬高原"],[data-loc*="去灰烬高原"],[data-loc*="至灰烬高原"])){--hx:0.35;--hy:0.6603;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银镜盆地"]:where(:not([data-loc*="往银镜盆地"],[data-loc*="→银镜盆地"],[data-loc*="去银镜盆地"],[data-loc*="至银镜盆地"])){--hx:0.85;--hy:0.34;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风啸高原"]:where(:not([data-loc*="往风啸高原"],[data-loc*="→风啸高原"],[data-loc*="去风啸高原"],[data-loc*="至风啸高原"])){--hx:0.74;--hy:0.4192;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="月潮内海"]:where(:not([data-loc*="往月潮内海"],[data-loc*="→月潮内海"],[data-loc*="去月潮内海"],[data-loc*="至月潮内海"])){--hx:0.87;--hy:0.5747;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风铃天池"]:where(:not([data-loc*="往风铃天池"],[data-loc*="→风铃天池"],[data-loc*="去风铃天池"],[data-loc*="至风铃天池"])){--hx:0.79;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="圣印湖"]:where(:not([data-loc*="往圣印湖"],[data-loc*="→圣印湖"],[data-loc*="去圣印湖"],[data-loc*="至圣印湖"])){--hx:0.7;--hy:0.42;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星泪湖"]:where(:not([data-loc*="往星泪湖"],[data-loc*="→星泪湖"],[data-loc*="去星泪湖"],[data-loc*="至星泪湖"])){--hx:0.64;--hy:0.36;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="霜羽河"]:where(:not([data-loc*="往霜羽河"],[data-loc*="→霜羽河"],[data-loc*="去霜羽河"],[data-loc*="至霜羽河"])){--hx:0.7926;--hy:0.3004;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="镜潮河"]:where(:not([data-loc*="往镜潮河"],[data-loc*="→镜潮河"],[data-loc*="去镜潮河"],[data-loc*="至镜潮河"])){--hx:0.8708;--hy:0.5204;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风歌河"]:where(:not([data-loc*="往风歌河"],[data-loc*="→风歌河"],[data-loc*="去风歌河"],[data-loc*="至风歌河"])){--hx:0.693;--hy:0.5649;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰契河"]:where(:not([data-loc*="往灰契河"],[data-loc*="→灰契河"],[data-loc*="去灰契河"],[data-loc*="至灰契河"])){--hx:0.38;--hy:0.57;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="渊月长廊"]:where(:not([data-loc*="往渊月长廊"],[data-loc*="→渊月长廊"],[data-loc*="去渊月长廊"],[data-loc*="至渊月长廊"])){--hx:0.37;--hy:0.5;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="极光冰冠"]:where(:not([data-loc*="往极光冰冠"],[data-loc*="→极光冰冠"],[data-loc*="去极光冰冠"],[data-loc*="至极光冰冠"])){--hx:0.55;--hy:0.05;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="南冠寂塔"]:where(:not([data-loc*="往南冠寂塔"],[data-loc*="→南冠寂塔"],[data-loc*="去南冠寂塔"],[data-loc*="至南冠寂塔"])){--hx:0.57;--hy:0.94;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="亥珀波瑞亚遗址"]:where(:not([data-loc*="往亥珀波瑞亚遗址"],[data-loc*="→亥珀波瑞亚遗址"],[data-loc*="去亥珀波瑞亚遗址"],[data-loc*="至亥珀波瑞亚遗址"])){--hx:0.5;--hy:0.06;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="寒天之钉群"]:where(:not([data-loc*="往寒天之钉群"],[data-loc*="→寒天之钉群"],[data-loc*="去寒天之钉群"],[data-loc*="至寒天之钉群"])){--hx:0.56;--hy:0.08;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="化圣雪原"]:where(:not([data-loc*="往化圣雪原"],[data-loc*="→化圣雪原"],[data-loc*="去化圣雪原"],[data-loc*="至化圣雪原"])){--hx:0.45;--hy:0.1941;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="渊月列车总枢纽"]:where(:not([data-loc*="往渊月列车总枢纽"],[data-loc*="→渊月列车总枢纽"],[data-loc*="去渊月列车总枢纽"],[data-loc*="至渊月列车总枢纽"])){--hx:0.36;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星纱列车东陆总枢纽"]:where(:not([data-loc*="往星纱列车东陆总枢纽"],[data-loc*="→星纱列车东陆总枢纽"],[data-loc*="去星纱列车东陆总枢纽"],[data-loc*="至星纱列车东陆总枢纽"])){--hx:0.76;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="阿卡迪亚大迷宫"]:where(:not([data-loc*="往阿卡迪亚大迷宫"],[data-loc*="→阿卡迪亚大迷宫"],[data-loc*="去阿卡迪亚大迷宫"],[data-loc*="至阿卡迪亚大迷宫"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白碑长垒"]:where(:not([data-loc*="往白碑长垒"],[data-loc*="→白碑长垒"],[data-loc*="去白碑长垒"],[data-loc*="至白碑长垒"])){--hx:0.4527;--hy:0.59;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰雨城遗址"]:where(:not([data-loc*="往灰雨城遗址"],[data-loc*="→灰雨城遗址"],[data-loc*="去灰雨城遗址"],[data-loc*="至灰雨城遗址"])){--hx:0.44;--hy:0.56;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白碑断门"]:where(:not([data-loc*="往白碑断门"],[data-loc*="→白碑断门"],[data-loc*="去白碑断门"],[data-loc*="至白碑断门"])){--hx:0.4641;--hy:0.5364;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="冰脊前哨"]:where(:not([data-loc*="往冰脊前哨"],[data-loc*="→冰脊前哨"],[data-loc*="去冰脊前哨"],[data-loc*="至冰脊前哨"])){--hx:0.63;--hy:0.16;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="红契渡口"]:where(:not([data-loc*="往红契渡口"],[data-loc*="→红契渡口"],[data-loc*="去红契渡口"],[data-loc*="至红契渡口"])){--hx:0.4;--hy:0.55;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="金鸢城"]:where(:not([data-loc*="往晨曦帝都·金鸢城"],[data-loc*="→晨曦帝都·金鸢城"],[data-loc*="去晨曦帝都·金鸢城"],[data-loc*="至晨曦帝都·金鸢城"],[data-loc*="往金鸢城"],[data-loc*="→金鸢城"],[data-loc*="去金鸢城"],[data-loc*="至金鸢城"])){--hx:0.69;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晨曦帝都·金鸢城"]:where(:not([data-loc*="往晨曦帝都·金鸢城"],[data-loc*="→晨曦帝都·金鸢城"],[data-loc*="去晨曦帝都·金鸢城"],[data-loc*="至晨曦帝都·金鸢城"])){--hx:0.69;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="碧穹王庭"]:where(:not([data-loc*="往原初之森·碧穹王庭"],[data-loc*="→原初之森·碧穹王庭"],[data-loc*="去原初之森·碧穹王庭"],[data-loc*="至原初之森·碧穹王庭"],[data-loc*="往碧穹王庭"],[data-loc*="→碧穹王庭"],[data-loc*="去碧穹王庭"],[data-loc*="至碧穹王庭"])){--hx:0.94;--hy:0.22;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="原初之森·碧穹王庭"]:where(:not([data-loc*="往原初之森·碧穹王庭"],[data-loc*="→原初之森·碧穹王庭"],[data-loc*="去原初之森·碧穹王庭"],[data-loc*="至原初之森·碧穹王庭"])){--hx:0.94;--hy:0.22;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="熔铁炉心"]:where(:not([data-loc*="往熔铁炉心"],[data-loc*="→熔铁炉心"],[data-loc*="去熔铁炉心"],[data-loc*="至熔铁炉心"])){--hx:0.71;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="轰鸣断崖"]:where(:not([data-loc*="往轰鸣断崖"],[data-loc*="→轰鸣断崖"],[data-loc*="去轰鸣断崖"],[data-loc*="至轰鸣断崖"])){--hx:0.66;--hy:0.84;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蜜酒丘陵与铃尾市集"]:where(:not([data-loc*="往蜜酒丘陵与铃尾市集"],[data-loc*="→蜜酒丘陵与铃尾市集"],[data-loc*="去蜜酒丘陵与铃尾市集"],[data-loc*="至蜜酒丘陵与铃尾市集"])){--hx:0.8545;--hy:0.732;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="龙眠天脊"]:where(:not([data-loc*="往龙眠天脊"],[data-loc*="→龙眠天脊"],[data-loc*="去龙眠天脊"],[data-loc*="至龙眠天脊"])){--hx:0.8;--hy:0.11;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="烬灭之都"]:where(:not([data-loc*="往烬灭之都"],[data-loc*="→烬灭之都"],[data-loc*="去烬灭之都"],[data-loc*="至烬灭之都"])){--hx:0.28;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白鸢骑士城"]:where(:not([data-loc*="往白鸢骑士城"],[data-loc*="→白鸢骑士城"],[data-loc*="去白鸢骑士城"],[data-loc*="至白鸢骑士城"])){--hx:0.64;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="金穗王仓城"]:where(:not([data-loc*="往金穗王仓城"],[data-loc*="→金穗王仓城"],[data-loc*="去金穗王仓城"],[data-loc*="至金穗王仓城"])){--hx:0.73;--hy:0.61;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="曜石审判庭"]:where(:not([data-loc*="往曜石审判庭"],[data-loc*="→曜石审判庭"],[data-loc*="去曜石审判庭"],[data-loc*="至曜石审判庭"])){--hx:0.7108;--hy:0.4603;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="露玫城"]:where(:not([data-loc*="往蔷薇王都·露玫城"],[data-loc*="→蔷薇王都·露玫城"],[data-loc*="去蔷薇王都·露玫城"],[data-loc*="至蔷薇王都·露玫城"],[data-loc*="往露玫城"],[data-loc*="→露玫城"],[data-loc*="去露玫城"],[data-loc*="至露玫城"])){--hx:0.8286;--hy:0.7011;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蔷薇王都·露玫城"]:where(:not([data-loc*="往蔷薇王都·露玫城"],[data-loc*="→蔷薇王都·露玫城"],[data-loc*="去蔷薇王都·露玫城"],[data-loc*="至蔷薇王都·露玫城"])){--hx:0.8286;--hy:0.7011;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银湖城"]:where(:not([data-loc*="往月镜王都·银湖城"],[data-loc*="→月镜王都·银湖城"],[data-loc*="去月镜王都·银湖城"],[data-loc*="至月镜王都·银湖城"],[data-loc*="往银湖城"],[data-loc*="→银湖城"],[data-loc*="去银湖城"],[data-loc*="至银湖城"])){--hx:0.8873;--hy:0.3168;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="月镜王都·银湖城"]:where(:not([data-loc*="往月镜王都·银湖城"],[data-loc*="→月镜王都·银湖城"],[data-loc*="去月镜王都·银湖城"],[data-loc*="至月镜王都·银湖城"])){--hx:0.8873;--hy:0.3168;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="高岚城"]:where(:not([data-loc*="往风铃王都·高岚城"],[data-loc*="→风铃王都·高岚城"],[data-loc*="去风铃王都·高岚城"],[data-loc*="至风铃王都·高岚城"],[data-loc*="往高岚城"],[data-loc*="→高岚城"],[data-loc*="去高岚城"],[data-loc*="至高岚城"])){--hx:0.7714;--hy:0.3705;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风铃王都·高岚城"]:where(:not([data-loc*="往风铃王都·高岚城"],[data-loc*="→风铃王都·高岚城"],[data-loc*="去风铃王都·高岚城"],[data-loc*="至风铃王都·高岚城"])){--hx:0.7714;--hy:0.3705;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蔷薇铁卫城"]:where(:not([data-loc*="往蔷薇铁卫城"],[data-loc*="→蔷薇铁卫城"],[data-loc*="去蔷薇铁卫城"],[data-loc*="至蔷薇铁卫城"])){--hx:0.8;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雾铃驿城"]:where(:not([data-loc*="往雾铃驿城"],[data-loc*="→雾铃驿城"],[data-loc*="去雾铃驿城"],[data-loc*="至雾铃驿城"])){--hx:0.8;--hy:0.49;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="苍麦公国岭"]:where(:not([data-loc*="往苍麦公国岭"],[data-loc*="→苍麦公国岭"],[data-loc*="去苍麦公国岭"],[data-loc*="至苍麦公国岭"])){--hx:0.68;--hy:0.72;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银鹿公国岭"]:where(:not([data-loc*="往银鹿公国岭"],[data-loc*="→银鹿公国岭"],[data-loc*="去银鹿公国岭"],[data-loc*="至银鹿公国岭"])){--hx:0.77;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晨星公国岭"]:where(:not([data-loc*="往晨星公国岭"],[data-loc*="→晨星公国岭"],[data-loc*="去晨星公国岭"],[data-loc*="至晨星公国岭"])){--hx:0.58;--hy:0.67;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蓝湾公国岭"]:where(:not([data-loc*="往蓝湾公国岭"],[data-loc*="→蓝湾公国岭"],[data-loc*="去蓝湾公国岭"],[data-loc*="至蓝湾公国岭"])){--hx:0.9181;--hy:0.6181;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="迷宫都市·阿卡迪亚"]:where(:not([data-loc*="往迷宫都市·阿卡迪亚"],[data-loc*="→迷宫都市·阿卡迪亚"],[data-loc*="去迷宫都市·阿卡迪亚"],[data-loc*="至迷宫都市·阿卡迪亚"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="曙辉平原"]:where(:not([data-loc*="往曙辉平原"],[data-loc*="→曙辉平原"],[data-loc*="去曙辉平原"],[data-loc*="至曙辉平原"])){--hx:0.72;--hy:0.5;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星冠圣城"]:where(:not([data-loc*="往星冠圣城"],[data-loc*="→星冠圣城"],[data-loc*="去星冠圣城"],[data-loc*="至星冠圣城"])){--hx:0.63;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="苍焰角城"]:where(:not([data-loc*="往苍焰角城"],[data-loc*="→苍焰角城"],[data-loc*="去苍焰角城"],[data-loc*="至苍焰角城"])){--hx:0.24;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="血棘红园"]:where(:not([data-loc*="往血棘红园"],[data-loc*="→血棘红园"],[data-loc*="去血棘红园"],[data-loc*="至血棘红园"])){--hx:0.31;--hy:0.311;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="骸钟墓城"]:where(:not([data-loc*="往骸钟墓城"],[data-loc*="→骸钟墓城"],[data-loc*="去骸钟墓城"],[data-loc*="至骸钟墓城"])){--hx:0.17;--hy:0.47;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="魇镜幻都"]:where(:not([data-loc*="往魇镜幻都"],[data-loc*="→魇镜幻都"],[data-loc*="去魇镜幻都"],[data-loc*="至魇镜幻都"])){--hx:0.2259;--hy:0.2157;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑翼天塔"]:where(:not([data-loc*="往黑翼天塔"],[data-loc*="→黑翼天塔"],[data-loc*="去黑翼天塔"],[data-loc*="至黑翼天塔"])){--hx:0.17;--hy:0.14;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雷狱铁城"]:where(:not([data-loc*="往雷狱铁城"],[data-loc*="→雷狱铁城"],[data-loc*="去雷狱铁城"],[data-loc*="至雷狱铁城"])){--hx:0.28;--hy:0.81;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="深潮蓝堡"]:where(:not([data-loc*="往深潮蓝堡"],[data-loc*="→深潮蓝堡"],[data-loc*="去深潮蓝堡"],[data-loc*="至深潮蓝堡"])){--hx:0.09;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星坠冒险者学院"]:where(:not([data-loc*="往星坠冒险者学院"],[data-loc*="→星坠冒险者学院"],[data-loc*="去星坠冒险者学院"],[data-loc*="至星坠冒险者学院"])){--hx:0.5391;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星环魔导都市"]:where(:not([data-loc*="往星环魔导都市"],[data-loc*="→星环魔导都市"],[data-loc*="去星环魔导都市"],[data-loc*="至星环魔导都市"])){--hx:0.62;--hy:0.29;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银帆海港"]:where(:not([data-loc*="往银帆海港"],[data-loc*="→银帆海港"],[data-loc*="去银帆海港"],[data-loc*="至银帆海港"])){--hx:0.9408;--hy:0.5338;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白鹿书堡"]:where(:not([data-loc*="往白鹿书堡"],[data-loc*="→白鹿书堡"],[data-loc*="去白鹿书堡"],[data-loc*="至白鹿书堡"])){--hx:0.8999;--hy:0.3993;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="渡鸦监塞"]:where(:not([data-loc*="往渡鸦监塞"],[data-loc*="→渡鸦监塞"],[data-loc*="去渡鸦监塞"],[data-loc*="至渡鸦监塞"])){--hx:0.39;--hy:0.33;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰烬门关"]:where(:not([data-loc*="往灰烬门关"],[data-loc*="→灰烬门关"],[data-loc*="去灰烬门关"],[data-loc*="至灰烬门关"])){--hx:0.41;--hy:0.49;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="断锋黑垒"]:where(:not([data-loc*="往断锋黑垒"],[data-loc*="→断锋黑垒"],[data-loc*="去断锋黑垒"],[data-loc*="至断锋黑垒"])){--hx:0.37;--hy:0.61;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赤棘烽垒"]:where(:not([data-loc*="往赤棘烽垒"],[data-loc*="→赤棘烽垒"],[data-loc*="去赤棘烽垒"],[data-loc*="至赤棘烽垒"])){--hx:0.4;--hy:0.74;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="镰月商港"]:where(:not([data-loc*="往镰月商港"],[data-loc*="→镰月商港"],[data-loc*="去镰月商港"],[data-loc*="至镰月商港"])){--hx:0.1095;--hy:0.199;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黯潮军港"]:where(:not([data-loc*="往黯潮军港"],[data-loc*="→黯潮军港"],[data-loc*="去黯潮军港"],[data-loc*="至黯潮军港"])){--hx:0.07;--hy:0.52;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赤盐海门"]:where(:not([data-loc*="往赤盐海门"],[data-loc*="→赤盐海门"],[data-loc*="去赤盐海门"],[data-loc*="至赤盐海门"])){--hx:0.1065;--hy:0.849;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银白古树根脉"]:where(:not([data-loc*="往银白古树根脉"],[data-loc*="→银白古树根脉"],[data-loc*="去银白古树根脉"],[data-loc*="至银白古树根脉"])){--hx:0.8;--hy:0.18;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="无名碑林"]:where(:not([data-loc*="往无名碑林"],[data-loc*="→无名碑林"],[data-loc*="去无名碑林"],[data-loc*="至无名碑林"])){--hx:0.21;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="饥渊枯祭原"]:where(:not([data-loc*="往饥渊枯祭原"],[data-loc*="→饥渊枯祭原"],[data-loc*="去饥渊枯祭原"],[data-loc*="至饥渊枯祭原"])){--hx:0.16;--hy:0.34;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="圣骸井"]:where(:not([data-loc*="往圣骸井"],[data-loc*="→圣骸井"],[data-loc*="去圣骸井"],[data-loc*="至圣骸井"])){--hx:0.44;--hy:0.84;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白熄修院"]:where(:not([data-loc*="往白熄修院"],[data-loc*="→白熄修院"],[data-loc*="去白熄修院"],[data-loc*="至白熄修院"])){--hx:0.5;--hy:0.25;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="霜灯堡"]:where(:not([data-loc*="往霜灯堡"],[data-loc*="→霜灯堡"],[data-loc*="去霜灯堡"],[data-loc*="至霜灯堡"])){--hx:0.41;--hy:0.18;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="圣堂净化封印院"]:where(:not([data-loc*="往圣堂净化封印院"],[data-loc*="→圣堂净化封印院"],[data-loc*="去圣堂净化封印院"],[data-loc*="至圣堂净化封印院"])){--hx:0.64;--hy:0.43;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白石长垒城防机关阵"]:where(:not([data-loc*="往白石长垒城防机关阵"],[data-loc*="→白石长垒城防机关阵"],[data-loc*="去白石长垒城防机关阵"],[data-loc*="至白石长垒城防机关阵"])){--hx:0.4564;--hy:0.5;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星冠丘陵"]:where(:not([data-loc*="往星冠丘陵"],[data-loc*="→星冠丘陵"],[data-loc*="去星冠丘陵"],[data-loc*="至星冠丘陵"])){--hx:0.6899;--hy:0.4796;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"]:where(:not([data-loc*="往黑耀帝国自然科学与工程研究院"],[data-loc*="→黑耀帝国自然科学与工程研究院"],[data-loc*="去黑耀帝国自然科学与工程研究院"],[data-loc*="至黑耀帝国自然科学与工程研究院"])){--hx:0.35;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="渊月电网主塔群"]:where(:not([data-loc*="往渊月电网主塔群"],[data-loc*="→渊月电网主塔群"],[data-loc*="去渊月电网主塔群"],[data-loc*="至渊月电网主塔群"])){--hx:0.32;--hy:0.43;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑曜电报总站"]:where(:not([data-loc*="往黑曜电报总站"],[data-loc*="→黑曜电报总站"],[data-loc*="去黑曜电报总站"],[data-loc*="至黑曜电报总站"])){--hx:0.27;--hy:0.46;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赤雷军械实验场"]:where(:not([data-loc*="往赤雷军械实验场"],[data-loc*="→赤雷军械实验场"],[data-loc*="去赤雷军械实验场"],[data-loc*="至赤雷军械实验场"])){--hx:0.2967;--hy:0.8239;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="帝国电械义肢医院"]:where(:not([data-loc*="往帝国电械义肢医院"],[data-loc*="→帝国电械义肢医院"],[data-loc*="去帝国电械义肢医院"],[data-loc*="至帝国电械义肢医院"])){--hx:0.26;--hy:0.55;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星环奥法总塔"]:where(:not([data-loc*="往星环奥法总塔"],[data-loc*="→星环奥法总塔"],[data-loc*="去星环奥法总塔"],[data-loc*="至星环奥法总塔"])){--hx:0.6197;--hy:0.2318;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="银镜湖占星塔群"]:where(:not([data-loc*="往银镜湖占星塔群"],[data-loc*="→银镜湖占星塔群"],[data-loc*="去银镜湖占星塔群"],[data-loc*="至银镜湖占星塔群"])){--hx:0.8597;--hy:0.4056;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="阿卡迪亚公会以太钟楼"]:where(:not([data-loc*="往阿卡迪亚公会以太钟楼"],[data-loc*="→阿卡迪亚公会以太钟楼"],[data-loc*="去阿卡迪亚公会以太钟楼"],[data-loc*="至阿卡迪亚公会以太钟楼"])){--hx:0.5227;--hy:0.4357;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晨曦金鸢工坊区"]:where(:not([data-loc*="往晨曦金鸢工坊区"],[data-loc*="→晨曦金鸢工坊区"],[data-loc*="去晨曦金鸢工坊区"],[data-loc*="至晨曦金鸢工坊区"])){--hx:0.67;--hy:0.56;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="元素晶匣工坊镇"]:where(:not([data-loc*="往元素晶匣工坊镇"],[data-loc*="→元素晶匣工坊镇"],[data-loc*="去元素晶匣工坊镇"],[data-loc*="至元素晶匣工坊镇"])){--hx:0.66;--hy:0.34;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="曜沙湾"]:where(:not([data-loc*="往曜沙湾"],[data-loc*="→曜沙湾"],[data-loc*="去曜沙湾"],[data-loc*="至曜沙湾"])){--hx:0.54;--hy:0.735;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="掷月城"]:where(:not([data-loc*="往掷月城"],[data-loc*="→掷月城"],[data-loc*="去掷月城"],[data-loc*="至掷月城"])){--hx:0.37;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="擂环城"]:where(:not([data-loc*="往擂环城"],[data-loc*="→擂环城"],[data-loc*="去擂环城"],[data-loc*="至擂环城"])){--hx:0.76;--hy:0.46;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雪歌城"]:where(:not([data-loc*="往雪歌城"],[data-loc*="→雪歌城"],[data-loc*="去雪歌城"],[data-loc*="至雪歌城"])){--hx:0.82;--hy:0.39;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="汤鳞城"]:where(:not([data-loc*="往汤鳞城"],[data-loc*="→汤鳞城"],[data-loc*="去汤鳞城"],[data-loc*="至汤鳞城"])){--hx:0.7514;--hy:0.2213;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="鹭影泊"]:where(:not([data-loc*="往鹭影泊"],[data-loc*="→鹭影泊"],[data-loc*="去鹭影泊"],[data-loc*="至鹭影泊"])){--hx:0.8244;--hy:0.5824;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="霞藤庄"]:where(:not([data-loc*="往霞藤庄"],[data-loc*="→霞藤庄"],[data-loc*="去霞藤庄"],[data-loc*="至霞藤庄"])){--hx:0.65;--hy:0.71;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="摘星车镇"]:where(:not([data-loc*="往摘星车镇"],[data-loc*="→摘星车镇"],[data-loc*="去摘星车镇"],[data-loc*="至摘星车镇"])){--hx:0.32;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="羽筝崖"]:where(:not([data-loc*="往羽筝崖"],[data-loc*="→羽筝崖"],[data-loc*="去羽筝崖"],[data-loc*="至羽筝崖"])){--hx:0.75;--hy:0.44;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="镜湖未竟城"]:where(:not([data-loc*="往镜湖未竟城"],[data-loc*="→镜湖未竟城"],[data-loc*="去镜湖未竟城"],[data-loc*="至镜湖未竟城"])){--hx:0.9034;--hy:0.389;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑潮螺旋城"]:where(:not([data-loc*="往黑潮螺旋城"],[data-loc*="→黑潮螺旋城"],[data-loc*="去黑潮螺旋城"],[data-loc*="至黑潮螺旋城"])){--hx:0.0663;--hy:0.5851;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="翠冠树海迷宫城"]:where(:not([data-loc*="往翠冠树海迷宫城"],[data-loc*="→翠冠树海迷宫城"],[data-loc*="去翠冠树海迷宫城"],[data-loc*="至翠冠树海迷宫城"])){--hx:0.84;--hy:0.23;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="赤盐沉宫"]:where(:not([data-loc*="往赤盐沉宫"],[data-loc*="→赤盐沉宫"],[data-loc*="去赤盐沉宫"],[data-loc*="至赤盐沉宫"])){--hx:0.1624;--hy:0.7678;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="曜冠空环城"]:where(:not([data-loc*="往曜冠空环城"],[data-loc*="→曜冠空环城"],[data-loc*="去曜冠空环城"],[data-loc*="至曜冠空环城"])){--hx:0.59;--hy:0.27;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="河灯镇"]:where(:not([data-loc*="往河灯镇"],[data-loc*="→河灯镇"],[data-loc*="去河灯镇"],[data-loc*="至河灯镇"])){--hx:0.79;--hy:0.57;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风车灯镇"]:where(:not([data-loc*="往风车灯镇"],[data-loc*="→风车灯镇"],[data-loc*="去风车灯镇"],[data-loc*="至风车灯镇"])){--hx:0.7;--hy:0.66;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰岩驿镇"]:where(:not([data-loc*="往灰岩驿镇"],[data-loc*="→灰岩驿镇"],[data-loc*="去灰岩驿镇"],[data-loc*="至灰岩驿镇"])){--hx:0.51;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蜜酒穴镇"]:where(:not([data-loc*="往蜜酒穴镇"],[data-loc*="→蜜酒穴镇"],[data-loc*="去蜜酒穴镇"],[data-loc*="至蜜酒穴镇"])){--hx:0.8602;--hy:0.6812;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="盐沼灯镇"]:where(:not([data-loc*="往盐沼灯镇"],[data-loc*="→盐沼灯镇"],[data-loc*="去盐沼灯镇"],[data-loc*="至盐沼灯镇"])){--hx:0.1301;--hy:0.7684;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星屑桥镇"]:where(:not([data-loc*="往星屑桥镇"],[data-loc*="→星屑桥镇"],[data-loc*="去星屑桥镇"],[data-loc*="至星屑桥镇"])){--hx:0.6106;--hy:0.8371;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="林铃营镇"]:where(:not([data-loc*="往林铃营镇"],[data-loc*="→林铃营镇"],[data-loc*="去林铃营镇"],[data-loc*="至林铃营镇"])){--hx:0.8183;--hy:0.3267;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="铁瀑采矿镇"]:where(:not([data-loc*="往铁瀑采矿镇"],[data-loc*="→铁瀑采矿镇"],[data-loc*="去铁瀑采矿镇"],[data-loc*="至铁瀑采矿镇"])){--hx:0.6806;--hy:0.7408;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="终北断谷"]:where(:not([data-loc*="往终北断谷"],[data-loc*="→终北断谷"],[data-loc*="去终北断谷"],[data-loc*="至终北断谷"])){--hx:0.45;--hy:0.1;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="幽暗阶梯"]:where(:not([data-loc*="往幽暗阶梯"],[data-loc*="→幽暗阶梯"],[data-loc*="去幽暗阶梯"],[data-loc*="至幽暗阶梯"])){--hx:0.802;--hy:0.427;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="葛摩恩碎碑矿坑"]:where(:not([data-loc*="往葛摩恩碎碑矿坑"],[data-loc*="→葛摩恩碎碑矿坑"],[data-loc*="去葛摩恩碎碑矿坑"],[data-loc*="至葛摩恩碎碑矿坑"])){--hx:0.26;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="砂祷镇"]:where(:not([data-loc*="往砂祷镇"],[data-loc*="→砂祷镇"],[data-loc*="去砂祷镇"],[data-loc*="至砂祷镇"])){--hx:0.42;--hy:0.72;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="风蚀驿"]:where(:not([data-loc*="往风蚀驿"],[data-loc*="→风蚀驿"],[data-loc*="去风蚀驿"],[data-loc*="至风蚀驿"])){--hx:0.37;--hy:0.77;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="炽镜村"]:where(:not([data-loc*="往炽镜村"],[data-loc*="→炽镜村"],[data-loc*="去炽镜村"],[data-loc*="至炽镜村"])){--hx:0.52;--hy:0.82;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="琉火坠坛"]:where(:not([data-loc*="往琉火坠坛"],[data-loc*="→琉火坠坛"],[data-loc*="去琉火坠坛"],[data-loc*="至琉火坠坛"])){--hx:0.49;--hy:0.9;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="雪祷村"]:where(:not([data-loc*="往雪祷村"],[data-loc*="→雪祷村"],[data-loc*="去雪祷村"],[data-loc*="至雪祷村"])){--hx:0.44;--hy:0.28;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="曙禾镇"]:where(:not([data-loc*="往曙禾镇"],[data-loc*="→曙禾镇"],[data-loc*="去曙禾镇"],[data-loc*="至曙禾镇"])){--hx:0.7;--hy:0.56;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="誓桥镇"]:where(:not([data-loc*="往誓桥镇"],[data-loc*="→誓桥镇"],[data-loc*="去誓桥镇"],[data-loc*="至誓桥镇"])){--hx:0.67;--hy:0.42;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白鹿驿"]:where(:not([data-loc*="往白鹿驿"],[data-loc*="→白鹿驿"],[data-loc*="去白鹿驿"],[data-loc*="至白鹿驿"])){--hx:0.79;--hy:0.43;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="鸢歌村"]:where(:not([data-loc*="往鸢歌村"],[data-loc*="→鸢歌村"],[data-loc*="去鸢歌村"],[data-loc*="至鸢歌村"])){--hx:0.74;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="四路庄"]:where(:not([data-loc*="往四路庄"],[data-loc*="→四路庄"],[data-loc*="去四路庄"],[data-loc*="至四路庄"])){--hx:0.75;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰炉镇"]:where(:not([data-loc*="往灰炉镇"],[data-loc*="→灰炉镇"],[data-loc*="去灰炉镇"],[data-loc*="至灰炉镇"])){--hx:0.34;--hy:0.6;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="暮角屯"]:where(:not([data-loc*="往暮角屯"],[data-loc*="→暮角屯"],[data-loc*="去暮角屯"],[data-loc*="至暮角屯"])){--hx:0.28;--hy:0.64;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="森隙村"]:where(:not([data-loc*="往森隙村"],[data-loc*="→森隙村"],[data-loc*="去森隙村"],[data-loc*="至森隙村"])){--hx:0.8416;--hy:0.4184;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="月露集"]:where(:not([data-loc*="往月露集"],[data-loc*="→月露集"],[data-loc*="去月露集"],[data-loc*="至月露集"])){--hx:0.861;--hy:0.488;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="渊月列车"]:where(:not([data-loc*="往渊月列车总枢纽"],[data-loc*="→渊月列车总枢纽"],[data-loc*="去渊月列车总枢纽"],[data-loc*="至渊月列车总枢纽"],[data-loc*="往渊月列车"],[data-loc*="→渊月列车"],[data-loc*="去渊月列车"],[data-loc*="至渊月列车"])){--hx:0.36;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星纱列车"]:where(:not([data-loc*="往星纱列车东陆总枢纽"],[data-loc*="→星纱列车东陆总枢纽"],[data-loc*="去星纱列车东陆总枢纽"],[data-loc*="至星纱列车东陆总枢纽"],[data-loc*="往星纱列车"],[data-loc*="→星纱列车"],[data-loc*="去星纱列车"],[data-loc*="至星纱列车"])){--hx:0.76;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="大迷宫第"]:where(:not([data-loc*="往大迷宫第"],[data-loc*="→大迷宫第"],[data-loc*="去大迷宫第"],[data-loc*="至大迷宫第"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="大迷宫·第"]:where(:not([data-loc*="往大迷宫·第"],[data-loc*="→大迷宫·第"],[data-loc*="去大迷宫·第"],[data-loc*="至大迷宫·第"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="阿卡迪亚·大迷宫"]:where(:not([data-loc*="往阿卡迪亚·大迷宫"],[data-loc*="→阿卡迪亚·大迷宫"],[data-loc*="去阿卡迪亚·大迷宫"],[data-loc*="至阿卡迪亚·大迷宫"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="灰雨城"]:where(:not([data-loc*="往灰雨城遗址"],[data-loc*="→灰雨城遗址"],[data-loc*="去灰雨城遗址"],[data-loc*="至灰雨城遗址"],[data-loc*="往灰雨城"],[data-loc*="→灰雨城"],[data-loc*="去灰雨城"],[data-loc*="至灰雨城"])){--hx:0.44;--hy:0.56;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="蜜酒丘陵"]:where(:not([data-loc*="往蜜酒丘陵与铃尾市集"],[data-loc*="→蜜酒丘陵与铃尾市集"],[data-loc*="去蜜酒丘陵与铃尾市集"],[data-loc*="至蜜酒丘陵与铃尾市集"],[data-loc*="往蜜酒丘陵"],[data-loc*="→蜜酒丘陵"],[data-loc*="去蜜酒丘陵"],[data-loc*="至蜜酒丘陵"])){--hx:0.8545;--hy:0.732;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="铃尾市集"]:where(:not([data-loc*="往蜜酒丘陵与铃尾市集"],[data-loc*="→蜜酒丘陵与铃尾市集"],[data-loc*="去蜜酒丘陵与铃尾市集"],[data-loc*="至蜜酒丘陵与铃尾市集"],[data-loc*="往铃尾市集"],[data-loc*="→铃尾市集"],[data-loc*="去铃尾市集"],[data-loc*="至铃尾市集"])){--hx:0.8545;--hy:0.732;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="星坠学院"]:where(:not([data-loc*="往星坠学院"],[data-loc*="→星坠学院"],[data-loc*="去星坠学院"],[data-loc*="至星坠学院"])){--hx:0.5391;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="净化封印院"]:where(:not([data-loc*="往圣堂净化封印院"],[data-loc*="→圣堂净化封印院"],[data-loc*="去圣堂净化封印院"],[data-loc*="至圣堂净化封印院"],[data-loc*="往净化封印院"],[data-loc*="→净化封印院"],[data-loc*="去净化封印院"],[data-loc*="至净化封印院"])){--hx:0.64;--hy:0.43;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="城防机关阵"]:where(:not([data-loc*="往白石长垒城防机关阵"],[data-loc*="→白石长垒城防机关阵"],[data-loc*="去白石长垒城防机关阵"],[data-loc*="至白石长垒城防机关阵"],[data-loc*="往城防机关阵"],[data-loc*="→城防机关阵"],[data-loc*="去城防机关阵"],[data-loc*="至城防机关阵"])){--hx:0.4564;--hy:0.5;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="黑耀研究院"]:where(:not([data-loc*="往黑耀研究院"],[data-loc*="→黑耀研究院"],[data-loc*="去黑耀研究院"],[data-loc*="至黑耀研究院"])){--hx:0.35;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="工程研究院"]:where(:not([data-loc*="往黑耀帝国自然科学与工程研究院"],[data-loc*="→黑耀帝国自然科学与工程研究院"],[data-loc*="去黑耀帝国自然科学与工程研究院"],[data-loc*="至黑耀帝国自然科学与工程研究院"],[data-loc*="往工程研究院"],[data-loc*="→工程研究院"],[data-loc*="去工程研究院"],[data-loc*="至工程研究院"])){--hx:0.35;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="义肢医院"]:where(:not([data-loc*="往帝国电械义肢医院"],[data-loc*="→帝国电械义肢医院"],[data-loc*="去帝国电械义肢医院"],[data-loc*="至帝国电械义肢医院"],[data-loc*="往义肢医院"],[data-loc*="→义肢医院"],[data-loc*="去义肢医院"],[data-loc*="至义肢医院"])){--hx:0.26;--hy:0.55;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="奥法总塔"]:where(:not([data-loc*="往星环奥法总塔"],[data-loc*="→星环奥法总塔"],[data-loc*="去星环奥法总塔"],[data-loc*="至星环奥法总塔"],[data-loc*="往奥法总塔"],[data-loc*="→奥法总塔"],[data-loc*="去奥法总塔"],[data-loc*="至奥法总塔"])){--hx:0.6197;--hy:0.2318;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="占星塔"]:where(:not([data-loc*="往银镜湖占星塔群"],[data-loc*="→银镜湖占星塔群"],[data-loc*="去银镜湖占星塔群"],[data-loc*="至银镜湖占星塔群"],[data-loc*="往占星塔"],[data-loc*="→占星塔"],[data-loc*="去占星塔"],[data-loc*="至占星塔"])){--hx:0.8597;--hy:0.4056;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="以太钟楼"]:where(:not([data-loc*="往阿卡迪亚公会以太钟楼"],[data-loc*="→阿卡迪亚公会以太钟楼"],[data-loc*="去阿卡迪亚公会以太钟楼"],[data-loc*="至阿卡迪亚公会以太钟楼"],[data-loc*="往以太钟楼"],[data-loc*="→以太钟楼"],[data-loc*="去以太钟楼"],[data-loc*="至以太钟楼"])){--hx:0.5227;--hy:0.4357;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="金鸢工坊"]:where(:not([data-loc*="往晨曦金鸢工坊区"],[data-loc*="→晨曦金鸢工坊区"],[data-loc*="去晨曦金鸢工坊区"],[data-loc*="至晨曦金鸢工坊区"],[data-loc*="往金鸢工坊"],[data-loc*="→金鸢工坊"],[data-loc*="去金鸢工坊"],[data-loc*="至金鸢工坊"])){--hx:0.67;--hy:0.56;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="晶匣工坊"]:where(:not([data-loc*="往元素晶匣工坊镇"],[data-loc*="→元素晶匣工坊镇"],[data-loc*="去元素晶匣工坊镇"],[data-loc*="至元素晶匣工坊镇"],[data-loc*="往晶匣工坊"],[data-loc*="→晶匣工坊"],[data-loc*="去晶匣工坊"],[data-loc*="至晶匣工坊"])){--hx:0.66;--hy:0.34;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="未竟城"]:where(:not([data-loc*="往镜湖未竟城"],[data-loc*="→镜湖未竟城"],[data-loc*="去镜湖未竟城"],[data-loc*="至镜湖未竟城"],[data-loc*="往未竟城"],[data-loc*="→未竟城"],[data-loc*="去未竟城"],[data-loc*="至未竟城"])){--hx:0.9034;--hy:0.389;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="螺旋城"]:where(:not([data-loc*="往黑潮螺旋城"],[data-loc*="→黑潮螺旋城"],[data-loc*="去黑潮螺旋城"],[data-loc*="至黑潮螺旋城"],[data-loc*="往螺旋城"],[data-loc*="→螺旋城"],[data-loc*="去螺旋城"],[data-loc*="至螺旋城"])){--hx:0.0663;--hy:0.5851;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="树海迷宫城"]:where(:not([data-loc*="往翠冠树海迷宫城"],[data-loc*="→翠冠树海迷宫城"],[data-loc*="去翠冠树海迷宫城"],[data-loc*="至翠冠树海迷宫城"],[data-loc*="往树海迷宫城"],[data-loc*="→树海迷宫城"],[data-loc*="去树海迷宫城"],[data-loc*="至树海迷宫城"])){--hx:0.84;--hy:0.23;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="空环城"]:where(:not([data-loc*="往曜冠空环城"],[data-loc*="→曜冠空环城"],[data-loc*="去曜冠空环城"],[data-loc*="至曜冠空环城"],[data-loc*="往空环城"],[data-loc*="→空环城"],[data-loc*="去空环城"],[data-loc*="至空环城"])){--hx:0.59;--hy:0.27;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="白栎门"]:where(:not([data-loc*="往白栎门"],[data-loc*="→白栎门"],[data-loc*="去白栎门"],[data-loc*="至白栎门"])){--hx:0.802;--hy:0.427;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="无光王庭"]:where(:not([data-loc*="往无光王庭"],[data-loc*="→无光王庭"],[data-loc*="去无光王庭"],[data-loc*="至无光王庭"])){--hx:0.802;--hy:0.427;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="影界边境"]:where(:not([data-loc*="往影界边境"],[data-loc*="→影界边境"],[data-loc*="去影界边境"],[data-loc*="至影界边境"])){--hx:0.802;--hy:0.427;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="碎碑矿坑"]:where(:not([data-loc*="往葛摩恩碎碑矿坑"],[data-loc*="→葛摩恩碎碑矿坑"],[data-loc*="去葛摩恩碎碑矿坑"],[data-loc*="至葛摩恩碎碑矿坑"],[data-loc*="往碎碑矿坑"],[data-loc*="→碎碑矿坑"],[data-loc*="去碎碑矿坑"],[data-loc*="至碎碑矿坑"])){--hx:0.26;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map[data-loc*="冰脊前哨"][data-loc*="天脊前哨"]{--hx:0.6345;--hy:0.16}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="净化圣所"]{--hx:0.9445;--hy:0.22}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="外环林市"]{--hx:0.9422;--hy:0.2261}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="月露议庭"]{--hx:0.9378;--hy:0.2261}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="树冠聚落"]{--hx:0.9355;--hy:0.22}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="根下圣域"]{--hx:0.9378;--hy:0.2139}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="藤桥居所"]{--hx:0.9422;--hy:0.2139}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="迎宾枝环"]{--hx:0.9469;--hy:0.2263}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="银枝档案馆"]{--hx:0.94;--hy:0.2326}
+.sz-map[data-loc*="碧穹王庭"][data-loc*="长眠树庭"]{--hx:0.9331;--hy:0.2263}
+.sz-map[data-loc*="双月内海"][data-loc*="双月海门"]{--hx:0.6145;--hy:0.7771}
+.sz-map[data-loc*="双月内海"][data-loc*="沉船场"]{--hx:0.6123;--hy:0.7832}
+.sz-map[data-loc*="断锋黑垒"][data-loc*="锋黑军垒"]{--hx:0.3745;--hy:0.61}
+.sz-map[data-loc*="星冠圣城"][data-loc*="主祭居所"]{--hx:0.6345;--hy:0.4}
+.sz-map[data-loc*="星冠圣城"][data-loc*="圣歌广场"]{--hx:0.6323;--hy:0.4061}
+.sz-map[data-loc*="星冠圣城"][data-loc*="教皇厅"]{--hx:0.6277;--hy:0.4061}
+.sz-map[data-loc*="星冠圣城"][data-loc*="星冠审判庭"]{--hx:0.6255;--hy:0.4}
+.sz-map[data-loc*="星冠圣城"][data-loc*="朝圣者下城"]{--hx:0.6277;--hy:0.3939}
+.sz-map[data-loc*="星冠圣城"][data-loc*="白烛治疗院"]{--hx:0.6323;--hy:0.3939}
+.sz-map[data-loc*="星冠圣城"][data-loc*="赎罪庭"]{--hx:0.6369;--hy:0.4063}
+.sz-map[data-loc*="星坠冒险者学院"][data-loc*="四大学舍"]{--hx:0.5436;--hy:0.54}
+.sz-map[data-loc*="星坠冒险者学院"][data-loc*="地下模拟层"]{--hx:0.5413;--hy:0.5461}
+.sz-map[data-loc*="星坠冒险者学院"][data-loc*="导师档案室"]{--hx:0.5368;--hy:0.5461}
+.sz-map[data-loc*="星坠冒险者学院"][data-loc*="封存考场"]{--hx:0.5346;--hy:0.54}
+.sz-map[data-loc*="星坠冒险者学院"][data-loc*="旅印记名厅"]{--hx:0.5368;--hy:0.5339}
+.sz-map[data-loc*="星屑桥镇"][data-loc*="潮汐迷宫"]{--hx:0.6151;--hy:0.8371}
+.sz-map[data-loc*="星环魔导都市"][data-loc*="元素晶匣工坊"]{--hx:0.6245;--hy:0.29}
+.sz-map[data-loc*="星环魔导都市"][data-loc*="封存塔区"]{--hx:0.6223;--hy:0.2961}
+.sz-map[data-loc*="星环魔导都市"][data-loc*="星盘广场"]{--hx:0.6177;--hy:0.2961}
+.sz-map[data-loc*="星环魔导都市"][data-loc*="术式学院"]{--hx:0.6155;--hy:0.29}
+.sz-map[data-loc*="星环魔导都市"][data-loc*="浮空庭"]{--hx:0.6177;--hy:0.2839}
+.sz-map[data-loc*="星环魔导都市"][data-loc*="魔导工程院"]{--hx:0.6223;--hy:0.2839}
+.sz-map[data-loc*="晨星公国岭"][data-loc*="晨星岭"]{--hx:0.5845;--hy:0.67}
+.sz-map[data-loc*="金鸢城"][data-loc*="王道中轴"]{--hx:0.6945;--hy:0.53}
+.sz-map[data-loc*="金鸢城"][data-loc*="王道运河"]{--hx:0.6922;--hy:0.5361}
+.sz-map[data-loc*="金鸢城"][data-loc*="白金台"]{--hx:0.6878;--hy:0.5361}
+.sz-map[data-loc*="金鸢城"][data-loc*="芦苇棚区"]{--hx:0.6855;--hy:0.53}
+.sz-map[data-loc*="曜冠空环城"][data-loc*="倒悬工坊"]{--hx:0.5945;--hy:0.27}
+.sz-map[data-loc*="曜冠空环城"][data-loc*="停泊台"]{--hx:0.5923;--hy:0.2761}
+.sz-map[data-loc*="曜冠空环城"][data-loc*="失重街区"]{--hx:0.5877;--hy:0.2761}
+.sz-map[data-loc*="曜冠空环城"][data-loc*="守值廊"]{--hx:0.5855;--hy:0.27}
+.sz-map[data-loc*="曜冠空环城"][data-loc*="验令关"]{--hx:0.5877;--hy:0.2639}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="公开法庭"]{--hx:0.7153;--hy:0.4603}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="契约复核所"]{--hx:0.713;--hy:0.4664}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="押送廊道"]{--hx:0.7086;--hy:0.4664}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="曜石大阶"]{--hx:0.7063;--hy:0.4603}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="法务官区"]{--hx:0.7086;--hy:0.4542}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="誓言校验室"]{--hx:0.713;--hy:0.4542}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="证物厅"]{--hx:0.7177;--hy:0.4666}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="贵族密案库"]{--hx:0.7108;--hy:0.4729}
+.sz-map[data-loc*="曜石审判庭"][data-loc*="重罪候审层"]{--hx:0.7039;--hy:0.4666}
+.sz-map[data-loc*="银湖城"][data-loc*="北岸高台"]{--hx:0.8918;--hy:0.3168}
+.sz-map[data-loc*="银湖城"][data-loc*="占星水院"]{--hx:0.8895;--hy:0.3229}
+.sz-map[data-loc*="银湖城"][data-loc*="潮汐法庭"]{--hx:0.8851;--hy:0.3229}
+.sz-map[data-loc*="银湖城"][data-loc*="贵族书坊"]{--hx:0.8828;--hy:0.3168}
+.sz-map[data-loc*="银湖城"][data-loc*="银湖王宫"]{--hx:0.8851;--hy:0.3107}
+.sz-map[data-loc*="银湖城"][data-loc*="镜面码头"]{--hx:0.8895;--hy:0.3107}
+.sz-map[data-loc*="林铃营镇"][data-loc*="林下迷宫"]{--hx:0.8228;--hy:0.3267}
+.sz-map[data-loc*="林铃营镇"][data-loc*="铃营镇"]:where(:not([data-loc*="往林铃营镇"],[data-loc*="→林铃营镇"],[data-loc*="去林铃营镇"],[data-loc*="至林铃营镇"])){--hx:0.8205;--hy:0.3328}
+.sz-map[data-loc*="森隙村"][data-loc*="林隙村"]{--hx:0.8461;--hy:0.4184}
+.sz-map[data-loc*="河灯镇"][data-loc*="河底河灯迷宫"]{--hx:0.7945;--hy:0.57}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="半水下城区"]{--hx:0.0945;--hy:0.62}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="水上城区"]{--hx:0.0922;--hy:0.6261}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="水下城区"]{--hx:0.0878;--hy:0.6261}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="海兽缰场"]{--hx:0.0855;--hy:0.62}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="潮契议厅"]{--hx:0.0878;--hy:0.6139}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="盐风酒馆"]{--hx:0.0922;--hy:0.6139}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="蛇魔药圃"]{--hx:0.0969;--hy:0.6263}
+.sz-map[data-loc*="深潮蓝堡"][data-loc*="货检码头"]{--hx:0.09;--hy:0.6326}
+.sz-map[data-loc*="渡鸦监塞"][data-loc*="鸦监塞"]:where(:not([data-loc*="往渡鸦监塞"],[data-loc*="→渡鸦监塞"],[data-loc*="去渡鸦监塞"],[data-loc*="至渡鸦监塞"])){--hx:0.3945;--hy:0.33}
+.sz-map[data-loc*="灰岩驿镇"][data-loc*="战壕迷宫"]{--hx:0.5145;--hy:0.62}
+.sz-map[data-loc*="灰炉镇"][data-loc*="炉镇"]:where(:not([data-loc*="往灰炉镇"],[data-loc*="→灰炉镇"],[data-loc*="去灰炉镇"],[data-loc*="至灰炉镇"])){--hx:0.3445;--hy:0.6}
+.sz-map[data-loc*="灰炉镇"][data-loc*="烬北炭口"]{--hx:0.3423;--hy:0.6061}
+.sz-map[data-loc*="灰雨城遗址"][data-loc*="灰雨城残响之门"]{--hx:0.4445;--hy:0.56}
+.sz-map[data-loc*="烬灭之都"][data-loc*="七城使馆区"]{--hx:0.2845;--hy:0.51}
+.sz-map[data-loc*="烬灭之都"][data-loc*="南工坊医疗区"]{--hx:0.2823;--hy:0.5161}
+.sz-map[data-loc*="烬灭之都"][data-loc*="契约民街区"]{--hx:0.2777;--hy:0.5161}
+.sz-map[data-loc*="烬灭之都"][data-loc*="望风角"]{--hx:0.2755;--hy:0.51}
+.sz-map[data-loc*="烬灭之都"][data-loc*="法务院"]{--hx:0.2777;--hy:0.5039}
+.sz-map[data-loc*="烬灭之都"][data-loc*="红莲工坊区"]{--hx:0.2823;--hy:0.5039}
+.sz-map[data-loc*="烬灭之都"][data-loc*="黑曜电灯大道"]{--hx:0.2869;--hy:0.5163}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="大宗匠炉"]{--hx:0.7145;--hy:0.79}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="封闭古炉心"]{--hx:0.7122;--hy:0.7961}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="山铜合金坊"]{--hx:0.7078;--hy:0.7961}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="氏族矿井"]{--hx:0.7055;--hy:0.79}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="熔河吊桥"]{--hx:0.7078;--hy:0.7839}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="符文议厅"]{--hx:0.7122;--hy:0.7839}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="麦酒穹厅"]{--hx:0.7169;--hy:0.7963}
+.sz-map[data-loc*="熔铁炉心"][data-loc*="齿轮长街"]{--hx:0.71;--hy:0.8026}
+.sz-map[data-loc*="白熄修院"][data-loc*="无火修院"]{--hx:0.5045;--hy:0.25}
+.sz-map[data-loc*="白碑断门"][data-loc*="断门"]:where(:not([data-loc*="往白碑断门"],[data-loc*="→白碑断门"],[data-loc*="去白碑断门"],[data-loc*="至白碑断门"])){--hx:0.4686;--hy:0.5364}
+.sz-map[data-loc*="白碑长垒"][data-loc*="停战碑群"]{--hx:0.4572;--hy:0.59}
+.sz-map[data-loc*="白碑长垒"][data-loc*="帝国侧守段"]{--hx:0.455;--hy:0.5961}
+.sz-map[data-loc*="白碑长垒"][data-loc*="归林箭塔"]{--hx:0.4505;--hy:0.5961}
+.sz-map[data-loc*="白碑长垒"][data-loc*="无名骨坡"]{--hx:0.4482;--hy:0.59}
+.sz-map[data-loc*="白碑长垒"][data-loc*="老榆驿"]{--hx:0.4505;--hy:0.5839}
+.sz-map[data-loc*="白碑长垒"][data-loc*="联邦侧守段"]{--hx:0.455;--hy:0.5839}
+.sz-map[data-loc*="白碑长垒"][data-loc*="长垒分会"]{--hx:0.4596;--hy:0.5963}
+.sz-map[data-loc*="白鸢骑士城"][data-loc*="宣誓广场"]{--hx:0.6445;--hy:0.62}
+.sz-map[data-loc*="白鸢骑士城"][data-loc*="白鸢军府"]{--hx:0.6422;--hy:0.6261}
+.sz-map[data-loc*="白鸢骑士城"][data-loc*="长枪训练场"]{--hx:0.6377;--hy:0.6261}
+.sz-map[data-loc*="白鸢骑士城"][data-loc*="骑士团总营"]{--hx:0.6355;--hy:0.62}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="书商巷"]{--hx:0.9044;--hy:0.3993}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="公开藏书厅"]{--hx:0.9021;--hy:0.4054}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="学士居"]{--hx:0.8977;--hy:0.4054}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="封闭抄本室"]{--hx:0.8954;--hy:0.3993}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="抄写坊"]{--hx:0.8977;--hy:0.3932}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="旧契约层"]{--hx:0.9021;--hy:0.3932}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="星象密库"]{--hx:0.9068;--hy:0.4056}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="湖镜讲堂"]{--hx:0.8999;--hy:0.4119}
+.sz-map[data-loc*="白鹿书堡"][data-loc*="白鹿主塔"]{--hx:0.893;--hy:0.4056}
+.sz-map[data-loc*="盐沼灯镇"][data-loc*="沼灯镇"]:where(:not([data-loc*="往盐沼灯镇"],[data-loc*="→盐沼灯镇"],[data-loc*="去盐沼灯镇"],[data-loc*="至盐沼灯镇"])){--hx:0.1346;--hy:0.7684}
+.sz-map[data-loc*="盐沼灯镇"][data-loc*="盐井迷宫"]{--hx:0.1323;--hy:0.7745}
+.sz-map[data-loc*="砂祷镇"][data-loc*="沙祷镇"]{--hx:0.4245;--hy:0.72}
+.sz-map[data-loc*="红契渡口"][data-loc*="灰契渡口"]{--hx:0.4045;--hy:0.55}
+.sz-map[data-loc*="翠冠树海迷宫城"][data-loc*="叶幕层"]{--hx:0.8445;--hy:0.23}
+.sz-map[data-loc*="翠冠树海迷宫城"][data-loc*="孢光地窟"]{--hx:0.8422;--hy:0.2361}
+.sz-map[data-loc*="翠冠树海迷宫城"][data-loc*="荆垣"]{--hx:0.8378;--hy:0.2361}
+.sz-map[data-loc*="翠冠树海迷宫城"][data-loc*="藤桥市街"]{--hx:0.8355;--hy:0.23}
+.sz-map[data-loc*="苍焰角城"][data-loc*="火山内环"]{--hx:0.2445;--hy:0.7}
+.sz-map[data-loc*="苍焰角城"][data-loc*="火脉井"]{--hx:0.2423;--hy:0.7061}
+.sz-map[data-loc*="苍焰角城"][data-loc*="火门旅舍区"]{--hx:0.2377;--hy:0.7061}
+.sz-map[data-loc*="苍焰角城"][data-loc*="灰市街"]{--hx:0.2355;--hy:0.7}
+.sz-map[data-loc*="苍焰角城"][data-loc*="熔甲大道"]{--hx:0.2377;--hy:0.6939}
+.sz-map[data-loc*="苍焰角城"][data-loc*="背风岩窟"]{--hx:0.2423;--hy:0.6939}
+.sz-map[data-loc*="苍焰角城"][data-loc*="角斗誓场"]{--hx:0.2469;--hy:0.7063}
+.sz-map[data-loc*="苍焰角城"][data-loc*="重甲铸造区"]{--hx:0.24;--hy:0.7126}
+.sz-map[data-loc*="苍麦公国岭"][data-loc*="苍麦坡"]{--hx:0.6845;--hy:0.72}
+.sz-map[data-loc*="苍麦公国岭"][data-loc*="金穗公国岭"]{--hx:0.6822;--hy:0.7261}
+.sz-map[data-loc*="露玫城"][data-loc*="决斗庭"]{--hx:0.8331;--hy:0.7011}
+.sz-map[data-loc*="露玫城"][data-loc*="放射大道"]{--hx:0.8308;--hy:0.7072}
+.sz-map[data-loc*="露玫城"][data-loc*="染坊河岸"]{--hx:0.8264;--hy:0.7072}
+.sz-map[data-loc*="露玫城"][data-loc*="王厅"]{--hx:0.8241;--hy:0.7011}
+.sz-map[data-loc*="露玫城"][data-loc*="玫瑰议会"]{--hx:0.8264;--hy:0.695}
+.sz-map[data-loc*="露玫城"][data-loc*="珠宝廊"]{--hx:0.8308;--hy:0.695}
+.sz-map[data-loc*="露玫城"][data-loc*="花农区"]{--hx:0.8355;--hy:0.7074}
+.sz-map[data-loc*="露玫城"][data-loc*="花冠王宫"]{--hx:0.8286;--hy:0.7137}
+.sz-map[data-loc*="露玫城"][data-loc*="香水街"]{--hx:0.8217;--hy:0.7074}
+.sz-map[data-loc*="露玫城"][data-loc*="骑士比武场"]{--hx:0.8217;--hy:0.6948}
+.sz-map[data-loc*="蔷薇铁卫城"][data-loc*="薇铁卫城"]:where(:not([data-loc*="往蔷薇铁卫城"],[data-loc*="→蔷薇铁卫城"],[data-loc*="去蔷薇铁卫城"],[data-loc*="至蔷薇铁卫城"])){--hx:0.8045;--hy:0.79}
+.sz-map[data-loc*="蜜酒丘陵与铃尾市集"][data-loc*="九岔驿"]{--hx:0.859;--hy:0.732}
+.sz-map[data-loc*="蜜酒穴镇"][data-loc*="地下酒窖迷宫"]{--hx:0.8647;--hy:0.6812}
+.sz-map[data-loc*="血棘红园"][data-loc*="公开花市"]{--hx:0.3145;--hy:0.311}
+.sz-map[data-loc*="血棘红园"][data-loc*="外交沙龙"]{--hx:0.3123;--hy:0.3171}
+.sz-map[data-loc*="血棘红园"][data-loc*="夜医诊所"]{--hx:0.3077;--hy:0.3171}
+.sz-map[data-loc*="血棘红园"][data-loc*="情报交换室"]{--hx:0.3055;--hy:0.311}
+.sz-map[data-loc*="血棘红园"][data-loc*="红园站"]{--hx:0.3077;--hy:0.3049}
+.sz-map[data-loc*="血棘红园"][data-loc*="绯宴宫"]{--hx:0.3123;--hy:0.3049}
+.sz-map[data-loc*="血棘红园"][data-loc*="花农聚落"]{--hx:0.3169;--hy:0.3173}
+.sz-map[data-loc*="血棘红园"][data-loc*="血债档案库"]{--hx:0.31;--hy:0.3236}
+.sz-map[data-loc*="血棘红园"][data-loc*="血棘议厅"]{--hx:0.3031;--hy:0.3173}
+.sz-map[data-loc*="誓桥镇"][data-loc*="白鸢桥镇"]{--hx:0.6745;--hy:0.42}
+.sz-map[data-loc*="赤棘烽垒"][data-loc*="棘烽垒"]:where(:not([data-loc*="往赤棘烽垒"],[data-loc*="→赤棘烽垒"],[data-loc*="去赤棘烽垒"],[data-loc*="至赤棘烽垒"])){--hx:0.4045;--hy:0.74}
+.sz-map[data-loc*="赤盐内海"][data-loc*="南岸的盐滩"]{--hx:0.1545;--hy:0.8075}
+.sz-map[data-loc*="赤盐海门"][data-loc*="盐海门"]:where(:not([data-loc*="往赤盐海门"],[data-loc*="→赤盐海门"],[data-loc*="去赤盐海门"],[data-loc*="至赤盐海门"])){--hx:0.111;--hy:0.849}
+.sz-map[data-loc*="阿卡迪亚"][data-loc*="上环"]{--hx:0.5045;--hy:0.48}
+.sz-map[data-loc*="阿卡迪亚"][data-loc*="井环"]{--hx:0.5023;--hy:0.4861}
+.sz-map[data-loc*="阿卡迪亚"][data-loc*="墙下村"]{--hx:0.4977;--hy:0.4861}
+.sz-map[data-loc*="阿卡迪亚"][data-loc*="残响市集"]{--hx:0.4955;--hy:0.48}
+.sz-map[data-loc*="阿卡迪亚"][data-loc*="灰巷"]{--hx:0.4977;--hy:0.4739}
+.sz-map[data-loc*="阿卡迪亚"][data-loc*="钟楼区"]{--hx:0.5023;--hy:0.4739}
+.sz-map[data-loc*="铁瀑采矿镇"][data-loc*="瀑布矿洞迷宫"]{--hx:0.6851;--hy:0.7408}
+.sz-map[data-loc*="铁瀑采矿镇"][data-loc*="瀑采矿镇"]:where(:not([data-loc*="往铁瀑采矿镇"],[data-loc*="→铁瀑采矿镇"],[data-loc*="去铁瀑采矿镇"],[data-loc*="至铁瀑采矿镇"])){--hx:0.6828;--hy:0.7469}
+.sz-map[data-loc*="银帆海港"][data-loc*="海军信号塔"]{--hx:0.9453;--hy:0.5338}
+.sz-map[data-loc*="银帆海港"][data-loc*="白石海关"]{--hx:0.943;--hy:0.5399}
+.sz-map[data-loc*="银帆海港"][data-loc*="自由港商埠"]{--hx:0.9386;--hy:0.5399}
+.sz-map[data-loc*="银帆海港"][data-loc*="船医街"]{--hx:0.9363;--hy:0.5338}
+.sz-map[data-loc*="银帆海港"][data-loc*="远洋行会"]{--hx:0.9386;--hy:0.5277}
+.sz-map[data-loc*="银鹿公国岭"][data-loc*="白鹿公国岭"]{--hx:0.7745;--hy:0.51}
+.sz-map[data-loc*="镜湖未竟城"][data-loc*="星盘青砖"]{--hx:0.9079;--hy:0.389}
+.sz-map[data-loc*="镜湖未竟城"][data-loc*="白石大道"]{--hx:0.9056;--hy:0.3951}
+.sz-map[data-loc*="镜湖未竟城"][data-loc*="花窗拱廊"]{--hx:0.9012;--hy:0.3951}
+.sz-map[data-loc*="镜湖未竟城"][data-loc*="铃廊高檐"]{--hx:0.8989;--hy:0.389}
+.sz-map[data-loc*="镰月商港"][data-loc*="月商港"]:where(:not([data-loc*="往镰月商港"],[data-loc*="→镰月商港"],[data-loc*="去镰月商港"],[data-loc*="至镰月商港"])){--hx:0.114;--hy:0.199}
+.sz-map[data-loc*="雪祷村"][data-loc*="冻祷村"]{--hx:0.4445;--hy:0.28}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="狂化隔离层"]{--hx:0.2845;--hy:0.81}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="监狱井"]{--hx:0.2823;--hy:0.8161}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="第一坑"]{--hx:0.2777;--hy:0.8161}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="赎罪军营"]{--hx:0.2755;--hy:0.81}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="重刑法庭"]{--hx:0.2777;--hy:0.8039}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="铁匠街"]{--hx:0.2823;--hy:0.8039}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="锁链廊"]{--hx:0.2869;--hy:0.8163}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="雷刑台"]{--hx:0.28;--hy:0.8226}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="雷暴荒地"]{--hx:0.2731;--hy:0.8163}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="雷暴荒地的头一座塔"]{--hx:0.2731;--hy:0.8037}
+.sz-map[data-loc*="雷狱铁城"][data-loc*="雷铸工坊"]{--hx:0.28;--hy:0.7974}
+.sz-map[data-loc*="雾铃驿城"][data-loc*="铃驿城"]:where(:not([data-loc*="往雾铃驿城"],[data-loc*="→雾铃驿城"],[data-loc*="去雾铃驿城"],[data-loc*="至雾铃驿城"])){--hx:0.8045;--hy:0.49}
+.sz-map[data-loc*="雾铃驿城"][data-loc*="风铃断崖"]{--hx:0.8022;--hy:0.4961}
+.sz-map[data-loc*="风车灯镇"][data-loc*="地下机关迷宫"]{--hx:0.7045;--hy:0.66}
+.sz-map[data-loc*="风车灯镇"][data-loc*="车灯镇"]:where(:not([data-loc*="往风车灯镇"],[data-loc*="→风车灯镇"],[data-loc*="去风车灯镇"],[data-loc*="至风车灯镇"])){--hx:0.7022;--hy:0.6661}
+.sz-map[data-loc*="高岚城"][data-loc*="云阶商街"]{--hx:0.7759;--hy:0.3705}
+.sz-map[data-loc*="高岚城"][data-loc*="兽耳氏族聚落"]{--hx:0.7736;--hy:0.3766}
+.sz-map[data-loc*="高岚城"][data-loc*="牧民冬营"]{--hx:0.7692;--hy:0.3766}
+.sz-map[data-loc*="高岚城"][data-loc*="空域议厅"]{--hx:0.7669;--hy:0.3705}
+.sz-map[data-loc*="高岚城"][data-loc*="索道站"]{--hx:0.7692;--hy:0.3644}
+.sz-map[data-loc*="高岚城"][data-loc*="风铃空港"]{--hx:0.7736;--hy:0.3644}
+.sz-map[data-loc*="高岚城"][data-loc*="风铃骑士团"]{--hx:0.7783;--hy:0.3768}
+.sz-map[data-loc*="高岚城"][data-loc*="高岚王宫"]{--hx:0.7714;--hy:0.3831}
+.sz-map[data-loc*="高岚城"][data-loc*="鹰哨军校"]{--hx:0.7645;--hy:0.3768}
+.sz-map[data-loc*="风鸣高原"][data-loc*="磨盘村"]{--hx:0.7745;--hy:0.4192}
+.sz-map[data-loc*="风鸣高原"][data-loc*="长坐台"]{--hx:0.7722;--hy:0.4253}
+.sz-map[data-loc*="骸钟墓城"][data-loc*="七座白骨钟楼"]{--hx:0.1745;--hy:0.47}
+.sz-map[data-loc*="骸钟墓城"][data-loc*="下层墓廊"]{--hx:0.1723;--hy:0.4761}
+.sz-map[data-loc*="骸钟墓城"][data-loc*="亡档法庭"]{--hx:0.1677;--hy:0.4761}
+.sz-map[data-loc*="骸钟墓城"][data-loc*="合法招魂厅"]{--hx:0.1655;--hy:0.47}
+.sz-map[data-loc*="骸钟墓城"][data-loc*="守墓骑士营"]{--hx:0.1677;--hy:0.4639}
+.sz-map[data-loc*="骸钟墓城"][data-loc*="禁忌苏生井"]{--hx:0.1723;--hy:0.4639}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="人格存放室"]{--hx:0.2304;--hy:0.2157}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="幻术学院"]{--hx:0.2282;--hy:0.2218}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="影市"]{--hx:0.2236;--hy:0.2218}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="影界门"]{--hx:0.2214;--hy:0.2157}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="梦境审查庭"]{--hx:0.2236;--hy:0.2096}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="梦诊院"]{--hx:0.2282;--hy:0.2096}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="睡眠旅馆区"]{--hx:0.2328;--hy:0.222}
+.sz-map[data-loc*="魇镜幻都"][data-loc*="镜桥环"]{--hx:0.2259;--hy:0.2283}
+.sz-map[data-loc*="黑潮螺旋城"][data-loc*="七钟回廊"]{--hx:0.0708;--hy:0.5851}
+.sz-map[data-loc*="黑潮螺旋城"][data-loc*="倒生花廊"]{--hx:0.0685;--hy:0.5912}
+.sz-map[data-loc*="黑潮螺旋城"][data-loc*="冷焰誓场"]{--hx:0.0641;--hy:0.5912}
+.sz-map[data-loc*="黑潮螺旋城"][data-loc*="垂塔长阶"]{--hx:0.0618;--hy:0.5851}
+.sz-map[data-loc*="黑潮螺旋城"][data-loc*="沉舷港"]{--hx:0.064;--hy:0.579}
+.sz-map[data-loc*="黑潮螺旋城"][data-loc*="照梦湖"]{--hx:0.0685;--hy:0.579}
+.sz-map[data-loc*="黑潮螺旋城"][data-loc*="白线铁廊"]{--hx:0.0732;--hy:0.5914}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="夜翼航路局"]{--hx:0.1745;--hy:0.14}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="市集塔"]{--hx:0.1723;--hy:0.1461}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="旅客检验厅"]{--hx:0.1677;--hy:0.1461}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="星图台"]{--hx:0.1655;--hy:0.14}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="瞭望座"]{--hx:0.1677;--hy:0.1339}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="禁飞档案库"]{--hx:0.1723;--hy:0.1339}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="空骑军团驻地"]{--hx:0.1769;--hy:0.1463}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="货运平台"]{--hx:0.17;--hy:0.1526}
+.sz-map[data-loc*="黑翼天塔"][data-loc*="风索桥"]{--hx:0.1631;--hy:0.1463}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="事故封存库"]{--hx:0.3545;--hy:0.35}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="军械实验场"]{--hx:0.3523;--hy:0.3561}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="正门"]{--hx:0.3477;--hy:0.3561}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="气球场"]{--hx:0.3455;--hy:0.35}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="生活区"]{--hx:0.3477;--hy:0.3439}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="电能工程总署"]{--hx:0.3523;--hy:0.3439}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="试验坑"]{--hx:0.3569;--hy:0.3563}
+.sz-map[data-loc*="黑耀帝国自然科学与工程研究院"][data-loc*="迷宫逆向解析局"]{--hx:0.35;--hy:0.3626}
+.sz-map[data-loc*="高岚城"][data-loc*="白榆城"]{--hx:0.77;--hy:0.315}
+.sz-map[data-loc*="冰脊前哨"][data-loc*="晶井城旧址"]{--hx:0.66;--hy:0.19}
+.sz-map.sz-map:is([data-loc*="往大迷宫"],[data-loc*="→大迷宫"],[data-loc*="去大迷宫"],[data-loc*="至大迷宫"],[data-loc*="往迷宫入口"],[data-loc*="→迷宫入口"],[data-loc*="去迷宫入口"],[data-loc*="至迷宫入口"],[data-loc*="往浅层"],[data-loc*="→浅层"],[data-loc*="去浅层"],[data-loc*="至浅层"],[data-loc*="往安全层"],[data-loc*="→安全层"],[data-loc*="去安全层"],[data-loc*="至安全层"],[data-loc*="往楼层主"],[data-loc*="→楼层主"],[data-loc*="去楼层主"],[data-loc*="至楼层主"],[data-loc*="往阿卡迪亚大迷宫"],[data-loc*="→阿卡迪亚大迷宫"],[data-loc*="去阿卡迪亚大迷宫"],[data-loc*="至阿卡迪亚大迷宫"],[data-loc*="往大迷宫·第"],[data-loc*="→大迷宫·第"],[data-loc*="去大迷宫·第"],[data-loc*="至大迷宫·第"],[data-loc*="往大迷宫第"],[data-loc*="→大迷宫第"],[data-loc*="去大迷宫第"],[data-loc*="至大迷宫第"],[data-loc*="往阿卡迪亚·大迷宫"],[data-loc*="→阿卡迪亚·大迷宫"],[data-loc*="去阿卡迪亚·大迷宫"],[data-loc*="至阿卡迪亚·大迷宫"]){--tx:0.5;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往阿卡迪亚大迷宫的路上"}
+.sz-map.sz-map:is([data-loc*="往晨曦帝国"],[data-loc*="→晨曦帝国"],[data-loc*="去晨曦帝国"],[data-loc*="至晨曦帝国"],[data-loc*="往晨曦帝都"],[data-loc*="→晨曦帝都"],[data-loc*="去晨曦帝都"],[data-loc*="至晨曦帝都"],[data-loc*="往王道平原"],[data-loc*="→王道平原"],[data-loc*="去王道平原"],[data-loc*="至王道平原"],[data-loc*="往晨曦帝都·金鸢城"],[data-loc*="→晨曦帝都·金鸢城"],[data-loc*="去晨曦帝都·金鸢城"],[data-loc*="至晨曦帝都·金鸢城"],[data-loc*="往金鸢城"],[data-loc*="→金鸢城"],[data-loc*="去金鸢城"],[data-loc*="至金鸢城"]){--tx:0.69;--ty:0.53;--z0:1.6;--hd:block;--hl:" · 往金鸢城的路上"}
+.sz-map.sz-map:is([data-loc*="往星冠"],[data-loc*="→星冠"],[data-loc*="去星冠"],[data-loc*="至星冠"],[data-loc*="往圣堂"],[data-loc*="→圣堂"],[data-loc*="去圣堂"],[data-loc*="至圣堂"],[data-loc*="往星冠圣城"],[data-loc*="→星冠圣城"],[data-loc*="去星冠圣城"],[data-loc*="至星冠圣城"]){--tx:0.63;--ty:0.4;--z0:1.6;--hd:block;--hl:" · 往星冠圣城的路上"}
+.sz-map.sz-map:is([data-loc*="往原初之森"],[data-loc*="→原初之森"],[data-loc*="去原初之森"],[data-loc*="至原初之森"],[data-loc*="往精灵王庭"],[data-loc*="→精灵王庭"],[data-loc*="去精灵王庭"],[data-loc*="至精灵王庭"],[data-loc*="往原初之森·碧穹王庭"],[data-loc*="→原初之森·碧穹王庭"],[data-loc*="去原初之森·碧穹王庭"],[data-loc*="至原初之森·碧穹王庭"],[data-loc*="往碧穹王庭"],[data-loc*="→碧穹王庭"],[data-loc*="去碧穹王庭"],[data-loc*="至碧穹王庭"]){--tx:0.94;--ty:0.22;--z0:1.6;--hd:block;--hl:" · 往碧穹王庭的路上"}
+.sz-map.sz-map:is([data-loc*="往矮人王国"],[data-loc*="→矮人王国"],[data-loc*="去矮人王国"],[data-loc*="至矮人王国"],[data-loc*="往炉城"],[data-loc*="→炉城"],[data-loc*="去炉城"],[data-loc*="至炉城"],[data-loc*="往熔铁炉心"],[data-loc*="→熔铁炉心"],[data-loc*="去熔铁炉心"],[data-loc*="至熔铁炉心"]){--tx:0.71;--ty:0.79;--z0:1.6;--hd:block;--hl:" · 往熔铁炉心的路上"}
+.sz-map.sz-map:is([data-loc*="往轰鸣断崖"],[data-loc*="→轰鸣断崖"],[data-loc*="去轰鸣断崖"],[data-loc*="至轰鸣断崖"]){--tx:0.66;--ty:0.84;--z0:1.6;--hd:block;--hl:" · 往轰鸣断崖的路上"}
+.sz-map.sz-map:is([data-loc*="往蜜酒丘陵与铃尾市集"],[data-loc*="→蜜酒丘陵与铃尾市集"],[data-loc*="去蜜酒丘陵与铃尾市集"],[data-loc*="至蜜酒丘陵与铃尾市集"],[data-loc*="往蜜酒丘陵"],[data-loc*="→蜜酒丘陵"],[data-loc*="去蜜酒丘陵"],[data-loc*="至蜜酒丘陵"],[data-loc*="往铃尾市集"],[data-loc*="→铃尾市集"],[data-loc*="去铃尾市集"],[data-loc*="至铃尾市集"]){--tx:0.8545;--ty:0.732;--z0:1.6;--hd:block;--hl:" · 往蜜酒丘陵与铃尾市集的路上"}
+.sz-map.sz-map:is([data-loc*="往龙眠天脊"],[data-loc*="→龙眠天脊"],[data-loc*="去龙眠天脊"],[data-loc*="至龙眠天脊"]){--tx:0.8;--ty:0.11;--z0:1.6;--hd:block;--hl:" · 往龙眠天脊的路上"}
+.sz-map.sz-map:is([data-loc*="往长垒"],[data-loc*="→长垒"],[data-loc*="去长垒"],[data-loc*="至长垒"],[data-loc*="往白碑长垒"],[data-loc*="→白碑长垒"],[data-loc*="去白碑长垒"],[data-loc*="至白碑长垒"]){--tx:0.4527;--ty:0.59;--z0:1.6;--hd:block;--hl:" · 往白碑长垒的路上"}
+.sz-map.sz-map:is([data-loc*="往黑耀帝国"],[data-loc*="→黑耀帝国"],[data-loc*="去黑耀帝国"],[data-loc*="至黑耀帝国"],[data-loc*="往黑耀帝都"],[data-loc*="→黑耀帝都"],[data-loc*="去黑耀帝都"],[data-loc*="至黑耀帝都"],[data-loc*="往红莲"],[data-loc*="→红莲"],[data-loc*="去红莲"],[data-loc*="至红莲"],[data-loc*="往烬灭之都"],[data-loc*="→烬灭之都"],[data-loc*="去烬灭之都"],[data-loc*="至烬灭之都"]){--tx:0.28;--ty:0.51;--z0:1.6;--hd:block;--hl:" · 往烬灭之都的路上"}
+.sz-map.sz-map:is([data-loc*="往渊月长廊"],[data-loc*="→渊月长廊"],[data-loc*="去渊月长廊"],[data-loc*="至渊月长廊"]){--tx:0.37;--ty:0.5;--z0:1.6;--hd:block;--hl:" · 往渊月长廊的路上"}
+.sz-map.sz-map:is([data-loc*="往苍焰角城"],[data-loc*="→苍焰角城"],[data-loc*="去苍焰角城"],[data-loc*="至苍焰角城"]){--tx:0.24;--ty:0.7;--z0:1.6;--hd:block;--hl:" · 往苍焰角城的路上"}
+.sz-map.sz-map:is([data-loc*="往血棘红园"],[data-loc*="→血棘红园"],[data-loc*="去血棘红园"],[data-loc*="至血棘红园"]){--tx:0.31;--ty:0.311;--z0:1.6;--hd:block;--hl:" · 往血棘红园的路上"}
+.sz-map.sz-map:is([data-loc*="往骸钟墓城"],[data-loc*="→骸钟墓城"],[data-loc*="去骸钟墓城"],[data-loc*="至骸钟墓城"]){--tx:0.17;--ty:0.47;--z0:1.6;--hd:block;--hl:" · 往骸钟墓城的路上"}
+.sz-map.sz-map:is([data-loc*="往魇镜幻都"],[data-loc*="→魇镜幻都"],[data-loc*="去魇镜幻都"],[data-loc*="至魇镜幻都"]){--tx:0.2259;--ty:0.2157;--z0:1.6;--hd:block;--hl:" · 往魇镜幻都的路上"}
+.sz-map.sz-map:is([data-loc*="往黑翼天塔"],[data-loc*="→黑翼天塔"],[data-loc*="去黑翼天塔"],[data-loc*="至黑翼天塔"]){--tx:0.17;--ty:0.14;--z0:1.6;--hd:block;--hl:" · 往黑翼天塔的路上"}
+.sz-map.sz-map:is([data-loc*="往雷狱铁城"],[data-loc*="→雷狱铁城"],[data-loc*="去雷狱铁城"],[data-loc*="至雷狱铁城"]){--tx:0.28;--ty:0.81;--z0:1.6;--hd:block;--hl:" · 往雷狱铁城的路上"}
+.sz-map.sz-map:is([data-loc*="往深潮蓝堡"],[data-loc*="→深潮蓝堡"],[data-loc*="去深潮蓝堡"],[data-loc*="至深潮蓝堡"]){--tx:0.09;--ty:0.62;--z0:1.6;--hd:block;--hl:" · 往深潮蓝堡的路上"}
+.sz-map.sz-map:is([data-loc*="往星坠冒险者学院"],[data-loc*="→星坠冒险者学院"],[data-loc*="去星坠冒险者学院"],[data-loc*="至星坠冒险者学院"],[data-loc*="往星坠学院"],[data-loc*="→星坠学院"],[data-loc*="去星坠学院"],[data-loc*="至星坠学院"]){--tx:0.5391;--ty:0.54;--z0:1.6;--hd:block;--hl:" · 往星坠冒险者学院的路上"}
+.sz-map.sz-map:is([data-loc*="往星环魔导都市"],[data-loc*="→星环魔导都市"],[data-loc*="去星环魔导都市"],[data-loc*="至星环魔导都市"]){--tx:0.62;--ty:0.29;--z0:1.6;--hd:block;--hl:" · 往星环魔导都市的路上"}
+.sz-map.sz-map:is([data-loc*="往白鸢骑士城"],[data-loc*="→白鸢骑士城"],[data-loc*="去白鸢骑士城"],[data-loc*="至白鸢骑士城"]){--tx:0.64;--ty:0.62;--z0:1.6;--hd:block;--hl:" · 往白鸢骑士城的路上"}
+.sz-map.sz-map:is([data-loc*="往金穗王仓城"],[data-loc*="→金穗王仓城"],[data-loc*="去金穗王仓城"],[data-loc*="至金穗王仓城"]){--tx:0.73;--ty:0.61;--z0:1.6;--hd:block;--hl:" · 往金穗王仓城的路上"}
+.sz-map.sz-map:is([data-loc*="往银帆海港"],[data-loc*="→银帆海港"],[data-loc*="去银帆海港"],[data-loc*="至银帆海港"]){--tx:0.9408;--ty:0.5338;--z0:1.6;--hd:block;--hl:" · 往银帆海港的路上"}
+.sz-map.sz-map:is([data-loc*="往曜石审判庭"],[data-loc*="→曜石审判庭"],[data-loc*="去曜石审判庭"],[data-loc*="至曜石审判庭"]){--tx:0.7108;--ty:0.4603;--z0:1.6;--hd:block;--hl:" · 往曜石审判庭的路上"}
+.sz-map.sz-map:is([data-loc*="往蔷薇王国"],[data-loc*="→蔷薇王国"],[data-loc*="去蔷薇王国"],[data-loc*="至蔷薇王国"],[data-loc*="往蔷薇王都"],[data-loc*="→蔷薇王都"],[data-loc*="去蔷薇王都"],[data-loc*="至蔷薇王都"],[data-loc*="往蔷薇王都·露玫城"],[data-loc*="→蔷薇王都·露玫城"],[data-loc*="去蔷薇王都·露玫城"],[data-loc*="至蔷薇王都·露玫城"],[data-loc*="往露玫城"],[data-loc*="→露玫城"],[data-loc*="去露玫城"],[data-loc*="至露玫城"]){--tx:0.8286;--ty:0.7011;--z0:1.6;--hd:block;--hl:" · 往露玫城的路上"}
+.sz-map.sz-map:is([data-loc*="往月镜王国"],[data-loc*="→月镜王国"],[data-loc*="去月镜王国"],[data-loc*="至月镜王国"],[data-loc*="往月镜王都"],[data-loc*="→月镜王都"],[data-loc*="去月镜王都"],[data-loc*="至月镜王都"],[data-loc*="往月镜王都·银湖城"],[data-loc*="→月镜王都·银湖城"],[data-loc*="去月镜王都·银湖城"],[data-loc*="至月镜王都·银湖城"],[data-loc*="往银湖城"],[data-loc*="→银湖城"],[data-loc*="去银湖城"],[data-loc*="至银湖城"]){--tx:0.8873;--ty:0.3168;--z0:1.6;--hd:block;--hl:" · 往银湖城的路上"}
+.sz-map.sz-map:is([data-loc*="往风铃王国"],[data-loc*="→风铃王国"],[data-loc*="去风铃王国"],[data-loc*="至风铃王国"],[data-loc*="往风铃王都"],[data-loc*="→风铃王都"],[data-loc*="去风铃王都"],[data-loc*="至风铃王都"],[data-loc*="往风铃王都·高岚城"],[data-loc*="→风铃王都·高岚城"],[data-loc*="去风铃王都·高岚城"],[data-loc*="至风铃王都·高岚城"],[data-loc*="往高岚城"],[data-loc*="→高岚城"],[data-loc*="去高岚城"],[data-loc*="至高岚城"]){--tx:0.7714;--ty:0.3705;--z0:1.6;--hd:block;--hl:" · 往高岚城的路上"}
+.sz-map.sz-map:is([data-loc*="往白鹿书堡"],[data-loc*="→白鹿书堡"],[data-loc*="去白鹿书堡"],[data-loc*="至白鹿书堡"]){--tx:0.8999;--ty:0.3993;--z0:1.6;--hd:block;--hl:" · 往白鹿书堡的路上"}
+.sz-map.sz-map:is([data-loc*="往蔷薇铁卫城"],[data-loc*="→蔷薇铁卫城"],[data-loc*="去蔷薇铁卫城"],[data-loc*="至蔷薇铁卫城"]){--tx:0.8;--ty:0.79;--z0:1.6;--hd:block;--hl:" · 往蔷薇铁卫城的路上"}
+.sz-map.sz-map:is([data-loc*="往雾铃驿城"],[data-loc*="→雾铃驿城"],[data-loc*="去雾铃驿城"],[data-loc*="至雾铃驿城"]){--tx:0.8;--ty:0.49;--z0:1.6;--hd:block;--hl:" · 往雾铃驿城的路上"}
+.sz-map.sz-map:is([data-loc*="往苍麦公国岭"],[data-loc*="→苍麦公国岭"],[data-loc*="去苍麦公国岭"],[data-loc*="至苍麦公国岭"]){--tx:0.68;--ty:0.72;--z0:1.6;--hd:block;--hl:" · 往苍麦公国岭的路上"}
+.sz-map.sz-map:is([data-loc*="往银鹿公国岭"],[data-loc*="→银鹿公国岭"],[data-loc*="去银鹿公国岭"],[data-loc*="至银鹿公国岭"]){--tx:0.77;--ty:0.51;--z0:1.6;--hd:block;--hl:" · 往银鹿公国岭的路上"}
+.sz-map.sz-map:is([data-loc*="往晨星公国岭"],[data-loc*="→晨星公国岭"],[data-loc*="去晨星公国岭"],[data-loc*="至晨星公国岭"]){--tx:0.58;--ty:0.67;--z0:1.6;--hd:block;--hl:" · 往晨星公国岭的路上"}
+.sz-map.sz-map:is([data-loc*="往蓝湾公国岭"],[data-loc*="→蓝湾公国岭"],[data-loc*="去蓝湾公国岭"],[data-loc*="至蓝湾公国岭"]){--tx:0.9181;--ty:0.6181;--z0:1.6;--hd:block;--hl:" · 往蓝湾公国岭的路上"}
+.sz-map.sz-map:is([data-loc*="往渡鸦监塞"],[data-loc*="→渡鸦监塞"],[data-loc*="去渡鸦监塞"],[data-loc*="至渡鸦监塞"]){--tx:0.39;--ty:0.33;--z0:1.6;--hd:block;--hl:" · 往渡鸦监塞的路上"}
+.sz-map.sz-map:is([data-loc*="往灰烬门关"],[data-loc*="→灰烬门关"],[data-loc*="去灰烬门关"],[data-loc*="至灰烬门关"]){--tx:0.41;--ty:0.49;--z0:1.6;--hd:block;--hl:" · 往灰烬门关的路上"}
+.sz-map.sz-map:is([data-loc*="往断锋黑垒"],[data-loc*="→断锋黑垒"],[data-loc*="去断锋黑垒"],[data-loc*="至断锋黑垒"]){--tx:0.37;--ty:0.61;--z0:1.6;--hd:block;--hl:" · 往断锋黑垒的路上"}
+.sz-map.sz-map:is([data-loc*="往赤棘烽垒"],[data-loc*="→赤棘烽垒"],[data-loc*="去赤棘烽垒"],[data-loc*="至赤棘烽垒"]){--tx:0.4;--ty:0.74;--z0:1.6;--hd:block;--hl:" · 往赤棘烽垒的路上"}
+.sz-map.sz-map:is([data-loc*="往镰月商港"],[data-loc*="→镰月商港"],[data-loc*="去镰月商港"],[data-loc*="至镰月商港"]){--tx:0.1095;--ty:0.199;--z0:1.6;--hd:block;--hl:" · 往镰月商港的路上"}
+.sz-map.sz-map:is([data-loc*="往黯潮军港"],[data-loc*="→黯潮军港"],[data-loc*="去黯潮军港"],[data-loc*="至黯潮军港"]){--tx:0.07;--ty:0.52;--z0:1.6;--hd:block;--hl:" · 往黯潮军港的路上"}
+.sz-map.sz-map:is([data-loc*="往赤盐海门"],[data-loc*="→赤盐海门"],[data-loc*="去赤盐海门"],[data-loc*="至赤盐海门"]){--tx:0.1065;--ty:0.849;--z0:1.6;--hd:block;--hl:" · 往赤盐海门的路上"}
+.sz-map.sz-map:is([data-loc*="往极光冰冠"],[data-loc*="→极光冰冠"],[data-loc*="去极光冰冠"],[data-loc*="至极光冰冠"]){--tx:0.55;--ty:0.05;--z0:1.6;--hd:block;--hl:" · 往极光冰冠的路上"}
+.sz-map.sz-map:is([data-loc*="往南冠寂塔"],[data-loc*="→南冠寂塔"],[data-loc*="去南冠寂塔"],[data-loc*="至南冠寂塔"]){--tx:0.57;--ty:0.94;--z0:1.6;--hd:block;--hl:" · 往南冠寂塔的路上"}
+.sz-map.sz-map:is([data-loc*="往星镜大湖"],[data-loc*="→星镜大湖"],[data-loc*="去星镜大湖"],[data-loc*="至星镜大湖"]){--tx:0.87;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往星镜大湖的路上"}
+.sz-map.sz-map:is([data-loc*="往翠冠大湖"],[data-loc*="→翠冠大湖"],[data-loc*="去翠冠大湖"],[data-loc*="至翠冠大湖"]){--tx:0.91;--ty:0.2608;--z0:1.6;--hd:block;--hl:" · 往翠冠大湖的路上"}
+.sz-map.sz-map:is([data-loc*="往双月内海"],[data-loc*="→双月内海"],[data-loc*="去双月内海"],[data-loc*="至双月内海"]){--tx:0.61;--ty:0.7771;--z0:1.6;--hd:block;--hl:" · 往双月内海的路上"}
+.sz-map.sz-map:is([data-loc*="往赤盐内海"],[data-loc*="→赤盐内海"],[data-loc*="去赤盐内海"],[data-loc*="至赤盐内海"]){--tx:0.15;--ty:0.8075;--z0:1.6;--hd:block;--hl:" · 往赤盐内海的路上"}
+.sz-map.sz-map:is([data-loc*="往金鸢河"],[data-loc*="→金鸢河"],[data-loc*="去金鸢河"],[data-loc*="至金鸢河"]){--tx:0.7293;--ty:0.5633;--z0:1.6;--hd:block;--hl:" · 往金鸢河的路上"}
+.sz-map.sz-map:is([data-loc*="往白碑河"],[data-loc*="→白碑河"],[data-loc*="去白碑河"],[data-loc*="至白碑河"]){--tx:0.5555;--ty:0.724;--z0:1.6;--hd:block;--hl:" · 往白碑河的路上"}
+.sz-map.sz-map:is([data-loc*="往黯月河"],[data-loc*="→黯月河"],[data-loc*="去黯月河"],[data-loc*="至黯月河"]){--tx:0.1036;--ty:0.5718;--z0:1.6;--hd:block;--hl:" · 往黯月河的路上"}
+.sz-map.sz-map:is([data-loc*="往熔铁灰河"],[data-loc*="→熔铁灰河"],[data-loc*="去熔铁灰河"],[data-loc*="至熔铁灰河"]){--tx:0.7063;--ty:0.8034;--z0:1.6;--hd:block;--hl:" · 往熔铁灰河的路上"}
+.sz-map.sz-map:is([data-loc*="往曜冠山脉"],[data-loc*="→曜冠山脉"],[data-loc*="去曜冠山脉"],[data-loc*="至曜冠山脉"]){--tx:0.6;--ty:0.2539;--z0:1.6;--hd:block;--hl:" · 往曜冠山脉的路上"}
+.sz-map.sz-map:is([data-loc*="往黑曜环山"],[data-loc*="→黑曜环山"],[data-loc*="去黑曜环山"],[data-loc*="至黑曜环山"]){--tx:0.3;--ty:0.58;--z0:1.6;--hd:block;--hl:" · 往黑曜环山的路上"}
+.sz-map.sz-map:is([data-loc*="往风鸣高原"],[data-loc*="→风鸣高原"],[data-loc*="去风鸣高原"],[data-loc*="至风鸣高原"]){--tx:0.77;--ty:0.4192;--z0:1.6;--hd:block;--hl:" · 往风鸣高原的路上"}
+.sz-map.sz-map:is([data-loc*="往雾镜湿地"],[data-loc*="→雾镜湿地"],[data-loc*="去雾镜湿地"],[data-loc*="至雾镜湿地"]){--tx:0.81;--ty:0.54;--z0:1.6;--hd:block;--hl:" · 往雾镜湿地的路上"}
+.sz-map.sz-map:is([data-loc*="往星落群岛"],[data-loc*="→星落群岛"],[data-loc*="去星落群岛"],[data-loc*="至星落群岛"]){--tx:0.63;--ty:0.82;--z0:1.6;--hd:block;--hl:" · 往星落群岛的路上"}
+.sz-map.sz-map:is([data-loc*="往静霜北岭"],[data-loc*="→静霜北岭"],[data-loc*="去静霜北岭"],[data-loc*="至静霜北岭"]){--tx:0.6742;--ty:0.12;--z0:1.6;--hd:block;--hl:" · 往静霜北岭的路上"}
+.sz-map.sz-map:is([data-loc*="往镜湖未竟城"],[data-loc*="→镜湖未竟城"],[data-loc*="去镜湖未竟城"],[data-loc*="至镜湖未竟城"],[data-loc*="往未竟城"],[data-loc*="→未竟城"],[data-loc*="去未竟城"],[data-loc*="至未竟城"]){--tx:0.9034;--ty:0.389;--z0:1.6;--hd:block;--hl:" · 往镜湖未竟城的路上"}
+.sz-map.sz-map:is([data-loc*="往黑潮螺旋城"],[data-loc*="→黑潮螺旋城"],[data-loc*="去黑潮螺旋城"],[data-loc*="至黑潮螺旋城"],[data-loc*="往螺旋城"],[data-loc*="→螺旋城"],[data-loc*="去螺旋城"],[data-loc*="至螺旋城"]){--tx:0.0663;--ty:0.5851;--z0:1.6;--hd:block;--hl:" · 往黑潮螺旋城的路上"}
+.sz-map.sz-map:is([data-loc*="往翠冠树海迷宫城"],[data-loc*="→翠冠树海迷宫城"],[data-loc*="去翠冠树海迷宫城"],[data-loc*="至翠冠树海迷宫城"],[data-loc*="往树海迷宫城"],[data-loc*="→树海迷宫城"],[data-loc*="去树海迷宫城"],[data-loc*="至树海迷宫城"]){--tx:0.84;--ty:0.23;--z0:1.6;--hd:block;--hl:" · 往翠冠树海迷宫城的路上"}
+.sz-map.sz-map:is([data-loc*="往赤盐沉宫"],[data-loc*="→赤盐沉宫"],[data-loc*="去赤盐沉宫"],[data-loc*="至赤盐沉宫"]){--tx:0.1624;--ty:0.7678;--z0:1.6;--hd:block;--hl:" · 往赤盐沉宫的路上"}
+.sz-map.sz-map:is([data-loc*="往曜冠空环城"],[data-loc*="→曜冠空环城"],[data-loc*="去曜冠空环城"],[data-loc*="至曜冠空环城"],[data-loc*="往空环城"],[data-loc*="→空环城"],[data-loc*="去空环城"],[data-loc*="至空环城"]){--tx:0.59;--ty:0.27;--z0:1.6;--hd:block;--hl:" · 往曜冠空环城的路上"}
+.sz-map.sz-map:is([data-loc*="往河灯镇"],[data-loc*="→河灯镇"],[data-loc*="去河灯镇"],[data-loc*="至河灯镇"]){--tx:0.79;--ty:0.57;--z0:1.6;--hd:block;--hl:" · 往河灯镇的路上"}
+.sz-map.sz-map:is([data-loc*="往风车灯镇"],[data-loc*="→风车灯镇"],[data-loc*="去风车灯镇"],[data-loc*="至风车灯镇"]){--tx:0.7;--ty:0.66;--z0:1.6;--hd:block;--hl:" · 往风车灯镇的路上"}
+.sz-map.sz-map:is([data-loc*="往灰岩驿镇"],[data-loc*="→灰岩驿镇"],[data-loc*="去灰岩驿镇"],[data-loc*="至灰岩驿镇"]){--tx:0.51;--ty:0.62;--z0:1.6;--hd:block;--hl:" · 往灰岩驿镇的路上"}
+.sz-map.sz-map:is([data-loc*="往蜜酒穴镇"],[data-loc*="→蜜酒穴镇"],[data-loc*="去蜜酒穴镇"],[data-loc*="至蜜酒穴镇"]){--tx:0.8602;--ty:0.6812;--z0:1.6;--hd:block;--hl:" · 往蜜酒穴镇的路上"}
+.sz-map.sz-map:is([data-loc*="往盐沼灯镇"],[data-loc*="→盐沼灯镇"],[data-loc*="去盐沼灯镇"],[data-loc*="至盐沼灯镇"]){--tx:0.1301;--ty:0.7684;--z0:1.6;--hd:block;--hl:" · 往盐沼灯镇的路上"}
+.sz-map.sz-map:is([data-loc*="往星屑桥镇"],[data-loc*="→星屑桥镇"],[data-loc*="去星屑桥镇"],[data-loc*="至星屑桥镇"]){--tx:0.6106;--ty:0.8371;--z0:1.6;--hd:block;--hl:" · 往星屑桥镇的路上"}
+.sz-map.sz-map:is([data-loc*="往林铃营镇"],[data-loc*="→林铃营镇"],[data-loc*="去林铃营镇"],[data-loc*="至林铃营镇"]){--tx:0.8183;--ty:0.3267;--z0:1.6;--hd:block;--hl:" · 往林铃营镇的路上"}
+.sz-map.sz-map:is([data-loc*="往铁瀑采矿镇"],[data-loc*="→铁瀑采矿镇"],[data-loc*="去铁瀑采矿镇"],[data-loc*="至铁瀑采矿镇"]){--tx:0.6806;--ty:0.7408;--z0:1.6;--hd:block;--hl:" · 往铁瀑采矿镇的路上"}
+.sz-map.sz-map:is([data-loc*="往亥珀波瑞亚遗址"],[data-loc*="→亥珀波瑞亚遗址"],[data-loc*="去亥珀波瑞亚遗址"],[data-loc*="至亥珀波瑞亚遗址"]){--tx:0.5;--ty:0.06;--z0:1.6;--hd:block;--hl:" · 往亥珀波瑞亚遗址的路上"}
+.sz-map.sz-map:is([data-loc*="往终北断谷"],[data-loc*="→终北断谷"],[data-loc*="去终北断谷"],[data-loc*="至终北断谷"]){--tx:0.45;--ty:0.1;--z0:1.6;--hd:block;--hl:" · 往终北断谷的路上"}
+.sz-map.sz-map:is([data-loc*="往寒天之钉群"],[data-loc*="→寒天之钉群"],[data-loc*="去寒天之钉群"],[data-loc*="至寒天之钉群"]){--tx:0.56;--ty:0.08;--z0:1.6;--hd:block;--hl:" · 往寒天之钉群的路上"}
+.sz-map.sz-map:is([data-loc*="往银白古树根脉"],[data-loc*="→银白古树根脉"],[data-loc*="去银白古树根脉"],[data-loc*="至银白古树根脉"]){--tx:0.8;--ty:0.18;--z0:1.6;--hd:block;--hl:" · 往银白古树根脉的路上"}
+.sz-map.sz-map:is([data-loc*="往深根林"],[data-loc*="→深根林"],[data-loc*="去深根林"],[data-loc*="至深根林"],[data-loc*="往幽暗阶梯"],[data-loc*="→幽暗阶梯"],[data-loc*="去幽暗阶梯"],[data-loc*="至幽暗阶梯"],[data-loc*="往无光王庭"],[data-loc*="→无光王庭"],[data-loc*="去无光王庭"],[data-loc*="至无光王庭"],[data-loc*="往影界边境"],[data-loc*="→影界边境"],[data-loc*="去影界边境"],[data-loc*="至影界边境"],[data-loc*="往白栎门"],[data-loc*="→白栎门"],[data-loc*="去白栎门"],[data-loc*="至白栎门"]){--tx:0.802;--ty:0.427;--z0:1.6;--hd:block;--hl:" · 往幽暗阶梯的路上"}
+.sz-map.sz-map:is([data-loc*="往灰雨城遗址"],[data-loc*="→灰雨城遗址"],[data-loc*="去灰雨城遗址"],[data-loc*="至灰雨城遗址"],[data-loc*="往灰雨城"],[data-loc*="→灰雨城"],[data-loc*="去灰雨城"],[data-loc*="至灰雨城"]){--tx:0.44;--ty:0.56;--z0:1.6;--hd:block;--hl:" · 往灰雨城遗址的路上"}
+.sz-map.sz-map:is([data-loc*="往无名碑林"],[data-loc*="→无名碑林"],[data-loc*="去无名碑林"],[data-loc*="至无名碑林"]){--tx:0.21;--ty:0.53;--z0:1.6;--hd:block;--hl:" · 往无名碑林的路上"}
+.sz-map.sz-map:is([data-loc*="往葛摩恩碎碑矿坑"],[data-loc*="→葛摩恩碎碑矿坑"],[data-loc*="去葛摩恩碎碑矿坑"],[data-loc*="至葛摩恩碎碑矿坑"],[data-loc*="往碎碑矿坑"],[data-loc*="→碎碑矿坑"],[data-loc*="去碎碑矿坑"],[data-loc*="至碎碑矿坑"]){--tx:0.26;--ty:0.7;--z0:1.6;--hd:block;--hl:" · 往葛摩恩碎碑矿坑的路上"}
+.sz-map.sz-map:is([data-loc*="往饥渊枯祭原"],[data-loc*="→饥渊枯祭原"],[data-loc*="去饥渊枯祭原"],[data-loc*="至饥渊枯祭原"]){--tx:0.16;--ty:0.34;--z0:1.6;--hd:block;--hl:" · 往饥渊枯祭原的路上"}
+.sz-map.sz-map:is([data-loc*="往白碑断门"],[data-loc*="→白碑断门"],[data-loc*="去白碑断门"],[data-loc*="至白碑断门"]){--tx:0.4641;--ty:0.5364;--z0:1.6;--hd:block;--hl:" · 往白碑断门的路上"}
+.sz-map.sz-map:is([data-loc*="往阿卡迪亚"],[data-loc*="→阿卡迪亚"],[data-loc*="去阿卡迪亚"],[data-loc*="至阿卡迪亚"],[data-loc*="往迷宫都市"],[data-loc*="→迷宫都市"],[data-loc*="去迷宫都市"],[data-loc*="至迷宫都市"],[data-loc*="往大迷宫之城"],[data-loc*="→大迷宫之城"],[data-loc*="去大迷宫之城"],[data-loc*="至大迷宫之城"],[data-loc*="往迷宫都市·阿卡迪亚"],[data-loc*="→迷宫都市·阿卡迪亚"],[data-loc*="去迷宫都市·阿卡迪亚"],[data-loc*="至迷宫都市·阿卡迪亚"]){--tx:0.5;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往阿卡迪亚的路上"}
+.sz-map.sz-map:is([data-loc*="往化圣雪原"],[data-loc*="→化圣雪原"],[data-loc*="去化圣雪原"],[data-loc*="至化圣雪原"]){--tx:0.45;--ty:0.1941;--z0:1.6;--hd:block;--hl:" · 往化圣雪原的路上"}
+.sz-map.sz-map:is([data-loc*="往神陨沙海"],[data-loc*="→神陨沙海"],[data-loc*="去神陨沙海"],[data-loc*="至神陨沙海"]){--tx:0.46;--ty:0.789;--z0:1.6;--hd:block;--hl:" · 往神陨沙海的路上"}
+.sz-map.sz-map:is([data-loc*="往曙辉平原"],[data-loc*="→曙辉平原"],[data-loc*="去曙辉平原"],[data-loc*="至曙辉平原"]){--tx:0.72;--ty:0.5;--z0:1.6;--hd:block;--hl:" · 往曙辉平原的路上"}
+.sz-map.sz-map:is([data-loc*="往砂祷镇"],[data-loc*="→砂祷镇"],[data-loc*="去砂祷镇"],[data-loc*="至砂祷镇"]){--tx:0.42;--ty:0.72;--z0:1.6;--hd:block;--hl:" · 往砂祷镇的路上"}
+.sz-map.sz-map:is([data-loc*="往圣骸井"],[data-loc*="→圣骸井"],[data-loc*="去圣骸井"],[data-loc*="至圣骸井"]){--tx:0.44;--ty:0.84;--z0:1.6;--hd:block;--hl:" · 往圣骸井的路上"}
+.sz-map.sz-map:is([data-loc*="往风蚀驿"],[data-loc*="→风蚀驿"],[data-loc*="去风蚀驿"],[data-loc*="至风蚀驿"]){--tx:0.37;--ty:0.77;--z0:1.6;--hd:block;--hl:" · 往风蚀驿的路上"}
+.sz-map.sz-map:is([data-loc*="往炽镜村"],[data-loc*="→炽镜村"],[data-loc*="去炽镜村"],[data-loc*="至炽镜村"]){--tx:0.52;--ty:0.82;--z0:1.6;--hd:block;--hl:" · 往炽镜村的路上"}
+.sz-map.sz-map:is([data-loc*="往琉火坠坛"],[data-loc*="→琉火坠坛"],[data-loc*="去琉火坠坛"],[data-loc*="至琉火坠坛"]){--tx:0.49;--ty:0.9;--z0:1.6;--hd:block;--hl:" · 往琉火坠坛的路上"}
+.sz-map.sz-map:is([data-loc*="往雪祷村"],[data-loc*="→雪祷村"],[data-loc*="去雪祷村"],[data-loc*="至雪祷村"]){--tx:0.44;--ty:0.28;--z0:1.6;--hd:block;--hl:" · 往雪祷村的路上"}
+.sz-map.sz-map:is([data-loc*="往白熄修院"],[data-loc*="→白熄修院"],[data-loc*="去白熄修院"],[data-loc*="至白熄修院"]){--tx:0.5;--ty:0.25;--z0:1.6;--hd:block;--hl:" · 往白熄修院的路上"}
+.sz-map.sz-map:is([data-loc*="往霜灯堡"],[data-loc*="→霜灯堡"],[data-loc*="去霜灯堡"],[data-loc*="至霜灯堡"]){--tx:0.41;--ty:0.18;--z0:1.6;--hd:block;--hl:" · 往霜灯堡的路上"}
+.sz-map.sz-map:is([data-loc*="往冰脊前哨"],[data-loc*="→冰脊前哨"],[data-loc*="去冰脊前哨"],[data-loc*="至冰脊前哨"]){--tx:0.63;--ty:0.16;--z0:1.6;--hd:block;--hl:" · 往冰脊前哨的路上"}
+.sz-map.sz-map:is([data-loc*="往曙禾镇"],[data-loc*="→曙禾镇"],[data-loc*="去曙禾镇"],[data-loc*="至曙禾镇"]){--tx:0.7;--ty:0.56;--z0:1.6;--hd:block;--hl:" · 往曙禾镇的路上"}
+.sz-map.sz-map:is([data-loc*="往誓桥镇"],[data-loc*="→誓桥镇"],[data-loc*="去誓桥镇"],[data-loc*="至誓桥镇"]){--tx:0.67;--ty:0.42;--z0:1.6;--hd:block;--hl:" · 往誓桥镇的路上"}
+.sz-map.sz-map:is([data-loc*="往白鹿驿"],[data-loc*="→白鹿驿"],[data-loc*="去白鹿驿"],[data-loc*="至白鹿驿"]){--tx:0.79;--ty:0.43;--z0:1.6;--hd:block;--hl:" · 往白鹿驿的路上"}
+.sz-map.sz-map:is([data-loc*="往鸢歌村"],[data-loc*="→鸢歌村"],[data-loc*="去鸢歌村"],[data-loc*="至鸢歌村"]){--tx:0.74;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往鸢歌村的路上"}
+.sz-map.sz-map:is([data-loc*="往四路庄"],[data-loc*="→四路庄"],[data-loc*="去四路庄"],[data-loc*="至四路庄"]){--tx:0.75;--ty:0.62;--z0:1.6;--hd:block;--hl:" · 往四路庄的路上"}
+.sz-map.sz-map:is([data-loc*="往灰炉镇"],[data-loc*="→灰炉镇"],[data-loc*="去灰炉镇"],[data-loc*="至灰炉镇"]){--tx:0.34;--ty:0.6;--z0:1.6;--hd:block;--hl:" · 往灰炉镇的路上"}
+.sz-map.sz-map:is([data-loc*="往红契渡口"],[data-loc*="→红契渡口"],[data-loc*="去红契渡口"],[data-loc*="至红契渡口"]){--tx:0.4;--ty:0.55;--z0:1.6;--hd:block;--hl:" · 往红契渡口的路上"}
+.sz-map.sz-map:is([data-loc*="往暮角屯"],[data-loc*="→暮角屯"],[data-loc*="去暮角屯"],[data-loc*="至暮角屯"]){--tx:0.28;--ty:0.64;--z0:1.6;--hd:block;--hl:" · 往暮角屯的路上"}
+.sz-map.sz-map:is([data-loc*="往森隙村"],[data-loc*="→森隙村"],[data-loc*="去森隙村"],[data-loc*="至森隙村"]){--tx:0.8416;--ty:0.4184;--z0:1.6;--hd:block;--hl:" · 往森隙村的路上"}
+.sz-map.sz-map:is([data-loc*="往月露集"],[data-loc*="→月露集"],[data-loc*="去月露集"],[data-loc*="至月露集"]){--tx:0.861;--ty:0.488;--z0:1.6;--hd:block;--hl:" · 往月露集的路上"}
+.sz-map.sz-map:is([data-loc*="往黑耀帝国自然科学与工程研究院"],[data-loc*="→黑耀帝国自然科学与工程研究院"],[data-loc*="去黑耀帝国自然科学与工程研究院"],[data-loc*="至黑耀帝国自然科学与工程研究院"],[data-loc*="往黑耀研究院"],[data-loc*="→黑耀研究院"],[data-loc*="去黑耀研究院"],[data-loc*="至黑耀研究院"],[data-loc*="往工程研究院"],[data-loc*="→工程研究院"],[data-loc*="去工程研究院"],[data-loc*="至工程研究院"]){--tx:0.35;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往黑耀帝国自然科学与工程研究院的路上"}
+.sz-map.sz-map:is([data-loc*="往渊月电网主塔群"],[data-loc*="→渊月电网主塔群"],[data-loc*="去渊月电网主塔群"],[data-loc*="至渊月电网主塔群"]){--tx:0.32;--ty:0.43;--z0:1.6;--hd:block;--hl:" · 往渊月电网主塔群的路上"}
+.sz-map.sz-map:is([data-loc*="往渊月列车总枢纽"],[data-loc*="→渊月列车总枢纽"],[data-loc*="去渊月列车总枢纽"],[data-loc*="至渊月列车总枢纽"],[data-loc*="往渊月列车"],[data-loc*="→渊月列车"],[data-loc*="去渊月列车"],[data-loc*="至渊月列车"]){--tx:0.36;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往渊月列车总枢纽的路上"}
+.sz-map.sz-map:is([data-loc*="往黑曜电报总站"],[data-loc*="→黑曜电报总站"],[data-loc*="去黑曜电报总站"],[data-loc*="至黑曜电报总站"]){--tx:0.27;--ty:0.46;--z0:1.6;--hd:block;--hl:" · 往黑曜电报总站的路上"}
+.sz-map.sz-map:is([data-loc*="往赤雷军械实验场"],[data-loc*="→赤雷军械实验场"],[data-loc*="去赤雷军械实验场"],[data-loc*="至赤雷军械实验场"]){--tx:0.2967;--ty:0.8239;--z0:1.6;--hd:block;--hl:" · 往赤雷军械实验场的路上"}
+.sz-map.sz-map:is([data-loc*="往帝国电械义肢医院"],[data-loc*="→帝国电械义肢医院"],[data-loc*="去帝国电械义肢医院"],[data-loc*="至帝国电械义肢医院"],[data-loc*="往义肢医院"],[data-loc*="→义肢医院"],[data-loc*="去义肢医院"],[data-loc*="至义肢医院"]){--tx:0.26;--ty:0.55;--z0:1.6;--hd:block;--hl:" · 往帝国电械义肢医院的路上"}
+.sz-map.sz-map:is([data-loc*="往星环奥法总塔"],[data-loc*="→星环奥法总塔"],[data-loc*="去星环奥法总塔"],[data-loc*="至星环奥法总塔"],[data-loc*="往奥法总塔"],[data-loc*="→奥法总塔"],[data-loc*="去奥法总塔"],[data-loc*="至奥法总塔"]){--tx:0.6197;--ty:0.2318;--z0:1.6;--hd:block;--hl:" · 往星环奥法总塔的路上"}
+.sz-map.sz-map:is([data-loc*="往银镜湖占星塔群"],[data-loc*="→银镜湖占星塔群"],[data-loc*="去银镜湖占星塔群"],[data-loc*="至银镜湖占星塔群"],[data-loc*="往占星塔"],[data-loc*="→占星塔"],[data-loc*="去占星塔"],[data-loc*="至占星塔"]){--tx:0.8597;--ty:0.4056;--z0:1.6;--hd:block;--hl:" · 往银镜湖占星塔群的路上"}
+.sz-map.sz-map:is([data-loc*="往阿卡迪亚公会以太钟楼"],[data-loc*="→阿卡迪亚公会以太钟楼"],[data-loc*="去阿卡迪亚公会以太钟楼"],[data-loc*="至阿卡迪亚公会以太钟楼"],[data-loc*="往以太钟楼"],[data-loc*="→以太钟楼"],[data-loc*="去以太钟楼"],[data-loc*="至以太钟楼"]){--tx:0.5227;--ty:0.4357;--z0:1.6;--hd:block;--hl:" · 往阿卡迪亚公会以太钟楼的路上"}
+.sz-map.sz-map:is([data-loc*="往晨曦金鸢工坊区"],[data-loc*="→晨曦金鸢工坊区"],[data-loc*="去晨曦金鸢工坊区"],[data-loc*="至晨曦金鸢工坊区"],[data-loc*="往金鸢工坊"],[data-loc*="→金鸢工坊"],[data-loc*="去金鸢工坊"],[data-loc*="至金鸢工坊"]){--tx:0.67;--ty:0.56;--z0:1.6;--hd:block;--hl:" · 往晨曦金鸢工坊区的路上"}
+.sz-map.sz-map:is([data-loc*="往星纱列车东陆总枢纽"],[data-loc*="→星纱列车东陆总枢纽"],[data-loc*="去星纱列车东陆总枢纽"],[data-loc*="至星纱列车东陆总枢纽"],[data-loc*="往星纱列车"],[data-loc*="→星纱列车"],[data-loc*="去星纱列车"],[data-loc*="至星纱列车"]){--tx:0.76;--ty:0.53;--z0:1.6;--hd:block;--hl:" · 往星纱列车东陆总枢纽的路上"}
+.sz-map.sz-map:is([data-loc*="往圣堂净化封印院"],[data-loc*="→圣堂净化封印院"],[data-loc*="去圣堂净化封印院"],[data-loc*="至圣堂净化封印院"],[data-loc*="往净化封印院"],[data-loc*="→净化封印院"],[data-loc*="去净化封印院"],[data-loc*="至净化封印院"]){--tx:0.64;--ty:0.43;--z0:1.6;--hd:block;--hl:" · 往圣堂净化封印院的路上"}
+.sz-map.sz-map:is([data-loc*="往白石长垒城防机关阵"],[data-loc*="→白石长垒城防机关阵"],[data-loc*="去白石长垒城防机关阵"],[data-loc*="至白石长垒城防机关阵"],[data-loc*="往城防机关阵"],[data-loc*="→城防机关阵"],[data-loc*="去城防机关阵"],[data-loc*="至城防机关阵"]){--tx:0.4564;--ty:0.5;--z0:1.6;--hd:block;--hl:" · 往白石长垒城防机关阵的路上"}
+.sz-map.sz-map:is([data-loc*="往元素晶匣工坊镇"],[data-loc*="→元素晶匣工坊镇"],[data-loc*="去元素晶匣工坊镇"],[data-loc*="至元素晶匣工坊镇"],[data-loc*="往晶匣工坊"],[data-loc*="→晶匣工坊"],[data-loc*="去晶匣工坊"],[data-loc*="至晶匣工坊"]){--tx:0.66;--ty:0.34;--z0:1.6;--hd:block;--hl:" · 往元素晶匣工坊镇的路上"}
+.sz-map.sz-map:is([data-loc*="往翠冠林海"],[data-loc*="→翠冠林海"],[data-loc*="去翠冠林海"],[data-loc*="至翠冠林海"]){--tx:0.88;--ty:0.25;--z0:1.6;--hd:block;--hl:" · 往翠冠林海的路上"}
+.sz-map.sz-map:is([data-loc*="往霜眠群峰"],[data-loc*="→霜眠群峰"],[data-loc*="去霜眠群峰"],[data-loc*="至霜眠群峰"]){--tx:0.78;--ty:0.17;--z0:1.6;--hd:block;--hl:" · 往霜眠群峰的路上"}
+.sz-map.sz-map:is([data-loc*="往赤熔断岭"],[data-loc*="→赤熔断岭"],[data-loc*="去赤熔断岭"],[data-loc*="至赤熔断岭"]){--tx:0.31;--ty:0.8;--z0:1.6;--hd:block;--hl:" · 往赤熔断岭的路上"}
+.sz-map.sz-map:is([data-loc*="往灰烬高原"],[data-loc*="→灰烬高原"],[data-loc*="去灰烬高原"],[data-loc*="至灰烬高原"]){--tx:0.35;--ty:0.6603;--z0:1.6;--hd:block;--hl:" · 往灰烬高原的路上"}
+.sz-map.sz-map:is([data-loc*="往银镜盆地"],[data-loc*="→银镜盆地"],[data-loc*="去银镜盆地"],[data-loc*="至银镜盆地"]){--tx:0.85;--ty:0.34;--z0:1.6;--hd:block;--hl:" · 往银镜盆地的路上"}
+.sz-map.sz-map:is([data-loc*="往风啸高原"],[data-loc*="→风啸高原"],[data-loc*="去风啸高原"],[data-loc*="至风啸高原"]){--tx:0.74;--ty:0.4192;--z0:1.6;--hd:block;--hl:" · 往风啸高原的路上"}
+.sz-map.sz-map:is([data-loc*="往星冠丘陵"],[data-loc*="→星冠丘陵"],[data-loc*="去星冠丘陵"],[data-loc*="至星冠丘陵"]){--tx:0.6899;--ty:0.4796;--z0:1.6;--hd:block;--hl:" · 往星冠丘陵的路上"}
+.sz-map.sz-map:is([data-loc*="往月潮内海"],[data-loc*="→月潮内海"],[data-loc*="去月潮内海"],[data-loc*="至月潮内海"]){--tx:0.87;--ty:0.5747;--z0:1.6;--hd:block;--hl:" · 往月潮内海的路上"}
+.sz-map.sz-map:is([data-loc*="往风铃天池"],[data-loc*="→风铃天池"],[data-loc*="去风铃天池"],[data-loc*="至风铃天池"]){--tx:0.79;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往风铃天池的路上"}
+.sz-map.sz-map:is([data-loc*="往圣印湖"],[data-loc*="→圣印湖"],[data-loc*="去圣印湖"],[data-loc*="至圣印湖"]){--tx:0.7;--ty:0.42;--z0:1.6;--hd:block;--hl:" · 往圣印湖的路上"}
+.sz-map.sz-map:is([data-loc*="往星泪湖"],[data-loc*="→星泪湖"],[data-loc*="去星泪湖"],[data-loc*="至星泪湖"]){--tx:0.64;--ty:0.36;--z0:1.6;--hd:block;--hl:" · 往星泪湖的路上"}
+.sz-map.sz-map:is([data-loc*="往霜羽河"],[data-loc*="→霜羽河"],[data-loc*="去霜羽河"],[data-loc*="至霜羽河"]){--tx:0.7926;--ty:0.3004;--z0:1.6;--hd:block;--hl:" · 往霜羽河的路上"}
+.sz-map.sz-map:is([data-loc*="往镜潮河"],[data-loc*="→镜潮河"],[data-loc*="去镜潮河"],[data-loc*="至镜潮河"]){--tx:0.8708;--ty:0.5204;--z0:1.6;--hd:block;--hl:" · 往镜潮河的路上"}
+.sz-map.sz-map:is([data-loc*="往风歌河"],[data-loc*="→风歌河"],[data-loc*="去风歌河"],[data-loc*="至风歌河"]){--tx:0.693;--ty:0.5649;--z0:1.6;--hd:block;--hl:" · 往风歌河的路上"}
+.sz-map.sz-map:is([data-loc*="往灰契河"],[data-loc*="→灰契河"],[data-loc*="去灰契河"],[data-loc*="至灰契河"]){--tx:0.38;--ty:0.57;--z0:1.6;--hd:block;--hl:" · 往灰契河的路上"}
+.sz-map.sz-map:is([data-loc*="往曜沙湾"],[data-loc*="→曜沙湾"],[data-loc*="去曜沙湾"],[data-loc*="至曜沙湾"]){--tx:0.54;--ty:0.735;--z0:1.6;--hd:block;--hl:" · 往曜沙湾的路上"}
+.sz-map.sz-map:is([data-loc*="往掷月城"],[data-loc*="→掷月城"],[data-loc*="去掷月城"],[data-loc*="至掷月城"]){--tx:0.37;--ty:0.7;--z0:1.6;--hd:block;--hl:" · 往掷月城的路上"}
+.sz-map.sz-map:is([data-loc*="往擂环城"],[data-loc*="→擂环城"],[data-loc*="去擂环城"],[data-loc*="至擂环城"]){--tx:0.76;--ty:0.46;--z0:1.6;--hd:block;--hl:" · 往擂环城的路上"}
+.sz-map.sz-map:is([data-loc*="往雪歌城"],[data-loc*="→雪歌城"],[data-loc*="去雪歌城"],[data-loc*="至雪歌城"]){--tx:0.82;--ty:0.39;--z0:1.6;--hd:block;--hl:" · 往雪歌城的路上"}
+.sz-map.sz-map:is([data-loc*="往汤鳞城"],[data-loc*="→汤鳞城"],[data-loc*="去汤鳞城"],[data-loc*="至汤鳞城"]){--tx:0.7514;--ty:0.2213;--z0:1.6;--hd:block;--hl:" · 往汤鳞城的路上"}
+.sz-map.sz-map:is([data-loc*="往鹭影泊"],[data-loc*="→鹭影泊"],[data-loc*="去鹭影泊"],[data-loc*="至鹭影泊"]){--tx:0.8244;--ty:0.5824;--z0:1.6;--hd:block;--hl:" · 往鹭影泊的路上"}
+.sz-map.sz-map:is([data-loc*="往霞藤庄"],[data-loc*="→霞藤庄"],[data-loc*="去霞藤庄"],[data-loc*="至霞藤庄"]){--tx:0.65;--ty:0.71;--z0:1.6;--hd:block;--hl:" · 往霞藤庄的路上"}
+.sz-map.sz-map:is([data-loc*="往摘星车镇"],[data-loc*="→摘星车镇"],[data-loc*="去摘星车镇"],[data-loc*="至摘星车镇"]){--tx:0.32;--ty:0.54;--z0:1.6;--hd:block;--hl:" · 往摘星车镇的路上"}
+.sz-map.sz-map:is([data-loc*="往羽筝崖"],[data-loc*="→羽筝崖"],[data-loc*="去羽筝崖"],[data-loc*="至羽筝崖"]){--tx:0.75;--ty:0.44;--z0:1.6;--hd:block;--hl:" · 往羽筝崖的路上"}
 .sz-map:has(.mg label:nth-child(10n+1) input:checked){--fx:0.05}
 .sz-map:has(.mg label:nth-child(10n+2) input:checked){--fx:0.15}
 .sz-map:has(.mg label:nth-child(10n+3) input:checked){--fx:0.25}
@@ -2116,7 +2758,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 /* 角色签写「无」的不出 */
 .rili-markdown-renderer:has(.sz-hud) .sz-npc-tags span:is([data-v="无"],[data-v="暂无"],[data-v=" 无"],[data-v="无 "]){display:none}
 /* ---- 地图：--z 倍数，--fx --fy 对准哪儿（0 到 1），--hx --hy 玩家在哪。没点过就对准玩家；地名没认出来就看全图、不插旗 ---- */
-.rili-markdown-renderer:has(.sz-hud) .sz-map{--z:var(--z0, 1);--fx:var(--hx, .5);--fy:var(--hy, .5);display:flex;flex-direction:column;gap:10px}
+.rili-markdown-renderer:has(.sz-hud) .sz-map{--z:var(--z0, 1);--fx:calc((var(--hx, var(--tx, .5)) + var(--tx, var(--hx, .5))) / 2);--fy:calc((var(--hy, var(--ty, .5)) + var(--ty, var(--hy, .5))) / 2);display:flex;flex-direction:column;gap:10px}
 .rili-markdown-renderer:has(.sz-hud) .sz-map:has(.mz-1 input:checked){--z:1}
 .rili-markdown-renderer:has(.sz-hud) .sz-map:has(.mz-2 input:checked){--z:2}
 .rili-markdown-renderer:has(.sz-hud) .sz-map:has(.mz-3 input:checked){--z:3.4}
@@ -2137,10 +2779,11 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .rili-markdown-renderer:has(.sz-hud) .m:has(input:checked){z-index:7}
 .rili-markdown-renderer:has(.sz-hud) .m:has(input:checked)::before{box-shadow:0 0 0 2.5px var(--fm-acc2), 0 0 16px 5px color-mix(in srgb, var(--fm-acc2) 60%, transparent)}
 .rili-markdown-renderer:has(.sz-hud) .m:has(input:checked)::after{opacity:1;color:#fff;box-shadow:inset 0 0 0 1px var(--fm-acc)}
-.rili-markdown-renderer:has(.sz-hud) .mhere{position:absolute;left:calc(var(--hx, .5) * 100%);top:calc(var(--hy, .5) * 100%);z-index:6;display:var(--hd, none);width:0;height:0;pointer-events:none;transform:scale(calc(1 / var(--z)));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+.rili-markdown-renderer:has(.sz-hud) .mhere{position:absolute;left:calc(calc((var(--hx, var(--tx, .5)) + var(--tx, var(--hx, .5))) / 2) * 100%);top:calc(calc((var(--hy, var(--ty, .5)) + var(--ty, var(--hy, .5))) / 2) * 100%);z-index:6;display:var(--hd, none);width:0;height:0;pointer-events:none;transform:scale(calc(1 / var(--z)));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
 .rili-markdown-renderer:has(.sz-hud) .mhere::before{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px #fff3c8, 0 0 14px 4px rgb(255 226 150 / .85);animation:sz-mhere 1.9s ease-out infinite}
 .rili-markdown-renderer:has(.sz-hud) .mhere::after{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#ffe9a8;transform:rotate(45deg);box-shadow:0 0 0 2px #7a5a1c, 0 0 10px 3px rgb(255 226 150 / .9)}
 .rili-markdown-renderer:has(.sz-hud) .mhere b{position:absolute;left:0;top:-36px;padding:2px 7px;border-radius:3px;white-space:nowrap;font-size:11.5px;font-weight:600;line-height:1.4;color:#2a1c05;background:#ffe9a8;transform:translateX(-50%);box-shadow:0 2px 6px rgb(0 0 0 / .5)}
+.rili-markdown-renderer:has(.sz-hud) .mhere b::after{content:var(--hl, "")}
 @keyframes sz-mhere{0%{opacity:.95;transform:scale(.55)}70%{opacity:0;transform:scale(1.35)}100%{opacity:0;transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){.rili-markdown-renderer:has(.sz-hud) .mhere::before{animation:none}.rili-markdown-renderer:has(.sz-hud) :is(.mi,.m,.mhere){transition:none}}
 .rili-markdown-renderer:has(.sz-hud) .mz{position:absolute;right:8px;top:8px;z-index:9;display:flex;flex-direction:column;gap:5px}

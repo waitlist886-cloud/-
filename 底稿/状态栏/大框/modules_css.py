@@ -243,8 +243,32 @@ def tables():
     for l in sorted(MAP['lands'], key=lambda a: a['o']):
         for k in sorted(l['high'], key=len):
             where(l, k)
+    # 11-30 照坐标放「你在这里」：先兜底的大片，再小地方，再地标（后写的盖先写的）；小地方跟它那座城一起写出来时，取小地方那一点
+    LOC = json.load(open(os.path.join(HERE, 'loc_table.json'), encoding='utf-8'))
+    for r in LOC['regions']:
+        w('.sz-map[data-loc*="%s"]{--hx:%s;--hy:%s;--z0:1.4;--hd:block;--hl:" · 大致在%s一带"}' % (r['k'], round(r['x'] / 100, 4), round(r['y'] / 100, 4), r['k']))
+    # 在路上：「A往B」「A→B」「去B」「至B」，B 那一处记成终点（--tx --ty），标记放在两地中间；B 自己的名字这时不算「在 B」
+    SEPS = ('往', '→', '去', '至')
+    by_n = {l['n']: l for l in MAP['lands']}
+    dest = {}
+    allk = {}
+    for l in MAP['lands']:
+        allk[l['n']] = list(dict.fromkeys(l['low'] + l['keys'] + l['high']))
+        dest[l['n']] = ','.join('[data-loc*="%s%s"]' % (sp, k) for k in allk[l['n']] for sp in SEPS)
+
+    def nd(k, n):
+        # k 这个字只当终点写出来时不算「在这里」：只挡含着 k 的那几个叫法前头带去向字的
+        xs = ','.join('[data-loc*="%s%s"]' % (sp, k2) for k2 in allk[n] if k in k2 for sp in SEPS)
+        return ':where(:not(%s))' % xs if xs else ''
+    for r in LOC['subs']:
+        w('.sz-map[data-loc*="%s"]%s{--hx:%s;--hy:%s;--z0:2;--hd:block;--hl:""}' % (r['k'], nd(r['k'], r['p']), round(r['x'] / 100, 4), round(r['y'] / 100, 4)))
     for k, l in seen.items():
-        w('.sz-map[data-loc*="%s"]{--hx:%s;--hy:%s;--z0:2;--hd:block}' % (k, round(l['x'] / 100, 4), round(l['y'] / 100, 4)))
+        w('.sz-map[data-loc*="%s"]%s{--hx:%s;--hy:%s;--z0:2;--hd:block;--hl:""}' % (k, nd(k, l['n']), round(l['x'] / 100, 4), round(l['y'] / 100, 4)))
+    for r in LOC['subs']:
+        ks = by_n[r['p']]['keys']
+        w('.sz-map[data-loc*="%s"][data-loc*="%s"]%s{--hx:%s;--hy:%s}' % (min(ks, key=len), r['k'], nd(r['k'], r['p']), round(r['x'] / 100, 4), round(r['y'] / 100, 4)))
+    for l in MAP['lands']:
+        w('.sz-map.sz-map:is(%s){--tx:%s;--ty:%s;--z0:1.6;--hd:block;--hl:" · 往%s的路上"}' % (dest[l['n']], round(l['x'] / 100, 4), round(l['y'] / 100, 4), l['n'].split('·')[-1]))
     for c in range(10):
         w('.sz-map:has(.mg label:nth-child(10n+%d) input:checked){--fx:%s}' % (c + 1, round((c + .5) / 10, 3)))
     for r in range(6):
@@ -1082,7 +1106,7 @@ MODULES = r'''
 /* 角色签写「无」的不出 */
 @R@ .sz-npc-tags span:is([data-v="无"],[data-v="暂无"],[data-v=" 无"],[data-v="无 "]){display:none}
 /* ---- 地图：--z 倍数，--fx --fy 对准哪儿（0 到 1），--hx --hy 玩家在哪。没点过就对准玩家；地名没认出来就看全图、不插旗 ---- */
-@R@ .sz-map{--z:var(--z0, 1);--fx:var(--hx, .5);--fy:var(--hy, .5);display:flex;flex-direction:column;gap:10px}
+@R@ .sz-map{--z:var(--z0, 1);--fx:calc((var(--hx, var(--tx, .5)) + var(--tx, var(--hx, .5))) / 2);--fy:calc((var(--hy, var(--ty, .5)) + var(--ty, var(--hy, .5))) / 2);display:flex;flex-direction:column;gap:10px}
 @R@ .sz-map:has(.mz-1 input:checked){--z:1}
 @R@ .sz-map:has(.mz-2 input:checked){--z:2}
 @R@ .sz-map:has(.mz-3 input:checked){--z:3.4}
@@ -1103,10 +1127,11 @@ MODULES = r'''
 @R@ .m:has(input:checked){z-index:7}
 @R@ .m:has(input:checked)::before{box-shadow:0 0 0 2.5px var(--fm-acc2), 0 0 16px 5px color-mix(in srgb, var(--fm-acc2) 60%, transparent)}
 @R@ .m:has(input:checked)::after{opacity:1;color:#fff;box-shadow:inset 0 0 0 1px var(--fm-acc)}
-@R@ .mhere{position:absolute;left:calc(var(--hx, .5) * 100%);top:calc(var(--hy, .5) * 100%);z-index:6;display:var(--hd, none);width:0;height:0;pointer-events:none;transform:scale(calc(1 / var(--z)));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+@R@ .mhere{position:absolute;left:calc(calc((var(--hx, var(--tx, .5)) + var(--tx, var(--hx, .5))) / 2) * 100%);top:calc(calc((var(--hy, var(--ty, .5)) + var(--ty, var(--hy, .5))) / 2) * 100%);z-index:6;display:var(--hd, none);width:0;height:0;pointer-events:none;transform:scale(calc(1 / var(--z)));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
 @R@ .mhere::before{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px #fff3c8, 0 0 14px 4px rgb(255 226 150 / .85);animation:sz-mhere 1.9s ease-out infinite}
 @R@ .mhere::after{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#ffe9a8;transform:rotate(45deg);box-shadow:0 0 0 2px #7a5a1c, 0 0 10px 3px rgb(255 226 150 / .9)}
 @R@ .mhere b{position:absolute;left:0;top:-36px;padding:2px 7px;border-radius:3px;white-space:nowrap;font-size:11.5px;font-weight:600;line-height:1.4;color:#2a1c05;background:#ffe9a8;transform:translateX(-50%);box-shadow:0 2px 6px rgb(0 0 0 / .5)}
+@R@ .mhere b::after{content:var(--hl, "")}
 @keyframes sz-mhere{0%{opacity:.95;transform:scale(.55)}70%{opacity:0;transform:scale(1.35)}100%{opacity:0;transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){@R@ .mhere::before{animation:none}@R@ :is(.mi,.m,.mhere){transition:none}}
 @R@ .mz{position:absolute;right:8px;top:8px;z-index:9;display:flex;flex-direction:column;gap:5px}

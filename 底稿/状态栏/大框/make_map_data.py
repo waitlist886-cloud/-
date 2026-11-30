@@ -103,10 +103,14 @@ GENERIC = {'晨曦帝都', '蔷薇王都', '月镜王都', '风铃王都', '迷�
 ORDER = {'water': 1, 'river': 1, 'mountain': 1, 'natural': 1, 'route': 2, 'rail': 2, 'polar': 2, 'frontier': 3, 'federation': 4, 'federation-capital': 4, 'empire-capital': 4, 'empire-city': 5,
          'capital': 4, 'core': 3, 'holy': 5, 'academy': 5, 'port': 5, 'fortress': 5, 'research': 6, 'tech': 6, 'resort': 6, 'town': 7, 'dungeon': 7}
 
+# 11-30 路程核对稿第八节第 5 件（用户认了）：地标跟条目文字对不上的，挪标记。曜沙湾写的是帝国南岸、赤棘荒坡临海那一段、双月内海北缘，
+# 原标记画在内海西岸偏南，挪到内海西北角、白碑河口西岸。（注意：map_data.json 后来手改过几处说明，夜族改夜翼，
+# 这一支照底卡介绍页重出会把那几处改回去，重出以前先对一遍。）
+MOVE = {'曜沙湾': (54.0, 73.5)}
 out = []
 for l in lands:
     n = l['name']
-    x, y = marks.get(n, [l['x'], l['y']])
+    x, y = MOVE.get(n) or marks.get(n, [l['x'], l['y']])
     parts = paint.get(n) or []
     url = art.get(n + '|' + parts[0]['part'], '') if parts else ''
     keys = [n] + [p for p in n.split('·') if p not in GENERIC]
