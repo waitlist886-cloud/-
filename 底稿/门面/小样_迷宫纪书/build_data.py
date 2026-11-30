@@ -639,7 +639,7 @@ def build():
         if not chaps:          # 垂暮的年月三条都在间章里
             chaps = [(l['chap'], l['chapName'], l['chapDesc']) for l in e['lines'] if l['chap']]
         if chaps:
-            best = max(set(chaps), key=chaps.count)
+            best = max(chaps, key=chaps.count)          # 同票取在前的那一章（11-30：原来 max(set(…)) 同票时挑哪个看集合次序，每回跑不一样）
             e['chap'], e['chapName'], e['chapDesc'] = best
         # 三类人
         old = {x[0] for x in LEG if x[3] < pi + 1 <= x[4]}
