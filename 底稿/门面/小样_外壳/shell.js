@@ -137,6 +137,12 @@
     setTimeout(() => qrBtn.classList.add('on'), 1500);
   }
 
+  /* ---------- 快速建档的入口（11-30）：牌桌上常在的一枚，横屏排在世界观速览底下，竖屏贴右边、排在速览底下。样子在 shell.css 的 #qkBtn ---------- */
+  const qkBtn = mk('button', 'qkBtn', '<span class="qk-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="qb-t"><b>立刻开始</b><em>一张表填完就进</em></span>');
+  qkBtn.type = 'button'; qkBtn.setAttribute('aria-label', '快速建档：一张表填完就进');
+  qkBtn.addEventListener('click', () => { quickOpen(null); });
+  setTimeout(() => qkBtn.classList.add('on'), 1600);
+
   /* ---------- 装书 ---------- */
   const abs = (u) => new URL(u, HERE).href;
   // 图床的几个镜像（跟薄壳那一份一样）：书里一张图载不下来，换下一个镜像再载（11-17 夜）
@@ -836,7 +842,7 @@
     bookHide(true); tableOn(false);          // 书先藏着（不拆，回去改的时候还在原处）；这一页自己铺底，牌桌不用画
     show(buildEl);
     await T(60);
-    if (!F._route) gate();
+    if (!F._route || F._route === 'quick') gate();
     else if (F._route === 'life' && F._life && lifeActive()) lifeGo(F._life.i || 0, true);
     else go(Math.min(F._step || 1, F._max || 1), true);
   }
@@ -882,7 +888,7 @@
     if (buildEl.hidden) return;
     BX.idleT = setTimeout(() => {
       if (buildEl.hidden || BX.busy) return;
-      const L = BS && (BS.mode === 'gate' ? LINES.gate : BS.mode === 'life' ? null : LINES[BS.step]);
+      const L = BS && (BS.mode === 'gate' ? LINES.gate : BS.mode === 'life' || BS.mode === 'quick' ? null : LINES[BS.step]);
       if (L && L.idle) speak([L.idle[BX.idleN++ % L.idle.length]]);
     }, 14000);
   }
@@ -1071,6 +1077,7 @@
     const body = bodyEl(); body.className = 'bx-body gate';
     body.innerHTML = `<div class="bx-gate">
 <button type="button" class="bx-card bx-way life" data-deal data-a="way" data-v="life"${isk ? ' disabled' : ''}><span class="face"${hasArt('life_end') ? ` style="--img:url('${artUrl('life_end')}')"` : ''}><span class="pic"></span><b>翻我的前半生</b><small>十一步，多五章前半生</small><em>${isk ? '你是整个人掉进来的，这一纪没有你的前半生。' : '胎骨定了以后，降生、家、孩童、少年、离家，一章一张牌，或者自己写。她照你翻的替后面几步先填上，到了那一步还能改。'}</em></span></button>
+<button type="button" class="bx-card bx-way quick" data-deal data-a="way" data-v="quick"><span class="face"><span class="qk-art"><i></i><i></i><i></i><i></i><i></i></span><b>快速建档</b><small>一张表，填完就进</small><em>名字、种族、命路、命星、世界设置一屏填完，空着的她替你补。默认跳过殿里那一轮，第一条回复就是第一幕。</em></span></button>
 <button type="button" class="bx-card bx-way direct" data-deal data-a="way" data-v="direct"><span class="face"><span class="sheet-art"><i></i><i></i><i></i><i></i><i></i></span><b>一项一项定</b><small>不翻前半生，十一步</small><em>魂、胎骨、金血、起点、六维、命路、命星、誓心，一步一样，自己挑。前半生留给第〇轮她来念。</em></span></button>
 </div>
 ${tk ? `<p class="bx-resume bx-ticket"><span class="tk">车票　${esc(BS.m.site ? '起点「' + BS.m.site + '」' : '主线「' + (BS.m.line || '') + '」的开局')}</span><button type="button" data-a="tofree">不拿车票，从头建一个人</button><span>自己报一年，落在哪也自己挑（${esc(BS.FR.label)}）</span></p>` : ''}
@@ -1844,6 +1851,217 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     return L.join('\n');
   }
 
+  /* ---------- 快速建档（11-30，根目录 建档三档_方向稿.md 第三节）----------
+     一张表：时代和起点、灵魂、种族、名字样子、命路或兵器、起步的实力、三颗命星、誓心、初心、世界设置、进场方式。
+     填的还是建档那一套 F，出凭证照旧调 credential()、走 leave()，凭证跟十一步同一个写法。没填的格照十一步的写法写“由 AI 补”。
+     默认 入局：直接开场，跳过殿里那一轮（用户 11-30：“快速建档的开局我觉得可以加一行指令直接跳过第0轮的若娜瓦建档，直接进入正戏”）。
+     起点和模版在 data/quick.json（第二轮/建档/tools/build_quick.py 出，四本书的主线和此刻那一本的起点）。
+     入口：牌桌上那一枚（#qkBtn），和书里“从这里进”以后门口的第三张牌。 */
+  let QK = null;
+  const loadQuick = () => (QK ? Promise.resolve(QK) : getJSON('data/quick.json', null).then((d) => (QK = d && d.books ? d : { books: {}, templates: [] })));
+  const QK_BOOKS = ['now', 'moon', 'strife', 'bronze', 'maze'];
+  const QK_SEX = ['男', '女', '无性', '自定义'];
+  // 起点 → 跟书里“从这里进”交给外壳的那一份 m 一样
+  function qkM(bk, st) {
+    if (bk === 'now') {
+      const S = (QK.books.now || {}).sites || [], s = S.find((x) => x.n === st) || S[0] || { n: '阿卡迪亚·井环', t: '' };
+      return { book: 'maze', era: '迷宫纪', at: '1001', now: 1, title: '此刻', line: '迷宫纪1001年·' + s.n, site: s.n, ti: s.t, year: '1001' };
+    }
+    const B = QK.books[bk] || { eras: [] };
+    if (st === 'free' && B.free) return { book: bk, era: ERA[bk], at: 'free' };
+    for (const e of B.eras) for (const l of e.lines) if (l.line === st) return { book: bk, era: ERA[bk], at: e.at, title: e.title, line: l.line, year: l.year, ti: l.ti };
+    const e = B.eras[0] || { lines: [{}] }, l = e.lines[0] || {};
+    return { book: bk, era: ERA[bk], at: e.at, title: e.title, line: l.line, year: l.year, ti: l.ti };
+  }
+  const qkBook = (m) => (m.at === '1001' || m.site ? 'now' : m.book);
+  const qkStartOf = (m) => (m.site || (m.at === 'free' ? 'free' : m.line || ''));
+  // 照 startBuild 定 BS，不画十一步（两处的规矩要一起改）
+  async function prepBS(m) {
+    pend = m;
+    try { await loadAll(m.book); } catch (e) {}
+    const D = BUILD || { format: {}, eras: {} }, E = (D.eras || {})[m.book] || { name: ERA[m.book], sheet: {}, periods: [], races: {} };
+    if (F._book !== m.book) { resetEra(); F._book = m.book; F._max = 1; F._step = 1; }
+    const key = m.book + '|' + m.at + '|' + (m.line || '');
+    if (F._key !== key) { F._key = key; F.free = null; delete F.placeI; delete F.place; F._sealed = 0; }
+    let free = m.at === 'free' || !m.line;
+    if (free && !E.free) free = false;
+    BS = { m, D, E, book: m.book, vis: m.at === '1001' || m.site ? 'now' : visOf(m.book), era: E.name || ERA[m.book], FR: E.free || null, free, step: F._step || 1, focus: null, mode: 'quick', pool: 'S' };
+  }
+  async function quickOpen(m) {
+    await loadQuick();
+    if (!m || m.old) m = qkM('now', '阿卡迪亚·井环');
+    await prepBS(m);
+    F._route = 'quick';
+    if (!F._qk) { F._qk = 1; F.entry = 'open'; }          // 快速建档默认径直推门；换了一纪 F._qk 跟着清掉，再进来照旧默认推门
+    validate();
+    buildEl.innerHTML = qkHTML();
+    qkWire();
+    bookHide(true); tableOn(false);
+    show(buildEl);
+    qkPreview();
+  }
+  const qkOpt = (v, label, sel, dis) => `<option value="${esc(v)}"${sel ? ' selected' : ''}${dis ? ' disabled' : ''}>${esc(label)}</option>`;
+  function qkStartHTML() {
+    const bk = qkBook(BS.m), cur = BS.free ? 'free' : qkStartOf(BS.m);
+    if (bk === 'now') return ((QK.books.now || {}).sites || []).map((s) => qkOpt(s.n, s.n + (s.t ? '　' + s.t : ''), s.n === cur)).join('');
+    const B = QK.books[bk] || { eras: [] };
+    let h = B.free ? qkOpt('free', '自己报一个年份（' + B.free.label + '）', cur === 'free') : '';
+    for (const e of B.eras) h += `<optgroup label="${esc(e.title)}">${e.lines.map((l) => qkOpt(l.line, (l.year ? l.year + '年 · ' : '') + l.line.split('·').pop(), l.line === cur)).join('')}</optgroup>`;
+    return h;
+  }
+  function qkStarHTML(k) {
+    const pool = starPool(k), s = starOf(k), name = s && !s.custom ? s.name : '';
+    return `<div class="bq-star" data-k="${k}"><div class="bq-sl"><b>${KIND_NAME[k]}</b><small>${KIND_CN[k]}</small></div>
+<div class="bq-sin"><input type="text" list="bq-dl-${k}" data-q="star" data-k="${k}" value="${esc(name)}" placeholder="搜星名，空着由她补" autocomplete="off"><datalist id="bq-dl-${k}">${pool.map((t) => `<option value="${esc(t.name)}">${esc(t.tier)}</option>`).join('')}</datalist>
+<button type="button" class="bq-mini" data-q="rand" data-k="${k}">随机抽一颗</button>${s ? `<button type="button" class="bq-mini" data-q="unstar" data-k="${k}">清空</button>` : ''}</div>
+<p class="bq-sd">${s && !s.custom ? `<em class="t-${esc(s.tier)}">${esc(s.tier)}</em>${esc(clean(s.brief || s.desc || '').replace(/^(Passive|Special|Art|Active)。/, ''))}` : `<span>这一纪能抽到的 ${pool.length} 颗里挑，空着由她照这一纪的规矩补一颗。</span>`}</p></div>`;
+  }
+  function qkHTML() {
+    const k = K_OF[BS.book] != null ? K_OF[BS.book] : 3, v = BS.vis, bk = qkBook(BS.m), P = curP(), y = oyear(), E = BS.E, isk = F.soul === 'isekai';
+    const T = (QK.templates || []).filter((t) => t.at === bk);
+    const races = (P.races || []).map((id) => qkOpt(id, raceOf(id).name + ((P.absent || []).includes(id) ? '（这时候世上还没有，你是头一个）' : ''), F.race === id)).join('');
+    const R = F.race ? raceOf(F.race) : null, subs = R ? subsNow(R) : [];
+    const paths = BS.book === 'moon'
+      ? (E.weapons || []).filter((w) => visible(w, y)).map((w) => qkOpt(w.n, w.n + (w.k ? '（' + w.k + '）' : ''), F.weapon === w.n)).join('')
+      : (BS.D.paths || []).map((p) => { const st = pathState(p.name); return qkOpt(p.name, p.name + '　' + (p.short || '') + (st.lit ? '' : '（这一年还没有名字，你是先行者）'), F.path === p.name); }).join('');
+    const tiers = TIERS.filter((t) => t[0] !== '传奇·凡极' || (BS.book === 'maze' && (y || 0) >= 318)).map((t) => qkOpt(t[0], t[0] + '　' + t[1], tierKey() === t[0])).join('');
+    const wishes = (WISH[BS.book] || []).concat(WISH_ALL).map((w) => qkOpt(w[0], w[0], F.wishPick === w[0])).join('');
+    const [qc, qb] = qkExtra();
+    return `<div class="bx bq" data-era="${v}" style="--bb:url('${absA('assets/bb_' + k + '.webp')}')">
+<div class="bx-bg" style="background-image:url('${absA('assets/era_' + k + '.webp')}')"></div><div class="bx-mat"></div><div class="bx-vig"></div>
+<div class="bq-scroll"><div class="bq-in">
+<header class="bq-hd"><small>建 档 · 快 速</small><h1>一张表填完就进</h1><p>只有名字一定要写，别的空着，她照这一纪的规矩替你补上，凭证里会写明哪几样是她补的。想一步一步慢慢捏人，点底下的“改走十一步”。</p></header>
+${T.length ? `<section class="bq-tpl"><h2>从一个现成的人开始<small>点一张，表就填好了，还能改</small></h2><div class="bq-tps">${T.map((t, i) => `<button type="button" class="bq-tp" data-q="tpl" data-i="${(QK.templates || []).indexOf(t)}"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></button>`).join('')}</div></section>` : ''}
+<div class="bq-grid"><div class="bq-form">
+<section class="bq-sec"><h2>从哪里开始</h2>
+<div class="bq-row"><label class="bq-f"><span>时代</span><select data-q="book">${QK_BOOKS.map((b) => qkOpt(b, b === 'now' ? '迷宫纪 · 此刻（1001年）' : (QK.books[b] || {}).name || ERA[b], b === bk)).join('')}</select></label>
+<label class="bq-f w2"><span>${bk === 'now' ? '落在哪' : '从哪一条主线开局'}</span><select data-q="start">${qkStartHTML()}</select></label></div>
+${BS.free ? `<div class="bq-row"><label class="bq-f"><span>哪一年<small>${esc(BS.FR.from)} 到 ${esc(BS.FR.to)}</small></span><input type="text" inputmode="numeric" maxlength="6" data-f="year" value="${esc(F.year || '')}" placeholder="比如 ${esc(Math.round((+BS.FR.from + +BS.FR.to) / 2))}"></label>
+<label class="bq-f w2"><span>落在哪<small>空着由她挑一处寻常的地方</small></span><input type="text" maxlength="40" data-f="place" value="${esc(F.place || '')}" placeholder="一座城、一段墙、一条路"></label></div>
+<p class="bq-note">${esc(clean(BS.FR.note || ''))}</p>` : `<p class="bq-note">${esc(BS.m.site ? (BS.m.ti || '') : (BS.m.title ? BS.m.title + '，' : '') + (y != null ? yText(y) : '') + '开局，这一条主线照正史往下走，你在场可以插手。')}</p>`}
+</section>
+<section class="bq-sec"><h2>你是谁</h2>
+<div class="bq-row"><label class="bq-f w2"><span>名字<b class="bq-must">要写</b></span><input type="text" maxlength="24" data-f="name" value="${esc(F.name || '')}" placeholder="这一纪的人怎么叫你"></label>
+<label class="bq-f"><span>性别</span><select data-q="sex">${qkOpt('', '空着由她定', !F.sex)}${QK_SEX.map((s) => qkOpt(s, s, F.sex === s)).join('')}</select><input type="text" maxlength="12" data-f="sexOther" value="${esc(F.sexOther || '')}" placeholder="照你说的写"${F.sex === '自定义' ? '' : ' hidden'}></label>
+<label class="bq-f"><span>年龄<small>十八岁起</small></span><input type="text" maxlength="12" data-f="age" value="${esc(F.age || '')}" placeholder="空着由她定"></label></div>
+<div class="bq-row"><label class="bq-f"><span>怎么来到这个世界</span><select data-q="soul">${['native', 'reborn', 'isekai'].map((s) => qkOpt(s, SOUL[s].n + '　' + SOUL[s].tag, (F.soul || 'native') === s)).join('')}</select></label>
+<label class="bq-f w2"${F.soul === 'isekai' || F.soul === 'reborn' ? '' : ' hidden'}><span>${isk ? '原来的世界' : '前一世'}<small>空着由她定</small></span><input type="text" maxlength="120" data-f="world" value="${esc(F.world || '')}" placeholder="${isk ? '原来在哪里、做什么' : '上一辈子是个什么样的人'}"></label></div>
+<div class="bq-row"><label class="bq-f"><span>种族</span><select data-q="race">${qkOpt('', '空着由她定', !F.race)}${races}</select></label>
+${subs.length ? `<label class="bq-f"><span>哪一支</span><select data-q="sub">${qkOpt('', '空着由她定', !F.sub)}${subs.map((x) => qkOpt(x.name, x.name, F.sub === x.name)).join('')}</select></label>` : ''}
+<label class="bq-f${subs.length ? '' : ' w2'}"><span>${F.race === 'custom' ? '自己写的种族' : '再说细一点'}<small>混血、哪一家，可不填</small></span><input type="text" maxlength="60" data-f="race2" value="${esc(F.race2 || '')}" placeholder="${F.race === 'custom' ? '写你是哪一族' : '可不填'}"></label></div>
+<label class="bq-f"><span>样子<small>头发、眼睛、个子，身上一样认得出的东西</small></span><input type="text" maxlength="300" data-f="look" value="${esc(F.look || '')}" placeholder="空着由她定"></label>
+<div class="bq-row"><label class="bq-f"><span>性格<small>几个词就够</small></span><input type="text" maxlength="60" data-q="qc" value="${esc(qc)}" placeholder="比如 嘴硬，心软，饭量大"></label>
+<label class="bq-f"><span>誓心<small>待人行事的样子</small></span><select data-q="oath">${qkOpt('', '空着由她照你的来处推一个', !F.oath || F.oath === '-')}${OATH.map((o) => qkOpt(o[0], o[0], F.oath === o[0])).join('')}</select></label></div>
+<label class="bq-f"><span>背景<small>家里、过去、为什么在这里，可不填</small></span><textarea rows="3" maxlength="400" data-q="qb" placeholder="空着由她照这一纪寻常的出身补">${esc(qb)}</textarea></label>
+</section>
+<section class="bq-sec"><h2>本事</h2>
+<div class="bq-row"><label class="bq-f w2"><span>${BS.book === 'moon' ? '手里的兵器' : '命路'}<small>${BS.book === 'moon' ? '这一纪没有命路，认人看兵器' : '职业路线'}</small></span><select data-q="path">${qkOpt('', '空着由她照你的来处定一个方向', BS.book === 'moon' ? !F.weapon : !F.path)}${paths}</select></label>
+<label class="bq-f"><span>起步的实力</span><select data-q="tier">${tiers}</select></label></div>
+${STAR_KINDS.map(qkStarHTML).join('')}
+</section>
+<section class="bq-sec"><h2>上路</h2>
+<label class="bq-f"><span>冒险初心<small>为什么上路，可不选</small></span><select data-q="wish">${qkOpt('', '还没想好，先走着看', !F.wishPick)}${wishes}</select></label>
+<div class="bq-opts"><span class="bq-ol">世界设置<small>不挑就照默认，进了局也能改</small></span>${OPTS.map(([key, lab, , cs]) => `<label class="bq-f bq-o"><span>${esc(lab)}</span><select data-q="opt" data-k="${key}">${cs.map((c) => qkOpt(c[0], c[1] || c[0], optOf(key) === c[0])).join('')}</select></label>`).join('')}<p class="bq-note">${esc(OPT_NOTE)}</p></div>
+<label class="bq-chk"><input type="checkbox" data-q="entry"${entryOf() === 'life' ? ' checked' : ''}><span>先在殿里听她念一遍前半生，再推门<small>不勾就跳过那一轮，第一条回复直接是第一幕。跳过的话少一段前半生和旅印代码块，进了局随时说“给我一份旅印”就补。</small></span></label>
+</section>
+</div>
+<aside class="bq-prev"><h2>凭证预览<small>带进门的就是这一段</small></h2><pre class="bq-pre"></pre></aside></div>
+<p class="bq-err" aria-live="polite"></p>
+</div></div>
+<nav class="bq-ctl"><button type="button" class="bt" data-q="out">${frame ? '回到书里' : '回到牌桌'}</button><button type="button" class="bt" data-q="full">改走十一步</button><button type="button" class="bt pri" data-q="go">带着这张牌进门</button></nav>
+</div>`;
+  }
+  // 性格、背景两格写进“自定义设定”那一栏（F.extra），回来改的时候再拆开
+  function qkExtra() {
+    const t = String(F.extra || ''), c = (t.match(/性格：([^｜]*)/) || [])[1] || '', b = (t.match(/背景：([^｜]*)/) || [])[1] || '';
+    return c || b || !t ? [c, b] : ['', t];
+  }
+  function qkSetExtra(c, b) { F.extra = [c && '性格：' + c.trim(), b && '背景：' + b.trim()].filter(Boolean).join('｜'); }
+  function qkPreview() {
+    const pre = $b('.bq-pre'); if (!pre) return;
+    try { pre.textContent = credential(); } catch (e) { pre.textContent = '（预览出不来：' + e.message + '）'; }
+  }
+  async function qkRedo(keepScroll) {
+    const sc = $b('.bq-scroll'), top = sc ? sc.scrollTop : 0;
+    validate();
+    buildEl.innerHTML = qkHTML(); qkWire(); qkPreview();
+    const sc2 = $b('.bq-scroll'); if (sc2 && keepScroll) sc2.scrollTop = top;
+  }
+  function qkRand(k) {
+    const pool = starPool(k); if (!pool.length) return;
+    const r = (DATA.stars && DATA.stars.rates) || {}, w = { Unique: +r.Unique || 2, Legend: +r.Legend || 8, Epic: +r.Epic || 25 };
+    w.Rare = Math.max(5, 100 - w.Unique - w.Legend - w.Epic);
+    const has = Object.keys(w).filter((t) => pool.some((s) => s.tier === t)), sum = has.reduce((a, t) => a + w[t], 0);
+    let x = Math.random() * sum, tier = has[0];
+    for (const t of has) { if ((x -= w[t]) < 0) { tier = t; break; } }
+    const cs = pool.filter((s) => s.tier === tier);
+    F['star' + k] = cs[Math.floor(Math.random() * cs.length)].id;
+  }
+  async function qkTpl(t) {
+    const m = t.at === 'now' ? qkM('now', t.start.site) : Object.assign({ book: t.at, era: ERA[t.at] }, t.start);
+    await prepBS(m);
+    F._route = 'quick';
+    F.soul = t.soul || 'native'; F.race = t.race || ''; F.sub = ''; F.kin = ''; F.race2 = '';
+    F.age = t.age || ''; F.look = t.look || ''; F.world = t.world || '';
+    if (BS.book === 'moon') F.weapon = t.weapon || ''; else F.path = t.path || '';
+    F.wishPick = t.wish || '';
+    qkSetExtra(t.char || '', t.bg || '');
+    qkRedo(false);
+    const n = $b('[data-f="name"]'); if (n && !F.name) n.focus();
+  }
+  function qkCheck() {
+    if (!String(F.name || '').trim()) return '名字写一个，别的可以空着。';
+    const a = numOf(F.age);
+    if (F.age && a != null && a < 18) return '建档从十八岁起，年龄写十八以上，或者空着。';
+    if (BS.free) { const y = yearOf(F.year); if (y == null || y < +BS.FR.from || y > +BS.FR.to) return `年份报 ${BS.FR.from} 到 ${BS.FR.to} 之间的一年。`; }
+    return '';
+  }
+  function qkWire() {
+    const err = (t) => { const e = $b('.bq-err'); if (e) { e.textContent = t; e.classList.toggle('on', !!t); } };
+    buildEl.onclick = async (e) => {
+      const t = e.target.closest('[data-q]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return;
+      const q = t.dataset.q, k = t.dataset.k;
+      if (q === 'out') { hide(buildEl); if (frame) { bookHide(false); tableOn(false); } else toTable(); return; }
+      if (q === 'full') { F._route = ''; startBuild(BS.m); return; }
+      if (q === 'tpl') { const T = (QK.templates || [])[+t.dataset.i]; if (T) qkTpl(T); return; }
+      if (q === 'rand') { qkRand(k); qkRedo(true); return; }
+      if (q === 'unstar') { F['star' + k] = ''; qkRedo(true); return; }
+      if (q === 'go') {
+        const why = qkCheck(); if (why) { err(why); const n = !String(F.name || '').trim() && $b('[data-f="name"]'); if (n) n.focus(); return; }
+        err(''); validate(); F._sealed = 1; pend = BS.m;
+        (window.__sfx || (() => {}))('seal');
+        leave(credential());
+      }
+    };
+    buildEl.onchange = async (e) => {
+      const t = e.target, q = t.dataset.q, v = t.value;
+      if (!q) return;
+      if (q === 'book') { await prepBS(qkM(v, '')); F._route = 'quick'; qkRedo(false); return; }
+      if (q === 'start') { await prepBS(qkM(qkBook(BS.m), v)); F._route = 'quick'; qkRedo(true); return; }
+      if (q === 'sex') { F.sex = v; if (v !== '自定义') F.sexOther = ''; qkRedo(true); return; }
+      if (q === 'soul') { F.soul = v; qkRedo(true); return; }
+      if (q === 'race') { F.race = v; F.sub = ''; F.kin = ''; qkRedo(true); return; }
+      if (q === 'sub') { F.sub = v; F.kin = ''; qkRedo(true); return; }
+      if (q === 'oath') { F.oath = v; qkPreview(); return; }
+      if (q === 'path') { if (BS.book === 'moon') F.weapon = v; else F.path = v; qkPreview(); return; }
+      if (q === 'tier') { F.tier = v; qkPreview(); return; }
+      if (q === 'wish') { F.wishPick = v; F.wish = ''; qkPreview(); return; }
+      if (q === 'opt') { F.opt = F.opt || {}; F.opt[t.dataset.k] = v; qkPreview(); return; }
+      if (q === 'entry') { F.entry = t.checked ? 'life' : 'open'; qkPreview(); return; }
+      if (q === 'star') {
+        const k = t.dataset.k, s = starPool(k).find((x) => x.name === v.trim());
+        if (s || !v.trim()) { F['star' + k] = s ? s.id : ''; qkRedo(true); }
+        else err('池子里没有叫“' + v.trim() + '”的星，从下拉里挑一颗，或者点随机抽一颗。');
+      }
+    };
+    buildEl.oninput = (e) => {
+      const t = e.target;
+      if (t.dataset.f) { F[t.dataset.f] = t.value; if (t.dataset.f === 'year') { validate(); } qkPreview(); return; }
+      if (t.dataset.q === 'qc' || t.dataset.q === 'qb') { const c = $b('[data-q="qc"]'), b = $b('[data-q="qb"]'); qkSetExtra(c ? c.value : '', b ? b.value : ''); qkPreview(); }
+    };
+    buildEl.onkeydown = (e) => { if (e.key === 'Escape') { hide(buildEl); if (frame) { bookHide(false); tableOn(false); } else toTable(); } };
+  }
+
   /* ---------- 点和填 ---------- */
   const tapAfter = (a, v) => { const el = $b(`.bx-body [data-a="${a}"][data-v="${String(v).replace(/["\\]/g, '\\$&')}"]`); if (el) tapGlow(el); };
   function keep(k, v) {
@@ -1877,7 +2095,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
         case 'say': if (isM()) t.classList.toggle('open'); return;
         case 'hdp': if (isM()) t.classList.toggle('open'); return;
         case 'out': hide(buildEl); clearTimeout(BX.idleT); if (frame) { bookHide(false); tableOn(false); } else toTable(); return;
-        case 'way': F.lifeOn = v === 'life' && F.soul !== 'isekai'; F._route = 'direct'; go(Math.min(F._step || 1, F._max || 1)); return;
+        case 'way': if (v === 'quick') { quickOpen(BS.m); return; } F.lifeOn = v === 'life' && F.soul !== 'isekai'; F._route = 'direct'; go(Math.min(F._step || 1, F._max || 1)); return;
         case 'route': {          // 顶上那一枚：翻、不翻前半生随时换。已经过了胎骨的，翻就从降生那一章起；在那几章里说不翻，接着往金血走
           F.lifeOn = !lifeActive();
           if (F.lifeOn && BS.mode === 'step' && BS.step >= 4) { lifeGo(0); speak(LINES.lifeOn); return; }
@@ -2432,7 +2650,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
       const a = b.dataset.a;
       if (a === 'fill') { try { window.parent.postMessage({ type: 'rili-set-input', value: text }, '*'); say('填进去了。点一下发送，她就把你送过去。输入框里没有的话，点“复制”再粘贴。', true); } catch (err) { say('没填进去，点“复制”再粘贴。'); } }
       else if (a === 'copy') copy(text).then((ok) => say(ok ? '复制好了。回到聊天的输入框里粘贴，再发送。' : '没复制上：长按上面那一段文字，全选了再复制。', ok));
-      else if (a === 'edit') { hide(sealEl); if (pend) startBuild(pend); }          // 1001 年那一页的凭证没有 pend：收起这一层，底下就是它自己铸印的那一幕，在那里往回改
+      else if (a === 'edit') { hide(sealEl); if (pend) (F._route === 'quick' ? quickOpen(pend) : startBuild(pend)); }          // 1001 年那一页的凭证没有 pend：收起这一层，底下就是它自己铸印的那一幕，在那里往回改
       else if (a === 'lib') { hide(sealEl); hide(buildEl, 300); if (frame) bookHide(false); setTimeout(() => { Library.open('future'); }, 120); }
       else if (a === 'table') { hide(sealEl); toTable(); }
     };
@@ -2485,8 +2703,9 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
 
   window.Shell = Shell;
   Shell.startBuild = startBuild; Shell.credential = () => (BS ? credential() : '');
+  Shell.quick = (m) => quickOpen(m || null);          // 快速建档（11-30）
   Shell.resume = (m) => { startBuild(m || pend || { book: 'maze', at: 'free' }).then(() => openResume()); };          // 书里“接续旅印”那一枚可以直接叫这个
-  addEventListener('resize', () => { if (buildEl.hidden || !BS) return; clearTimeout(BX.rz); BX.rz = setTimeout(() => { layoutFan(); layoutRing(); if (BS.mode === 'step' && BS.step === 11 && !BX.busy) placeMintCard(); }, 150); });
+  addEventListener('resize', () => { if (buildEl.hidden || !BS || BS.mode === 'quick') return; clearTimeout(BX.rz); BX.rz = setTimeout(() => { layoutFan(); layoutRing(); if (BS.mode === 'step' && BS.step === 11 && !BX.busy) placeMintCard(); }, 150); });
   for (const ev of ['pointerdown', 'keydown']) buildEl.addEventListener(ev, poke);
   /* 11-26 前半生自己写：手机上点进那两格，键盘弹起来以后把这一格挪进还看得见的那一截（照 visualViewport 量，键盘盖住的不算） */
   function ownKeep(t) {
