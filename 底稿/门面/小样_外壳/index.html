@@ -782,6 +782,8 @@ canvas#motes{position:absolute;left:0;top:0;width:1024px;height:1536px;pointer-e
 #top.on.quiet{opacity:0;transition:opacity .6s ease}
 #skip{position:absolute;right:0;top:-6px;pointer-events:auto;font:inherit;font-size:12px;letter-spacing:.2em;text-indent:.2em;color:var(--stone);background:rgba(20,24,40,.45);border:1px solid rgba(201,204,216,.3);padding:.45em .9em;border-radius:2px;cursor:pointer}
 #skip:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.btxt .b .bl{display:none}#world.wide .btxt .b .bl{display:inline}#world.wide .btxt .b .bs{display:none}
+#world:not(.wide) #cap{margin-inline:-18px;padding:26px 18px 16px;background:linear-gradient(180deg,rgba(6,8,18,0),rgba(6,8,18,.9) 34%)}
 #cap{min-height:4.2em;text-align:center;text-shadow:0 1px 12px rgba(4,5,12,.95),0 0 3px rgba(4,5,12,.9)}
 #line{font-size:clamp(15px,4.2vw,20px);color:var(--pale);letter-spacing:.08em;line-height:1.7;opacity:0;transition:opacity .7s ease;text-wrap:balance}
 #line.on{opacity:1}
@@ -930,10 +932,10 @@ canvas#motes{position:absolute;left:0;top:0;width:1024px;height:1536px;pointer-e
 
   /* 四纪。牌下面那一句是占位的，plain、brief 是这一纪的白话（11-29，点开这一条的时候写在底下那行字里，横屏 plain、竖屏 brief）；fx、fy 是主画上那团火的位置，牌面和收尾的画照它取景；bgc 是这一纪大幅牌背最下面那一截的底色（照图量的）；by 是竖屏的横带从这张牌背的多高处取景（徽记在图上有高有低） */
   const ERAS = [
-    { name: '月银纪', num: 'Ⅰ', years: '一万零八十一年', line: '天亮以前，人只有火。', plain: '魔兽横行的一万年。人从火堆边走到王国，再走到浮空的帝国。', brief: '魔兽横行一万年，人从火堆走到帝国。', fx: .44, fy: .96, tint: '176,204,255', bgc: '#1a2b58', by: '31%' },
-    { name: '纷争纪', num: 'Ⅱ', years: '一万一千零三十四年', line: '神和魔神倒在墙的两边，墙还站着。', plain: '神和魔神开战的一万年。人在横贯大陆的长墙上守到最后。', brief: '神和魔神开战一万年，人守在长墙上。', fx: .49, fy: .62, tint: '255,150,128', bgc: '#683237', by: '36%' },
-    { name: '山铜纪', num: 'Ⅲ', years: '九百四十七年', line: '机器睡了，剑醒了。两个王背对背走远。', plain: '大战停了的九百年。两个女孩各自长成了东边和西边的王。', brief: '大战停了九百年，两个女孩长成了王。', fx: .5, fy: .2, tint: '255,214,150', bgc: '#4b4b64', by: '43%' },
-    { name: '迷宫纪', num: 'Ⅳ', years: '一千零一年', line: '地开了。人一层一层往下走。', plain: '大地裂开一口深井。冒险者结成公会，一层一层往下探了一千年。', brief: '大地裂开深井，冒险者探了一千年。', fx: .5, fy: .9, tint: '150,176,255', bgc: '#142863', by: '45%' },
+    { name: '月银纪', num: 'Ⅰ', years: '一万零八十一年', line: '长夜将尽，英雄于火前起誓：斩兽，立国，铸名，携灯火登临高天。', short: '长夜将尽，携灯火登临高天。', plain: '魔兽横行的一万年。人从火堆边走到王国，再走到浮空的帝国。', brief: '魔兽横行一万年，人从火堆走到帝国。', fx: .44, fy: .96, tint: '176,204,255', bgc: '#1a2b58', by: '31%' },
+    { name: '纷争纪', num: 'Ⅱ', years: '一万一千零三十四年', line: '拂晓未抵，神与魔神征战万年：凡人以鲜血染红白墙，为摇篮守望黎明。', short: '拂晓未抵，为摇篮守望黎明。', plain: '神和魔神开战的一万年。人在横贯大陆的长墙上守到最后。', brief: '神和魔神开战一万年，人守在长墙上。', fx: .49, fy: .62, tint: '255,150,128', bgc: '#683237', by: '36%' },
+    { name: '山铜纪', num: 'Ⅲ', years: '九百四十七年', line: '神战止于一场灰雨，无关乎对错：两个女孩自余烬拾起犁与剑，各自成王。', short: '灰雨息祭，自余烬拾起犁与剑。', plain: '大战停了的九百年。两个女孩各自长成了东边和西边的王。', brief: '大战停了九百年，两个女孩长成了王。', fx: .5, fy: .2, tint: '255,214,150', bgc: '#4b4b64', by: '43%' },
+    { name: '迷宫纪', num: 'Ⅳ', years: '一千零一年', line: '大地裂开深井，万千旅人以旅印叩问其底：如繁星燃尽自身，只为照亮井下的长夜。', short: '满天繁星，燃尽自身照亮深井。', plain: '大地裂开一口深井。冒险者结成公会，一层一层往下探了一千年。', brief: '大地裂开深井，冒险者探了一千年。', fx: .5, fy: .9, tint: '150,176,255', bgc: '#142863', by: '45%' },
   ];
 
   /* ---------- 时间 ---------- */
@@ -1062,7 +1064,7 @@ canvas#motes{position:absolute;left:0;top:0;width:1024px;height:1536px;pointer-e
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'band'; b.setAttribute('aria-label', era.name); b.style.setProperty('--bt', era.tint);
     b.innerHTML = `<span class="bimg"><span class="bart"></span><span class="bscrim"></span>` +
-      `<span class="btxt"><span class="n">${era.num}</span><span class="t">${era.name}</span><span class="y">${era.years}</span><span class="b">${era.line}</span></span><span class="bshade"></span></span><span class="bring"></span>`;
+      `<span class="btxt"><span class="n">${era.num}</span><span class="t">${era.name}</span><span class="y">${era.years}</span><span class="b"><span class="bl">${era.line.replace('：', '：<br>')}</span><span class="bs">${era.short}</span></span></span><span class="bshade"></span></span><span class="bring"></span>`;
     bandBox.appendChild(b);
     b.addEventListener('click', () => tap(k));
     /* 宽屏上用鼠标：移上去这一条就撑开，点一下选定 */
@@ -1892,7 +1894,7 @@ canvas#motes{position:absolute;left:0;top:0;width:1024px;height:1536px;pointer-e
     stage = 'choose'; sel = -1; mode = 'bands'; skipBtn.hidden = true; phase('ok');
     topEl.classList.add('quiet');     /* 四条画带铺满了，顶上那行小字先让开 */
     bands.forEach(b => b.el.classList.add('live')); seamBox.classList.add('on'); vig.classList.add('soft');
-    say('四张是她给你看的过去。正中那一张，是你本来要去的地方。', '点一个纪元，或者翻开亮着的那一张');
+    say(WIDE ? '门扉将启，终局已近：踏上旅途吧，这一回执印的人是你。' : '门扉之启，迎长风踏上旅途。', WIDE ? '四张是过去的纪元，中间亮着的那一张是现在 · 点一张牌看它讲什么，再点一下进去' : '四张是过去，亮着的是现在 · 点一张牌');          /* 11-29 深夜用户定的五句短诗：电脑整句、手机“四字，后半句” */
   }
 
   /* 点一下：这一条撑开，别的让开。再点一下选定 */
@@ -2021,7 +2023,7 @@ canvas#motes{position:absolute;left:0;top:0;width:1024px;height:1536px;pointer-e
     if (WIDE) { if (!reduce) panAnim = pan.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05) translateX(-1%)' }], { duration: 38000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }); }      /* 宽屏：画整张放着，很慢地推近一点 */
     else if (!reduce) panAnim = pan.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${(lo * .9).toFixed(0)}px)`, offset: .58 }, { transform: `translateX(${(hi * .9).toFixed(0)}px)` }], { duration: 38000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
     lock.querySelector('.n').textContent = era.num; lock.querySelector('.t').textContent = era.name;
-    lock.querySelector('.y').textContent = era.years; lock.querySelector('.b').textContent = era.line;
+    lock.querySelector('.y').textContent = era.years; lock.querySelector('.b').textContent = WIDE ? era.line : era.short;
     phase('era');
     openEra(h.x, h.y, 1050); burst(h.x, h.y, 30, EMBER, 6);
     await wait(460); if (dead(me)) return;

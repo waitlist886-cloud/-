@@ -60,6 +60,15 @@ def main():
     rep("line: '地开了。人一层一层往下走。', fx:", "line: '地开了。人一层一层往下走。', plain: '大地裂开一口深井。冒险者结成公会，一层一层往下探了一千年。', brief: '大地裂开深井，冒险者探了一千年。', fx:")
     rep("    say('', `${ERAS[k].name} · ${hover ? '点一下' : '再点一下'}，选定这一纪`);",
         "    say(WIDE ? ERAS[k].plain : ERAS[k].brief, `${ERAS[k].name} · ${hover ? '点一下' : '再点一下'}，选定这一纪`);          /* 11-29 这一纪的白话：诗底下放不下，点开哪一条，底下那行字出哪一条的。横屏出 plain，竖屏出短的 brief（一行放得下，不往上顶到底下那条画带的字） */")
+    # 10. 11-29 深夜：牌桌的字换成用户定的五句短诗（电脑整句 line、手机“四字，后半句” short），进门那一行是此刻那一句，提示说白话；竖屏她的话垫一层底
+    rep("line: '天亮以前，人只有火。', plain:", "line: '长夜将尽，英雄于火前起誓：斩兽，立国，铸名，携灯火登临高天。', short: '长夜将尽，携灯火登临高天。', plain:")
+    rep("line: '神和魔神倒在墙的两边，墙还站着。', plain:", "line: '拂晓未抵，神与魔神征战万年：凡人以鲜血染红白墙，为摇篮守望黎明。', short: '拂晓未抵，为摇篮守望黎明。', plain:")
+    rep("line: '机器睡了，剑醒了。两个王背对背走远。', plain:", "line: '神战止于一场灰雨，无关乎对错：两个女孩自余烬拾起犁与剑，各自成王。', short: '灰雨息祭，自余烬拾起犁与剑。', plain:")
+    rep("line: '地开了。人一层一层往下走。', plain:", "line: '大地裂开深井，万千旅人以旅印叩问其底：如繁星燃尽自身，只为照亮井下的长夜。', short: '满天繁星，燃尽自身照亮深井。', plain:")
+    rep('<span class="b">${era.line}</span></span><span class="bshade">', '<span class="b"><span class="bl">${era.line.replace(\'：\', \'：<br>\')}</span><span class="bs">${era.short}</span></span></span><span class="bshade">')
+    rep("lock.querySelector('.b').textContent = era.line;", "lock.querySelector('.b').textContent = WIDE ? era.line : era.short;")
+    rep("    say('四张是她给你看的过去。正中那一张，是你本来要去的地方。', '点一个纪元，或者翻开亮着的那一张');", "    say(WIDE ? '门扉将启，终局已近：踏上旅途吧，这一回执印的人是你。' : '门扉之启，迎长风踏上旅途。', WIDE ? '四张是过去的纪元，中间亮着的那一张是现在 · 点一张牌看它讲什么，再点一下进去' : '四张是过去，亮着的是现在 · 点一张牌');          /* 11-29 深夜用户定的五句短诗：电脑整句、手机“四字，后半句” */")
+    rep('#cap{min-height:4.2em;text-align:center;', '.btxt .b .bl{display:none}#world.wide .btxt .b .bl{display:inline}#world.wide .btxt .b .bs{display:none}\n#world:not(.wide) #cap{margin-inline:-18px;padding:26px 18px 16px;background:linear-gradient(180deg,rgba(6,8,18,0),rgba(6,8,18,.9) 34%)}\n#cap{min-height:4.2em;text-align:center;')
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8', newline='\n').write(s)
     # 牌桌用的图（index_v*.html 那些旧图不拷）
     need = ['table.webp', 'hand9_open.webp', 'hand9_take.webp'] + ['%s_%d.webp' % (p, i) for p in ('era', 'back', 'bb') for i in range(4)]
