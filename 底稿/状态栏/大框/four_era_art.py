@@ -169,6 +169,42 @@ def legend_names():
     return out
 
 
+# 11-30 用户：“对照一下门面里的图鉴，确认一下每个角色的立绘指针是否正确”。图鉴里一个人挂了图（常是借别纪那一套），卡里同一纪却没有他的规则的，
+# 照图鉴补上，只管他露面的那几页的年份（图鉴 at 里的页、periods 的 y0 到 y1）。群像卡、化身（标题是一句描写）、神（gw_ 另有一段）不补
+BOOKS = {'小样_月银纪书': 'moon', '小样_纷争纪书': 'strife', '小样_山铜纪书': 'bronze', '小样_迷宫纪书': 'pre'}
+NOT_NAME = re.compile('[的那和几们]|位$|人$|队$|^墙外$|^雷鸣之前$')
+
+
+def atlas_fill(w, log, covered):
+    root = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+    n, added = 0, []
+    for b, era in BOOKS.items():
+        f = os.path.join(root, '底稿', '门面', b, 'data', 'atlas.json')
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f, encoding='utf-8'))
+        span = {p['id']: (p['y0'], p['y1']) for p in d['periods']}
+        seen = set()
+        for kind in ('people', 'foes'):
+            for p in d.get(kind) or []:
+                k = p.get('key') or ''
+                nm = re.split(r'[·（(，,]', p['n'])[0].strip()
+                if not k or k.startswith('gw') or (era, nm) in covered or (era, nm) in seen or NOT_NAME.search(nm) or not 0 < len(nm) <= 6:
+                    continue
+                if 'por_%s.webp' % k not in URL:
+                    continue
+                pages = [span[x] for x in (p.get('at') or {}) if x in span]
+                if not pages:
+                    continue
+                seen.add((era, nm))
+                for y0, y1 in pages:
+                    w('%s %s{%s}' % (scope(era, y0, y1), keysel([nm]), por_vals(k)))
+                    n += 1
+                added.append('%s·%s' % (era, nm))
+    log.append('照图鉴补 %d 人 %d 条：%s' % (len(added), n, '、'.join(added)))
+    return n
+
+
 def people_css(w, log):
     groups = {}
     roster_e = set()
@@ -177,6 +213,22 @@ def people_css(w, log):
     # 11-30 玩家：“月银纪传奇活到此刻的……这些人还在月银纪有的也没触发”。希尔妲、凯恩、珀拉这几位只画了 1001 年那一套，
     # 只在一纪有图又不是活到今天的那六位，借不到。各页「凡世至强」条里的人，样子停在名字凝住那一刻，别的纪没画就借他画了的那一套
     roster_e |= legend_names()
+    # 11-30 玩家（烤鹅）截图：艾瑟莉娅的立绘总是不出。她只画了 1001 年那一套（cast_C），各纪的立绘资料都写着“1001 那一套画过、守旧、不重画”，
+    # 可借图只认 cast_E 和凡世至强条。1001 那几批资料里的人（三个字以上的名字，免得撞上别纪同名的小人物），
+    # 哪一纪的源稿里写到了他，那一纪没画就借 1001 那一套
+    root = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+    era_dirs = {'moon': ['月银纪史诗', '诸国期', '萨尔维斯', '月银纪补卷', 'moon'], 'strife': ['纷争纪'], 'bronze': ['山铜纪'], 'pre': ['迷宫纪前传']}
+    era_text = {}
+    for era, ds in era_dirs.items():
+        era_text[era] = ''.join(open(f, encoding='utf-8').read() for d in ds for f in glob.glob(os.path.join(root, d, '**', '*.md'), recursive=True))
+    maze_old = set()
+    for f in glob.glob(os.path.join(CAST, 'cast_*.json')):
+        maze_old |= {re.split(r'[·（(]', e['name'])[0].strip() for e in json.load(open(f, encoding='utf-8')) if isinstance(e, dict) and 'en' in e}
+    # 只认各页立绘资料里写明“1001 那一套画过、守旧、不重画”的老人（cast/前传/q1..q6.md、山铜纪/s1..s3b.md 的说明），1001 年的年轻旅伴不借进早纪（别纪有同名的另一个人）
+    OLD_1001 = set('希尔妲 霍布 凯恩 珀拉 艾瑟莉娅 布洛姆加 巴尔缇娜 卡兰缇娅 索林 塞莉卡 埃兰迪尔 夜魇 索恩薇娅 蕾雅 格拉德 芙莉莲 '
+                   '赫尔曼 艾琳娜 索菲亚 瑟芙 莫里斯 莫尔图斯 格罗姆 赛壬缇娅 赛勒斐恩 瓦尔德拉克 莉西娅 黛洛'.split())
+    maze_old &= OLD_1001
+    DEEP_ONLY = set('赫尔曼 艾琳娜 索菲亚 瑟芙 莫里斯'.split())   # 深井的年月（600 到 849 年）凝名的几位，只借进前传
     for era, nm, en, start, leg in people():
         if 'por_%s.webp' % en not in URL:
             log.append('没上图床 %s' % en)
@@ -187,11 +239,15 @@ def people_css(w, log):
     for era, nm in groups:
         eras_of.setdefault(nm, set()).add(era)
     n_borrow = 0
+    borrowed = set()
     for nm, es in sorted(eras_of.items()):
-        if len(es) < 2 and nm not in roster_e:
+        old_only = len(es) < 2 and nm not in roster_e
+        if old_only and not (nm in maze_old and 'maze' in es):
             continue
         for era in ORDER[:4]:
             if era in es:
+                continue
+            if old_only and (nm not in era_text[era] or (nm in DEEP_ONLY and era != 'pre')):
                 continue
             if (era, nm) in BORROW:
                 src_era, start = BORROW[(era, nm)]
@@ -204,6 +260,7 @@ def people_css(w, log):
             plain = [v for v in vs if not v[1]] or vs
             w('%s %s{%s}' % (scope(era), keysel([nm]), por_vals(plain[0][2])))
             n_borrow += 1
+            borrowed.add((era, nm))
     log.append('跨纪借图 %d 条' % n_borrow)
     n_rule = 0
     for (era, nm), vs in sorted(groups.items(), key=lambda x: (x[0][0], len(x[0][1]), x[0][1])):
@@ -223,6 +280,7 @@ def people_css(w, log):
                 sc2 = scope(era) if i == 0 else scope(era, s, hi)
                 w('%s %s:has(.sz-npc-tags [data-v^="传奇"]){%s}' % (sc2, keysel([nm], '.sz-npc'), por_vals(legend[0][2])))
                 n_rule += 1
+    n_rule += atlas_fill(w, log, set(groups) | borrowed)
     return n_rule, len(groups)
 
 

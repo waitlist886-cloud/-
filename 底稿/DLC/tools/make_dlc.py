@@ -97,8 +97,9 @@ def description(name, spec, n, ver, base):
 # ---------------- 醒得了醒不了 ----------------
 def literals(e):
     """条目触发词里能直接写进一句话的字（正则拆到元字符为止），去掉认纪元、开局、年份的。"""
-    out = []
+    out, head = [], []   # 11-30 命星拆包：纪元门那一支拆出来的页名很多，先试话题那一支（星名、人名），不然前二十四个全是页名
     for w in e.get('triggerWords') or []:
+        tgt = out if '纪元' in w else head
         p = SL.parse(w)
         if not p:
             runs = [w]
@@ -108,9 +109,9 @@ def literals(e):
         for r in runs:
             r = r.strip()
             if len(r) >= 2 and re.search(r'[\u4e00-\u9fff]', r) and not re.search('纪元|开局|年份|底座', r):
-                out.append(r)
+                tgt.append(r)
     seen, res = set(), []
-    for r in sorted(out, key=len, reverse=True):
+    for r in sorted(head, key=len, reverse=True) + sorted(out, key=len, reverse=True):
         if r not in seen:
             seen.add(r)
             res.append(r)
@@ -123,6 +124,10 @@ BOOK_OF = {era: b for b, (_, era) in SL.BOOKS.items()}
 
 def _woke(e, s):
     return SL._hit(e.get('triggerWords'), e.get('triggerWordsType'), s) and not SL._hit(e.get('blackListWords'), e.get('blackListWordsType'), s)
+
+
+# 有意睡着的：黑潮的年月那一页的燧火之角是探井的年月那一颗的原样抄件，11-25 在 batch_edits_v12 里挡掉了（两条同时醒），醒不了是对的
+SLEEP_OK = {'燧火之角 (Special | Epic)｜黑潮的年月'}
 
 
 def simulate(lb, idx_by_pack):
@@ -171,7 +176,7 @@ def simulate(lb, idx_by_pack):
                             break
                     if ok:
                         break
-            if not ok:
+            if not ok and RS.title_of(e) not in SLEEP_OK:
                 sleep.append(i)
         res[pk] = dict(n=len(idx), sleep=sleep, nolit=nolit, swept=swept)
     return res, len(cases)

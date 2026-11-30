@@ -73,6 +73,7 @@ PACKS = collections.OrderedDict([
     ('真龙志', ('64', 'list')),
     ('宝物志', ('65', 'list')),
     ('旅行与路程', ('66', 'list')),
+    ('命星详录', ('49', 'stars')),
 ])
 # 1001 年本体目录条：底卡侧只在 1001 年醒的新条目（触发里带 1001 年以后的年份正则），照标题开头分组；另加底卡几条要靠预载的
 # (组名, 标题的正则, 组里是不是只写字)：阶衔、封地、对头团三组名目长，组名已经说了是什么，只写往预载里写的字
@@ -532,6 +533,14 @@ def pack_gods(lb, idx, era, years, notes):
     return '\n'.join(L)
 
 
+def pack_stars(lb, idx, era, years, notes):
+    # 11-30 命星拆进 DLC：一纪几百颗，不逐条列，写怎么叫醒（触发是这一纪的底座加星名或持有人的名字）
+    L = ['【调用】装了命星详录这一包、%s的局里每轮都在。这是名单，不是内容。' % era_word(era),
+         '- 有什么｜这一纪旅伴、传奇和要紧人物身上的命星和技艺 %d 条，各一条详条，写被动、主动和冷却、限制、修行关联、技艺的传承。' % len(idx),
+         '- 怎么叫｜正文或面板里写出那颗星的名字（【】里那个），或者写出持有它的人，下一轮那一条就到。没到以前照旅伴条、人物条能力那一行写的效果用，不编数值和冷却。']
+    return chr(10).join(L)
+
+
 def lib_index(lb, era, years, y1001, notes):
     """大图书馆：一厅一行，厅里每一条（一段年月一条）列一本，这一纪最早就有的那一本（年份窗最宽）。"""
     halls = collections.OrderedDict()
@@ -611,6 +620,8 @@ def build(lb):
                 body = pack_side(lb, idx, era, cfg['years'], notes)
             elif how == 'gods':
                 body = pack_gods(lb, idx, era, cfg['years'], notes)
+            elif how == 'stars':
+                body = pack_stars(lb, idx, era, cfg['years'], notes)
             else:
                 body = pack_list(lb, idx, era, cfg['years'], pack, False, notes)
             if body:
