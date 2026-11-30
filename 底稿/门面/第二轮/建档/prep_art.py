@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # 建档升级（门面第二轮，11-24）的图：原图（gen_art.py 出在 底稿/状态栏/comfy/out/门面_建档/）处理成外壳用的 webp。
 #   python 底稿/门面/第二轮/建档/prep_art.py
+#   python 底稿/门面/第二轮/建档/prep_art.py --only-lifenow   只出沉浸人生的 lifenow_*（别的图不动，往 bx_art.json 的 have 里添）
 # 写 小样_外壳/assets/bx/*.webp 和 小样_外壳/data/bx_art.json（有哪几张、手的牌在图上的位置）。
 #   牌（魂、种族、誓心、星牌）照 2:3 裁正；身份牌框同样；前半生小画照 3:2；
 #   命路纹章两张、位阶徽记一张是一格一枚的整张，照格子切开，平底抠成透明；
@@ -137,6 +138,19 @@ def hand(k):
     return info
 
 
+# 沉浸人生（11-30）一个选项一张：lifenow_<章>_<选项 id>（gen_life_now.py 出的 3:2 原图），牌面上用，横 540
+LIFENOW = sorted(f[:-4] for f in os.listdir(SRC) if f.startswith('lifenow_') and f.endswith('.png'))
+if '--only-lifenow' in sys.argv:          # 只出沉浸人生那几张，别的图不重编码，bx_art.json 只往 have 里添
+    for k in LIFENOW:
+        card(k, 540, ratio=2 / 3, q=80)
+    bp = os.path.join(SHELL, 'data', 'bx_art.json')
+    cur = json.load(open(bp, encoding='utf-8'))
+    cur['have'] = sorted(set(cur.get('have', [])) | set(have))
+    json.dump(cur, open(bp, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print('沉浸人生的图', len(have))
+    sys.exit(0)
+for k in LIFENOW:
+    card(k, 540, ratio=2 / 3, q=80)
 for k in ['soul_native', 'soul_reborn', 'soul_isekai']:
     card(k, 480)
 for k in ['race_human', 'race_highelf', 'race_dwarf', 'race_demon', 'race_halfling', 'race_beastkin', 'race_halforc', 'race_dragonborn',

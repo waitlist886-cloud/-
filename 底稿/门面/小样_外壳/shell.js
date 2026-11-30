@@ -650,13 +650,13 @@
     const kept = F['star' + kind];
     for (const id of D.ids) if (id !== kept) D.gone.push(id);
     D.n++; D.lp++; D.up++;
-    const used = new Set(), res = [];
+    const used = new Set(), res = [], tl = lifeTilt();
     for (let i = 0; i < 10; i++) {
       const left = deck.filter((t) => !used.has(t.id)); if (!left.length) break;
       const x = Math.random() * 100, tg = x < R.U ? 'Unique' : x < R.U + R.L ? 'Legend' : x < R.U + R.L + R.E ? 'Epic' : 'Rare';
       let cs = left.filter((t) => t.tier === tg || (tg === 'Rare' && t.tier === 'Normal'));
       if (!cs.length) cs = left.filter((t) => t.tier === 'Legend'); if (!cs.length) cs = left;
-      const p = cs[Math.floor(Math.random() * cs.length)]; res.push(p); used.add(p.id);
+      const p = tiltPick(cs, tl); res.push(p); used.add(p.id);
     }
     const force = (tier) => { const cs = deck.filter((t) => t.tier === tier && !used.has(t.id)); if (!cs.length || !res.length) return; let lo = 0; res.forEach((t, i) => { if ((T_RANK[t.tier] || 0) < (T_RANK[res[lo].tier] || 0)) lo = i; }); used.delete(res[lo].id); res[lo] = cs[Math.floor(Math.random() * cs.length)]; used.add(res[lo].id); };
     if (D.lp >= R.pl && !res.some((t) => T_RANK[t.tier] >= 3)) force('Legend');
@@ -1885,6 +1885,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     L.push('出身：' + (S.title || '登记') + (S.who ? '（' + S.who + '问的）' : '') + (cols.length ? '｜' + cols.join('｜') : '') + (isk && S.blank && S.blank.line ? '｜' + clean(S.blank.line) : ''));
     const sk = (F.skills || []).concat(F.skill2 ? [clean(F.skill2)] : []);
     L.push('这一段的本事：' + (sk.length ? sk.join('、') + (iskIn ? '（原来的世界带来的本事，照这一纪的叫法记的。这一纪的地方和人还没经过，往后想往这边长）' : '') : '未选择（由 AI 照这一纪的本事和我的来处定一个方向）'));
+    L.push(...lifeCarry());          // 11-30 沉浸人生：随身物、人脉、前半生留下的事，挑的牌上有才添
     L.push(...ownCredLines());          // 11-26 前半生自己写的那几章，一章一行，末了一行说明；没有自述的一行不添
     if (isk) {
       const gf = giftOf();
@@ -2489,7 +2490,43 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   function lifeOpts(k) {
     const G = lifeGroup() || {}, os = (G[k] || []).map((o, i) => [o, i]).filter(([o]) => optOn(o)), pk = F._life.picks[k];
     if (!os.length) return '<p class="b2-note">这一段的手记还没写到这一页，翻过去，开局由她补上。</p>' + (OWN_K.includes(k) ? `<div class="bx-lopts">${ownHTML(k)}</div>` : '');
-    return `<div class="bx-lopts">${os.map(([o, i]) => `<button type="button" class="bx-lopt${pk === i ? ' picked' : ''}" data-deal data-a="lpick" data-v="${k}|${i}" aria-pressed="${pk === i}"><b>${esc(o.t)}</b><span>${esc(o.d)}</span>${pk === i && lifeGain(o) ? `<small>${esc(lifeGain(o))}</small>` : ''}</button>`).join('')}${OWN_K.includes(k) ? ownHTML(k) : ''}</div>`;
+    return `<div class="bx-lopts${os.some(([o]) => o.id) ? ' rich' : ''}" data-n="${os.length}">${os.map(([o, i]) => o.id ? lifeRich(k, o, i, pk === i) : `<button type="button" class="bx-lopt${pk === i ? ' picked' : ''}" data-deal data-a="lpick" data-v="${k}|${i}" aria-pressed="${pk === i}"><b>${esc(o.t)}</b><span>${esc(o.d)}</span>${pk === i && lifeGain(o) ? `<small>${esc(lifeGain(o))}</small>` : ''}</button>`).join('')}${OWN_K.includes(k) ? ownHTML(k) : ''}</div>`;
+  }
+  /* 11-30 沉浸人生（先做迷宫纪1001年）：选项带 id 的是新样子的牌，一张一幅图（lifenow_<章>_<id>，没有就用这一章那张），
+     牌上写明收益 gain，带着（item）、认得（contact）、背着（hook）各一小行；d 照已经挑的出生地（by）和种族（race）换说法 */
+  const lifePic = (k, o) => { const n = 'life' + (BS.vis === 'now' ? 'now' : BS.book) + '_' + k + '_' + o.id; return hasArt(n) ? artUrl(n) : hasArt(LIFE_IMG[k]) ? artUrl(LIFE_IMG[k]) : ''; };
+  function lifeD(k, o) {
+    if (!o) return '';
+    const rc = o.race && F.race ? o.race[F.race] : '';
+    if (rc) return rc;
+    if (o.by && k !== 'birth') { const b = lifeOpt('birth'); if (b && b.id && o.by[b.id]) return o.by[b.id]; }
+    return o.d || '';
+  }
+  const LIFE_X = [['item', '带着'], ['contact', '认得'], ['hook', '背着']];
+  function lifeRich(k, o, i, on) {
+    const pic = lifePic(k, o), x = LIFE_X.filter(([f]) => o[f]);
+    return `<button type="button" class="bx-lopt rich${on ? ' picked' : ''}${pic ? '' : ' nopic'}" data-deal data-a="lpick" data-v="${k}|${i}" aria-pressed="${on}">${pic ? `<i class="pic" aria-hidden="true" style="background-image:url('${pic}')"></i>` : ''}<span class="tx"><b>${esc(o.t)}</b><span class="dd">${esc(lifeD(k, o))}</span>${o.gain ? `<span class="gn">${esc(o.gain)}</span>` : ''}${x.length ? `<span class="lx">${x.map(([f, n]) => `<span class="x-${f}"><em>${n}</em>${esc(o[f])}</span>`).join('')}</span>` : ''}</span></button>`;
+  }
+  // 前半生带出来的东西（11-30）：只在翻了前半生、翻到过金血那一头、挑的牌上有这几样时，凭证【六】本事那一行后头一样一行
+  function lifeCarry() {
+    if (!lifeActive() || !F._life || !F._life.left) return [];
+    const got = { item: [], contact: [], hook: [] };
+    for (const k of lifeList()) { if (isOwn(k)) continue; const o = lifeOpt(k); if (!o) continue; for (const f in got) if (o[f]) got[f].push(clean(o[f]).replace(/[｜|]/g, '，').replace(/你/g, '我')); /* 凭证是玩家的口气，别处都写“我” */ }
+    return [['item', '随身物：'], ['contact', '人脉：'], ['hook', '前半生留下的事：']].filter(([f]) => got[f].length).map(([f, n]) => n + got[f].join('｜'));
+  }
+  // 命星倾向（11-30）：五章挑下来的 tilt 字，第八步抽命星时名字、短句、说明里带这些字的星分量多一点（不改池子、不改凭证）
+  function lifeTilt() {
+    if (!lifeActive() || !F._life || !F._life.left) return [];
+    const out = [];
+    for (const k of lifeList()) { const o = isOwn(k) ? null : lifeOpt(k); for (const w of (o && o.tilt) || []) if (w && !out.includes(w)) out.push(w); }
+    return out;
+  }
+  const TILT_W = 1.5;
+  function tiltPick(cs, tl) {
+    if (!tl.length) return cs[Math.floor(Math.random() * cs.length)];
+    const w = cs.map((s) => (tl.some((c) => (s.name + s.brief + s.desc).includes(c)) ? TILT_W : 1)), sum = w.reduce((a, b) => a + b, 0);
+    let x = Math.random() * sum; for (let i = 0; i < cs.length; i++) if ((x -= w[i]) < 0) return cs[i];
+    return cs[cs.length - 1];
   }
   /* 11-26 前半生“自己写”：牌底下多一条，点开是经历、收获两格（F.lifeOwn 跟人走，换一纪、翻回去都还在）。
      选了的那一章 F._life.picks[k] = 'own'；凭证里这一章另起一行“前半生·家：（自述）经历 ……｜收获 ……”，没有自述的凭证一个字不变 */
@@ -2597,8 +2634,8 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
       const n = `前半生·${LIFE_NAME[k]}：`;
       if (isOwn(k) && ownFilled(k)) { const o = F.lifeOwn[k]; return n + `（自述）经历 ${ownLen(o.e) ? ownLine(o.e) : '未写（由 AI 照收获补一两句）'}｜收获 ${ownLen(o.g) ? ownLine(o.g) : '未写（由 AI 照经历折一样，不额外加强）'}`; }
       const o = lifeOpt(k); if (!o) return n + '留白（由她照前后几章补一段）';
-      const g = lifeGain(o); return n + clean(o.t) + '｜' + clean(o.d) + (g ? '｜收获 ' + g : '');
-    }).concat('※ 前半生这几行是玩家在门面上一章一章翻的，第〇轮照它一章一章念、一章一章补完，不另起炉灶，留白的照前后几章补。' + (anyOwn ? '标着（自述）的是玩家自己写的，收获里门面认得出的（偏哪两样、会哪样本事、从哪一级起步）已经照一张牌的分量折进属性、本事、初始实力那几行，没认出来的由 AI 照这一纪的规矩折成属性倾向和本事，不额外加强，不越过初始实力那一档，得来的东西照这一纪寻常的品阶算。' : '收获已经折进属性、本事、初始实力那几行，不再另加。'));
+      const g = lifeGain(o); return n + clean(o.t) + '｜' + clean(lifeD(k, o)) + (g ? '｜收获 ' + g : '');
+    }).concat('※ 前半生这几行是玩家在门面上一章一章翻的，第〇轮照它一章一章念、一章一章补完，不另起炉灶，留白的照前后几章补。' + (lifeCarry().length ? '随身物、人脉、前半生留下的事那几行也是这几章里来的，随身物开局就在背包里，人脉和留下的事照这一纪寻常的分量写进往后的戏。' : '') + (anyOwn ? '标着（自述）的是玩家自己写的，收获里门面认得出的（偏哪两样、会哪样本事、从哪一级起步）已经照一张牌的分量折进属性、本事、初始实力那几行，没认出来的由 AI 照这一纪的规矩折成属性倾向和本事，不额外加强，不越过初始实力那一档，得来的东西照这一纪寻常的品阶算。' : '收获已经折进属性、本事、初始实力那几行，不再另加。'));
   }
   const STAT_CN = { STR: '力量', DEX: '敏捷', MANA: '魔力', MIND: '精神', VGR: '体魄', FTH: '感应' };
   function lifeGain(o) {
@@ -2611,7 +2648,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   function lifeRender(enter) {
     const L = lifeList(), k = L[F._life.i], G = lifeGroup() || {}, body = bodyEl();
     body.className = 'bx-body life c-' + k;
-    const intro = (G.intro || {})[k] || '', img = LIFE_IMG[k];
+    const intro = (G.intro || {})[k] || '', img = (G[k] || []).some((o) => o && o.id) ? '' : LIFE_IMG[k];          // 11-30 牌上各有图的那一章不再挂这一张
     const main = lifeOpts(k), primary = lifeHas(k) ? (k === 'birth' ? '记下这户人家' : '记下这一段') : '留白，往下翻';
     const title = (G.title || {})[k] || '';
     body.innerHTML = `<header class="bx-hd life"><small>前半生 · ${esc(LIFE_LA[k])}</small><h2>${esc(LIFE_NAME[k])}${title ? '<span> · ' + esc(title) + '</span>' : ''}</h2>${intro ? `<p data-a="hdp">${esc(intro)}</p>` : ''}</header>${hasArt(img) ? `<div class="bx-vign" data-deal style="background-image:url('${artUrl(img)}')"></div>` : ''}` + main;
@@ -2851,7 +2888,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     // 命星几处的账（第二轮/建档/tools/starpile.mjs 测逻辑用）：zones 这一池各处有哪几颗，draw 抽一手（回抽到几张），keep、hold、drop、reset 同页面上那几枚钮
     star: { zones: (k) => { if (!BS) return null; const D = starZ(k); return { kept: F['star' + k] || '', hand: D.ids.slice(), hold: D.hold.slice(), gone: D.gone.slice(), deck: starDeck(k).map((t) => t.id), pool: starPool(k).map((t) => t.id), n: D.n }; },
       draw: (k) => (BS ? drawStars(k) : 0), keep: (k, id) => (BS ? starKeep(k, id) : ''), hold: (k, id) => (BS ? starHold(k, id) : ''), drop: (k, id) => (BS ? starDrop(k, id) : ''), reset: (k) => (BS ? starReset(k) : 0), at: (k, id) => (BS ? starAt(k, id) : '') },
-    way: (v) => (v === 'life' ? lifeStart() : (F._route = 'direct', go(Math.min(F._step || 1, F._max || 1)))), life: (i) => lifeGo(i), lifeList: () => (BS ? lifeList() : []), finish: (n) => lifeFinish(n), mint: () => mint(), resume: () => openResume(), deal: (on) => { BX.deal = !!on; } };
+    way: (v) => (v === 'life' ? lifeStart() : (F._route = 'direct', go(Math.min(F._step || 1, F._max || 1)))), life: (i) => lifeGo(i), lifeList: () => (BS ? lifeList() : []), finish: (n) => lifeFinish(n), tilt: () => (BS ? lifeTilt() : []), tiltPick: (cs, tl) => tiltPick(cs, tl), carry: () => (BS ? lifeCarry() : []), mint: () => mint(), resume: () => openResume(), deal: (on) => { BX.deal = !!on; } };
   function A(p) { return window.A ? window.A(p) : p; }
 })();
 

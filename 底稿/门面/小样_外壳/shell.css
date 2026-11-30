@@ -1780,3 +1780,36 @@ body:has(#note:not([hidden])) #qkBtn{top:max(122px,calc(env(safe-area-inset-top)
   .bx-wset .b2-orow .ol{flex:none}
   .bx-wset .b2-chips button{padding:6px 10px;font-size:12.5px}
 }
+
+/* 11-30 沉浸人生（先做迷宫纪1001年）：选项带图、收益写在明处，带着、认得、背着各一小行。shell.js 的 lifeRich 出的 */
+.bx-lopts.rich{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;max-width:1180px}
+.bx-lopts.rich[data-n="6"],.bx-lopts.rich[data-n="5"],.bx-lopts.rich[data-n="3"]{max-width:920px}
+.bx-lopt.rich{padding:0;gap:0;overflow:hidden}
+.bx-lopt.rich span{font-size:inherit;line-height:inherit;opacity:1}
+.bx-lopt.rich .pic{display:block;flex:none;aspect-ratio:16/9;background:center/cover no-repeat;box-shadow:inset 0 -1px 0 rgba(90,60,25,.35)}
+.bx[data-era=moon] .bx-lopt.rich .pic{filter:sepia(.25) saturate(1.05)}
+.bx[data-era=strife] .bx-lopt.rich .pic{filter:sepia(.35) hue-rotate(-18deg) saturate(.9)}
+.bx[data-era=bronze] .bx-lopt.rich .pic{filter:grayscale(.55) contrast(1.05)}
+.bx[data-era=now] .bx-lopt.rich .pic{filter:sepia(.3) saturate(1.05)}
+.bx-lopt.rich .tx{display:flex;flex-direction:column;gap:6px;padding:12px 16px 14px 18px}
+.bx-lopt.rich b{font-size:15.5px;letter-spacing:.12em}
+.bx-lopt.rich .dd{font-size:13px;line-height:1.75;opacity:.86}
+.bx-lopt.rich .gn{margin-top:2px;padding-top:7px;border-top:1px dashed rgba(90,60,25,.38);font-size:12.5px;line-height:1.6;letter-spacing:.03em;color:#6e4b12;font-weight:600}
+.bx-lopt.rich .lx{display:flex;flex-direction:column;gap:3px}
+.bx-lopt.rich .lx>span{font-size:12px;line-height:1.6;opacity:.92;padding-left:3.6em;text-indent:-3.6em}
+.bx-lopt.rich .lx em{display:inline-block;width:3em;margin-right:.6em;text-indent:0;font-style:normal;font-size:11px;line-height:17px;letter-spacing:.1em;text-align:center;border-radius:3px;color:#fff6e2;background:#6b5130;vertical-align:1px}
+.bx-lopt.rich .lx .x-contact em{background:#3d5866}
+.bx-lopt.rich .lx .x-hook em{background:#8a2a22}
+.bx[data-era=bronze] .bx-lopt.rich .gn{color:var(--gold);border-top-color:rgba(236,229,214,.3)}
+.bx-lopt.rich.picked::after{top:8px;right:8px}
+.bx-lopt.rich.picked .pic{filter:none}
+@media (max-width:860px){
+  .bx-lopts.rich{grid-template-columns:1fr;gap:10px}
+  .bx-lopt.rich{flex-direction:row;align-items:stretch}
+  .bx-lopt.rich .pic{width:30%;max-width:150px;aspect-ratio:auto;min-height:118px;box-shadow:inset -1px 0 0 rgba(90,60,25,.35)}
+  .bx-lopt.rich .tx{flex:1;min-width:0;gap:4px;padding:10px 12px 11px 13px}
+  .bx-lopt.rich b{font-size:14.5px;letter-spacing:.08em;padding-right:22px}
+  .bx-lopt.rich .dd{font-size:12.5px;line-height:1.65}
+  .bx-lopt.rich .gn{font-size:12px;padding-top:5px}
+  .bx-lopt.rich .lx>span{font-size:11.5px}
+}
