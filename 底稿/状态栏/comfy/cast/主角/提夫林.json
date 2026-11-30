@@ -27,7 +27,7 @@
   "src": "主角预设（11-10）：提夫林·列车，男，偏瘦",
   "sex": "m",
   "tier": "man",
-  "who": "A young tiefling man from the Abyss Gallery rail corridor, a contract-town family of train crews, about twenty-two, a guild adventurer just starting out: about 180 cm, tall and lean. Messy sage-green hair, a little long, falling over the brow, rust-orange eyes, a fine-boned, sly, thoughtful face; a trail of faint ember-red patterned markings along the side of the neck on the viewer's left (on the viewer's left when they face us). Two small horns swept back and slightly outward, curling at the tips like a goat's, and a long thin tail with a small pointed tip. Pale skin. A quiet, observant, wry air.",
+  "who": "A young tiefling man from the Abyss Gallery rail corridor, a contract-town family of train crews, about twenty-two, a guild adventurer just starting out: about 180 cm, tall and lean. Messy sage-green hair, a little long, falling over the brow, rust-orange eyes, a fine-boned, sly, thoughtful face; a trail of faint ember-red patterned markings along the side of the neck on the viewer's right (on the viewer's right when they face us). Two small horns swept back and slightly outward, curling at the tips like a goat's, and a long thin tail with a small pointed tip. Pale skin. A quiet, observant, wry air.",
   "build": "About 180 cm, tall and slim: long limbs, shoulders only moderately broad, a lean, wiry frame with little bulk. ",
   "palette": "sage green and charcoal, copper, ivory, one small ember-red accent",
   "casual": "His everyday kit: a slim sage-green coat with a stand collar buttoned to the throat and copper buttons, over an ivory shirt, a leather satchel of papers across the body, a narrow belt, slim trousers, ankle boots, a small bronze guild token on the satchel strap. He holds a folded ticket and a pencil. A wry, curious look.",
@@ -35,7 +35,7 @@
   "battle": "A scout-caster's starting gear: a long fitted charcoal coat with a high collar, copper piping and many small pockets, a leather harness with small glass vials and a notebook, fingerless gloves, slim trousers, tall boots. In his right hand a slim plain iron short staff tipped with a small copper cap, pointed down; a small floating ember-red glyph circle near his left hand. A tense, analytical stance.",
   "formal": "Black Radiance formal dress: a long black fitted coat with a high collar, copper piping and small copper buttons, a narrow ivory sash, white gloves, dark trousers, polished shoes. Hair brushed back. Upright, a little awkward.",
   "art": "Close on his face, a faint ember-red glow rising from the markings on his neck, one hand tucked into the coat, a faint, knowing smile.",
-  "battle_note": "The thin tail comes out through a slit in the back hem of every coat; both small horns stay bare; the ember-red markings on the neck on the viewer's left stay visible above the collar."
+  "battle_note": "The thin tail comes out through a slit in the back hem of every coat; both small horns stay bare; the ember-red markings on the neck on the viewer's right stay visible above the collar."
  },
  {
   "name": "列车提夫林·女·均匀",
@@ -197,7 +197,7 @@
    "formal"
   ],
   "palette": "dust grey and slate blue, cream, silver, brown leather",
-  "casual": "Her everyday kit, in the frontier translators' style: a soft cream blouse with a high collar buttoned to the throat under a fitted dust-grey wool vest, a long slate-blue travelling skirt with a walking slit over dark leggings, tall dusty boots, a satchel and a pen case, a bronze guild token on a ribbon at her wrist. A folded letter in one hand, a warm, careful smile. Both horns and tail as the base.",
+  "casual": "Her everyday kit, in the frontier translators' style: a soft cream blouse with a high collar buttoned to the throat under a fitted dust-grey wool vest, a long slate-blue travelling skirt with a walking slit over dark leggings, tall dusty boots, a satchel and a pen case, a bronze guild token on a ribbon at her wrist. A folded letter in one hand, a warm, careful smile. Both horns and tail as the base. This is a different outfit from her rail-corridor clothes: the vest is dust-grey wool (not black or brown leather) and the skirt is slate blue (not teal).",
   "private": "At home in the evening: a long soft grey house dress with long sleeves and a modest collar, a knitted slate-blue shawl, hair loose, soft slippers. She holds a worn dictionary and a pen. A sleepy, contented smile.",
   "formal": "Border-office formal: a long slate-blue coat-dress with a fitted coat bodice, a high collar, silver piping and small silver buttons, a narrow grey sash, white gloves, the braid pinned up, a pen case at the belt. Upright and serene, the posture of a trusted interpreter."
  },
@@ -215,7 +215,7 @@
    "formal"
   ],
   "palette": "dust grey and charcoal, silver, cream, one rust accent",
-  "casual": "Her everyday kit: a short fitted dust-grey coat with a stand collar buttoned to the throat and silver buttons, over a cream shirt, a narrow rust-coloured scarf, a belt with two small pouches, slim dark trousers tucked into soft tall dusty boots, a small bronze guild token on a cord at her neck. One hand on her hip pouch, a sly grin. Both horns and tail as the base.",
+  "casual": "Her everyday kit: a short fitted dust-grey coat with a stand collar buttoned to the throat and silver buttons, over a cream shirt, a narrow rust-coloured scarf, a belt with two small pouches, slim dark trousers tucked into soft tall dusty boots, a small bronze guild token on a cord at her neck. One hand on her hip pouch, a sly grin. Both horns and tail as the base. This is a different outfit from her rail-corridor clothes: the coat is dust-grey (not black) and the scarf is rust-orange (not red).",
   "private": "At home: an oversized soft grey knitted sweater over a long shirt, dark soft trousers, wool socks, hair a little messy. She holds a half-eaten flatbread. A lazy, cheerful look.",
   "formal": "Border-office formal: a long slim charcoal coat-dress with a high collar, silver piping and small silver buttons, a narrow grey sash, white gloves, the bob neatly combed, a pen case at the belt. Upright, trying hard to look proper."
  }

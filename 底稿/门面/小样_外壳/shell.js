@@ -798,11 +798,13 @@
   const TIER_SAY = { Unique: ['这一颗，从古至今只亮在一个人身上。', '你运气倒好。别急着高兴，它要的也多。'], Legend: ['歌里有人带过这一颗。', '留不留，看你。'], Epic: ['还算像样，撑得起一路的本事。', '再往上的，就看你肯不肯再抽。'], Rare: ['都是寻常的星。', '寻常的也能走很远，只是走得辛苦些。'] };
   /* 她每一步说的话（★，从容、有一点促狭、会催） */
   const LINES = {
-    gate: { in: ['要不要我先翻一翻你的前半生？', '翻的话多几章，后面几步我照着先替你填上，到了那一步你再改。'], idle: ['翻不翻，十一步都一样走到门口。别站在门槛上想一整夜。'] },
+    // 11-30 三条路（建档三档_方向稿.md 第四节）：常规建档是默认，快速建档一张表，沉浸人生多翻五章前半生
+    gate: { in: ['三条路，挑一条走。', '想自己一样一样定，就走常规建档。赶时间就填一张表，想慢慢来就连前半生一起翻。'], idle: ['走哪一条，最后都到同一扇门口。别站在门槛上想一整夜。'] },
+    her: ['那这一页我替你定。', '开场的时候，我一句话说明替你补了什么。'],
     // 11-26 并成一条路以后（★）：翻前半生在胎骨之后；后面几步是照前半生先填的
     lifeOn: ['那就翻。胎骨定了，我从你降生那一页念起。'], lifeOff: ['不翻也好。前半生留给往后的路。'], pre: ['这一页我照你的前半生先填上了。', '不合意就改，改了算你的。'],
     1: { in: ['生者自有去处，亡魂也有归程。', '既然到了这里，就先把来历说清楚。三张牌，挑一张给我看。'], idle: ['手停在牌上不动，牌也替你选不了。', '挑错了也不要紧，再挑一张就是。'] },
-    2: { in: ['写下你的名字。', '年龄也说清楚。别只报一个看着顺眼的数。'], idle: ['空着的地方我会替你补，名字可替你补不了。'] },
+    2: { in: ['写下你的名字。', '年龄也说清楚。别只报一个看着顺眼的数。'], idle: ['空着的地方我会替你补。名字也想交给我，就说一声。'] },
     3: { in: ['这一纪的各族都摆在这里了。', '挑一张翻过来，看你生在哪一支。'], idle: ['看了这么久，是在等哪一张自己跳起来？', '牌都摆在这里了，我可不会再多给一张。'], done: ['这副骨头，往后你得带着走很久。', '选好了就别回头嫌它。'] },
     4: { in: ['你的血醒着。', '挑一位，或者谁也不挑。凡人的血也走得很远。'], no: ['你是整个人掉进来的，血里没有这一纪的神。', '这一页，我替你翻过去。'], idle: ['神也会等，不过祂们不爱等太久。'] },
     5: { in: ['从哪一级起步，你自己说。', '往高处挑也行，只是伟业要配得上，最后那一页写清楚。'], idle: ['低一点的台阶，走起来也有走的好处。'] },
@@ -847,22 +849,24 @@
     else go(Math.min(F._step || 1, F._max || 1), true);
   }
   const absA = (p) => { try { return new URL(A(p), document.baseURI).href; } catch (e) { return A(p); } };          // 样式变量里的 url() 照样式表的目录找，先换成整的地址
+  // 11-30 身份牌上每一栏点得回那一步（名字→二，种族→三，命路→七，六维→六，三颗星→八）
+  const idGo = (n, t) => `data-a="idgo" data-v="${n}" role="button" tabindex="0" title="点一下，回那一步改${t}"`;
   const SIL = '<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M50 6c11 0 19 9 19 21s-8 22-19 22-19-10-19-22S39 6 50 6zM22 58c8-6 17-8 28-8s20 2 28 8c8 7 12 22 13 40l2 32H7l2-32c1-18 5-33 13-40z"/></svg>';
   function shellHTML() {
     const k = K_OF[BS.book] != null ? K_OF[BS.book] : 3, v = BS.vis, it = ID_TITLE[v] || ID_TITLE.maze;
     const idImg = hasArt('id_' + v) ? artUrl('id_' + v) : (hasArt('id_bronze') ? artUrl('id_bronze') : '');
     return `<div class="bx" data-era="${v}" style="--back:url('${absA('assets/back_' + k + '.webp')}');--bb:url('${absA('assets/bb_' + k + '.webp')}');--sback:url('${hasArt('star_back') ? artUrl('star_back') : absA('assets/bb_' + k + '.webp')}')">
 <div class="bx-bg" style="background-image:url('${absA('assets/era_' + k + '.webp')}')"></div><div class="bx-mat"></div><div class="bx-vig"></div>
-<header class="bx-top"><div class="bx-tt"><small>建 档</small><h1></h1><em></em><span class="bx-pg" aria-hidden="true"><b></b><i><s></s></i></span></div><button type="button" class="bx-mn" data-a="menu" aria-label="步子和别的路" aria-expanded="false"><i></i><i></i><i></i></button><div class="bx-mp"><p class="bx-mi"></p><ol class="bx-steps" aria-label="建档的步子"></ol><div class="bx-tb"><button type="button" class="bx-rt" data-a="route" hidden></button><button type="button" class="bx-out" data-a="out">${frame ? '回到书里' : '回到牌桌'}</button></div></div></header>
+<header class="bx-top"><div class="bx-tt"><small>建 档</small><h1></h1><em></em><span class="bx-pg" aria-hidden="true"><b></b><i><s></s></i></span></div><button type="button" class="bx-mn" data-a="menu" aria-label="步子和别的路" aria-expanded="false"><i></i><i></i><i></i></button><div class="bx-mp"><p class="bx-mi"></p><ol class="bx-steps" aria-label="建档的步子"></ol><div class="bx-tb"><button type="button" class="bx-rt" data-a="route" hidden></button><button type="button" class="bx-wsm" data-a="wset">世界设置</button><button type="button" class="bx-out" data-a="out">${frame ? '回到书里' : '回到牌桌'}</button></div></div></header>
 <div class="bx-say" aria-live="polite" data-a="say"><p></p><p></p></div>
 <main class="bx-stage" tabindex="-1"><div class="bx-body"></div></main><div class="bx-lay"></div>
 <section class="bx-detail" aria-live="polite" hidden><button type="button" class="bx-dx" data-a="unfocus" aria-label="收起">收起</button><div class="bx-din"></div><div class="bx-dbtn"><button type="button" class="bt" data-a="unfocus">再看看</button><button type="button" class="bt pri" data-a="next"></button></div></section>
 <div class="bx-dim" data-a="unfocus"></div>
-<nav class="bx-ctl"><button type="button" class="bt" data-a="prev">上一步</button><button type="button" class="bt pri" data-a="next"></button></nav>
+<nav class="bx-ctl"><button type="button" class="bt" data-a="prev">上一步</button><button type="button" class="bt her" data-a="toher" hidden title="这一步的东西清空，交给她照这一纪的规矩补，开场一句话说明"><span class="lg">这一步</span>交给她</button><button type="button" class="bt pri" data-a="next"></button></nav>
 <aside class="bx-aside" aria-label="这个人"><button type="button" class="bx-ax" data-a="idclose">收起</button><div class="bx-lb"><b>${esc(it[0])}</b>${esc(it[1])}</div>
 <div class="bx-id" data-era="${v}"><div class="fr"${idImg ? ` style="background-image:url('${idImg}')"` : ''}></div><div class="niche"><img alt="" referrerpolicy="no-referrer">${SIL}</div>
-<div class="rows"><div class="nm"></div><div class="ln l1"></div><div class="ln l2"></div><div class="sx"></div><div class="st sS"></div><div class="st sP"></div><div class="st sA"></div></div><div class="mark" aria-hidden="true"></div></div>
-<div class="bx-hint">选什么，这一格就写什么。</div></aside>
+<div class="rows"><div class="nm" ${idGo(2, '名字')}></div><div class="ln l1" ${idGo(3, '种族')}></div><div class="ln l2" ${idGo(7, BS.book === 'moon' ? '兵器与技艺' : '命路')}></div><div class="sx" ${idGo(6, '六维')}></div><div class="st sS" ${idGo(8, '命星')}></div><div class="st sP" ${idGo(8, '命星')}></div><div class="st sA" ${idGo(8, '命星')}></div></div><div class="mark" aria-hidden="true"></div></div>
+<div class="bx-hint">点哪一栏，就回那一步改。</div><p class="bx-first"></p><button type="button" class="bx-wsb" data-a="wset"><b>世界设置</b><small></small></button></aside>
 <button type="button" class="bx-idm" data-a="idopen" aria-label="看这个人"><span class="th"><img alt="" referrerpolicy="no-referrer">${SIL}</span><span class="tx"><b></b><i></i></span><span class="ch"><em class="sS"></em><em class="sP"></em><em class="sA"></em></span></button>
 <div class="bx-flash" aria-hidden="true"></div>
 </div>`;
@@ -940,8 +944,8 @@
     renderRail(); renderStep(enter); renderSide(); idUpdate();
     const st = $b('.bx-stage'); if (st && enter) st.scrollTop = 0;
     if (enter) {
-      const L = LINES[n];
-      speak(n === 4 && !isGoldSoul() ? L.no : n === 7 && BS.book === 'moon' ? L.moon : n === 10 && BS.free ? L.free : preOn(n) ? LINES.pre : L.in);
+      const L = LINES[n], say = n === 4 && !isGoldSoul() ? L.no : n === 7 && BS.book === 'moon' ? L.moon : n === 10 && BS.free ? L.free : preOn(n) ? LINES.pre : L.in;
+      speak(BX.herSaid && BX.herSaid !== n ? [LINES.her[0], say[0]] : say); BX.herSaid = 0;          // 11-30 上一步交给她了：先应一句
       BX.idleN = 0; poke();
     }
   }
@@ -961,9 +965,10 @@
         }
         const n = it.n, skip = n === 4 && !isGoldSoul(), cur = BS.mode === 'step' && n === BS.step;
         const cls = cur ? 'cur' : (done.includes(n) ? 'done' : (n <= (F._max || 1) ? 'seen' : ''));
-        return `<li><button type="button" class="bx-st ${cls}${skip ? ' skip' : ''}" data-a="step" data-v="${n}"${n > (F._max || 1) ? ' disabled' : ''} title="第${NUM[n]}步 ${esc(stepName(n))}：${esc(stepNote(n))}${skip ? '，身穿的人没有这一步' : ''}"${cur ? ' aria-current="step"' : ''}><i></i><span>${esc(stepName(n))}</span></button></li>`;
+        return `<li><button type="button" class="bx-st ${cls}${skip ? ' skip' : ''}${(F._ai || {})[n] ? ' her' : ''}" data-a="step" data-v="${n}"${n > (F._max || 1) ? ' disabled' : ''} title="${skip ? '' : '第' + NUM[stepIdx(n)] + '步 '}${esc(stepName(n))}：${esc(stepNote(n))}${skip ? '，身穿的人没有这一步' : ''}"${cur ? ' aria-current="step"' : ''}><i></i><span>${esc(stepName(n))}</span></button></li>`;
       }).join('');
-      rt.hidden = F.soul === 'isekai'; rt.textContent = lifeActive() ? '不翻前半生了' : '翻我的前半生';
+      rt.hidden = F.soul === 'isekai'; rt.textContent = lifeActive() ? '换回常规建档' : '换成沉浸人生';
+      rt.title = lifeActive() ? '不翻前半生，照常规建档一步一步走' : '胎骨以后再翻五章前半生，后面几步她照着先替你填上';
     }
     // 手机上顶上只留一条：纪元、年份和走到第几步（一道细进度），步子和两枚钮收进“…”
     const pg = $b('.bx-pg'), ytx = y != null ? yText(y) : '';
@@ -971,25 +976,33 @@
       let t = '', f = 0;
       const R = railItems(), at = R.findIndex((it) => (BS.mode === 'life' ? it.life === (F._life ? F._life.i : 0) : it.n === BS.step));
       if (BS.mode === 'life') { const L = lifeList(), i = F._life ? F._life.i : 0; t = `前半生 ${i + 1}/${L.length} · ${LIFE_NAME[L[i]] || ''}`; f = (at + 1) / R.length; }
-      else if (BS.mode === 'gate') t = '翻不翻前半生';
-      else { t = `${BS.step}/11 · ${stepName(BS.step)}`; f = (at + 1) / R.length; }
+      else if (BS.mode === 'gate') t = '挑一条路';
+      else { t = `${stepIdx(BS.step)}/${stepTotal()} · ${stepName(BS.step)}`; f = (at + 1) / R.length; }
       pg.querySelector('b').textContent = (ytx ? ytx + ' · ' : '') + t;
       pg.querySelector('s').style.width = Math.round(f * 100) + '%';
     }
     const mi = $b('.bx-mi'); if (mi) mi.textContent = $b('.bx-tt em').textContent;
+    herSync();
   }
   const stepName = (n) => (n === 7 && BS.book === 'moon' ? '兵器与技艺' : n === 4 ? '金血' : n === 10 && !BS.free ? '初心与旅印' : STEPS[n - 1]);          // 拿车票进来的，落在哪车票定了，第十步只剩初心和旅印
   const stepNote = (n) => (n === 10 && !BS.free ? '目标和身份' : STEP_NOTE[n - 1]);          // 11-29 步骤名的白话旁注；拿车票进来的第十步只剩初心和旅印，旁注跟着换
+  // 11-30 第几步，共几步：身穿的人没有金血那一步，共十步，金血以后的步子往前挪一个
+  const stepTotal = () => (F.soul === 'isekai' ? 10 : 11);
+  const stepIdx = (n) => (F.soul === 'isekai' && n > 4 ? n - 1 : n);
+  const stepCount = (n) => (F.soul === 'isekai' && n === 4 ? '身穿的人没有这一步' : `第${NUM[stepIdx(n)]}步，共${NUM[stepTotal()]}步`);
+  const herOk = (n) => n >= 2 && n <= 10 && !(n === 4 && !isGoldSoul());          // 「这一步交给她」：第一步魂、第十一步铸印没有，身穿的人没有金血那一页
+  const herSync = () => { const b = $b('.bx-ctl [data-a="toher"]'); if (b) b.hidden = !(BS && BS.mode === 'step' && herOk(BS.step)); };
   const railItems = () => { const out = []; for (let n = 1; n <= 11; n++) { out.push({ n }); if (n === 3 && lifeActive()) lifeList().forEach((k, j) => out.push({ life: j, k })); } return out; };
   const preOn = (n) => lifeActive() && F._life && F._life.left && !!(F._pre || {})[n];
   function renderStep(enter) {
     const r = STEP[BS.step]();
     const body = bodyEl();
     body.className = 'bx-body s' + BS.step;
-    body.innerHTML = `<header class="bx-hd"><small>第${NUM[BS.step]}步${r.small ? '　' + esc(r.small) : ''}</small><h2>${esc(r.h1 || stepName(BS.step))}<span> · ${esc(stepNote(BS.step))}</span></h2>${r.p ? `<p data-a="hdp">${r.p}</p>` : ''}${preOn(BS.step) ? `<p class="b2-pre"><button type="button" data-a="lifeat" data-v="0">照你的前半生填的</button>${esc(PRE_NOTE[BS.step] || '')}，不合意就在这一步改。</p>` : ''}</header>` + (r.body || '');
+    body.innerHTML = `<header class="bx-hd"><small>${esc(stepCount(BS.step))}${r.small ? '　' + esc(r.small) : ''}</small><h2>${esc(r.h1 || stepName(BS.step))}<span> · ${esc(stepNote(BS.step))}</span></h2>${r.p ? `<p data-a="hdp">${r.p}</p>` : ''}${(F._ai || {})[BS.step] && herOk(BS.step) ? `<p class="b2-her">这一步交给她了。到了第一轮，她照你别的几步替你补上，开场一句话说明。想自己定，照常挑就行。</p>` : ''}${preOn(BS.step) ? `<p class="b2-pre"><button type="button" data-a="lifeat" data-v="0">照你的前半生填的</button>${esc(PRE_NOTE[BS.step] || '')}，不合意就在这一步改。</p>` : ''}</header>` + (r.body || '');
     BS.primary = r.primary || '下一步';
     ctlSync();
     const bp = $b('.bx-ctl [data-a="prev"]'); if (bp) { bp.disabled = false; bp.textContent = BS.step === 1 ? '换一条路' : '上一步'; }
+    herSync();
     $b('.bx-flash') && $b('.bx-flash').classList.remove('go');
     const lay = $b('.bx-lay'); if (lay) lay.innerHTML = BS.step === 3 ? raceFocusHTML() : '';
     if (r.after) r.after(enter);
@@ -1040,10 +1053,11 @@
   /* ---------- 右边那张身份牌：边建边长 ---------- */
   function idUpdate() {
     const x = root(); if (!x || !BS) return;
-    const R = F.race ? raceOf(F.race) : null, soul = F.soul ? SOUL[F.soul].n.split(' · ')[0] : '';
-    const l1 = [soul || '魂未定', R ? raceText() : '胎骨未定'].join(' · ');
-    const l2 = [tierKey(), pathShort() || (BS.book === 'moon' ? '兵器未认' : '路还没定')].join(' · ');
-    const name = String(F.name || '').trim() || '未署名';
+    const R = F.race ? raceOf(F.race) : null, soul = F.soul ? SOUL[F.soul].n.split(' · ')[0] : '', ai = F._ai || {};
+    const l1 = [soul || '魂未定', R ? raceText() : (ai[3] ? '胎骨交给她' : '胎骨未定')].join(' · ');
+    const l2 = [tierKey(), pathShort() || (ai[7] ? '交给她' : BS.book === 'moon' ? '兵器未认' : '路还没定')].join(' · ');
+    const name = String(F.name || '').trim() || (ai[2] ? '名字交给她' : '未署名');
+    idSideSync();
     const set = (sel, t, empty) => { for (const e of $$b(sel)) { e.textContent = t; e.classList.toggle('e', !!empty); } };
     set('.bx-id .nm', name, !F.name); set('.bx-idm .tx b', name, !F.name);
     set('.bx-id .l1', l1, !F.soul && !R); set('.bx-id .l2', l2, !F.tier && !pathShort()); set('.bx-idm .tx i', l1, !F.soul && !R);
@@ -1066,6 +1080,24 @@
       box.classList.toggle('has', !!art);
     }
   }
+  /* 11-30 身份牌底下：第一轮怎么开始（照铸印那一步的门扉以前），世界设置那一枚钮上写着眼下的档位 */
+  const FIRST = { open: '进了局，第一条回复就是第一幕。', life: '进了局，第一轮她在殿里念一遍你的前半生，你回“推开门扉”才进第一幕。' };
+  const optShort = () => OPTS.map(([k, , , cs]) => { const v = optOf(k), c = cs.find((x) => x[0] === v); return k === 'guard' ? '防抢话' + (c && c[1] ? c[1] : v) : String((c && c[1]) || v).split(' · ')[0]; }).join(' · ');
+  function idSideSync() {
+    for (const e of $$b('.bx-first')) e.textContent = FIRST[entryOf()];
+    for (const e of $$b('.bx-wsb small')) e.textContent = optShort();
+  }
+  /* 世界设置（建档三档_方向稿.md 第二之二节）：哪一步都点得开，跟铸印那一步那一块改的是同一份 F.opt */
+  function openWorld() {
+    const old = $b('.bx-wset'); if (old) { old.remove(); return; }
+    const p = document.createElement('div'); p.className = 'bx-pop bx-wset'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', '世界设置');
+    p.innerHTML = `<div class="box bx-paper"><button type="button" class="x" data-a="wclose">合上</button><h3>世界设置</h3>
+<p>难度、防抢话、篇幅、节奏、调子，不挑就照默认。哪一步都能来这里改，最后一步铸印那一块是同一份。</p>
+${OPTS.map(([k, lab, , cs]) => `<div class="b2-orow"><span class="ol">${esc(lab)}</span><div class="b2-chips">${cs.map(([v, t]) => `<button type="button" data-a="opt" data-v="${k}|${esc(v)}" aria-pressed="${optOf(k) === v}">${esc(t || v)}</button>`).join('')}</div></div>`).join('')}
+<p class="b2-note">${esc(OPT_NOTE)}</p><div class="acts"><button type="button" class="bt pri" data-a="wclose">好了</button></div></div>`;
+    p.addEventListener('click', (e) => { if (e.target === p) p.remove(); });
+    root().appendChild(p);
+  }
   const pop = (el) => { if (!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
   const popId = () => pop(isM() ? $b('.bx-idm') : $b('.bx-id'));
 
@@ -1076,13 +1108,13 @@
     const isk = F.soul === 'isekai', tk = !BS.free && BS.FR && !BS.m.site;          // 拿车票进来的：车票定了纪、主线和落在哪；这一纪有自己报年份的，另给一条从头建的路
     const body = bodyEl(); body.className = 'bx-body gate';
     body.innerHTML = `<div class="bx-gate">
-<button type="button" class="bx-card bx-way life" data-deal data-a="way" data-v="life"${isk ? ' disabled' : ''}><span class="face"${hasArt('life_end') ? ` style="--img:url('${artUrl('life_end')}')"` : ''}><span class="pic"></span><b>翻我的前半生</b><small>十一步，多五章前半生</small><em>${isk ? '你是整个人掉进来的，这一纪没有你的前半生。' : '胎骨定了以后，降生、家、孩童、少年、离家，一章一张牌，或者自己写。她照你翻的替后面几步先填上，到了那一步还能改。'}</em></span></button>
-<button type="button" class="bx-card bx-way quick" data-deal data-a="way" data-v="quick"><span class="face"><span class="qk-art"><i></i><i></i><i></i><i></i><i></i></span><b>快速建档</b><small>一张表，填完就进</small><em>名字、种族、命路、命星、世界设置一屏填完，空着的她替你补。默认跳过殿里那一轮，第一条回复就是第一幕。</em></span></button>
-<button type="button" class="bx-card bx-way direct" data-deal data-a="way" data-v="direct"><span class="face"><span class="sheet-art"><i></i><i></i><i></i><i></i><i></i></span><b>一项一项定</b><small>不翻前半生，十一步</small><em>魂、胎骨、金血、起点、六维、命路、命星、誓心，一步一样，自己挑。前半生留给第〇轮她来念。</em></span></button>
+<button type="button" class="bx-card bx-way life" data-deal data-a="way" data-v="life"${isk ? ' disabled' : ''}><span class="face"${hasArt('life_end') ? ` style="--img:url('${artUrl('life_end')}')"` : ''}><span class="pic"></span><b>沉浸人生</b><small>十一步，再翻五章前半生</small><em>${isk ? '你是整个人掉进来的，这一纪没有你的前半生。' : '胎骨定了以后，降生、家、孩童、少年、离家，一章一张牌，或者自己写。她照你翻的替后面几步先填上，到了那一步还能改。'}</em></span></button>
+<button type="button" class="bx-card bx-way quick" data-deal data-a="way" data-v="quick"><span class="face"><span class="qk-art"><i></i><i></i><i></i><i></i><i></i></span><b>快速建档</b><small>一张表，填完就进</small><em>名字、种族、命路、命星和世界设置一屏填完，留空的地方她替你补全。默认跳过殿里那一轮序幕，第一条回复直接进入第一幕。</em></span></button>
+<button type="button" class="bx-card bx-way direct" data-deal data-a="way" data-v="direct"><span class="face"><span class="sheet-art"><i></i><i></i><i></i><i></i><i></i></span><b>常规建档</b><small>${isk ? '十步' : '十一步'}，一步一样自己定</small><em>魂、胎骨、金血、起点、六维、命路、命星、誓心，一步一样自己挑，不想定的就交给她。</em></span></button>
 </div>
 ${tk ? `<p class="bx-resume bx-ticket"><span class="tk">车票　${esc(BS.m.site ? '起点「' + BS.m.site + '」' : '主线「' + (BS.m.line || '') + '」的开局')}</span><button type="button" data-a="tofree">不拿车票，从头建一个人</button><span>自己报一年，落在哪也自己挑（${esc(BS.FR.label)}）</span></p>` : ''}
 <p class="bx-resume"><button type="button" data-a="resume">接续旅印</button><span>贴一段旧的存档或上一轮的回复，接着往下走</span></p>`;
-    $b('.bx-ctl [data-a="next"]').textContent = isk ? '一项一项定' : '翻我的前半生';
+    $b('.bx-ctl [data-a="next"]').textContent = '常规建档';          // 11-30 门口的主钮默认走常规建档（原来默认翻前半生）
     const bp = $b('.bx-ctl [data-a="prev"]'); bp.textContent = frame ? '回到书里' : '回到牌桌';
     speak(LINES.gate.in); BX.idleN = 0; poke();
     dealIn($$b('.bx-body [data-deal]'));
@@ -1131,7 +1163,7 @@ ${BS.FR ? `<p class="b2-switch"><button type="button" data-a="tofree">不走这�
   STEP[2] = () => {
     const sexes = ['男', '女', '无性', '自定义'], isk = F.soul === 'isekai';
     return {
-      p: `这一步写你的名字、性别、年岁和样子${BS.free ? '，再报一个开局的年份' : ''}。这一页只有名字${BS.free ? '和年份' : ''}要写，别的留空，她会替你补上，在凭证里注明。她把纸推到你面前，指尖在空白处停了一停。`,
+      p: `这一步写你的名字、性别、年岁和样子${BS.free ? '，再报一个开局的年份' : ''}。这一页只有名字${BS.free ? '和年份' : ''}要写，别的留空，她会替你补上，在凭证里注明。连名字也想交给她，就点底下那一枚。她把纸推到你面前，指尖在空白处停了一停。`,
       body: `<div class="bx-paper big" data-deal>
 <div class="b2-f"><label for="b2-name">名字<small class="r">「写下你的名字。」</small></label><input id="b2-name" type="text" maxlength="24" data-f="name" value="${esc(F.name || '')}" placeholder="她先问这个"></div>
 <div class="b2-row"><div class="b2-f"><span class="lb">性别</span><div class="b2-chips">${sexes.map((s) => `<button type="button" data-a="sex" data-v="${s}" aria-pressed="${F.sex === s}">${s}</button>`).join('')}</div><input type="text" maxlength="12" data-f="sexOther" value="${esc(F.sexOther || '')}" placeholder="照你说的写"${F.sex === '自定义' ? '' : ' hidden'}></div>
@@ -1617,7 +1649,8 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
   // 十一、铸印：身份牌挪到正中，这一纪的印自己压下去
   STEP[11] = () => {
     const y = oyear(), P = curP(), g = goldPicked();
-    const rows = [['魂', F.soul ? SOUL[F.soul].n : '未定'], ['名字', F.name || '未写'], ['胎骨', raceText() || '未定'], ['金血', isGoldSoul() ? (g ? godName(g) + '　【' + g.star + '】' : F.goldN === '*' ? '醒着，神亲不挑' : '没有') : '身穿没有'],
+    const ai = F._ai || {};
+    const rows = [['魂', F.soul ? SOUL[F.soul].n : '未定'], ['名字', F.name || (ai[2] ? '交给她起' : '未写')], ['胎骨', raceText() || (ai[3] ? '交给她定' : '未定')], ['金血', isGoldSoul() ? (g ? godName(g) + '　【' + g.star + '】' : F.goldN === '*' ? '醒着，神亲不挑' : '没有') : '身穿没有'],
       ['起点', tierKey()], [BS.book === 'moon' ? '兵器与技艺' : '命路', pathLine() || '未定'], ['命星', STAR_KINDS.map(starLine).filter(Boolean).join(' ＋ ') || '交给她'], ['誓心', F.oath && F.oath !== '-' ? F.oath : '随便'],
       [F.soul === 'isekai' ? '赐物' : '出身', F.soul === 'isekai' ? (giftOf() ? giftOf().n : '什么也不要') : (sheetOf(P).title || '')], [BS.free ? '落在哪' : '落在', BS.free ? placeLine() : placeLine() + '（车票定的）'], ['初心', F.wish || F.wishPick || '还没想好']];
     if (lifeActive() && F._life && F._life.left) rows.splice(3, 0, ['前半生', lifeList().map((k) => LIFE_NAME[k] + (isOwn(k) && ownFilled(k) ? '（自述）' : lifeOpt(k) ? '' : '（留白）')).join('、')]);
@@ -1680,11 +1713,12 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
   /* ---------- 每一步往下走以前查一下 ---------- */
   function check(n) {
     if (n === 1 && !F.soul) return '先挑一种来法。';
+    const her = !!(F._ai || {})[n] && herOk(n);          // 11-30 这一步交给她了：空着也放行，凭证里没选的格照旧写“由 AI 补”
     if (n === 2) {
-      if (!String(F.name || '').trim()) return '名字还没写。';
+      if (!her && !String(F.name || '').trim()) return '名字还没写。';
       if (BS.free) { const y = yearOf(F.year), FR = BS.FR; if (y == null || y < FR.from || y > FR.to) return `哪一年要写一个数，${BS.era} ${FR.from} 到 ${FR.to} 年之间。`; }
     }
-    if (n === 3 && !F.race && !String(F.race2 || '').trim()) return '种族挑一个，或者自己写。';
+    if (n === 3 && !her && !F.race && !String(F.race2 || '').trim()) return '种族挑一个，或者自己写。';
     if (n === 3 && F.race && isGoldSoul() && (curP().absent || []).includes(F.race)) return '这时候世上还没有这一族，生在这一纪的你选不了。';
     if (n === 6 && F.statMode !== 'later') { ensureStats(); const B = budget(), t = statTotal(); if (t !== B) return `六维要正好分满 ${B} 点，眼下是 ${t}。不想分就点“先不分，交给她”。`; }
     return '';
@@ -1692,7 +1726,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
   const markDone = (n) => { F._done = F._done || []; if (!F._done.includes(n)) F._done.push(n); };
   function next() {
     if (BX.busy) return;
-    if (BS.mode === 'gate') { F.lifeOn = F.soul !== 'isekai'; F._route = 'direct'; go(Math.min(F._step || 1, F._max || 1)); return; }
+    if (BS.mode === 'gate') { F.lifeOn = false; F._route = 'direct'; go(Math.min(F._step || 1, F._max || 1)); return; }          // 11-30 默认走常规建档
     if (BS.mode === 'life') { lifeNext(); return; }
     const err = check(BS.step);
     if (err) { flashErr(err); return; }
@@ -1704,6 +1738,38 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     if (BS.step === 3) { speak(LINES[3].done); }
     go(n);
   }
+  /* 11-30 这一步交给她（建档三档_方向稿.md 第四节）：这一步挑过的清成没选，记一个标记（F._ai），check() 对这一步放行，直接往下一步走。
+     凭证照旧：没选的格写“由 AI 补”，名字、种族空着另有兜底（credential 里 nameS、rt）。金血交给她是“醒着，神亲不挑”那一档，六维是“先不分，交给她”，
+     身穿的赐物是她从台面上那五件里替你挑一件（不收是你自己的事，不算交给她）。自己报年份的，年份照旧要写 */
+  const HER_CLEAR = {
+    2: () => { for (const k of ['name', 'sex', 'sexOther', 'age', 'height', 'look']) F[k] = ''; },
+    3: () => { for (const k of ['race', 'sub', 'kin', 'race2', 'build', 'pcMode']) F[k] = ''; F.statKey = ''; BS.lift = null; },
+    4: () => { F.goldN = '*'; F.goldKnow = 0; },
+    5: () => { F.tier = ''; F.statKey = ''; },
+    6: () => { F.statMode = 'later'; },
+    7: () => { for (const k of BS.book === 'moon' ? ['weapon', 'armor', 'style', 'marts', 'school'] : ['path', 'pathCustom', 'weapon', 'style']) F[k] = ''; },
+    8: () => { for (const k of STAR_KINDS) F['star' + k] = ''; },
+    9: () => {
+      const S = sheetOf(curP()); F.oath = ''; F.skills = []; F.skill2 = '';
+      if (F.sheet) for (const c of (S.cols || []).concat(S.blank && S.blank.label ? [S.blank.label] : [])) if (c !== '谁担保') delete F.sheet[c];
+      if (F.soul === 'isekai') { if (!F.drawG || !giftsDrawn().length) drawGifts(); const gs = giftsDrawn(); F.giftN = gs.length ? gs[Math.floor(Math.random() * gs.length)].n : ''; }
+    },
+    10: () => { for (const k of ['wishPick', 'wish', 'rank', 'grade', 'team', 'wall']) F[k] = ''; if (BS.free) { F.placeI = null; F.place = ''; } if (F.sheet) { delete F.sheet['谁担保']; if (sealInfo().kind === 'roll') delete F.sheet['姓或家']; } },
+  };
+  function toHer() {
+    if (BX.busy || BS.mode !== 'step' || !herOk(BS.step)) return;
+    const n = BS.step;
+    if (n === 2 && BS.free) { const y = yearOf(F.year), FR = BS.FR; if (y == null || y < FR.from || y > FR.to) { flashErr(`名字和样子可以交给她，哪一年还得你自己报，${BS.era} ${FR.from} 到 ${FR.to} 年之间。`); return; } }
+    BS.focus = null; root().classList.remove('sheet', 'idopen'); renderSide();
+    HER_CLEAR[n]();
+    F._ai = F._ai || {}; F._ai[n] = 1;
+    if (F._pre) delete F._pre[n];
+    BX.herSaid = n === 3 && lifeActive() ? 0 : n;          // 胎骨以后接着翻前半生的，那几章她自己有话说
+    idUpdate(); popId();
+    next();
+  }
+  const HER_PICK = /^(sex|race|sub|kin|pcm|body|gold|god|know|tier|stat|sdec|sinc|path|weapon|armor|marts|school|skeep|sct|scr|oath|skill|gift|pin|wish|grade|rank)$/;          // 这几样是在这一步自己挑了：标记拿掉
+  const herTouch = () => { if (BS && BS.mode === 'step' && F._ai && F._ai[BS.step]) { delete F._ai[BS.step]; const e = $b('.bx-hd .b2-her'); if (e) e.remove(); const s = $b(`.bx-st[data-v="${BS.step}"]`); if (s) s.classList.remove('her'); } };
   function flashErr(t) { const e = $b('.b2-flash'); if (e) e.remove(); const d = document.createElement('p'); d.className = 'b2-flash'; d.setAttribute('role', 'alert'); d.textContent = t; root().appendChild(d); setTimeout(() => d.remove(), 3600); speak([t]); }
   function prev() {
     if (BX.busy) return;
@@ -1748,7 +1814,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     L.push('');
     // 二
     const R = F.race ? raceOf(F.race) : null;
-    let rt = raceText() || '未选择';
+    let rt = raceText() || '未选择（由 AI 照这一纪寻常的人定一族，开场说明）';          // 11-30 种族交给她（或快速建档空着）的兜底
     if (R && (P.absent || []).includes(R.id)) rt += '（这时候世上还没有这一族，你是头一个）';
     if (gold) rt += '（黄金裔，凡人那一头是这一族）';
     const KB = kinPicked();
@@ -1787,7 +1853,8 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     let pc = '立绘：' + (df['立绘'] || '无');
     if (F.pcMode === 'preset' && pcFolk()) pc = '立绘：预设·' + pcFolk() + '·' + (F.sex === '女' ? '女' : '男') + '·' + (F.build || (pcBodies()[0] || ''));
     else if (F.pcMode === 'url' && F.art) pc = '立绘：' + F.art + (F.face ? '｜头像:' + F.face : '');
-    L.push('【四·姓名容貌】', '姓名：' + clean(F.name), '年龄：' + ageS, '性别：' + sex, '容貌：' + (F.look ? clean(F.look) : (df['容貌'] || '未详述')),
+    const nameS = String(F.name || '').trim() ? clean(F.name) : '未填写（由 AI 照这一纪起一个名字，开场一句话说明）';          // 11-30 名字交给她的兜底
+    L.push('【四·姓名容貌】', '姓名：' + nameS, '年龄：' + ageS, '性别：' + sex, '容貌：' + (F.look ? clean(F.look) : (df['容貌'] || '未详述')),
       '体态数据：身高 ' + (F.height ? clean(F.height) : (df['身高'] || '未记录（由AI按种族与出身补全）')) + '｜体型 ' + (F.build ? clean(F.build) : (df['体型'] || '未记录（由AI补全）')) + '　（静态资产，状态栏逐轮照抄，正文不主动报数）',
       pc, '自定义设定：' + (F.extra ? clean(F.extra) : (df['自定义设定'] || '（无）')),
       '初始实力：' + tk + '（' + tg + '位阶 · ' + tk.split('·')[1] + '能级｜' + tt[1] + '）｜' + (iskIn ? '原来的世界带来的底子，落地时原样带着，' + (BS.book === 'maze' && panelOn() ? '面板还没照过' : era + '还没有人见过')
@@ -1865,23 +1932,23 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
   // 栏名换那一张上的叫法、底下小字配白话；票面图 assets/qk/head_<纪>.webp（此刻用 ticket_now.webp），地标 quick.json 里的 land；印照 SEAL_NAME 那一套。
   // rows 是票根上那几行的名目（乘车人、纪年、下车站、族、命路、本事、须知、进门）；doc 是票面签字栏上头那一行小字。
   const QK_LAB = {
-    _: { hd: ['建 档 · 快 速', '一张表填完就进'], tpl: ['从一个现成的人开始', '点一张，表就填好了，还能改'], where: ['从哪里开始', ''], who: ['你是谁', ''], skill: ['本事', ''], go: ['上路', ''], btn: '带着这张牌进门', prev: ['凭证预览', '带进门的就是这一段'] },
-    now: { hd: ['乘 车 凭 证', '一张票填完就进站'], tpl: ['常用的票', '点一张，票面就填好了，还能改'], where: ['出发站', '从哪里开始'], who: ['乘车人', '你是谁'], skill: ['随身行李', '本事和命星'], go: ['乘车须知', '为什么上路、世界设置、怎么进站'], btn: '检票进站', prev: ['票 根', '沿虚线撕下的这一截'],
-      rows: ['乘车人', '纪年', '下车站', '族', '命路', '随身', '须知', '进站'], stamp: ['已检', '迷宫纪 1001'], land: '下车站的风景', face: 'ticket_now' },
-    maze: { hd: ['挂 号 表', '一张表填完就去按印'], tpl: ['常用的挂号表', '点一张，表就填好了，还能改'], where: ['开局', '从哪里开始'], who: ['挂号人', '你是谁'], skill: ['本事登记', '本事和命星'], go: ['入会须知', '为什么上路、世界设置、怎么进门'], btn: '按印进门', prev: ['存 根', '公会留底的这一截'],
-      rows: ['挂号人', '纪年', '开局', '族', '命路', '本事', '须知', '进门'], stamp: ['公会', '蜡印'], land: '井口这些年的样子', doc: '冒险者公会 · 挂号表' },
-    bronze: { hd: ['兵 册', '一页拓片填完就进'], tpl: ['常用的兵册', '点一张，这一页就填好了，还能改'], where: ['入册', '从哪里开始'], who: ['名下', '你是谁'], skill: ['手上的本事', '本事和命星'], go: ['册后的话', '为什么上路、世界设置、怎么进门'], btn: '凿印进门', prev: ['碑 角', '拓下来的这一角'],
-      rows: ['名下', '纪年', '入册', '族', '命路', '本事', '册后', '进门'], stamp: ['凿印', '山铜纪'], land: '碑立着的地方', doc: '段城兵册 · 佣兵碑拓' },
-    strife: { hd: ['军 册', '一页军册填完就上墙'], tpl: ['常用的军册', '点一张，这一页就填好了，还能改'], where: ['上墙', '从哪里开始'], who: ['名字栏', '你是谁'], skill: ['兵器与本事', '本事和命星'], go: ['军令', '为什么上路、世界设置、怎么进门'], btn: '按红印进门', prev: ['存 根', '军册撕下的这一角'],
-      rows: ['名字', '纪年', '上墙', '族', '命路', '本事', '军令', '进门'], stamp: ['红印', '纷争纪'], land: '那一道墙', doc: '长垒军册' },
-    moon: { hd: ['火 边 木 牌', '刻完名字就走'], tpl: ['常用的木牌', '点一张，木牌就刻好了，还能改'], where: ['哪一堆火', '从哪里开始'], who: ['刻名', '你是谁'], skill: ['手里的兵器', '本事和命星'], go: ['火边的话', '为什么上路、世界设置、怎么进门'], btn: '烙下炭痕进门', prev: ['木 牌 背 面', '带在身上的这一面'],
-      rows: ['名字', '纪年', '哪一堆火', '族', '兵器', '本事', '火边的话', '进门'], stamp: ['炭痕', '月银纪'], land: '火光照不到的远处', doc: '火边木牌' },
+    _: { hd: ['快 速 建 档', '一张表填完就进'], tpl: ['挑一个现成角色', '点一张，表就填好了，还能改'], where: ['从哪里开始', ''], who: ['你是谁', ''], skill: ['职业与命星', ''], go: ['上路', ''], btn: '生成凭证，开始冒险', prev: ['凭证预览', '发进聊天开局的就是这一段'] },
+    now: { hd: ['乘 车 凭 证', '一张票填完就进站'], tpl: ['常见旅客', '点一张，票面就填好了，还能改'], where: ['到达站', '从哪里开始'], who: ['乘车人', '你是谁'], skill: ['随身行李', '职业路线、实力与命星'], go: ['乘车须知', '为什么出发、世界设置、怎么开场'], btn: '检票进站', prev: ['票 根', '沿虚线撕下的这一截'],
+      rows: ['乘车人', '纪年', '下车站', '族', '命路', '随身', '须知', '进站'], stamp: ['已检', '迷宫纪 1001'], land: '到站的风景', face: 'ticket_now' },
+    maze: { hd: ['挂 号 表', '一张表填完就去按印'], tpl: ['挂号样表', '点一张，表就填好了，还能改'], where: ['去向', '从哪里开始'], who: ['挂号人', '你是谁'], skill: ['本事登记', '职业路线、实力与命星'], go: ['入会须知', '为什么出发、世界设置、怎么开场'], btn: '按印出发', prev: ['存 根', '公会留底的这一截'],
+      rows: ['挂号人', '纪年', '去向', '族', '命路', '本事', '须知', '启程'], stamp: ['公会', '蜡印'], land: '井口这些年的样子', doc: '冒险者公会 · 挂号表' },
+    bronze: { hd: ['兵 册', '填好兵册，凿印出发'], tpl: ['入册样例', '点一张，这一页就填好了，还能改'], where: ['入册', '从哪里开始'], who: ['入册人', '你是谁'], skill: ['手上的本事', '职业路线、实力与命星'], go: ['入册附记', '为什么出发、世界设置、怎么开场'], btn: '凿印出发', prev: ['碑 角', '拓下来的这一角'],
+      rows: ['入册人', '纪年', '入册', '族', '命路', '本事', '附记', '启程'], stamp: ['凿印', '山铜纪'], land: '碑立着的地方', doc: '段城兵册 · 佣兵碑拓' },
+    strife: { hd: ['军 册', '填好军册，按印开拔'], tpl: ['军册样例', '点一张，这一页就填好了，还能改'], where: ['防区', '从哪里开始'], who: ['姓名', '你是谁'], skill: ['兵器与本事', '职业路线、实力与命星'], go: ['入伍须知', '为什么出发、世界设置、怎么开场'], btn: '按红印开拔', prev: ['存 根', '军册撕下的这一角'],
+      rows: ['名字', '纪年', '防区', '族', '命路', '本事', '须知', '启程'], stamp: ['红印', '纷争纪'], land: '那一道墙', doc: '长垒军册' },
+    moon: { hd: ['火 边 木 牌', '刻完名字就走'], tpl: ['火边常见的人', '点一张，木牌就刻好了，还能改'], where: ['哪一堆火', '从哪里开始'], who: ['刻名', '你是谁'], skill: ['手里的兵器', '兵器、实力与命星'], go: ['约定', '为什么出发、世界设置、怎么开场'], btn: '烙下炭痕出发', prev: ['木 牌 背 面', '带在身上的这一面'],
+      rows: ['名字', '纪年', '哪一堆火', '族', '兵器', '本事', '火边的话', '启程'], stamp: ['炭痕', '月银纪'], land: '火光照不到的远处', doc: '火边木牌' },
   };
   // 此刻那一张票印的车次（★）：照下车的地方挑。黑耀那边是渊月列车，东陆是星纱列车（卡里两条都有），空港、海港、河镇换成空艇、客船、河船
   const QK_TRAIN = [[/烬灭之都/, '渊月列车'], [/风铃空港/, '风铃空港 · 空艇'], [/银帆海港/, '银帆海港 · 客船'], [/河灯镇/, '河灯镇 · 河船']];
   const qkSkin = () => (!BS ? '' : BS.vis === 'now' ? 'now' : QK_LAB[BS.book] ? BS.book : '');
   const qkH2 = (l, extra) => `<h2>${esc(l[0])}${l[1] || extra ? `<small>${esc(l[1] || extra)}</small>` : ''}</h2>`;
-  const qkWhere = () => (BS.m.site || (BS.free ? (F.place ? clean(F.place) : '自己报的那一年') : String(BS.m.line || '').split('·').pop()));
+  const qkWhere = () => (BS.m.site || (BS.free ? (F.place ? clean(F.place) : '地点待定') : String(BS.m.line || '').split('·').pop()));
   const qkLand = () => {
     if (BS.vis === 'now') { const s = ((QK.books.now || {}).sites || []).find((x) => x.n === BS.m.site); return s && s.land ? s : null; }
     const b = QK.books[BS.book]; return b && b.land ? b : null;
@@ -1943,21 +2010,21 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     const bk = qkBook(BS.m), cur = BS.free ? 'free' : qkStartOf(BS.m);
     if (bk === 'now') return ((QK.books.now || {}).sites || []).map((s) => qkOpt(s.n, s.n + (s.t ? '　' + s.t : ''), s.n === cur)).join('');
     const B = QK.books[bk] || { eras: [] };
-    let h = B.free ? qkOpt('free', '自己报一个年份（' + B.free.label + '）', cur === 'free') : '';
+    let h = B.free ? qkOpt('free', '自选年份，不走固定主线（' + B.free.label + '）', cur === 'free') : '';
     for (const e of B.eras) h += `<optgroup label="${esc(e.title)}">${e.lines.map((l) => qkOpt(l.line, (l.year ? l.year + '年 · ' : '') + l.line.split('·').pop(), l.line === cur)).join('')}</optgroup>`;
     return h;
   }
   function qkStarHTML(k) {
     const pool = starPool(k), s = starOf(k), name = s && !s.custom ? s.name : '';
     return `<div class="bq-star" data-k="${k}"><div class="bq-sl"><b>${KIND_NAME[k]}</b><small>${KIND_CN[k]}</small></div>
-<div class="bq-sin"><input type="text" list="bq-dl-${k}" data-q="star" data-k="${k}" value="${esc(name)}" placeholder="搜星名，空着由她补" autocomplete="off"><datalist id="bq-dl-${k}">${pool.map((t) => `<option value="${esc(t.name)}">${esc(t.tier)}</option>`).join('')}</datalist>
+<div class="bq-sin"><input type="text" list="bq-dl-${k}" data-q="star" data-k="${k}" value="${esc(name)}" placeholder="搜命星名，留空自动补全" autocomplete="off"><datalist id="bq-dl-${k}">${pool.map((t) => `<option value="${esc(t.name)}">${esc(t.tier)}</option>`).join('')}</datalist>
 <button type="button" class="bq-mini" data-q="rand" data-k="${k}">随机抽一颗</button>${s ? `<button type="button" class="bq-mini" data-q="unstar" data-k="${k}">清空</button>` : ''}</div>
-<p class="bq-sd">${s && !s.custom ? `<em class="t-${esc(s.tier)}">${esc(s.tier)}</em>${esc(clean(s.brief || s.desc || '').replace(/^(Passive|Special|Art|Active)。/, ''))}` : `<span>这一纪能抽到的 ${pool.length} 颗里挑，空着由她照这一纪的规矩补一颗。</span>`}</p></div>`;
+<p class="bq-sd">${s && !s.custom ? `<em class="t-${esc(s.tier)}">${esc(s.tier)}</em>${esc(clean(s.brief || s.desc || '').replace(/^(Passive|Special|Art|Active)。/, ''))}` : `<span>可从当前时代的 ${pool.length} 颗命星中挑选，留空则按时代规则自动补一颗。</span>`}</p></div>`;
   }
   function qkHTML() {
     const k = K_OF[BS.book] != null ? K_OF[BS.book] : 3, v = BS.vis, bk = qkBook(BS.m), P = curP(), y = oyear(), E = BS.E, isk = F.soul === 'isekai';
     const T = (QK.templates || []).filter((t) => t.at === bk);
-    const races = (P.races || []).map((id) => qkOpt(id, raceOf(id).name + ((P.absent || []).includes(id) ? '（这时候世上还没有，你是头一个）' : ''), F.race === id)).join('');
+    const races = (P.races || []).map((id) => qkOpt(id, raceOf(id).name + ((P.absent || []).includes(id) ? '（这一年世上还没有，你是第一个）' : ''), F.race === id)).join('');
     const R = F.race ? raceOf(F.race) : null, subs = R ? subsNow(R) : [];
     const paths = BS.book === 'moon'
       ? (E.weapons || []).filter((w) => visible(w, y)).map((w) => qkOpt(w.n, w.n + (w.k ? '（' + w.k + '）' : ''), F.weapon === w.n)).join('')
@@ -1968,45 +2035,45 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     return `<div class="bx bq${sk ? ' sk' : ''}" data-era="${v}" data-skin="${sk}" style="--bb:url('${absA('assets/bb_' + k + '.webp')}')">
 <div class="bx-bg" style="background-image:url('${absA('assets/era_' + k + '.webp')}')"></div><div class="bx-mat"></div><div class="bx-vig"></div>
 <div class="bq-scroll"><div class="bq-in">
-${sk ? qkFaceHTML() : ''}<header class="bq-hd"><small>${esc(L.hd[0])}</small><h1>${esc(L.hd[1])}</h1><p>只有名字一定要写，别的空着，她照这一纪的规矩替你补上，凭证里会写明哪几样是她补的。想一步一步慢慢捏人，点底下的“改走十一步”。</p></header>
+${sk ? qkFaceHTML() : ''}<header class="bq-hd"><small>${esc(L.hd[0])}</small><h1>${esc(L.hd[1])}</h1><p>只有名字必填，其余留空都会按当前时代的设定自动补全，并在开局凭证里标明。想一步步细致捏人，点底部的“改走详细建档”。</p></header>
 ${T.length ? `<section class="bq-tpl">${qkH2(L.tpl)}<div class="bq-tps">${T.map((t, i) => `<button type="button" class="bq-tp" data-q="tpl" data-i="${(QK.templates || []).indexOf(t)}"><b>${esc(t.n)}</b><span>${esc(t.d)}</span></button>`).join('')}</div></section>` : ''}
 <div class="bq-grid">${sk ? QK_ORN : ''}<div class="bq-form">${sk ? qkVigHTML() : ''}
 <section class="bq-sec">${qkH2(L.where)}
 <div class="bq-row"><label class="bq-f"><span>时代</span><select data-q="book">${QK_BOOKS.map((b) => qkOpt(b, b === 'now' ? '迷宫纪 · 此刻（1001年）' : (QK.books[b] || {}).name || ERA[b], b === bk)).join('')}</select></label>
-<label class="bq-f w2"><span>${bk === 'now' ? '落在哪' : '从哪一条主线开局'}</span><select data-q="start">${qkStartHTML()}</select></label></div>
+<label class="bq-f w2"><span>${bk === 'now' ? '开局地点' : '从哪一条主线开局'}</span><select data-q="start">${qkStartHTML()}</select></label></div>
 ${BS.free ? `<div class="bq-row"><label class="bq-f"><span>哪一年<small>${esc(BS.FR.from)} 到 ${esc(BS.FR.to)}</small></span><input type="text" inputmode="numeric" maxlength="6" data-f="year" value="${esc(F.year || '')}" placeholder="比如 ${esc(Math.round((+BS.FR.from + +BS.FR.to) / 2))}"></label>
-<label class="bq-f w2"><span>落在哪<small>空着由她挑一处寻常的地方</small></span><input type="text" maxlength="40" data-f="place" value="${esc(F.place || '')}" placeholder="一座城、一段墙、一条路"></label></div>
-<p class="bq-note">${esc(clean(BS.FR.note || ''))}</p>` : `<p class="bq-note">${esc(BS.m.site ? (BS.m.ti || '') : (BS.m.title ? BS.m.title + '，' : '') + (y != null ? yText(y) : '') + '开局，这一条主线照正史往下走，你在场可以插手。')}</p>`}
+<label class="bq-f w2"><span>开局地点<small>留空则随机选一处常见地点</small></span><input type="text" maxlength="40" data-f="place" value="${esc(F.place || '')}" placeholder="一座城、一段墙、一条路"></label></div>
+<p class="bq-note">${esc(clean(BS.FR.note || ''))}</p>` : `<p class="bq-note">${esc(BS.m.site ? (BS.m.ti || '') : (BS.m.title ? BS.m.title + '，' : '') + (y != null ? yText(y) : '') + '开局。这条主线会按原本的历史推进，你可以随时介入、改变走向。')}</p>`}
 </section>
 <section class="bq-sec">${qkH2(L.who)}
-<div class="bq-row"><label class="bq-f w2"><span>名字<b class="bq-must">要写</b></span><input type="text" maxlength="24" data-f="name" value="${esc(F.name || '')}" placeholder="这一纪的人怎么叫你"></label>
-<label class="bq-f"><span>性别</span><select data-q="sex">${qkOpt('', '空着由她定', !F.sex)}${QK_SEX.map((s) => qkOpt(s, s, F.sex === s)).join('')}</select><input type="text" maxlength="12" data-f="sexOther" value="${esc(F.sexOther || '')}" placeholder="照你说的写"${F.sex === '自定义' ? '' : ' hidden'}></label>
-<label class="bq-f"><span>年龄<small>十八岁起</small></span><input type="text" maxlength="12" data-f="age" value="${esc(F.age || '')}" placeholder="空着由她定"></label></div>
+<div class="bq-row"><label class="bq-f w2"><span>名字<b class="bq-must">必填</b></span><input type="text" maxlength="24" data-f="name" value="${esc(F.name || '')}" placeholder="这一纪的人怎么叫你"></label>
+<label class="bq-f"><span>性别</span><select data-q="sex">${qkOpt('', '留空自动决定', !F.sex)}${QK_SEX.map((s) => qkOpt(s, s, F.sex === s)).join('')}</select><input type="text" maxlength="12" data-f="sexOther" value="${esc(F.sexOther || '')}" placeholder="填写自定义性别"${F.sex === '自定义' ? '' : ' hidden'}></label>
+<label class="bq-f"><span>年龄<small>十八岁起</small></span><input type="text" maxlength="12" data-f="age" value="${esc(F.age || '')}" placeholder="留空自动决定"></label></div>
 <div class="bq-row"><label class="bq-f"><span>怎么来到这个世界</span><select data-q="soul">${['native', 'reborn', 'isekai'].map((s) => qkOpt(s, SOUL[s].n + '　' + SOUL[s].tag, (F.soul || 'native') === s)).join('')}</select></label>
-<label class="bq-f w2"${F.soul === 'isekai' || F.soul === 'reborn' ? '' : ' hidden'}><span>${isk ? '原来的世界' : '前一世'}<small>空着由她定</small></span><input type="text" maxlength="120" data-f="world" value="${esc(F.world || '')}" placeholder="${isk ? '原来在哪里、做什么' : '上一辈子是个什么样的人'}"></label></div>
-<div class="bq-row"><label class="bq-f"><span>种族</span><select data-q="race">${qkOpt('', '空着由她定', !F.race)}${races}</select></label>
-${subs.length ? `<label class="bq-f"><span>哪一支</span><select data-q="sub">${qkOpt('', '空着由她定', !F.sub)}${subs.map((x) => qkOpt(x.name, x.name, F.sub === x.name)).join('')}</select></label>` : ''}
-<label class="bq-f${subs.length ? '' : ' w2'}"><span>${F.race === 'custom' ? '自己写的种族' : '再说细一点'}<small>混血、哪一家，可不填</small></span><input type="text" maxlength="60" data-f="race2" value="${esc(F.race2 || '')}" placeholder="${F.race === 'custom' ? '写你是哪一族' : '可不填'}"></label></div>
-<label class="bq-f"><span>样子<small>头发、眼睛、个子，身上一样认得出的东西</small></span><input type="text" maxlength="300" data-f="look" value="${esc(F.look || '')}" placeholder="空着由她定"></label>
+<label class="bq-f w2"${F.soul === 'isekai' || F.soul === 'reborn' ? '' : ' hidden'}><span>${isk ? '原来的世界' : '前一世'}<small>留空自动决定</small></span><input type="text" maxlength="120" data-f="world" value="${esc(F.world || '')}" placeholder="${isk ? '原来在哪里、做什么' : '上一辈子是个什么样的人'}"></label></div>
+<div class="bq-row"><label class="bq-f"><span>种族</span><select data-q="race">${qkOpt('', '留空自动决定', !F.race)}${races}</select></label>
+${subs.length ? `<label class="bq-f"><span>哪一支</span><select data-q="sub">${qkOpt('', '留空自动决定', !F.sub)}${subs.map((x) => qkOpt(x.name, x.name, F.sub === x.name)).join('')}</select></label>` : ''}
+<label class="bq-f${subs.length ? '' : ' w2'}"><span>${F.race === 'custom' ? '自己写的种族' : '补充出身血统'}<small>混血、氏族或家系，可不填</small></span><input type="text" maxlength="60" data-f="race2" value="${esc(F.race2 || '')}" placeholder="${F.race === 'custom' ? '写你是哪一族' : '可不填'}"></label></div>
+<label class="bq-f"><span>样子<small>发色、瞳色、身高或显眼的特征</small></span><input type="text" maxlength="300" data-f="look" value="${esc(F.look || '')}" placeholder="留空自动决定"></label>
 <div class="bq-row"><label class="bq-f"><span>性格<small>几个词就够</small></span><input type="text" maxlength="60" data-q="qc" value="${esc(qc)}" placeholder="比如 嘴硬，心软，饭量大"></label>
-<label class="bq-f"><span>誓心<small>待人行事的样子</small></span><select data-q="oath">${qkOpt('', '空着由她照你的来处推一个', !F.oath || F.oath === '-')}${OATH.map((o) => qkOpt(o[0], o[0], F.oath === o[0])).join('')}</select></label></div>
-<label class="bq-f"><span>背景<small>家里、过去、为什么在这里，可不填</small></span><textarea rows="3" maxlength="400" data-q="qb" placeholder="空着由她照这一纪寻常的出身补">${esc(qb)}</textarea></label>
+<label class="bq-f"><span>誓心<small>行事立场与善恶阵营</small></span><select data-q="oath">${qkOpt('', '留空则按出身与性格自动推算', !F.oath || F.oath === '-')}${OATH.map((o) => qkOpt(o[0], o[0], F.oath === o[0])).join('')}</select></label></div>
+<label class="bq-f"><span>背景<small>家里、过去、为什么在这里，可不填</small></span><textarea rows="3" maxlength="400" data-q="qb" placeholder="留空则按当前时代的常见出身自动补全">${esc(qb)}</textarea></label>
 </section>
 <section class="bq-sec">${qkH2(L.skill)}
-<div class="bq-row"><label class="bq-f w2"><span>${BS.book === 'moon' ? '手里的兵器' : '命路'}<small>${BS.book === 'moon' ? '这一纪没有命路，认人看兵器' : '职业路线'}</small></span><select data-q="path">${qkOpt('', '空着由她照你的来处定一个方向', BS.book === 'moon' ? !F.weapon : !F.path)}${paths}</select></label>
+<div class="bq-row"><label class="bq-f w2"><span>${BS.book === 'moon' ? '手里的兵器' : '命路'}<small>${BS.book === 'moon' ? '这一纪没有命路，认人看兵器' : '职业路线'}</small></span><select data-q="path">${qkOpt('', '留空则按出身自动选定方向', BS.book === 'moon' ? !F.weapon : !F.path)}${paths}</select></label>
 <label class="bq-f"><span>起步的实力</span><select data-q="tier">${tiers}</select></label></div>
 ${STAR_KINDS.map(qkStarHTML).join('')}
 </section>
 <section class="bq-sec">${qkH2(L.go)}
 <label class="bq-f"><span>冒险初心<small>为什么上路，可不选</small></span><select data-q="wish">${qkOpt('', '还没想好，先走着看', !F.wishPick)}${wishes}</select></label>
-<div class="bq-opts"><span class="bq-ol">世界设置<small>不挑就照默认，进了局也能改</small></span>${OPTS.map(([key, lab, , cs]) => `<label class="bq-f bq-o"><span>${esc(lab)}</span><select data-q="opt" data-k="${key}">${cs.map((c) => qkOpt(c[0], c[1] || c[0], optOf(key) === c[0])).join('')}</select></label>`).join('')}<p class="bq-note">${esc(OPT_NOTE)}</p></div>
-<label class="bq-chk"><input type="checkbox" data-q="entry"${entryOf() === 'life' ? ' checked' : ''}><span>先在殿里听她念一遍前半生，再推门<small>不勾就跳过那一轮，第一条回复直接是第一幕。跳过的话少一段前半生和旅印代码块，进了局随时说“给我一份旅印”就补。</small></span></label>
+<div class="bq-opts"><span class="bq-ol">世界设置<small>保持默认即可，进局后随时能改</small></span>${OPTS.map(([key, lab, , cs]) => `<label class="bq-f bq-o"><span>${esc(lab)}</span><select data-q="opt" data-k="${key}">${cs.map((c) => qkOpt(c[0], c[1] || c[0], optOf(key) === c[0])).join('')}</select></label>`).join('')}<p class="bq-note">${esc(OPT_NOTE)}</p></div>
+<label class="bq-chk"><input type="checkbox" data-q="entry"${entryOf() === 'life' ? ' checked' : ''}><span>先走一轮神殿序幕，听若娜瓦念完你的前半生再出发<small>不勾选就直接进入正篇第一幕。跳过序幕不会开局生成旅印档案，进局后随时输入“给我一份旅印”即可补领。</small></span></label>
 </section>
 </div>
 <aside class="bq-prev">${sk ? `<div class="bq-stub"><div class="st-hd">${esc(L.prev[0])}<small>${esc(L.prev[1])}</small></div><dl class="st-dl"></dl><div class="st-stamp" aria-hidden="true"><b>${esc(L.stamp[0])}</b><i>${esc(L.stamp[1])}</i></div></div><details class="st-full"><summary>凭证全文</summary><pre class="bq-pre"></pre></details>` : `${qkH2(L.prev)}<pre class="bq-pre"></pre>`}</aside></div>
 <p class="bq-err" aria-live="polite"></p>
 </div></div>
-<nav class="bq-ctl"><button type="button" class="bt" data-q="out">${frame ? '回到书里' : '回到牌桌'}</button><button type="button" class="bt" data-q="full">改走十一步</button><button type="button" class="bt pri" data-q="go">${esc(L.btn)}</button></nav>
+<nav class="bq-ctl"><button type="button" class="bt" data-q="out">${frame ? '回到书里' : '回到牌桌'}</button><button type="button" class="bt" data-q="full">改走详细建档</button><button type="button" class="bt pri" data-q="go">${esc(L.btn)}</button></nav>
 </div>`;
   }
   // 性格、背景两格写进“自定义设定”那一栏（F.extra），回来改的时候再拆开
@@ -2020,10 +2087,10 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     try { pre.textContent = credential(); } catch (e) { pre.textContent = '（预览出不来：' + e.message + '）'; }
     const dl = $b('.st-dl');
     if (dl) {
-      const st = (k) => { const s = starOf(k); return s ? (s.custom ? '自定义' : s.name) : '由她补'; }, y = oyear();
+      const st = (k) => { const s = starOf(k); return s ? (s.custom ? '自定义' : s.name) : '自动补全'; }, y = oyear();
       const R = (QK_LAB[qkSkin()] || {}).rows || ['名字', '纪年', '起点', '族', '命路', '命星', '设置', '进门'];
-      const vals = [F.name ? clean(F.name) : '未填', BS.era + (y != null ? yText(y) : ''), qkWhere(), raceText() || '由她定', (BS.book === 'moon' ? F.weapon : F.path) || '由她定',
-        STAR_KINDS.map(st).join('　'), OPTS.map(([k]) => optOf(k)).join('·'), entryOf() === 'life' ? '先在殿里听前半生' : '直接开场'];
+      const vals = [F.name ? clean(F.name) : '未填', BS.era + (y != null ? yText(y) : ''), qkWhere(), raceText() || '自动决定', (BS.book === 'moon' ? F.weapon : F.path) || '自动决定',
+        STAR_KINDS.map(st).join('　'), OPTS.map(([k]) => optOf(k)).join('·'), entryOf() === 'life' ? '先走神殿序幕' : '直接开场'];
       dl.innerHTML = R.map((a, i) => `<dt>${esc(a)}</dt><dd>${esc(vals[i])}</dd>`).join('');
       const w = $b('.tk-who'); if (w) w.textContent = F.name ? clean(F.name) : R[0] + '未填';
     }
@@ -2057,10 +2124,10 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     const n = $b('[data-f="name"]'); if (n && !F.name) n.focus();
   }
   function qkCheck() {
-    if (!String(F.name || '').trim()) return '名字写一个，别的可以空着。';
+    if (!String(F.name || '').trim()) return '请先填好角色名字，其余项都可以留空。';
     const a = numOf(F.age);
-    if (F.age && a != null && a < 18) return '建档从十八岁起，年龄写十八以上，或者空着。';
-    if (BS.free) { const y = yearOf(F.year); if (y == null || y < +BS.FR.from || y > +BS.FR.to) return `年份报 ${BS.FR.from} 到 ${BS.FR.to} 之间的一年。`; }
+    if (F.age && a != null && a < 18) return '角色年龄需满十八岁，请填十八以上的数字，或直接留空。';
+    if (BS.free) { const y = yearOf(F.year); if (y == null || y < +BS.FR.from || y > +BS.FR.to) return `请填写 ${BS.FR.from} 到 ${BS.FR.to} 之间的年份。`; }
     return '';
   }
   function qkWire() {
@@ -2099,7 +2166,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
       if (q === 'star') {
         const k = t.dataset.k, s = starPool(k).find((x) => x.name === v.trim());
         if (s || !v.trim()) { F['star' + k] = s ? s.id : ''; qkRedo(true); }
-        else err('池子里没有叫“' + v.trim() + '”的星，从下拉里挑一颗，或者点随机抽一颗。');
+        else err('当前时代没有名为“' + v.trim() + '”的命星，请从下拉列表里挑一颗，或点“随机抽一颗”。');
       }
     };
     buildEl.oninput = (e) => {
@@ -2135,10 +2202,22 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
       if (x && x.classList.contains('idopen') && !BX.minting && e.target.closest('.bx-aside') && !e.target.closest('.bx-id,[data-a]')) { x.classList.remove('idopen'); return; }          // 手机上浮出整张身份牌：点牌外头的暗处也收起
       const t = e.target.closest('[data-a]'); if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true') return;
       const a = t.dataset.a, v = t.dataset.v;
-      if (BX.busy && !/^(unfocus|idopen|idclose|rclose|rcopy|rfill|rkind|out|menu|say|hdp)$/.test(a)) return;
+      if (BX.busy && !/^(unfocus|idopen|idclose|rclose|rcopy|rfill|rkind|out|menu|say|hdp|wset|wclose|opt)$/.test(a)) return;
       poke();
       if (F._pre) { const pn = { tier: 5, stat: 6, sdec: 6, sinc: 6, oath: 9, skill: 9, wish: 10, pin: 10 }[a]; if (pn) delete F._pre[pn]; }          // 在那一步自己动过的，就不再说是照前半生填的
+      if (HER_PICK.test(a)) herTouch();
       switch (a) {
+        case 'toher': toHer(); return;
+        case 'idgo': {          // 11-30 身份牌上点一栏，回那一步改；还没走到的那一步不跳
+          if (BX.minting || !BS || (BS.mode !== 'step' && BS.mode !== 'life')) return;
+          const n = +v; x.classList.remove('idopen');
+          if (n > (F._max || 1)) { speak(['还没走到那一步。', '先把眼前这一步定了。']); return; }
+          if (BS.mode === 'step' && BS.step === n) { const st = $b('.bx-stage'); if (st) st.scrollTop = 0; return; }
+          const e2 = n > 2 ? check(2) : ''; if (e2) { flashErr(e2); go(2); return; }
+          go(n); return;
+        }
+        case 'wset': openWorld(); return;
+        case 'wclose': { const p = $b('.bx-wset'); if (p) p.remove(); return; }
         case 'menu': menuOn(!x.classList.contains('menu')); return;
         case 'say': if (isM()) t.classList.toggle('open'); return;
         case 'hdp': if (isM()) t.classList.toggle('open'); return;
@@ -2177,13 +2256,13 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
           F.entry = v === 'open' ? 'open' : 'life';
           for (const b of $$b('[data-a="entry"]')) b.setAttribute('aria-pressed', String(b.dataset.v === entryOf()));
           const nt = $b('.b2-entry .b2-note'); if (nt) nt.textContent = ENTRY_NOTE[entryOf()];
-          speak(LINES[11][entryOf()]); return;
+          idSideSync(); speak(LINES[11][entryOf()]); return;
         }
         case 'opt': {          // 11-28 开局的档位：不重画，只翻这一组的钮
           const i = v.indexOf('|'), k = v.slice(0, i), val = v.slice(i + 1);
           F.opt = F.opt || {}; F.opt[k] = val;
           for (const b of $$b(`[data-a="opt"][data-v^="${k}|"]`)) b.setAttribute('aria-pressed', String(b.dataset.v === k + '|' + optOf(k)));
-          return;
+          idSideSync(); return;
         }
         case 'know': F.goldKnow = +v; for (const b of $$b('[data-a="know"]')) b.setAttribute('aria-pressed', String(b.dataset.v === v)); return;
         case 'tier': F.tier = v; F.statKey = ''; keep('tier', v); tapAfter(a, v); popId(); return;
@@ -2227,6 +2306,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
       const t = e.target;
       if (t.dataset.own) { ownOf(t.dataset.v)[t.dataset.own] = t.value; ownSync(t.dataset.v); return; }          // 11-26 前半生自己写的两格
       if (F._pre) { const pn = t.dataset.sheet ? 9 : t.dataset.a === 'sn' ? 6 : /^(wish|place)$/.test(t.dataset.f || '') ? 10 : 0; if (pn) delete F._pre[pn]; }
+      if ((t.dataset.f && t.dataset.f !== 'year') || t.dataset.sheet || t.dataset.a === 'sn') herTouch();          // 11-30 交给她以后又自己填了：标记拿掉
       if (t.dataset.f) {
         F[t.dataset.f] = t.value;
         if (t.dataset.f === 'year') { yearChanged(true); return; }
@@ -2239,7 +2319,8 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
       if (t.dataset.a === 'yr') { F.year = t.value; const yi = $b('#b2-year'); if (yi) yi.value = t.value; yearChanged(false, true); return; }
       if (t.dataset.a === 'sn') { if (t.value === '') return; setStat(t.dataset.v, parseInt(t.value, 10) || 1); }
     };
-    buildEl.onkeydown = (e) => { if (e.key === 'Escape') { if (root().classList.contains('menu')) { menuOn(false); return; } if ($b('.bx-pop')) { $b('.bx-pop').remove(); return; } if (root().classList.contains('idopen')) { root().classList.remove('idopen'); return; } if (BS.focus || BS.lift) { BS.lift = null; keep(null); } } };
+    buildEl.onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-a="idgo"]')) { e.preventDefault(); e.target.click(); return; }
+      if (e.key === 'Escape') { if ($b('.bx-wset')) { $b('.bx-wset').remove(); return; } if (root().classList.contains('menu')) { menuOn(false); return; } if ($b('.bx-pop')) { $b('.bx-pop').remove(); return; } if (root().classList.contains('idopen')) { root().classList.remove('idopen'); return; } if (BS.focus || BS.lift) { BS.lift = null; keep(null); } } };
   }
   /* 换年份（自己报年份的时候）：年代、能选的族、本事、命路的亮灭、神亲、命星池都跟着变 */
   function yearChanged(fromInput, fromSlider) {

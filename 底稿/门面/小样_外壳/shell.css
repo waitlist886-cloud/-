@@ -1735,3 +1735,48 @@ body:has(#note:not([hidden])) #qkBtn{top:max(122px,calc(env(safe-area-inset-top)
   .bq-tkf small{font-size:10.5px;letter-spacing:.16em}.bq-tkf i{font-size:11px;letter-spacing:.08em}
   .bq.sk .bq-pre{max-height:240px}
 }
+
+/* ---------- 11-30 常规建档（建档三档_方向稿.md 第四节、第二之二节） ----------
+   底下那一排多一枚「这一步交给她」；身份牌每一栏点得回那一步，底下一句第一轮怎么开始、一枚世界设置；世界设置是一张浮出来的纸。 */
+.bx .bt.her{color:#f3e6c6;box-shadow:inset 0 0 0 1px rgba(var(--amber),.75);background:rgba(var(--amber),.12)}
+.bx .bt.her:hover{box-shadow:inset 0 0 0 1px rgb(var(--amber));background:rgba(var(--amber),.2)}
+.bx .bt.her[hidden]{display:none}
+.bx-hd .b2-her{margin:8px 0 0;max-width:760px;font-size:12.5px;line-height:1.7;color:#f0dcae;padding:4px 12px;border-radius:12px;display:inline-block;background:rgba(var(--amber),.1);box-shadow:inset 0 0 0 1px rgba(var(--amber),.45)}
+.bx-st.her i{box-shadow:0 0 0 2px rgba(var(--amber),.55)}
+.bx-id [data-a=idgo]{cursor:pointer;transition:filter .2s,box-shadow .2s}
+.bx-id [data-a=idgo]:hover{filter:brightness(1.18);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.bx-id .st[data-a=idgo]:hover,.bx-id .sx[data-a=idgo]:hover{text-decoration:none;box-shadow:0 0 0 1px rgb(var(--amber)),0 0 10px rgba(var(--amber),.45)}
+.bx-id [data-a=idgo]:focus-visible{outline:1px solid rgb(var(--amber));outline-offset:2px}
+.bx.minting .bx-id [data-a=idgo]{cursor:default;filter:none;text-decoration:none}
+.bx-first{margin:0;max-width:300px;font-size:12px;line-height:1.7;letter-spacing:.06em;color:#d6cdb9;text-align:center}
+.bx-wsb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;max-width:300px;width:100%;padding:6px 12px;border-radius:14px;text-align:center;box-shadow:inset 0 0 0 1px rgba(217,192,140,.4);background:rgba(7,8,12,.5)}
+.bx-wsb b{font-size:12.5px;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:var(--pale)}
+.bx-wsb small{font-size:11px;letter-spacing:.04em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bx-wsb:hover{box-shadow:inset 0 0 0 1px rgb(var(--amber))}
+.bx-wsb:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.bx.focused .bx-first{display:none}
+.bx.minting .bx-first,.bx.minting .bx-wsb{visibility:hidden}
+.bx-tb .bx-wsm{display:none}
+.bx-wset .box{width:min(620px,100%)}
+.bx-wset .b2-orow{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.bx-wset .b2-orow .ol{flex:0 0 3.6em;font-size:13px;letter-spacing:.1em;opacity:.8}
+.bx-wset .b2-orow .b2-chips{margin:0;gap:6px 7px}
+.bx-wset .b2-chips button{padding:5px 11px;font-size:13px}
+.bx-wset .acts{display:flex;justify-content:flex-end;margin-top:14px}
+@media (max-width:860px){
+  .bx .bt.her .lg{display:none}
+  .bx .bt.her{flex:0 0 auto;padding:11px 14px;letter-spacing:.08em;text-indent:.08em}
+  .bx.menu .bx-tb{flex-wrap:wrap}
+  .bx.menu .bx-tb .bx-wsm{display:block}
+  .bx-hd .b2-her{font-size:12px;padding:4px 10px}
+  .bx.idopen .bx-aside{gap:10px}
+  .bx.idopen .bx-id{width:min(80vw,300px,calc((100vh - 230px) / 1.5))}          /* 身份牌底下多了一句第一轮怎么开始和世界设置，牌矮一点，矮屏上不顶出去 */
+  .bx.idopen:not(.minting) .bx-hint{display:block;font-size:11.5px}
+  .bx.idopen .bx-first{max-width:min(78vw,300px)}
+  .bx.idopen .bx-wsb{max-width:min(78vw,300px)}
+  .bx-wset{padding:12px;align-items:flex-end}
+  .bx-wset .box{padding:20px 16px 16px;max-height:calc(100% - 20px)}
+  .bx-wset .b2-orow{flex-direction:column;gap:4px;margin-top:12px}
+  .bx-wset .b2-orow .ol{flex:none}
+  .bx-wset .b2-chips button{padding:6px 10px;font-size:12.5px}
+}
