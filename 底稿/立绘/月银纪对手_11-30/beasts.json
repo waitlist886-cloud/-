@@ -1,0 +1,85 @@
+{
+ "_说明": "11-30 月银纪主线扩写新起的六头兽，月银纪那一本图鉴「主线对手」用的单张原画（2:3）。gen_beasts.py 读（照 gpt_floor.py 那一套画法），图出在 底稿/状态栏/comfy/out/门面_月银纪对手/<id>.png。design 是兽本身的样子（照正文），prompt 是那一场。comp=near 的是只比人高一些的兽，不画成巨物。",
+ "beasts": [
+  {
+   "id": "swald",
+   "name": "熄风之翼·斯瓦尔德",
+   "src": "月银纪史诗/第一歌_灰桥初火.md:175",
+   "kind": "boss",
+   "design": "A beast of the age of bonfires: the frost-crowned great owl called the Wing that Snuffs the Wind, an orange-ice pack-lord of grey-white snow owls. A colossal owl whose spread wings are wider than a stone bridge; plumage grey-white like dirty snow, crusted with hard plates of ice on the breast like armour; on its head a jagged crown of ice crystals that glows a dull frozen orange from within; huge pale orange eyes; talons like black ice hooks. A fresh arrow scar of torn hard feathers under its LEFT eye (on the viewer's right). Its wingbeats throw up a black wind full of ice shards that snuffs out weak flames, and it fears only big cold-white fires.",
+   "phases": [
+    {
+     "no": 1,
+     "prompt": "Pre-dawn on the north slope above a frozen river in an ice-age wilderness: the great owl dives out of a storm of black snow and razor ice shards, wings spread across the whole sky, the river ice cracking below in long white fractures, a column of frost spray exploding where its wingbeat hits the ice. A dozen grey-white snow owls swirl around it. In the foreground, seen from behind, a small band of fur-clad people of the first fires hold up five torches bound with pale silver, their flames burning a cold white, pressed low but not out; one of them draws a long yew bow. Far behind, a low stone bridge with a small white bonfire under it. Palette: storm black and dirty snow white, cold white firelight, dull frozen orange glow in the owl's crown and eyes."
+    }
+   ]
+  },
+  {
+   "id": "valdus",
+   "name": "瓦尔杜斯",
+   "src": "诸国期/诸国期时段_三_午祷下.md:292",
+   "kind": "boss",
+   "design": "A beast lord of the age of the first kings: Valdus, the violet-thunder lord the hunters call the Violet Crown of the Cliffs, a hero-rank great beast untouched by the abyss. A colossal storm ram-bull, its shoulders as tall as a stone city watchtower, a heavy body of dark slate-grey hide, a pair of huge anvil-heavy curled horns of purple-black stone; jammed into the tip of the LEFT horn (on the viewer's right) is the broken iron head of a dwarven rune-spear, its runes still faintly glowing. A shaggy silver mane hangs under its neck and along its chest, crackling with violet-white arcs of lightning; its eyes glow violet.",
+   "phases": [
+    {
+     "no": 1,
+     "prompt": "Dawn fog on a wide grassy slope of hunting grounds: the thunder ram-bull charges down out of the fog from a cliff gorge, a web of violet lightning wrapped around its body, a thick bolt of violet lightning striking down from the low clouds onto its horns, the tall yellow grass flattened in a wave in front of it, a herd of fleeing antlered deer in front of it. Row of white-painted boundary poles in the grass. In the foreground, seen from behind, a beast-eared hunter girl with a message bag runs into the fog, and a few hunters with bows and a horn stand their ground. Palette: storm grey and fog white, violet-white lightning, gold grass."
+    }
+   ]
+  },
+  {
+   "id": "olf",
+   "name": "噤林之冠·奥尔弗",
+   "src": "诸国期/诸国期时段_四_晚祷上.md:324",
+   "kind": "boss",
+   "design": "A beast lord of the long winter: Olf, the Crown of the Silent Forest, whom the hunters call White Crown, a hero-rank orange-ice lord. A colossal elk-stag whose shoulders stand higher than a two-storey tree-house, its coat frost-grey and heavy, a mane of white icicles hanging from its neck; on its head a vast forked rack of antlers made of ice that seals a dark orange cold light inside; a glowing orange-ice core set in its chest like a frozen sun. Where it walks the wind and birdsong die, falling snow slows in the air, and each hoof sends a wave of orange frost across the slope.",
+   "phases": [
+    {
+     "no": 1,
+     "prompt": "Night in an ancient forest of colossal trees with houses built into their trunks and rope bridges between them, all buried in snow: the giant ice stag walks out of the trees along a ridge, its antlers glowing dark orange, a wave of orange frost rolling down the slope from its hooves, the snowflakes hanging still in the air around it, a thick crust of orange ice spreading up the bark of the nearest great tree. Grey snow wolves slink in its frozen mist. In the foreground, seen from behind, a young villager holds up a hand burning with pure white fire, and others throw silver sand into a brazier that flares cold white. Palette: deep night blue and snow white, dark orange ice-light, cold white fire."
+    }
+   ]
+  },
+  {
+   "id": "ray",
+   "name": "沉星鳐王",
+   "src": "诸国期/诸国期时段_五_晚祷下.md:270",
+   "kind": "boss",
+   "design": "A beast lord of the great star lake: the Sunken-Star Ray King, whom the boatmen call the Ring-Drowner, a hero-rank blue-water lord untouched by the abyss. A colossal ray whose wings spread wider than three stone bridges; its back is armoured in blue-grey bone plates like a moving reef, encrusted with shells; an old white sword scar slashes across its LEFT wing (on the viewer's right); along the edges of its wings run two rows of cold blue glowing spots that imitate the light of the lake's ancient stone rings, a false constellation to lure boats onto the rocks.",
+   "phases": [
+    {
+     "no": 1,
+     "prompt": "A foggy night on a vast lake full of small stone islands linked by long stone bridges: the giant ray bursts up out of the black water beside a long stone bridge, its bone-armoured wings raised like walls and throwing curtains of cold water higher than a watchtower, the two rows of blue lamp-spots along its wings blazing like false stars. Under the water faint teal rings of ancient stone glow. Small fire-boats with pale white flames row toward it; on the bridge, seen from behind in the foreground, a woman knight with a tower shield painted with a ring of water and a star, and a row of knights with white-flamed spears. Palette: black water and fog grey, cold blue lamp-light, faint teal rings, pale white fire.",
+     "fix": "The woman knight's tower shield is painted with a FULL closed ring of wavy water lines around a single six-pointed star; the ring is complete and even, NEVER a crescent or a curved half-ring. Any glint on the water or the scar is a soft round glow, never a four-pointed sparkle."
+    }
+   ]
+  },
+  {
+   "id": "bregon",
+   "name": "啮脉者布雷贡",
+   "src": "诸国期/诸国期时段_六_夜祷.md:248",
+   "kind": "boss",
+   "design": "A beast lord of a mountain lake: Bregon the Vein-Gnawer, a hero-rank blue-water lord. A colossal armoured giant salamander as long as three stone watchtowers laid end to end, its wet hide grey-white and slick; on its back a huge spiral shell-armour of white stone like a conch; six pairs of bony fins along its flanks; a broad flat head armoured in white stone, its jaws as wide as a house eave, small pale cold eyes; it breathes cold breath that freezes stone.",
+   "phases": [
+    {
+     "no": 1,
+     "prompt": "A flood in a narrow mountain valley under a black whirlpool of storm cloud, rain and hail lashing down: the giant salamander rides a wall of white flood water down the valley, its stone-white jaws gaping, its tail sweeping away wooden sheds, a pillar of pale water rising into the sky behind it. On a stone quarry slope, seen from behind in the foreground, a huge broad-shouldered man stands braced in the torrent with his hands raised as if holding up the mountain, a woman stamping the ground to pull water from it, and a girl blowing a whistle beside a row of copper pipes. Palette: storm black and flood white, cold blue-grey, pale stone."
+    }
+   ]
+  },
+  {
+   "id": "ironjaw",
+   "name": "铁颚",
+   "src": "萨尔维斯/萨尔维斯时段_二_崛起下.md:93",
+   "kind": "boss",
+   "comp": "near",
+   "design": "A beast of the hills around a young magic kingdom: Ironjaw, the old pack-lord of the copper-hide wolves, a Peak-rank beast. A huge wolf whose shoulder is taller than a man, about the size of a big horse (NOT a giant); a coat of hard dark-copper fur like metal bristles that throws sparks when blades strike it; a long silver-grey mane along its back; heavy jaws; cold pale-yellow eyes. Stuck in its LEFT shoulder (on the viewer's right) is half of a broken hunting knife, rusted into the copper hide.",
+   "phases": [
+    {
+     "no": 1,
+     "prompt": "A blizzard at night on a hill slope outside a village: a small ring of cold white firelight around a village bonfire, barely ten paces wide; the great copper wolf steps out of the snowy darkness at the very edge of the light, crouched to spring, the snow around it lit copper by sparks, a dozen big wolves with glowing eyes behind it in the dark. In the foreground, seen from behind and close to the camera, a young huntress with a hood draws a heavy bow, and villagers with spears and a shield stand by the fire. The wolf is only a little taller than the people at the shoulder. Palette: night blue and storm white, cold white firelight, dark copper and silver-grey."
+    }
+   ]
+  }
+ ]
+}

@@ -503,6 +503,20 @@ def build(vol):
                              what=clean(' '.join(body), 260), ph=[dict(nm='', img='', look=clean(look, 160))] if look else [],
                              at=list(dict.fromkeys(e['id'] for e, _ in hit))))
 
+    # 月银纪 43 条主线扩写（11-30）每条新起了一个上台的对手，十六人六兽：照 小样_月银纪书/src/rivals.json 出强敌卡，
+    # 人挂立绘的战斗格、兽挂原画（prep_rivals.py 烘进 assets/rv/）。名字已经在强敌里（灾祸之兽那一类）的不重复。
+    if vol == 'moon':
+        rf = os.path.join(bdir, 'src', 'rivals.json')
+        for r in (J(rf)['rivals'] if os.path.exists(rf) else []):
+            if any(f['n'] == r['n'] for f in foes):
+                continue
+            img = 'assets/rv/%s.webp' % r['key']
+            if not os.path.exists(os.path.join(bdir, img)):
+                print('  ！主线对手没有图：' + r['n'])
+                img = ''
+            foes.append(dict(n=r['n'], k='主线对手', full=r['full'], note=r['line'] + '的主线', what=clean(r['what'], 260),
+                             ph=[dict(nm='', img=img, look=clean(r['look'], 160))], at=[a for a in r['at'] if a in ids]))
+
     # 神
     gods_all = load_gods()
     gods = []
