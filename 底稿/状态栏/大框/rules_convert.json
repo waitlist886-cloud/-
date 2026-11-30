@@ -184,6 +184,22 @@
   "applyMode": "all"
  },
  {
+  "name": "稳·正文那一行写长了",
+  "regex": "/^§正文｜([^\\n，。：,:]{1,30})[，。：,:]([^\\n]{60,})$/m",
+  "replaceString": "§正文｜$1\n$2",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "all"
+ },
+ {
+  "name": "稳·正文那一行写长了·兜底",
+  "regex": "/^§正文｜([^\\n]{30})([^\\n]{91,})$/m",
+  "replaceString": "§正文｜$1\n$2",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "all"
+ },
+ {
   "name": "稳·提到的记录名",
   "regex": "/([^\\n][ 　]{0,4}[`“‘「『【（(《\\[]{1,3})§(?=(?:底座|环境|推演|评定|功能|正文|分支|话|战斗|敌情|战况|首领|史诗势|史诗况|史诗|面板|伟业|装备|物品|能力|背包|角色签|角色话|角色行|角色细|角色|见闻|记忆|判|家业|宠|MOD)｜)/g",
   "replaceString": "$1",

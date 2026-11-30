@@ -157,11 +157,26 @@ BORROW = {('strife', '芙莉莲'): ('bronze', 580), ('strife', '海塔'): ('bron
 ORDER = ['moon', 'strife', 'bronze', 'pre', 'maze']
 
 
+def legend_names():
+    """四纪各页「## 凡世至强：名号 · 名字」条里的名字（短名，· 以前那一段）"""
+    root = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+    pats = ['月银纪史诗/*.md', '诸国期/诸国期时段_*.md', '萨尔维斯/萨尔维斯时段_*.md', '纷争纪/纷争纪时段_*.md', '山铜纪/山铜纪时段_*.md', '迷宫纪前传/迷宫纪前传时段_*.md']
+    out = set()
+    for p in pats:
+        for f in glob.glob(os.path.join(root, p)):
+            for m in re.finditer(r'(?m)^## 凡世至强：[^\n]*?·\s*([^\s（(·\n]{1,8})', open(f, encoding='utf-8').read()):
+                out.add(m.group(1))
+    return out
+
+
 def people_css(w, log):
     groups = {}
     roster_e = set()
     for f in glob.glob(os.path.join(CAST, 'cast_E.json')):
         roster_e |= {re.split(r'[·（(]', e['name'])[0] for e in json.load(open(f, encoding='utf-8'))}
+    # 11-30 玩家：“月银纪传奇活到此刻的……这些人还在月银纪有的也没触发”。希尔妲、凯恩、珀拉这几位只画了 1001 年那一套，
+    # 只在一纪有图又不是活到今天的那六位，借不到。各页「凡世至强」条里的人，样子停在名字凝住那一刻，别的纪没画就借他画了的那一套
+    roster_e |= legend_names()
     for era, nm, en, start, leg in people():
         if 'por_%s.webp' % en not in URL:
             log.append('没上图床 %s' % en)

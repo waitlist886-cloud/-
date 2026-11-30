@@ -76,6 +76,12 @@ for cls, rx, ya in [('era-moon', '月银纪' + Y5, YA), ('era-strife', '(?:纷�
                     ('era-pre', '迷宫纪(?:(1000)|([1-9]\\d\\d)|([1-9]\\d)|([2-9]))年', 'ab$2c$3d$4e$5'),
                     ('era-maze', '迷宫纪(?:([1-9]\\d{4})|(100[1-9]|10[1-9]\\d|1[1-9]\\d\\d|[2-9]\\d{3}))年', 'a$2b$3cde')]:
     rule('纪元·' + cls, r'/(<summary class="sz-head">)(?=[^\n]{0,600}<span class="sz-year">%s)/' % rx, '$1<i class="sz-era %s" data-y="%s"></i><style>%s</style>' % (cls, ya, era_vars.sheet(cls[4:])))
+# 11-30 玩家截图（1001 年旅伴莉安娜没有头像）：底座写法拆不开、退成「底座单行」的，年份格是空的，认不出纪元，立绘和各纪的配色全挂在这一枚记号上，一起没了。
+# 上面几条都没认出来的，到摘要里整段找纪名加年份（纪名和数字中间容一个空格）
+for cls, rx, ya in [('era-moon', '月银纪 ?' + Y5, YA), ('era-strife', '(?:纷争纪 ?' + Y5 + '|纷争纪元年|山铜纪元年)', YA), ('era-bronze', '(?:山铜纪 ?' + Y5 + '|迷宫纪元年)', YA),
+                    ('era-pre', '迷宫纪 ?(?:(1000)|([1-9]\\d\\d)|([1-9]\\d)|([2-9]))年', 'ab$2c$3d$4e$5'),
+                    ('era-maze', '迷宫纪 ?(?:([1-9]\\d{4})|(100[1-9]|10[1-9]\\d|1[1-9]\\d\\d|[2-9]\\d{3}))年', 'a$2b$3cde')]:
+    rule('纪元兜底·' + cls, r'/(<summary class="sz-head">)(?!<i class="sz-era)(?=[^\n]{0,600}%s)/' % rx, '$1<i class="sz-era %s" data-y="%s"></i><style>%s</style>' % (cls, ya, era_vars.sheet(cls[4:])))
 BAR = '<span class="sz-bar %s" style="--v:$%d;--m:%s"><i></i><b>%s</b><em>%s</em><span class="sz-trk"></span></span>'
 rule('钟盘', r'/<i class="sz-dial"><i><\/i><span class="sz-time">(\d{1,2})[:：](\d{2})/', '<i class="sz-dial" style="--h:$1;--m:$2"><i></i><span class="sz-time">$1:$2')
 rule('地名分段', r'/·(?=[^<\n]*<\/b><\/span><span class="sz-dl1">)/g', '</b><i class="sz-crumb"></i><b>')
