@@ -266,7 +266,8 @@ def check(o, old, kind):
             if a and b and '／' in a.group(1) and a.group(1) != b.group(1):
                 p.append('属性从 %s 变成 %s' % (a.group(1), b.group(1)))
             ca, cb = re.search(r'CD ?(\d+ ?(?:h|天|小时))', old['desc']), re.search(r'CD ?(\d+ ?(?:h|天|小时))', body)
-            if ca and cb and ca.group(1).replace(' ', '') != cb.group(1).replace(' ', ''):
+            hrs = lambda s: int(re.match(r'\d+', s).group()) * (24 if '天' in s else 1)   # 11-30：1天 和 24h 算一样
+            if ca and cb and hrs(ca.group(1)) != hrs(cb.group(1)):
                 p.append('CD 从 %s 变成 %s' % (ca.group(1), cb.group(1)))
     if tier in RAR and not re.search(RAR[tier], o['rare']):
         p.append('稀有度句对不上 ' + tier)

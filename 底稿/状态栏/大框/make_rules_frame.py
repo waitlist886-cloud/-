@@ -425,7 +425,8 @@ NT = ['形象', '关系', '属性', '行装', '能力']
 NTABS = '<div class="sz-nts">' + ''.join('<label class="sz-nt" data-t="%s"><input type="radio" name="sz-nt"><b>%s</b></label>' % (t, t) for t in NT) + '</div>'
 NPC = ('</div></div><div class="sz-npc"%s><label class="sz-av"><input type="radio" name="sz-np"><i data-n="$1"></i><b>$2</b></label>'
        '<div class="sz-npc-b"><div class="sz-por"><i data-n="$1"></i>%s<label class="sz-por-sw"><input type="checkbox"><span></span></label><details class="sz-zoom"><summary></summary></details></div><div class="sz-npc-name"><b>$1</b><span>$3</span></div>' + NTABS + 'ⓔ')
-WHO = r'/§角色｜(([^｜\n·]{1,12})[^｜\n]{0,20})｜([^｜\n]{1,40})'
+# 11-30 第二栏放到 90 字：年龄写成「189岁（外表二十五六，生于迷宫纪812年花信月上旬七日）」一类就过了 40，卡头认不出，这一组整个并进上一位的卡里
+WHO = r'/§角色｜(([^｜\n·]{1,12})[^｜\n]{0,20})｜([^｜\n]{1,90})'
 # 11-05 立绘换成四套衣着：立绘:短名｜衣着:常服（私服、战斗、正装），样式照 data-o 挪图，认不出的算常服
 rule('角色·立绘', WHO + r'｜立绘[:：]([^｜\n·]{1,8})[^｜\n]{0,14}(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$4" data-o="$5"', '<b class="sz-por-t" data-o="$5"></b>'))
 rule('角色·名牌', WHO + r'｜名牌(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$2" data-o="$4"', '<b class="sz-por-t" data-o="$4"></b>'))

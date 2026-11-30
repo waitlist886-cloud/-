@@ -81,6 +81,9 @@ def recv(path, apply):
         pos = {str(o.get('id')): n for n, o in enumerate(cur)}
         for i in hit:
             o = dict(got[i])
+            for k in ('brief', 'rare', 'desc'):   # 11-30：merge.norm 本来就会换的字，先换了再核，别为它退回 GPT 版
+                if isinstance(o.get(k), str):
+                    o[k] = o[k].replace('威压', '震慑')
             old = by[i]
             chk = dict(o, _old=old, _type=old['type'], _tier=old['tier'])
             bad = wash.check(chk, old, 'E')
