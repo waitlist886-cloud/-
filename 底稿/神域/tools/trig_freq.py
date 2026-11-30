@@ -1,5 +1,5 @@
 # 神域共用条目的触发词在全卷里出现多少回（11-22）：这些条目不挡纪元，触发词撞上寻常的话就会白醒。
-#   python -I -X utf8 底稿/神域/tools/trig_freq.py
+#   python -I -X utf8 底稿/神域/tools/trig_freq.py [通用条目里的文件名…]   不写文件名照旧数神域_规则.md、神域_七十二域.md（11-30 添：可以点名别的，比如 神域_合祷.md）
 # 数的是四纪各页、补卷和底卡正文里的次数（神域自己那几份不算），多于 3 回的列出来。
 import glob
 import json
@@ -27,8 +27,9 @@ def corpus():
 
 
 def main():
+    import sys
     C = corpus()
-    for f in ('神域_规则.md', '神域_七十二域.md'):
+    for f in (sys.argv[1:] or ('神域_规则.md', '神域_七十二域.md')):
         t = open(os.path.join(ROOT, '通用条目', f), encoding='utf-8').read()
         title = ''
         for ln in t.split('\n'):
