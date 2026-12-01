@@ -49,7 +49,7 @@
         + '<div class="qr-way"><h3><em>想快</em></h3><ol class="qr-steps"><li>点输入框旁边的菜单</li><li>选一个“开局·某某纪”</li><li>发出去</li></ol><p>角色由 AI 替你补全，直接开场。</p></div>'
         + '<div class="qr-way"><h3><em>想自己捏人</em></h3><ol class="qr-steps"><li>在牌桌上翻开一个时代的书</li><li>挑一条路点“从这里进”</li><li>照着走完建档</li><li>最后一步会把一份凭证填进输入框，点发送就行</li></ol></div>'
         + '</div>'
-        + '<div class="qr-tip">' + ic('star') + '<p>头一回来，建议从<b>“迷宫纪此刻”</b>进：有公会、迷宫和委托，玩法最全。</p></div>'
+        + '<div class="qr-tip">' + ic('star') + '<p>第一次来，建议从<b>“迷宫纪此刻”</b>进：有公会、迷宫和委托，玩法最全。</p></div>'
         + '<p class="qr-note">书、图鉴、大图书馆是给想深挖的人预备的，一页不看也能玩。</p>';
     } },
     { t: '世界', html: function () {
@@ -72,7 +72,7 @@
       var ERAS = [['月银纪', '约一万年', '最早的年月。人围着火活下来，英雄斩兽，诸国立起来，浮在天上的帝国一夜倒掉。'],
         ['纷争纪', '约一万一千年', '一道长墙横在两块大陆中间，人和魔族隔着墙打了一万年，神一位一位死在这场仗里。'],
         ['山铜纪', '约九百五十年', '仗打完了。两位女王各自收拾河山，佣兵、行会和城邦的年月。'],
-        ['迷宫纪前传', '一千年', '大地中间开了一口井。公会立起来，头一批人下井，繁荣，然后是黑潮。'],
+        ['迷宫纪前传', '一千年', '大地中间开了一口井。公会立起来，第一批人下井，繁荣，然后是黑潮。'],
         ['迷宫纪此刻', '1001 年', '今天。灯海、列车、空艇，公会的委托板，和又一次躁动起来的大迷宫。']];
       var eras = '<div class="qr-blk qr-erablk"><h3>五个时代<small>哪一个都能当开局，不用先玩前头的</small></h3><div class="qr-eraline" aria-hidden="true"><span>月银纪</span><span>纷争纪</span><span>山铜纪</span><span>迷宫纪<br>前传</span><span class="now">迷宫纪<br>此刻</span></div><ol class="qr-eras">' + ERAS.map(function (e, i) {
         return '<li' + (i === 4 ? ' class="now"' : '') + '><i></i><h4>' + e[0] + '</h4><em>' + e[1] + '</em><p>' + e[2] + '</p></li>';
@@ -153,7 +153,7 @@
     var nav = SECS.map(function (s, i) { return '<button type="button" role="tab" class="qr-tab" id="qr-t' + i + '" aria-controls="qr-s' + i + '" data-i="' + i + '"><i>' + NUM[i] + '</i><span>' + s.t + '</span></button>'; }).join('');
     var body = SECS.map(function (s, i) { return '<section class="qr-sec" id="qr-s' + i + '" role="tabpanel" aria-labelledby="qr-t' + i + '" data-i="' + i + '" hidden><h2><i aria-hidden="true"></i>' + s.t + (s.sub ? '<small>' + s.sub + '</small>' : '') + '</h2></section>'; }).join('');
     root.innerHTML = '<div class="qr-wrap">'
-      + '<div class="qr-top"><div class="qr-ti"><b>世界观速览</b><span>头一回来，先看这里</span></div><button type="button" class="qr-x" data-a="close" aria-label="关上速览"><i aria-hidden="true">×</i><span>关上</span></button></div>'
+      + '<div class="qr-top"><div class="qr-ti"><b>世界观速览</b><span>第一次来，先看这里</span></div><button type="button" class="qr-x" data-a="close" aria-label="关上速览"><i aria-hidden="true">×</i><span>关上</span></button></div>'
       + '<div class="qr-nav" role="tablist" aria-label="八节">' + nav + '</div>'
       + '<div class="qr-main" tabindex="-1">' + body + '</div>'
       + '<div class="qr-ft"><button type="button" class="qr-pv" data-a="prev"><i aria-hidden="true">‹</i><span>上一节</span></button><span class="qr-pg" aria-live="polite"></span><button type="button" class="qr-nx" data-a="next"><span>下一节</span><i aria-hidden="true">›</i></button></div>'
@@ -257,7 +257,7 @@
     isOpen: function () { return opened; },
     cur: function () { return cur; },
     count: SECS.length,
-    entryHTML: '<span class="qb-card" aria-hidden="true"><i></i>' + ic('star') + '</span><span class="qb-t"><b>世界观速览</b><em>头一回来，先看这里</em></span>'
+    entryHTML: '<span class="qb-card" aria-hidden="true"><i></i>' + ic('star') + '</span><span class="qb-t"><b>世界观速览</b><em>第一次来，先看这里</em></span>'
   };
   window.QuickRef = api;
 })();

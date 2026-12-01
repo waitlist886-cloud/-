@@ -258,8 +258,8 @@ F = '([^｜\\n]*)'
 # 11-10 主角立绘（pc_portrait.py）：面板里一行 §面板｜立绘｜预设·族属·性别·体格｜衣着:常服（或者图片地址），回复里放一段样式，
 # 主角开口的对话框照身份那一行的名字认头像，面板上的人形换成这一套立绘，点开放大用艺术照；预设没画的照旧是剪影
 rule('主角·立绘·预设', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜预设·([^｜\n·<>"\s;:{}]{1,8})·([男女])·([^｜\n·<>"\s;:{}]{1,4}))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:var(--pcf-$3-$4-$5);--fsz:300% 300%;--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5);--init:var(--pci-$3-$4-$5)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5);--pcsz:var(--pcs-$3-$4-$5);--pcon:var(--pcn-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)}</style>$1')
-rule('主角·立绘·地址·头像', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜(https?:\/\/[^\s"\'<>()\\｜]{8,400})｜头像[:：](https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜]))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$4");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
-rule('主角·立绘·地址', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜(https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜])(?!｜头像))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$3");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
+rule('主角·立绘·地址·头像', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘[｜:：]\s*[^｜\nh<]{0,10}?(https?:\/\/[^\s"\'<>()\\｜]{8,400})[^｜\n]{0,4}｜\s*头像[:：]\s*[^｜\nh<]{0,4}?(https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜]))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$4");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
+rule('主角·立绘·地址', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘[｜:：]\s*[^｜\nh<]{0,10}?(https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜])(?![^｜\n]{0,4}｜\s*头像))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$3");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
 # 11-25 检定面板主角那一边也用这一套（judge_fx.py「判·主角」给那一边挂了 jg-pc）：上面三条放的样式多认一个 .jg-w.jg-pc
 for _r in R[-3:]:
     assert _r['name'].startswith('主角·立绘·') and _r['replaceString'].count('.custom-styles .sz-say[data-portrait="$2"]{') == 1, _r['name']
@@ -279,9 +279,9 @@ _FOLK_SUB = '|'.join(f for f in _FOLK_ALL if f not in _PC.BASE_FOLK)
 _AUTO_REP = R[-3]['replaceString'].replace('!important', '').replace('-$3-$4-$5', '-$3-$4-默认')
 assert R[-3]['name'] == '主角·立绘·预设' and '默认' in _AUTO_REP and '$5' not in _AUTO_REP
 for _nm, _fk in (('主角·立绘·照身份·大族', _FOLK_BASE), ('主角·立绘·照身份·分支', _FOLK_SUB)):
-    rule(_nm, r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^｜\n]{0,20}｜[^｜\n]*(' + _fk + r')[^｜\n]*｜[^｜\n]*｜([男女])[^\n]*)(?![\s\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/', _AUTO_REP)
+    rule(_nm, r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^｜\n]{0,20}｜[^｜\n]*(' + _fk + r')[^｜\n]*｜[^｜\n]*｜([男女])[^\n]*)(?![\s\S]*?§面板｜立绘[｜:：][^\n]{0,24}?(?:预设·|https?:|不要))/', _AUTO_REP)
 rule('主角·衣着', r'/<i class="sz-doll-fig">(?=[\s\S]*?§面板｜立绘｜[^\n]*?衣着[:：]([^｜\n]{1,4}))/', '<i class="sz-doll-fig" data-o="$1">')
-rule('主角·立绘·收', r'/§面板｜立绘｜[^\n]*\n?/g', '')
+rule('主角·立绘·收', r'/§面板｜立绘[｜:：][^\n]*\n?/g', '')
 rule('容貌·去空杯', r'/(§面板｜容貌｜[^\n]*) · -(?=｜)/', '$1')
 rule('档案·容貌', r'/ⓐ([\s\S]*)§面板｜容貌｜' + '｜'.join([F] * 6) + '｜评＝' + F + '｜魅力＝([^·\\n]{1,4})·([^\\n]*)/',
      '<b class="sz-ht">容貌</b>' + kv(('发', '$2', 0), ('瞳', '$3', 0), ('肤', '$4', 0), ('体型', '$6', 0), ('身材', '$5', 1), ('特征', '$7', 1)) +

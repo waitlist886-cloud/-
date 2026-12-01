@@ -131,7 +131,7 @@
      不自动弹（沙箱里记不住看没看过）。开着的时候牌桌停画；书、建档开着的时候这一枚跟大图书馆那一枚一起收起（样子在 common/quickref.css 的 #qrBtn）。 ---------- */
   if (window.QuickRef) {
     const qrBtn = mk('button', 'qrBtn', QuickRef.entryHTML);
-    qrBtn.type = 'button'; qrBtn.setAttribute('aria-label', '世界观速览：头一回来，先看这里');
+    qrBtn.type = 'button'; qrBtn.setAttribute('aria-label', '世界观速览：第一次来，先看这里');
     QuickRef.init({ onOpen: () => { window.__tbPause = true; }, onClose: () => { if (!cur && buildEl.hidden && !libOpen() && !(window.Codex && Codex.isOpen())) window.__tbPause = false; } });
     qrBtn.addEventListener('click', () => QuickRef.open());
     setTimeout(() => qrBtn.classList.add('on'), 1500);
@@ -178,7 +178,7 @@
     strife: { num: 'Ⅱ', line: '神和魔神倒在墙的两边，墙还站着。', plain: '神和魔神开战的一万年。人在横贯大陆的长墙上守到最后。', tint: '255,150,128' },
     bronze: { num: 'Ⅲ', line: '机器睡了，剑醒了。两个王背对背走远。', plain: '大战停了的九百年。两个女孩各自长成了东边和西边的王。', tint: '255,214,150' },
     maze: { num: 'Ⅳ', line: '地开了。人一层一层往下走。', plain: '大地裂开一口深井。冒险者结成公会，一层一层往下探了一千年。', tint: '150,176,255' },
-    now: { num: 'Ⅴ', line: '灯火照旧。远处，钟敲了第一声。', plain: '迷宫纪一千零一年。你的故事从这一年开始。', tint: '255,198,120' },          // 11-24 迷宫纪那一本的尽头翻到此刻，此刻的尽头翻回月银纪
+    now: { num: 'Ⅴ', line: '灯火还亮着。远处，钟敲了第一声。', plain: '迷宫纪一千零一年。你的故事从这一年开始。', tint: '255,198,120' },          // 11-24 迷宫纪那一本的尽头翻到此刻，此刻的尽头翻回月银纪
   };
   let turning = 0;
   function turnBook(id) {
@@ -323,7 +323,7 @@
   nowCard.type = 'button'; nowCard.setAttribute('aria-label', '此刻，迷宫纪一千零一年。翻开这一本'); nowCard.tabIndex = -1;
   nowCard.style.setProperty('--nc-img', `url('${new URL(A('assets/now_card.webp'), document.baseURI).href}')`);
   nowCard.style.setProperty('--nc-back', `url('${new URL(A('assets/back_3.webp'), document.baseURI).href}')`);
-  const nowTip = mk('div', 'nowTip', '<b>此刻<em>·</em>迷宫纪一千零一年</b><span>灯火照旧。远处，钟敲了第一声。</span>');
+  const nowTip = mk('div', 'nowTip', '<b>此刻<em>·</em>迷宫纪一千零一年</b><span>灯火还亮着。远处，钟敲了第一声。</span>');
   const nowFlash = mk('div', 'nowFlash');
   let nowOn = false, nowLand = 0;
   const nowWanted = () => !!(window.__tb && __tb.stage === 'choose') && !cur && !oldFrame && buildEl.hidden && sealEl.hidden && leaveEl.hidden && !libOpen() && !(window.Codex && Codex.isOpen()) && !nowCard.classList.contains('go');
@@ -813,7 +813,7 @@
   // 誓心牌上那一句誓词（★，一张一句，照九种誓心的说明写，第一人称，不加不减数值）
   const VOW = { 守序善良: '我许下的约，替身后的人守到最后一个。', 中立善良: '路上倒下的人，我先扶起来，再问规矩。', 混乱善良: '锁要是拴着无辜的人，我就把锁砸开。',
     守序中立: '账要清，约要守，谁来都照这一本册子办。', 绝对中立: '我站在秤的正中，两头都看清了再说话。', 混乱中立: '风往哪边吹，我往哪边走，谁也别想拴住我。',
-    守序邪恶: '规矩是梯子，我踩着它往上走。', 中立邪恶: '我等得起，等到该推的那个人自己站到崖边。', 混乱邪恶: '他们怕我，这就够了。' };
+    守序邪恶: '规矩是梯子，我踩着它往上走。', 中立邪恶: '我等得起，等到该推的那个人自己站到崖边。', 混乱邪恶: '他们见了我就躲，路就宽了。' };
   const ID_TITLE = { moon: ['火歌里的名字', '一块木牌，火边的人唱到它'], strife: ['军册的一页', '名字、姓或家、族，三栏'], bronze: ['段城的兵册', '佣兵碑上刻名的那一格'], maze: ['旅印', '公会挂号册上按的那一枚'], now: ['旅印', '黄铜铸的那一版'] };
   const PAPER = { moon: 'hide', strife: 'report', bronze: 'rubbing', maze: 'form', now: 'print' };
   const TIER_SAY = { Unique: ['这一颗，从古至今只亮在一个人身上。', '你运气倒好。别急着高兴，它要的也多。'], Legend: ['歌里有人带过这一颗。', '留不留，看你。'], Epic: ['还算像样，撑得起一路的本事。', '再往上的，就看你肯不肯再抽。'], Rare: ['都是寻常的星。', '寻常的也能走很远，只是走得辛苦些。'] };
@@ -1471,7 +1471,7 @@ ${job ? `<p class="b2-note">${esc(yText(y))}公会的秘仪还不替人就职，
     } else {
       h += `<h5>这一年</h5><p>${esc(clean(BS.E.paths_note || ''))}${y != null && y < (BS.E.job_from || 420) ? '　' + esc(yText(y)) + '公会还不替人就职，只挑路。' : ''}</p>`;
     }
-    if (!st.lit) h += `<h5>你走这一路</h5><p>你是头一批走这一路的人。往后订成路册的时候，头一页记着的人里有你一份。墙上的人照旧叫不出这一路的名字，只说你会那一手。</p><div class="b2-cred">【命路】倾向：${esc(p.name)}（先行者）<br>这一年还没有名字，叙述照那时候的叫法写</div>`;
+    if (!st.lit) h += `<h5>你走这一路</h5><p>你是第一批走这一路的人。往后订成路册的时候，头一页记着的人里有你一份。墙上的人还是叫不出这一路的名字，只说你会那一手。</p><div class="b2-cred">【命路】倾向：${esc(p.name)}（先行者）<br>这一年还没有名字，叙述照那时候的叫法写</div>`;
     return { html: h, primary: '走这一路' };
   };
   SIDE.mitem = (v) => {
@@ -1764,7 +1764,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
      身穿的赐物是她从台面上那五件里替你挑一件（不收是你自己的事，不算交给她）。自己报年份的，年份照旧要写 */
   const HER_CLEAR = {
     2: () => { for (const k of ['name', 'sex', 'sexOther', 'age', 'height', 'look']) F[k] = ''; },
-    3: () => { for (const k of ['race', 'sub', 'kin', 'race2', 'build', 'pcMode']) F[k] = ''; F.statKey = ''; BS.lift = null; },
+    3: () => { for (const k of ['race', 'sub', 'kin', 'race2', 'build']) F[k] = ''; delete F.pcMode; F.statKey = ''; BS.lift = null; },          // 12-01 pcMode 清成空串就成了「不要立绘」，交给她的照默认（照族属挑预设）
     4: () => { F.goldN = '*'; F.goldKnow = 0; },
     5: () => { F.tier = ''; F.statKey = ''; },
     6: () => { F.statMode = 'later'; },
@@ -1809,7 +1809,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
      管的是照一条主线开局和此刻那一本挑起点的（不是自己报年份的）：初始实力后半句不写这一纪的人怎么量他（斩过什么、下过几回井，他刚落下来），这一段的本事后头注一句是原来的世界带来的。
      照主线开局的另添两处：当前处境后头接一句落在哪、那里的人拿他当什么人（data/land.json，一条主线一句，照各纪页里那一条主线的开局段写的；没有的用 fallback）；
      迷宫纪 420 年以后【面板状态】不写“开局先去公会”（主线一幕不一定在公会门口，有的在井里）。旅印那一行、头一行、命星那两行照旧。 */
-  const ISK_LAND = '落在这一条主线头一幕的地方，那里的人头一回见到这个生人，凭什么待得住照那一处的世道定，开场用一句话说明。';
+  const ISK_LAND = '落在这一条主线头一幕的地方，那里的人第一次见到这个生人，凭什么待得住照那一处的世道定，开场用一句话说明。';
   const iskLand = (m) => { const L = DATA.land || {}, t = ((L.eras || {})[BS.book] || {})[m.line || '']; return clean(t || L.fallback || ISK_LAND); };
   function credential() {
     const D = BS.D, fm = D.format || {}, df = fm.defaults || {}, E = BS.E, era = BS.era, FR = BS.FR || {}, m = BS.m, P = curP(), S = sheetOf(P), y = oyear();
@@ -1863,7 +1863,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
       } else {
         L.push('命路：' + F.path + '（先行者）');
         L.push('职业格：' + (F.weapon || '未认兵') + '·' + sty + '（先行者）');
-        L.push('※ 这一年这一路还没有名字，也没有路册，我是头一批走它的人。叙述照那时候的叫法写，墙上的人叫不出名字，只说我会那一手。');
+        L.push('※ 这一年这一路还没有名字，也没有路册，我是第一批走它的人。叙述照那时候的叫法写，墙上的人叫不出名字，只说我会那一手。');
       }
     }
     L.push('');

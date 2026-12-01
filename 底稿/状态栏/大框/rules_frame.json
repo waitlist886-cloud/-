@@ -1369,7 +1369,7 @@
  },
  {
   "name": "主角·立绘·地址·头像",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})｜头像[:：](https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜]))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘[｜:：]\\s*[^｜\\nh<]{0,10}?(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})[^｜\\n]{0,4}｜\\s*头像[:：]\\s*[^｜\\nh<]{0,4}?(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜]))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$4\")!important;--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--art:url(\"$3\")!important;--por:none!important}.custom-styles .sz-doll-fig{--pcd:url(\"$3\")!important;--pcsz:contain!important;--pcon:0!important;--art:url(\"$3\")!important;--por:none!important;--pczd:block!important}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1377,7 +1377,7 @@
  },
  {
   "name": "主角·立绘·地址",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜])(?!｜头像))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘[｜:：]\\s*[^｜\\nh<]{0,10}?(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜])(?![^｜\\n]{0,4}｜\\s*头像))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$3\")!important;--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--art:url(\"$3\")!important;--por:none!important}.custom-styles .sz-doll-fig{--pcd:url(\"$3\")!important;--pcsz:contain!important;--pcon:0!important;--art:url(\"$3\")!important;--por:none!important;--pczd:block!important}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1385,7 +1385,7 @@
  },
  {
   "name": "主角·立绘·照身份·大族",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(半兽人|兽耳族|半身人|提夫林|兽人|矮人|人类|魔族|龙裔|精灵)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(半身人|兽耳族|提夫林|半兽人|龙裔|兽人|矮人|人类|精灵|魔族)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1393,7 +1393,7 @@
  },
  {
   "name": "主角·立绘·照身份·分支",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(列车提夫林|迷宫都市人|商旅半身人|营地半兽人|丘陵半身人|火门提夫林|市集半身人|混居半兽人|垒生半兽人|边境提夫林|赎罪者之后|天脊龙裔|铃尾狐族|骨谷孤雏|垒工矮人|断崖矮人|帝都魔族|炉脉矮人|高等精灵|契约矮人|苍银龙裔|被捡到的|圣堂属民|赤焰龙裔|城市兽耳|林猎支系|逐风狼族|圣域之卵|半精灵|风铃人|月镜人|梦魇系|夜翼系|木精灵|炎角系|晨曦人|轰狱系|白骸系|绯宴系|海港人|暗精灵|契约民|蔷薇人|深潮系|垒民|远裔)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(混居半兽人|赎罪者之后|迷宫都市人|列车提夫林|边境提夫林|商旅半身人|垒生半兽人|火门提夫林|营地半兽人|丘陵半身人|市集半身人|炉脉矮人|林猎支系|垒工矮人|圣堂属民|赤焰龙裔|逐风狼族|圣域之卵|高等精灵|帝都魔族|苍银龙裔|城市兽耳|契约矮人|铃尾狐族|断崖矮人|骨谷孤雏|被捡到的|天脊龙裔|蔷薇人|木精灵|风铃人|月镜人|暗精灵|契约民|半精灵|夜翼系|海港人|晨曦人|轰狱系|白骸系|炎角系|梦魇系|绯宴系|深潮系|远裔|垒民)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1409,7 +1409,7 @@
  },
  {
   "name": "主角·立绘·收",
-  "regex": "/§面板｜立绘｜[^\\n]*\\n?/g",
+  "regex": "/§面板｜立绘[｜:：][^\\n]*\\n?/g",
   "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
