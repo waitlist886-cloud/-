@@ -20,7 +20,9 @@ step 四纪大框
 $PY 底稿/状态栏/大框/make_four_era_card.py out/发布卡_迷宫纪大框/底本_发布卡_11-08.json "$V/奥尔德兰_日里版_四纪全卷_测试v12.json" "$F" > "$F/make.log" 2>&1 || { echo "四纪大框失败"; tail -8 "$F/make.log" | cut -c1-300; exit 1; }
 tail -3 "$F/make.log" | cut -c1-300
 step 样式外链
-$PY 底稿/状态栏/外链样式/css_cdn.py "$F/奥尔德兰_四纪大框.json" "$F/奥尔德兰_四纪大框_css.json" 2>&1 | tail -2 | cut -c1-240 || exit 1
+# 11-30 上一回的出卡留着，这一步失败了也认得出来，先删；管道里看 css_cdn 自己的退出码（tail 的是 0）
+rm -f "$F/奥尔德兰_四纪大框_css.json"
+$PY 底稿/状态栏/外链样式/css_cdn.py "$F/奥尔德兰_四纪大框.json" "$F/奥尔德兰_四纪大框_css.json" 2>&1 | tail -2 | cut -c1-240; [ "${PIPESTATUS[0]}" = 0 ] || { echo "样式外链失败"; exit 1; }
 [ -f "$F/奥尔德兰_四纪大框_css.json" ] || { echo "样式外链没出卡"; exit 1; }
 step 薄壳
 cp "$F/奥尔德兰_四纪大框_css.json" "$O/奥尔德兰_四纪大框_原介绍页.json" || exit 1

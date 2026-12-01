@@ -54,8 +54,10 @@ RULES = [
     # 平台的显示正则至多五百条（split_card 核的），这一组能并的都并了：签和状态各一条，写得不合六栏、没写伤和异常的走空的那一支
     ('浮栏·签', r'/^§浮签｜(?:[^｜\n]{0,60}｜[^｜\n]{0,40}｜([^｜\n"<>]{0,20})｜([^｜\n"<>]{0,30})｜[^｜\n]{0,40}｜|[^\n]*｜)([^｜\n"<>]{0,16})$/gm',
      '<u class="sz-pfm" data-v="$3"></u><small class="k-lv" data-v="$1">$1 · $2</small>ⓔ'),
-    ('浮栏·状态', r'/^' + ST + r'(?: ?｜ ?伤 ([^ ｜\n"<>][^｜\n"<>]{0,40}?) ?｜ ?污染 ([^ ｜\n"<>][^｜\n"<>]{0,16}?) ?｜ ?异常 ([^ ｜\n"<>][^｜\n"<>]{0,60}?) *|[^\n]*)$/gm',
-     NUMS + '<span class="k-cs">' + COND % ('伤', 9, '伤', 9) + COND % ('污染', 10, '污染', 10) + COND % ('异常', 11, '异常', 11) + '</span>ⓔ'),
+    ('浮栏·状态', r'/^' + ST + r'(?: ?｜ ?伤 ([^ ｜\n"<>][^｜\n"<>]{0,40}?) ?｜ ?污染 ([^ ｜\n"<>][^｜\n"<>]{0,16}?) ?｜ ?异常 ([^ ｜\n"<>][^｜\n"<>]{0,60}?) *(?:｜([^\n"<>]{0,160})|)|[^\n]*)$/gm',
+     NUMS + '<span class="k-cs">' + COND % ('伤', 9, '伤', 9) + COND % ('污染', 10, '污染', 10) + COND % ('异常', 11, '异常', 11) + '<em class="k-cx">｜$12</em></span>ⓔ'),
+    # 11-30 状态行后头接的饮食、精神、环境几栏（顺序不拘，别的字不出）
+    ('浮栏·状态·后栏', r'/｜ ?(饮食|精神|环境) ([^｜<\n"]{1,60})(?=[^<\n]{0,200}<\/em>)/g', '<span class="k-c" data-k="$1" data-v="$2"><b>$1</b>$2</span>'),
     ('浮栏·此刻', r'/^§浮行｜此刻｜(?:动作[ ：:]|)([^｜\n"<>]{0,30})(?:｜ ?增益[ ：:]([^｜\n"<>]{0,90})|)(?:｜ ?减益[ ：:]([^｜\n"<>]{0,90})|)[^\n]*$/gm',
      '<span class="k-act" data-v="$1"><b>此刻</b>$1</span><span class="k-up" data-v="$2"><b>增益</b>$2</span><span class="k-dn" data-v="$3"><b>减益</b>$3</span>ⓔ'),
     # 增益、减益一串（顿号隔开）拆成一颗一颗的小标
@@ -202,6 +204,13 @@ def css():
     import buff_words as BW      # 11-30 增益写进了异常的，标签改「增益」、换增益的颜色
     w(BW.sel(P + '.sz-pfk .k-c[data-k="异常"]') + '>b{font-size:0!important;background:#7fd9a0}')
     w(BW.sel(P + '.sz-pfk .k-c[data-k="异常"]') + '>b::before{content:"增益";font-size:10.5px}')
+    # 11-30 饮食、精神、环境（状态行后头接的几栏，拆在 .k-cx 里）；吃喝写进了异常的改标「饮食」
+    w(P + '.sz-pfk .k-cx{font-size:0;display:contents}')
+    w(P + '.sz-pfk .k-cx>.k-c{font-size:12px}')
+    for k, (_, _, tag) in BW.KINDS.items():
+        w(P + '.sz-pfk .k-c[data-k="%s"]>b{background:%s!important}' % (k, tag))
+    w(BW.sel_food(P + '.sz-pfk .k-c[data-k="异常"]') + '>b{font-size:0!important;background:%s!important}' % BW.KINDS['饮食'][2])
+    w(BW.sel_food(P + '.sz-pfk .k-c[data-k="异常"]') + '>b::before{content:"饮食";font-size:10.5px}')
     w(P + '.sz-pfk .k-cs{display:flex!important;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--fm-ink2)}')
     w(P + '.sz-pfk .k-c:is([data-v=""],[data-v="无"],[data-v="暂无"],[data-v="0%"]){display:none}')
     w(P + '.sz-pfk .k-c>b{background:color-mix(in srgb, var(--fm-ink2) 80%, transparent)}')

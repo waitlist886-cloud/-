@@ -223,6 +223,13 @@ def tables():
     w(BW.sel('.sz-cond i[data-k="异常"]') + '{color:#cdf3d9;background:rgb(80 170 110 / .26)}')
     w(BW.sel('.sz-cond i[data-k="异常"]') + ' small{font-size:0}')
     w(BW.sel('.sz-cond i[data-k="异常"]') + ' small::before{content:"增益";font-size:10.5px}')
+    # 11-30 饮食、精神、环境三栏各一种颜色；吃喝写进了异常的改标「饮食」（写在增益后头，两边都沾的归饮食）
+    for k, (ink, bg, _) in BW.KINDS.items():
+        w('.sz-cond i[data-k="%s"]{color:%s!important;background:%s!important}' % (k, ink, bg))
+    ink, bg, _ = BW.KINDS['饮食']
+    w(BW.sel_food('.sz-cond i[data-k="异常"]') + '{color:%s;background:%s}' % (ink, bg))
+    w(BW.sel_food('.sz-cond i[data-k="异常"]') + ' small{font-size:0}')
+    w(BW.sel_food('.sz-cond i[data-k="异常"]') + ' small::before{content:"饮食";font-size:10.5px}')
     # 地图：地标的位置、颜色、标名字的门槛、点开的卡片；玩家在哪认地名。后写的盖先写的，泛的在前
     MAP = json.load(open(os.path.join(HERE, 'map_data.json'), encoding='utf-8'))
     def cs(v):

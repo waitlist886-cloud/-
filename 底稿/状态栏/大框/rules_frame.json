@@ -833,8 +833,16 @@
  },
  {
   "name": "浮栏·状态",
-  "regex": "/^§浮行｜状态｜HP (\\d{1,6})\\/(\\d{1,6}) MP (\\d{1,6})\\/(\\d{1,6}) SP (\\d{1,6})\\/(\\d{1,6}) 架势 (\\d{1,6})\\/(\\d{1,6})(?: ?｜ ?伤 ([^ ｜\\n\"<>][^｜\\n\"<>]{0,40}?) ?｜ ?污染 ([^ ｜\\n\"<>][^｜\\n\"<>]{0,16}?) ?｜ ?异常 ([^ ｜\\n\"<>][^｜\\n\"<>]{0,60}?) *|[^\\n]*)$/gm",
-  "replaceString": "<span class=\"k-rs\"><span class=\"k-r\"><b>HP</b><em>$1 / $2</em></span><span class=\"k-r\"><b>MP</b><em>$3 / $4</em></span><span class=\"k-r\"><b>SP</b><em>$5 / $6</em></span><span class=\"k-r\"><b>架势</b><em>$7 / $8</em></span></span><span class=\"k-cs\"><span class=\"k-c\" data-k=\"伤\" data-v=\"$9\"><b>伤</b>$9</span><span class=\"k-c\" data-k=\"污染\" data-v=\"$10\"><b>污染</b>$10</span><span class=\"k-c\" data-k=\"异常\" data-v=\"$11\"><b>异常</b>$11</span></span>ⓔ",
+  "regex": "/^§浮行｜状态｜HP (\\d{1,6})\\/(\\d{1,6}) MP (\\d{1,6})\\/(\\d{1,6}) SP (\\d{1,6})\\/(\\d{1,6}) 架势 (\\d{1,6})\\/(\\d{1,6})(?: ?｜ ?伤 ([^ ｜\\n\"<>][^｜\\n\"<>]{0,40}?) ?｜ ?污染 ([^ ｜\\n\"<>][^｜\\n\"<>]{0,16}?) ?｜ ?异常 ([^ ｜\\n\"<>][^｜\\n\"<>]{0,60}?) *(?:｜([^\\n\"<>]{0,160})|)|[^\\n]*)$/gm",
+  "replaceString": "<span class=\"k-rs\"><span class=\"k-r\"><b>HP</b><em>$1 / $2</em></span><span class=\"k-r\"><b>MP</b><em>$3 / $4</em></span><span class=\"k-r\"><b>SP</b><em>$5 / $6</em></span><span class=\"k-r\"><b>架势</b><em>$7 / $8</em></span></span><span class=\"k-cs\"><span class=\"k-c\" data-k=\"伤\" data-v=\"$9\"><b>伤</b>$9</span><span class=\"k-c\" data-k=\"污染\" data-v=\"$10\"><b>污染</b>$10</span><span class=\"k-c\" data-k=\"异常\" data-v=\"$11\"><b>异常</b>$11</span><em class=\"k-cx\">｜$12</em></span>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "浮栏·状态·后栏",
+  "regex": "/｜ ?(饮食|精神|环境) ([^｜<\\n\"]{1,60})(?=[^<\\n]{0,200}<\\/em>)/g",
+  "replaceString": "<span class=\"k-c\" data-k=\"$1\" data-v=\"$2\"><b>$1</b>$2</span>",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2961,7 +2969,7 @@
  },
  {
   "name": "况",
-  "regex": "/^§况 (伤|污染|异常) ([^\\n]*)$/gm",
+  "regex": "/^§况 (伤|污染|异常|饮食|精神|环境) ([^\\n]*)$/gm",
   "replaceString": "<i data-k=\"$1\" data-v=\"$2\"><small>$1</small>$2</i>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
