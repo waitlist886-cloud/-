@@ -5,7 +5,7 @@
 #   §物品、§装备 行末添两栏：｜特性 【爆汁】力量、【龙息之辛】魔力潜力、【腥】负　｜来历 派派做的、刚出锅、朱亚的圣火祝福过
 #     （料理另认 ｜饭技能 甲、乙，骨架没写，模型照 DLC 的条目写了也画得出）
 #   正文里开饭那一段末尾单起一行：§膳｜菜名｜品质档｜特性 甲、乙、丙｜饭技能 甲、乙｜管到 这一仗打完
-#   家业添四种卡：灵田、酱坊（酿窖）、馆子、作坊（estate_page.py 的 KIND_W），卡里一栏 ｜特性 【醇厚】七段、【甜度】四段 也画成特性条。
+#   家业添四种卡：祝福之田、发酵工房（酿酒所）、料理店、工房（estate_page.py 的 KIND_W），卡里一栏 ｜特性 【醇厚】七段、【甜度】四段 也画成特性条。
 #
 # 做法：
 # - 小卡：§物品、§装备 展开出来的小卡，那一句（sz-tip-b）后头还带着 ｜特性 …｜来历 …，「小卡·特性来历」把它们挪出来各成一块
@@ -16,7 +16,7 @@
 #   味道词照方向稿第二节的表认（食材十二条一条七段、器物十三条一条五段），右边写了「几段」的照段数，右边写了器物那一维（耐火、坚……）的照五段；
 #   认不出的不画方块。负特性（腥、苦、毒……，或者右边写「负」）暗红，右边写「稀有」的带一点光。
 # - 开饭：§膳 一行在正文里展开成一张小卡（照检定面板那样插在正文里），左边一只盘子（先借 bagi 吃喝那几格），右边特性一列、饭技能、管到什么时候；
-#   品质档七档（焦糊的、勉强能吃的、家常的、像样的、馆子里的、宫廷的、传说的）照字认，焦糊发黑、传说带光，都是样式。
+#   品质档七档（焦糊的、勉强能吃的、家常的、像样的、名店的、宫廷的、传说的）照字认，焦糊发黑、传说带光，都是样式。
 # - 背包里的料理：品阶那一格写七档的叫法，格子照档换颜色和星数（焦糊整格发黑，传说照 Legend）；名字里带饭、锅、汤这些的先借 bagi 现成的几格当图标。
 # 接法：make_rules_frame.py 三处插（RULES_MEAL 在检定面板后头、TIP_RULE 在「物品·简」后头、LINE_RULES 在「拆行·去空行」后头），
 #   estate_page.py 添「业·特性」一条；make_css_frame.py 在 bag_icons 后头接 css()。
@@ -81,7 +81,7 @@ GEAR_DIMS = [d for d, _ in GEAR] + ['耐火', '耐寒', '耐雷', '耐蚀', '温
 NEG = ['腥', '苦', '涩', '臭', '焦', '柴', '霉', '馊', '毒', '麻', '致幻', '催吐', '渊染', '残响', '诅', '躁', '沉', '胀', '禁忌']
 DUAN = [('一段', 1), ('二段', 2), ('两段', 2), ('三段', 3), ('四段', 4), ('五段', 5), ('六段', 6), ('七段', 7)]
 # 七档（方向稿第六节第 3 小节）：认的字、颜色、几颗星
-GRADES = [('焦糊', '#5b524b', 1), ('勉强', '#8a857b', 1), ('家常', '', 2), ('像样', '#7fc79a', 3), ('馆子', '#6fa8ec', 4), ('宫廷', '#b98af0', 5), ('传说', '#f0b64e', 7)]
+GRADES = [('焦糊', '#5b524b', 1), ('勉强', '#8a857b', 1), ('家常', '', 2), ('像样', '#7fc79a', 3), ('名店', '#6fa8ec', 4), ('宫廷', '#b98af0', 5), ('传说', '#f0b64e', 7)]
 
 
 def g(n):
@@ -250,15 +250,15 @@ CSS = r'''
 @R@ .sz-it[data-q*="勉强"] .sz-pad .sz-ic{filter:saturate(.45) brightness(.82) drop-shadow(0 3px 3px rgb(0 0 0 / .42))}
 @ICONS@
 
-/* ---------- 家业：灵田、酱坊（酿窖）、馆子、作坊（卡的样子照产业那一张；母种、母曲一格压一枚记号，育了几代、陈了几年一个大数） ---------- */
-@R@ .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]){grid-column:auto}
-@R@ .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-h{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto}
-@R@ .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-s{grid-column:2;grid-row:3;justify-self:start;margin-top:6px;max-width:100%}
-@R@ .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-ic{align-self:start}
-@R@ .sz-es[data-k="灵田"]{--ec:color-mix(in srgb, var(--fm-acc) 35%, #8fd47a)}
-@R@ .sz-es:is([data-k="酱坊"],[data-k="酿窖"]){--ec:color-mix(in srgb, var(--fm-acc) 40%, #d8915a)}
-@R@ .sz-es[data-k="馆子"]{--ec:color-mix(in srgb, var(--fm-acc) 40%, #ec8468)}
-@R@ .sz-es[data-k="作坊"]{--ec:color-mix(in srgb, var(--fm-acc) 45%, #c9a46e)}
+/* ---------- 家业：祝福之田、发酵工房（酿酒所）、料理店、工房（卡的样子照产业那一张；母种、母曲一格压一枚记号，育了几代、陈了几年一个大数） ---------- */
+@R@ .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]){grid-column:auto}
+@R@ .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-h{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto}
+@R@ .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-s{grid-column:2;grid-row:3;justify-self:start;margin-top:6px;max-width:100%}
+@R@ .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-ic{align-self:start}
+@R@ .sz-es[data-k="祝福之田"]{--ec:color-mix(in srgb, var(--fm-acc) 35%, #8fd47a)}
+@R@ .sz-es:is([data-k="发酵工房"],[data-k="酿酒所"]){--ec:color-mix(in srgb, var(--fm-acc) 40%, #d8915a)}
+@R@ .sz-es[data-k="料理店"]{--ec:color-mix(in srgb, var(--fm-acc) 40%, #ec8468)}
+@R@ .sz-es[data-k="工房"]{--ec:color-mix(in srgb, var(--fm-acc) 45%, #c9a46e)}
 @R@ @KS@ .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"]){grid-column:1 / -1;padding:9px 12px 10px 46px;border-radius:9px;
   background:linear-gradient(100deg, color-mix(in srgb, var(--ec) 18%, transparent), transparent 85%);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ec) 40%, transparent)}
 @R@ @KS@ .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"])::before{content:"";position:absolute;left:12px;top:50%;width:24px;height:24px;margin-top:-12px;background:var(--fm-acc2);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
@@ -269,11 +269,11 @@ CSS = r'''
 @R@ @KS@ .es-r:is([data-k^="育"],[data-k^="陈了"],[data-k^="陈年"],[data-k^="养了"],[data-k="代"],[data-k="代数"])>span{font-family:var(--fm-serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--fm-head)}
 @R@ @KS@ .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"]){padding-left:25px;--g:@PEOPLE@}
 @R@ @KS@ .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"])::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;background:var(--fm-acc);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
-@R@ .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"])>ul.es-b{grid-template-columns:minmax(0,1fr)}
+@R@ .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"])>ul.es-b{grid-template-columns:minmax(0,1fr)}
 @R@ .es-trs{grid-column:1 / -1}
 @R@ .es-trs>small{display:block;margin-bottom:1px;font-size:10.5px!important;letter-spacing:.16em;color:var(--fm-acc);opacity:.92}
 @R@ .es-tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:3px}
-@R@ .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-tl{grid-template-columns:minmax(0,1fr)}
+@R@ .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-tl{grid-template-columns:minmax(0,1fr)}
 @R@ .es-tl .sz-tr{color:var(--fm-ink)}
 @RP@ .es-tl .sz-tr:not([data-k*="负"]){--tw:#7a4f12;--tc:#b8862c}
 @R@ .es-tl .sz-tr>small{color:var(--fm-ink2)}
@@ -291,7 +291,7 @@ CSS = r'''
 @media (prefers-reduced-motion:reduce){@R@ :is(.sz-meal,.ml-art>.sz-ic,.ml-st,.ml-art::before,.ml-fx::after){animation:none!important}}
 '''
 
-KS = '.sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"])'   # 家业这几样只认生活技能那四种卡，别的卡里同名的栏照旧
+KS = '.sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"])'   # 家业这几样只认生活技能那四种卡，别的卡里同名的栏照旧
 PEOPLE = _svg('<circle cx="8.500" cy="8" r="3"/><path d="M2.500 20c.3-4 2.700-6.500 6-6.500s5.700 2.500 6 6.500"/><circle cx="17" cy="9" r="2.400"/><path d="M16 14c3 0 5 2 5.500 5.500"/>')
 
 

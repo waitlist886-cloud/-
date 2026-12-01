@@ -217,12 +217,59 @@ def _sel(a, words, also=None, pre='.sz-it'):
 
 
 def _pos(xy):
-    return '--ix:%d;--iy:%d' % xy
+    return '--ix:%d;--iy:%d;--isp:initial;--iny:initial' % xy   # 12-01：生活那一张图（life.webp）用 --isp 换图，别的格子要把它清掉
+
+
+# ---------------- 生活图标（12-01，生活技能 DLC）：life.webp，12 列 16 行，一行是 底稿/图标/life/清单.tsv 里的一张 ----------------
+# 认的字照清单那一栏，“形制＋材质”写的是两头各有一个才认。次序照 底稿/图标/life/抢字.md：材料（l9、l10）接在 NAMES 末尾、兵器之前，
+# 别的接在 LATE 后头、专属器物之前，食材 → 器具 → 家具 → 兵器 → 料理；一类里头认的字被别一格的字包着的排在前头（长的盖短的）
+LIFE_TSV = os.path.join(ROOT, '底稿', '图标', 'life', '清单.tsv')
+LIFE_ROWS = 16
+LIFE_LATE = ['食材', '器具', '家具', '武器与装备', '料理']
+
+
+def _life_words(w):
+    import re as _re
+    w = _re.sub(r'（[^）]*）', '', w)
+    if '＋' in w:
+        a, b = w.split('＋')
+        return [x for x in a.split('、') if x], [x for x in b.split('、') if x]
+    return [x for x in w.split('、') if x], None
+
+
+def life_cells():
+    out = []
+    for line in open(LIFE_TSV, encoding='utf-8').read().splitlines()[1:]:
+        g_, sheet, row, col, name, words, cat = line.split('	')[:7]
+        n = int(g_[1:])
+        ws, also = _life_words(words)
+        out.append({'n': n, 'x': (n - 1) % 12, 'y': (n - 1) // 12, 'name': name, 'w': ws, 'also': also, 'cat': cat})
+    return out
+
+
+def _life_order(cells):
+    # 一格的某个字是别一格某个字的一截（短的那一格）排在前头；拓扑排，打不开的照格号
+    def sub(a, b):
+        return a is not b and any(x != y and x in y for x in a['w'] for y in b['w'])
+    left, out = list(cells), []
+    while left:
+        free = [c for c in left if not any(sub(o, c) for o in left)] or left[:1]
+        c = min(free, key=lambda c: c['n'])
+        out.append(c)
+        left.remove(c)
+    return out
+
+
+def life_decls(cats):
+    out = []
+    for c in _life_order([c for c in life_cells() if c['cat'] in cats]):
+        out.append('%s{--isp:var(--bag-life);--iny:%d;--ix:%d;--iy:%d}' % (_sel('n', c['w'], c['also']), LIFE_ROWS - 1, c['x'], c['y']))
+    return out
 
 
 def _weapon(a, col, words, el, pre='.sz-it'):
     row = 'var(--w,0)' if not el else 'min(var(--w,0),2 - min(1,max(var(--e,0) - %d,%d - var(--e,0))) * min(1,var(--e,0)))' % (el, el)
-    return '%s:where(:not([data-c="材料"])){--ix:%d;--iy:calc(%d + %s)}' % (_sel(a, words, pre=pre), col, G0, row)
+    return '%s:where(:not([data-c="材料"])){--ix:%d;--iy:calc(%d + %s);--isp:initial;--iny:initial}' % (_sel(a, words, pre=pre), col, G0, row)
 
 
 def tables():
@@ -240,15 +287,20 @@ def tables():
     w('.sz-it:is([data-n*="附魔"],[data-n*="符文"],[data-n*="魔导"]){--w:2}')
     for e in NAMES:
         w('%s{%s}' % (_sel('n', e[1], e[2] if len(e) > 2 else None), _pos(e[0])))
+    for d in life_decls(['材料']):
+        w(d)
     for col, words, el in WEAPONS:
         w(_weapon('n', col, words, el))
     for e in LATE:
         w('%s{%s}' % (_sel('n', e[1]), _pos(e[0])))
+    for cat in LIFE_LATE:
+        for d in life_decls([cat]):
+            w(d)
     for xy, kws in TYPE_GEAR:
         w('.sz-it[data-c="未装备"]:where(%s){%s}' % (_attr('t', kws), _pos(xy)))
     for col, words, el in WEAPONS:
         row = 'var(--w,0)' if not el else 'min(var(--w,0),2 - min(1,max(var(--e,0) - %d,%d - var(--e,0))) * min(1,var(--e,0)))' % (el, el)
-        w('.sz-it[data-c="未装备"]:where(%s){--ix:%d;--iy:calc(%d + %s)}' % (_attr('t', words), col, G0, row))
+        w('.sz-it[data-c="未装备"]:where(%s){--ix:%d;--iy:calc(%d + %s);--isp:initial;--iny:initial}' % (_attr('t', words), col, G0, row))
     # 专属器物：一组（纪、品阶）一条把图、颜色、星数、小卡上的字钉死，再一件一条给格子和原画
     lay = relic_layout()
     rs = relics()
@@ -338,7 +390,7 @@ CSS = r'''
 
 
 def css():
-    rep = [('@TABLES@', tables()), ('@SHEETVARS@', ';'.join('--bagr-%s:url("__ART__/%s")' % (s, f) for s, (f, _) in SHEETS.items())),
+    rep = [('@TABLES@', tables()), ('@SHEETVARS@', ';'.join(['--bagr-%s:url("__ART__/%s")' % (s, f) for s, (f, _) in SHEETS.items()] + ['--bag-life:url("__ART__/life.webp")'])),
            ('@MARK_R@', MARK_R), ('@MARK_L@', MARK_L), ('@STAR@', STAR), ('@STAR_U@', STAR_U), ('@BGQ@', BGQ), ('@UBG@', UBG), ('@UTB@', UTB), ('@RINGS@', RINGS),
            ('@SHOWN@', ','.join(R + ' ' + s for s in SHOWN))]
     out = CSS

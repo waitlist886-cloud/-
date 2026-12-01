@@ -4406,7 +4406,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
   background:linear-gradient(var(--fm-ink2),var(--fm-ink2)) center/100% 1.5px no-repeat, linear-gradient(var(--fm-ink2),var(--fm-ink2)) center/1.5px 100% no-repeat}
 .rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="炉"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="灶"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="火塘"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="壁炉"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="篝火"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-3-1-5 0-7z%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="药"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="医"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="疗"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="净化"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="担架"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="伤兵"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7.500 15h9%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="工作台"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="工坊"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="作坊"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="缝"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="木工"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="工台"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="机关"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 4l6 6-3 3-6-6zM12.500 8.500L4 17l3 3 8.500-8.500%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="工作台"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="工坊"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="工房"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="作坊"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="缝"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="木工"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="工台"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="机关"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 4l6 6-3 3-6-6zM12.500 8.500L4 17l3 3 8.500-8.500%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="仓"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="库"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="窖"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="货架"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="封印箱"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="箱"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="粮"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="床"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="卧"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="宿"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="客房"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="房间"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="铺位"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="通铺"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="帐"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 18V7M3 13h18v5M21 18v-5a3 3 0 00-3-3h-7v3%22/%3E%3Ccircle cx=%227%22 cy=%2210%22 r=%221.600%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="书"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="资料"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="地图"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="桌"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="档案"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="议事"],.rili-markdown-renderer:has(.sz-hud) .es-fg>i[data-n*="账"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 2h13v-4M9 7h6%22/%3E%3C/svg%3E")}
@@ -4434,11 +4434,11 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="据点"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 11.500l9-7.500 9 7.500M5.500 9.800V20h13V9.800M10 20v-6h4v6M16 5.500V3.500h2v3.600%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="产业"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4v16M7.500 20h9M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z%22/%3E%3Ccircle cx=%2212%22 cy=%224%22 r=%221.200%22 fill=%22black%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="领地"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 21V11h3V8h3v3h6V8h3v3h3v10zM10 21v-4a2 2 0 014 0v4M12 8V2.500h5l-1.500 1.800L17 6h-5%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="灵田"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 20h18M12 20v-7M12 13c0-4-3-6.500-7-6.500 0 4 3 6.500 7 6.500zM12 15c0-3.500 2.500-6 7-6 0 3.500-2.500 6-7 6z%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="酱坊"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3h8M9 3v3c-3 1-4 3.500-4 6.500V19a2 2 0 002 2h10a2 2 0 002-2v-6.500c0-3-1-5.500-4-6.500V3M5 12h14%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="酿窖"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 4h12M6 20h12M7 4c-2 3-2 13 0 16M17 4c2 3 2 13 0 16M5.500 9h13M5.500 15h13%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="馆子"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12h18a9 9 0 01-18 0zM9 8c-1-1.500 1-2.500 0-4M13 8c-1-1.500 1-2.500 0-4M17 8c-1-1.500 1-2.500 0-4%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="作坊"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 15l9-9 3 3-9 9H3zM13.500 4.500l2-2 6 6-2 2M14 14l6 6M17 17l2-2%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="祝福之田"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 20h18M12 20v-7M12 13c0-4-3-6.500-7-6.500 0 4 3 6.500 7 6.500zM12 15c0-3.500 2.500-6 7-6 0 3.500-2.500 6-7 6z%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="发酵工房"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3h8M9 3v3c-3 1-4 3.500-4 6.500V19a2 2 0 002 2h10a2 2 0 002-2v-6.500c0-3-1-5.500-4-6.500V3M5 12h14%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="酿酒所"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 4h12M6 20h12M7 4c-2 3-2 13 0 16M17 4c2 3 2 13 0 16M5.500 9h13M5.500 15h13%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="料理店"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12h18a9 9 0 01-18 0zM9 8c-1-1.500 1-2.500 0-4M13 8c-1-1.500 1-2.500 0-4M17 8c-1-1.500 1-2.500 0-4%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="工房"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 15l9-9 3 3-9 9H3zM13.500 4.500l2-2 6 6-2 2M14 14l6 6M17 17l2-2%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"]{--ec:var(--fm-acc2);padding-top:18px;background:radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--ec) 20%, transparent), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ec) 7%, transparent), transparent), var(--fm-panel)}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"] .es-h{column-gap:16px;margin-bottom:15px}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"] .es-ic{width:56px;height:66px;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 4px 8px rgb(0 0 0 / .45))}
@@ -4537,28 +4537,28 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.era-moon) .sz-es[data-k="领地"] .es-k::after{content:"封土";font-size:10.5px}
 .rili-markdown-renderer:has(.era-strife) .sz-es[data-k="领地"] .es-k{font-size:0!important}
 .rili-markdown-renderer:has(.era-strife) .sz-es[data-k="领地"] .es-k::after{content:"防区";font-size:10.5px}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="灵田"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="灵田"] .es-k::after{content:"田";font-size:10.5px}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="灵田"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="灵田"] .es-k::after{content:"屯田";font-size:10.5px}
-.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="灵田"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="灵田"] .es-k::after{content:"田产";font-size:10.5px}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酱坊"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酱坊"] .es-k::after{content:"酱缸";font-size:10.5px}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酱坊"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酱坊"] .es-k::after{content:"伙房的酱窖";font-size:10.5px}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酿窖"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酿窖"] .es-k::after{content:"酒窖";font-size:10.5px}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酿窖"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酿窖"] .es-k::after{content:"伙房的酒窖";font-size:10.5px}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="馆子"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="馆子"] .es-k::after{content:"饭棚";font-size:10.5px}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="馆子"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="馆子"] .es-k::after{content:"伙房";font-size:10.5px}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="作坊"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="作坊"] .es-k::after{content:"匠棚";font-size:10.5px}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="作坊"] .es-k{font-size:0!important}
-.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="作坊"] .es-k::after{content:"匠作";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="祝福之田"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="祝福之田"] .es-k::after{content:"受祝的田";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="祝福之田"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="祝福之田"] .es-k::after{content:"屯田";font-size:10.5px}
+.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="祝福之田"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="祝福之田"] .es-k::after{content:"田产";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="发酵工房"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="发酵工房"] .es-k::after{content:"酱缸";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="发酵工房"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="发酵工房"] .es-k::after{content:"伙房的酱窖";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酿酒所"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酿酒所"] .es-k::after{content:"酒窖";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酿酒所"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酿酒所"] .es-k::after{content:"伙房的酒窖";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="料理店"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="料理店"] .es-k::after{content:"饭棚";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="料理店"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="料理店"] .es-k::after{content:"伙房";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="工房"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="工房"] .es-k::after{content:"匠棚";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="工房"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="工房"] .es-k::after{content:"匠作";font-size:10.5px}
 
 /* ---------- 魔宠和坐骑：同行页里排在队友底下，一只一张 ---------- */
 .rili-markdown-renderer:has(.sz-hud) .sz-pz{display:none}
@@ -4676,39 +4676,39 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 @media (prefers-reduced-motion:reduce){.rili-markdown-renderer:has(.sz-hud) :is(.sz-es,.sz-pet,.es-lad>i>b::before,.es-trk::after){animation:none!important;transition:none!important}}
 
 /* ==== 背包格子（第三轮）：品阶的渐变底、图标居中、底下一条数量、角上的小记号；专属器物的小卡顶上是原画 ==== */
-:root:has(#conversation):has(.sz-hud){--sz-sprite:url("__ART__/bagi.webp");--bagr-m:url("__ART__/bagr_moon.webp");--bagr-s:url("__ART__/bagr_strife.webp");--bagr-b:url("__ART__/bagr_bronze.webp");--bagr-z:url("__ART__/bagr_maze.webp");--bagr-k:url("__ART__/bagr_base.webp");--bag-mr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M1 1h19L1 20z' fill='%23f6d27a' stroke='%234a3208' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M3.4 3.4h10.2L3.4 13.6z' fill='%23fff3c8' fill-opacity='.55'/%3E%3Cpath d='M7.2 3.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z' fill='%236a3d06'/%3E%3C/svg%3E");--bag-ml:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='9.5' cy='9.5' r='7.6' fill='%2317142a' fill-opacity='.88' stroke='%23efe6cf' stroke-opacity='.75' stroke-width='.9'/%3E%3Cpath d='M7 8.8V7.4a2.5 2.5 0 015 0v1.4' fill='none' stroke='%23efe6cf' stroke-width='1.3'/%3E%3Crect x='5.8' y='8.8' width='7.4' height='5.2' rx='1.1' fill='%23efe6cf'/%3E%3C/svg%3E")}
+:root:has(#conversation):has(.sz-hud){--sz-sprite:url("__ART__/bagi.webp");--bagr-m:url("__ART__/bagr_moon.webp");--bagr-s:url("__ART__/bagr_strife.webp");--bagr-b:url("__ART__/bagr_bronze.webp");--bagr-z:url("__ART__/bagr_maze.webp");--bagr-k:url("__ART__/bagr_base.webp");--bag-life:url("__ART__/life.webp");--bag-mr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M1 1h19L1 20z' fill='%23f6d27a' stroke='%234a3208' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M3.4 3.4h10.2L3.4 13.6z' fill='%23fff3c8' fill-opacity='.55'/%3E%3Cpath d='M7.2 3.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z' fill='%236a3d06'/%3E%3C/svg%3E");--bag-ml:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='9.5' cy='9.5' r='7.6' fill='%2317142a' fill-opacity='.88' stroke='%23efe6cf' stroke-opacity='.75' stroke-width='.9'/%3E%3Cpath d='M7 8.8V7.4a2.5 2.5 0 015 0v1.4' fill='none' stroke='%23efe6cf' stroke-width='1.3'/%3E%3Crect x='5.8' y='8.8' width='7.4' height='5.2' rx='1.1' fill='%23efe6cf'/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud){--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg fill='%23fff' fill-opacity='.13'%3E%3Cpath d='M17 4l1.6 6.4L25 12l-6.4 1.6L17 20l-1.6-6.4L9 12l6.4-1.6z'/%3E%3Ccircle cx='0' cy='29' r='1.2'/%3E%3Ccircle cx='34' cy='29' r='1.2'/%3E%3Cpath d='M0 0l.8 3 3 .8-3 .8-.8 3-.8-3-3-.8 3-.8zM34 0l.8 3 3 .8-3 .8-.8 3-.8-3-3-.8 3-.8z' fill-opacity='.08'/%3E%3C/g%3E%3C/svg%3E");--bs:linear-gradient(180deg, #f5eede, #dfd5be);--br:7px;--bag-ubg:radial-gradient(62% 50% at 50% 42%, rgb(255 232 184 / .96) 0%, rgb(244 124 92 / .7) 34%, transparent 74%), var(--bp) 50% 0/34px 34px, linear-gradient(170deg, #2b0f2c, #71152f 52%, #170918);--bag-utb:radial-gradient(60% 52% at 50% 46%, rgb(255 232 184 / .95) 0%, rgb(244 124 92 / .6) 36%, transparent 76%), repeating-radial-gradient(circle at 50% 46%, transparent 0 23px, rgb(255 255 255 / .055) 23px 24px), linear-gradient(180deg, #2b0f2c, #5c1230 55%, #120713);--bag-su:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 .8l1.9 5.3 5.3 1.9-5.3 1.9L8 15.2 6.1 9.9.8 8l5.3-1.9z' fill='%23fff1f0' stroke='%237a1024' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M8 4.6l.9 2.5 2.5.9-2.5.9L8 11.4l-.9-2.5L4.6 8l2.5-.9z' fill='%23ff8f7a'/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud):has(.era-moon){--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.14'%3E%3Ccircle cx='17' cy='17' r='10.5' stroke-width='.9'/%3E%3Ccircle cx='17' cy='17' r='6' stroke-width='.6' stroke-dasharray='1.4 2.4'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.2'%3E%3Ccircle cx='17' cy='6.5' r='1.1'/%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='34' cy='0' r='1.2'/%3E%3Ccircle cx='0' cy='34' r='1.2'/%3E%3Ccircle cx='34' cy='34' r='1.2'/%3E%3C/g%3E%3C/svg%3E");--bs:linear-gradient(180deg, #f2f5fa, #d0d8e6);--br:10px}
 .rili-markdown-renderer:has(.sz-hud):has(.era-strife){--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg stroke='%23fff' stroke-opacity='.1' stroke-width='1.2'%3E%3Cpath d='M-4 12L12 -4M-4 30L30 -4M4 38L38 4M22 38L38 22'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.2'%3E%3Ccircle cx='17' cy='17' r='1.5'/%3E%3Ccircle cx='0' cy='0' r='1.5'/%3E%3Ccircle cx='34' cy='0' r='1.5'/%3E%3Ccircle cx='0' cy='34' r='1.5'/%3E%3Ccircle cx='34' cy='34' r='1.5'/%3E%3C/g%3E%3C/svg%3E");--bs:linear-gradient(180deg, #f2e4cd, #d5bd9c);--br:3px}
 .rili-markdown-renderer:has(.sz-hud):has(.era-bronze){--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='.9'%3E%3Cpath d='M5 5h24v24H5zM9 9h16v16H9z'/%3E%3Cpath d='M17 12l5 5-5 5-5-5z' stroke-opacity='.18'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.2'%3E%3Ccircle cx='5' cy='5' r='1'/%3E%3Ccircle cx='29' cy='5' r='1'/%3E%3Ccircle cx='5' cy='29' r='1'/%3E%3Ccircle cx='29' cy='29' r='1'/%3E%3C/g%3E%3C/svg%3E");--bs:linear-gradient(180deg, #f1ece2, #d2c8b4);--br:5px}
-.sz-it[data-c="消耗"]{--ix:3;--iy:2}
-.sz-it[data-c="材料"]{--ix:0;--iy:3}
-.sz-it[data-c="贵重"]{--ix:9;--iy:4}
-.sz-it[data-c="不可丢弃"]{--ix:11;--iy:4}
+.sz-it[data-c="消耗"]{--ix:3;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-c="材料"]{--ix:0;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-c="贵重"]{--ix:9;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-c="不可丢弃"]{--ix:11;--iy:4;--isp:initial;--iny:initial}
 .sz-it[data-c="不可丢弃"]{--cm:"";--cmi:var(--bag-ml)}
-.sz-it[data-t*="素材"]{--ix:8;--iy:9}
-.sz-it[data-t*="矿"]{--ix:0;--iy:3}
-.sz-it:is([data-t*="金属"],[data-t*="锭"]){--ix:5;--iy:13}
-.sz-it[data-t*="晶"]{--ix:9;--iy:10}
-.sz-it[data-t*="皮"]{--ix:4;--iy:3}
-.sz-it[data-t*="容器"]{--ix:6;--iy:3}
-.sz-it:is([data-t*="药"],[data-t*="剂"]){--ix:3;--iy:2}
-.sz-it[data-t*="急救"]{--ix:7;--iy:2}
-.sz-it:is([data-t*="口粮"],[data-t*="食"],[data-t*="粮"]){--ix:6;--iy:14}
-.sz-it:is([data-t*="酒"],[data-t*="饮"]){--ix:10;--iy:2}
-.sz-it[data-t*="照明"]{--ix:9;--iy:2}
-.sz-it:is([data-t*="文书"],[data-t*="信"],[data-t*="凭"]){--ix:1;--iy:4}
-.sz-it:is([data-t*="书"],[data-t*="典籍"]){--ix:2;--iy:4}
-.sz-it[data-t*="卷轴"]{--ix:0;--iy:4}
-.sz-it[data-t*="地图"]{--ix:3;--iy:4}
-.sz-it[data-t*="钥匙"]{--ix:4;--iy:4}
-.sz-it:is([data-t*="钱"],[data-t*="货币"]){--ix:5;--iy:4}
-.sz-it:is([data-t*="箱"],[data-t*="匣"]){--ix:9;--iy:4}
-.sz-it[data-t*="工具"]{--ix:4;--iy:16}
-.sz-it[data-t*="乐器"]{--ix:2;--iy:16}
-.sz-it:is([data-t*="首饰"],[data-t*="饰品"]){--ix:8;--iy:1}
-.sz-it:is([data-t*="旅印"],[data-t*="徽"]){--ix:10;--iy:1}
-.sz-it:is([data-t*="证物"],[data-t*="遗物"]){--ix:11;--iy:4}
+.sz-it[data-t*="素材"]{--ix:8;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-t*="矿"]{--ix:0;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="金属"],[data-t*="锭"]){--ix:5;--iy:13;--isp:initial;--iny:initial}
+.sz-it[data-t*="晶"]{--ix:9;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-t*="皮"]{--ix:4;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-t*="容器"]{--ix:6;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="药"],[data-t*="剂"]){--ix:3;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-t*="急救"]{--ix:7;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="口粮"],[data-t*="食"],[data-t*="粮"]){--ix:6;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="酒"],[data-t*="饮"]){--ix:10;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-t*="照明"]{--ix:9;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="文书"],[data-t*="信"],[data-t*="凭"]){--ix:1;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="书"],[data-t*="典籍"]){--ix:2;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-t*="卷轴"]{--ix:0;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-t*="地图"]{--ix:3;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-t*="钥匙"]{--ix:4;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="钱"],[data-t*="货币"]){--ix:5;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="箱"],[data-t*="匣"]){--ix:9;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-t*="工具"]{--ix:4;--iy:16;--isp:initial;--iny:initial}
+.sz-it[data-t*="乐器"]{--ix:2;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="首饰"],[data-t*="饰品"]){--ix:8;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="旅印"],[data-t*="徽"]){--ix:10;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-t*="证物"],[data-t*="遗物"]){--ix:11;--iy:4;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="炎"],[data-n*="火"],[data-n*="焰"],[data-n*="熔"],[data-n*="烬"]){--e:1}
 .sz-it:is([data-n*="霜"],[data-n*="冰"],[data-n*="雪"],[data-n*="寒"]){--e:2}
 .sz-it:is([data-n*="影"],[data-n*="暗"],[data-n*="渊"],[data-n*="夜"]){--e:3}
@@ -4723,219 +4723,411 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it:is([data-q*="传说"],[data-q*="传奇"],[data-q*="Legend"]){--qp:5;--w:2;--ql:"Legend";--sx:""}
 .sz-it:is([data-q*="神话"],[data-q*="神器"],[data-q*="遗物"],[data-q*="Unique"]){--qp:5;--w:2;--ql:"Unique";--sx:"";--ux:"";--u:1;--ubg:var(--bag-ubg);--ust:#ffe9b8;--usb:linear-gradient(180deg, transparent, rgb(18 5 14 / .9) 55%);--utb:var(--bag-utb);--star:var(--bag-su)}
 .sz-it:is([data-n*="附魔"],[data-n*="符文"],[data-n*="魔导"]){--w:2}
-.sz-it:is([data-n*="牙"],[data-n*="骨"],[data-n*="爪"],[data-n*="角"]){--ix:7;--iy:3}
-.sz-it:is([data-n*="矿"],[data-n*="石"]){--ix:0;--iy:3}
-.sz-it:is([data-n*="锭"],[data-n*="钢块"]){--ix:1;--iy:3}
-.sz-it:is([data-n*="晶"],[data-n*="魔石"]){--ix:2;--iy:3}
-.sz-it:is([data-n*="木"],[data-n*="柴"]){--ix:3;--iy:3}
-.sz-it:is([data-n*="皮毛"],[data-n*="兽皮"],[data-n*="毛皮"],[data-n*="皮料"],[data-n*="狼皮"]){--ix:4;--iy:3}
-.sz-it:is([data-n*="线"],[data-n*="绳"],[data-n*="布料"]){--ix:5;--iy:3}
-.sz-it[data-n*="瓶"]{--ix:6;--iy:3}
-.sz-it[data-n*="鳞"]{--ix:8;--iy:3}
-.sz-it[data-n*="羽"]{--ix:9;--iy:3}
-.sz-it[data-n*="菇"]{--ix:10;--iy:3}
-.sz-it[data-n*="爪"]{--ix:11;--iy:12}
-.sz-it:is([data-n*="兽骨"],[data-n*="大骨"],[data-n*="腿骨"],[data-n*="骨头"]){--ix:2;--iy:12}
-.sz-it:is([data-n*="头骨"],[data-n*="颅骨"],[data-n*="骷髅"]){--ix:3;--iy:12}
-.sz-it:is([data-n*="甲壳"],[data-n*="背甲"],[data-n*="硬壳"]){--ix:4;--iy:12}
-.sz-it:is([data-n*="凝胶"],[data-n*="黏液"],[data-n*="史莱姆"]){--ix:5;--iy:12}
-.sz-it:is([data-n*="白毛皮"],[data-n*="霜皮"],[data-n*="雪皮"],[data-n*="霜狼"]){--ix:6;--iy:12}
-.sz-it:is([data-n*="鳞皮"],[data-n*="蜥皮"],[data-n*="蛇皮"]){--ix:7;--iy:12}
-.sz-it:is([data-n*="翼膜"],[data-n*="翅膜"],[data-n*="蝠翼"],[data-n*="翅"]){--ix:8;--iy:12}
-.sz-it:is([data-n*="蛛丝"],[data-n*="茧"],[data-n*="丝线"]){--ix:9;--iy:12}
-.sz-it:is([data-n*="魔眼"],[data-n*="眼珠"],[data-n*="之眼"]){--ix:9;--iy:9}
-.sz-it:is([data-n*="心脏"],[data-n*="兽心"],[data-n*="龙心"]){--ix:10;--iy:9}
-.sz-it[data-n*="核"]{--ix:8;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="火"],[data-n*="炎"],[data-n*="焰"],[data-n*="熔"],[data-n*="赤"]){--ix:0;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="水"],[data-n*="潮"],[data-n*="海"]){--ix:1;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="雷"],[data-n*="电"]){--ix:2;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="冰"],[data-n*="霜"],[data-n*="雪"]){--ix:3;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="风"],[data-n*="岚"],[data-n*="翠"],[data-n*="青"]){--ix:4;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="地"],[data-n*="岩"],[data-n*="土"]){--ix:5;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="暗"],[data-n*="影"],[data-n*="渊"],[data-n*="黑"]){--ix:6;--iy:9}
-.sz-it[data-n*="核"]:where([data-n*="圣"],[data-n*="光"],[data-n*="辉"],[data-n*="白"]){--ix:7;--iy:9}
-.sz-it[data-n*="晶"]:where([data-n*="火"],[data-n*="炎"],[data-n*="焰"],[data-n*="熔"],[data-n*="赤"]){--ix:0;--iy:10}
-.sz-it:is([data-n*="潮晶"],[data-n*="海晶"],[data-n*="水之晶"],[data-n*="水晶石"]){--ix:1;--iy:10}
-.sz-it[data-n*="晶"]:where([data-n*="雷"],[data-n*="电"]){--ix:2;--iy:10}
-.sz-it[data-n*="晶"]:where([data-n*="冰"],[data-n*="霜"],[data-n*="雪"]){--ix:3;--iy:10}
-.sz-it[data-n*="晶"]:where([data-n*="风"],[data-n*="岚"],[data-n*="翠"],[data-n*="青"]){--ix:4;--iy:10}
-.sz-it[data-n*="晶"]:where([data-n*="地"],[data-n*="岩"],[data-n*="土"]){--ix:5;--iy:10}
-.sz-it[data-n*="琥珀"]{--ix:5;--iy:10}
-.sz-it[data-n*="晶"]:where([data-n*="暗"],[data-n*="影"],[data-n*="渊"],[data-n*="黑"]){--ix:6;--iy:10}
-.sz-it[data-n*="黑曜"]{--ix:6;--iy:10}
-.sz-it[data-n*="晶"]:where([data-n*="圣"],[data-n*="辉"]){--ix:7;--iy:10}
-.sz-it:is([data-n*="魔晶"],[data-n*="炉心"]){--ix:9;--iy:10}
-.sz-it[data-n*="以太"]{--ix:8;--iy:10}
-.sz-it:is([data-n*="原石"],[data-n*="宝石"],[data-n*="红玉"],[data-n*="翠玉"]){--ix:11;--iy:13}
-.sz-it[data-n*="鳞"]:where([data-n*="火"],[data-n*="炎"],[data-n*="赤"]){--ix:0;--iy:11}
-.sz-it[data-n*="鳞"]:where([data-n*="冰"],[data-n*="霜"],[data-n*="白"]){--ix:1;--iy:11}
-.sz-it[data-n*="鳞"]:where([data-n*="黑"],[data-n*="暗"],[data-n*="影"]){--ix:2;--iy:11}
-.sz-it:is([data-n*="鳍"],[data-n*="水鳞"],[data-n*="鱼鳞"],[data-n*="海鳞"]){--ix:3;--iy:11}
-.sz-it[data-n*="羽"]:where([data-n*="雷"],[data-n*="电"]){--ix:4;--iy:11}
-.sz-it[data-n*="羽"]:where([data-n*="风"],[data-n*="翠"],[data-n*="青"]){--ix:5;--iy:11}
-.sz-it[data-n*="羽"]:where([data-n*="炎"],[data-n*="火"],[data-n*="赤"],[data-n*="凤"]){--ix:6;--iy:11}
-.sz-it[data-n*="羽"]:where([data-n*="黑"],[data-n*="鸦"],[data-n*="暗"]){--ix:7;--iy:11}
-.sz-it[data-n*="牙"]:where([data-n*="霜"],[data-n*="冰"]){--ix:8;--iy:11}
-.sz-it[data-n*="角"]:where([data-n*="雷"],[data-n*="电"]){--ix:10;--iy:11}
-.sz-it[data-n*="角"]:where([data-n*="炎"],[data-n*="火"],[data-n*="熔"]){--ix:11;--iy:11}
-.sz-it[data-n*="角"]:where([data-n*="魔"],[data-n*="暗"],[data-n*="黑"]){--ix:0;--iy:12}
-.sz-it[data-n*="角"]:where([data-n*="独"],[data-n*="圣"],[data-n*="白"]){--ix:1;--iy:12}
-.sz-it:is([data-n*="龙骨"],[data-n*="龙椎"],[data-n*="龙牙"]){--ix:10;--iy:10}
-.sz-it:is([data-n*="铁锭"],[data-n*="铁块"],[data-n*="生铁"]){--ix:5;--iy:13}
-.sz-it:is([data-n*="铜锭"],[data-n*="铜块"]){--ix:6;--iy:13}
-.sz-it:is([data-n*="银锭"],[data-n*="银块"]){--ix:7;--iy:13}
-.sz-it:is([data-n*="金锭"],[data-n*="金条"]){--ix:8;--iy:13}
-.sz-it[data-n*="山铜"]{--ix:9;--iy:13}
-.sz-it:is([data-n*="真银"],[data-n*="秘银"],[data-n*="月银"]){--ix:10;--iy:13}
-.sz-it:is([data-n*="铜矿"],[data-n*="铜砂"]){--ix:0;--iy:13}
-.sz-it:is([data-n*="银矿"],[data-n*="银砂"]){--ix:1;--iy:13}
-.sz-it:is([data-n*="金矿"],[data-n*="金砂"],[data-n*="砂金"],[data-n*="金块"]){--ix:2;--iy:13}
-.sz-it:is([data-n*="山铜矿"],[data-n*="山铜原石"]){--ix:3;--iy:13}
-.sz-it:is([data-n*="真银矿"],[data-n*="秘银矿"],[data-n*="月银矿"]){--ix:4;--iy:13}
-.sz-it[data-n*="肉"]{--ix:1;--iy:2}
-.sz-it:is([data-n*="饼"],[data-n*="面包"],[data-n*="粮"]){--ix:0;--iy:2}
-.sz-it:is([data-n*="水囊"],[data-n*="皮囊"],[data-n*="水壶"],[data-n*="水袋"]){--ix:2;--iy:2}
-.sz-it:is([data-n*="草"],[data-n*="叶"],[data-n*="花"]){--ix:6;--iy:2}
-.sz-it[data-n*="果"]{--ix:11;--iy:2}
-.sz-it:is([data-n*="药"],[data-n*="剂"]){--ix:3;--iy:2}
-.sz-it:is([data-n*="魔力"],[data-n*="法力"]){--ix:4;--iy:2}
-.sz-it:is([data-n*="解毒"],[data-n*="毒"]){--ix:5;--iy:2}
-.sz-it:is([data-n*="药草"],[data-n*="草药"],[data-n*="止血草"]){--ix:6;--iy:2}
-.sz-it[data-n*="绷带"]{--ix:7;--iy:2}
-.sz-it[data-n*="火把"]{--ix:8;--iy:2}
-.sz-it:is([data-n*="灯"],[data-n*="烛"]){--ix:9;--iy:2}
-.sz-it[data-n*="酒"]{--ix:10;--iy:2}
-.sz-it:is([data-n*="大瓶"],[data-n*="高级治疗"],[data-n*="强效治疗"],[data-n*="生命药"]){--ix:0;--iy:14}
-.sz-it:is([data-n*="高级魔力"],[data-n*="强效魔力"],[data-n*="以太药"],[data-n*="大瓶魔力"],[data-n*="魔力药剂"]){--ix:1;--iy:14}
-.sz-it:is([data-n*="耐力"],[data-n*="体力药"],[data-n*="活力"]){--ix:2;--iy:14}
-.sz-it:is([data-n*="灵药"],[data-n*="万能药"],[data-n*="秘药"]){--ix:3;--iy:14}
-.sz-it:is([data-n*="圣水"],[data-n*="净水"]){--ix:4;--iy:14}
-.sz-it:is([data-n*="药膏"],[data-n*="软膏"],[data-n*="油膏"],[data-n*="药罐"]){--ix:5;--iy:14}
-.sz-it:is([data-n*="口粮"],[data-n*="干粮"],[data-n*="硬饼"],[data-n*="饼干"]){--ix:6;--iy:14}
-.sz-it:is([data-n*="烤肉"],[data-n*="熟肉"],[data-n*="肉排"],[data-n*="烤鸡"],[data-n*="烤鱼"],[data-n*="熟食"]){--ix:7;--iy:14}
-.sz-it:is([data-n*="汤"],[data-n*="炖菜"],[data-n*="粥"]){--ix:8;--iy:14}
-.sz-it:is([data-n*="麦酒"],[data-n*="啤酒"],[data-n*="蜜酒"],[data-n*="酒杯"]){--ix:9;--iy:14}
-.sz-it:is([data-n*="茶"],[data-n*="咖啡"]){--ix:10;--iy:14}
-.sz-it:is([data-n*="甜点"],[data-n*="蛋糕"],[data-n*="点心"],[data-n*="糖"]){--ix:11;--iy:14}
-.sz-it:is([data-n*="钱"],[data-n*="币"]){--ix:5;--iy:4}
-.sz-it[data-n*="图"]{--ix:3;--iy:4}
-.sz-it:is([data-n*="信"],[data-n*="凭条"],[data-n*="文书"],[data-n*="契"],[data-n*="委托"],[data-n*="纸"]){--ix:1;--iy:4}
-.sz-it[data-n*="卷"]{--ix:0;--iy:4}
-.sz-it:is([data-n*="书"],[data-n*="册"],[data-n*="手册"],[data-n*="笔记"]){--ix:2;--iy:4}
-.sz-it[data-n*="钥"]{--ix:4;--iy:4}
-.sz-it:is([data-n*="撬"],[data-n*="开锁"]){--ix:7;--iy:4}
-.sz-it:is([data-n*="牌"],[data-n*="身份"]){--ix:8;--iy:4}
-.sz-it:is([data-n*="匣"],[data-n*="箱"],[data-n*="盒"]){--ix:9;--iy:4}
-.sz-it:is([data-n*="遗物"],[data-n*="残片"],[data-n*="碑"]){--ix:11;--iy:4}
-.sz-it:is([data-n*="法术书"],[data-n*="魔导书"],[data-n*="咒语书"],[data-n*="术式书"],[data-n*="法书"]){--ix:0;--iy:15}
-.sz-it:is([data-n*="日记"],[data-n*="手记"],[data-n*="札记"]){--ix:1;--iy:15}
-.sz-it:is([data-n*="乐谱"],[data-n*="曲谱"],[data-n*="歌谱"],[data-n*="诗稿"]){--ix:2;--iy:15}
-.sz-it:is([data-n*="海图"],[data-n*="藏宝图"],[data-n*="路线图"],[data-n*="迷宫图"]){--ix:3;--iy:15}
-.sz-it:is([data-n*="契约"],[data-n*="合约"],[data-n*="盟约"],[data-n*="誓约"]){--ix:4;--iy:15}
-.sz-it:is([data-n*="告示"],[data-n*="布告"],[data-n*="通缉"],[data-n*="悬赏"]){--ix:5;--iy:15}
-.sz-it:is([data-n*="残页"],[data-n*="碎页"],[data-n*="残卷"],[data-n*="断章"]){--ix:6;--iy:15}
-.sz-it:is([data-n*="画像"],[data-n*="肖像"],[data-n*="小像"]){--ix:7;--iy:15}
-.sz-it:is([data-n*="图纸"],[data-n*="蓝图"],[data-n*="设计图"]){--ix:8;--iy:15}
-.sz-it:is([data-n*="圣典"],[data-n*="祷书"],[data-n*="经文"]){--ix:9;--iy:15}
-.sz-it:is([data-n*="密函"],[data-n*="密信"],[data-n*="密令"]){--ix:10;--iy:15}
-.sz-it:is([data-n*="账本"],[data-n*="名册"],[data-n*="账册"]){--ix:11;--iy:15}
-.sz-it:is([data-n*="委托单"],[data-n*="委托书"],[data-n*="任务单"],[data-n*="悬赏单"]){--ix:11;--iy:17}
-.sz-it[data-n*="钥匙串"]{--ix:6;--iy:16}
-.sz-it:is([data-n*="纸牌"],[data-n*="牌组"],[data-n*="塔罗"]){--ix:9;--iy:16}
-.sz-it:is([data-n*="信物"],[data-n*="挂坠盒"]){--ix:10;--iy:16}
-.sz-it[data-n*="骰"]{--ix:8;--iy:16}
-.sz-it:is([data-n*="香炉"],[data-n*="熏香"],[data-n*="香料"]){--ix:7;--iy:16}
-.sz-it:is([data-n*="工具"],[data-n*="钳"],[data-n*="锯"],[data-n*="凿"]){--ix:4;--iy:16}
-.sz-it:is([data-n*="针线"],[data-n*="线轴"],[data-n*="缝衣针"]){--ix:5;--iy:16}
-.sz-it:is([data-n*="发条"],[data-n*="齿轮"],[data-n*="游丝"],[data-n*="零件"]){--ix:11;--iy:16}
-.sz-it[data-n*="琴"]{--ix:2;--iy:16}
-.sz-it:is([data-n*="笛"],[data-n*="箫"],[data-n*="号角"]){--ix:3;--iy:16}
-.sz-it:is([data-n*="神骸"],[data-n*="神骨"]){--ix:11;--iy:10}
-.sz-it:is([data-n*="衣"],[data-n*="裤"],[data-n*="衫"],[data-n*="内衬"]){--ix:11;--iy:1}
-.sz-it:is([data-n*="徽"],[data-n*="章"],[data-n*="扣"],[data-n*="印"]){--ix:10;--iy:1}
-.sz-it:is([data-n*="链"],[data-n*="坠"],[data-n*="护符"],[data-n*="怀表"],[data-n*="颈"]){--ix:9;--iy:1}
-.sz-it[data-n*="戒"]{--ix:8;--iy:1}
-.sz-it:is([data-n*="腰带"],[data-n*="束腰"]){--ix:7;--iy:1}
-.sz-it:is([data-n*="斗篷"],[data-n*="披风"],[data-n*="外套"]){--ix:6;--iy:1}
-.sz-it:is([data-n*="靴"],[data-n*="鞋"]){--ix:5;--iy:1}
-.sz-it:is([data-n*="手套"],[data-n*="护手"]){--ix:4;--iy:1}
-.sz-it:is([data-n*="盔"],[data-n*="帽"],[data-n*="冠"]){--ix:3;--iy:1}
-.sz-it:is([data-n*="袍"],[data-n*="法衣"],[data-n*="制服"]){--ix:2;--iy:1}
-.sz-it:is([data-n*="甲"],[data-n*="铠"]){--ix:0;--iy:1}
-.sz-it:is([data-n*="皮甲"],[data-n*="硬皮"],[data-n*="皮护"]){--ix:1;--iy:1}
-.sz-it:is([data-n*="耳坠"],[data-n*="耳环"],[data-n*="耳饰"]){--ix:0;--iy:16}
-.sz-it:is([data-n*="手镯"],[data-n*="臂环"],[data-n*="手环"]){--ix:1;--iy:16}
-.sz-it:is([data-n*="公会徽章"],[data-n*="冒险者徽章"]){--ix:9;--iy:17}
-.sz-it[data-n*="袜"]{--ix:11;--iy:1}
-.sz-it[data-n*="剑"]:where(:not([data-c="材料"])){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-n*="刀"]:where(:not([data-c="材料"])){--ix:1;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 2,2 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it:is([data-n*="枪"],[data-n*="矛"],[data-n*="戟"],[data-n*="槊"]):where(:not([data-c="材料"])){--ix:4;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 5,5 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-n*="斧"]:where(:not([data-c="材料"])){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it:is([data-n*="锤"],[data-n*="槌"]):where(:not([data-c="材料"])){--ix:6;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 6,6 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-n*="弓"]:where(:not([data-c="材料"])){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-n*="弩"]:where(:not([data-c="材料"])){--ix:8;--iy:calc(6 + var(--w,0))}
-.sz-it[data-n*="杖"]:where(:not([data-c="材料"])){--ix:9;--iy:calc(6 + var(--w,0))}
-.sz-it[data-n*="盾"]:where(:not([data-c="材料"])){--ix:10;--iy:calc(6 + var(--w,0))}
-.sz-it:is([data-n*="短剑"],[data-n*="匕"],[data-n*="短刃"],[data-n*="短刀"]):where(:not([data-c="材料"])){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it:is([data-n*="大剑"],[data-n*="巨剑"],[data-n*="双手剑"],[data-n*="重剑"],[data-n*="阔剑"]):where(:not([data-c="材料"])){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it:is([data-n*="铳"],[data-n*="火枪"]):where(:not([data-c="材料"])){--ix:11;--iy:calc(6 + var(--w,0))}
-.sz-it:is([data-n*="小刀"],[data-n*="折叠刀"]){--ix:6;--iy:4}
-.sz-it[data-n*="镰"]{--ix:3;--iy:0}
-.sz-it[data-n*="绷带"]{--ix:7;--iy:2}
-.sz-it[data-n*="磨刀"]{--ix:11;--iy:3}
-.sz-it:is([data-n*="法书"],[data-n*="魔导书"],[data-n*="咒语书"]){--ix:0;--iy:15}
-.sz-it:is([data-n*="碎骨"],[data-n*="骨片"],[data-n*="黑牙"],[data-n*="獠牙"]){--ix:7;--iy:3}
-.sz-it:is([data-n*="旅印"],[data-n*="银印"],[data-n*="铜印"],[data-n*="金印"]){--ix:10;--iy:1}
-.sz-it:is([data-n*="甲壳"],[data-n*="背甲"]){--ix:4;--iy:12}
-.sz-it[data-n*="断章"]{--ix:6;--iy:15}
-.sz-it:is([data-n*="毒牙"],[data-n*="蛇牙"]){--ix:9;--iy:11}
-.sz-it:is([data-n*="毒囊"],[data-n*="毒腺"]){--ix:10;--iy:12}
-.sz-it:is([data-n*="魔血"],[data-n*="兽血"],[data-n*="龙血"],[data-n*="血瓶"]){--ix:11;--iy:9}
-.sz-it:is([data-n*="铳弹"],[data-n*="弹药"],[data-n*="弹匣"]){--ix:6;--iy:17}
-.sz-it:is([data-n*="锤子"],[data-n*="匠具"]){--ix:4;--iy:16}
-.sz-it[data-n*="神骸"]{--ix:11;--iy:10}
-.sz-it[data-n*="曜核"]{--ix:0;--iy:17}
-.sz-it[data-n*="盐砖"]{--ix:0;--iy:3}
-.sz-it:is([data-n*="月银罐"],[data-n*="封核罐"]){--ix:1;--iy:17}
-.sz-it[data-n*="仓签"]{--ix:3;--iy:3}
-.sz-it[data-n*="金痂"]{--ix:11;--iy:4}
-.sz-it:is([data-n*="王牙"],[data-n*="兽王之牙"]){--ix:2;--iy:17}
-.sz-it[data-n*="晶匣"]{--ix:3;--iy:17}
-.sz-it:is([data-n*="上弦钥匙"],[data-n*="上弦"],[data-n*="发条钥匙"]){--ix:4;--iy:17}
-.sz-it:is([data-n*="令哨"],[data-n*="军哨"],[data-n*="铜铃"]){--ix:5;--iy:17}
-.sz-it[data-n*="肋骨"]{--ix:7;--iy:3}
-.sz-it[data-n*="名字"]{--ix:1;--iy:4}
-.sz-it:is([data-n*="铆钉"],[data-n*="山铜碎块"],[data-n*="山铜片"]){--ix:8;--iy:17}
-.sz-it:is([data-n*="揭下来的活"],[data-n*="的约"],[data-n*="熏鱼的凭条"]){--ix:1;--iy:4}
-.sz-it[data-n*="旗角"]{--ix:5;--iy:3}
-.sz-it[data-n*="盐"]{--ix:0;--iy:3}
-.sz-it:is([data-n*="机兵"],[data-n*="指节"],[data-n*="魔导零件"]){--ix:7;--iy:17}
-.sz-it[data-n*="烙铁"]{--ix:1;--iy:0}
-.sz-it:is([data-n*="层带"],[data-n*="迷宫苔"],[data-n*="井壁"]){--ix:10;--iy:17}
-.sz-it[data-n*="委托单"]{--ix:11;--iy:17}
-.sz-it[data-c="未装备"]:where([data-t*="衣"],[data-t*="裤"],[data-t*="衫"]){--ix:11;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="甲"],[data-t*="铠"]){--ix:0;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="皮甲"]){--ix:1;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="袍"]){--ix:2;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="盔"],[data-t*="帽"],[data-t*="冠"]){--ix:3;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="手套"],[data-t*="护手"]){--ix:4;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="靴"],[data-t*="鞋"]){--ix:5;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="斗篷"],[data-t*="披风"]){--ix:6;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="腰带"]){--ix:7;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="戒"]){--ix:8;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="项链"],[data-t*="护符"],[data-t*="坠"]){--ix:9;--iy:1}
-.sz-it[data-c="未装备"]:where([data-t*="剑"]){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="刀"]){--ix:1;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 2,2 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="枪"],[data-t*="矛"],[data-t*="戟"],[data-t*="槊"]){--ix:4;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 5,5 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="斧"]){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="锤"],[data-t*="槌"]){--ix:6;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 6,6 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="弓"]){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="弩"]){--ix:8;--iy:calc(6 + var(--w,0))}
-.sz-it[data-c="未装备"]:where([data-t*="杖"]){--ix:9;--iy:calc(6 + var(--w,0))}
-.sz-it[data-c="未装备"]:where([data-t*="盾"]){--ix:10;--iy:calc(6 + var(--w,0))}
-.sz-it[data-c="未装备"]:where([data-t*="短剑"],[data-t*="匕"],[data-t*="短刃"],[data-t*="短刀"]){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="大剑"],[data-t*="巨剑"],[data-t*="双手剑"],[data-t*="重剑"],[data-t*="阔剑"]){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))))}
-.sz-it[data-c="未装备"]:where([data-t*="铳"],[data-t*="火枪"]){--ix:11;--iy:calc(6 + var(--w,0))}
+.sz-it:is([data-n*="牙"],[data-n*="骨"],[data-n*="爪"],[data-n*="角"]){--ix:7;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="矿"],[data-n*="石"]){--ix:0;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="锭"],[data-n*="钢块"]){--ix:1;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="晶"],[data-n*="魔石"]){--ix:2;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="木"],[data-n*="柴"]){--ix:3;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="皮毛"],[data-n*="兽皮"],[data-n*="毛皮"],[data-n*="皮料"],[data-n*="狼皮"]){--ix:4;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="线"],[data-n*="绳"],[data-n*="布料"]){--ix:5;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="瓶"]{--ix:6;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="鳞"]{--ix:8;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="羽"]{--ix:9;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="菇"]{--ix:10;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="爪"]{--ix:11;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="兽骨"],[data-n*="大骨"],[data-n*="腿骨"],[data-n*="骨头"]){--ix:2;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="头骨"],[data-n*="颅骨"],[data-n*="骷髅"]){--ix:3;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="甲壳"],[data-n*="背甲"],[data-n*="硬壳"]){--ix:4;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="凝胶"],[data-n*="黏液"],[data-n*="史莱姆"]){--ix:5;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="白毛皮"],[data-n*="霜皮"],[data-n*="雪皮"],[data-n*="霜狼"]){--ix:6;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="鳞皮"],[data-n*="蜥皮"],[data-n*="蛇皮"]){--ix:7;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="翼膜"],[data-n*="翅膜"],[data-n*="蝠翼"],[data-n*="翅"]){--ix:8;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="蛛丝"],[data-n*="茧"],[data-n*="丝线"]){--ix:9;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="魔眼"],[data-n*="眼珠"],[data-n*="之眼"]){--ix:9;--iy:9;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="心脏"],[data-n*="兽心"],[data-n*="龙心"]){--ix:10;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]{--ix:8;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="火"],[data-n*="炎"],[data-n*="焰"],[data-n*="熔"],[data-n*="赤"]){--ix:0;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="水"],[data-n*="潮"],[data-n*="海"]){--ix:1;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="雷"],[data-n*="电"]){--ix:2;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="冰"],[data-n*="霜"],[data-n*="雪"]){--ix:3;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="风"],[data-n*="岚"],[data-n*="翠"],[data-n*="青"]){--ix:4;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="地"],[data-n*="岩"],[data-n*="土"]){--ix:5;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="暗"],[data-n*="影"],[data-n*="渊"],[data-n*="黑"]){--ix:6;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="核"]:where([data-n*="圣"],[data-n*="光"],[data-n*="辉"],[data-n*="白"]){--ix:7;--iy:9;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶"]:where([data-n*="火"],[data-n*="炎"],[data-n*="焰"],[data-n*="熔"],[data-n*="赤"]){--ix:0;--iy:10;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="潮晶"],[data-n*="海晶"],[data-n*="水之晶"],[data-n*="水晶石"]){--ix:1;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶"]:where([data-n*="雷"],[data-n*="电"]){--ix:2;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶"]:where([data-n*="冰"],[data-n*="霜"],[data-n*="雪"]){--ix:3;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶"]:where([data-n*="风"],[data-n*="岚"],[data-n*="翠"],[data-n*="青"]){--ix:4;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶"]:where([data-n*="地"],[data-n*="岩"],[data-n*="土"]){--ix:5;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="琥珀"]{--ix:5;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶"]:where([data-n*="暗"],[data-n*="影"],[data-n*="渊"],[data-n*="黑"]){--ix:6;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="黑曜"]{--ix:6;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶"]:where([data-n*="圣"],[data-n*="辉"]){--ix:7;--iy:10;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="魔晶"],[data-n*="炉心"]){--ix:9;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="以太"]{--ix:8;--iy:10;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="原石"],[data-n*="宝石"],[data-n*="红玉"],[data-n*="翠玉"]){--ix:11;--iy:13;--isp:initial;--iny:initial}
+.sz-it[data-n*="鳞"]:where([data-n*="火"],[data-n*="炎"],[data-n*="赤"]){--ix:0;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="鳞"]:where([data-n*="冰"],[data-n*="霜"],[data-n*="白"]){--ix:1;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="鳞"]:where([data-n*="黑"],[data-n*="暗"],[data-n*="影"]){--ix:2;--iy:11;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="鳍"],[data-n*="水鳞"],[data-n*="鱼鳞"],[data-n*="海鳞"]){--ix:3;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="羽"]:where([data-n*="雷"],[data-n*="电"]){--ix:4;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="羽"]:where([data-n*="风"],[data-n*="翠"],[data-n*="青"]){--ix:5;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="羽"]:where([data-n*="炎"],[data-n*="火"],[data-n*="赤"],[data-n*="凤"]){--ix:6;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="羽"]:where([data-n*="黑"],[data-n*="鸦"],[data-n*="暗"]){--ix:7;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="牙"]:where([data-n*="霜"],[data-n*="冰"]){--ix:8;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="角"]:where([data-n*="雷"],[data-n*="电"]){--ix:10;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="角"]:where([data-n*="炎"],[data-n*="火"],[data-n*="熔"]){--ix:11;--iy:11;--isp:initial;--iny:initial}
+.sz-it[data-n*="角"]:where([data-n*="魔"],[data-n*="暗"],[data-n*="黑"]){--ix:0;--iy:12;--isp:initial;--iny:initial}
+.sz-it[data-n*="角"]:where([data-n*="独"],[data-n*="圣"],[data-n*="白"]){--ix:1;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="龙骨"],[data-n*="龙椎"],[data-n*="龙牙"]){--ix:10;--iy:10;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="铁锭"],[data-n*="铁块"],[data-n*="生铁"]){--ix:5;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="铜锭"],[data-n*="铜块"]){--ix:6;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="银锭"],[data-n*="银块"]){--ix:7;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="金锭"],[data-n*="金条"]){--ix:8;--iy:13;--isp:initial;--iny:initial}
+.sz-it[data-n*="山铜"]{--ix:9;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="真银"],[data-n*="秘银"],[data-n*="月银"]){--ix:10;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="铜矿"],[data-n*="铜砂"]){--ix:0;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="银矿"],[data-n*="银砂"]){--ix:1;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="金矿"],[data-n*="金砂"],[data-n*="砂金"],[data-n*="金块"]){--ix:2;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="山铜矿"],[data-n*="山铜原石"]){--ix:3;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="真银矿"],[data-n*="秘银矿"],[data-n*="月银矿"]){--ix:4;--iy:13;--isp:initial;--iny:initial}
+.sz-it[data-n*="肉"]{--ix:1;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="饼"],[data-n*="面包"],[data-n*="粮"]){--ix:0;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="水囊"],[data-n*="皮囊"],[data-n*="水壶"],[data-n*="水袋"]){--ix:2;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="草"],[data-n*="叶"],[data-n*="花"]){--ix:6;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-n*="果"]{--ix:11;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="药"],[data-n*="剂"]){--ix:3;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="魔力"],[data-n*="法力"]){--ix:4;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="解毒"],[data-n*="毒"]){--ix:5;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="药草"],[data-n*="草药"],[data-n*="止血草"]){--ix:6;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-n*="绷带"]{--ix:7;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-n*="火把"]{--ix:8;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="灯"],[data-n*="烛"]){--ix:9;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-n*="酒"]{--ix:10;--iy:2;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="大瓶"],[data-n*="高级治疗"],[data-n*="强效治疗"],[data-n*="生命药"]){--ix:0;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="高级魔力"],[data-n*="强效魔力"],[data-n*="以太药"],[data-n*="大瓶魔力"],[data-n*="魔力药剂"]){--ix:1;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="耐力"],[data-n*="体力药"],[data-n*="活力"]){--ix:2;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="灵药"],[data-n*="万能药"],[data-n*="秘药"]){--ix:3;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="圣水"],[data-n*="净水"]){--ix:4;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="药膏"],[data-n*="软膏"],[data-n*="油膏"],[data-n*="药罐"]){--ix:5;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="口粮"],[data-n*="干粮"],[data-n*="硬饼"],[data-n*="饼干"]){--ix:6;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="烤肉"],[data-n*="熟肉"],[data-n*="肉排"],[data-n*="烤鸡"],[data-n*="烤鱼"],[data-n*="熟食"]){--ix:7;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="汤"],[data-n*="炖菜"],[data-n*="粥"]){--ix:8;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="麦酒"],[data-n*="啤酒"],[data-n*="蜜酒"],[data-n*="酒杯"]){--ix:9;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="茶"],[data-n*="咖啡"]){--ix:10;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="甜点"],[data-n*="蛋糕"],[data-n*="点心"],[data-n*="糖"]){--ix:11;--iy:14;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="钱"],[data-n*="币"]){--ix:5;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-n*="图"]{--ix:3;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="信"],[data-n*="凭条"],[data-n*="文书"],[data-n*="契"],[data-n*="委托"],[data-n*="纸"]){--ix:1;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-n*="卷"]{--ix:0;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="书"],[data-n*="册"],[data-n*="手册"],[data-n*="笔记"]){--ix:2;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-n*="钥"]{--ix:4;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="撬"],[data-n*="开锁"]){--ix:7;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="牌"],[data-n*="身份"]){--ix:8;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="匣"],[data-n*="箱"],[data-n*="盒"]){--ix:9;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="遗物"],[data-n*="残片"],[data-n*="碑"]){--ix:11;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="法术书"],[data-n*="魔导书"],[data-n*="咒语书"],[data-n*="术式书"],[data-n*="法书"]){--ix:0;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="日记"],[data-n*="手记"],[data-n*="札记"]){--ix:1;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="乐谱"],[data-n*="曲谱"],[data-n*="歌谱"],[data-n*="诗稿"]){--ix:2;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="海图"],[data-n*="藏宝图"],[data-n*="路线图"],[data-n*="迷宫图"]){--ix:3;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="契约"],[data-n*="合约"],[data-n*="盟约"],[data-n*="誓约"]){--ix:4;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="告示"],[data-n*="布告"],[data-n*="通缉"],[data-n*="悬赏"]){--ix:5;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="残页"],[data-n*="碎页"],[data-n*="残卷"],[data-n*="断章"]){--ix:6;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="画像"],[data-n*="肖像"],[data-n*="小像"]){--ix:7;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="图纸"],[data-n*="蓝图"],[data-n*="设计图"]){--ix:8;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="圣典"],[data-n*="祷书"],[data-n*="经文"]){--ix:9;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="密函"],[data-n*="密信"],[data-n*="密令"]){--ix:10;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="账本"],[data-n*="名册"],[data-n*="账册"]){--ix:11;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="委托单"],[data-n*="委托书"],[data-n*="任务单"],[data-n*="悬赏单"]){--ix:11;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="钥匙串"]{--ix:6;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="纸牌"],[data-n*="牌组"],[data-n*="塔罗"]){--ix:9;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="信物"],[data-n*="挂坠盒"]){--ix:10;--iy:16;--isp:initial;--iny:initial}
+.sz-it[data-n*="骰"]{--ix:8;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="香炉"],[data-n*="熏香"],[data-n*="香料"]){--ix:7;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="工具"],[data-n*="钳"],[data-n*="锯"],[data-n*="凿"]){--ix:4;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="针线"],[data-n*="线轴"],[data-n*="缝衣针"]){--ix:5;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="发条"],[data-n*="齿轮"],[data-n*="游丝"],[data-n*="零件"]){--ix:11;--iy:16;--isp:initial;--iny:initial}
+.sz-it[data-n*="琴"]{--ix:2;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="笛"],[data-n*="箫"],[data-n*="号角"]){--ix:3;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="神骸"],[data-n*="神骨"]){--ix:11;--iy:10;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="衣"],[data-n*="裤"],[data-n*="衫"],[data-n*="内衬"]){--ix:11;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="徽"],[data-n*="章"],[data-n*="扣"],[data-n*="印"]){--ix:10;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="链"],[data-n*="坠"],[data-n*="护符"],[data-n*="怀表"],[data-n*="颈"]){--ix:9;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-n*="戒"]{--ix:8;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="腰带"],[data-n*="束腰"]){--ix:7;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="斗篷"],[data-n*="披风"],[data-n*="外套"]){--ix:6;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="靴"],[data-n*="鞋"]){--ix:5;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="手套"],[data-n*="护手"]){--ix:4;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="盔"],[data-n*="帽"],[data-n*="冠"]){--ix:3;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="袍"],[data-n*="法衣"],[data-n*="制服"]){--ix:2;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="甲"],[data-n*="铠"]){--ix:0;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="皮甲"],[data-n*="硬皮"],[data-n*="皮护"]){--ix:1;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="耳坠"],[data-n*="耳环"],[data-n*="耳饰"]){--ix:0;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="手镯"],[data-n*="臂环"],[data-n*="手环"]){--ix:1;--iy:16;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="公会徽章"],[data-n*="冒险者徽章"]){--ix:9;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="袜"]{--ix:11;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="精钢锭"],[data-n*="精钢块"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:8}
+.sz-it:is([data-n*="星铁锭"],[data-n*="星铁"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:8}
+.sz-it:is([data-n*="异界金属"],[data-n*="残响金属"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:8}
+.sz-it:is([data-n*="黑曜石"],[data-n*="黑曜"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:8}
+.sz-it[data-n*="龙晶"]{--isp:var(--bag-life);--iny:15;--ix:4;--iy:8}
+.sz-it[data-n*="龙血晶"]{--isp:var(--bag-life);--iny:15;--ix:5;--iy:8}
+.sz-it:is([data-n*="真龙鳞"],[data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:8}
+.sz-it:is([data-n*="魔晶粉"],[data-n*="晶粉"],[data-n*="附魔粉"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:8}
+.sz-it:is([data-n*="精华"],[data-n*="萃取"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:8}
+.sz-it:is([data-n*="木炭"],[data-n*="炭块"],[data-n*="炭篓"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:8}
+.sz-it:is([data-n*="陶土"],[data-n*="黏土"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:8}
+.sz-it:is([data-n*="树脂"],[data-n*="松脂"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:8}
+.sz-it[data-n*="林下木"]{--isp:var(--bag-life);--iny:15;--ix:0;--iy:9}
+.sz-it:is([data-n*="龙眠古木"],[data-n*="古木"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:9}
+.sz-it:is([data-n*="旧果根"],[data-n*="果根"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:9}
+.sz-it:is([data-n*="皮革"],[data-n*="鞣皮"],[data-n*="熟皮"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:9}
+.sz-it:is([data-n*="亚麻布"],[data-n*="亚麻"],[data-n*="麻布"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:9}
+.sz-it:is([data-n*="羊毛"],[data-n*="毛线"],[data-n*="毛料"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:9}
+.sz-it:is([data-n*="丝绸"],[data-n*="绸缎"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:9}
+.sz-it[data-n*="兽筋"]{--isp:var(--bag-life);--iny:15;--ix:7;--iy:9}
+.sz-it:is([data-n*="雷囊"],[data-n*="电囊"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:9}
+.sz-it:is([data-n*="火囊"],[data-n*="炎囊"],[data-n*="焰囊"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:9}
+.sz-it:is([data-n*="霜囊"],[data-n*="冰囊"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:9}
+.sz-it:is([data-n*="骨粉"],[data-n*="骨肥"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:9}
+.sz-it[data-n*="剑"]:where(:not([data-c="材料"])){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-n*="刀"]:where(:not([data-c="材料"])){--ix:1;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 2,2 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="枪"],[data-n*="矛"],[data-n*="戟"],[data-n*="槊"]):where(:not([data-c="材料"])){--ix:4;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 5,5 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-n*="斧"]:where(:not([data-c="材料"])){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="锤"],[data-n*="槌"]):where(:not([data-c="材料"])){--ix:6;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 6,6 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-n*="弓"]:where(:not([data-c="材料"])){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-n*="弩"]:where(:not([data-c="材料"])){--ix:8;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it[data-n*="杖"]:where(:not([data-c="材料"])){--ix:9;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it[data-n*="盾"]:where(:not([data-c="材料"])){--ix:10;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="短剑"],[data-n*="匕"],[data-n*="短刃"],[data-n*="短刀"]):where(:not([data-c="材料"])){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="大剑"],[data-n*="巨剑"],[data-n*="双手剑"],[data-n*="重剑"],[data-n*="阔剑"]):where(:not([data-c="材料"])){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="铳"],[data-n*="火枪"]):where(:not([data-c="材料"])){--ix:11;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="小刀"],[data-n*="折叠刀"]){--ix:6;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-n*="镰"]{--ix:3;--iy:0;--isp:initial;--iny:initial}
+.sz-it[data-n*="绷带"]{--ix:7;--iy:2;--isp:initial;--iny:initial}
+.sz-it[data-n*="磨刀"]{--ix:11;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="法书"],[data-n*="魔导书"],[data-n*="咒语书"]){--ix:0;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="碎骨"],[data-n*="骨片"],[data-n*="黑牙"],[data-n*="獠牙"]){--ix:7;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="旅印"],[data-n*="银印"],[data-n*="铜印"],[data-n*="金印"]){--ix:10;--iy:1;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="甲壳"],[data-n*="背甲"]){--ix:4;--iy:12;--isp:initial;--iny:initial}
+.sz-it[data-n*="断章"]{--ix:6;--iy:15;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="毒牙"],[data-n*="蛇牙"]){--ix:9;--iy:11;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="毒囊"],[data-n*="毒腺"]){--ix:10;--iy:12;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="魔血"],[data-n*="兽血"],[data-n*="龙血"],[data-n*="血瓶"]){--ix:11;--iy:9;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="铳弹"],[data-n*="弹药"],[data-n*="弹匣"]){--ix:6;--iy:17;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="锤子"],[data-n*="匠具"]){--ix:4;--iy:16;--isp:initial;--iny:initial}
+.sz-it[data-n*="神骸"]{--ix:11;--iy:10;--isp:initial;--iny:initial}
+.sz-it[data-n*="曜核"]{--ix:0;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="盐砖"]{--ix:0;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="月银罐"],[data-n*="封核罐"]){--ix:1;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="仓签"]{--ix:3;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="金痂"]{--ix:11;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="王牙"],[data-n*="兽王之牙"]){--ix:2;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="晶匣"]{--ix:3;--iy:17;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="上弦钥匙"],[data-n*="上弦"],[data-n*="发条钥匙"]){--ix:4;--iy:17;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="令哨"],[data-n*="军哨"],[data-n*="铜铃"]){--ix:5;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="肋骨"]{--ix:7;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="名字"]{--ix:1;--iy:4;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="铆钉"],[data-n*="山铜碎块"],[data-n*="山铜片"]){--ix:8;--iy:17;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="揭下来的活"],[data-n*="的约"],[data-n*="熏鱼的凭条"]){--ix:1;--iy:4;--isp:initial;--iny:initial}
+.sz-it[data-n*="旗角"]{--ix:5;--iy:3;--isp:initial;--iny:initial}
+.sz-it[data-n*="盐"]{--ix:0;--iy:3;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="机兵"],[data-n*="指节"],[data-n*="魔导零件"]){--ix:7;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="烙铁"]{--ix:1;--iy:0;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="层带"],[data-n*="迷宫苔"],[data-n*="井壁"]){--ix:10;--iy:17;--isp:initial;--iny:initial}
+.sz-it[data-n*="委托单"]{--ix:11;--iy:17;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="雪花肉"],[data-n*="霜降"],[data-n*="上肉"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:4}
+.sz-it:is([data-n*="兽肝"],[data-n*="肝"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:4}
+.sz-it:is([data-n*="骨髓"],[data-n*="髓骨"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:4}
+.sz-it:is([data-n*="魔物蛋"],[data-n*="兽蛋"],[data-n*="巨蛋"],[data-n*="鸟蛋"],[data-n*="鸡蛋"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:4}
+.sz-it:is([data-n*="兽乳"],[data-n*="鲜乳"],[data-n*="羊乳"],[data-n*="乳罐"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:4}
+.sz-it:is([data-n*="兽腿"],[data-n*="腿肉"],[data-n*="大腿肉"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:4}
+.sz-it:is([data-n*="里脊"],[data-n*="腰肉"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:4}
+.sz-it:is([data-n*="五花"],[data-n*="肥膘"],[data-n*="猪肉"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:4}
+.sz-it:is([data-n*="尾肉"],[data-n*="蜥尾"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:4}
+.sz-it:is([data-n*="蟹钳"],[data-n*="蟹腿"],[data-n*="巨钳"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:4}
+.sz-it:is([data-n*="禽肉"],[data-n*="鸡肉"],[data-n*="禽腿"],[data-n*="鸡腿"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:4}
+.sz-it:is([data-n*="菌兽"],[data-n*="菌肉"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:4}
+.sz-it:is([data-n*="银鳞鱼"],[data-n*="银鳞"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:5}
+.sz-it:is([data-n*="鲜鱼"],[data-n*="活鱼"],[data-n*="河鱼"],[data-n*="海鱼"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:5}
+.sz-it:is([data-n*="深潮鳗"],[data-n*="鳗鱼"],[data-n*="海鳗"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:5}
+.sz-it:is([data-n*="传说的鱼"],[data-n*="传说之鱼"],[data-n*="鱼王"],[data-n*="大鱼"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:5}
+.sz-it:is([data-n*="扇贝"],[data-n*="贝肉"],[data-n*="牡蛎"],[data-n*="贝类"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:5}
+.sz-it:is([data-n*="海藻"],[data-n*="海带"],[data-n*="昆布"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:5}
+.sz-it:is([data-n*="蘑菇"],[data-n*="林下菇"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:5}
+.sz-it:is([data-n*="浆果"],[data-n*="野莓"],[data-n*="莓"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:5}
+.sz-it:is([data-n*="蜂蜜"],[data-n*="蜂巢"],[data-n*="蜜罐"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:5}
+.sz-it[data-n*="冰苔"]{--isp:var(--bag-life);--iny:15;--ix:9;--iy:5}
+.sz-it:is([data-n*="坚果"],[data-n*="果仁"],[data-n*="橡果"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:5}
+.sz-it:is([data-n*="赤盐"],[data-n*="岩盐"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:5}
+.sz-it:is([data-n*="星穗米"],[data-n*="稻米"],[data-n*="大米"],[data-n*="白米"],[data-n*="米袋"],[data-n*="米饭"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:6}
+.sz-it:is([data-n*="星屑麦"],[data-n*="麦穗"],[data-n*="小麦"],[data-n*="麦子"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:6}
+.sz-it:is([data-n*="赤盐豆"],[data-n*="豆子"],[data-n*="豆荚"],[data-n*="大豆"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:6}
+.sz-it[data-n*="雷果"]{--isp:var(--bag-life);--iny:15;--ix:3;--iy:6}
+.sz-it:is([data-n*="魔力甜菜"],[data-n*="甜菜"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:6}
+.sz-it:is([data-n*="霜心薯"],[data-n*="土豆"],[data-n*="马铃薯"],[data-n*="薯"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:6}
+.sz-it:is([data-n*="火椒"],[data-n*="辣椒"],[data-n*="红椒"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:6}
+.sz-it:is([data-n*="安眠草"],[data-n*="眠草"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:6}
+.sz-it:is([data-n*="龙眠葡萄"],[data-n*="葡萄串"],[data-n*="葡萄"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:6}
+.sz-it[data-n*="圣烛花"]{--isp:var(--bag-life);--iny:15;--ix:9;--iy:6}
+.sz-it:is([data-n*="铁皮瓜"],[data-n*="瓜"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:6}
+.sz-it:is([data-n*="蔬菜"],[data-n*="卷心菜"],[data-n*="青菜"],[data-n*="菜叶"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:6}
+.sz-it:is([data-n*="面团"],[data-n*="甜面团"],[data-n*="发面团"],[data-n*="酥面团"],[data-n*="生面"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:7}
+.sz-it:is([data-n*="乳酪"],[data-n*="奶酪"],[data-n*="芝士"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:7}
+.sz-it:is([data-n*="旅粮"],[data-n*="旅粮砖"],[data-n*="行军旅粮"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:7}
+.sz-it:is([data-n*="赤盐酱"],[data-n*="酱油"],[data-n*="酱汁"],[data-n*="豆酱"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:7}
+.sz-it[data-n*="鱼露"]{--isp:var(--bag-life);--iny:15;--ix:4;--iy:7}
+.sz-it:is([data-n*="高汤"],[data-n*="骨汤"],[data-n*="龙骨汤"],[data-n*="菌汤"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:7}
+.sz-it:is([data-n*="香料粉"],[data-n*="香料"],[data-n*="胡椒"],[data-n*="火椒粉"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:7}
+.sz-it:is([data-n*="果酱"],[data-n*="糖渍"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:7}
+.sz-it:is([data-n*="油罐"],[data-n*="油瓶"],[data-n*="兽油"],[data-n*="果油"],[data-n*="魔晶油"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:7}
+.sz-it[data-n*="醋"]{--isp:var(--bag-life);--iny:15;--ix:9;--iy:7}
+.sz-it:is([data-n*="精盐"],[data-n*="细盐"],[data-n*="盐罐"],[data-n*="食盐"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:7}
+.sz-it:is([data-n*="砂糖"],[data-n*="晶糖"],[data-n*="糖罐"],[data-n*="甜菜糖"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:7}
+.sz-it:is([data-n*="行军铁锅"],[data-n*="行军锅"],[data-n*="铁锅"],[data-n*="锅"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:10}
+.sz-it[data-n*="铜锅"]{--isp:var(--bag-life);--iny:15;--ix:1;--iy:10}
+.sz-it:is([data-n*="陶锅"],[data-n*="砂锅"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:10}
+.sz-it[data-n*="山铜锅"]{--isp:var(--bag-life);--iny:15;--ix:3;--iy:10}
+.sz-it[data-n*="魔导炉"]{--isp:var(--bag-life);--iny:15;--ix:4;--iy:10}
+.sz-it[data-n*="龙鳞锅"]{--isp:var(--bag-life);--iny:15;--ix:5;--iy:10}
+.sz-it:is([data-n*="平底锅"],[data-n*="煎锅"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:10}
+.sz-it:is([data-n*="厨刀"],[data-n*="菜刀"],[data-n*="剁刀"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:10}
+.sz-it[data-n*="擀面杖"]{--isp:var(--bag-life);--iny:15;--ix:8;--iy:10}
+.sz-it:is([data-n*="研钵"],[data-n*="乳钵"],[data-n*="药臼"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:10}
+.sz-it:is([data-n*="蒸馏器"],[data-n*="蒸馏"],[data-n*="炼金釜"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:10}
+.sz-it:is([data-n*="熟成架"],[data-n*="晒架"],[data-n*="风干架"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:10}
+.sz-it:is([data-n*="铁砧"],[data-n*="砧"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:11}
+.sz-it:is([data-n*="锻锤"],[data-n*="铁匠锤"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:11}
+.sz-it:is([data-n*="石磨"],[data-n*="磨盘"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:11}
+.sz-it:is([data-n*="酒桶"],[data-n*="木桶"],[data-n*="橡木桶"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:11}
+.sz-it:is([data-n*="酱缸"],[data-n*="腌缸"],[data-n*="腌坛"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:11}
+.sz-it:is([data-n*="钓竿"],[data-n*="鱼竿"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:11}
+.sz-it:is([data-n*="渔网"],[data-n*="鱼网"],[data-n*="捕网"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:11}
+.sz-it:is([data-n*="镰"],[data-n*="镰刀"],[data-n*="农镰"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:11}
+.sz-it:is([data-n*="锄"],[data-n*="锄头"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:11}
+.sz-it:is([data-n*="种子"],[data-n*="种子袋"],[data-n*="种袋"],[data-n*="母种"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:11}
+.sz-it:is([data-n*="旅粮模"],[data-n*="模具"],[data-n*="模子"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:11}
+.sz-it:is([data-n*="洒水壶"],[data-n*="喷壶"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:11}
+.sz-it:is([data-n*="木床"],[data-n*="床铺"],[data-n*="床"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:12}
+.sz-it:is([data-n*="木桌"],[data-n*="餐桌"],[data-n*="桌"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:12}
+.sz-it:is([data-n*="木椅"],[data-n*="椅"],[data-n*="凳"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:12}
+.sz-it:is([data-n*="木柜"],[data-n*="柜子"],[data-n*="橱柜"],[data-n*="柜"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:12}
+.sz-it:is([data-n*="工作台"],[data-n*="木工台"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:12}
+.sz-it:is([data-n*="厨炉"],[data-n*="烤炉"],[data-n*="灶"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:12}
+.sz-it[data-n*="壁炉"]{--isp:var(--bag-life);--iny:15;--ix:6;--iy:12}
+.sz-it:is([data-n*="小神坛"],[data-n*="神坛"],[data-n*="祭坛"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:12}
+.sz-it:is([data-n*="长桌"],[data-n*="长餐桌"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:12}
+.sz-it:is([data-n*="书架"],[data-n*="书柜"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:12}
+.sz-it:is([data-n*="浴桶"],[data-n*="木浴桶"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:12}
+.sz-it:is([data-n*="烛台"],[data-n*="立灯"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:12}
+.sz-it:is([data-n*="天篷床"],[data-n*="四柱床"],[data-n*="龙眠床"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:13}
+.sz-it:is([data-n*="雕花桌"],[data-n*="圆桌"],[data-n*="大理石桌"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:13}
+.sz-it:is([data-n*="扶手椅"],[data-n*="高背椅"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:13}
+.sz-it:is([data-n*="大衣柜"],[data-n*="雕花柜"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:13}
+.sz-it:is([data-n*="附魔台"],[data-n*="炼金台"],[data-n*="魔导工作台"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:13}
+.sz-it[data-n*="魔导厨炉"]{--isp:var(--bag-life);--iny:15;--ix:5;--iy:13}
+.sz-it:is([data-n*="大理石壁炉"],[data-n*="石雕壁炉"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:13}
+.sz-it:is([data-n*="圣坛"],[data-n*="金饰神坛"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:13}
+.sz-it:is([data-n*="宴会长桌"],[data-n*="记忆木长桌"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:13}
+.sz-it:is([data-n*="雕花书架"],[data-n*="书墙"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:13}
+.sz-it:is([data-n*="浴池"],[data-n*="浴缸"],[data-n*="温泉浴池"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:13}
+.sz-it:is([data-n*="吊灯"],[data-n*="魔晶灯"],[data-n*="水晶吊灯"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:13}
+.sz-it[data-n*="剑"]:where([data-n*="山铜"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:14}
+.sz-it[data-n*="斧"]:where([data-n*="山铜"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:14}
+.sz-it[data-n*="盾"]:where([data-n*="山铜"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:14}
+.sz-it:is([data-n*="甲"],[data-n*="铠"]):where([data-n*="山铜"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:14}
+.sz-it[data-n*="剑"]:where([data-n*="真银"],[data-n*="秘银"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:14}
+.sz-it[data-n*="弓"]:where([data-n*="真银"],[data-n*="秘银"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:14}
+.sz-it[data-n*="刀"]:where([data-n*="黑曜"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:14}
+.sz-it:is([data-n*="枪"],[data-n*="矛"]):where([data-n*="黑曜"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:14}
+.sz-it[data-n*="箭"]:where([data-n*="黑曜"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:14}
+.sz-it[data-n*="杖"]:where([data-n*="星铁"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:15}
+.sz-it:is([data-n*="铳"],[data-n*="火枪"]):where([data-n*="星铁"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:15}
+.sz-it:is([data-n*="甲"],[data-n*="铠"]):where([data-n*="星铁"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:15}
+.sz-it[data-n*="盔"]:where([data-n*="星铁"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:15}
+.sz-it[data-n*="剑"]:where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:15}
+.sz-it:is([data-n*="短剑"],[data-n*="匕"]):where([data-n*="真银"],[data-n*="秘银"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:14}
+.sz-it:is([data-n*="短剑"],[data-n*="匕"]):where([data-n*="黑曜"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:14}
+.sz-it:is([data-n*="大剑"],[data-n*="巨剑"]):where([data-n*="星铁"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:15}
+.sz-it:is([data-n*="甲"],[data-n*="铠"]):where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:15}
+.sz-it:is([data-n*="甲"],[data-n*="锁子甲"]):where([data-n*="真银"],[data-n*="秘银"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:14}
+.sz-it[data-n*="盾"]:where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:15}
+.sz-it:is([data-n*="手套"],[data-n*="护手"]):where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:15}
+.sz-it[data-n*="靴"]:where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:15}
+.sz-it:is([data-n*="斗篷"],[data-n*="披风"]):where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:15}
+.sz-it[data-n*="弓"]:where([data-n*="龙骨"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:15}
+.sz-it:is([data-n*="篝火烤肉"],[data-n*="烤肉串"],[data-n*="串烧"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:0}
+.sz-it:is([data-n*="炖菜锅"],[data-n*="杂烩"],[data-n*="一锅炖"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:0}
+.sz-it:is([data-n*="浓汤"],[data-n*="奶油汤"],[data-n*="浓羹"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:0}
+.sz-it:is([data-n*="烩饭"],[data-n*="炖饭"],[data-n*="焗饭"],[data-n*="炒饭"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:0}
+.sz-it:is([data-n*="大份套餐"],[data-n*="冒险者套餐"],[data-n*="套餐"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:0}
+.sz-it:is([data-n*="肋排"],[data-n*="排骨"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:0}
+.sz-it:is([data-n*="鱼排"],[data-n*="煎鱼"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:0}
+.sz-it:is([data-n*="肉派"],[data-n*="馅饼"],[data-n*="咸派"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:0}
+.sz-it:is([data-n*="厚切"],[data-n*="牛排"],[data-n*="雪花肉排"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:0}
+.sz-it:is([data-n*="烤全禽"],[data-n*="烤全鸡"],[data-n*="全鸡"],[data-n*="烤鹅"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:0}
+.sz-it:is([data-n*="腌肉"],[data-n*="熏肉"],[data-n*="火腿"],[data-n*="培根"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:0}
+.sz-it:is([data-n*="香肠"],[data-n*="腊肠"],[data-n*="烤肠"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:0}
+.sz-it:is([data-n*="松软的面包"],[data-n*="软面包"],[data-n*="白面包"],[data-n*="面包篮"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:1}
+.sz-it:is([data-n*="三明治"],[data-n*="夹肉面包"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:1}
+.sz-it:is([data-n*="滚锅"],[data-n*="火锅"],[data-n*="涮锅"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:1}
+.sz-it:is([data-n*="焗烤"],[data-n*="焗菜"],[data-n*="奶汁烤"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:1}
+.sz-it:is([data-n*="炸肉排"],[data-n*="炸排"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:1}
+.sz-it:is([data-n*="炸鱼"],[data-n*="炸物"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:1}
+.sz-it:is([data-n*="烤蟹"],[data-n*="蒸蟹"],[data-n*="蟹肉"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:1}
+.sz-it:is([data-n*="鳗鱼饭"],[data-n*="烤鳗"],[data-n*="鳗饭"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:1}
+.sz-it:is([data-n*="海鲜锅"],[data-n*="海鲜饭"],[data-n*="海鲜"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:1}
+.sz-it:is([data-n*="欧姆蛋"],[data-n*="蛋包饭"],[data-n*="煎蛋"],[data-n*="蛋卷"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:1}
+.sz-it:is([data-n*="沙拉"],[data-n*="凉拌"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:1}
+.sz-it:is([data-n*="炖豆"],[data-n*="豆子汤"],[data-n*="烩豆"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:1}
+.sz-it:is([data-n*="大蛋糕"],[data-n*="层蛋糕"],[data-n*="生日蛋糕"],[data-n*="婚礼蛋糕"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:2}
+.sz-it:is([data-n*="可丽饼"],[data-n*="薄饼"],[data-n*="卷饼"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:2}
+.sz-it:is([data-n*="圣烛甜糖"],[data-n*="圣烛糖"],[data-n*="白烛糖"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:2}
+.sz-it:is([data-n*="茶点"],[data-n*="下午茶"],[data-n*="茶会"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:2}
+.sz-it:is([data-n*="松饼"],[data-n*="厚松饼"],[data-n*="煎饼"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:2}
+.sz-it:is([data-n*="布丁"],[data-n*="焦糖布丁"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:2}
+.sz-it:is([data-n*="果挞"],[data-n*="水果挞"],[data-n*="蛋挞"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:2}
+.sz-it:is([data-n*="苹果派"],[data-n*="果派"],[data-n*="甜派"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:2}
+.sz-it:is([data-n*="曲奇"],[data-n*="饼干"],[data-n*="小圆饼"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:2}
+.sz-it:is([data-n*="冰淇淋"],[data-n*="冰沙"],[data-n*="雪糕"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:2}
+.sz-it:is([data-n*="糖果"],[data-n*="硬糖"],[data-n*="软糖"],[data-n*="星屑糖"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:2}
+.sz-it:is([data-n*="果冻"],[data-n*="魔力果冻"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:2}
+.sz-it:is([data-n*="长桌大菜"],[data-n*="盛宴"],[data-n*="宴席"],[data-n*="大菜"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:3}
+.sz-it:is([data-n*="野餐篮"],[data-n*="餐篮"],[data-n*="便当"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:3}
+.sz-it:is([data-n*="冷盘"],[data-n*="开胃菜"],[data-n*="小食"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:3}
+.sz-it:is([data-n*="葡萄酒"],[data-n*="红酒"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:3}
+.sz-it:is([data-n*="烈酒"],[data-n*="火酒"],[data-n*="白兰地"],[data-n*="威士忌"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:3}
+.sz-it:is([data-n*="果汁"],[data-n*="鲜榨"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:3}
+.sz-it:is([data-n*="可可"],[data-n*="热巧克力"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:3}
+.sz-it:is([data-n*="牛奶"],[data-n*="鲜奶"],[data-n*="热奶"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:3}
+.sz-it:is([data-n*="药草茶"],[data-n*="花草茶"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:3}
+.sz-it:is([data-n*="果茶"],[data-n*="冰茶"],[data-n*="柠檬茶"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:3}
+.sz-it:is([data-n*="汽水"],[data-n*="魔力饮"],[data-n*="气泡饮"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:3}
+.sz-it:is([data-n*="鸡尾酒"],[data-n*="调酒"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:3}
+.sz-it[data-c="未装备"]:where([data-t*="衣"],[data-t*="裤"],[data-t*="衫"]){--ix:11;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="甲"],[data-t*="铠"]){--ix:0;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="皮甲"]){--ix:1;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="袍"]){--ix:2;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="盔"],[data-t*="帽"],[data-t*="冠"]){--ix:3;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="手套"],[data-t*="护手"]){--ix:4;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="靴"],[data-t*="鞋"]){--ix:5;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="斗篷"],[data-t*="披风"]){--ix:6;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="腰带"]){--ix:7;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="戒"]){--ix:8;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="项链"],[data-t*="护符"],[data-t*="坠"]){--ix:9;--iy:1;--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="剑"]){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="刀"]){--ix:1;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 2,2 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="枪"],[data-t*="矛"],[data-t*="戟"],[data-t*="槊"]){--ix:4;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 5,5 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="斧"]){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="锤"],[data-t*="槌"]){--ix:6;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 6,6 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="弓"]){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="弩"]){--ix:8;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="杖"]){--ix:9;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="盾"]){--ix:10;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="短剑"],[data-t*="匕"],[data-t*="短刃"],[data-t*="短刀"]){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="大剑"],[data-t*="巨剑"],[data-t*="双手剑"],[data-t*="重剑"],[data-t*="阔剑"]){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="铳"],[data-t*="火枪"]){--ix:11;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
 .sz-it:is([data-n*="拂晓不至"],[data-n*="晚祷下阕"],[data-n*="炭巷长女"],[data-n*="凛塔银羽"],[data-n*="穿石之掷"],[data-n*="众手之典"],[data-n*="灰旗之名"],[data-n*="挑冠之枝"],[data-n*="挽昼"],[data-n*="银露抄"],[data-n*="骨钟"]){--isp:var(--bagr-b);--iny:2;--q:#e0a63c;--re:"山铜纪 · ";--rx:"";--rt:"Legend";--ri:none;--rp:15px;--cm:"";--cmi:var(--bag-mr);--sx:initial;--ux:initial;--u:0;--ubg:initial;--ust:initial;--usb:initial;--utb:initial;--star:initial;--qp:5;--ql:"Legend";--sx:""}
 .sz-it:is([data-n*="隔火相望"],[data-n*="未曾勒缰"],[data-n*="叩门者"],[data-n*="余烬回声"],[data-n*="寒林哨音"],[data-n*="雪下旧铁"],[data-n*="冰洞铦"],[data-n*="暗巷歌谱"],[data-n*="雷木之果"],[data-n*="平安银符"],[data-n*="山中铁胎"],[data-n*="虹尽长鸣"],[data-n*="霜鹫归羽"]){--isp:var(--bagr-b);--iny:2;--q:#a06be0;--re:"山铜纪 · ";--rx:"";--rt:"Epic";--ri:none;--rp:15px;--cm:"";--cmi:var(--bag-mr);--sx:initial;--ux:initial;--u:0;--ubg:initial;--ust:initial;--usb:initial;--utb:initial;--star:initial;--qp:4;--ql:"Epic"}
 .sz-it:is([data-n*="终章未至"],[data-n*="五缕布"],[data-n*="炉心第六件"],[data-n*="白汀之灯"],[data-n*="夜路旧剑"],[data-n*="照影长枪"],[data-n*="万象秤杖"],[data-n*="渊月闸书"],[data-n*="大还"],[data-n*="垂穗圣灯"],[data-n*="石根之锚"],[data-n*="赤阶遗火"],[data-n*="雷枝之弦"],[data-n*="候明"],[data-n*="潮骨回廊"],[data-n*="星帷遗辉"],[data-n*="另一端"]){--isp:var(--bagr-z);--iny:3;--q:#e0a63c;--re:"迷宫纪 · ";--rx:"";--rt:"Legend";--ri:none;--rp:15px;--cm:"";--cmi:var(--bag-mr);--sx:initial;--ux:initial;--u:0;--ubg:initial;--ust:initial;--usb:initial;--utb:initial;--star:initial;--qp:5;--ql:"Legend";--sx:""}
@@ -5237,8 +5429,8 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="家常"]{--qp:2}
 .rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="像样"]{--mg:4;--mc:#7fc79a}
 .rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="像样"]{--q:#7fc79a;--qp:3}
-.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="馆子"]{--mg:5;--mc:#6fa8ec}
-.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="馆子"]{--q:#6fa8ec;--qp:4}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="名店"]{--mg:5;--mc:#6fa8ec}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="名店"]{--q:#6fa8ec;--qp:4}
 .rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="宫廷"]{--mg:6;--mc:#b98af0}
 .rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="宫廷"]{--q:#b98af0;--qp:5}
 .rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="传说"]{--mg:7;--mc:#f0b64e}
@@ -5272,30 +5464,30 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="米"],[data-n*="麦"],[data-n*="谷"],[data-n*="穗"],[data-n*="豆"]){--ix:0;--iy:2}
 .rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="肉"],[data-n*="心"],[data-n*="肝"],[data-n*="髓"]){--ix:1;--iy:2}
 
-/* ---------- 家业：灵田、酱坊（酿窖）、馆子、作坊（卡的样子照产业那一张；母种、母曲一格压一枚记号，育了几代、陈了几年一个大数） ---------- */
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]){grid-column:auto}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-h{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-s{grid-column:2;grid-row:3;justify-self:start;margin-top:6px;max-width:100%}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-ic{align-self:start}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="灵田"]{--ec:color-mix(in srgb, var(--fm-acc) 35%, #8fd47a)}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="酱坊"],[data-k="酿窖"]){--ec:color-mix(in srgb, var(--fm-acc) 40%, #d8915a)}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="馆子"]{--ec:color-mix(in srgb, var(--fm-acc) 40%, #ec8468)}
-.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="作坊"]{--ec:color-mix(in srgb, var(--fm-acc) 45%, #c9a46e)}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"]){grid-column:1 / -1;padding:9px 12px 10px 46px;border-radius:9px;
+/* ---------- 家业：祝福之田、发酵工房（酿酒所）、料理店、工房（卡的样子照产业那一张；母种、母曲一格压一枚记号，育了几代、陈了几年一个大数） ---------- */
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]){grid-column:auto}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-h{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-s{grid-column:2;grid-row:3;justify-self:start;margin-top:6px;max-width:100%}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-ic{align-self:start}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="祝福之田"]{--ec:color-mix(in srgb, var(--fm-acc) 35%, #8fd47a)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="发酵工房"],[data-k="酿酒所"]){--ec:color-mix(in srgb, var(--fm-acc) 40%, #d8915a)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="料理店"]{--ec:color-mix(in srgb, var(--fm-acc) 40%, #ec8468)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="工房"]{--ec:color-mix(in srgb, var(--fm-acc) 45%, #c9a46e)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"]){grid-column:1 / -1;padding:9px 12px 10px 46px;border-radius:9px;
   background:linear-gradient(100deg, color-mix(in srgb, var(--ec) 18%, transparent), transparent 85%);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ec) 40%, transparent)}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"])::before{content:"";position:absolute;left:12px;top:50%;width:24px;height:24px;margin-top:-12px;background:var(--fm-acc2);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r[data-k^="母种"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21v-8M12 13c0-5-3.500-8-8-8 0 5 3.500 8 8 8zM12 15c0-4 3-6.500 8-6.500 0 4-3 6.500-8 6.500z%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r[data-k^="母曲"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3h8M9 3v3c-3 1-4 3.500-4 6.500V19a2 2 0 002 2h10a2 2 0 002-2v-6.500c0-3-1-5.500-4-6.500V3M5 12h14%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="模子"],[data-k^="招牌"]){--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 7h16v12H4zM8 7V4h8v3M8 12h8M8 15.500h5%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"])>span{font-family:var(--fm-serif);font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--fm-head)}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="育"],[data-k^="陈了"],[data-k^="陈年"],[data-k^="养了"],[data-k="代"],[data-k="代数"])>span{font-family:var(--fm-serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--fm-head)}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"]){padding-left:25px;--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%228.500%22 cy=%228%22 r=%223%22/%3E%3Cpath d=%22M2.500 20c.3-4 2.700-6.500 6-6.500s5.700 2.500 6 6.500%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.400%22/%3E%3Cpath d=%22M16 14c3 0 5 2 5.500 5.500%22/%3E%3C/svg%3E")}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"])::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;background:var(--fm-acc);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"])>ul.es-b{grid-template-columns:minmax(0,1fr)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"])::before{content:"";position:absolute;left:12px;top:50%;width:24px;height:24px;margin-top:-12px;background:var(--fm-acc2);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r[data-k^="母种"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21v-8M12 13c0-5-3.500-8-8-8 0 5 3.500 8 8 8zM12 15c0-4 3-6.500 8-6.500 0 4-3 6.500-8 6.500z%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r[data-k^="母曲"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3h8M9 3v3c-3 1-4 3.500-4 6.500V19a2 2 0 002 2h10a2 2 0 002-2v-6.500c0-3-1-5.500-4-6.500V3M5 12h14%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r:is([data-k^="模子"],[data-k^="招牌"]){--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 7h16v12H4zM8 7V4h8v3M8 12h8M8 15.500h5%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"])>span{font-family:var(--fm-serif);font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--fm-head)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r:is([data-k^="育"],[data-k^="陈了"],[data-k^="陈年"],[data-k^="养了"],[data-k="代"],[data-k="代数"])>span{font-family:var(--fm-serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--fm-head)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"]){padding-left:25px;--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%228.500%22 cy=%228%22 r=%223%22/%3E%3Cpath d=%22M2.500 20c.3-4 2.700-6.500 6-6.500s5.700 2.500 6 6.500%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.400%22/%3E%3Cpath d=%22M16 14c3 0 5 2 5.500 5.500%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"])::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;background:var(--fm-acc);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"])>ul.es-b{grid-template-columns:minmax(0,1fr)}
 .rili-markdown-renderer:has(.sz-hud) .es-trs{grid-column:1 / -1}
 .rili-markdown-renderer:has(.sz-hud) .es-trs>small{display:block;margin-bottom:1px;font-size:10.5px!important;letter-spacing:.16em;color:var(--fm-acc);opacity:.92}
 .rili-markdown-renderer:has(.sz-hud) .es-tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:3px}
-.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-tl{grid-template-columns:minmax(0,1fr)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]) .es-tl{grid-template-columns:minmax(0,1fr)}
 .rili-markdown-renderer:has(.sz-hud) .es-tl .sz-tr{color:var(--fm-ink)}
 .rili-markdown-renderer:has(.era-pre) .es-tl .sz-tr:not([data-k*="负"]){--tw:#7a4f12;--tc:#b8862c}
 .rili-markdown-renderer:has(.sz-hud) .es-tl .sz-tr>small{color:var(--fm-ink2)}
