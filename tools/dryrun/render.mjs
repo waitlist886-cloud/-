@@ -105,7 +105,8 @@ const mdMod = opt.md && /\.mjs$/.test(opt.md) ? (await import(pathToFileURL(path
 const msgHtml = [];
 for (const f of fxList.split(',')) {
   let html = applyRules(readText(f), rules, 'front-end');
-  html = html.replace(/<link\b[^>]*href="([^"]+)"[^>]*>/g, (m, href) => { if (!linked.includes(href)) linked.push(href); return ''; });
+  // 12-01 起末一条正则插两个 link（电脑、手机各一份，各带 media），下面照 media 各包一层 @media
+  html = html.replace(/<link\b[^>]*href="([^"]+)"[^>]*>/g, (m, href) => { const md = (m.match(/\smedia="([^"]*)"/) || [])[1] || ''; if (!linked.some((x) => x.href === href)) linked.push({ href, media: md }); return ''; });
   if (mdMod) html = await mdMod(html);
   else if (opt.md) html = miniMd(html);
   msgHtml.push(html);
@@ -114,11 +115,13 @@ fs.writeFileSync(path.join(outDir, '展开.html'), msgHtml[msgHtml.length - 1]);
 let cdnCss = '';
 const notes = [];
 if (opt.css) cdnCss = fs.readFileSync(opt.css, 'utf8');
-else for (const href of linked) {
+else for (const { href, media } of linked) {
   const name = href.split('/').pop();
   const local = path.join(ROOT, '底稿', '状态栏', '外链样式', 'out', name);
-  if (fs.existsSync(local)) { cdnCss += '\n' + fs.readFileSync(local, 'utf8'); notes.push('样式用本地那一份：' + path.relative(ROOT, local)); }
-  else { try { cdnCss += '\n' + await (await fetch(href)).text(); notes.push('样式从图床取的：' + href); } catch (e) { notes.push('样式没取到：' + href + '（' + e.message + '）'); } }
+  let one = null;
+  if (fs.existsSync(local)) { one = fs.readFileSync(local, 'utf8'); notes.push('样式用本地那一份：' + path.relative(ROOT, local) + (media ? '（media ' + media + '）' : '')); }
+  else { try { one = await (await fetch(href)).text(); notes.push('样式从图床取的：' + href); } catch (e) { notes.push('样式没取到：' + href + '（' + e.message + '）'); } }
+  if (one != null) cdnCss += '\n' + (media ? '@media ' + media + '{' + one + '\n}' : one);
 }
 if (!linked.length && !opt.css) notes.push('回复过完正则没有插出 <link>，状态栏的样式没载进来（卡的显示正则末一条该插）');
 const ownCss = scope(card.injectStyles || '');

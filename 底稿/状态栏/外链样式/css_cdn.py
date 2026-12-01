@@ -15,6 +15,11 @@
 #      /$/ → 空一行加 <link rel="stylesheet" href="…">。日里的聊天页是虚拟列表，同时挂在页面上的只有视口附近四五行，
 #      每条回复各插一份，叠起来也就两三份（11-22 本地量过：五条回复每条一份，样式重算 10ms，只插一份 5ms）。
 # 核对：输出的卡跟输入的卡只差 injectStyles、injectStylesSizeBytes 和多出来的那一条正则。
+# 12-01 拆电脑、手机两份（底稿/状态栏/手机端_方向稿.md「甲」，用户在日里 iPhone 上用探针卡验过平台留得住 link 上的 media）：
+#   整份照旧是电脑那一份（aldran_<sha>.css）；大框/mobile_css.py 从它过滤出手机那一份（aldran_m_<sha>.css，守门、立绘表并纪、无限循环的动画）。
+#   两份一回推上去（同一个提交），manifest 各记一条；末一条显示正则插两个 link，各带 media，两条互补，横屏手机（矮屏）归手机：
+#     电脑 (min-width:640px) and (min-height:521px)，手机 (max-width:639px),(max-height:520px)
+#   --dry：只把两份样式写进 out/、印名字和大小，不推、不写卡（推图床交给主会话跑）。--no-push 照旧（不推，卡里写 NOPUSH）。
 import hashlib
 import json
 import os
@@ -24,6 +29,9 @@ import sys
 import tempfile
 import urllib.request
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '大框'))
+import mobile_css  # noqa: E402
+
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(HERE, 'out')
@@ -32,6 +40,8 @@ REPO = 'waitlist886-cloud/aldran-img'
 BRANCH = 'card_css'
 MARK = '/* 奥尔德兰：样式在图床'
 LINK_RULE_TAG = 'data-aldran-css'
+MEDIA_PC = '(min-width:640px) and (min-height:521px)'
+MEDIA_M = '(max-width:639px),(max-height:520px)'
 
 
 def git(cwd, *a, check=True):
@@ -55,7 +65,8 @@ def scope(css):
     return open(dst, encoding='utf-8', newline='').read()
 
 
-def push(fname, data):
+def push(files):
+    """files：{文件名: 字节}，一回提交推上去"""
     tmp = tempfile.mkdtemp(prefix='ghcss_')
     try:
         url = 'https://github.com/%s.git' % REPO
@@ -70,10 +81,11 @@ def push(fname, data):
             git(wd, 'checkout', '-q', '-b', BRANCH)
             with open(os.path.join(wd, '.gitattributes'), 'w', newline='\n') as fh:
                 fh.write('* -text\n')      # 文件照原样进库，不换行尾
-        with open(os.path.join(wd, fname), 'wb') as fh:
-            fh.write(data)
+        for fname, data in files.items():
+            with open(os.path.join(wd, fname), 'wb') as fh:
+                fh.write(data)
         git(wd, 'add', '-A')
-        git(wd, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'card_css：%s' % fname)
+        git(wd, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'card_css：%s' % '、'.join(files))
         commit = git(wd, 'rev-parse', 'HEAD').stdout.strip()
         git(wd, 'push', '-q', url, 'HEAD:refs/heads/%s' % BRANCH)
         return commit
@@ -99,7 +111,9 @@ def fetch_check(url, size):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    src, dst = args[:2]
+    dry = '--dry' in sys.argv
+    src = args[0]
+    dst = None if dry else args[1]
     card = json.load(open(src, encoding='utf-8'))
     css = card.get('injectStyles') or ''
     if css.startswith(MARK):
@@ -107,39 +121,52 @@ def main():
     rules = card['assistantRegexReplace']
     assert not any(LINK_RULE_TAG in r['replaceString'] for r in rules)
     scoped = scope(css)
-    data = scoped.encode('utf-8')
-    sha = hashlib.sha256(data).hexdigest()[:12]
-    fname = 'aldran_%s.css' % sha
-    open(os.path.join(OUTDIR, fname), 'wb').write(data)
+    mob, st = mobile_css.mobile(scoped)
+    out = {}
+    for pre, text in (('aldran_', scoped), ('aldran_m_', mob)):
+        data = text.encode('utf-8')
+        fname = '%s%s.css' % (pre, hashlib.sha256(data).hexdigest()[:12])
+        open(os.path.join(OUTDIR, fname), 'wb').write(data)
+        out[fname] = data
+    fpc, fm = list(out)
+    print('电脑那一份', fpc, len(out[fpc]), '字节；手机那一份', fm, len(out[fm]), '字节', st)
+    if dry:
+        print('--dry：两份样式写在', OUTDIR, '，没推，没写卡')
+        return
     man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
-    if fname in man:
-        commit = man[fname]['commit']
-        print('这一份推过了', commit)
+    todo = {f: d for f, d in out.items() if f not in man}
+    if not todo:
+        print('两份都推过了')
     elif '--no-push' in sys.argv:
-        commit = 'NOPUSH'
+        for f in todo:
+            man[f] = {'commit': 'NOPUSH'}
     else:
-        commit = push(fname, data)
-        man[fname] = {'commit': commit, 'bytes': len(data), 'src_chars': len(css)}
+        commit = push(todo)
+        for f, d in todo.items():
+            man[f] = {'commit': commit, 'bytes': len(d), 'src_chars': len(css)} if f == fpc else {'commit': commit, 'bytes': len(d), 'from': fpc}
         json.dump(man, open(MAN, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
-        print('推好了', commit)
-    url = 'https://cdn.jsdelivr.net/gh/%s@%s/%s' % (REPO, commit, fname)
-    if commit != 'NOPUSH':
-        fetch_check(url, len(data))
-    stub = '%s %s ，显示正则的末一条在每条回复末尾插 link 载进来（css_cdn.py，11-22）。原样式 %d 字。 */' % (MARK, url, len(css))
+        print('推好了', commit, '、'.join(todo))
+    url = {f: 'https://cdn.jsdelivr.net/gh/%s@%s/%s' % (REPO, man[f]['commit'], f) for f in out}
+    for f, d in out.items():
+        if man[f]['commit'] != 'NOPUSH':
+            fetch_check(url[f], len(d))
+    stub = '%s %s（手机 %s），显示正则的末一条在每条回复末尾插两个 link，各带 media（css_cdn.py，11-22；12-01 拆两份）。原样式 %d 字。 */' % (MARK, url[fpc], url[fm], len(css))
     # 11-24：介绍页开着时平台顶栏、输入框的样子留在卡里（那时还没有回复，link 还没插进来）
     chrome = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '大框', 'platform_chrome.css')
     stub += '\n' + open(chrome, encoding='utf-8').read()
     card['injectStyles'] = stub
     if 'injectStylesSizeBytes' in card:
         card['injectStylesSizeBytes'] = len(stub.encode('utf-8'))
-    rules.append({'regex': '/$/', 'replaceString': '\n\n<link rel="stylesheet" %s href="%s">' % (LINK_RULE_TAG, url),
+    links = ('<link rel="stylesheet" %s media="%s" href="%s">' % (LINK_RULE_TAG, MEDIA_PC, url[fpc])
+             + '<link rel="stylesheet" %s media="%s" href="%s">' % (LINK_RULE_TAG, MEDIA_M, url[fm]))
+    rules.append({'regex': '/$/', 'replaceString': '\n\n' + links,
                   'enabled': True, 'messageRole': 'assistant', 'applyMode': 'front-end'})
     old = json.load(open(src, encoding='utf-8'))
     diff = sorted(k for k in set(old) | set(card) if old.get(k) != card.get(k))
     assert set(diff) <= {'injectStyles', 'injectStylesSizeBytes', 'assistantRegexReplace'}, diff
     assert old['assistantRegexReplace'] == rules[:-1]
     json.dump(card, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('ok', dst, os.path.getsize(dst) // 1024, 'KB（原', os.path.getsize(src) // 1024, 'KB）；样式', len(css), '字挪上图床', url)
+    print('ok', dst, os.path.getsize(dst) // 1024, 'KB（原', os.path.getsize(src) // 1024, 'KB）；样式', len(css), '字挪上图床', url[fpc], '手机', url[fm])
 
 
 if __name__ == '__main__':

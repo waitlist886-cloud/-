@@ -49,6 +49,10 @@ if link:
     if has:
         css = open(f, encoding='utf-8').read()
         chk('  样式里有固定栏高那一段', '.sz-page.sz-pane>.sz-pane-body{max-height:' in css and pane_cap.CAP in css, f'{len(css)} 字')
-fm = lambda t: set(re.findall(r'`(§[^`\n]*)`', t))
+    # 12-01 起拆电脑、手机两份（css_cdn.py），两个 link 各带 media
+    mm = re.search(r'aldran_m_[0-9a-f]+\.css', link[-1]['replaceString'])
+    chk('  手机那一份的 link 和本地文件（12-01 起）', bool(mm) and os.path.exists(os.path.join('底稿/状态栏/外链样式/out', mm.group(0)))
+        and link[-1]['replaceString'].count('media="') == 2, mm.group(0) if mm else '没有')
+fm =lambda t: set(re.findall(r'`(§[^`\n]*)`', t))
 chk('世界书条数、大小', True, f"{len(L)} 条，{os.path.getsize(sys.argv[1]) / 1048576:.1f} MB")
 print('\n' + ('都对' if ok else '有不对的'))

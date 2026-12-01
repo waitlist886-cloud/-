@@ -168,8 +168,16 @@
   "applyMode": "front-end"
  },
  {
+  "name": "入局·话·认",
+  "regex": "/^((?![\\s\\S]*Ⓡ末)[\\s\\S]+)|^(?=§话｜)(?=[\\s\\S]*(Ⓡ)末)/gm",
+  "replaceString": "$1$2",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "入局·话·带引号",
-  "regex": "/^§话｜[^｜\\n]{0,24}｜[^｜\\n]{0,24}｜(?=[“「])(?=[\\s\\S]*Ⓡ末)/gm",
+  "regex": "/^Ⓡ§话｜[^｜\\n]{0,24}｜[^｜\\n]{0,24}｜(?=[“「])/gm",
   "replaceString": "Ⓡ话",
   "enabled": true,
   "messageRole": "assistant",
@@ -177,7 +185,7 @@
  },
  {
   "name": "入局·话",
-  "regex": "/^§话｜[^｜\\n]{0,24}｜[^｜\\n]{0,24}｜([^\\n]{1,800})$(?=[\\s\\S]*Ⓡ末)/gm",
+  "regex": "/^Ⓡ§话｜[^｜\\n]{0,24}｜[^｜\\n]{0,24}｜([^\\n]{1,800})$/gm",
   "replaceString": "Ⓡ话“$1”",
   "enabled": true,
   "messageRole": "assistant",
@@ -185,16 +193,16 @@
  },
  {
   "name": "入局·去记录行",
-  "regex": "/^§[^\\n]*\\n?(?=[\\s\\S]*Ⓡ末)/gm",
-  "replaceString": "",
+  "regex": "/^((?![\\s\\S]*Ⓡ末)[\\s\\S]+)|^Ⓡ?§[^\\n]*\\n?(?=[\\s\\S]*Ⓡ末)/gm",
+  "replaceString": "$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "入局·去两行",
-  "regex": "/^[^\\n“「]{0,20}[“「]?(?:推开门扉|这一页是你的旅印)[^\\n]{0,80}\\n?(?=[\\s\\S]*Ⓡ末)/gm",
-  "replaceString": "",
+  "regex": "/^((?![\\s\\S]*Ⓡ末)[\\s\\S]+)|^[^\\n“「]{0,20}[“「]?(?:推开门扉|这一页是你的旅印)[^\\n]{0,80}\\n?(?=[\\s\\S]*Ⓡ末)/gm",
+  "replaceString": "$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1145,8 +1153,8 @@
  },
  {
   "name": "war开页",
-  "regex": "/^§(战斗)｜/m",
-  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-war\"><div class=\"sz-pane-head\"><i></i><b>交战</b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\">§$1｜",
+  "regex": "/^§((?:首领|史诗))｜/m",
+  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-war\"><div class=\"sz-pane-head\"><i></i><b>史诗战</b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\">§$1｜",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2761,7 +2769,7 @@
  },
  {
   "name": "阶格·拆",
-  "regex": "/ ?(?:→|⇒|->|＞|>|»|›|，|,) ?(?=[^\\n]*ⓝ([阶格])$)/gm",
+  "regex": "/ ?(?:→|⇒|->|＞|>|»|›|，|,) ?(?=[^\\n｜\"<]*ⓝ([阶格])$)/gm",
   "replaceString": "\n§$1 ",
   "enabled": true,
   "messageRole": "assistant",
@@ -3249,15 +3257,15 @@
  },
  {
   "name": "字眼·<small>职业能力 · ",
-  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓜ)/g",
-  "replaceString": "<small>风格本事 · ",
+  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓑ)/g",
+  "replaceString": "<small>路子上的本事 · ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "字眼·<small>职业能力 · ",
-  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓢ)/g",
+  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓑ)/g",
   "replaceString": "<small>路子上的本事 · ",
   "enabled": true,
   "messageRole": "assistant",

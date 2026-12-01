@@ -1,5 +1,5 @@
 // 测速页的虚拟列表：照日里平台，行 absolute 定位、contain: layout style，只挂视口上下各 ov 像素以内的行。
-// 参数（地址 ? 后面）：css=样式文件名（/css/ 下）｜mode=virtual|all｜ov=上下多挂几像素｜onelink=1 回复里的 link 拿掉、头里挂一份｜norx=1 不在浏览器里套正则（先在页里套好缓存）
+// 参数（地址 ? 后面）：rules=显示正则（默认 rules.json）｜pc=电脑那一份（有它就插两个带 media 的 link，css= 是手机那一份）｜css=样式文件名（/css/ 下）｜mode=virtual|all｜ov=上下多挂几像素｜onelink=1 回复里的 link 拿掉、头里挂一份｜norx=1 不在浏览器里套正则（先在页里套好缓存）
 (async () => {
   const P = new URLSearchParams(location.search);
   const CSS = P.get('css') || 'base.css';
@@ -9,12 +9,12 @@
   const NOPANE = P.get('nopane') === '1';
   const dropPanes = (el) => { if (NOPANE) el.querySelectorAll('section.sz-pane').forEach((x) => x.remove()); };
   const T = { start: performance.now() };
-  const [texts, rules] = await Promise.all([fetch('msgs.json').then((r) => r.json()), fetch('rules.json').then((r) => r.json())]);
+  const [texts, rules] = await Promise.all([fetch('msgs.json').then((r) => r.json()), fetch(P.get('rules') || 'rules.json').then((r) => r.json())]);
   T.fetched = performance.now();
   const comp = rules.map((r) => { const m = r.regex.startsWith('/') ? r.regex.match(/^\/([\s\S]*)\/([^/]*)$/) : null; return m ? { re: new RegExp(m[1], [...m[2]].filter((f) => 'imsg'.includes(f)).join('')), rep: r.rep } : { s: r.regex, rep: r.rep }; });
   const rx = (t) => { for (const r of comp) t = r.re ? t.replace(r.re, r.rep) : t.split(r.s).join(r.rep); return t; };
   const PCCSS = P.get('pc');
-  const fixLink = (h) => ONELINK ? h.replace(/<link\b[^>]*>/g, '') : PCCSS ? h.replace(/<link\b[^>]*>/g, '<link rel="stylesheet" media="(min-width:640px)" href="css/' + PCCSS + '"><link rel="stylesheet" media="(max-width:639px)" href="css/' + CSS + '">') : h.replace(/(<link\b[^>]*href=")[^"]+(")/g, '$1css/' + CSS + '$2');
+  const fixLink = (h) => ONELINK ? h.replace(/<link\b[^>]*>/g, '') : PCCSS ? h.replace(/<link\b[^>]*>/g, '<link rel="stylesheet" media="(min-width:640px) and (min-height:521px)" href="css/' + PCCSS + '"><link rel="stylesheet" media="(max-width:639px),(max-height:520px)" href="css/' + CSS + '">') : h.replace(/(<link\b[^>]*href=")[^"]+(")/g, '$1css/' + CSS + '$2');
   if (ONELINK) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/' + CSS; document.querySelector('div.custom-styles').prepend(l); }
   const list = document.getElementById('list');
   const conv = document.getElementById('conversation');
