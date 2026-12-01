@@ -2144,6 +2144,14 @@
   "applyMode": "front-end"
  },
  {
+  "name": "角色·兜底",
+  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,30})｜([^｜\\n]{1,160})(?:｜[^\\n]*|)$/gm",
+  "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$2\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "角色签",
   "regex": "/§角色签｜([^｜\\n]{0,60})｜([^｜\\n]{0,40})｜([^｜\\n]{0,20})｜([^｜\\n]{0,30})｜([^｜\\n]{0,40})｜([^｜\\n]{0,16})$/gm",
   "replaceString": "<div class=\"sz-npc-tags\"><span class=\"lv\" data-v=\"$3\">$3</span><span data-v=\"$4\">$4</span><span data-v=\"$1\">$1</span><span data-v=\"$2\">$2</span><span data-v=\"$5\">$5</span><span class=\"met\" data-v=\"$6\">$6</span></div>ⓔ",
