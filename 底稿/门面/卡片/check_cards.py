@@ -88,6 +88,8 @@ def main():
             md.append('## %s·人物｜%s\n%s\n%s\n> 条目设置：检查稿，不进卡。\n' % (era, n, '\n'.join(x for x in body if x), '　'.join(p.get('head', []) + p.get('tags', []) + p.get('traits', []))))
         for who, t in texts:
             for m in BAD.finditer(t or ''):
+                if m.group(0) in '…！' and m.group(0) not in re.sub(r'“[^”]*”', '', t):
+                    continue        # 11-28 起引号里的台词放开 ！ 和 ……（11-30 卡片洗稿那一轮改的）
                 probs.append('%s %s 有 %s' % (i, who, m.group(0)))
             for m in MOON.finditer(t or ''):
                 probs.append('%s %s 有月相字 %s' % (i, who, m.group(0)))
