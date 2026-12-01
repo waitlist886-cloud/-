@@ -18,7 +18,7 @@
   const ERA_NAME = { moon: '月银纪', strife: '纷争纪', bronze: '山铜纪', maze: '迷宫纪' };
   const MAP_LINE = { moon: '祭火、万兽、诸国、萨尔维斯', strife: '长垒一万一千年', bronze: '七城与九座', maze: '井口和两块大陆' };
   // 圆厅那一圈拱门，从左到右：四纪的廊排在正中（往前、四纪、往后），两边是各厅
-  const RING = ['map', 'ming', 'shen', 'crown', 'past', 'moon', 'strife', 'bronze', 'maze', 'future', 'arcane', 'craft', 'stage', 'child'];
+  const RING = ['map', 'ming', 'shen', 'dragon', 'crown', 'past', 'moon', 'strife', 'bronze', 'maze', 'future', 'arcane', 'craft', 'stage', 'child'];
   const NUMC = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
   const cnum = (n) => (n <= 10 ? NUMC[n] : n < 20 ? '十' + (n % 10 ? NUMC[n % 10] : '') : NUMC[Math.floor(n / 10)] + '十' + (n % 10 ? NUMC[n % 10] : ''));
   // 借阅卡上已经写了的几行（字叫水洇了，认不清）；最末一行空着
