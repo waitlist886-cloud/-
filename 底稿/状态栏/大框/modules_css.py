@@ -218,6 +218,11 @@ def tables():
         plain = '{color:inherit;text-decoration:none;cursor:inherit;pointer-events:none}'
         w('%s~%s%s' % (t, t, plain))                       # 同一段里头一回以后的（:has 里不能再套 :has，分两条写）
         w(':is(p,.sz-say):has(%s)~* %s,:is(p,.sz-say):has(%s)~%s%s' % (tip, t, tip, t, plain))             # 后头几段里的
+    # 11-30 角色卡状态小牌：增益写进了异常的，改标「增益」、换增益的颜色（buff_words.py）
+    import buff_words as BW
+    w(BW.sel('.sz-cond i[data-k="异常"]') + '{color:#cdf3d9;background:rgb(80 170 110 / .26)}')
+    w(BW.sel('.sz-cond i[data-k="异常"]') + ' small{font-size:0}')
+    w(BW.sel('.sz-cond i[data-k="异常"]') + ' small::before{content:"增益";font-size:10.5px}')
     # 地图：地标的位置、颜色、标名字的门槛、点开的卡片；玩家在哪认地名。后写的盖先写的，泛的在前
     MAP = json.load(open(os.path.join(HERE, 'map_data.json'), encoding='utf-8'))
     def cs(v):

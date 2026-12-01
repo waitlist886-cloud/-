@@ -199,6 +199,9 @@ def css():
           'color:#141428!important;background:var(--fm-acc)}')
     w(P + '.sz-pfk .k-up>b{background:#7fd9a0}')
     w(P + '.sz-pfk .k-dn>b{background:#f0786a}')
+    import buff_words as BW      # 11-30 增益写进了异常的，标签改「增益」、换增益的颜色
+    w(BW.sel(P + '.sz-pfk .k-c[data-k="异常"]') + '>b{font-size:0!important;background:#7fd9a0}')
+    w(BW.sel(P + '.sz-pfk .k-c[data-k="异常"]') + '>b::before{content:"增益";font-size:10.5px}')
     w(P + '.sz-pfk .k-cs{display:flex!important;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--fm-ink2)}')
     w(P + '.sz-pfk .k-c:is([data-v=""],[data-v="无"],[data-v="暂无"],[data-v="0%"]){display:none}')
     w(P + '.sz-pfk .k-c>b{background:color-mix(in srgb, var(--fm-ink2) 80%, transparent)}')

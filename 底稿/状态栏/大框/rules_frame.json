@@ -2954,7 +2954,7 @@
  {
   "name": "况",
   "regex": "/^§况 (伤|污染|异常) ([^\\n]*)$/gm",
-  "replaceString": "<i data-k=\"$1\"><small>$1</small>$2</i>ⓔ",
+  "replaceString": "<i data-k=\"$1\" data-v=\"$2\"><small>$1</small>$2</i>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
