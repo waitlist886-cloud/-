@@ -1,258 +1,1090 @@
 {
-  "l1": {"title": "料理·炉火主菜", "cat": "料理", "note": "第六节菜谱里的主菜：烤、炖、汤、饭、套餐、肉排、派",
-    "theme": "All twelve are hearty, mouth-watering hot dishes of a fantasy adventurers' tavern, in the spirit of the feline-chef feasts of a monster-hunting game: generous portions, glossy sauces, crackling golden-brown crusts, juicy highlights, one or two soft curls of white steam rising close above each hot dish, served on rustic wood, ceramic and iron tableware. Food photography appeal rendered in the same stylized game-icon painting.",
-    "items": [
-      {"name": "篝火烤肉", "words": "篝火烤肉、烤肉串、串烧", "look": "a thick chunk of fire-roasted meat skewered on a rough wooden stick, charred glossy golden-brown crust glistening with dripping juices, a few tiny embers clinging to the crust, a curl of white steam"},
-      {"name": "炖菜锅", "words": "炖菜锅、杂烩、一锅炖", "look": "a small black iron pot brimming with hearty stew, chunks of meat, carrots and potatoes in thick glossy brown gravy, a wooden ladle resting in it, rich curls of steam"},
-      {"name": "浓汤", "words": "浓汤（g105 让）、奶油汤、浓羹", "look": "a deep cream-coloured ceramic bowl of velvety golden pumpkin potage with a swirl of cream and green herbs, a slice of toasted bread on the rim, steam rising"},
-      {"name": "烩饭", "words": "烩饭、炖饭、焗饭、炒饭", "look": "a wide shallow iron pan of saffron-golden rice with juicy meat chunks, green peas and red peppers, a glossy sunny-side-up egg on top, steam rising"},
-      {"name": "冒险者的大份套餐", "words": "大份套餐、冒险者套餐、套餐", "look": "an adventurer's big meal on an oval plate: a dome of rice topped with a tiny plain red pennant flag, a fried egg, two plump sausages, a juicy meat patty with brown sauce, a wedge of cheese and apple slices"},
-      {"name": "烤肋排", "words": "肋排、排骨", "look": "a rack of roasted ribs lacquered with sticky caramel-brown glaze, charred edges and a sprinkle of seeds, on a wooden board, shining highlights and steam"},
-      {"name": "鱼排", "words": "鱼排、煎鱼", "look": "a pan-seared fish fillet with crisp golden skin on a small white plate, a lemon wedge, glossy butter sauce and green herbs"},
-      {"name": "肉派", "words": "肉派、馅饼、咸派", "look": "a golden lattice-top meat pie in a tin dish with one slice cut out showing rich savory meat filling, flaky buttery crust, steam"},
-      {"name": "炭烤厚切", "words": "厚切、牛排、雪花肉排", "look": "a thick-cut grilled steak with dark criss-cross grill marks, a juicy rosy centre showing at the cut, a pat of melting butter on top, on a sizzling black iron plate"},
-      {"name": "烤全禽", "words": "烤全禽、烤全鸡、全鸡、烤鹅", "look": "a whole roast bird glazed honey-gold with crackling skin, on a silver platter with roasted vegetables and herbs, glistening"},
-      {"name": "炉边腌肉", "words": "腌肉、熏肉、火腿、培根", "look": "a smoked cured ham leg hanging by twine, dark mahogany rind with a crust of grey ash salt, the cut face showing marbled deep-red meat and white fat"},
-      {"name": "香肠拼盘", "words": "香肠、腊肠、烤肠", "look": "a coil of plump grilled sausages on a small wooden board with a dab of mustard and herbs, blistered glossy skins, steam"}
-    ]},
-  "l2": {"title": "料理·锅饭与海鲜", "cat": "料理", "note": "面包、三明治、滚锅、焗烤、炸物、海鲜、蛋、沙拉",
-    "theme": "All twelve are appetizing fantasy tavern and festival dishes, freshly made: glossy, crisp, bubbling or dewy, with warm highlights and a little soft steam close above the hot ones, served on rustic wood, ceramic and iron tableware.",
-    "items": [
-      {"name": "松软的面包", "words": "松软的面包、软面包、白面包、面包篮", "look": "a small woven basket of fluffy round bread rolls with shiny golden butter-glazed tops, one torn open showing soft white crumb, steam"},
-      {"name": "三明治", "words": "三明治、夹肉面包", "look": "a thick stacked sandwich cut in half: toasted bread, layers of roast meat, cheese, lettuce and tomato, held together with a wooden pick"},
-      {"name": "滚锅", "words": "滚锅、火锅、涮锅", "look": "a bubbling copper hot pot of spicy red broth over a small burner, thin slices of meat, mushrooms and greens floating, lots of steam close above"},
-      {"name": "焗烤", "words": "焗烤、焗菜、奶汁烤", "look": "an oval ceramic dish of bubbling cheese gratin, the melted cheese top browned and blistered, creamy sauce oozing at the edges, steam"},
-      {"name": "炸肉排", "words": "炸肉排、炸排", "look": "a big golden breaded cutlet with crisp crumb coating, sliced to show juicy meat, with shredded cabbage and a lemon wedge on a plate"},
-      {"name": "炸鱼", "words": "炸鱼、炸物", "look": "golden battered fried fish pieces with thick-cut fries in a wooden basket lined with plain paper, a small dish of white sauce"},
-      {"name": "烤蟹", "words": "烤蟹、蒸蟹、蟹肉", "look": "a big bright red roasted crab with a crust of coarse white salt crystals, one claw cracked open showing white meat, on a wooden board"},
-      {"name": "鳗鱼饭", "words": "鳗鱼饭、烤鳗、鳗饭", "look": "a black lacquered box of white rice topped with glossy grilled eel fillets in dark sweet glaze, a sprinkle of green herbs"},
-      {"name": "海鲜锅", "words": "海鲜锅、海鲜饭、海鲜", "look": "a wide pan of golden rice loaded with mussels, prawns, clams and lemon wedges, glistening, steam"},
-      {"name": "欧姆蛋", "words": "欧姆蛋、蛋包饭、煎蛋、蛋卷", "look": "a fluffy golden omelette folded over rice on a white plate, a zigzag of red tomato sauce on top, glossy and soft"},
-      {"name": "沙拉", "words": "沙拉、凉拌", "look": "a wooden bowl of fresh crisp salad: green leaves, tomato wedges, sliced cucumber, cheese crumbs and a glossy dressing, dewy"},
-      {"name": "炖豆", "words": "炖豆、豆子汤、烩豆", "look": "a round clay pot of slow-baked beans in thick rich tomato sauce with bits of bacon, a wooden spoon, steam"}
-    ]},
-  "l3": {"title": "料理·点心", "cat": "料理", "note": "蛋糕、可丽饼、白烛的糖、茶点、松饼、布丁、挞、派、曲奇、冰、糖果、果冻",
-    "theme": "All twelve are sweet desserts and treats of a fantasy cafe and festival: glossy glazes, fluffy cream, shiny fruit, sparkling sugar, bright cheerful colours, served on small plates, glass and porcelain.",
-    "items": [
-      {"name": "大蛋糕", "words": "大蛋糕、层蛋糕、生日蛋糕、婚礼蛋糕", "look": "a tall three-tier celebration cake with smooth white cream frosting, red berries, golden honey drizzle and a sprinkle of sparkling sugar"},
-      {"name": "可丽饼", "words": "可丽饼、薄饼、卷饼", "look": "a folded crepe in a plain paper cone stuffed with whipped cream, sliced strawberries, banana and a drizzle of chocolate sauce"},
-      {"name": "圣烛甜糖", "words": "圣烛甜糖、圣烛糖、白烛糖", "look": "a small silver dish of white candle-shaped sugar candies, each tipped with a tiny golden flame-shaped sugar drop, a soft warm holy glow"},
-      {"name": "茶点", "words": "茶点、下午茶、茶会", "look": "a two-tier porcelain cake stand with gold rim holding small scones, jam tarts and round butter cookies, a teacup beside it"},
-      {"name": "松饼", "words": "松饼、厚松饼、煎饼", "look": "a tall stack of fluffy golden pancakes with a melting pat of butter and glossy amber syrup dripping down the sides"},
-      {"name": "布丁", "words": "布丁、焦糖布丁", "look": "a wobbly caramel custard pudding on a small plate, glossy amber caramel sauce running down, a dollop of cream and a red cherry"},
-      {"name": "果挞", "words": "果挞、水果挞、蛋挞", "look": "a round fruit tart with shiny glazed kiwi slices, blueberries and orange segments on cream, a golden crimped pastry shell"},
-      {"name": "苹果派", "words": "苹果派、果派、甜派", "look": "a whole golden apple pie with leaf-shaped pastry cut-outs on top, cinnamon-dusted, glossy apple filling bubbling through the gaps"},
-      {"name": "曲奇", "words": "曲奇、饼干（g103 让）、小圆饼", "look": "a small pile of golden butter cookies and chocolate-chip cookies on a little white cloth napkin"},
-      {"name": "冰淇淋", "words": "冰淇淋、冰沙、雪糕", "look": "a glass sundae cup with three scoops of ice cream (vanilla, chocolate, mint green), whipped cream, a wafer and a drizzle of syrup, frosty chill"},
-      {"name": "糖果", "words": "糖果、硬糖、软糖、星屑糖", "look": "a small glass jar of colourful hard candies and star-shaped crystal sugar bits that twinkle faintly, a few spilled in front"},
-      {"name": "果冻", "words": "果冻、魔力果冻", "look": "a wobbly translucent dome-shaped jelly dessert glowing soft sky-blue inside with suspended fruit pieces, on a small plate"}
-    ]},
-  "l4": {"title": "料理·宴席与饮品", "cat": "料理", "note": "长桌大菜、野餐、冷盘，九样喝的",
-    "theme": "All twelve are a fantasy banquet's centrepieces and drinks: lavish, glossy and inviting, glassware sparkling with light, condensation droplets on cold drinks, a little steam above hot ones.",
-    "items": [
-      {"name": "长桌大菜", "words": "长桌大菜、盛宴、宴席、大菜", "look": "a grand feast centrepiece: a whole roasted boar glazed golden-brown with an apple in its mouth on a big silver platter surrounded by grapes, bread and roast vegetables"},
-      {"name": "野餐篮", "words": "野餐篮、餐篮、便当", "look": "an open wicker picnic basket with a checkered cloth, sandwiches, red apples, a wedge of cheese and a small corked bottle of juice"},
-      {"name": "冷盘", "words": "冷盘、开胃菜、小食", "look": "a wooden board of sliced cured meats, cheeses, olives, grapes and crackers"},
-      {"name": "葡萄酒", "words": "葡萄酒、红酒", "look": "a dark green wine bottle with a blank label beside a crystal goblet of deep ruby-red wine catching the light"},
-      {"name": "烈酒", "words": "烈酒、火酒、白兰地、威士忌", "look": "a squat cut-crystal decanter of amber spirit and a small tumbler with a cube of ice, warm golden light inside"},
-      {"name": "果汁", "words": "果汁、鲜榨", "look": "a tall glass of fresh orange juice with condensation droplets, an orange slice on the rim and a straw"},
-      {"name": "热可可", "words": "可可、热巧克力", "look": "a big ceramic mug of hot cocoa topped with whipped cream and chocolate shavings, steam rising"},
-      {"name": "牛奶", "words": "牛奶、鲜奶、热奶", "look": "a ceramic jug and a glass of fresh creamy white milk, a few drops splashing"},
-      {"name": "药草茶", "words": "药草茶、花草茶", "look": "a glass teapot of pale green herbal tea with floating mint leaves and small white flowers, a glass cup beside it, steam"},
-      {"name": "果茶", "words": "果茶、冰茶、柠檬茶", "look": "a tall glass of iced fruit tea, amber-orange with lemon slices, berries and ice cubes, a mint sprig"},
-      {"name": "魔力汽水", "words": "汽水、魔力饮、气泡饮", "look": "a tall glass of fizzing sky-blue magical soda with rising bubbles and tiny sparkles inside, a straw and a star-shaped fruit slice on the rim"},
-      {"name": "鸡尾酒", "words": "鸡尾酒、调酒", "look": "an elegant cocktail glass of a layered golden-to-orange drink with a red cherry and an orange twist on the rim"}
-    ]},
-  "l5": {"title": "食材·魔物部位与肉", "cat": "食材", "note": "剥取的部位（心、血照用 g047、g048）和各种族的肉",
-    "theme": "All twelve are fresh raw cooking ingredients butchered from fantasy monsters and beasts, butcher-shop fresh and appetizing, never bloody or gory: clean neat cuts, glossy healthy surfaces, tidy twine, brown paper, leaves and boards, some carrying a gentle hint of the monster's element.",
-    "items": [
-      {"name": "雪花肉", "words": "雪花肉、霜降、上肉", "look": "a thick slab of raw premium monster meat, deep red with fine snowflake-white marbling of fat, a few tiny pale-blue sparks crackling on its surface, on a piece of brown butcher paper"},
-      {"name": "兽肝", "words": "兽肝、肝", "look": "a fresh smooth glossy dark red-brown monster liver resting on a large green leaf"},
-      {"name": "骨髓", "words": "骨髓、髓骨", "look": "a thick cross-cut marrow bone showing a ring of creamy golden marrow, tied with twine"},
-      {"name": "魔物蛋", "words": "魔物蛋、兽蛋、巨蛋、鸟蛋、鸡蛋", "look": "a large speckled monster egg with a pale cream shell and teal spots, resting in a little nest of straw"},
-      {"name": "兽乳", "words": "兽乳、鲜乳、羊乳、乳罐", "look": "a small clay milk churn with a wooden lid set aside, creamy white milk at the brim, a ladle hooked on the side"},
-      {"name": "兽腿", "words": "兽腿、腿肉、大腿肉", "look": "a big raw monster haunch with a clean white bone end, fresh deep-red meat and a rim of fat, bound with twine"},
-      {"name": "里脊", "words": "里脊、腰肉", "look": "a long cylindrical tenderloin of deep red lean meat with fine white marbling and a thin silvery membrane, dusted with little frost crystals, lying on a dark slate board"},
-      {"name": "五花", "words": "五花、肥膘、猪肉", "look": "a slab of raw pork belly with a tough stone-grey rind and neat stripes of white fat and red meat"},
-      {"name": "尾肉", "words": "尾肉、蜥尾", "look": "a thick segmented reptile tail cut with orange-red scaly skin, the clean cut face showing marbled meat glowing faintly warm orange like embers"},
-      {"name": "蟹钳", "words": "蟹钳、蟹腿、巨钳", "look": "a huge raw crab claw with a thick red-and-white shell crusted with coarse white salt crystals"},
-      {"name": "禽肉", "words": "禽肉、鸡肉、禽腿、鸡腿", "look": "two plump raw poultry drumsticks with pale golden skin on a sheet of brown paper with a sprig of thyme"},
-      {"name": "菌兽肉", "words": "菌兽、菌肉", "look": "a thick slice of a giant fungus monster's cap, firm white flesh with a rim of glowing teal gills and small bioluminescent dots"}
-    ]},
-  "l6": {"title": "食材·鱼、海货与采集", "cat": "食材", "note": "钓上来的鱼、海里的、林子里采的，地方特产赤盐、冰苔",
-    "theme": "All twelve are fresh foraged and fished ingredients of a fantasy world: glistening wet fish and shellfish, dewy berries and mushrooms, golden honey, raw minerals, each vivid and appetizing.",
-    "items": [
-      {"name": "银鳞鱼", "words": "银鳞鱼、银鳞", "look": "a fresh silver-scaled lake fish with bright clear eyes and mirror-like scales shimmering with a rainbow sheen"},
-      {"name": "鲜鱼", "words": "鲜鱼、活鱼、河鱼、海鱼", "look": "a fresh plump river fish with a blue-green back and white belly, glistening wet, slightly curved as if just caught"},
-      {"name": "深潮鳗", "words": "深潮鳗、鳗鱼、海鳗", "look": "a long deep-sea eel coiled in an S-shape, dark navy skin with faint glowing cyan spots along its side"},
-      {"name": "传说的鱼", "words": "传说的鱼、传说之鱼、鱼王、大鱼", "look": "a huge legendary fish with shimmering golden scales and long flowing silken fins, a soft golden glow on its body"},
-      {"name": "扇贝", "words": "扇贝、贝肉、牡蛎、贝类", "look": "an open scallop shell with plump white meat and a small pearl, beside two closed oysters, glistening wet"},
-      {"name": "海藻", "words": "海藻、海带、昆布", "look": "a bundle of glossy dark green kelp and wavy seaweed fronds, wet and shining, tied with twine"},
-      {"name": "林下蘑菇", "words": "蘑菇、林下菇", "look": "a cluster of plump forest mushrooms with round chestnut-brown caps and cream stems, one cap faintly glowing pale gold, moss at the base"},
-      {"name": "浆果", "words": "浆果、野莓、莓", "look": "a small woven basket overflowing with wild berries, blackberries, blueberries and red currants, glistening with dew"},
-      {"name": "蜂蜜", "words": "蜂蜜、蜂巢、蜜罐", "look": "a round glass jar of golden honey with a wooden dipper dripping honey, a piece of honeycomb beside it"},
-      {"name": "冰苔", "words": "冰苔", "look": "a clump of pale cyan frost moss covered with tiny sparkling ice crystals on a small chunk of grey rock"},
-      {"name": "坚果", "words": "坚果、果仁、橡果", "look": "a small pile of mixed nuts, walnuts, acorns, hazelnuts and almonds, a few cracked open"},
-      {"name": "赤盐", "words": "赤盐、岩盐", "look": "a chunky block of rust-red rock salt crystals with a small pile of red salt grains beside it"}
-    ]},
-  "l7": {"title": "食材·作物", "cat": "食材", "note": "第四节第 2 小节作物一览十一样加一格蔬菜",
-    "theme": "All twelve are fresh harvested crops of a high-fantasy farm, each magical in its own small way: plump, glossy, dewy, vivid, with only a faint touch of magic glow on the crop itself.",
-    "items": [
-      {"name": "灵穗米", "words": "灵穗米、稻米、大米、白米、米袋、米饭", "look": "a small burlap sack spilling pearly white rice grains that faintly shimmer, a golden ear of rice laid across it"},
-      {"name": "星屑麦", "words": "星屑麦、麦穗、小麦、麦子", "look": "a bundle of golden wheat ears tied with twine, the grains dotted with tiny twinkling star-like specks"},
-      {"name": "赤盐豆", "words": "赤盐豆、豆子、豆荚、大豆", "look": "open green bean pods and a little pile of round rust-red beans with a fine white salt bloom on their skins"},
-      {"name": "雷果", "words": "雷果", "look": "a round bright yellow fruit with jagged zigzag green-gold stripes and tiny static sparks crackling over its glossy skin, one leaf on the stem"},
-      {"name": "魔力甜菜", "words": "魔力甜菜、甜菜", "look": "a plump sugar beet root, pale cream with faint glowing blue veins and a leafy green top"},
-      {"name": "霜心薯", "words": "霜心薯、土豆、马铃薯、薯", "look": "two potatoes with pale earthy skin, one cut in half showing an icy pale-blue core rimmed with frost"},
-      {"name": "火椒", "words": "火椒、辣椒、红椒", "look": "a bunch of glossy red-orange chili peppers with curled tips, one tip glowing like a tiny ember"},
-      {"name": "安眠草", "words": "安眠草、眠草", "look": "a small bundle of soft periwinkle-blue sleep herb with drooping bell-shaped flowers, tied with a ribbon, a faint drowsy shimmer"},
-      {"name": "龙眠葡萄", "words": "龙眠葡萄、葡萄串、葡萄", "look": "a heavy bunch of dark indigo-blue grapes with a frosty bloom, a vine leaf and a curling tendril, warm golden light on the grapes"},
-      {"name": "圣烛花", "words": "圣烛花", "look": "a white lily-like flower whose pistil glows like a tiny candle flame, two buds and green leaves, soft holy light"},
-      {"name": "铁皮瓜", "words": "铁皮瓜、瓜", "look": "a large round melon with a dull iron-grey rind banded like riveted metal plates, one wedge cut out showing juicy pale green flesh"},
-      {"name": "蔬菜", "words": "蔬菜、卷心菜、青菜、菜叶", "look": "a bundle of fresh vegetables, a green cabbage, two orange carrots with leafy tops and a leek, crisp and dewy"}
-    ]},
-  "l8": {"title": "食材·中间素材", "cat": "食材", "note": "第五节第 2 小节：面团、乳酪、旅粮、酱、鱼露、高汤、香料粉、果酱、油、醋、盐、糖（蜜在 l6）",
-    "theme": "All twelve are prepared kitchen staples and pantry goods of a fantasy cook: jars, crocks, bottles, sacks and boards, glossy and well made, each content clearly visible.",
-    "items": [
-      {"name": "面团", "words": "面团、甜面团、发面团、酥面团、生面", "look": "a soft round ball of risen dough on a floured wooden board with a little dusting of flour"},
-      {"name": "乳酪", "words": "乳酪、奶酪、芝士", "look": "a big wheel of golden cheese with a wedge cut out showing small holes, a smaller blue-veined wedge beside it"},
-      {"name": "旅粮", "words": "旅粮、旅粮砖、行军旅粮", "look": "three pressed travel-ration bars of oats, dried fruit and nuts on a brown oilcloth tied with twine"},
-      {"name": "赤盐酱", "words": "赤盐酱、酱油、酱汁、豆酱", "look": "a squat ceramic jar of dark glossy red-brown soy sauce with a wooden ladle, a dribble running down the side"},
-      {"name": "鱼露", "words": "鱼露", "look": "a slim glass bottle of clear amber fish sauce with a cork, a tiny dried fish tied to its neck with string"},
-      {"name": "高汤", "words": "高汤、骨汤、龙骨汤、菌汤", "look": "a deep white ceramic tureen of clear golden broth with a big marrow bone and herbs, shimmering droplets of fat, steam"},
-      {"name": "香料粉", "words": "香料粉、香料（g128 让）、胡椒、火椒粉", "look": "three small open cloth pouches of red, yellow and brown spice powders with a little brass scoop"},
-      {"name": "果酱", "words": "果酱、糖渍", "look": "a glass jar of glossy deep red berry jam with a cloth cover tied by string and a spoon"},
-      {"name": "油", "words": "油罐、油瓶、兽油、果油、魔晶油", "look": "a round glass cruet of golden oil with a glass stopper, a glint of light, a small olive branch beside it"},
-      {"name": "醋", "words": "醋", "look": "a small dark earthenware bottle of vinegar with a cork, a drip on its lip"},
-      {"name": "精盐", "words": "精盐、细盐、盐罐、食盐", "look": "a small wooden salt box with its lid open, full of fine white salt, a tiny wooden spoon"},
-      {"name": "糖", "words": "砂糖、晶糖、糖罐、甜菜糖", "look": "a lidded glass sugar bowl full of sparkling white sugar crystals, a few sugar cubes beside it"}
-    ]},
-  "l9": {"title": "材料·锭与珍材", "cat": "材料", "note": "第二节第 5 小节材质表里现有 144 格没有的（山铜、真银、以太、蛛丝、毒囊、魔核照用现有的）",
-    "theme": "All twelve are crafting materials of a high-fantasy smith and alchemist: metal ingots, rare crystals, a dragon scale, powders and fuel, each material reading at a glance.",
-    "items": [
-      {"name": "精钢锭", "words": "精钢锭、精钢块", "look": "a bright polished steel ingot with clean bevelled edges and a cool blue-white sheen"},
-      {"name": "星铁锭", "words": "星铁锭、星铁", "look": "a dark midnight-blue metal ingot speckled with tiny twinkling silver star points"},
-      {"name": "异界金属", "words": "异界金属、残响金属", "look": "an irregular ingot of strange iridescent metal shifting teal and gold, its surface rippling like liquid frozen mid-motion"},
-      {"name": "黑曜石", "words": "黑曜石、黑曜（g055 让）", "look": "a sharp glossy black volcanic glass shard with rippled fracture faces and razor edges, a faint red reflection"},
-      {"name": "龙晶", "words": "龙晶", "look": "a cluster of amber-gold crystals with a faint slit-pupil shape of light glowing inside"},
-      {"name": "龙血晶", "words": "龙血晶", "look": "a deep crimson teardrop crystal with a slowly swirling darker red core and tiny golden flecks"},
-      {"name": "真龙鳞", "words": "真龙鳞、龙鳞", "look": "a single huge dragon scale shaped like a shield, layered pearl-white and gold with an opal shimmer at the edges"},
-      {"name": "魔晶粉", "words": "魔晶粉、晶粉、附魔粉", "look": "a small glass vial and a little heap of fine glowing sky-blue crystal powder, a few motes hovering just above it"},
-      {"name": "精华", "words": "精华、萃取", "look": "a small faceted crystal ampoule of swirling iridescent essence held upright in a little brass stand"},
-      {"name": "木炭", "words": "木炭、炭块、炭篓", "look": "a small woven basket of black charcoal chunks, the top pieces glowing orange at the edges"},
-      {"name": "陶土", "words": "陶土、黏土", "look": "a lump of smooth wet reddish-brown clay on a small wooden board with a wire cutter"},
-      {"name": "树脂", "words": "树脂、松脂", "look": "a few translucent golden-amber resin drops and a chunk of resin stuck to a piece of bark"}
-    ]},
-  "l10": {"title": "材料·木、布、皮、囊", "cat": "材料", "note": "三种木、皮革、布、筋、三种元素囊、骨粉（兽骨、蛛丝、毒囊照用现有的）",
-    "theme": "All twelve are crafting materials for carpenters, tailors and alchemists of a fantasy world: wood, cloth, leather and monster organs, clean and tidy, never gory.",
-    "items": [
-      {"name": "林下木", "words": "林下木", "look": "a neat stack of three pale honey-coloured planks with a fresh green sprout growing from one end"},
-      {"name": "龙眠古木", "words": "龙眠古木、古木", "look": "a thick log of ancient dark wood with deep red-brown grain and softly glowing amber growth rings on its cut end"},
-      {"name": "旧果根", "words": "旧果根、果根", "look": "a gnarled twisted old fruit-tree root, knotty and tough, with one small withered fruit still hanging on a rootlet"},
-      {"name": "皮革", "words": "皮革、鞣皮、熟皮", "look": "a rolled sheet of tanned brown leather tied with a strap, smooth finished surface and a stitched edge"},
-      {"name": "亚麻布", "words": "亚麻布、亚麻、麻布", "look": "a folded bolt of natural flax linen cloth in oatmeal colour with a twist of flax fibre on top"},
-      {"name": "羊毛", "words": "羊毛、毛线、毛料", "look": "a fluffy ball of cream wool beside a small skein of dyed blue yarn"},
-      {"name": "丝绸", "words": "丝绸、绸缎", "look": "a flowing folded bolt of shimmering sky-blue silk cloth with a golden sheen"},
-      {"name": "兽筋", "words": "兽筋", "look": "a coiled bundle of tough pale golden monster sinew, glossy and fibrous"},
-      {"name": "雷囊", "words": "雷囊、电囊", "look": "a translucent yellow organ sac like a small balloon with crackling lightning inside, tied at the neck with cord"},
-      {"name": "火囊", "words": "火囊、炎囊、焰囊", "look": "a translucent orange-red organ sac glowing with swirling flame inside, tied at the neck with cord"},
-      {"name": "霜囊", "words": "霜囊、冰囊", "look": "a translucent pale-cyan organ sac with swirling frost mist inside and ice crystals on its skin, tied with cord"},
-      {"name": "骨粉", "words": "骨粉、骨肥", "look": "a small cloth sack of fine white bone meal, a little spilling out, a small bone fragment beside it"}
-    ]},
-  "l11": {"title": "器具·厨房与药台", "cat": "器具", "note": "第六节第 2 小节的锅、厨刀、擀面杖、研钵、蒸馏器、熟成架",
-    "theme": "All twelve are cooking and alchemy utensils of a fantasy kitchen, sturdy and well used, metal and wood and clay reading at a glance, empty and clean unless stated.",
-    "items": [
-      {"name": "行军铁锅", "words": "行军铁锅、行军锅、铁锅、锅", "look": "a battered black iron cooking pot with a wire bail handle and soot on its bottom"},
-      {"name": "铜锅", "words": "铜锅", "look": "a shiny hammered copper saucepan with a long brass handle"},
-      {"name": "陶锅", "words": "陶锅、砂锅", "look": "a round brown clay pot with a lid, two small handles and a glazed rim"},
-      {"name": "山铜锅", "words": "山铜锅", "look": "a sturdy cooking pot of red-orange orichalcum metal with faint glowing rune lines around its belly"},
-      {"name": "魔导炉", "words": "魔导炉", "look": "a small cast-iron cooking stove with brass fittings and a glowing sky-blue crystal burning steadily in its firebox window"},
-      {"name": "龙鳞锅", "words": "龙鳞锅", "look": "a cooking pot made of overlapping pearl-and-gold dragon scales with a dragon-claw handle"},
-      {"name": "平底锅", "words": "平底锅、煎锅", "look": "a black iron frying pan with a wooden handle and a glossy seasoned surface"},
-      {"name": "厨刀", "words": "厨刀、菜刀、剁刀", "look": "a broad chef's cleaver with a polished steel blade and a riveted wooden handle"},
-      {"name": "擀面杖", "words": "擀面杖", "look": "a smooth wooden rolling pin with turned handles and a dusting of flour"},
-      {"name": "研钵", "words": "研钵、乳钵、药臼", "look": "a grey stone mortar and pestle with crushed green herbs inside"},
-      {"name": "蒸馏器", "words": "蒸馏器、蒸馏、炼金釜", "look": "an alchemy alembic: a round glass flask of bubbling green liquid over a tiny burner, a copper coil tube dripping into a small vial"},
-      {"name": "熟成架", "words": "熟成架、晒架、风干架", "look": "a small wooden drying rack hung with strips of dried meat, a string of garlic and bundled herbs"}
-    ]},
-  "l12": {"title": "器具·工坊与田野", "cat": "器具", "note": "锻、磨、酿、腌、钓、种的家什",
-    "theme": "All twelve are tools of fantasy craftsmen, brewers, fishers and farmers: sturdy iron, oak and rope, well made and slightly worn.",
-    "items": [
-      {"name": "铁砧", "words": "铁砧、砧", "look": "a heavy black iron anvil with a horn, a glowing hot iron bar lying on it"},
-      {"name": "锻锤", "words": "锻锤、铁匠锤", "look": "a blacksmith's forging hammer with a heavy square steel head and a worn wooden handle wrapped in leather"},
-      {"name": "石磨", "words": "石磨、磨盘", "look": "a small round stone hand mill with a wooden crank handle, a little heap of flour spilling out"},
-      {"name": "酒桶", "words": "酒桶、木桶、橡木桶", "look": "an oak barrel bound with iron hoops lying on its side on a small stand, a wooden tap"},
-      {"name": "酱缸", "words": "酱缸、腌缸、腌坛", "look": "a large glazed brown earthenware crock with a wooden lid weighted by a round stone, a rope tied around its neck"},
-      {"name": "钓竿", "words": "钓竿、鱼竿", "look": "a wooden fishing rod with a brass reel, the line curling down to a red-and-white float"},
-      {"name": "渔网", "words": "渔网、鱼网、捕网", "look": "a bundled fishing net with cork floats and small lead weights, draped and knotted"},
-      {"name": "农镰", "words": "镰（LATE 的 (3,0) 让）、镰刀、农镰", "look": "a farm sickle with a crescent steel blade and a smooth wooden handle, a few wheat stalks tangled on it"},
-      {"name": "锄", "words": "锄、锄头", "look": "a garden hoe with a flat iron blade and a long ash-wood handle, some soil on the blade"},
-      {"name": "种子袋", "words": "种子、种子袋、种袋、母种", "look": "a small cloth seed pouch tied with string, spilling assorted seeds, one green sprout curling up"},
-      {"name": "旅粮模", "words": "旅粮模、模具、模子", "look": "a rectangular wooden mould with three bar-shaped cavities and a fitted press lid beside it"},
-      {"name": "洒水壶", "words": "洒水壶、喷壶", "look": "a copper watering can with a long spout and a rose head"}
-    ]},
-  "l13": {"title": "家具·寻常", "cat": "家具", "note": "十二样家具的普通款：床、桌、椅、柜、工作台、厨炉、壁炉、神坛、长桌、书架、浴桶、烛台",
-    "theme": "All twelve are plain, sturdy rustic furniture of a fantasy village house or adventurers' lodge: honey and brown wood, iron nails and hinges, simple cloth, shown as small three-quarter-view furniture models, each standing alone.",
-    "items": [
-      {"name": "木床", "words": "木床、床铺、床", "look": "a simple wooden single bed with a straw mattress, a patched blanket and a pillow"},
-      {"name": "木桌", "words": "木桌、餐桌、桌", "look": "a sturdy square plank table with four legs"},
-      {"name": "木椅", "words": "木椅、椅、凳", "look": "a simple wooden chair with a slat back and a small three-legged stool beside it"},
-      {"name": "木柜", "words": "木柜、柜子、橱柜、柜", "look": "a plain wooden cupboard with two doors and iron hinges"},
-      {"name": "工作台", "words": "工作台、木工台", "look": "a rough carpenter's workbench with a vice, a saw and wood shavings on top"},
-      {"name": "厨炉", "words": "厨炉、烤炉、灶（卡面禁字，只当认字）", "look": "a squat brick cooking stove with an iron hotplate and a fire glowing in its opening"},
-      {"name": "壁炉", "words": "壁炉", "look": "a rough stone fireplace with a wooden mantel and a crackling fire on a few logs"},
-      {"name": "小神坛", "words": "小神坛、神坛、祭坛", "look": "a small wooden altar shelf with two lit candles, an offering bowl of fruit and a simple carved sun emblem"},
-      {"name": "长桌", "words": "长桌、长餐桌", "look": "a long rustic trestle table of thick planks with two benches"},
-      {"name": "书架", "words": "书架、书柜", "look": "a plain wooden bookshelf with three shelves of leather-bound books"},
-      {"name": "浴桶", "words": "浴桶、木浴桶", "look": "a round wooden bathtub barrel with iron hoops, filled with steaming water, a small wooden bucket beside it"},
-      {"name": "烛台", "words": "烛台、立灯", "look": "a tall wrought-iron candle stand holding three lit candles"}
-    ]},
-  "l14": {"title": "家具·上好", "cat": "家具", "note": "同十二样的好款：龙眠古木、星铁包边、大理石、天鹅绒、魔晶灯，接第七节第 2 小节的据点光环",
-    "theme": "All twelve are luxurious noble furniture of a fantasy manor or legendary guild hall: carved dark wood, gilded trim, marble, velvet and softly glowing magic crystals, shown as small three-quarter-view furniture models, each standing alone.",
-    "items": [
-      {"name": "天篷床", "words": "天篷床、四柱床、龙眠床", "look": "an ornate four-poster canopy bed of dark red-brown wood with blue velvet drapes and plump pillows, a faint warm glow in the wood grain"},
-      {"name": "雕花桌", "words": "雕花桌、圆桌、大理石桌", "look": "a round table with a white marble top on a carved gilded wooden pedestal"},
-      {"name": "扶手椅", "words": "扶手椅、高背椅", "look": "a plush high-backed armchair upholstered in deep blue velvet with carved gilded wooden arms"},
-      {"name": "大衣柜", "words": "大衣柜、雕花柜", "look": "a tall carved wardrobe of honey-coloured wood with mirrored door panels and brass handles"},
-      {"name": "附魔台", "words": "附魔台、炼金台、魔导工作台", "look": "an arcane workbench edged with dark blue star-iron, a glowing rune circle on its top and crystal vials in a rack"},
-      {"name": "魔导厨炉", "words": "魔导厨炉", "look": "an elegant enamelled kitchen range with brass rails and sky-blue magic-crystal burners glowing under the hotplates"},
-      {"name": "大理石壁炉", "words": "大理石壁炉、石雕壁炉", "look": "a grand white marble fireplace with carved columns and a golden fire screen, a warm fire inside"},
-      {"name": "圣坛", "words": "圣坛、金饰神坛", "look": "an ornate white-and-gold altar with a sun-disc emblem, tall candles and a velvet cloth, soft holy light"},
-      {"name": "宴会长桌", "words": "宴会长桌、记忆木长桌", "look": "a long banquet table of polished dark wood with a white runner, silver candelabra and set places"},
-      {"name": "雕花书架", "words": "雕花书架、书墙", "look": "a tall ornate bookcase with carved crown molding, rows of coloured books and a small brass globe"},
-      {"name": "浴池", "words": "浴池、浴缸、温泉浴池", "look": "a clawfoot porcelain bathtub with golden feet and taps, filled with bubbles and steam"},
-      {"name": "魔晶吊灯", "words": "吊灯、魔晶灯、水晶吊灯", "look": "a golden chandelier with glowing sky-blue magic crystals instead of candles, hanging from a short chain"}
-    ]},
-  "l15": {"title": "兵器·山铜、真银、黑曜", "cat": "武器与装备", "note": "照材质换色，名字里有形制的字又有材质的字才认（跟 g013 那一路一样写成“形制＋材质”）",
-    "theme": "All twelve are weapons and armour forged from three special fantasy materials, the material's colour dominating each piece: red-orange orichalcum with faint rune lines, mirror-bright pale true-silver with a soft white-blue glow, and glossy black volcanic obsidian.",
-    "items": [
-      {"name": "山铜剑", "words": "剑＋山铜", "look": "a broad sword with a red-orange orichalcum blade, faint glowing rune lines and a bronze hilt wrapped in dark leather"},
-      {"name": "山铜斧", "words": "斧＋山铜", "look": "a heavy battle axe with a red-orange orichalcum crescent blade with geometric engraving and an iron-banded haft"},
-      {"name": "山铜盾", "words": "盾＋山铜", "look": "a round shield with a hammered red-orange orichalcum face and concentric rings of rivets"},
-      {"name": "山铜胸甲", "words": "甲、铠＋山铜", "look": "a breastplate of red-orange orichalcum plates with riveted seams and leather straps"},
-      {"name": "真银剑", "words": "剑＋真银、秘银", "look": "a slender longsword with a mirror-bright pale true-silver blade glowing softly white-blue, a silver crossguard shaped like crescent wings"},
-      {"name": "真银短剑", "words": "短剑、匕＋真银、秘银", "look": "a dagger with a gleaming pale true-silver leaf-shaped blade and a white grip, a faint white-blue glow"},
-      {"name": "真银弓", "words": "弓＋真银、秘银", "look": "a white-and-silver recurve bow with true-silver limb tips and a pale glowing string"},
-      {"name": "真银锁甲", "words": "甲、锁子甲＋真银、秘银", "look": "a shirt of fine true-silver chainmail with shimmering pale blue-white links"},
-      {"name": "黑曜刀", "words": "刀＋黑曜", "look": "a curved sabre with a glossy black obsidian blade whose razor edge catches a red glint, a dark hilt"},
-      {"name": "黑曜匕首", "words": "短剑、匕＋黑曜", "look": "a knife with a knapped black obsidian glass blade and a bone handle bound with red cord"},
-      {"name": "黑曜枪", "words": "枪、矛＋黑曜", "look": "a spear with a long knapped black obsidian head lashed to a dark wooden shaft with red cord"},
-      {"name": "黑曜箭", "words": "箭＋黑曜", "look": "a bundle of three arrows with black obsidian heads and red fletching tied with a cord"}
-    ]},
-  "l16": {"title": "兵器·星铁、龙鳞", "cat": "武器与装备", "note": "星铁五件、龙鳞六件、龙骨弓一件；认法同 l15",
-    "theme": "All twelve are high-tier fantasy weapons and armour of two legendary materials, the material dominating each piece: dark midnight-blue star-iron speckled with tiny twinkling silver stars, and layered pearl-white-and-gold dragon scales with an opal shimmer.",
-    "items": [
-      {"name": "星铁大剑", "words": "大剑、巨剑＋星铁", "look": "a massive greatsword of dark midnight-blue star-iron with tiny twinkling silver specks and a star-shaped pommel"},
-      {"name": "星铁杖", "words": "杖＋星铁", "look": "a mage staff of dark blue star-iron with a spiral head cradling a small orb of night sky full of stars"},
-      {"name": "星铁铳", "words": "铳、火枪＋星铁", "look": "a long rifle with a dark blue star-iron barrel speckled with silver stars and a walnut stock"},
-      {"name": "星铁铠甲", "words": "甲、铠＋星铁", "look": "a plate cuirass of dark blue star-iron with silver star-speck patterns and gold trim"},
-      {"name": "星铁头盔", "words": "盔＋星铁", "look": "a dark blue star-iron knight's helmet with a silver star crest"},
-      {"name": "龙鳞剑", "words": "剑＋龙鳞", "look": "a sword whose blade is a long overlapping row of pearl-gold dragon scales, a dragon-claw crossguard"},
-      {"name": "龙鳞甲", "words": "甲、铠＋龙鳞", "look": "a scale armour vest of overlapping pearl-white and gold dragon scales with an opal shimmer"},
-      {"name": "龙鳞盾", "words": "盾＋龙鳞", "look": "a kite shield faced with one huge pearl-gold dragon scale and a golden rim"},
-      {"name": "龙鳞护手", "words": "手套、护手＋龙鳞", "look": "a pair of gauntlets plated with small pearl-gold dragon scales and sharp claw tips"},
-      {"name": "龙鳞靴", "words": "靴＋龙鳞", "look": "a pair of tall boots armoured with pearl-gold dragon scales on the shins"},
-      {"name": "龙鳞斗篷", "words": "斗篷、披风＋龙鳞", "look": "a hooded travelling cloak with pearl-gold dragon scales layered over the shoulders"},
-      {"name": "龙骨弓", "words": "弓＋龙骨", "look": "a large recurve bow carved from ivory dragon bone with gold veins and a taut string"}
-    ]}
+ "l1": {
+  "title": "料理·炉火主菜",
+  "cat": "料理",
+  "note": "第六节菜谱里的主菜：烤、炖、汤、饭、套餐、肉排、派",
+  "theme": "All twelve are hearty, mouth-watering hot dishes of a fantasy adventurers' tavern, in the spirit of the feline-chef feasts of a monster-hunting game: generous portions, glossy sauces, crackling golden-brown crusts, juicy highlights, one or two soft curls of white steam rising close above each hot dish, served on rustic wood, ceramic and iron tableware. Food photography appeal rendered in the same stylized game-icon painting.",
+  "items": [
+   {
+    "name": "篝火烤肉",
+    "words": "篝火烤肉、烤肉串、串烧",
+    "look": "a thick chunk of fire-roasted meat skewered on a rough wooden stick, charred glossy golden-brown crust glistening with dripping juices, a few tiny embers clinging to the crust, a curl of white steam"
+   },
+   {
+    "name": "炖菜锅",
+    "words": "炖菜锅、杂烩、一锅炖",
+    "look": "a small black iron pot brimming with hearty stew, chunks of meat, carrots and potatoes in thick glossy brown gravy, a wooden ladle resting in it, rich curls of steam"
+   },
+   {
+    "name": "浓汤",
+    "words": "浓汤（g105 让）、奶油汤、浓羹",
+    "look": "a deep cream-coloured ceramic bowl of velvety golden pumpkin potage with a swirl of cream and green herbs, a slice of toasted bread on the rim, steam rising"
+   },
+   {
+    "name": "烩饭",
+    "words": "烩饭、炖饭、焗饭、炒饭",
+    "look": "a wide shallow iron pan of saffron-golden rice with juicy meat chunks, green peas and red peppers, a glossy sunny-side-up egg on top, steam rising"
+   },
+   {
+    "name": "冒险者的大份套餐",
+    "words": "大份套餐、冒险者套餐、套餐",
+    "look": "an adventurer's big meal on an oval plate: a dome of rice topped with a tiny plain red pennant flag, a fried egg, two plump sausages, a juicy meat patty with brown sauce, a wedge of cheese and apple slices"
+   },
+   {
+    "name": "烤肋排",
+    "words": "肋排、排骨",
+    "look": "a rack of roasted ribs lacquered with sticky caramel-brown glaze, charred edges and a sprinkle of seeds, on a wooden board, shining highlights and steam"
+   },
+   {
+    "name": "鱼排",
+    "words": "鱼排、煎鱼",
+    "look": "a pan-seared fish fillet with crisp golden skin on a small white plate, a lemon wedge, glossy butter sauce and green herbs"
+   },
+   {
+    "name": "肉派",
+    "words": "肉派、馅饼、咸派",
+    "look": "a golden lattice-top meat pie in a tin dish with one slice cut out showing rich savory meat filling, flaky buttery crust, steam"
+   },
+   {
+    "name": "炭烤厚切",
+    "words": "厚切、牛排、雪花肉排",
+    "look": "a thick-cut grilled steak with dark criss-cross grill marks, a juicy rosy centre showing at the cut, a pat of melting butter on top, on a sizzling black iron plate"
+   },
+   {
+    "name": "烤全禽",
+    "words": "烤全禽、烤全鸡、全鸡、烤鹅",
+    "look": "a whole roast bird glazed honey-gold with crackling skin, on a silver platter with roasted vegetables and herbs, glistening"
+   },
+   {
+    "name": "炉边腌肉",
+    "words": "腌肉、熏肉、火腿、培根",
+    "look": "a long whole side of smoked bacon hanging from a short iron hook by twine, a flat rectangular slab with dark mahogany smoked rind, layered stripes of deep red meat and white fat visible on the cut end, a crust of grey ash salt"
+   },
+   {
+    "name": "香肠拼盘",
+    "words": "香肠、腊肠、烤肠",
+    "look": "a coil of plump grilled sausages on a small wooden board with a dab of mustard and herbs, blistered glossy skins, steam"
+   }
+  ]
+ },
+ "l2": {
+  "title": "料理·锅饭与海鲜",
+  "cat": "料理",
+  "note": "面包、三明治、滚锅、焗烤、炸物、海鲜、蛋、沙拉",
+  "theme": "All twelve are appetizing fantasy tavern and festival dishes, freshly made: glossy, crisp, bubbling or dewy, with warm highlights and a little soft steam close above the hot ones, served on rustic wood, ceramic and iron tableware.",
+  "items": [
+   {
+    "name": "松软的面包",
+    "words": "松软的面包、软面包、白面包、面包篮",
+    "look": "a small woven basket of fluffy round bread rolls with shiny golden butter-glazed tops, one torn open showing soft white crumb, steam"
+   },
+   {
+    "name": "三明治",
+    "words": "三明治、夹肉面包",
+    "look": "a thick stacked sandwich cut in half: toasted bread, layers of roast meat, cheese, lettuce and tomato, held together with a wooden pick"
+   },
+   {
+    "name": "滚锅",
+    "words": "滚锅、火锅、涮锅",
+    "look": "a bubbling copper hot pot of spicy red broth over a small burner, thin slices of meat, mushrooms and greens floating, lots of steam close above"
+   },
+   {
+    "name": "焗烤",
+    "words": "焗烤、焗菜、奶汁烤",
+    "look": "an oval ceramic dish of bubbling cheese gratin, the melted cheese top browned and blistered, creamy sauce oozing at the edges, steam"
+   },
+   {
+    "name": "炸肉排",
+    "words": "炸肉排、炸排",
+    "look": "a big golden breaded cutlet with crisp crumb coating, sliced to show juicy meat, with shredded cabbage and a lemon wedge on a plate"
+   },
+   {
+    "name": "炸鱼",
+    "words": "炸鱼、炸物",
+    "look": "golden battered fried fish pieces with thick-cut fries in a wooden basket lined with plain paper, a small dish of white sauce"
+   },
+   {
+    "name": "烤蟹",
+    "words": "烤蟹、蒸蟹、蟹肉",
+    "look": "a big bright red roasted crab with a crust of coarse white salt crystals, one claw cracked open showing white meat, on a wooden board"
+   },
+   {
+    "name": "鳗鱼饭",
+    "words": "鳗鱼饭、烤鳗、鳗饭",
+    "look": "a black lacquered box of white rice topped with glossy grilled eel fillets in dark sweet glaze, a sprinkle of green herbs"
+   },
+   {
+    "name": "海鲜锅",
+    "words": "海鲜锅、海鲜饭、海鲜",
+    "look": "a wide pan of golden rice loaded with mussels, prawns, clams and lemon wedges, glistening, steam"
+   },
+   {
+    "name": "欧姆蛋",
+    "words": "欧姆蛋、蛋包饭、煎蛋、蛋卷",
+    "look": "a fluffy golden omelette folded over rice on a white plate, a zigzag of red tomato sauce on top, glossy and soft"
+   },
+   {
+    "name": "沙拉",
+    "words": "沙拉、凉拌",
+    "look": "a wooden bowl of fresh crisp salad: green leaves, tomato wedges, sliced cucumber, cheese crumbs and a glossy dressing, dewy"
+   },
+   {
+    "name": "炖豆",
+    "words": "炖豆、豆子汤、烩豆",
+    "look": "a round clay pot of slow-baked beans in thick rich tomato sauce with bits of bacon, a wooden spoon, steam"
+   }
+  ]
+ },
+ "l3": {
+  "title": "料理·点心",
+  "cat": "料理",
+  "note": "蛋糕、可丽饼、白烛的糖、茶点、松饼、布丁、挞、派、曲奇、冰、糖果、果冻",
+  "theme": "All twelve are sweet desserts and treats of a fantasy cafe and festival: glossy glazes, fluffy cream, shiny fruit, sparkling sugar, bright cheerful colours, served on small plates, glass and porcelain.",
+  "items": [
+   {
+    "name": "大蛋糕",
+    "words": "大蛋糕、层蛋糕、生日蛋糕、婚礼蛋糕",
+    "look": "a tall three-tier celebration cake with smooth white cream frosting, red berries, golden honey drizzle and a sprinkle of sparkling sugar"
+   },
+   {
+    "name": "可丽饼",
+    "words": "可丽饼、薄饼、卷饼",
+    "look": "a folded crepe in a plain paper cone stuffed with whipped cream, sliced strawberries, banana and a drizzle of chocolate sauce"
+   },
+   {
+    "name": "圣烛甜糖",
+    "words": "圣烛甜糖、圣烛糖、白烛糖",
+    "look": "a small silver dish of white candle-shaped sugar candies, each tipped with a tiny golden flame-shaped sugar drop, a soft warm holy glow"
+   },
+   {
+    "name": "茶点",
+    "words": "茶点、下午茶、茶会",
+    "look": "a two-tier porcelain cake stand with gold rim holding small scones, jam tarts and round butter cookies, a teacup beside it"
+   },
+   {
+    "name": "松饼",
+    "words": "松饼、厚松饼、煎饼",
+    "look": "a tall stack of fluffy golden pancakes with a melting pat of butter and glossy amber syrup dripping down the sides"
+   },
+   {
+    "name": "布丁",
+    "words": "布丁、焦糖布丁",
+    "look": "a wobbly caramel custard pudding on a small plate, glossy amber caramel sauce running down, a dollop of cream and a red cherry"
+   },
+   {
+    "name": "果挞",
+    "words": "果挞、水果挞、蛋挞",
+    "look": "a round fruit tart with shiny glazed kiwi slices, blueberries and orange segments on cream, a golden crimped pastry shell"
+   },
+   {
+    "name": "苹果派",
+    "words": "苹果派、果派、甜派",
+    "look": "a whole golden apple pie with leaf-shaped pastry cut-outs on top, cinnamon-dusted, glossy apple filling bubbling through the gaps"
+   },
+   {
+    "name": "曲奇",
+    "words": "曲奇、饼干（g103 让）、小圆饼",
+    "look": "a small pile of golden butter cookies and chocolate-chip cookies on a little white cloth napkin"
+   },
+   {
+    "name": "冰淇淋",
+    "words": "冰淇淋、冰沙、雪糕",
+    "look": "a glass sundae cup with three scoops of ice cream (vanilla, chocolate, mint green), whipped cream, a wafer and a drizzle of syrup, frosty chill"
+   },
+   {
+    "name": "糖果",
+    "words": "糖果、硬糖、软糖、星屑糖",
+    "look": "a small glass jar of colourful hard candies and star-shaped crystal sugar bits that twinkle faintly, a few spilled in front"
+   },
+   {
+    "name": "果冻",
+    "words": "果冻、魔力果冻",
+    "look": "a wobbly translucent dome-shaped jelly dessert glowing soft sky-blue inside with suspended fruit pieces, on a small plate"
+   }
+  ]
+ },
+ "l4": {
+  "title": "料理·宴席与饮品",
+  "cat": "料理",
+  "note": "长桌大菜、野餐、冷盘，九样喝的",
+  "theme": "All twelve are a fantasy banquet's centrepieces and drinks: lavish, glossy and inviting, glassware sparkling with light, condensation droplets on cold drinks, a little steam above hot ones.",
+  "items": [
+   {
+    "name": "长桌大菜",
+    "words": "长桌大菜、盛宴、宴席、大菜",
+    "look": "a grand feast centrepiece: a whole roasted boar glazed golden-brown with an apple in its mouth on a big silver platter surrounded by grapes, bread and roast vegetables"
+   },
+   {
+    "name": "野餐篮",
+    "words": "野餐篮、餐篮、便当",
+    "look": "an open wicker picnic basket with a checkered cloth, sandwiches, red apples, a wedge of cheese and a small corked bottle of juice"
+   },
+   {
+    "name": "冷盘",
+    "words": "冷盘、开胃菜、小食",
+    "look": "a wooden board of sliced cured meats, cheeses, olives, grapes and crackers"
+   },
+   {
+    "name": "葡萄酒",
+    "words": "葡萄酒、红酒",
+    "look": "a dark green wine bottle with a blank label beside a crystal goblet of deep ruby-red wine catching the light"
+   },
+   {
+    "name": "烈酒",
+    "words": "烈酒、火酒、白兰地、威士忌",
+    "look": "a squat cut-crystal decanter of amber spirit and a small tumbler with a cube of ice, warm golden light inside"
+   },
+   {
+    "name": "果汁",
+    "words": "果汁、鲜榨",
+    "look": "a tall glass of fresh orange juice with condensation droplets, an orange slice on the rim and a straw"
+   },
+   {
+    "name": "热可可",
+    "words": "可可、热巧克力",
+    "look": "a big ceramic mug of hot cocoa topped with whipped cream and chocolate shavings, steam rising"
+   },
+   {
+    "name": "牛奶",
+    "words": "牛奶、鲜奶、热奶",
+    "look": "a ceramic jug and a glass of fresh creamy white milk, a few drops splashing"
+   },
+   {
+    "name": "药草茶",
+    "words": "药草茶、花草茶",
+    "look": "a glass teapot of pale green herbal tea with floating mint leaves and small white flowers, a glass cup beside it, steam"
+   },
+   {
+    "name": "果茶",
+    "words": "果茶、冰茶、柠檬茶",
+    "look": "a tall glass of iced fruit tea, amber-orange with lemon slices, berries and ice cubes, a mint sprig"
+   },
+   {
+    "name": "魔力汽水",
+    "words": "汽水、魔力饮、气泡饮",
+    "look": "a tall glass of fizzing sky-blue magical soda with rising bubbles and tiny sparkles inside, a straw and a star-shaped fruit slice on the rim"
+   },
+   {
+    "name": "鸡尾酒",
+    "words": "鸡尾酒、调酒",
+    "look": "an elegant cocktail glass of a layered golden-to-orange drink with a red cherry and an orange twist on the rim"
+   }
+  ]
+ },
+ "l5": {
+  "title": "食材·魔物部位与肉",
+  "cat": "食材",
+  "note": "剥取的部位（心、血照用 g047、g048）和各种族的肉",
+  "theme": "All twelve are fresh raw cooking ingredients butchered from fantasy monsters and beasts, butcher-shop fresh and appetizing, never bloody or gory: clean neat cuts, glossy healthy surfaces, tidy twine, brown paper, leaves and boards, some carrying a gentle hint of the monster's element.",
+  "items": [
+   {
+    "name": "雪花肉",
+    "words": "雪花肉、霜降、上肉",
+    "look": "a thick slab of raw premium monster meat, deep red with fine snowflake-white marbling of fat, a few tiny pale-blue sparks crackling on its surface, on a piece of brown butcher paper"
+   },
+   {
+    "name": "兽肝",
+    "words": "兽肝、肝",
+    "look": "a fresh smooth glossy dark red-brown monster liver resting on a large green leaf"
+   },
+   {
+    "name": "骨髓",
+    "words": "骨髓、髓骨",
+    "look": "a short thick cross-cut section of a huge beast leg bone standing upright, its tall ivory bone wall with knobbly texture clearly visible from the side, the flat top cut face showing a thick ring of bone around a core of glistening creamy golden marrow, a small sprig of herb beside it"
+   },
+   {
+    "name": "魔物蛋",
+    "words": "魔物蛋、兽蛋、巨蛋、鸟蛋、鸡蛋",
+    "look": "a large speckled monster egg with a pale cream shell and teal spots, resting in a little nest of straw"
+   },
+   {
+    "name": "兽乳",
+    "words": "兽乳、鲜乳、羊乳、乳罐",
+    "look": "a small clay milk churn with a wooden lid set aside, creamy white milk at the brim, a ladle hooked on the side"
+   },
+   {
+    "name": "兽腿",
+    "words": "兽腿、腿肉、大腿肉",
+    "look": "a big raw monster haunch with a clean white bone end, fresh deep-red meat and a rim of fat, bound with twine"
+   },
+   {
+    "name": "里脊",
+    "words": "里脊、腰肉",
+    "look": "a long cylindrical tenderloin of deep red lean meat with fine white marbling and a thin silvery membrane, dusted with little frost crystals, lying on a dark slate board"
+   },
+   {
+    "name": "五花",
+    "words": "五花、肥膘、猪肉",
+    "look": "a slab of raw pork belly with a tough stone-grey rind and neat stripes of white fat and red meat"
+   },
+   {
+    "name": "尾肉",
+    "words": "尾肉、蜥尾",
+    "look": "a thick cut of a beast tail: a long tapering tail section still wrapped in shaggy orange-brown fur at its base, the clean round cut face showing marbled red meat around a small white bone, tied with twine"
+   },
+   {
+    "name": "蟹钳",
+    "words": "蟹钳、蟹腿、巨钳",
+    "look": "a huge raw crab claw with a thick red-and-white shell crusted with coarse white salt crystals"
+   },
+   {
+    "name": "禽肉",
+    "words": "禽肉、鸡肉、禽腿、鸡腿",
+    "look": "two plump raw poultry drumsticks with pale golden skin on a sheet of brown paper with a sprig of thyme"
+   },
+   {
+    "name": "菌兽肉",
+    "words": "菌兽、菌肉",
+    "look": "a thick slice of a giant fungus monster's cap, firm white flesh with a rim of glowing teal gills and small bioluminescent dots"
+   }
+  ]
+ },
+ "l6": {
+  "title": "食材·鱼、海货与采集",
+  "cat": "食材",
+  "note": "钓上来的鱼、海里的、林子里采的，地方特产赤盐、冰苔",
+  "theme": "All twelve are fresh foraged and fished ingredients of a fantasy world: glistening wet fish and shellfish, dewy berries and mushrooms, golden honey, raw minerals, each vivid and appetizing.",
+  "items": [
+   {
+    "name": "银鳞鱼",
+    "words": "银鳞鱼、银鳞",
+    "look": "a fresh silver-scaled lake fish with bright clear eyes and mirror-like scales shimmering with a rainbow sheen"
+   },
+   {
+    "name": "鲜鱼",
+    "words": "鲜鱼、活鱼、河鱼、海鱼",
+    "look": "a fresh plump river fish with a blue-green back and white belly, glistening wet, slightly curved as if just caught"
+   },
+   {
+    "name": "深潮鳗",
+    "words": "深潮鳗、鳗鱼、海鳗",
+    "look": "a long deep-sea eel coiled in an S-shape, dark navy skin with faint glowing cyan spots along its side"
+   },
+   {
+    "name": "传说的鱼",
+    "words": "传说的鱼、传说之鱼、鱼王、大鱼",
+    "look": "a huge legendary fish with shimmering golden scales and long flowing silken fins, a soft golden glow on its body"
+   },
+   {
+    "name": "扇贝",
+    "words": "扇贝、贝肉、牡蛎、贝类",
+    "look": "an open scallop shell with plump white meat and a small pearl, beside two closed oysters, glistening wet"
+   },
+   {
+    "name": "海藻",
+    "words": "海藻、海带、昆布",
+    "look": "a bundle of glossy dark green kelp and wavy seaweed fronds, wet and shining, tied with twine"
+   },
+   {
+    "name": "林下蘑菇",
+    "words": "蘑菇、林下菇",
+    "look": "a cluster of plump forest mushrooms with round chestnut-brown caps and cream stems, one cap faintly glowing pale gold, moss at the base"
+   },
+   {
+    "name": "浆果",
+    "words": "浆果、野莓、莓",
+    "look": "a small woven basket overflowing with wild berries, blackberries, blueberries and red currants, glistening with dew"
+   },
+   {
+    "name": "蜂蜜",
+    "words": "蜂蜜、蜂巢、蜜罐",
+    "look": "a round glass jar of golden honey with a wooden dipper dripping honey, a piece of honeycomb beside it"
+   },
+   {
+    "name": "冰苔",
+    "words": "冰苔",
+    "look": "a clump of pale cyan frost moss covered with tiny sparkling ice crystals on a small chunk of grey rock"
+   },
+   {
+    "name": "坚果",
+    "words": "坚果、果仁、橡果",
+    "look": "a small pile of mixed nuts, walnuts, acorns, hazelnuts and almonds, a few cracked open"
+   },
+   {
+    "name": "赤盐",
+    "words": "赤盐、岩盐",
+    "look": "a chunky block of rust-red rock salt crystals with a small pile of red salt grains beside it"
+   }
+  ]
+ },
+ "l7": {
+  "title": "食材·作物",
+  "cat": "食材",
+  "note": "第四节第 2 小节作物一览十一样加一格蔬菜",
+  "theme": "All twelve are fresh harvested crops of a high-fantasy farm, each magical in its own small way: plump, glossy, dewy, vivid, with only a faint touch of magic glow on the crop itself.",
+  "items": [
+   {
+    "name": "灵穗米",
+    "words": "灵穗米、稻米、大米、白米、米袋、米饭",
+    "look": "a small burlap sack spilling pearly white rice grains that faintly shimmer, a golden ear of rice laid across it"
+   },
+   {
+    "name": "星屑麦",
+    "words": "星屑麦、麦穗、小麦、麦子",
+    "look": "a bundle of golden wheat ears tied with twine, the grains dotted with tiny twinkling star-like specks"
+   },
+   {
+    "name": "赤盐豆",
+    "words": "赤盐豆、豆子、豆荚、大豆",
+    "look": "open green bean pods and a little pile of round rust-red beans with a fine white salt bloom on their skins"
+   },
+   {
+    "name": "雷果",
+    "words": "雷果",
+    "look": "a round bright yellow fruit with jagged zigzag green-gold stripes and tiny static sparks crackling over its glossy skin, one leaf on the stem"
+   },
+   {
+    "name": "魔力甜菜",
+    "words": "魔力甜菜、甜菜",
+    "look": "a plump sugar beet root, pale cream with faint glowing blue veins and a leafy green top"
+   },
+   {
+    "name": "霜心薯",
+    "words": "霜心薯、土豆、马铃薯、薯",
+    "look": "two potatoes with pale earthy skin, one cut in half showing an icy pale-blue core rimmed with frost"
+   },
+   {
+    "name": "火椒",
+    "words": "火椒、辣椒、红椒",
+    "look": "a bunch of glossy red-orange chili peppers with curled tips, one tip glowing like a tiny ember"
+   },
+   {
+    "name": "安眠草",
+    "words": "安眠草、眠草",
+    "look": "a small bundle of soft periwinkle-blue sleep herb with drooping bell-shaped flowers, tied with a ribbon, a faint drowsy shimmer"
+   },
+   {
+    "name": "龙眠葡萄",
+    "words": "龙眠葡萄、葡萄串、葡萄",
+    "look": "a heavy bunch of dark indigo-blue grapes with a frosty bloom, a vine leaf and a curling tendril, warm golden light on the grapes"
+   },
+   {
+    "name": "圣烛花",
+    "words": "圣烛花",
+    "look": "a white lily-like flower whose pistil glows like a tiny candle flame, two buds and green leaves, soft holy light"
+   },
+   {
+    "name": "铁皮瓜",
+    "words": "铁皮瓜、瓜",
+    "look": "a large round melon with a dull iron-grey rind banded like riveted metal plates, one wedge cut out showing juicy pale green flesh"
+   },
+   {
+    "name": "蔬菜",
+    "words": "蔬菜、卷心菜、青菜、菜叶",
+    "look": "a bundle of fresh vegetables, a green cabbage, two orange carrots with leafy tops and a leek, crisp and dewy"
+   }
+  ]
+ },
+ "l8": {
+  "title": "食材·中间素材",
+  "cat": "食材",
+  "note": "第五节第 2 小节：面团、乳酪、旅粮、酱、鱼露、高汤、香料粉、果酱、油、醋、盐、糖（蜜在 l6）",
+  "theme": "All twelve are prepared kitchen staples and pantry goods of a fantasy cook: jars, crocks, bottles, sacks and boards, glossy and well made, each content clearly visible.",
+  "items": [
+   {
+    "name": "面团",
+    "words": "面团、甜面团、发面团、酥面团、生面",
+    "look": "a soft round ball of risen dough on a floured wooden board with a little dusting of flour"
+   },
+   {
+    "name": "乳酪",
+    "words": "乳酪、奶酪、芝士",
+    "look": "a big wheel of golden cheese with a wedge cut out showing small holes, a smaller blue-veined wedge beside it"
+   },
+   {
+    "name": "旅粮",
+    "words": "旅粮、旅粮砖、行军旅粮",
+    "look": "three pressed travel-ration bars of oats, dried fruit and nuts on a brown oilcloth tied with twine"
+   },
+   {
+    "name": "赤盐酱",
+    "words": "赤盐酱、酱油、酱汁、豆酱",
+    "look": "a squat ceramic jar of dark glossy red-brown soy sauce with a wooden ladle, a dribble running down the side"
+   },
+   {
+    "name": "鱼露",
+    "words": "鱼露",
+    "look": "a slim glass bottle of clear amber fish sauce with a cork, a tiny dried fish tied to its neck with string"
+   },
+   {
+    "name": "高汤",
+    "words": "高汤、骨汤、龙骨汤、菌汤",
+    "look": "a deep white ceramic tureen of clear golden broth with a big marrow bone and herbs, shimmering droplets of fat, steam"
+   },
+   {
+    "name": "香料粉",
+    "words": "香料粉、香料（g128 让）、胡椒、火椒粉",
+    "look": "three small open cloth pouches of red, yellow and brown spice powders with a little brass scoop"
+   },
+   {
+    "name": "果酱",
+    "words": "果酱、糖渍",
+    "look": "a glass jar of glossy deep red berry jam with a cloth cover tied by string and a spoon"
+   },
+   {
+    "name": "油",
+    "words": "油罐、油瓶、兽油、果油、魔晶油",
+    "look": "a round glass cruet of golden oil with a glass stopper, a glint of light, a small olive branch beside it"
+   },
+   {
+    "name": "醋",
+    "words": "醋",
+    "look": "a small dark earthenware bottle of vinegar with a cork, a drip on its lip"
+   },
+   {
+    "name": "精盐",
+    "words": "精盐、细盐、盐罐、食盐",
+    "look": "a small wooden salt box with its lid open, full of fine white salt, a tiny wooden spoon"
+   },
+   {
+    "name": "糖",
+    "words": "砂糖、晶糖、糖罐、甜菜糖",
+    "look": "a lidded glass sugar bowl full of sparkling white sugar crystals, a few sugar cubes beside it"
+   }
+  ]
+ },
+ "l9": {
+  "title": "材料·锭与珍材",
+  "cat": "材料",
+  "note": "第二节第 5 小节材质表里现有 144 格没有的（山铜、真银、以太、蛛丝、毒囊、魔核照用现有的）",
+  "theme": "All twelve are crafting materials of a high-fantasy smith and alchemist: metal ingots, rare crystals, a dragon scale, powders and fuel, each material reading at a glance.",
+  "items": [
+   {
+    "name": "精钢锭",
+    "words": "精钢锭、精钢块",
+    "look": "a bright polished steel ingot with clean bevelled edges and a cool blue-white sheen"
+   },
+   {
+    "name": "星铁锭",
+    "words": "星铁锭、星铁",
+    "look": "a dark midnight-blue metal ingot speckled with tiny twinkling silver star points"
+   },
+   {
+    "name": "异界金属",
+    "words": "异界金属、残响金属",
+    "look": "an irregular ingot of strange iridescent metal shifting teal and gold, its surface rippling like liquid frozen mid-motion"
+   },
+   {
+    "name": "黑曜石",
+    "words": "黑曜石、黑曜（g055 让）",
+    "look": "a sharp glossy black volcanic glass shard with rippled fracture faces and razor edges, a faint red reflection"
+   },
+   {
+    "name": "龙晶",
+    "words": "龙晶",
+    "look": "a cluster of amber-gold crystals with a faint slit-pupil shape of light glowing inside"
+   },
+   {
+    "name": "龙血晶",
+    "words": "龙血晶",
+    "look": "a deep crimson teardrop crystal with a slowly swirling darker red core and tiny golden flecks"
+   },
+   {
+    "name": "真龙鳞",
+    "words": "真龙鳞、龙鳞",
+    "look": "a single huge dragon scale shaped like a shield, layered pearl-white and gold with an opal shimmer at the edges"
+   },
+   {
+    "name": "魔晶粉",
+    "words": "魔晶粉、晶粉、附魔粉",
+    "look": "a small glass vial and a little heap of fine glowing sky-blue crystal powder, a few motes hovering just above it"
+   },
+   {
+    "name": "精华",
+    "words": "精华、萃取",
+    "look": "a small faceted crystal ampoule of swirling iridescent essence held upright in a little brass stand"
+   },
+   {
+    "name": "木炭",
+    "words": "木炭、炭块、炭篓",
+    "look": "a small woven basket of black charcoal chunks, the top pieces glowing orange at the edges"
+   },
+   {
+    "name": "陶土",
+    "words": "陶土、黏土",
+    "look": "a lump of smooth wet reddish-brown clay on a small wooden board with a wire cutter"
+   },
+   {
+    "name": "树脂",
+    "words": "树脂、松脂",
+    "look": "a few translucent golden-amber resin drops and a chunk of resin stuck to a piece of bark"
+   }
+  ]
+ },
+ "l10": {
+  "title": "材料·木、布、皮、囊",
+  "cat": "材料",
+  "note": "三种木、皮革、布、筋、三种元素囊、骨粉（兽骨、蛛丝、毒囊照用现有的）",
+  "theme": "All twelve are crafting materials for carpenters, tailors and alchemists of a fantasy world: wood, cloth, leather and monster organs, clean and tidy, never gory.",
+  "items": [
+   {
+    "name": "林下木",
+    "words": "林下木",
+    "look": "a neat stack of three pale honey-coloured planks with a fresh green sprout growing from one end"
+   },
+   {
+    "name": "龙眠古木",
+    "words": "龙眠古木、古木",
+    "look": "a thick log of ancient dark wood with deep red-brown grain and softly glowing amber growth rings on its cut end"
+   },
+   {
+    "name": "旧果根",
+    "words": "旧果根、果根",
+    "look": "a gnarled twisted old fruit-tree root, knotty and tough, with one small withered fruit still hanging on a rootlet"
+   },
+   {
+    "name": "皮革",
+    "words": "皮革、鞣皮、熟皮",
+    "look": "a rolled sheet of tanned brown leather tied with a strap, smooth finished surface and a stitched edge"
+   },
+   {
+    "name": "亚麻布",
+    "words": "亚麻布、亚麻、麻布",
+    "look": "a folded bolt of natural flax linen cloth in oatmeal colour with a twist of flax fibre on top"
+   },
+   {
+    "name": "羊毛",
+    "words": "羊毛、毛线、毛料",
+    "look": "a fluffy ball of cream wool beside a small skein of dyed blue yarn"
+   },
+   {
+    "name": "丝绸",
+    "words": "丝绸、绸缎",
+    "look": "a flowing folded bolt of shimmering sky-blue silk cloth with a golden sheen"
+   },
+   {
+    "name": "兽筋",
+    "words": "兽筋",
+    "look": "a coiled bundle of tough pale golden monster sinew, glossy and fibrous"
+   },
+   {
+    "name": "雷囊",
+    "words": "雷囊、电囊",
+    "look": "a translucent yellow organ sac like a small balloon with crackling lightning inside, tied at the neck with cord"
+   },
+   {
+    "name": "火囊",
+    "words": "火囊、炎囊、焰囊",
+    "look": "a translucent orange-red organ sac glowing with swirling flame inside, tied at the neck with cord"
+   },
+   {
+    "name": "霜囊",
+    "words": "霜囊、冰囊",
+    "look": "a translucent pale-cyan organ sac with swirling frost mist inside and ice crystals on its skin, tied with cord"
+   },
+   {
+    "name": "骨粉",
+    "words": "骨粉、骨肥",
+    "look": "a small cloth sack of fine white bone meal, a little spilling out, a small bone fragment beside it"
+   }
+  ]
+ },
+ "l11": {
+  "title": "器具·厨房与药台",
+  "cat": "器具",
+  "note": "第六节第 2 小节的锅、厨刀、擀面杖、研钵、蒸馏器、熟成架",
+  "theme": "All twelve are cooking and alchemy utensils of a fantasy kitchen, sturdy and well used, metal and wood and clay reading at a glance, empty and clean unless stated.",
+  "items": [
+   {
+    "name": "行军铁锅",
+    "words": "行军铁锅、行军锅、铁锅、锅",
+    "look": "a battered black iron cooking pot with a wire bail handle and soot on its bottom"
+   },
+   {
+    "name": "铜锅",
+    "words": "铜锅",
+    "look": "a shiny hammered copper saucepan with a long brass handle"
+   },
+   {
+    "name": "陶锅",
+    "words": "陶锅、砂锅",
+    "look": "a round brown clay pot with a lid, two small handles and a glazed rim"
+   },
+   {
+    "name": "山铜锅",
+    "words": "山铜锅",
+    "look": "a sturdy cooking pot of red-orange orichalcum metal with faint glowing rune lines around its belly"
+   },
+   {
+    "name": "魔导炉",
+    "words": "魔导炉",
+    "look": "a small cast-iron cooking stove with brass fittings and a glowing sky-blue crystal burning steadily in its firebox window"
+   },
+   {
+    "name": "龙鳞锅",
+    "words": "龙鳞锅",
+    "look": "a cooking pot made of overlapping pearl-and-gold dragon scales with a dragon-claw handle"
+   },
+   {
+    "name": "平底锅",
+    "words": "平底锅、煎锅",
+    "look": "a black iron frying pan with a wooden handle and a glossy seasoned surface"
+   },
+   {
+    "name": "厨刀",
+    "words": "厨刀、菜刀、剁刀",
+    "look": "a broad chef's cleaver with a polished steel blade and a riveted wooden handle"
+   },
+   {
+    "name": "擀面杖",
+    "words": "擀面杖",
+    "look": "a smooth wooden rolling pin with turned handles and a dusting of flour"
+   },
+   {
+    "name": "研钵",
+    "words": "研钵、乳钵、药臼",
+    "look": "a grey stone mortar and pestle with crushed green herbs inside"
+   },
+   {
+    "name": "蒸馏器",
+    "words": "蒸馏器、蒸馏、炼金釜",
+    "look": "an alchemy alembic: a round glass flask of bubbling green liquid over a tiny burner, a copper coil tube dripping into a small vial"
+   },
+   {
+    "name": "熟成架",
+    "words": "熟成架、晒架、风干架",
+    "look": "a small wooden drying rack hung with strips of dried meat, a string of garlic and bundled herbs"
+   }
+  ]
+ },
+ "l12": {
+  "title": "器具·工坊与田野",
+  "cat": "器具",
+  "note": "锻、磨、酿、腌、钓、种的家什",
+  "theme": "All twelve are tools of fantasy craftsmen, brewers, fishers and farmers: sturdy iron, oak and rope, well made and slightly worn.",
+  "items": [
+   {
+    "name": "铁砧",
+    "words": "铁砧、砧",
+    "look": "a heavy black iron anvil with a horn, a glowing hot iron bar lying on it"
+   },
+   {
+    "name": "锻锤",
+    "words": "锻锤、铁匠锤",
+    "look": "a blacksmith's forging hammer with a heavy square steel head and a worn wooden handle wrapped in leather"
+   },
+   {
+    "name": "石磨",
+    "words": "石磨、磨盘",
+    "look": "a small round stone hand mill with a wooden crank handle, a little heap of flour spilling out"
+   },
+   {
+    "name": "酒桶",
+    "words": "酒桶、木桶、橡木桶",
+    "look": "an oak barrel bound with iron hoops lying on its side on a small stand, a wooden tap"
+   },
+   {
+    "name": "酱缸",
+    "words": "酱缸、腌缸、腌坛",
+    "look": "a large glazed brown earthenware crock with a wooden lid weighted by a round stone, a rope tied around its neck"
+   },
+   {
+    "name": "钓竿",
+    "words": "钓竿、鱼竿",
+    "look": "a wooden fishing rod with a brass reel, the line curling down to a red-and-white float"
+   },
+   {
+    "name": "渔网",
+    "words": "渔网、鱼网、捕网",
+    "look": "a bundled fishing net with cork floats and small lead weights, draped and knotted"
+   },
+   {
+    "name": "农镰",
+    "words": "镰（LATE 的 (3,0) 让）、镰刀、农镰",
+    "look": "a farm sickle with a crescent steel blade and a smooth wooden handle, a few wheat stalks tangled on it"
+   },
+   {
+    "name": "锄",
+    "words": "锄、锄头",
+    "look": "a garden hoe with a flat iron blade and a long ash-wood handle, some soil on the blade"
+   },
+   {
+    "name": "种子袋",
+    "words": "种子、种子袋、种袋、母种",
+    "look": "a small cloth seed pouch tied with string, spilling assorted seeds, one green sprout curling up"
+   },
+   {
+    "name": "旅粮模",
+    "words": "旅粮模、模具、模子",
+    "look": "a rectangular wooden mould with three bar-shaped cavities and a fitted press lid beside it"
+   },
+   {
+    "name": "洒水壶",
+    "words": "洒水壶、喷壶",
+    "look": "a copper watering can with a long spout and a rose head"
+   }
+  ]
+ },
+ "l13": {
+  "title": "家具·寻常",
+  "cat": "家具",
+  "note": "十二样家具的普通款：床、桌、椅、柜、工作台、厨炉、壁炉、神坛、长桌、书架、浴桶、烛台",
+  "theme": "All twelve are plain, sturdy rustic furniture of a fantasy village house or adventurers' lodge: honey and brown wood, iron nails and hinges, simple cloth, shown as small three-quarter-view furniture models, each standing alone.",
+  "items": [
+   {
+    "name": "木床",
+    "words": "木床、床铺、床",
+    "look": "a simple wooden single bed with a straw mattress, a patched blanket and a pillow"
+   },
+   {
+    "name": "木桌",
+    "words": "木桌、餐桌、桌",
+    "look": "a sturdy square plank table with four legs"
+   },
+   {
+    "name": "木椅",
+    "words": "木椅、椅、凳",
+    "look": "a simple wooden chair with a slat back and a small three-legged stool beside it"
+   },
+   {
+    "name": "木柜",
+    "words": "木柜、柜子、橱柜、柜",
+    "look": "a plain wooden cupboard with two doors and iron hinges"
+   },
+   {
+    "name": "工作台",
+    "words": "工作台、木工台",
+    "look": "a rough carpenter's workbench with a vice, a saw and wood shavings on top"
+   },
+   {
+    "name": "厨炉",
+    "words": "厨炉、烤炉、灶（卡面禁字，只当认字）",
+    "look": "a squat brick cooking stove with an iron hotplate and a fire glowing in its opening"
+   },
+   {
+    "name": "壁炉",
+    "words": "壁炉",
+    "look": "a rough stone fireplace with a wooden mantel and a crackling fire on a few logs"
+   },
+   {
+    "name": "小神坛",
+    "words": "小神坛、神坛、祭坛",
+    "look": "a small wooden altar shelf with two lit candles, an offering bowl of fruit and a simple carved sun emblem"
+   },
+   {
+    "name": "长桌",
+    "words": "长桌、长餐桌",
+    "look": "a long rustic trestle table of thick planks with two benches"
+   },
+   {
+    "name": "书架",
+    "words": "书架、书柜",
+    "look": "a plain wooden bookshelf with three shelves of leather-bound books"
+   },
+   {
+    "name": "浴桶",
+    "words": "浴桶、木浴桶",
+    "look": "a round wooden bathtub barrel with iron hoops, filled with steaming water, a small wooden bucket beside it"
+   },
+   {
+    "name": "烛台",
+    "words": "烛台、立灯",
+    "look": "a tall wrought-iron candle stand holding three lit candles"
+   }
+  ]
+ },
+ "l14": {
+  "title": "家具·上好",
+  "cat": "家具",
+  "note": "同十二样的好款：龙眠古木、星铁包边、大理石、天鹅绒、魔晶灯，接第七节第 2 小节的据点光环",
+  "theme": "All twelve are luxurious noble furniture of a fantasy manor or legendary guild hall: carved dark wood, gilded trim, marble, velvet and softly glowing magic crystals, shown as small three-quarter-view furniture models, each standing alone.",
+  "items": [
+   {
+    "name": "天篷床",
+    "words": "天篷床、四柱床、龙眠床",
+    "look": "an ornate four-poster canopy bed of dark red-brown wood with blue velvet drapes and plump pillows, a faint warm glow in the wood grain"
+   },
+   {
+    "name": "雕花桌",
+    "words": "雕花桌、圆桌、大理石桌",
+    "look": "a round table with a white marble top on a carved gilded wooden pedestal"
+   },
+   {
+    "name": "扶手椅",
+    "words": "扶手椅、高背椅",
+    "look": "a plush high-backed armchair upholstered in deep blue velvet with carved gilded wooden arms"
+   },
+   {
+    "name": "大衣柜",
+    "words": "大衣柜、雕花柜",
+    "look": "a tall carved wardrobe of honey-coloured wood with mirrored door panels and brass handles"
+   },
+   {
+    "name": "附魔台",
+    "words": "附魔台、炼金台、魔导工作台",
+    "look": "an arcane workbench edged with dark blue star-iron, a glowing rune circle on its top and crystal vials in a rack"
+   },
+   {
+    "name": "魔导厨炉",
+    "words": "魔导厨炉",
+    "look": "an elegant enamelled kitchen range with brass rails and sky-blue magic-crystal burners glowing under the hotplates"
+   },
+   {
+    "name": "大理石壁炉",
+    "words": "大理石壁炉、石雕壁炉",
+    "look": "a grand white marble fireplace with carved columns and a golden fire screen, a warm fire inside"
+   },
+   {
+    "name": "圣坛",
+    "words": "圣坛、金饰神坛",
+    "look": "an ornate white-and-gold altar with a sun-disc emblem, tall candles and a velvet cloth, soft holy light"
+   },
+   {
+    "name": "宴会长桌",
+    "words": "宴会长桌、记忆木长桌",
+    "look": "a long banquet table of polished dark wood with a white runner, silver candelabra and set places"
+   },
+   {
+    "name": "雕花书架",
+    "words": "雕花书架、书墙",
+    "look": "a tall ornate bookcase with carved crown molding, rows of coloured books and a small brass globe"
+   },
+   {
+    "name": "浴池",
+    "words": "浴池、浴缸、温泉浴池",
+    "look": "a clawfoot porcelain bathtub with golden feet and taps, filled with bubbles and steam"
+   },
+   {
+    "name": "魔晶吊灯",
+    "words": "吊灯、魔晶灯、水晶吊灯",
+    "look": "a golden chandelier with glowing sky-blue magic crystals instead of candles, hanging from a short chain"
+   }
+  ]
+ },
+ "l15": {
+  "title": "兵器·山铜、真银、黑曜",
+  "cat": "武器与装备",
+  "note": "照材质换色，名字里有形制的字又有材质的字才认（跟 g013 那一路一样写成“形制＋材质”）",
+  "theme": "All twelve are weapons and armour forged from three special fantasy materials, the material's colour dominating each piece: red-orange orichalcum with faint rune lines, mirror-bright pale true-silver with a soft white-blue glow, and glossy black volcanic obsidian.",
+  "items": [
+   {
+    "name": "山铜剑",
+    "words": "剑＋山铜",
+    "look": "a broad sword with a red-orange orichalcum blade, faint glowing rune lines and a bronze hilt wrapped in dark leather"
+   },
+   {
+    "name": "山铜斧",
+    "words": "斧＋山铜",
+    "look": "a heavy battle axe with a red-orange orichalcum crescent blade with geometric engraving and an iron-banded haft"
+   },
+   {
+    "name": "山铜盾",
+    "words": "盾＋山铜",
+    "look": "a round shield with a hammered red-orange orichalcum face and concentric rings of rivets"
+   },
+   {
+    "name": "山铜胸甲",
+    "words": "甲、铠＋山铜",
+    "look": "a breastplate of red-orange orichalcum plates with riveted seams and leather straps"
+   },
+   {
+    "name": "真银剑",
+    "words": "剑＋真银、秘银",
+    "look": "a slender longsword with a mirror-bright pale true-silver blade glowing softly white-blue, a silver crossguard shaped like crescent wings"
+   },
+   {
+    "name": "真银短剑",
+    "words": "短剑、匕＋真银、秘银",
+    "look": "a dagger with a gleaming pale true-silver leaf-shaped blade and a white grip, a faint white-blue glow"
+   },
+   {
+    "name": "真银弓",
+    "words": "弓＋真银、秘银",
+    "look": "a white-and-silver recurve bow with true-silver limb tips and a pale glowing string"
+   },
+   {
+    "name": "真银锁甲",
+    "words": "甲、锁子甲＋真银、秘银",
+    "look": "a shirt of fine true-silver chainmail with shimmering pale blue-white links"
+   },
+   {
+    "name": "黑曜刀",
+    "words": "刀＋黑曜",
+    "look": "a curved sabre with a glossy black obsidian blade whose razor edge catches a red glint, a dark hilt"
+   },
+   {
+    "name": "黑曜匕首",
+    "words": "短剑、匕＋黑曜",
+    "look": "a knife with a knapped black obsidian glass blade and a bone handle bound with red cord"
+   },
+   {
+    "name": "黑曜枪",
+    "words": "枪、矛＋黑曜",
+    "look": "a spear with a long knapped black obsidian head lashed to a dark wooden shaft with red cord"
+   },
+   {
+    "name": "黑曜箭",
+    "words": "箭＋黑曜",
+    "look": "a bundle of three arrows with black obsidian heads and red fletching tied with a cord"
+   }
+  ]
+ },
+ "l16": {
+  "title": "兵器·星铁、龙鳞",
+  "cat": "武器与装备",
+  "note": "星铁五件、龙鳞六件、龙骨弓一件；认法同 l15",
+  "theme": "All twelve are high-tier fantasy weapons and armour of two legendary materials, the material dominating each piece: dark midnight-blue star-iron speckled with tiny twinkling silver stars, and layered pearl-white-and-gold dragon scales with an opal shimmer.",
+  "items": [
+   {
+    "name": "星铁大剑",
+    "words": "大剑、巨剑＋星铁",
+    "look": "a massive greatsword of dark midnight-blue star-iron with tiny twinkling silver specks and a star-shaped pommel"
+   },
+   {
+    "name": "星铁杖",
+    "words": "杖＋星铁",
+    "look": "a mage staff of dark blue star-iron with a spiral head cradling a small orb of night sky full of stars"
+   },
+   {
+    "name": "星铁铳",
+    "words": "铳、火枪＋星铁",
+    "look": "a long rifle with a dark blue star-iron barrel speckled with silver stars and a walnut stock"
+   },
+   {
+    "name": "星铁铠甲",
+    "words": "甲、铠＋星铁",
+    "look": "a plate cuirass of dark blue star-iron with silver star-speck patterns and gold trim"
+   },
+   {
+    "name": "星铁头盔",
+    "words": "盔＋星铁",
+    "look": "a dark blue star-iron knight's helmet with a silver star crest"
+   },
+   {
+    "name": "龙鳞剑",
+    "words": "剑＋龙鳞",
+    "look": "a sword whose blade is a long overlapping row of pearl-gold dragon scales, a dragon-claw crossguard"
+   },
+   {
+    "name": "龙鳞甲",
+    "words": "甲、铠＋龙鳞",
+    "look": "a scale armour vest of overlapping pearl-white and gold dragon scales with an opal shimmer"
+   },
+   {
+    "name": "龙鳞盾",
+    "words": "盾＋龙鳞",
+    "look": "a kite shield faced with one huge pearl-gold dragon scale and a golden rim"
+   },
+   {
+    "name": "龙鳞护手",
+    "words": "手套、护手＋龙鳞",
+    "look": "a pair of gauntlets plated with small pearl-gold dragon scales and sharp claw tips"
+   },
+   {
+    "name": "龙鳞靴",
+    "words": "靴＋龙鳞",
+    "look": "a pair of tall boots armoured with pearl-gold dragon scales on the shins"
+   },
+   {
+    "name": "龙鳞斗篷",
+    "words": "斗篷、披风＋龙鳞",
+    "look": "a hooded travelling cloak with pearl-gold dragon scales layered over the shoulders"
+   },
+   {
+    "name": "龙骨弓",
+    "words": "弓＋龙骨",
+    "look": "a large recurve bow carved from ivory dragon bone with gold veins and a taut string"
+   }
+  ]
+ }
 }

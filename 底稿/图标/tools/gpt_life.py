@@ -196,7 +196,16 @@ def cut(names):
         x, y = 8 + col * T, 8 + orow * (T + LBL)
         dr.rounded_rectangle((x + 3, y + 3, x + T - 3, y + T - 3), 10, fill=(74, 78, 98))
         dr.text((x + 6, y + T - 1), g, font=small, fill=(150, 156, 180))
-        dr.text((x + 40, y + T - 3), it['name'], font=font, fill=(226, 224, 214))
+        room = T - 44   # 名字太长的缩一号，再长就折两行，别叠到下一格
+        nm = it['name']
+        if dr.textlength(nm, font=font) <= room:
+            dr.text((x + 40, y + T - 3), nm, font=font, fill=(226, 224, 214))
+        elif dr.textlength(nm, font=small) <= room:
+            dr.text((x + 40, y + T - 1), nm, font=small, fill=(226, 224, 214))
+        else:
+            cut_at = max(i for i in range(1, len(nm)) if dr.textlength(nm[:i], font=small) <= room)
+            dr.text((x + 40, y + T - 4), nm[:cut_at], font=small, fill=(226, 224, 214))
+            dr.text((x + 40, y + T + 9), nm[cut_at:], font=small, fill=(226, 224, 214))
         if col == 0 and (not names or k in names or not all(os.path.exists(os.path.join(OUT, '格', 'L%03d.png' % (row * 12 + i + 1))) for i in range(12))):
             crops, warn = G.cut_sheet(p)
             for w in warn:
