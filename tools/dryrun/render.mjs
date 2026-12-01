@@ -206,7 +206,7 @@ async function pass(w, h, mobile, pre) {
   }
   // 正文里的演出（检定面板、起手、技）一样一张：把那一处滚到视口中间再截
   if (!mobile) {
-    const fx = { 判: '.jg-hd', 起手: '.sz-rite', 技: '.sz-waza', 代码块: 'pre' };
+    const fx = { 判: '.jg-hd', 起手: '.sz-rite', 技: '.sz-waza', 膳: '.sz-meal', 代码块: 'pre' };   // 12-01 膳：开饭的结算卡（life_fx.py）
     for (const [name, sel] of Object.entries(fx)) {
       const n = await evalJs(`[...document.querySelectorAll('.rili-markdown-renderer')].pop().querySelectorAll('${sel}').length`);
       for (let i = 0; i < Math.min(n || 0, 2); i++) {

@@ -4434,6 +4434,11 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="据点"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 11.500l9-7.500 9 7.500M5.500 9.800V20h13V9.800M10 20v-6h4v6M16 5.500V3.500h2v3.600%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="产业"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4v16M7.500 20h9M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z%22/%3E%3Ccircle cx=%2212%22 cy=%224%22 r=%221.200%22 fill=%22black%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="领地"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 21V11h3V8h3v3h6V8h3v3h3v10zM10 21v-4a2 2 0 014 0v4M12 8V2.500h5l-1.500 1.800L17 6h-5%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="灵田"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 20h18M12 20v-7M12 13c0-4-3-6.500-7-6.500 0 4 3 6.500 7 6.500zM12 15c0-3.500 2.500-6 7-6 0 3.500-2.500 6-7 6z%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="酱坊"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3h8M9 3v3c-3 1-4 3.500-4 6.500V19a2 2 0 002 2h10a2 2 0 002-2v-6.500c0-3-1-5.500-4-6.500V3M5 12h14%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="酿窖"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 4h12M6 20h12M7 4c-2 3-2 13 0 16M17 4c2 3 2 13 0 16M5.500 9h13M5.500 15h13%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="馆子"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12h18a9 9 0 01-18 0zM9 8c-1-1.500 1-2.500 0-4M13 8c-1-1.500 1-2.500 0-4M17 8c-1-1.500 1-2.500 0-4%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="作坊"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 15l9-9 3 3-9 9H3zM13.500 4.500l2-2 6 6-2 2M14 14l6 6M17 17l2-2%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"]{--ec:var(--fm-acc2);padding-top:18px;background:radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--ec) 20%, transparent), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ec) 7%, transparent), transparent), var(--fm-panel)}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"] .es-h{column-gap:16px;margin-bottom:15px}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"] .es-ic{width:56px;height:66px;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 4px 8px rgb(0 0 0 / .45))}
@@ -4532,6 +4537,28 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.era-moon) .sz-es[data-k="领地"] .es-k::after{content:"封土";font-size:10.5px}
 .rili-markdown-renderer:has(.era-strife) .sz-es[data-k="领地"] .es-k{font-size:0!important}
 .rili-markdown-renderer:has(.era-strife) .sz-es[data-k="领地"] .es-k::after{content:"防区";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="灵田"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="灵田"] .es-k::after{content:"田";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="灵田"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="灵田"] .es-k::after{content:"屯田";font-size:10.5px}
+.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="灵田"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="灵田"] .es-k::after{content:"田产";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酱坊"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酱坊"] .es-k::after{content:"酱缸";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酱坊"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酱坊"] .es-k::after{content:"伙房的酱窖";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酿窖"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="酿窖"] .es-k::after{content:"酒窖";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酿窖"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="酿窖"] .es-k::after{content:"伙房的酒窖";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="馆子"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="馆子"] .es-k::after{content:"饭棚";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="馆子"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="馆子"] .es-k::after{content:"伙房";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="作坊"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="作坊"] .es-k::after{content:"匠棚";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="作坊"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="作坊"] .es-k::after{content:"匠作";font-size:10.5px}
 
 /* ---------- 魔宠和坐骑：同行页里排在队友底下，一只一张 ---------- */
 .rili-markdown-renderer:has(.sz-hud) .sz-pz{display:none}
@@ -5109,6 +5136,181 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
   .rili-markdown-renderer:has(.sz-hud) .sz-ct{font-size:11.5px}
 }
 @media (prefers-reduced-motion:reduce){.rili-markdown-renderer:has(.sz-hud) :is(.sz-pad,.sz-face,.sz-tip-in,.sz-tip-h)::after{animation:none!important}}
+
+/* ==== 生活技能的显示（life_fx.py，12-01）：小卡的来历和特性、开饭的结算卡、背包里料理的七档 ==== */
+/* ---------- 小卡：一句以后，来历一句一行，特性一行一条 ---------- */
+.rili-markdown-renderer:has(.sz-hud) .sz-tip-in:has(>.sz-tp){display:flex;flex-direction:column}
+.rili-markdown-renderer:has(.sz-hud) .sz-tip-in:has(>.sz-tp)>*{flex-shrink:0}
+.rili-markdown-renderer:has(.sz-hud) .sz-tip-in:has(>.sz-tp)>.sz-tip-b{order:1;padding-bottom:9px}
+.rili-markdown-renderer:has(.sz-hud) .sz-tip-in:has(>.sz-tp)>.sz-tip-b:empty{display:none}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp{order:3;display:block;margin:0 15px;padding:9px 0 13px;border-top:1px solid rgb(255 255 255 / .09)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="来历"]{order:2}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="饭技能"]{order:4}
+.rili-markdown-renderer:has(.sz-hud) .sz-tip-in:has(>.sz-tp)>.sz-tip-x{order:9}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="来历"] .sz-or{position:relative;display:block;padding-left:13px;font-size:12.5px;line-height:1.75;color:#d8cdb2}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="来历"] .sz-or::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;transform:rotate(45deg);background:color-mix(in srgb, var(--q, #c9b27a) 70%, #fff3d6)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="饭技能"]::before,.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="特性"]::before{content:attr(data-p);display:block;margin-bottom:4px;font-size:10.5px;letter-spacing:.2em;color:color-mix(in srgb, var(--q, #c9b27a) 60%, #cfc3a6)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="饭技能"] .sz-or{display:inline-flex;align-items:center;gap:5px;margin:3px 6px 0 0;padding:2px 10px 2px 8px;border-radius:999px;font-size:12px;line-height:1.6;color:#fff1cf;background:rgb(240 182 78 / .14);box-shadow:inset 0 0 0 1px rgb(240 182 78 / .42)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="饭技能"] .sz-or::before{content:"";width:10px;height:10px;background:#f0c76a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat}
+.rili-markdown-renderer:has(.sz-hud) .sz-or:empty{display:none!important}
+/* 一条特性：【词】、管哪一维、一排小方块（食材七格、器物五格），正的金、负的暗红、稀有的带光 */
+.rili-markdown-renderer:has(.sz-hud) .sz-tr{--tc:#e9bd5c;--tw:#f6d68a;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:9px;padding:2px 0;font-size:13px;line-height:1.55}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr[data-w=""][data-k=""]{display:none}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr>b{font-weight:700!important;color:var(--tw)!important;white-space:nowrap}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr>b:not(:empty)::before{content:"【";opacity:.6}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr>b:not(:empty)::after{content:"】";opacity:.6}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr>small{min-width:0;font-size:12px;color:#c4baa3;overflow-wrap:anywhere}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr>i{display:var(--tb, none);width:calc(var(--tn, 7) * 8px - 2px);height:8px;border-radius:1px;
+  background:linear-gradient(90deg, var(--tc) 0 calc(var(--tl, 0) * 8px), rgb(255 255 255 / .14) 0);
+  -webkit-mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr[data-k*="稀有"]>b{color:#fff3cf!important;text-shadow:0 0 6px rgb(255 214 120 / .9), 0 0 14px rgb(240 170 60 / .55)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr[data-k*="稀有"]>small{color:#f6d68a}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr[data-k*="稀有"]>small::before{content:"";display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:#f6d68a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat;animation:ml-tw 2.4s ease-in-out infinite}
+@keyframes ml-tw{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="干柴"],[data-w="寡淡"],[data-w="放久了"],[data-w="粗粝"],[data-w="发苦"],[data-w="不辣"],[data-w="发闷"],[data-w="浑浊"],[data-w="一口"],[data-w="软塌塌"],[data-w="灰扑扑"],[data-w="没有"]){--tl:1;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="带油"],[data-w="有味"],[data-w="新鲜"],[data-w="细"],[data-w="微甜"],[data-w="微辛"],[data-w="淡香"],[data-w="清"],[data-w="一碟"],[data-w="有嚼劲"],[data-w="有光"],[data-w="留一点"]){--tl:2;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="油润"],[data-w="醇厚"],[data-w="鲜跳"],[data-w="丝滑"],[data-w="蜜甜"],[data-w="呛鼻"],[data-w="清香"],[data-w="冽"],[data-w="满满一盆"],[data-w="筋道"],[data-w="油亮"],[data-w="悠长"]){--tl:3;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="爆汁"],[data-w="厚得化不开"],[data-w="活蹦"],[data-w="入口即化"],[data-w="糖分炸弹"],[data-w="辣到冒火"],[data-w="沁心"],[data-w="寒泉"],[data-w="小山一样"],[data-w="拉不断"],[data-w="七彩"],[data-w="绕梁三日"]){--tl:4;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="脂如熔金"],[data-w="陈了一百年"],[data-w="刚离水"],[data-w="风过无痕"],[data-w="甜到发光"],[data-w="舌尖打雷"],[data-w="满室生香"],[data-w="雪线上的风"],[data-w="巨人份"],[data-w="铁一样韧"],[data-w="流光"],[data-w="回荡七夜"]){--tl:5;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="流火之脂"],[data-w="山脉的醇"],[data-w="还在动"],[data-w="羽毛落在舌上"],[data-w="星屑糖霜"],[data-w="龙息之辛"],[data-w="云上之香"],[data-w="星河之冽"],[data-w="泰坦份"],[data-w="龙筋"],[data-w="圣辉"],[data-w="不散"]){--tl:6;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="巨人的筵油"],[data-w="大地本身的味道"],[data-w="雷光一样鲜"],[data-w="像没吃过一样轻"],[data-w="吃一口能看见魔力流"],[data-w="烧穿天灵盖"],[data-w="天顶的花开了"],[data-w="一口醒三天"],[data-w="吃完能扛起一座城门"],[data-w="咬不动也咽得下"],[data-w="照得见祷词"],[data-w="一辈子记得这一口"]){--tl:7;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="结实"],[data-w="快"],[data-w="不脆"],[data-w="不压手"],[data-w="通"],[data-w="留得住"],[data-w="隔得开"],[data-w="顺手"],[data-w="留痕"],[data-w="不朽"],[data-w="闷"],[data-w="淡香"][data-k^="香"],[data-w="好睡"]){--tl:1;--tn:5;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="硬"],[data-w="锋利"],[data-w="柔韧"],[data-w="轻巧"],[data-w="顺"],[data-w="满溢"],[data-w="驱得走"],[data-w="默契"],[data-w="记事"],[data-w="会自愈"],[data-w="轻声"],[data-w="木香"],[data-w="睡得沉"]){--tl:2;--tn:5;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="坚不可摧"],[data-w="吹毛断发"],[data-w="弯成环也不断"],[data-w="像拿着一根羽毛"],[data-w="魔力自己流过去"],[data-w="一夜不散"],[data-w="不沾"],[data-w="认主"],[data-w="会讲故事"],[data-w="会长"],[data-w="无声"],[data-w="满屋生香"],[data-w="一觉解乏"]){--tl:3;--tn:5;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="砸不出印子"],[data-w="切开影子"],[data-w="龙筋一样"],[data-w="风托得住"],[data-w="跟手指一样听话"],[data-w="一季不散"],[data-w="净"],[data-w="人器合一"],[data-w="会认仇"],[data-w="会开花"],[data-w="连心跳都盖住"],[data-w="安神的香"],[data-w="梦里也在恢复"]){--tl:4;--tn:5;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="千年不朽"],[data-w="斩断风"],[data-w="随心所欲地弯"],[data-w="没有分量"],[data-w="念头一动就到"],[data-w="像一口井"],[data-w="圣洁"],[data-w="器里有魂"],[data-w="会梦见"],[data-w="会结果"],[data-w="让周围也静下来"],[data-w="让人梦见故乡"],[data-w="睡一夜长一岁的功力"]){--tl:5;--tn:5;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-sl .sz-tr,.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k^="坚"],[data-k^="锐"],[data-k^="韧"],[data-k^="轻"],[data-k^="导魔"],[data-k^="蓄魔"],[data-k^="绝渊"],[data-k^="共鸣"],[data-k^="记忆"],[data-k^="生长"],[data-k^="静"],[data-k^="香"],[data-k^="安眠"],[data-k^="耐火"],[data-k^="耐寒"],[data-k^="耐雷"],[data-k^="耐蚀"],[data-k^="温"],[data-k^="凉"]){--tn:5}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="一段"],[data-w$="一段"]){--tl:1;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="二段"],[data-w$="二段"]){--tl:2;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="两段"],[data-w$="两段"]){--tl:2;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="三段"],[data-w$="三段"]){--tl:3;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="四段"],[data-w$="四段"]){--tl:4;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="五段"],[data-w$="五段"]){--tl:5;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="六段"],[data-w$="六段"]){--tl:6;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-k*="七段"],[data-w$="七段"]){--tl:7;--tb:block}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr:is([data-w="腥"],[data-w="苦"],[data-w="涩"],[data-w="臭"],[data-w="焦"],[data-w="柴"],[data-w="霉"],[data-w="馊"],[data-w="毒"],[data-w="麻"],[data-w="致幻"],[data-w="催吐"],[data-w="渊染"],[data-w="残响"],[data-w="诅"],[data-w="躁"],[data-w="沉"],[data-w="胀"],[data-w="禁忌"],[data-k*="负"]){--tc:#c8544a;--tw:#ee8a7c}
+
+/* ---------- 开饭的结算卡：插在正文里，左边一只盘子，右边特性一列 ---------- */
+.rili-markdown-renderer:has(.sz-hud) .sz-meal{--mg:3;--mc:var(--fm-acc2, #f0d48c);position:relative;isolation:isolate;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:20px;align-items:center;
+  max-width:600px;margin:24px auto;padding:18px 22px 16px 18px;border-radius:12px;font-size:13px;line-height:1.5;text-indent:0;text-align:left;color:var(--fm-ink);
+  background:radial-gradient(70% 90% at 0% 50%, color-mix(in srgb, var(--mc) 16%, transparent), transparent 70%), linear-gradient(180deg, rgb(255 255 255 / .045), transparent 38%, rgb(0 0 0 / .16)), var(--fm-matc, #191842);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--mc) 72%, transparent), inset 0 0 0 5px rgb(0 0 0 / .16), inset 0 0 0 6px color-mix(in srgb, var(--mc) 28%, transparent), 0 12px 30px rgb(0 0 0 / .42);
+  animation:ml-in .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes ml-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal :is(i,em){font-style:normal}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal{--ix:8;--iy:14}
+.rili-markdown-renderer:has(.sz-hud) .ml-fx{position:absolute;inset:0;z-index:-1;border-radius:12px;overflow:hidden;pointer-events:none}
+.rili-markdown-renderer:has(.sz-hud) .ml-art{position:relative;display:block;width:132px;height:132px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%, rgb(255 255 255 / .16), rgb(255 255 255 / .04) 58%, transparent 60%), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--mc) 34%, transparent) 0 62%, transparent 64%);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--mc) 55%, transparent), inset 0 -6px 14px rgb(0 0 0 / .3), 0 8px 18px rgb(0 0 0 / .35)}
+.rili-markdown-renderer:has(.sz-hud) .ml-art>.sz-ic{position:absolute;inset:16px;filter:drop-shadow(0 6px 8px rgb(0 0 0 / .5));animation:ml-bob 4.8s ease-in-out infinite}
+@keyframes ml-bob{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+/* 刚出锅的热气：三缕 */
+.rili-markdown-renderer:has(.sz-hud) .ml-st{position:absolute;left:30%;right:30%;top:-14px;height:46px;z-index:2;pointer-events:none;opacity:.7;
+  background:radial-gradient(closest-side, rgb(255 255 255 / .55), transparent) 10% 100%/9px 26px no-repeat, radial-gradient(closest-side, rgb(255 255 255 / .5), transparent) 50% 100%/10px 32px no-repeat, radial-gradient(closest-side, rgb(255 255 255 / .45), transparent) 90% 100%/9px 24px no-repeat;
+  filter:blur(2px);animation:ml-steam 3.2s ease-out infinite}
+@keyframes ml-steam{0%{transform:translateY(10px) scaleY(.7);opacity:0}30%{opacity:.75}100%{transform:translateY(-14px) scaleY(1.2);opacity:0}}
+.rili-markdown-renderer:has(.sz-hud) .ml-b{display:block;min-width:0}
+.rili-markdown-renderer:has(.sz-hud) .ml-k{display:block;font-size:10.5px!important;letter-spacing:.32em;color:var(--mc);opacity:.9}
+.rili-markdown-renderer:has(.sz-hud) .ml-n{display:block;margin:2px 0 6px;font-family:var(--fm-serif);font-size:20px!important;font-weight:700!important;line-height:1.35;letter-spacing:.06em;color:var(--fm-head)!important;overflow-wrap:anywhere}
+.rili-markdown-renderer:has(.sz-hud) .ml-g{display:flex;align-items:center;gap:10px}
+.rili-markdown-renderer:has(.sz-hud) .ml-g>em{padding:1px 11px;border-radius:999px;font-family:var(--fm-serif);font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--fm-head);background:color-mix(in srgb, var(--mc) 22%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--mc) 60%, transparent)}
+.rili-markdown-renderer:has(.sz-hud) .ml-g>em:empty{display:none}
+.rili-markdown-renderer:has(.sz-hud) .ml-pip{display:block;width:82px;height:10px;background:linear-gradient(90deg, var(--mc) 0 calc(var(--mg) * 12px), rgb(255 255 255 / .16) 0);
+  -webkit-mask:repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px);mask:repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 12px)}
+.rili-markdown-renderer:has(.sz-hud) .ml-tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;margin-top:11px;padding-top:9px;border-top:1px solid color-mix(in srgb, var(--mc) 30%, transparent)}
+.rili-markdown-renderer:has(.sz-hud) .ml-tr:not(:has(.sz-tr:not([data-w=""]))){display:none}
+.rili-markdown-renderer:has(.sz-hud) .ml-tr .sz-tr{color:var(--fm-ink)}
+.rili-markdown-renderer:has(.sz-hud) .ml-sk{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rili-markdown-renderer:has(.sz-hud) .ml-sk:not(:has(.sz-or:not(:empty))){display:none}
+.rili-markdown-renderer:has(.sz-hud) .ml-sk .sz-or{display:inline-flex;align-items:center;gap:5px;padding:2px 11px 2px 8px;border-radius:999px;font-size:12px;line-height:1.6;color:var(--fm-head);background:color-mix(in srgb, var(--mc) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--mc) 50%, transparent)}
+.rili-markdown-renderer:has(.sz-hud) .ml-sk .sz-or::before{content:"";width:10px;height:10px;background:var(--mc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat}
+.rili-markdown-renderer:has(.sz-hud) .ml-to{display:block;margin-top:9px;font-size:12px;color:var(--fm-ink2)}
+.rili-markdown-renderer:has(.sz-hud) .ml-to[data-v=""]{display:none}
+.rili-markdown-renderer:has(.sz-hud) .ml-to>small{margin-right:8px;font-size:10.5px;letter-spacing:.2em;color:var(--mc)}
+/* 七档 */
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="焦糊"]{--mg:1;--mc:#5b524b}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="焦糊"]{--q:#5b524b;--qp:1}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="勉强"]{--mg:2;--mc:#8a857b}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="勉强"]{--q:#8a857b;--qp:1}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="家常"]{--mg:3}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="家常"]{--qp:2}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="像样"]{--mg:4;--mc:#7fc79a}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="像样"]{--q:#7fc79a;--qp:3}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="馆子"]{--mg:5;--mc:#6fa8ec}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="馆子"]{--q:#6fa8ec;--qp:4}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="宫廷"]{--mg:6;--mc:#b98af0}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="宫廷"]{--q:#b98af0;--qp:5}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="传说"]{--mg:7;--mc:#f0b64e}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="糊"]{--mg:1;--mc:#5b524b}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="焦糊"],.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="糊"]{background:radial-gradient(70% 90% at 0% 50%, rgb(0 0 0 / .35), transparent 70%), linear-gradient(180deg, rgb(255 255 255 / .03), rgb(0 0 0 / .3)), var(--fm-matc, #191842)}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal:is([data-g*="焦糊"],[data-g*="糊"]) .ml-art>.sz-ic{filter:brightness(.26) sepia(.5) contrast(1.25) drop-shadow(0 6px 8px rgb(0 0 0 / .5))}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal:is([data-g*="焦糊"],[data-g*="糊"]) .ml-st{background:radial-gradient(closest-side, rgb(70 64 60 / .8), transparent) 30% 100%/14px 30px no-repeat, radial-gradient(closest-side, rgb(60 56 52 / .7), transparent) 70% 100%/16px 36px no-repeat}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal:is([data-g*="焦糊"],[data-g*="糊"]) .ml-n{color:color-mix(in srgb, var(--fm-head) 62%, #6b625a)!important}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="勉强"] .ml-art>.sz-ic{filter:saturate(.45) brightness(.82) drop-shadow(0 6px 8px rgb(0 0 0 / .5))}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="宫廷"] .ml-art{box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--mc) 70%, transparent), 0 0 0 4px color-mix(in srgb, var(--mc) 18%, transparent), inset 0 -6px 14px rgb(0 0 0 / .3), 0 8px 22px color-mix(in srgb, var(--mc) 30%, rgb(0 0 0 / .35))}
+/* 传说：盘子外头一圈慢慢转的光，整张卡隔一会儿扫过一道亮 */
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="传说"] .ml-art::before{content:"";position:absolute;inset:-9px;z-index:-1;border-radius:50%;background:conic-gradient(from 0deg, #ffe3a0, #f0b64e, #ff9a6a, #ffe3a0, #f6d680, #f0b64e, #ffe3a0);filter:blur(7px);opacity:.85;animation:ml-halo 7s linear infinite}
+@keyframes ml-halo{to{transform:rotate(360deg)}}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="传说"] .ml-fx::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:30%;background:linear-gradient(100deg, transparent, rgb(255 236 190 / .22) 50%, transparent);transform:translateX(-140%) skewX(-18deg);animation:ml-sheen 5.6s ease-in-out infinite}
+@keyframes ml-sheen{0%,55%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+.rili-markdown-renderer:has(.sz-hud) .sz-meal[data-g*="传说"] .ml-n{text-shadow:0 0 14px rgb(240 182 78 / .55)}
+/* 背包里料理的七档：焦糊整格发黑 */
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="焦糊"] .sz-pad .sz-ic,.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="焦糊"] .sz-tip-h>.sz-ic{filter:brightness(.26) sepia(.5) contrast(1.25) drop-shadow(0 3px 3px rgb(0 0 0 / .42))}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="勉强"] .sz-pad .sz-ic{filter:saturate(.45) brightness(.82) drop-shadow(0 3px 3px rgb(0 0 0 / .42))}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="料理"]{--ix:8;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="器具"]:is([data-n*="锅"],[data-n*="釜"]){--ix:8;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="肉"],[data-n*="排"],[data-n*="烤"],[data-n*="腌肉"]){--ix:7;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="饭"],[data-n*="烩"],[data-n*="炖"],[data-n*="汤"],[data-n*="粥"],[data-n*="锅"],[data-n*="羹"],[data-n*="面"]){--ix:8;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="糕"],[data-n*="甜"],[data-n*="点心"],[data-n*="糖"],[data-n*="派"],[data-n*="饼干"]){--ix:11;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="面包"],[data-n*="饼"]){--ix:0;--iy:2;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="酒"]){--ix:9;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="茶"]){--ix:10;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="旅粮"],[data-n*="干粮"]){--ix:6;--iy:14;--isp:initial;--iny:17}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="果"],[data-n*="瓜"]){--ix:11;--iy:2}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="菜"],[data-n*="薯"],[data-n*="椒"],[data-n*="草"],[data-n*="叶"],[data-n*="花"]){--ix:6;--iy:2}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="米"],[data-n*="麦"],[data-n*="谷"],[data-n*="穗"],[data-n*="豆"]){--ix:0;--iy:2}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="肉"],[data-n*="心"],[data-n*="肝"],[data-n*="髓"]){--ix:1;--iy:2}
+
+/* ---------- 家业：灵田、酱坊（酿窖）、馆子、作坊（卡的样子照产业那一张；母种、母曲一格压一枚记号，育了几代、陈了几年一个大数） ---------- */
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]){grid-column:auto}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-h{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-s{grid-column:2;grid-row:3;justify-self:start;margin-top:6px;max-width:100%}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-ic{align-self:start}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="灵田"]{--ec:color-mix(in srgb, var(--fm-acc) 35%, #8fd47a)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="酱坊"],[data-k="酿窖"]){--ec:color-mix(in srgb, var(--fm-acc) 40%, #d8915a)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="馆子"]{--ec:color-mix(in srgb, var(--fm-acc) 40%, #ec8468)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="作坊"]{--ec:color-mix(in srgb, var(--fm-acc) 45%, #c9a46e)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"]){grid-column:1 / -1;padding:9px 12px 10px 46px;border-radius:9px;
+  background:linear-gradient(100deg, color-mix(in srgb, var(--ec) 18%, transparent), transparent 85%);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ec) 40%, transparent)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"])::before{content:"";position:absolute;left:12px;top:50%;width:24px;height:24px;margin-top:-12px;background:var(--fm-acc2);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r[data-k^="母种"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 21v-8M12 13c0-5-3.500-8-8-8 0 5 3.500 8 8 8zM12 15c0-4 3-6.500 8-6.500 0 4-3 6.500-8 6.500z%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r[data-k^="母曲"]{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 3h8M9 3v3c-3 1-4 3.500-4 6.500V19a2 2 0 002 2h10a2 2 0 002-2v-6.500c0-3-1-5.500-4-6.500V3M5 12h14%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="模子"],[data-k^="招牌"]){--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 7h16v12H4zM8 7V4h8v3M8 12h8M8 15.500h5%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="母种"],[data-k^="母曲"],[data-k^="模子"],[data-k^="招牌"])>span{font-family:var(--fm-serif);font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--fm-head)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="育"],[data-k^="陈了"],[data-k^="陈年"],[data-k^="养了"],[data-k="代"],[data-k="代数"])>span{font-family:var(--fm-serif);font-size:19px;font-weight:700;line-height:1.35;color:var(--fm-head)}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"]){padding-left:25px;--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%228.500%22 cy=%228%22 r=%223%22/%3E%3Cpath d=%22M2.500 20c.3-4 2.700-6.500 6-6.500s5.700 2.500 6 6.500%22/%3E%3Ccircle cx=%2217%22 cy=%229%22 r=%222.400%22/%3E%3Cpath d=%22M16 14c3 0 5 2 5.500 5.500%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-r:is([data-k^="看田"],[data-k^="看坊"],[data-k^="看窖"],[data-k^="看馆"],[data-k^="厨子"],[data-k^="掌勺"],[data-k^="匠人"])::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;background:var(--fm-acc);-webkit-mask:var(--g) center/contain no-repeat;mask:var(--g) center/contain no-repeat}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"])>ul.es-b{grid-template-columns:minmax(0,1fr)}
+.rili-markdown-renderer:has(.sz-hud) .es-trs{grid-column:1 / -1}
+.rili-markdown-renderer:has(.sz-hud) .es-trs>small{display:block;margin-bottom:1px;font-size:10.5px!important;letter-spacing:.16em;color:var(--fm-acc);opacity:.92}
+.rili-markdown-renderer:has(.sz-hud) .es-tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin-top:3px}
+.rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="灵田"],[data-k="酱坊"],[data-k="酿窖"],[data-k="馆子"],[data-k="作坊"]) .es-tl{grid-template-columns:minmax(0,1fr)}
+.rili-markdown-renderer:has(.sz-hud) .es-tl .sz-tr{color:var(--fm-ink)}
+.rili-markdown-renderer:has(.era-pre) .es-tl .sz-tr:not([data-k*="负"]){--tw:#7a4f12;--tc:#b8862c}
+.rili-markdown-renderer:has(.sz-hud) .es-tl .sz-tr>small{color:var(--fm-ink2)}
+.rili-markdown-renderer:has(.era-pre) .sz-meal .ml-n{color:var(--fm-head)!important}
+@media (max-width:639px){
+  .rili-markdown-renderer:has(.sz-hud) .sz-meal{grid-template-columns:84px minmax(0,1fr);column-gap:13px;margin:18px auto;padding:14px 14px 13px 12px}
+  .rili-markdown-renderer:has(.sz-hud) .ml-art{width:84px;height:84px;align-self:start;margin-top:6px}
+  .rili-markdown-renderer:has(.sz-hud) .ml-art>.sz-ic{inset:10px}
+  .rili-markdown-renderer:has(.sz-hud) .ml-n{font-size:17px!important}
+  .rili-markdown-renderer:has(.sz-hud) .ml-pip{width:68px;background:linear-gradient(90deg, var(--mc) 0 calc(var(--mg) * 10px), rgb(255 255 255 / .16) 0);-webkit-mask:repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px);mask:repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px)}
+  .rili-markdown-renderer:has(.sz-hud) .ml-tr{grid-template-columns:minmax(0,1fr);margin-left:-97px}
+  .rili-markdown-renderer:has(.sz-hud) .ml-sk,.rili-markdown-renderer:has(.sz-hud) .ml-to{margin-left:-97px}
+  .rili-markdown-renderer:has(.sz-hud) .es-tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.rili-markdown-renderer:has(.sz-hud) :is(.sz-meal,.ml-art>.sz-ic,.ml-st,.ml-art::before,.ml-fx::after){animation:none!important}}
 
 
 /* ==== 11-26d 入局那一条（entry_page.py） ==== */

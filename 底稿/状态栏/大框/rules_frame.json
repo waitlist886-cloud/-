@@ -1080,6 +1080,14 @@
   "applyMode": "front-end"
  },
  {
+  "name": "膳",
+  "regex": "/^§膳｜ ?([^｜\\n\"<>]{1,40})｜ ?([^｜\\n\"<>]{0,12})(?:｜ ?特性[ ：:]{0,2}([^｜\\n\"<>]{0,400})|)(?:｜ ?饭技能[ ：:]{0,2}([^｜\\n\"<>]{0,160})|)(?:｜ ?管到[ ：:]{0,2}([^｜\\n\"<>]{0,80})|)[^\\n]*$/gm",
+  "replaceString": "<div class=\"sz-meal\" data-g=\"$2\" data-n=\"$1\"><i class=\"ml-fx\"></i><span class=\"ml-art\"><i class=\"ml-st\"></i><i class=\"sz-ic\"></i></span><span class=\"ml-b\"><small class=\"ml-k\">开饭</small><b class=\"ml-n\">$1</b><span class=\"ml-g\"><i class=\"ml-pip\"></i><em>$2</em></span><span class=\"ml-tr\">ⓔ\n§特性 $3ⓝ特性\n</span><span class=\"ml-sk\">ⓔ\n§饭技能 $4ⓝ饭技能\n</span><span class=\"ml-to\" data-v=\"$5\"><small>管到</small>$5</span></span></div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "话·冒号",
   "regex": "/^(?![^：:\\n]*[说道问答喊叫笑着写念唱吼骂][：:])([^｜\\n·：:“”「」（(，。§<\"]{1,8})((?:·[^｜\\n：:“”「」（(，。\"]{1,10}|))[：:] ?[“「]([^”」\\n]{1,400})[”」]$(?=[\\s\\S]*ⓩ)/gm",
   "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$3</p></div></div>ⓔ",
@@ -1393,7 +1401,7 @@
  },
  {
   "name": "主角·立绘·照身份·大族",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(半身人|兽耳族|提夫林|半兽人|龙裔|兽人|矮人|人类|精灵|魔族)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(兽耳族|半兽人|提夫林|半身人|精灵|龙裔|矮人|魔族|兽人|人类)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1401,7 +1409,7 @@
  },
  {
   "name": "主角·立绘·照身份·分支",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(混居半兽人|赎罪者之后|迷宫都市人|列车提夫林|边境提夫林|商旅半身人|垒生半兽人|火门提夫林|营地半兽人|丘陵半身人|市集半身人|炉脉矮人|林猎支系|垒工矮人|圣堂属民|赤焰龙裔|逐风狼族|圣域之卵|高等精灵|帝都魔族|苍银龙裔|城市兽耳|契约矮人|铃尾狐族|断崖矮人|骨谷孤雏|被捡到的|天脊龙裔|蔷薇人|木精灵|风铃人|月镜人|暗精灵|契约民|半精灵|夜翼系|海港人|晨曦人|轰狱系|白骸系|炎角系|梦魇系|绯宴系|深潮系|远裔|垒民)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(营地半兽人|丘陵半身人|赎罪者之后|火门提夫林|边境提夫林|迷宫都市人|商旅半身人|垒生半兽人|混居半兽人|市集半身人|列车提夫林|契约矮人|帝都魔族|被捡到的|断崖矮人|高等精灵|炉脉矮人|圣堂属民|铃尾狐族|骨谷孤雏|城市兽耳|逐风狼族|苍银龙裔|垒工矮人|天脊龙裔|赤焰龙裔|圣域之卵|林猎支系|木精灵|深潮系|半精灵|轰狱系|海港人|蔷薇人|夜翼系|契约民|梦魇系|晨曦人|暗精灵|月镜人|绯宴系|白骸系|炎角系|风铃人|垒民|远裔)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1504,6 +1512,14 @@
   "applyMode": "front-end"
  },
  {
+  "name": "装备·外观·无特效·带栏",
+  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^｜\\n]{1,160})｜(?:无|暂无|—|-)(｜ ?(?:特性|来历|饭技能)[^\\n]*)$/gm",
+  "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-a\"><small>外观</small>$5</span><span class=\"sz-tip-b\">$6</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "装备·外观·无特效",
   "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^｜\\n]{1,160})｜(?:无|暂无|—|-)$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-a\"><small>外观</small>$5</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
@@ -1513,7 +1529,7 @@
  },
  {
   "name": "装备·外观",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^｜\\n]{1,160})｜([^｜\\n]{1,200})$/gm",
+  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^｜\\n]{1,160})｜([^｜\\n]{1,200}(?:｜ ?(?:特性|来历|饭技能)[^\\n]*|))$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-a\"><small>外观</small>$5</span><span class=\"sz-tip-b\">$6</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1931,6 +1947,14 @@
   "name": "物品·简",
   "regex": "/§物品｜[^｜\\n]{0,8}｜([^\\n]{0,60})/g",
   "replaceString": "<div class=\"sz-f sz-row\"><span>$1</span></div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "小卡·特性来历",
+  "regex": "/｜ ?(特性|来历|饭技能)[ ：:]{0,2}([^｜<\\n]{0,400})(?=[^<\\n]{0,900}<\\/span><label class=\"sz-tip-x\")/g",
+  "replaceString": "</span><span class=\"sz-tp\" data-p=\"$1\">ⓔ\n§$1 $2ⓝ$1\n</span><span class=\"sz-tip-b\">",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2697,7 +2721,7 @@
  },
  {
   "name": "家业·卡",
-  "regex": "/^§家业｜(势力|冒险团|据点|产业|领地)｜([^｜\\n·\"<>]{1,20})(?:·([^｜\\n\"<>]{1,30})|)(?:｜([^\\n]*)|)$/gm",
+  "regex": "/^§家业｜(势力|冒险团|据点|产业|领地|灵田|酱坊|酿窖|馆子|作坊)｜([^｜\\n·\"<>]{1,20})(?:·([^｜\\n\"<>]{1,30})|)(?:｜([^\\n]*)|)$/gm",
   "replaceString": "<div class=\"sz-es\" data-k=\"$1\"><div class=\"es-h\"><i class=\"es-ic\" data-n=\"$2\"></i><small class=\"es-k\">$1</small><b class=\"es-n\">$2</b><em class=\"es-s\" data-v=\"$3\">$3</em></div><ul class=\"es-b\">ⓔ\n§业 $4\n</ul></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2763,6 +2787,14 @@
   "name": "业·设施",
   "regex": "/^§业 (设施|设施格|房间|工坊|营地设施)[ ：:]([^｜\\n\"<>]{1,240})$/gm",
   "replaceString": "<li class=\"es-fac\" data-k=\"$1\"><small>$1</small><span class=\"es-fg\">ⓔ\n§格 $2ⓝ格\n</span></li>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "业·特性",
+  "regex": "/^§业 ((?:母种|母曲|模子)?特性)[ ：:]+([^\\n]{1,300})$/gm",
+  "replaceString": "<li class=\"es-trs\" data-k=\"$1\"><small>$1</small><span class=\"es-tl\">ⓔ\n§特性 $2ⓝ特性\n</span></li>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2851,6 +2883,22 @@
   "name": "拆行·去空行",
   "regex": "/^§(?:闻|情|报|索|势) *$/gm",
   "replaceString": "ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "特性·条",
+  "regex": "/^§特性 ?【?([^】\\n\"<>　 ·・（(｜]{0,14})】?[ ·・：:]{0,2}([^\\n\"<>]{0,160})$/gm",
+  "replaceString": "<span class=\"sz-tr\" data-w=\"$1\" data-k=\"$2\"><b>$1</b><small>$2</small><i></i></span>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "来历·条",
+  "regex": "/^§(来历|饭技能) ?([^\\n<>]{0,200})$/gm",
+  "replaceString": "<span class=\"sz-or\" data-p=\"$1\">$2</span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

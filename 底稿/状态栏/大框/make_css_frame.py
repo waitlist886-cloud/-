@@ -408,6 +408,9 @@ out = T + '\n' + LABELS + '\n' + robust_rules.CSS_ADD + '\n' + history_far.CSS_A
 # 四份的 css() 自己把前缀换好了（不靠下面的 @R@ 那一串）
 import judge_fx, star_page, estate_page, bag_icons
 out += '\n' + judge_fx.css() + '\n' + star_page.css() + '\n' + estate_page.css() + '\n' + bag_icons.css()
+# 12-01 生活技能（life_fx.py）：小卡的来历和特性、开饭卡、料理的七档、家业的四种卡。排在 bag_icons 后头（背包格子的颜色、星数、图标照它盖）
+import life_fx
+out += '\n' + life_fx.css()
 # 11-26d 入局那一条包装（entry_page.py）：自己带底色，排在最后，盖得住 modules_css 里给功能轮代码块的那几条
 import entry_page
 out += '\n' + entry_page.css()
