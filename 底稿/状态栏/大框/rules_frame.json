@@ -808,6 +808,14 @@
   "applyMode": "front-end"
  },
  {
+  "name": "浮栏·人·立绘·地址",
+  "regex": "/^§浮｜(([^｜\\n·\"<>]{1,12})[^｜\\n\"<>]{0,20})｜[^｜\\n]{1,90}｜立绘[:：]https?:\\/\\/[^\\n]*$(?=(?:(?!\\n§浮｜)[\\s\\S]){0,3000}?\\n§浮行｜状态｜HP (\\d{1,6})\\/(\\d{1,6}) MP (\\d{1,6})\\/(\\d{1,6}) SP [^ ｜\\n]{1,14} 架势 (\\d{1,6})\\/(\\d{1,6})|)(?=(?:(?!\\n§浮｜)[\\s\\S]){0,3000}?\\n§浮行｜此刻｜(?:动作[ ：:]|)([^｜\\n\"<>]{0,30})(?:｜ ?增益[ ：:]([^｜\\n\"<>]{0,90})|)(?:｜ ?减益[ ：:]([^｜\\n\"<>]{0,90})|)|)/gm",
+  "replaceString": "</span></label><label class=\"sz-pfc\" data-portrait=\"$2\" style=\"--hv:$3;--hm:$4\"><input type=\"checkbox\"><i class=\"sz-pfa\" data-n=\"$1\"></i><b class=\"sz-pfn\">$2</b><span class=\"sz-pfb\" data-hp=\"$3\"><i class=\"hp\" style=\"--v:$3;--m:$4\"></i><i class=\"mp\" style=\"--v:$5;--m:$6\"></i><i class=\"st\" style=\"--v:$7;--m:$8\"></i></span><span class=\"sz-pfi\"><i class=\"a\" data-v=\"$9\" title=\"$9\"></i><s>、$10</s><del>、$11</del></span><span class=\"sz-pfk\"><b class=\"k-n\">$1</b>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "浮栏·人·立绘",
   "regex": "/^§浮｜(([^｜\\n·\"<>]{1,12})[^｜\\n\"<>]{0,20})｜[^｜\\n]{1,90}｜立绘[:：]([^｜\\n·\"<>]{1,8})[^\\n]*$(?=(?:(?!\\n§浮｜)[\\s\\S]){0,3000}?\\n§浮行｜状态｜HP (\\d{1,6})\\/(\\d{1,6}) MP (\\d{1,6})\\/(\\d{1,6}) SP [^ ｜\\n]{1,14} 架势 (\\d{1,6})\\/(\\d{1,6})|)(?=(?:(?!\\n§浮｜)[\\s\\S]){0,3000}?\\n§浮行｜此刻｜(?:动作[ ：:]|)([^｜\\n\"<>]{0,30})(?:｜ ?增益[ ：:]([^｜\\n\"<>]{0,90})|)(?:｜ ?减益[ ：:]([^｜\\n\"<>]{0,90})|)|)/gm",
   "replaceString": "</span></label><label class=\"sz-pfc\" data-portrait=\"$3\" style=\"--hv:$4;--hm:$5\"><input type=\"checkbox\"><i class=\"sz-pfa\" data-n=\"$1\"></i><b class=\"sz-pfn\">$2</b><span class=\"sz-pfb\" data-hp=\"$4\"><i class=\"hp\" style=\"--v:$4;--m:$5\"></i><i class=\"mp\" style=\"--v:$6;--m:$7\"></i><i class=\"st\" style=\"--v:$8;--m:$9\"></i></span><span class=\"sz-pfi\"><i class=\"a\" data-v=\"$10\" title=\"$10\"></i><s>、$11</s><del>、$12</del></span><span class=\"sz-pfk\"><b class=\"k-n\">$1</b>ⓔ",
@@ -1354,7 +1362,7 @@
  {
   "name": "主角·立绘·预设",
   "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4}))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5);--init:var(--pci-$3-$4-$5)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5);--pcsz:var(--pcs-$3-$4-$5);--pcon:var(--pcn-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)}</style>$1",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-$5)!important;--fsz:300% 300%!important;--art:var(--pca-$3-$4-$5)!important;--por:var(--pcp-$3-$4-$5)!important;--init:var(--pci-$3-$4-$5)!important}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5)!important;--pcsz:var(--pcs-$3-$4-$5)!important;--pcon:var(--pcn-$3-$4-$5)!important;--art:var(--pca-$3-$4-$5)!important;--por:var(--pcp-$3-$4-$5)!important}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)!important}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1362,7 +1370,7 @@
  {
   "name": "主角·立绘·地址·头像",
   "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})｜头像[:：](https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜]))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$4\");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url(\"$3\");--por:none}.custom-styles .sz-doll-fig{--pcd:url(\"$3\");--pcsz:contain;--pcon:0;--art:url(\"$3\");--por:none;--pczd:block}</style>$1",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$4\")!important;--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--art:url(\"$3\")!important;--por:none!important}.custom-styles .sz-doll-fig{--pcd:url(\"$3\")!important;--pcsz:contain!important;--pcon:0!important;--art:url(\"$3\")!important;--por:none!important;--pczd:block!important}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1370,23 +1378,23 @@
  {
   "name": "主角·立绘·地址",
   "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜(https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜])(?!｜头像))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$3\");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url(\"$3\");--por:none}.custom-styles .sz-doll-fig{--pcd:url(\"$3\");--pcsz:contain;--pcon:0;--art:url(\"$3\");--por:none;--pczd:block}</style>$1",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:url(\"$3\")!important;--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--art:url(\"$3\")!important;--por:none!important}.custom-styles .sz-doll-fig{--pcd:url(\"$3\")!important;--pcsz:contain!important;--pcon:0!important;--art:url(\"$3\")!important;--por:none!important;--pczd:block!important}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "主角·立绘·照身份·大族",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})｜[^｜\\n]*(提夫林|半兽人|兽耳族|半身人|精灵|兽人|龙裔|魔族|人类|矮人)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(半兽人|兽耳族|半身人|提夫林|兽人|矮人|人类|魔族|龙裔|精灵)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "主角·立绘·照身份·分支",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})｜[^｜\\n]*(市集半身人|商旅半身人|边境提夫林|赎罪者之后|列车提夫林|混居半兽人|迷宫都市人|火门提夫林|营地半兽人|丘陵半身人|垒生半兽人|骨谷孤雏|天脊龙裔|林猎支系|契约矮人|垒工矮人|断崖矮人|逐风狼族|铃尾狐族|高等精灵|圣域之卵|帝都魔族|圣堂属民|炉脉矮人|被捡到的|赤焰龙裔|城市兽耳|苍银龙裔|轰狱系|契约民|风铃人|白骸系|蔷薇人|半精灵|晨曦人|炎角系|月镜人|海港人|暗精灵|绯宴系|夜翼系|木精灵|深潮系|梦魇系|远裔|垒民)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(列车提夫林|迷宫都市人|商旅半身人|营地半兽人|丘陵半身人|火门提夫林|市集半身人|混居半兽人|垒生半兽人|边境提夫林|赎罪者之后|天脊龙裔|铃尾狐族|骨谷孤雏|垒工矮人|断崖矮人|帝都魔族|炉脉矮人|高等精灵|契约矮人|苍银龙裔|被捡到的|圣堂属民|赤焰龙裔|城市兽耳|林猎支系|逐风狼族|圣域之卵|半精灵|风铃人|月镜人|梦魇系|夜翼系|木精灵|炎角系|晨曦人|轰狱系|白骸系|绯宴系|海港人|暗精灵|契约民|蔷薇人|深潮系|垒民|远裔)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/",
+  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2139,6 +2147,14 @@
   "name": "记忆统计",
   "regex": "/^§记忆统计$/m",
   "replaceString": "<div class=\"sz-mts\"><label class=\"sz-mt\" data-k=\"全部\"><input type=\"radio\" name=\"sz-mf\"><i class=\"sz-ic\"></i><em></em><b>全部</b></label><label class=\"sz-mt\" data-k=\"核心\"><input type=\"radio\" name=\"sz-mf\"><i class=\"sz-ic\"></i><em></em><b>核心</b></label><label class=\"sz-mt\" data-k=\"未结因果\"><input type=\"radio\" name=\"sz-mf\"><i class=\"sz-ic\"></i><em></em><b>未结因果</b></label><label class=\"sz-mt\" data-k=\"短期\"><input type=\"radio\" name=\"sz-mf\"><i class=\"sz-ic\"></i><em></em><b>短期</b></label><label class=\"sz-mt\" data-k=\"长期\"><input type=\"radio\" name=\"sz-mf\"><i class=\"sz-ic\"></i><em></em><b>长期</b></label><label class=\"sz-mt\" data-k=\"已完成\"><input type=\"radio\" name=\"sz-mf\"><i class=\"sz-ic\"></i><em></em><b>已完成</b></label><label class=\"sz-mt\" data-k=\"修正\"><input type=\"radio\" name=\"sz-mf\"><i class=\"sz-ic\"></i><em></em><b>修正</b></label></div><div class=\"sz-mh\" data-k=\"核心\"><i class=\"sz-ic\"></i><b>核心</b><em></em></div><div class=\"sz-mh\" data-k=\"未结因果\"><i class=\"sz-ic\"></i><b>未结因果</b><em></em></div><div class=\"sz-mh\" data-k=\"短期\"><i class=\"sz-ic\"></i><b>短期</b><em></em></div><div class=\"sz-mh\" data-k=\"长期\"><i class=\"sz-ic\"></i><b>长期</b><em></em></div><div class=\"sz-mh\" data-k=\"已完成\"><i class=\"sz-ic\"></i><b>已完成</b><em></em></div><div class=\"sz-mh\" data-k=\"修正\"><i class=\"sz-ic\"></i><b>修正</b><em></em></div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "角色·立绘·地址",
+  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜立绘[:：](https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜])[^｜\\n]{0,14}(?:｜衣着[:：]([^｜\\n]{1,4})|)/g",
+  "replaceString": "<style>.custom-styles :is(.sz-npc,.sz-say,.sz-pfc,.jg-w)[data-portrait=\"$2\"]{--por:url(\"$4\")!important;--face:url(\"$4\")!important;--art:url(\"$4\")!important;--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--ot:block!important;--pw:auto!important;--p0:50%!important;--pk:0%!important;--oc:0!important}</style></div></div><div class=\"sz-npc\" data-portrait=\"$2\" data-o=\"$5\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$5\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

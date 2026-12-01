@@ -11,7 +11,7 @@
 # 11-04 第二回：页上不留竖线隔开的一串字。AI 写的还是竖线（记法不变），展开时一格一格拆开：
 #   一行几段的（可接、线索、日报、装备、命星……）先包一层、写成 §字 内容+行尾记号，下面「拆行」那两条一次拆成几行（记号 ⓛ 认竖线，ⓚ 认带空格的竖线，
 #   ⓜ 还认分号和句号，ⓝ 认顿号；括号里的不拆），再一行一条规则。漏网的竖线最后换成中点。
-import json, os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
 import era_vars
@@ -257,13 +257,18 @@ F = '([^｜\\n]*)'
 # ---- 面板：档案那一栏 ----
 # 11-10 主角立绘（pc_portrait.py）：面板里一行 §面板｜立绘｜预设·族属·性别·体格｜衣着:常服（或者图片地址），回复里放一段样式，
 # 主角开口的对话框照身份那一行的名字认头像，面板上的人形换成这一套立绘，点开放大用艺术照；预设没画的照旧是剪影
-rule('主角·立绘·预设', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜预设·([^｜\n·<>"\s;:{}]{1,8})·([男女])·([^｜\n·<>"\s;:{}]{1,4}))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:var(--pcf-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5);--init:var(--pci-$3-$4-$5)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5);--pcsz:var(--pcs-$3-$4-$5);--pcon:var(--pcn-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)}</style>$1')
+rule('主角·立绘·预设', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜预设·([^｜\n·<>"\s;:{}]{1,8})·([男女])·([^｜\n·<>"\s;:{}]{1,4}))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:var(--pcf-$3-$4-$5);--fsz:300% 300%;--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5);--init:var(--pci-$3-$4-$5)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5);--pcsz:var(--pcs-$3-$4-$5);--pcon:var(--pcn-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)}</style>$1')
 rule('主角·立绘·地址·头像', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜(https?:\/\/[^\s"\'<>()\\｜]{8,400})｜头像[:：](https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜]))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$4");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
 rule('主角·立绘·地址', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜(https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜])(?!｜头像))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$3");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
 # 11-25 检定面板主角那一边也用这一套（judge_fx.py「判·主角」给那一边挂了 jg-pc）：上面三条放的样式多认一个 .jg-w.jg-pc
 for _r in R[-3:]:
     assert _r['name'].startswith('主角·立绘·') and _r['replaceString'].count('.custom-styles .sz-say[data-portrait="$2"]{') == 1, _r['name']
     _r['replaceString'] = _r['replaceString'].replace('.custom-styles .sz-say[data-portrait="$2"]{', '.custom-styles .sz-say[data-portrait="$2"],.custom-styles .sz-pfc[data-portrait="$2"],.custom-styles .jg-w.jg-pc{')
+# 12-01 玩家（深海提督）截图：主角贴了自己的图，头像成了九格小脸。早一条回复贴了图（--face 是那张图、--fsz:cover），新一条模型漏写了立绘那一行，
+# 下面「照身份」的兜底挑了高等精灵女的预设九格表情图，样式是全页通用的，后来的 --face 盖掉了前头的图，--fsz:cover 还留着，九格整张缩进了圆框。
+# 改成：自己挑的（预设、贴图）一律 !important，整段对话里出现过一回就压得住兜底；兜底那两条去掉 !important，只在从来没挑过的时候起作用。
+for _r in R[-3:]:
+    _r['replaceString'] = re.sub(r'(--[a-z0-9-]+:[^;{}]+?)(?<!!important)(?=[;}])', lambda m: m.group(1) + '!important', _r['replaceString'])
 # 11-30 玩家截图（前传，高等精灵女主角，立绘和头像都空着）：建档默认「不要立绘」，凭证写 立绘：无，回复里没有预设和贴图。
 # 兜底：没写预设、没贴图、也没写「不要」的，照身份那一行（§面板｜身份｜名｜族属｜年龄｜性别｜…）的族属和性别挑「默认」那一套
 # （pc_portrait.css_lines 的 alias：每族每性别中间那一种体格，光写大族名的照 BASE_FOLK）。先认大族名、再认各支，后写的样式排在后头、盖得住前头的。
@@ -271,10 +276,10 @@ import pc_portrait as _PC
 _FOLK_ALL = _PC.folk_names()
 _FOLK_BASE = '|'.join(f for f in _FOLK_ALL if f in _PC.BASE_FOLK)
 _FOLK_SUB = '|'.join(f for f in _FOLK_ALL if f not in _PC.BASE_FOLK)
-_AUTO_REP = R[-3]['replaceString'].replace('-$3-$4-$5', '-$3-$4-默认')
+_AUTO_REP = R[-3]['replaceString'].replace('!important', '').replace('-$3-$4-$5', '-$3-$4-默认')
 assert R[-3]['name'] == '主角·立绘·预设' and '默认' in _AUTO_REP and '$5' not in _AUTO_REP
 for _nm, _fk in (('主角·立绘·照身份·大族', _FOLK_BASE), ('主角·立绘·照身份·分支', _FOLK_SUB)):
-    rule(_nm, r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})｜[^｜\n]*(' + _fk + r')[^｜\n]*｜[^｜\n]*｜([男女])[^\n]*)(?![\s\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/', _AUTO_REP)
+    rule(_nm, r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^｜\n]{0,20}｜[^｜\n]*(' + _fk + r')[^｜\n]*｜[^｜\n]*｜([男女])[^\n]*)(?![\s\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/', _AUTO_REP)
 rule('主角·衣着', r'/<i class="sz-doll-fig">(?=[\s\S]*?§面板｜立绘｜[^\n]*?衣着[:：]([^｜\n]{1,4}))/', '<i class="sz-doll-fig" data-o="$1">')
 rule('主角·立绘·收', r'/§面板｜立绘｜[^\n]*\n?/g', '')
 rule('容貌·去空杯', r'/(§面板｜容貌｜[^\n]*) · -(?=｜)/', '$1')
@@ -445,6 +450,12 @@ NPC = ('</div></div><div class="sz-npc"%s><label class="sz-av"><input type="radi
 # 11-30 第二栏放到 90 字：年龄写成「189岁（外表二十五六，生于迷宫纪812年花信月上旬七日）」一类就过了 40，卡头认不出，这一组整个并进上一位的卡里
 WHO = r'/§角色｜(([^｜\n·]{1,12})[^｜\n]{0,20})｜([^｜\n]{1,90})'
 # 11-05 立绘换成四套衣着：立绘:短名｜衣着:常服（私服、战斗、正装），样式照 data-o 挪图，认不出的算常服
+# 12-01 同一位玩家：同行的人建档写了 立绘:https://…，这一栏原来只认八个字以内的预设短名，网址截在 https:// 后头，后半截漏成了正文。
+# 贴图的那一位：卡上 data-portrait 写名字（对话框认的也是名字），回复里放一段样式，立绘、头像、放大都用那一张（单张，不挪格，头像铺满圆框）
+rule('角色·立绘·地址', WHO + r'｜立绘[:：](https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜])[^｜\n]{0,14}(?:｜衣着[:：]([^｜\n]{1,4})|)/g',
+     '<style>.custom-styles :is(.sz-npc,.sz-say,.sz-pfc,.jg-w)[data-portrait="$2"]{--por:url("$4")!important;--face:url("$4")!important;--art:url("$4")!important;'
+     '--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--ot:block!important;--pw:auto!important;--p0:50%!important;--pk:0%!important;--oc:0!important}</style>'
+     + NPC % (' data-portrait="$2" data-o="$5"', '<b class="sz-por-t" data-o="$5"></b>'))
 rule('角色·立绘', WHO + r'｜立绘[:：]([^｜\n·]{1,8})[^｜\n]{0,14}(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$4" data-o="$5"', '<b class="sz-por-t" data-o="$5"></b>'))
 rule('角色·名牌', WHO + r'｜名牌(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$2" data-o="$4"', '<b class="sz-por-t" data-o="$4"></b>'))
 rule('角色·路人', WHO + r'(?:｜路人)?(?:｜衣着[:：][^｜\n]{1,4}|)$/gm', NPC % (' data-walkon="1"', ''))   # 可选的组里不能有量词，写成带空分支的组
