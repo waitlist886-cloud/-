@@ -505,16 +505,20 @@
   const pcSexKey = () => (F.sex === '女' ? '女' : '男');
   const pcPreset = (b) => { const f = pcFolk(); return f && b ? (((DATA.pc || {}).pc || {})[f + '·' + pcSexKey() + '·' + b] || null) : null; };
   const okUrl = (u) => /^https?:\/\/\S+$/.test(String(u || '').trim());
+  // 11-30 玩家截图：建档默认「不要立绘」，多数人不点开细处，状态栏和对话框里主角就没有立绘。没动过这一项的照族属、性别挑预设（体格取中间那一种），
+  // 点了「不要立绘」的才写 立绘：不要（卡里的显示层照身份兜底，认得「不要」）
+  const pcm = () => (F.pcMode !== undefined ? F.pcMode : (pcFolk() ? 'preset' : ''));
+  const pcBuild = () => { if (pcPreset(F.build)) return F.build; const bs = pcBodies().filter((b) => pcPreset(b)); return bs.find((b) => b === '均匀' || b === '中等') || bs[0] || F.build || ''; };
   // 立绘预览（11-26）：预设的出那一张艺术照和头像，没画好的写明；贴图的出贴的那两张
   function pcPreviewHTML() {
-    if (F.pcMode === 'preset') {
+    if (pcm() === 'preset') {
       const f = pcFolk(); if (!f) return '';
-      const p = pcPreset(F.build), any = pcBodies().some((b) => pcPreset(b));
+      const p = pcPreset(pcBuild()), any = pcBodies().some((b) => pcPreset(b));
       if (!F.build) return `<p class="b2-note b2-pcn">${any ? '挑一种体格，旁边出那一张立绘。' : '这一族、这一支还没有画好的预设立绘。挑了体格照族属和体格的描述写，状态栏里先是一道剪影。'}</p>`;
       if (!p) return `<p class="b2-note b2-pcn">${esc(f)}·${esc(pcSexKey())}·${esc(F.build)}还没有画好的预设立绘，开局照描述写，状态栏里先是一道剪影。</p>`;
       return `<div class="b2-pcv"><img class="a" src="${esc(p.art || p.por)}" alt="${esc(f)}·${esc(pcSexKey())}·${esc(F.build)}的立绘" loading="lazy" referrerpolicy="no-referrer"><div><span class="f fx" style="background-image:url('${esc(p.face)}')"></span><b>${esc(f)} · ${esc(pcSexKey())} · ${esc(F.build)}</b><small>对话框里你开口、面板上那个人，用的都是这一张。衣着跟着这一纪换。</small></div></div>`;
     }
-    if (F.pcMode === 'url') {
+    if (pcm() === 'url') {
       const a = okUrl(F.art) ? String(F.art).trim() : '', fc = okUrl(F.face) ? String(F.face).trim() : '';
       if (!a && !fc) return '<p class="b2-note b2-pcn">贴上地址，这里出那一张的样子。</p>';
       return `<div class="b2-pcv own">${a ? `<img class="a" src="${esc(a)}" alt="贴的全身图" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'a bad',textContent:'这一张取不到'}))">` : '<span class="a bad">还没贴全身图</span>'}<div>${fc || a ? `<img class="f" src="${esc(fc || a)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<b>自己的图</b><small>${fc ? '头像用贴的那一张' : '头像没贴，从全身图的上半截裁'}。图要一直取得到，换了地址开局也跟着换。</small></div></div>`;
@@ -1088,8 +1092,8 @@
     }
     // 龛里：贴了自己的图用自己的，挑了族用那一族的牌面，都没有是剪影
     let art = '', own = false;
-    if (F.pcMode === 'url' && /^https?:\/\//.test(String(F.face || F.art || ''))) { art = String(F.face || F.art); own = true; }
-    else if (F.pcMode === 'preset' && pcPreset(F.build)) { art = pcPreset(F.build).art || pcPreset(F.build).por; own = true; }          // 头像那一张是九格表情，龛里放艺术照
+    if (pcm() === 'url' && /^https?:\/\//.test(String(F.face || F.art || ''))) { art = String(F.face || F.art); own = true; }
+    else if (pcm() === 'preset' && pcPreset(pcBuild())) { art = pcPreset(pcBuild()).art || pcPreset(pcBuild()).por; own = true; }          // 头像那一张是九格表情，龛里放艺术照
     else if (R && RACE_ART[R.id] && hasArt(RACE_ART[R.id])) art = artUrl(RACE_ART[R.id]);
     for (const box of $$b('.bx-id .niche, .bx-idm .th')) {
       const img = box.querySelector('img');
@@ -1218,11 +1222,11 @@ ${later.map((x) => `<span class="sb off">${esc(x.name)}<small>${x.from}年才有
     return `<details class="bx-more"${F.race || F.race2 || F.pcMode || F.build ? ' open' : ''}><summary>细处：混血、哪一家、体格与立绘（看得见立绘）</summary><div class="bx-paper">
 <div class="b2-f"><label for="b2-race2">想再说细一点<small>混血、哪一家、哪一支，选了自定义的写在这里</small></label><input id="b2-race2" type="text" maxlength="60" data-f="race2" value="${esc(F.race2 || '')}" placeholder="可不填"></div>
 <div class="b2-f b2-pc"><span class="lb">体格与立绘<small>${esc(clean(Pt.clothes || ''))}</small></span>
-<div class="b2-chips">${[['', '不要立绘'], ['preset', '照族属、性别、体格的预设'], ['url', '贴自己的图']].map(([v, t]) => `<button type="button" data-a="pcm" data-v="${v}" aria-pressed="${(F.pcMode || '') === v}">${t}</button>`).join('')}</div>
-${F.pcMode === 'preset' ? (folk ? `<p class="b2-note">族属照${esc(folk)}${F.sex === '女' || F.sex === '男' ? '，' + esc(F.sex) : '，性别没写照男'}。挑一种体格：</p><div class="b2-chips b2-bodies">${bodies.map((b) => { const p = pcPreset(b); return `<button type="button" data-a="body" data-v="${esc(b)}" aria-pressed="${F.build === b}"${p ? ' class="th"' : ''}>${p ? `<span class="fx" style="background-image:url('${esc(p.face)}')"></span>` : ''}${esc(b)}</button>`; }).join('')}</div>` : '<p class="b2-note">先挑一族。</p>') : ''}
-${F.pcMode === 'url' ? `<input type="text" maxlength="300" data-f="art" value="${esc(F.art || '')}" placeholder="全身图的地址 https://"><input type="text" maxlength="300" data-f="face" value="${esc(F.face || '')}" placeholder="头像的地址，可不填">` : ''}
+<div class="b2-chips">${[['', '不要立绘'], ['preset', '照族属、性别、体格的预设'], ['url', '贴自己的图']].map(([v, t]) => `<button type="button" data-a="pcm" data-v="${v}" aria-pressed="${pcm() === v}">${t}</button>`).join('')}</div>
+${pcm() === 'preset' ? (folk ? `<p class="b2-note">族属照${esc(folk)}${F.sex === '女' || F.sex === '男' ? '，' + esc(F.sex) : '，性别没写照男'}。挑一种体格：</p><div class="b2-chips b2-bodies">${bodies.map((b) => { const p = pcPreset(b); return `<button type="button" data-a="body" data-v="${esc(b)}" aria-pressed="${F.build === b}"${p ? ' class="th"' : ''}>${p ? `<span class="fx" style="background-image:url('${esc(p.face)}')"></span>` : ''}${esc(b)}</button>`; }).join('')}</div>` : '<p class="b2-note">先挑一族。</p>') : ''}
+${pcm() === 'url' ? `<input type="text" maxlength="300" data-f="art" value="${esc(F.art || '')}" placeholder="全身图的地址 https://"><input type="text" maxlength="300" data-f="face" value="${esc(F.face || '')}" placeholder="头像的地址，可不填">` : ''}
 <div class="b2-pcw">${pcPreviewHTML()}</div>
-${F.pcMode !== 'preset' ? `<input type="text" maxlength="24" data-f="build" value="${esc(F.build || '')}" placeholder="体格，比如 修长紧实、结实敦厚，可不填">` : ''}</div></div></details>`;
+${pcm() !== 'preset' ? `<input type="text" maxlength="24" data-f="build" value="${esc(F.build || '')}" placeholder="体格，比如 修长紧实、结实敦厚，可不填">` : ''}</div></div></details>`;
   }
   STEP[3] = () => {
     const P = curP(), born = isGoldSoul();
@@ -1868,8 +1872,9 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     const ageS = F.age ? clean(F.age) + (isk ? (fm.age_suffix || '') : '') : '未填写（' + (isk ? '落地多大就多大，' : '') + '由 AI 按容貌与经历定一个，开场用一句话说明，不得默认十八岁）';
     const sex = F.sex === '自定义' ? (F.sexOther || '自定义') : (F.sex || df['性别'] || '未填写');
     let pc = '立绘：' + (df['立绘'] || '无');
-    if (F.pcMode === 'preset' && pcFolk()) pc = '立绘：预设·' + pcFolk() + '·' + (F.sex === '女' ? '女' : '男') + '·' + (F.build || (pcBodies()[0] || ''));
-    else if (F.pcMode === 'url' && F.art) pc = '立绘：' + F.art + (F.face ? '｜头像:' + F.face : '');
+    if (pcm() === 'preset' && pcFolk()) pc = '立绘：预设·' + pcFolk() + '·' + (F.sex === '女' ? '女' : '男') + '·' + (pcBuild() || (pcBodies()[0] || ''));
+    else if (F.pcMode === '') pc = '立绘：不要';
+    else if (pcm() === 'url' && F.art) pc = '立绘：' + F.art + (F.face ? '｜头像:' + F.face : '');
     const nameS = String(F.name || '').trim() ? clean(F.name) : '未填写（由 AI 照这一纪起一个名字，开场一句话说明）';          // 11-30 名字交给她的兜底
     L.push('【四·姓名容貌】', '姓名：' + nameS, '年龄：' + ageS, '性别：' + sex, '容貌：' + (F.look ? clean(F.look) : (df['容貌'] || '未详述')),
       '体态数据：身高 ' + (F.height ? clean(F.height) : (df['身高'] || '未记录（由AI按种族与出身补全）')) + '｜体型 ' + (F.build ? clean(F.build) : (df['体型'] || '未记录（由AI补全）')) + '　（静态资产，状态栏逐轮照抄，正文不主动报数）',
