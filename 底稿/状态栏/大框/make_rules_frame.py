@@ -264,6 +264,17 @@ rule('主角·立绘·地址', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14
 for _r in R[-3:]:
     assert _r['name'].startswith('主角·立绘·') and _r['replaceString'].count('.custom-styles .sz-say[data-portrait="$2"]{') == 1, _r['name']
     _r['replaceString'] = _r['replaceString'].replace('.custom-styles .sz-say[data-portrait="$2"]{', '.custom-styles .sz-say[data-portrait="$2"],.custom-styles .sz-pfc[data-portrait="$2"],.custom-styles .jg-w.jg-pc{')
+# 11-30 玩家截图（前传，高等精灵女主角，立绘和头像都空着）：建档默认「不要立绘」，凭证写 立绘：无，回复里没有预设和贴图。
+# 兜底：没写预设、没贴图、也没写「不要」的，照身份那一行（§面板｜身份｜名｜族属｜年龄｜性别｜…）的族属和性别挑「默认」那一套
+# （pc_portrait.css_lines 的 alias：每族每性别中间那一种体格，光写大族名的照 BASE_FOLK）。先认大族名、再认各支，后写的样式排在后头、盖得住前头的。
+import pc_portrait as _PC
+_FOLK_ALL = _PC.folk_names()
+_FOLK_BASE = '|'.join(f for f in _FOLK_ALL if f in _PC.BASE_FOLK)
+_FOLK_SUB = '|'.join(f for f in _FOLK_ALL if f not in _PC.BASE_FOLK)
+_AUTO_REP = R[-3]['replaceString'].replace('-$3-$4-$5', '-$3-$4-默认')
+assert R[-3]['name'] == '主角·立绘·预设' and '默认' in _AUTO_REP and '$5' not in _AUTO_REP
+for _nm, _fk in (('主角·立绘·照身份·大族', _FOLK_BASE), ('主角·立绘·照身份·分支', _FOLK_SUB)):
+    rule(_nm, r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})｜[^｜\n]*(' + _fk + r')[^｜\n]*｜[^｜\n]*｜([男女])[^\n]*)(?![\s\S]*?§面板｜立绘｜(?:预设·|https?:|不要))/', _AUTO_REP)
 rule('主角·衣着', r'/<i class="sz-doll-fig">(?=[\s\S]*?§面板｜立绘｜[^\n]*?衣着[:：]([^｜\n]{1,4}))/', '<i class="sz-doll-fig" data-o="$1">')
 rule('主角·立绘·收', r'/§面板｜立绘｜[^\n]*\n?/g', '')
 rule('容貌·去空杯', r'/(§面板｜容貌｜[^\n]*) · -(?=｜)/', '$1')

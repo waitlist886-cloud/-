@@ -58,7 +58,43 @@ def css_lines():
         if u['art']:
             v.append('--pca-%s:url("%s")' % (k, u['art']))
         lines.append(':root:has(#conversation){%s}' % ';'.join(v))
+    # 11-30 玩家截图（前传，高等精灵女主角，立绘和头像都空着）：建档默认「不要立绘」，凭证写 立绘：无，回复里没有 §面板｜立绘 的预设，
+    # 面板上那一道深色剪影在前传的深棕底上看不见。显示层兜底（make_rules_frame 的「主角·立绘·照身份」）：没写预设也没贴图的，
+    # 照身份那一行的族属、性别挑一张，所以这里给每一族每一性别添一组「默认」（中间那一种体格），光写大族名的照下面 BASE_FOLK 指过去。
+    pre = presets()
+    by = {}
+    for nm in pre:
+        f, s, b = nm.split('·')
+        by.setdefault((f, s), []).append(b)
+    def pick(f, s):
+        bs = by.get((f, s), [])
+        for want in ('均匀', '中等'):
+            if want in bs:
+                return want
+        return bs[0] if bs else None
+    for (f, s) in sorted(by):
+        lines.append(alias(f, s, f, s, pick(f, s)))
+    for base, f in BASE_FOLK.items():
+        for s in ('男', '女'):
+            if pick(f, s):
+                lines.append(alias(base, s, f, s, pick(f, s)))
     return lines
+
+
+# 身份那一行只写了大族名的（人类、精灵……），默认立绘照哪一支
+BASE_FOLK = {'人类': '晨曦人', '精灵': '高等精灵', '矮人': '炉脉矮人', '半身人': '市集半身人', '兽耳族': '铃尾狐族', '兽人': '铃尾狐族',
+             '半兽人': '混居半兽人', '龙裔': '天脊龙裔', '魔族': '帝都魔族', '提夫林': '边境提夫林'}
+
+
+def alias(key, sex, f, s, b):
+    src = '%s-%s-%s' % (f, s, b)
+    dst = '%s-%s-默认' % (key, sex)
+    return ':root:has(#conversation){%s}' % ';'.join('--%s-%s:var(--%s-%s)' % (p, dst, p, src) for p in ('pcp', 'pcf', 'pci', 'pcs', 'pcn', 'pcz', 'pca'))
+
+
+def folk_names():
+    """显示规则「主角·立绘·照身份」认的族属：有预设的各支加大族名，长的排前头"""
+    return sorted({nm.split('·')[0] for nm in presets()} | set(BASE_FOLK), key=lambda x: -len(x))
 
 
 # ---------------- 建档器 ----------------
