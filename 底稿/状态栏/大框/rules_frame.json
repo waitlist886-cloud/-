@@ -1153,8 +1153,8 @@
  },
  {
   "name": "war开页",
-  "regex": "/^§((?:首领|史诗))｜/m",
-  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-war\"><div class=\"sz-pane-head\"><i></i><b>史诗战</b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\">§$1｜",
+  "regex": "/^§(战斗)｜/m",
+  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-war\"><div class=\"sz-pane-head\"><i></i><b>交战</b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\">§$1｜",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3257,15 +3257,15 @@
  },
  {
   "name": "字眼·<small>职业能力 · ",
-  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓑ)/g",
-  "replaceString": "<small>路子上的本事 · ",
+  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓜ)/g",
+  "replaceString": "<small>风格本事 · ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "字眼·<small>职业能力 · ",
-  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓑ)/g",
+  "regex": "/<small>职业能力 · (?=[\\s\\S]*Ⓢ)/g",
   "replaceString": "<small>路子上的本事 · ",
   "enabled": true,
   "messageRole": "assistant",
