@@ -42,7 +42,7 @@ for f in sys.argv[1:]:
         if not m:
             bad += 1; print('  硬|%s 文件夹格式不对' % h); continue
         # 11-24：DLC 新料添 61 律法与官、62 风物、63 谱系；11-25 添 64 真龙志；11-28 添 65 宝物志；11-30 添 66 旅行与路程
-        if not (40 <= int(m.group(1)) <= 66) or m.group(2) != h[:3]:
+        if not (40 <= int(m.group(1)) <= 67) or m.group(2) != h[:3]:
             bad += 1; print('  硬|%s 文件夹 %s·%s 跟标题的纪对不上' % (h, m.group(1), m.group(2)))
         if '范围 用户与助手' not in ln or not ('深度 2' in ln or ('深度 3' in ln and '｜羁绊' in ln)):
             bad += 1; print('  硬|%s 缺范围或深度' % h)

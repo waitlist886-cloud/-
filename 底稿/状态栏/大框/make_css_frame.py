@@ -395,6 +395,10 @@ LABELS = r'''
 :is(@RM@,@RS@,@RB@) i[data-t="凡极"]:not(.sz-tip){display:none}
 /* 前传是浅色的委托单，对话框的名牌、立绘上的衣着签底是深色，字照 head 就是深字压深底，换浅字 */
 @R@:has(.era-pre) :is(.sz-say-n,.sz-por-t){color:#f3e6cc!important}
+/* 11-30 用户截图：前传手札以外的各页（面板、伟业、背包、同行……）底是 band 的深棕，字照浅纸的深墨，深字压深底看不清。这几页里换一套浅字 */
+/* 11-30 同一回：每条回复的内框垫的是 band 的深棕（history_far，42% 到 16%），压在前传的浅纸上成了灰褐，深字看着吃力。前传换一层浅纸色 */
+@R@:has(.era-pre){background:linear-gradient(180deg, rgb(255 250 236 / .62), rgb(255 250 236 / .34))!important}
+@R@:has(.era-pre) .sz-page.sz-pane{--fm-ink:#efe4cc;--fm-ink2:#c9b89c;--fm-head:#f8edd6;--fm-acc:#dfab72;--fm-acc2:#f2c48c;--fm-line:rgb(223 171 114 / .3);--fm-panel:rgb(255 240 210 / .05);--fm-slot:rgb(255 240 210 / .07);color:var(--fm-ink)}
 '''
 import rite_css   # 11-10 超凡演出：起手框和横幅，路子换纹样和叫法，纪元换材质
 import rite_fx   # 11-22 战斗特效加一层：起手框里展开的法阵和气劲，横幅上照手法分的斩突打射守咏祷，元素一层，重击震一下
