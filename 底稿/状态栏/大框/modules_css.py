@@ -232,6 +232,14 @@ def tables():
     w(BW.sel_food('.sz-cond i[data-k="异常"]') + ' small::before{content:"饮食";font-size:10.5px}')
     # 地图：地标的位置、颜色、标名字的门槛、点开的卡片；玩家在哪认地名。后写的盖先写的，泛的在前
     MAP = json.load(open(os.path.join(HERE, 'map_data.json'), encoding='utf-8'))
+    # 12-03 图搬到自己的图床（push_map1001.py）：底图原来在美团图床，地标原画在 imgur、ibb、ax1x，国内取不到或者说断就断
+    _mf = os.path.join(HERE, 'map1001_img.json')
+    if os.path.exists(_mf):
+        _mm = json.load(open(_mf, encoding='utf-8'))['map']
+        MAP['img'] = _mm.get(MAP['img'], MAP['img'])
+        for _l in MAP['lands']:
+            if _l.get('art'):
+                _l['art'] = _mm.get(_l['art'], _l['art'])
     def cs(v):
         return '"%s"' % v.replace('\\', '').replace('"', '＂').replace('\n', ' ')
     w('.sz-map{--map-img:url("%s")}' % MAP['img'])

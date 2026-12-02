@@ -1,0 +1,21 @@
+已核对底卡洗稿中星冠圣堂、白烛治疗院、晨曦与诸国骑士贵族、各城商号及星坠冒险者学院的设定细节与禁用词表，接下来撰写并输出补充成稿 JSON 文件。
+已完成 [成稿_补_12-02.json](file:///E:/aldran_art/底稿/门面/第二轮/建档/沉浸人生/成稿_补_12-02.json) 的撰写与细节修订，正在做最后一遍全文核读以输出交付说明。
+已照 [派活说明_补_12-02.md](file:///E:/aldran_art/底稿/门面/第二轮/建档/沉浸人生/派活说明_补_12-02.md) 与 [派活说明_1001.md](file:///E:/aldran_art/底稿/门面/第二轮/建档/沉浸人生/派活说明_1001.md) 完成撰写，仅写入 [成稿_补_12-02.json](file:///E:/aldran_art/底稿/门面/第二轮/建档/沉浸人生/成稿_补_12-02.json) 一个文件，未运行任何终端命令。
+
+### 交付概览
+
+- **`home`（3 项）**
+  - `church_kin`（在圣堂做事的人家）：`MIND+1, FTH+1`，本事 `朝圣路上的圣歌`，附祝圣羊皮经卷与圣堂学舍老修女；`by` 覆盖 `xingguan`、`arcadia`、`jinyuan`、`cangmai`，含 `tiefling` 种族差分。
+  - `knight_house`（有家徽的骑士家）：`STR+1, VGR+1`，本事 `骑士学院的私课`，附制式旧佩剑与老管家；`by` 覆盖 `jinyuan`、`cangmai`、`jinmie`、`yinfan`，含 `dwarf` 种族差分。
+  - `merchant_house`（经营商号的人家）：`DEX+1, MIND+1`，本事 `遗物鉴定术`、`法务院的契约`，附商会火漆介绍信与二十年老账房；`by` 覆盖 `arcadia`、`yinfan`、`gaolan`、`jinmie`，含 `beastkin` 种族差分。
+- **`child`（2 项）**
+  - `choir_bell`（祝圣日领唱圣歌）：`FTH+2`；`by` 覆盖 `xingguan`、`yinfan`、`cangmai`、`arcadia`，含 `merfolk` 种族差分。
+  - `tutor_banquet`（穿正装随长辈赴宴）：`MIND+2`；`by` 覆盖 `jinyuan`、`jinmie`、`arcadia`、`gaolan`，含 `demon` 种族差分。
+- **`youth`（2 项）**
+  - `sanctuary_novice`（在圣堂做见习修士）：`MIND+1, FTH+1`，本事 `井口急救`，人脉为白烛老医官；`by` 覆盖 `xingguan`、`arcadia`、`jinyuan`、`hedeng`，含 `tiefling` 种族差分。
+  - `knight_squire`（给受封骑士当侍从）：`STR+1, VGR+1`，本事 `守夜盾卫`，人脉为受封老骑士；`by` 覆盖 `jinyuan`、`xingguan`、`jinmie`、`cangmai`，含 `halforc` 种族差分。
+- **`quick`（4 项 `at: "now"` 模版，键照 [build_quick.py](file:///E:/aldran_art/底稿/门面/第二轮/建档/tools/build_quick.py) `TPL`）**
+  - `圣堂的见习修士`（`星冠圣城·朝圣者下城` / `悲悯`）
+  - `骑士人家的孩子`（`金鸢城·王道中轴` / `渊垒`）
+  - `商户人家的孩子`（`银帆海港·外港` / `行猎`）
+  - `星坠学院的正式生`（`阿卡迪亚·井环` / `真理`）
