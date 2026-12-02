@@ -978,7 +978,7 @@
  {
   "name": "话",
   "regex": "/^§话｜([^｜\\n·（(\"<>]{1,14})([^｜\\n\"<>]{0,18})｜([^｜\\n\"<>]{0,8})｜([^｜\\n][^\\n]*)$/gm",
-  "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"$3\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$4</p></div></div>ⓔ",
+  "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"$3\" data-full=\"$1$2\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$4</p></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -986,7 +986,7 @@
  {
   "name": "话·没写表情",
   "regex": "/^§话｜([^｜\\n·（(\"<>]{1,14})([^｜\\n\"<>]{0,18})｜([^｜\\n]+)$/gm",
-  "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$3</p></div></div>ⓔ",
+  "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"\" data-full=\"$1$2\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$3</p></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1122,7 +1122,7 @@
  {
   "name": "话·冒号",
   "regex": "/^(?![^：:\\n]*[说道问答喊叫笑着写念唱吼骂][：:])([^｜\\n·：:“”「」（(，。§<\"]{1,8})((?:·[^｜\\n：:“”「」（(，。\"]{1,10}|))[：:] ?[“「]([^”」\\n]{1,400})[”」]$(?=[\\s\\S]*ⓩ)/gm",
-  "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$3</p></div></div>ⓔ",
+  "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"\" data-full=\"$1$2\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$3</p></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1433,7 +1433,7 @@
  },
  {
   "name": "主角·立绘·照身份·大族",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(兽耳族|半兽人|提夫林|半身人|精灵|矮人|人类|龙裔|魔族|兽人)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(兽耳族|半兽人|提夫林|半身人|兽人|龙裔|精灵|魔族|矮人|人类)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1441,7 +1441,7 @@
  },
  {
   "name": "主角·立绘·照身份·分支",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(边境提夫林|市集半身人|列车提夫林|赎罪者之后|营地半兽人|迷宫都市人|混居半兽人|商旅半身人|垒生半兽人|火门提夫林|丘陵半身人|垒工矮人|赤焰龙裔|圣域之卵|被捡到的|逐风狼族|炉脉矮人|契约矮人|苍银龙裔|圣堂属民|天脊龙裔|城市兽耳|帝都魔族|林猎支系|铃尾狐族|高等精灵|骨谷孤雏|断崖矮人|白骸系|半精灵|蔷薇人|晨曦人|暗精灵|月镜人|木精灵|炎角系|轰狱系|梦魇系|深潮系|契约民|夜翼系|海港人|绯宴系|风铃人|垒民|远裔)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
+  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(边境提夫林|迷宫都市人|垒生半兽人|丘陵半身人|营地半兽人|商旅半身人|火门提夫林|混居半兽人|赎罪者之后|列车提夫林|市集半身人|天脊龙裔|断崖矮人|铃尾狐族|圣堂属民|苍银龙裔|被捡到的|赤焰龙裔|垒工矮人|林猎支系|逐风狼族|圣域之卵|高等精灵|帝都魔族|城市兽耳|骨谷孤雏|契约矮人|炉脉矮人|晨曦人|暗精灵|夜翼系|白骸系|木精灵|轰狱系|海港人|绯宴系|梦魇系|蔷薇人|深潮系|月镜人|半精灵|契约民|风铃人|炎角系|远裔|垒民)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
   "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -2226,7 +2226,7 @@
  {
   "name": "角色·立绘",
   "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜立绘[:：]([^｜\\n·]{1,8})[^｜\\n]{0,14}(?:｜衣着[:：]([^｜\\n]{1,4})|)/g",
-  "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$4\" data-o=\"$5\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$5\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
+  "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$4\" data-o=\"$5\" data-full=\"$1\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$5\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2234,7 +2234,7 @@
  {
   "name": "角色·名牌",
   "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜名牌(?:｜衣着[:：]([^｜\\n]{1,4})|)/g",
-  "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$2\" data-o=\"$4\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$4\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
+  "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$2\" data-o=\"$4\" data-full=\"$1\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$4\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2250,7 +2250,7 @@
  {
   "name": "角色·兜底",
   "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,30})｜([^｜\\n]{1,160})(?:｜[^\\n]*|)$/gm",
-  "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$2\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
+  "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$2\" data-full=\"$1\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

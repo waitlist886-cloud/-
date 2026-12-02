@@ -124,7 +124,7 @@ for _n, _rx, _rep in _PF.RULES:
     rule(_n, _rx, _rep)
 # ---- 对话框（11-05）：人物开口单独一行 §话｜名｜表情｜台词。头像按名字 · 前头那一段认（表在 roster.json），表情九种，同义词写在样式里，认不出的算平常。没有图的人留名字头一个字。
 # 模型偶尔写成「名：“台词”」单占一段，也收进框里；只写半截的时候（流式）先不出。词尾是说、道、问这些的不算名字。
-SAY = '<div class="sz-say" data-portrait="$1" data-em="%s"><i class="sz-face" data-n="$1"><details class="sz-zoom"><summary></summary></details></i><div class="sz-say-b"><b class="sz-say-n">$1$2</b><p>%s</p></div></div>ⓔ'
+SAY = '<div class="sz-say" data-portrait="$1" data-em="%s" data-full="$1$2"><i class="sz-face" data-n="$1"><details class="sz-zoom"><summary></summary></details></i><div class="sz-say-b"><b class="sz-say-n">$1$2</b><p>%s</p></div></div>ⓔ'
 SAYN = r'([^｜\n·（("<>]{1,14})([^｜\n"<>]{0,18})'
 rule('话·去引号头', r'/^(§话｜[^｜\n]{1,32}｜(?:[^｜\n]{0,8}｜|))[“"「『]/gm', '$1')
 rule('话·去引号尾', r'/^(§话｜[^\n]*)[”"」』]$/gm', '$1')
@@ -467,13 +467,13 @@ rule('角色·立绘·地址', WHO + r'｜立绘[:：](https?:\/\/[^\s"\'<>()\\�
      '<style>.custom-styles :is(.sz-npc,.sz-say,.sz-pfc,.jg-w)[data-portrait="$2"]{--por:url("$4")!important;--face:url("$4")!important;--art:url("$4")!important;'
      '--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--ot:block!important;--pw:auto!important;--p0:50%!important;--pk:0%!important;--oc:0!important}</style>'
      + NPC % (' data-portrait="$2" data-o="$5"', '<b class="sz-por-t" data-o="$5"></b>'))
-rule('角色·立绘', WHO + r'｜立绘[:：]([^｜\n·]{1,8})[^｜\n]{0,14}(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$4" data-o="$5"', '<b class="sz-por-t" data-o="$5"></b>'))
-rule('角色·名牌', WHO + r'｜名牌(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$2" data-o="$4"', '<b class="sz-por-t" data-o="$4"></b>'))
+rule('角色·立绘', WHO + r'｜立绘[:：]([^｜\n·]{1,8})[^｜\n]{0,14}(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$4" data-o="$5" data-full="$1"', '<b class="sz-por-t" data-o="$5"></b>'))
+rule('角色·名牌', WHO + r'｜名牌(?:｜衣着[:：]([^｜\n]{1,4})|)/g', NPC % (' data-portrait="$2" data-o="$4" data-full="$1"', '<b class="sz-por-t" data-o="$4"></b>'))
 rule('角色·路人', WHO + r'(?:｜路人)?(?:｜衣着[:：][^｜\n]{1,4}|)$/gm', NPC % (' data-walkon="1"', ''))   # 可选的组里不能有量词，写成带空分支的组
 # 11-30 玩家（烤鹅）截图：山铜纪灰雨城那一轮，同行页巴尔缇娜整张卡没了，模型事后说是那一行立绘写成了显示层认不出的样子。
 # 头一行写歪了（立绘少了冒号、写成别的字、第二栏过了 90 字、第三栏写成别的东西），上面三条都对不上，这一组就整个并进上一位的卡里。
 # 兜底：上面三条剩下的 §角色 头一行，照名字开一张卡，立绘照名字头一段认（data-portrait 跟名牌那一条一样）
-rule('角色·兜底', r'/§角色｜(([^｜\n·]{1,12})[^｜\n]{0,30})｜([^｜\n]{1,160})(?:｜[^\n]*|)$/gm', NPC % (' data-portrait="$2"', ''))
+rule('角色·兜底', r'/§角色｜(([^｜\n·]{1,12})[^｜\n]{0,30})｜([^｜\n]{1,160})(?:｜[^\n]*|)$/gm', NPC % (' data-portrait="$2" data-full="$1"', ''))
 rule('角色签', r'/§角色签｜([^｜\n]{0,60})｜([^｜\n]{0,40})｜([^｜\n]{0,20})｜([^｜\n]{0,30})｜([^｜\n]{0,40})｜([^｜\n]{0,16})$/gm',
      '<div class="sz-npc-tags"><span class="lv" data-v="$3">$3</span><span data-v="$4">$4</span><span data-v="$1">$1</span><span data-v="$2">$2</span><span data-v="$5">$5</span><span class="met" data-v="$6">$6</span></div>ⓔ')
 rule('角色话', r'/§角色话｜([^\n]+)/g', '<p class="sz-npc-say">$1</p>ⓔ')

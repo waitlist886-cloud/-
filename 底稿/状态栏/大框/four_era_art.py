@@ -459,6 +459,58 @@ def rules(rules):
 DROP_LINE = re.compile(r'^:is\(\.sz-npc,\.sz-say(?:,[^)]{0,40})?\)\[data-portrait=|\.sz-boss\[data-n\*="(?:焚原|亚蒙|葛摩恩)"\]')
 
 
+# 12-02 玩家（李daniu）：“老是出现艾丽娅加尔这个人还老是用那个艾丽娅的头像”。立绘照名字「·」前那一段认（艾莉娅·罗森塔尔 → 艾莉娅），
+# 模型给新人起了“艾莉娅·加尔…”、或者在 §角色 写了 立绘:艾莉娅，新人就套上了旅伴的头像。
+# 对话框和角色卡上另写 data-full（写出来的整个名字），这里给有姓的预设短名补一道核对：整个名字是短名本身、短名带括号，
+# 或者短名·卡里写过的姓，才认这张图；别的（短名·别的姓、短名后头直接接字）把图退掉，照没有立绘的人显示。
+# 卡里写过的姓从各纪源稿、底卡新条目、主提示词里数（短名·两到六个字，出现两回以上），一个姓也没数到的短名不核（免得把真身的图退掉）。
+GUARD_DIRS = ['月银纪史诗', '诸国期', '萨尔维斯', '月银纪补卷', 'moon', '纷争纪', '山铜纪', '迷宫纪前传', '通用条目',
+              '底卡新条目', '底卡新条目_四纪大框', '底卡洗稿', os.path.join('底稿', '状态栏', '大框', '主提示词')]
+
+
+def portrait_guard(w, css_text):
+    root = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
+    keys = sorted(set(re.findall(r'\[data-portrait="([^"]{1,8})"\]', css_text)))
+    keys = [k for k in keys if len(k) >= 2]
+    text = []
+    for d in GUARD_DIRS:
+        text += [open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(root, d, '**', '*.md'), recursive=True)]
+    text = '\n'.join(text)
+    for f in glob.glob(os.path.join(CAST, '**', '*.json'), recursive=True):
+        try:
+            text += '\n' + open(f, encoding='utf-8').read()
+        except Exception:
+            pass
+    # 中文没有词界，姓往后数到哪儿算不清，只认「短名·」后头的头一个字（艾莉娅·罗 就认 艾莉娅·罗森塔尔）
+    by_len = {}
+    for k in keys:
+        by_len.setdefault(len(k), set()).add(k)
+    cnt = {}
+    for m in re.finditer(r'·([一-鿿])', text):
+        i = m.start()
+        for L, ks in by_len.items():
+            k = text[i - L:i]
+            if k in ks:
+                cnt[(k, m.group(1))] = cnt.get((k, m.group(1)), 0) + 1
+    sur = {}
+    for (k, c), n in cnt.items():
+        if n >= 2:
+            sur.setdefault(k, set()).add(c)
+    sels = []
+    for k in keys:
+        ss = sorted(sur.get(k, ()))
+        if not ss:
+            continue
+        ok = ['[data-full="%s"]' % k, '[data-full^="%s（"]' % k, '[data-full^="%s("]' % k]
+        ok += ['[data-full^="%s·%s"]' % (k, s) for s in ss]
+        sels.append('[data-portrait="%s"]:not(%s)' % (k, ','.join(ok)))
+    # 并成一条，免得每个短名重复一遍声明（样式总长有线）
+    w('/* ==== 立绘认全名：短名·卡里没写过的姓、短名后头直接接字的，不套这一位的图（12-02） ==== */')
+    w(':is(.sz-npc,.sz-say)[data-full]:is(%s){--por:initial!important;--face:initial!important;--art:initial!important;'
+      '--init:initial!important;--ot:initial!important}' % ','.join(sels))
+    return len(sels)
+
+
 def css(frame):
     lines = [l for l in frame.split('\n') if not DROP_LINE.search(l)]
     out = '\n'.join(lines)
@@ -475,6 +527,8 @@ def css(frame):
     c, d = boss_css(w, log)
     dr = dragons_css(w, log)
     print('立绘 %d 条（%d 个名字），神 %d 位，执政 %d 位，史诗战 %d 个对手（%d 个名字），真龙原形 %d 头' % (a, b, g, ar, c, d, dr))
+    gk = portrait_guard(w, out + '\n' + '\n'.join(add))
+    print('立绘认全名的核对 %d 个短名' % gk)
     for l in log[:40]:
         print('  ', l)
     if len(log) > 40:
