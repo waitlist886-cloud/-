@@ -316,8 +316,10 @@ def cmd_sort():
                 miss.append((fn, '最像 %s，只对上 %.0f%%' % (best, score * 100)))
                 continue
             found.setdefault(best, []).append((fn, p, score))
-    for pid in found:   # 12-03 一组四张都下来了：不带上下黑边的排前头
-        found[pid].sort(key=lambda v: (has_bars(v[1]), v[0]))
+    pf = os.path.join(ART, 'picks.json')   # 12-03 查图时人挑定的那一张（cand_sheet.py --pick 写的）排最前头
+    picks = json.load(open(pf, encoding='utf-8')) if os.path.exists(pf) else {}
+    for pid in found:   # 一组四张都下来了：挑定的最先，再是不带上下黑边的
+        found[pid].sort(key=lambda v: (v[0] != picks.get(pid), has_bars(v[1]) if pid not in picks else 0, v[0]))
     print('认出 %d 处（%d 张），认不出 %d 张' % (len(found), sum(len(v) for v in found.values()), len(miss)))
     names = {r[2]: r[3] for r in recs}
     for pid in sorted(found):
