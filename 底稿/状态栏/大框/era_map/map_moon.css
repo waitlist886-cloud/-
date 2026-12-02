@@ -1,0 +1,763 @@
+/* 奥尔德兰·月银纪的地图页（era_map.py 出的；1001 年那一张在大样式里） */
+.sz-map.sz-map.sz-map[data-e="moon"]{--map-img:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7c9768a3e4c58fa5b460c3114e96aac7b23423ce/moon_base.webp");--mt:"月银纪前六千年的地图";--hx:initial;--hy:initial;--tx:initial;--ty:initial;--hd:none;--hl:"";--z0:1}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-y*="b6007"],[data-y*="b6008"],[data-y*="b6009"],[data-y*="b601"],[data-y*="b602"],[data-y*="b603"],[data-y*="b604"],[data-y*="b605"],[data-y*="b606"],[data-y*="b607"],[data-y*="b608"],[data-y*="b609"],[data-y*="b61"],[data-y*="b62"],[data-y*="b63"],[data-y*="b64"],[data-y*="b65"],[data-y*="b66"],[data-y*="b67"],[data-y*="b68"],[data-y*="b69"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"]){--map-img:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7c9768a3e4c58fa5b460c3114e96aac7b23423ce/moon_salvis.webp");--mt:"萨尔维斯末年的地图"}
+.sz-map.sz-map.sz-map[data-e="moon"] .mwhere::after{content:var(--mt, "");margin-left:auto;padding-left:10px;text-align:right;font-size:11.5px;letter-spacing:.04em;color:var(--fm-ink2)}
+.sz-map.sz-map.sz-map[data-e="moon"] .mwhere{flex-wrap:wrap}
+@media (max-width:639px){.sz-map.sz-map.sz-map[data-e="moon"] .mwhere::after{flex-basis:100%;margin-left:0;padding-left:0;text-align:left}}
+.sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="capital"]{--c:#E1B85C}
+.sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="city"]{--c:#5CD6D2}
+.sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="town"]{--c:#A78BFA}
+.sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="danger"]{--c:#C96A6A}
+.sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="holy"]{--c:#85E6A8}
+.sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="geo"]{--c:#9AA0C0}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="神渡城"]{--x:50.0%;--y:48.0%;--c:#E1B85C;--t:0}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="神渡城"] input:checked){--fx:0.5;--fy:0.48;--n:"神渡城";--r:"巨城 · 主要";--lv:"1020 年起";--d:"星坑盆地正中，北来的凛河、西来的烬河、东来的吟河在城底下汇成一条往南流";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星坑盆地"]{--x:50.0%;--y:48.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星坑盆地"] input:checked){--fx:0.5;--fy:0.48;--n:"星坑盆地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两陆当中，坑沿一圈缓坡，坑底是河，神骨埋在河床下，兽不爱往里走";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="坛心岛与七十二坛"]{--x:50.0%;--y:48.0%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="坛心岛与七十二坛"] input:checked){--fx:0.5;--fy:0.48;--n:"坛心岛与七十二坛";--r:"圣地 · 次要";--lv:"3000 年起";--d:"神渡城底下三河汇流处的河心岛，七十二座坛围着当中的万神坛（也叫盟坛），坐渡船过去";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="客星城"]{--x:50.0%;--y:48.0%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="客星城"] input:checked){--fx:0.5;--fy:0.48;--n:"客星城";--r:"城 · 次要";--lv:"7890 年起";--d:"悬在神渡城的上空，七十二座殿围成一圈，当中是皇帝设宴的大厅，从坛心岛坐浮舟上得去";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="凛河"]{--x:50.0%;--y:43.57%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="凛河"] input:checked){--fx:0.5;--fy:0.4357;--n:"凛河";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"从北边来，在神渡城底下跟烬河、吟河汇成一条";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="烬河"]{--x:38.0%;--y:57.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="烬河"] input:checked){--fx:0.38;--fy:0.57;--n:"烬河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"从西边来，在神渡城底下汇入";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="吟河"]{--x:52.27%;--y:46.79%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="吟河"] input:checked){--fx:0.5227;--fy:0.4679;--n:"吟河";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"从东边来，从盆地东边的坑沿上流进来，在神渡城底下汇入，上游十几天船程的山脚下有一串深潭";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="凛烬吟三河合流"]{--x:55.55%;--y:72.4%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="凛烬吟三河合流"] input:checked){--fx:0.5555;--fy:0.724;--n:"凛烬吟三河合流";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"凛河、烬河、吟河在神渡城底下汇成一条，往南流";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="吟河上游的深潭"]{--x:60.36%;--y:38.0%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="吟河上游的深潭"] input:checked){--fx:0.6036;--fy:0.38;--n:"吟河上游的深潭";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"神渡往吟河上游撑十几天船，吟河从浮岩峡谷南头的山脚底下出来的地方，一串深潭一口接一口往下落，船家叫它盐潭";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白石台地"]{--x:52.73%;--y:50.86%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白石台地"] input:checked){--fx:0.5273;--fy:0.5086;--n:"白石台地";--r:"战场 · 次要";--lv:"这一纪一直都在";--d:"白石平原的西头，王道往西走到这里地势一抬就上了台地，再往西一下坡便是神渡东边的坡，离星坑盆地不远";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白石平原"]{--x:61.36%;--y:52.86%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白石平原"] input:checked){--fx:0.6136;--fy:0.5286;--n:"白石平原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"东陆当中一大片平原，西头是神渡东边的坡（白石台地），东头是金冕城，北边是星冠丘陵，南边是牧野和南方粮原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金冕城"]{--x:69.0%;--y:53.0%;--c:#E1B85C;--t:0}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金冕城"] input:checked){--fx:0.69;--fy:0.53;--n:"金冕城";--r:"巨城 · 主要";--lv:"1020 年至 8040 年";--d:"东陆白石平原的东头，王道的东端";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白冠城"]{--x:53.91%;--y:54.0%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白冠城"] input:checked){--fx:0.5391;--fy:0.54;--n:"白冠城";--r:"城 · 主要";--lv:"8060 年起";--d:"东陆白石平原的西头，神渡城往东走十来天，王道从它的圣荫底下穿过去";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="王道"]{--x:60.45%;--y:52.86%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="王道"] input:checked){--fx:0.6045;--fy:0.5286;--n:"王道";--r:"路 · 次要";--lv:"3040 年起";--d:"从金冕城的西门出去，横过白石平原，上白石台地，下坡到神渡城东边的坡上，宽得并排走四辆车，一天的路一座驿站（4100年以后是祭火院）";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="王道第八座祭火院"]{--x:55.23%;--y:52.86%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="王道第八座祭火院"] input:checked){--fx:0.5523;--fy:0.5286;--n:"王道第八座祭火院";--r:"圣地 · 次要";--lv:"4100 年起";--d:"王道上从神渡往东数第八座院，往西的车停在第七座外头、往东的停在第九座外头，两头停成了车营";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="王道第十四座祭火院"]{--x:59.09%;--y:53.0%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="王道第十四座祭火院"] input:checked){--fx:0.5909;--fy:0.53;--n:"王道第十四座祭火院";--r:"圣地 · 次要";--lv:"4100 年起";--d:"王道上从神渡往东数第十四座院，院后头挨着一片林子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="栗林城"]{--x:59.09%;--y:57.14%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="栗林城"] input:checked){--fx:0.5909;--fy:0.5714;--n:"栗林城";--r:"城 · 次要";--lv:"3001 年起";--d:"东陆白石平原南边的麦地当中，北边一片栗子林，跟麦桥城隔一天路，当中一条河，再往南是牧野和南方粮原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="麦桥城"]{--x:59.73%;--y:57.14%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="麦桥城"] input:checked){--fx:0.5973;--fy:0.5714;--n:"麦桥城";--r:"城 · 次要";--lv:"3001 年起";--d:"跟栗林城隔一天路，跨在河的一处窄口上，城里一座石桥，南方粮原上来的麦车过了这座桥往王道上去";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="栗林麦桥两城之间的祭火院"]{--x:59.41%;--y:57.14%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="栗林麦桥两城之间的祭火院"] input:checked){--fx:0.5941;--fy:0.5714;--n:"栗林麦桥两城之间的祭火院";--r:"圣地 · 次要";--lv:"4100 年起";--d:"栗林城和麦桥城之间那条河边的路当中";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="灰篱镇"]{--x:66.59%;--y:52.86%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="灰篱镇"] input:checked){--fx:0.6659;--fy:0.5286;--n:"灰篱镇";--r:"镇 · 次要";--lv:"3000 年起";--d:"东陆白石平原东边的麦田当中，往西走一个月是神渡，东边是金冕城，镇外一片坟";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="牧野"]{--x:62.73%;--y:60.71%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="牧野"] input:checked){--fx:0.6273;--fy:0.6071;--n:"牧野";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"东陆白石平原的南边，一大片养马养牛的草地，再往南是南方粮原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="野泉城"]{--x:62.95%;--y:60.86%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="野泉城"] input:checked){--fx:0.6295;--fy:0.6086;--n:"野泉城";--r:"城 · 次要";--lv:"1020 年起";--d:"牧野上养马的城邦，城当中一眼泉，野马夜里来喝水";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南方粮原"]{--x:63.64%;--y:66.07%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南方粮原"] input:checked){--fx:0.6364;--fy:0.6607;--n:"南方粮原";--r:"自然 · 次要";--lv:"3000 年起";--d:"白石平原再往南、牧野的南边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星冠丘陵"]{--x:68.99%;--y:47.96%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星冠丘陵"] input:checked){--fx:0.6899;--fy:0.4796;--n:"星冠丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆当中，白石平原北边的一片丘陵，坡缓，泉多，圣印湖在它东边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星冠圣城"]{--x:63.0%;--y:40.0%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星冠圣城"] input:checked){--fx:0.63;--fy:0.4;--n:"星冠圣城";--r:"城 · 主要";--lv:"5600 年起";--d:"星冠丘陵当中，七十二位神一位一座殿，殿是给人进的";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="三橡院"]{--x:63.0%;--y:43.0%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="三橡院"] input:checked){--fx:0.63;--fy:0.43;--n:"三橡院";--r:"圣地 · 次要";--lv:"4100 年起";--d:"星冠丘陵往南那条路上的第三座祭火院，门口三棵老橡树";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="圣印湖"]{--x:70.0%;--y:42.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="圣印湖"] input:checked){--fx:0.7;--fy:0.42;--n:"圣印湖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星冠丘陵东边，原初之森林界的白石从这里一直排到风啸高原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="曜冠山脉"]{--x:60.0%;--y:25.39%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="曜冠山脉"] input:checked){--fx:0.6;--fy:0.2539;--n:"曜冠山脉";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆北边横着的一道大山脉，隔开北边的雪原和当中的平原，南麓是五国和贾曼尼，北边下去是化圣雪原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="贾曼尼"]{--x:53.86%;--y:30.36%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="贾曼尼"] input:checked){--fx:0.5386;--fy:0.3036;--n:"贾曼尼";--r:"城 · 次要";--lv:"3001 年起";--d:"曜冠山脉南麓路口的山坳里，从北边雪原下到平原只有这一条路，城门开在路上，城门底下的路当中有一块浮着的石头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="曜冠山的悬桥"]{--x:55.23%;--y:28.93%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="曜冠山的悬桥"] input:checked){--fx:0.5523;--fy:0.2893;--n:"曜冠山的悬桥";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"曜冠山里几座横在峡谷上空的悬桥，不是人修的，桥面上有风化了的法阵";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="巢谷"]{--x:55.68%;--y:28.0%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="巢谷"] input:checked){--fx:0.5568;--fy:0.28;--n:"巢谷";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"曜冠山里，半空挤着几十块浮岩、块块是大雕的窝的那一条谷，跟平顶岩原来那条谷隔着一座悬桥";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="鹿门城"]{--x:58.64%;--y:32.14%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="鹿门城"] input:checked){--fx:0.5864;--fy:0.3214;--n:"鹿门城";--r:"城 · 次要";--lv:"1020 年起";--d:"曜冠山脉南麓五国里的一国，从鹿门走七天到朝峰";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="朝峰城"]{--x:62.95%;--y:29.64%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="朝峰城"] input:checked){--fx:0.6295;--fy:0.2964;--n:"朝峰城";--r:"城 · 次要";--lv:"1020 年起";--d:"曜冠山脉南麓五国里最北的王城，城墙朝着山、离山最近，城上头的半山有一扇门，门里住着含雷者凯恩";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白林"]{--x:62.95%;--y:28.21%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白林"] input:checked){--fx:0.6295;--fy:0.2821;--n:"白林";--r:"自然 · 次要";--lv:"2474 年起";--d:"曜冠山脉南麓，雷带底下、五国上头的山坡";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雷带最高的峰"]{--x:62.95%;--y:26.57%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雷带最高的峰"] input:checked){--fx:0.6295;--fy:0.2657;--n:"雷带最高的峰";--r:"圣地 · 次要";--lv:"2500 年起";--d:"曜冠山脉南麓高处终年不散的雷带，最高那一座峰的峰顶";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="石城"]{--x:66.14%;--y:30.71%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="石城"] input:checked){--fx:0.6614;--fy:0.3071;--n:"石城";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"曜冠山南麓，千像伏在城门底下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="曜冠山塌了半边的那一处"]{--x:68.41%;--y:29.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="曜冠山塌了半边的那一处"] input:checked){--fx:0.6841;--fy:0.2943;--n:"曜冠山塌了半边的那一处";--r:"自然 · 次要";--lv:"2950 年起";--d:"曜冠山脚，熄原从这里往南拱进平原，一路拱到东城";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="浮岩峡谷"]{--x:61.14%;--y:34.64%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="浮岩峡谷"] input:checked){--fx:0.6114;--fy:0.3464;--n:"浮岩峡谷";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"曜冠山南边，五国再往南";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="银泉"]{--x:61.14%;--y:34.14%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="银泉"] input:checked){--fx:0.6114;--fy:0.3414;--n:"银泉";--r:"圣地 · 次要";--lv:"1020 年起";--d:"浮岩峡谷最高那一块浮岩上";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="化圣雪原"]{--x:45.0%;--y:19.41%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="化圣雪原"] input:checked){--fx:0.45;--fy:0.1941;--n:"化圣雪原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两块大陆北边、曜冠山脉以北的一大片雪原，北边正中，挨着接缝的北头，再往北是终北的断谷";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="霜线"]{--x:31.82%;--y:15.36%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="霜线"] input:checked){--fx:0.3182;--fy:0.1536;--n:"霜线";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"横在北边雪原上的一条线，线以北祭火点不着、没有人住，镜湖学城北边也有，守北的军团驻在那里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="寒天之钉"]{--x:56.0%;--y:8.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="寒天之钉"] input:checked){--fx:0.56;--fy:0.08;--n:"寒天之钉";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"北边天际线上几根湛蓝的晶柱，捅进云里，柱底下时间走得慢";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="终北的断谷"]{--x:45.0%;--y:10.0%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="终北的断谷"] input:checked){--fx:0.45;--fy:0.1;--n:"终北的断谷";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"化圣雪原再往北";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="赤金纪的黄金城"]{--x:50.0%;--y:6.0%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="赤金纪的黄金城"] input:checked){--fx:0.5;--fy:0.06;--n:"赤金纪的黄金城";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"终北的断谷再往北";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雪原北缘的冰川"]{--x:47.27%;--y:13.93%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雪原北缘的冰川"] input:checked){--fx:0.4727;--fy:0.1393;--n:"雪原北缘的冰川";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"化圣雪原北缘的冰川，冰川上长着成片的冰晶林，风一过满山都响，冰川底下坐着橙冰的元素君王";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="月银原"]{--x:41.14%;--y:12.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="月银原"] input:checked){--fx:0.4114;--fy:0.12;--n:"月银原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"北方禁地的西北，雪原尽头的一片高原，灰桥往北走一个多月，霜线以北，原的当中是无眠者睡着的那道不化的雪岭";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="挖银人的火塘"]{--x:37.5%;--y:14.64%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="挖银人的火塘"] input:checked){--fx:0.375;--fy:0.1464;--n:"挖银人的火塘";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"月银原南边、霜线南边的一处火塘，原上点不着火";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="月银原边上的矿镇"]{--x:37.82%;--y:15.36%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="月银原边上的矿镇"] input:checked){--fx:0.3782;--fy:0.1536;--n:"月银原边上的矿镇";--r:"镇 · 次要";--lv:"1020 年起";--d:"月银原南边的坑圈一带，穹都往北的空路通到这里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="灰桥"]{--x:28.64%;--y:27.5%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="灰桥"] input:checked){--fx:0.2864;--fy:0.275;--n:"灰桥";--r:"镇 · 次要";--lv:"这一纪一直都在";--d:"西陆北边一条冰河上，桥面断了一半，桥洞还在，往北走一个多月是月银原，往南两天路是另一堆火";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="灰桥往南两天路的那一堆火"]{--x:28.64%;--y:29.5%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="灰桥往南两天路的那一堆火"] input:checked){--fx:0.2864;--fy:0.295;--n:"灰桥往南两天路的那一堆火";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"灰桥往南两天路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北上背月银的路"]{--x:33.41%;--y:18.71%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北上背月银的路"] input:checked){--fx:0.3341;--fy:0.1871;--n:"北上背月银的路";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"从灰桥往北，一个多月到月银原，路上二十多天有一处冷火塘";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北境沿海与长船诸部"]{--x:20.0%;--y:13.21%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北境沿海与长船诸部"] input:checked){--fx:0.2;--fy:0.1321;--n:"北境沿海与长船诸部";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆北边的海岸，镜湖以北一直到冰海，岸上是峭壁和峡湾，船坞藏在峡湾里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北海的大气旋"]{--x:18.18%;--y:6.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北海的大气旋"] input:checked){--fx:0.1818;--fy:0.0643;--n:"北海的大气旋";--r:"自然 · 次要";--lv:"到 7000 年为止";--d:"西陆北边海上，长船绕它半圈要走一个夏天，从峡湾的山上望出去从这一头的天边压到那一头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北辰塔"]{--x:17.0%;--y:14.0%;--c:#85E6A8;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北辰塔"] input:checked){--fx:0.17;--fy:0.14;--n:"北辰塔";--r:"塔 · 主要";--lv:"7150 年起";--d:"西陆西北角的峭壁上，镜湖学城往北走十几天，塔锚在峭壁上，塔身悬在海面上头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="镜湖"]{--x:22.59%;--y:21.57%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="镜湖"] input:checked){--fx:0.2259;--fy:0.2157;--n:"镜湖";--r:"城 · 主要";--lv:"1020 年起";--d:"西陆西北，一面不起浪的圆湖，湖边一圈白石的院子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白丘王城"]{--x:24.77%;--y:26.43%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白丘王城"] input:checked){--fx:0.2477;--fy:0.2643;--n:"白丘王城";--r:"城 · 次要";--lv:"1020 年起";--d:"西陆北边一片平原的正中隆起一座白丘，丘上是王城，往北是林海，林海那一头是黑丘，从镜湖走到白丘五天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="西陆北边的林海"]{--x:26.36%;--y:22.71%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="西陆北边的林海"] input:checked){--fx:0.2636;--fy:0.2271;--n:"西陆北边的林海";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆北边，白丘以北、黑丘以南，镜湖在它南缘，跟东陆的原初之森不是一片";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="黑丘"]{--x:27.05%;--y:18.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑丘"] input:checked){--fx:0.2705;--fy:0.1843;--n:"黑丘";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆北边林海的那一头，一座火口朝天的黑山";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="黑丘脚下的冷泉与艾丹的坟"]{--x:27.27%;--y:19.29%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑丘脚下的冷泉与艾丹的坟"] input:checked){--fx:0.2727;--fy:0.1929;--n:"黑丘脚下的冷泉与艾丹的坟";--r:"圣地 · 次要";--lv:"这一纪一直都在";--d:"黑丘脚下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="九扇门的木屋"]{--x:26.59%;--y:21.29%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="九扇门的木屋"] input:checked){--fx:0.2659;--fy:0.2129;--n:"九扇门的木屋";--r:"村 · 次要";--lv:"1020 年起";--d:"西陆北边那片林海里，住着女祭司和退隐的猎手";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="琉璃庭"]{--x:31.0%;--y:31.1%;--c:#A78BFA;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="琉璃庭"] input:checked){--fx:0.31;--fy:0.311;--n:"琉璃庭";--r:"镇 · 主要";--lv:"8081 年起";--d:"西陆北边，镜湖和环山之间的一片贵族庄园乡，一座连一座的玻璃园子，最大的一座叫琉璃庭";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="黑石高地"]{--x:27.73%;--y:40.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑石高地"] input:checked){--fx:0.2773;--fy:0.4;--n:"黑石高地";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆当中偏北的一大片高地，石头多，土薄，风硬，南边一圈环山，北边是雪线，东边下去是青麦原和赤原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="黑石王都"]{--x:27.82%;--y:38.57%;--c:#E1B85C;--t:0}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑石王都"] input:checked){--fx:0.2782;--fy:0.3857;--n:"黑石王都";--r:"巨城 · 次要";--lv:"3001 年至 5990 年";--d:"西陆黑石高地的南半，环山北口往北走十来天，七圈墙一圈套一圈";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="坑沿镇"]{--x:27.82%;--y:38.0%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="坑沿镇"] input:checked){--fx:0.2782;--fy:0.38;--n:"坑沿镇";--r:"镇 · 次要";--lv:"6007 年起";--d:"王都坑的北沿，一半盖在坑沿的石头上，一半盖在往后填起来的那一半坑上，坑边立着帝国的碑";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="裂石城"]{--x:32.73%;--y:28.57%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="裂石城"] input:checked){--fx:0.3273;--fy:0.2857;--n:"裂石城";--r:"城 · 次要";--lv:"3001 年起";--d:"黑石高地上十二家里最北的一座，城墙从一整面裂开的岩壁上凿出来，再往北是铜皮狼做窝的岩头和雪线，城北三天路是北矿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="岩头"]{--x:32.82%;--y:27.36%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="岩头"] input:checked){--fx:0.3282;--fy:0.2736;--n:"岩头";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"黑石高地北边，裂石城城北，一片乱石滩和石缝";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北矿"]{--x:32.95%;--y:25.57%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北矿"] input:checked){--fx:0.3295;--fy:0.2557;--n:"北矿";--r:"城 · 次要";--lv:"3001 年起";--d:"裂石城城北三天路的一座矿城";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="灰岭"]{--x:34.55%;--y:54.29%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="灰岭"] input:checked){--fx:0.3455;--fy:0.5429;--n:"灰岭";--r:"城 · 次要";--lv:"1020 年起";--d:"西陆黑石高地的东沿，往东下去是千穗原（赤原），往北有一口黑潭，岭上是高草场";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="黑潭"]{--x:34.64%;--y:53.0%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑潭"] input:checked){--fx:0.3464;--fy:0.53;--n:"黑潭";--r:"险地 · 次要";--lv:"1020 年起";--d:"灰岭往北，旧矿塌了以后地下的黑水漫上来积成，水面照不见人影，跟灰岭的长厅隔一道山梁";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="高地北边那几座空了的矿城"]{--x:34.77%;--y:33.57%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="高地北边那几座空了的矿城"] input:checked){--fx:0.3477;--fy:0.3357;--n:"高地北边那几座空了的矿城";--r:"城 · 次要";--lv:"1020 年起";--d:"黑潭再往北，黑石高地北边那几座矿城";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="铁井城"]{--x:34.77%;--y:41.43%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="铁井城"] input:checked){--fx:0.3477;--fy:0.4143;--n:"铁井城";--r:"城 · 次要";--lv:"3001 年至 5998 年";--d:"西陆黑石高地的东沿，往东下去是青麦原，城里的井全是矿井，越往城心越深";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="青麦原"]{--x:37.05%;--y:61.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="青麦原"] input:checked){--fx:0.3705;--fy:0.6143;--n:"青麦原";--r:"自然 · 次要";--lv:"3001 年起";--d:"黑石高地东沿往东下去的平原，在赤原北边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="赤原"]{--x:37.27%;--y:60.36%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="赤原"] input:checked){--fx:0.3727;--fy:0.6036;--n:"赤原";--r:"自然 · 次要";--lv:"1693 年起";--d:"西陆东缘（东边的人叫它东陆的麦地），两块大陆相接的那道接缝的南段，西头挨着黑石高地，西南挨着火山带，东边一道断崖，穗河从断崖下来穿过平原往西南流";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穗塔城"]{--x:35.23%;--y:63.21%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穗塔城"] input:checked){--fx:0.3523;--fy:0.6321;--n:"穗塔城";--r:"城 · 次要";--lv:"1020 年至 1690 年";--d:"千穗原西南头，离火山带最近，三座城从西南往东北排开，一座离一座三四天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="双虹城"]{--x:37.05%;--y:61.07%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="双虹城"] input:checked){--fx:0.3705;--fy:0.6107;--n:"双虹城";--r:"城 · 次要";--lv:"1020 年至 1693 年";--d:"千穗原当中，穗河在这里分成两条，城坐在两座青石拱桥当中的洲上，去东北断崖的路从北桥出去";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="鸣轮城"]{--x:38.86%;--y:58.93%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="鸣轮城"] input:checked){--fx:0.3886;--fy:0.5893;--n:"鸣轮城";--r:"城 · 次要";--lv:"1020 年至 1693 年";--d:"千穗原东北头，挨着断崖，穗河从崖上下来推几十盘水磨";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="千穗原东边的断崖"]{--x:39.86%;--y:57.86%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="千穗原东边的断崖"] input:checked){--fx:0.3986;--fy:0.5786;--n:"千穗原东边的断崖";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"千穗原东边，鸣轮城挨着它，崖顶一片没人上去的荒坡";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穗河"]{--x:37.27%;--y:60.71%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穗河"] input:checked){--fx:0.3727;--fy:0.6071;--n:"穗河";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"从千穗原东边的断崖下来，穿过鸣轮城、双虹城、穗塔城，往西南流进火山带的谷里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="环山"]{--x:30.0%;--y:58.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="环山"] input:checked){--fx:0.3;--fy:0.58;--n:"环山";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆黑石高地南边一整圈山，圈里一块盆地，盆地底下压着整块恒月碎片（学院叫它天骸）";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穹都"]{--x:28.0%;--y:51.0%;--c:#E1B85C;--t:0}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穹都"] input:checked){--fx:0.28;--fy:0.51;--n:"穹都";--r:"巨城 · 主要";--lv:"3001 年起";--d:"环山圈里的盆地，地上是下城，环山上头浮着上城，地底是环山深矿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="环山深矿"]{--x:28.0%;--y:50.43%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="环山深矿"] input:checked){--fx:0.28;--fy:0.5043;--n:"环山深矿";--r:"险地 · 次要";--lv:"5900 年起";--d:"环山盆地底下，穹都下城的脚底下，矿口在盆地北边的山脚，矿道一圈一圈往下像螺壳";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="环山北口"]{--x:27.91%;--y:49.29%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="环山北口"] input:checked){--fx:0.2791;--fy:0.4929;--n:"环山北口";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"环山北边那一道口子，两边山壁直上直下，谷底一条路，路口一道石门";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="候门谷"]{--x:27.86%;--y:48.0%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="候门谷"] input:checked){--fx:0.2786;--fy:0.48;--n:"候门谷";--r:"村 · 次要";--lv:"5961 年起";--d:"环山北口外头，两边山壁当中一条谷，路的尽头是北口的石门，谷口一座坟";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北口外坡上的猎户村"]{--x:28.27%;--y:48.29%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北口外坡上的猎户村"] input:checked){--fx:0.2827;--fy:0.4829;--n:"北口外坡上的猎户村";--r:"村 · 次要";--lv:"6600 年起";--d:"环山北口外的坡上";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="背风村"]{--x:24.77%;--y:51.07%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="背风村"] input:checked){--fx:0.2477;--fy:0.5107;--n:"背风村";--r:"村 · 次要";--lv:"6645 年起";--d:"环山往西一座刚立了辉塔的矿城外头，圣荫外缘";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="废台"]{--x:32.73%;--y:32.14%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="废台"] input:checked){--fx:0.3273;--fy:0.3214;--n:"废台";--r:"村 · 次要";--lv:"7060 年起";--d:"穹都往北去月银原边上矿镇的那一条空路上，两座辉塔之间荫外的那一段";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穹都往北的空路"]{--x:33.09%;--y:30.5%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穹都往北的空路"] input:checked){--fx:0.3309;--fy:0.305;--n:"穹都往北的空路";--r:"路 · 次要";--lv:"7060 年起";--d:"从穹都往北，塔与塔之间落在塔台驿上过夜";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="头一条空路"]{--x:18.5%;--y:56.5%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="头一条空路"] input:checked){--fx:0.185;--fy:0.565;--n:"头一条空路";--r:"路 · 次要";--lv:"6790 年起";--d:"从环山城飞到潮门港，当中那一大段起初没有塔，飞一趟要好些天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="西迁的路"]{--x:36.05%;--y:52.71%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="西迁的路"] input:checked){--fx:0.3605;--fy:0.5271;--n:"西迁的路";--r:"路 · 次要";--lv:"9095 年起";--d:"从白冠城的西门出去一路往西，东陆来的走一年多，路上死七成，驱逐队走到谷沿为止";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="长眠陵城"]{--x:17.0%;--y:47.0%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="长眠陵城"] input:checked){--fx:0.17;--fy:0.47;--n:"长眠陵城";--r:"城 · 主要";--lv:"8081 年起";--d:"西陆，环山往西北走二十多天的一片缓坡，坡南下去就是裂影之地的裂谷，没有塔";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="裂影之地"]{--x:17.95%;--y:52.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="裂影之地"] input:checked){--fx:0.1795;--fy:0.52;--n:"裂影之地";--r:"自然 · 次要";--lv:"8081 年起";--d:"西陆西边，黑石高地往西下去的一片裂谷地，北边隔着一道坡是长眠陵城，塔影到不了";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="灰角谷"]{--x:17.73%;--y:52.14%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="灰角谷"] input:checked){--fx:0.1773;--fy:0.5214;--n:"灰角谷";--r:"村 · 次要";--lv:"9100 年起";--d:"裂影之地里角的人住的那一道谷";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雾鳞谷"]{--x:18.18%;--y:51.71%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雾鳞谷"] input:checked){--fx:0.1818;--fy:0.5171;--n:"雾鳞谷";--r:"村 · 次要";--lv:"9100 年起";--d:"裂影之地里鳞的人住的那一道谷，谷底一条水，早上起雾";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="折翼谷"]{--x:18.45%;--y:52.43%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="折翼谷"] input:checked){--fx:0.1845;--fy:0.5243;--n:"折翼谷";--r:"村 · 次要";--lv:"9100 年起";--d:"裂影之地里翼的人住的那一道谷，几道谷里最窄的一道，翅膀张不满";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="盐原"]{--x:17.05%;--y:69.64%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="盐原"] input:checked){--fx:0.1705;--fy:0.6964;--n:"盐原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西南，碧湾往北的内陆，环山往西南走二十多天，一片白得发亮的平地，核心只有盐，外圈一年结两回盐壳";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="盐井城"]{--x:18.64%;--y:67.86%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="盐井城"] input:checked){--fx:0.1864;--fy:0.6786;--n:"盐井城";--r:"城 · 次要";--lv:"这一纪一直都在";--d:"盐原外圈，围着一口最大的盐井起的城，盐池、砖窑和驮队，盐船从碧湾出海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="火山带西头的旱原"]{--x:20.91%;--y:68.93%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="火山带西头的旱原"] input:checked){--fx:0.2091;--fy:0.6893;--n:"火山带西头的旱原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"南部火山带西头的旱原，赤火的兽多，往西是盐原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="碧湾"]{--x:15.0%;--y:80.75%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="碧湾"] input:checked){--fx:0.15;--fy:0.8075;--n:"碧湾";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西南角的一道海湾，环山往西南走一个多月到海，湾心几根终年不落的水柱，蓝水的元素君王座在湾底最深处";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="潮宫"]{--x:16.24%;--y:76.78%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="潮宫"] input:checked){--fx:0.1624;--fy:0.7678;--n:"潮宫";--r:"城 · 主要";--lv:"8142 年起";--d:"碧湾湾心的水面上，四面是水柱，想沉就沉到海底一座石厅里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="西海"]{--x:4.55%;--y:50.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="西海"] input:checked){--fx:0.0455;--fy:0.5;--n:"西海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西边的海，北到长船诸部的冰海，南到碧湾，岸上从北往南是镜湖的峭壁、珠湾、潮门、盐原的海口和碧湾";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="珠湾"]{--x:8.64%;--y:60.71%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="珠湾"] input:checked){--fx:0.0864;--fy:0.6071;--n:"珠湾";--r:"城 · 次要";--lv:"这一纪一直都在";--d:"西陆西海岸一道深湾，湾口两道礁像两只手合着，旧王都在湾北岸的水底，潮门港在湾南岸";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="沉珠城"]{--x:8.82%;--y:61.29%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="沉珠城"] input:checked){--fx:0.0882;--fy:0.6129;--n:"沉珠城";--r:"城 · 主要";--lv:"8081 年起";--d:"潮门港外头的湾里，出港一顿饭工夫的船程，扣在珠湾沉城上头的海底城";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="潮门港"]{--x:9.0%;--y:62.0%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="潮门港"] input:checked){--fx:0.09;--fy:0.62;--n:"潮门港";--r:"港 · 主要";--lv:"2800 年起";--d:"西陆西海岸，珠湾的南岸一片高出水面的石头地，旧王都沉的地方就在港外几里的水底";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="望潮塔"]{--x:8.64%;--y:60.57%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="望潮塔"] input:checked){--fx:0.0864;--fy:0.6057;--n:"望潮塔";--r:"塔 · 次要";--lv:"这一纪一直都在";--d:"珠湾一带";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="扛岛"]{--x:5.0%;--y:38.57%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="扛岛"] input:checked){--fx:0.05;--fy:0.3857;--n:"扛岛";--r:"自然 · 次要";--lv:"1206 年起";--d:"西海上，渔船出得到的地方，岛就是覆城那头掘地龙的背，屋舍和麦田还在，没有人";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南部火山带"]{--x:26.36%;--y:66.79%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南部火山带"] input:checked){--fx:0.2636;--fy:0.6679;--n:"南部火山带";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆南边，环山往南七八天开始一直到海，几十座火山连成一带，西头是旱原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="火山带最大那座火山的火山心"]{--x:24.0%;--y:70.0%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="火山带最大那座火山的火山心"] input:checked){--fx:0.24;--fy:0.7;--n:"火山带最大那座火山的火山心";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"南部火山带最大的一座火山，火山心里坐着赤火的元素君王";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="蓝焰铸城"]{--x:24.0%;--y:70.0%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蓝焰铸城"] input:checked){--fx:0.24;--fy:0.7;--n:"蓝焰铸城";--r:"城 · 主要";--lv:"8081 年起";--d:"西陆南部火山带，铜谷旧地的西头，环山往南走二十天，城修在火山的肩膀上，一边是熔岩河一边是铸场";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="铜谷"]{--x:26.59%;--y:74.64%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="铜谷"] input:checked){--fx:0.2659;--fy:0.7464;--n:"铜谷";--r:"自然 · 次要";--lv:"3001 年起";--d:"南部火山带东头的一条谷地，两边山是铜色的，九座城沿谷排开，一座一个矿口，谷口外头是雷暴荒地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="谷底城"]{--x:24.77%;--y:71.07%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="谷底城"] input:checked){--fx:0.2477;--fy:0.7107;--n:"谷底城";--r:"城 · 次要";--lv:"3001 年至 4300 年";--d:"铜谷最里头最大的一座城，谷口往里第九座";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雷暴荒地"]{--x:29.09%;--y:81.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雷暴荒地"] input:checked){--fx:0.2909;--fy:0.8143;--n:"雷暴荒地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆南边，火山带的东南，铜谷的谷口外头，一年到头打雷，荒地正中坐着紫雷的元素君王";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="引雷台"]{--x:29.09%;--y:82.14%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="引雷台"] input:checked){--fx:0.2909;--fy:0.8214;--n:"引雷台";--r:"塔 · 次要";--lv:"8185 年起";--d:"雷暴荒地正中，紫雷的君王座上头，一圈石柱围着一座台，守台的人住在柱子底下，引雷的军团驻在台下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="眠山"]{--x:31.59%;--y:65.71%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="眠山"] input:checked){--fx:0.3159;--fy:0.6571;--n:"眠山";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"南部火山带里的一座火山，往东隔两座火山走一天是火山带东头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="眠山村"]{--x:31.68%;--y:66.43%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="眠山村"] input:checked){--fx:0.3168;--fy:0.6643;--n:"眠山村";--r:"村 · 次要";--lv:"1020 年至 1690 年";--d:"眠山脚下的黑石坡上，屋顶压着火山石，坡下有一处盐滩";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南原"]{--x:45.91%;--y:71.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南原"] input:checked){--fx:0.4591;--fy:0.7143;--n:"南原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两块大陆当中偏南的一大片草原，北边是神渡城的星坑盆地，东边是金沙河谷，南边草尽了是沙地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金沙河谷"]{--x:58.64%;--y:70.71%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金沙河谷"] input:checked){--fx:0.5864;--fy:0.7071;--n:"金沙河谷";--r:"自然 · 次要";--lv:"3800 年起";--d:"南原东边的一条河谷，河从东边的山里下来，流进南原的草里就不见了，谷里的沙是黄的";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金沙王城"]{--x:58.73%;--y:70.86%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金沙王城"] input:checked){--fx:0.5873;--fy:0.7086;--n:"金沙王城";--r:"城 · 次要";--lv:"3800 年起";--d:"金沙河谷当中，沿着河两岸排开，一段河一条街，街口一根木桩刻着这一段归哪一家";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金沙边郡"]{--x:49.09%;--y:79.29%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金沙边郡"] input:checked){--fx:0.4909;--fy:0.7929;--n:"金沙边郡";--r:"城 · 主要";--lv:"8081 年起";--d:"南原腹地草原当中一片隆起的高地，金沙河谷在它东边，神渡城往南走一个多月，一半挖在地下避热";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南岸的岔口"]{--x:26.82%;--y:82.14%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南岸的岔口"] input:checked){--fx:0.2682;--fy:0.8214;--n:"南岸的岔口";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"西陆南岸，南部火山带南头那一道岭往东、雷野南缘往西，夹在当中的一段海岸，往后是雷狱铁城西南的赤盐滩";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雾湾"]{--x:27.73%;--y:82.0%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雾湾"] input:checked){--fx:0.2773;--fy:0.82;--n:"雾湾";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"南岸岔口东边、雷柱落海的那一侧，海裔的渔村";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="青坡猎场"]{--x:75.0%;--y:47.5%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="青坡猎场"] input:checked){--fx:0.75;--fy:0.475;--n:"青坡猎场";--r:"战场 · 次要";--lv:"这一纪一直都在";--d:"草原之争那一片草上，再往北是风铃高原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风铃高原"]{--x:75.5%;--y:41.93%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风铃高原"] input:checked){--fx:0.755;--fy:0.4193;--n:"风铃高原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆当中偏东的两片高原，原初之森的西缘压着它的北边，风铃天池在高原上，高原南边的草原上是南原的牧人和兽耳的猎场";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风墙"]{--x:72.5%;--y:41.79%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风墙"] input:checked){--fx:0.725;--fy:0.4179;--n:"风墙";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"风铃高原西头的一道风墙";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风铃天池"]{--x:79.0%;--y:35.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风铃天池"] input:checked){--fx:0.79;--fy:0.35;--n:"风铃天池";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"风铃高原高处一面高山湖，湖心一只风眼（青风龙王的腔道），青风的元素君王坐在风眼底下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风塔"]{--x:79.0%;--y:35.0%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风塔"] input:checked){--fx:0.79;--fy:0.35;--n:"风塔";--r:"塔 · 次要";--lv:"8262 年起";--d:"风铃天池湖心，风眼的正上头，一圈石墩上，塔底下一圈石台是浮舟上下的塔台";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风塔托起的空路"]{--x:83.86%;--y:33.36%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风塔托起的空路"] input:checked){--fx:0.8386;--fy:0.3336;--n:"风塔托起的空路";--r:"路 · 次要";--lv:"8262 年起";--d:"风眼的风从塔顶散开一路往东北吹，浮舟进了这一股风飞得飞快，从东方行省到东北行省";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="原初之森"]{--x:88.0%;--y:25.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="原初之森"] input:checked){--fx:0.88;--fy:0.25;--n:"原初之森";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北的大森林，西缘伸到圣印湖和风啸高原，外环叫翠冠林海，王庭在林子深处，绿草的元素君王座在更深处";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="精灵王庭"]{--x:94.0%;--y:22.0%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="精灵王庭"] input:checked){--fx:0.94;--fy:0.22;--n:"精灵王庭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"原初之森深处，根脉旁边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="林界的白石"]{--x:72.27%;--y:39.14%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="林界的白石"] input:checked){--fx:0.7227;--fy:0.3914;--n:"林界的白石";--r:"圣地 · 次要";--lv:"1020 年起";--d:"原初之森的西缘，守望者立的一排白石，从圣印湖一直排到风啸高原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="林边诸城"]{--x:71.59%;--y:39.86%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="林边诸城"] input:checked){--fx:0.7159;--fy:0.3986;--n:"林边诸城";--r:"城 · 次要";--lv:"3400 年起";--d:"东陆原初之森的西缘，白石外头，从南往北数至少七座，城和城之间是樵夫的村子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="松门城"]{--x:73.86%;--y:36.79%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="松门城"] input:checked){--fx:0.7386;--fy:0.3679;--n:"松门城";--r:"城 · 次要";--lv:"3400 年至 3677 年";--d:"林边诸城从南往北数第七座";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="焦地"]{--x:72.27%;--y:39.5%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="焦地"] input:checked){--fx:0.7227;--fy:0.395;--n:"焦地";--r:"自然 · 次要";--lv:"3677 年起";--d:"林边诸城和白石之间那一片";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="林市"]{--x:73.27%;--y:37.71%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="林市"] input:checked){--fx:0.7327;--fy:0.3771;--n:"林市";--r:"镇 · 次要";--lv:"这一纪一直都在";--d:"东陆东北，原初之森的外缘，林界那一排白石外头，摊子搭在林外缘大树的根脚下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="落日沟"]{--x:78.86%;--y:31.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="落日沟"] input:checked){--fx:0.7886;--fy:0.3143;--n:"落日沟";--r:"自然 · 次要";--lv:"2393 年起";--d:"原初之森里，从林海最高那一棵树底下一直划到林边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="树山村"]{--x:75.0%;--y:33.0%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="树山村"] input:checked){--fx:0.75;--fy:0.33;--n:"树山村";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"原初之森外环翠冠林海的西缘，星镜大湖北岸往西走二十来天，一座长满老树的山，树洞拿藤桥连着";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖"]{--x:87.0%;--y:35.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖"] input:checked){--fx:0.87;--fy:0.35;--n:"星湖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北，湖北岸就是精灵的翠冠林海（禁地）";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖城"]{--x:88.73%;--y:31.68%;--c:#E1B85C;--t:0}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖城"] input:checked){--fx:0.8873;--fy:0.3168;--n:"星湖城";--r:"巨城 · 主要";--lv:"3001 年起";--d:"星镜大湖上，几十座石岛拿桥连起来，王宫在最大那座岛上，最北那座岛有长桥通到北岸的精灵禁地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖四周的盆地"]{--x:85.0%;--y:34.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖四周的盆地"] input:checked){--fx:0.85;--fy:0.34;--n:"星湖四周的盆地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星镜大湖四周那一片盆地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖往东南出海的河"]{--x:87.08%;--y:52.04%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖往东南出海的河"] input:checked){--fx:0.8708;--fy:0.5204;--n:"星湖往东南出海的河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星湖的湖水往东南出海的那一条河";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖的河流进的那一片海"]{--x:87.0%;--y:57.47%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖的河流进的那一片海"] input:checked){--fx:0.87;--fy:0.5747;--n:"星湖的河流进的那一片海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星湖往东南出海的那条河流进的海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖湖底的石环"]{--x:87.0%;--y:35.0%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖湖底的石环"] input:checked){--fx:0.87;--fy:0.35;--n:"星湖湖底的石环";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"星湖湖底";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白鹿书塔"]{--x:89.99%;--y:39.93%;--c:#85E6A8;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白鹿书塔"] input:checked){--fx:0.8999;--fy:0.3993;--n:"白鹿书塔";--r:"塔 · 主要";--lv:"3001 年起";--d:"东陆东边，原初之森南缘外头的一片丘陵里，星湖往南走十来天，一座埋了一半的塔，塔里是比月银纪老的书";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="千湖"]{--x:81.0%;--y:54.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="千湖"] input:checked){--fx:0.81;--fy:0.54;--n:"千湖";--r:"自然 · 主要";--lv:"3001 年起";--d:"东陆东南，几条小河散成一千个湖，湖连着湖，长堤当路，金冕城往南走十几二十天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="塘心岛"]{--x:80.91%;--y:53.57%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="塘心岛"] input:checked){--fx:0.8091;--fy:0.5357;--n:"塘心岛";--r:"城 · 次要";--lv:"3001 年起";--d:"千湖最大那个湖当中的岛，四周一圈岛是王城，街是水道，一半人家住在船上";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="鹭湖"]{--x:81.14%;--y:56.07%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="鹭湖"] input:checked){--fx:0.8114;--fy:0.5607;--n:"鹭湖";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"千湖南头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="蜜酒丘陵"]{--x:85.45%;--y:73.2%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蜜酒丘陵"] input:checked){--fx:0.8545;--fy:0.732;--n:"蜜酒丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东南的一片缓坡丘陵，坡上是果园和蜂房，坡下是商路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穴镇"]{--x:86.02%;--y:68.12%;--c:#A78BFA;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穴镇"] input:checked){--fx:0.8602;--fy:0.6812;--n:"穴镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"蜜酒丘陵的南边一面朝阳的缓坡上，一半挖在坡里，镇上一口挖进土里的大酒窖";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="铃尾商路"]{--x:85.45%;--y:73.14%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="铃尾商路"] input:checked){--fx:0.8545;--fy:0.7314;--n:"铃尾商路";--r:"路 · 次要";--lv:"4630 年起";--d:"从蜜酒丘陵出去，往北到星湖，往西北到神渡城，往西南到炉城，路上的车都挂着铃";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="蜜酒丘陵后头塌了顶的山谷"]{--x:86.36%;--y:74.86%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蜜酒丘陵后头塌了顶的山谷"] input:checked){--fx:0.8636;--fy:0.7486;--n:"蜜酒丘陵后头塌了顶的山谷";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"蜜酒丘陵后头一道塌了顶的山谷，丘陵外的商路边上";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="熔铁炉心"]{--x:71.0%;--y:79.0%;--c:#5CD6D2;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="熔铁炉心"] input:checked){--fx:0.71;--fy:0.79;--n:"熔铁炉心";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"东陆南部山脉的一座死火山里，一层一层往下，上面住家和市，中间是炉，底下是矿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="轰鸣断崖"]{--x:66.0%;--y:84.0%;--c:#A78BFA;--t:1.5}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="轰鸣断崖"] input:checked){--fx:0.66;--fy:0.84;--n:"轰鸣断崖";--r:"镇 · 主要";--lv:"1500 年起";--d:"东陆南部山脉的南坡，熔铁炉心往南走十来天，一道断崖，崖下一条河，一座石桥跨在崖口，崖里头七个村子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="轰鸣断崖崖下的河"]{--x:70.63%;--y:80.34%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="轰鸣断崖崖下的河"] input:checked){--fx:0.7063;--fy:0.8034;--n:"轰鸣断崖崖下的河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"轰鸣断崖崖下那一条河，断崖桥跨在崖口上，下游上来的人要过桥进山";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="东陆南部山脉"]{--x:68.64%;--y:81.43%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="东陆南部山脉"] input:checked){--fx:0.6864;--fy:0.8143;--n:"东陆南部山脉";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"东陆南部的山脉，熔铁炉心在一座死火山里，轰鸣断崖在南坡";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="龙眠天脊"]{--x:80.0%;--y:11.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="龙眠天脊"] input:checked){--fx:0.8;--fy:0.11;--n:"龙眠天脊";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北的尽头一道大山脊，山脊弯得像肋骨（本来就是龙骨），北边下去是冰海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="霜眠群峰"]{--x:78.0%;--y:17.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="霜眠群峰"] input:checked){--fx:0.78;--fy:0.17;--n:"霜眠群峰";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"龙眠天脊的外围，北麓有苍银的群龙守着旧龙道";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="插鳞石"]{--x:78.86%;--y:15.36%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="插鳞石"] input:checked){--fx:0.7886;--fy:0.1536;--n:"插鳞石";--r:"圣地 · 次要";--lv:"这一纪一直都在";--d:"龙眠天脊的山口，龙裔进山先在石上插一片自己的鳞，外人到山口为止";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="逆鳞谷"]{--x:79.45%;--y:14.29%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="逆鳞谷"] input:checked){--fx:0.7945;--fy:0.1429;--n:"逆鳞谷";--r:"圣地 · 次要";--lv:"这一纪一直都在";--d:"龙眠天脊下面的一道谷，进去的人出来掉一半鳞";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="霜河"]{--x:50.0%;--y:36.57%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="霜河"] input:checked){--fx:0.5;--fy:0.3657;--n:"霜河";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"东陆北边，北境的南界，过了河是南岸的诸国";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="霜渡"]{--x:49.45%;--y:36.57%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="霜渡"] input:checked){--fx:0.4945;--fy:0.3657;--n:"霜渡";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"霜河上最宽的一处浅滩";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="红枝厅"]{--x:49.77%;--y:34.57%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="红枝厅"] input:checked){--fx:0.4977;--fy:0.3457;--n:"红枝厅";--r:"城 · 次要";--lv:"1020 年起";--d:"霜河往北两天路，厅边上是铁匠库林家";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="跪牛坡"]{--x:49.77%;--y:33.57%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="跪牛坡"] input:checked){--fx:0.4977;--fy:0.3357;--n:"跪牛坡";--r:"圣地 · 次要";--lv:"这一纪一直都在";--d:"红枝厅再往北一天，一道朝着山的长坡，坡后头是霜象群过冬的山";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北境三座平顶的山"]{--x:50.91%;--y:33.0%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北境三座平顶的山"] input:checked){--fx:0.5091;--fy:0.33;--n:"北境三座平顶的山";--r:"自然 · 次要";--lv:"1100 年起";--d:"北境，河岸后头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="桦岭"]{--x:29.68%;--y:25.57%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="桦岭"] input:checked){--fx:0.2968;--fy:0.2557;--n:"桦岭";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"西陆北边，灰桥往北那条背银的路上，出灰桥四天，河谷北坡上的白桦岭";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="石臼"]{--x:30.0%;--y:25.07%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="石臼"] input:checked){--fx:0.3;--fy:0.2507;--n:"石臼";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"桦岭往北一天路的坡上，一块凹石的臼底";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="桦岭石臼之间的泉"]{--x:29.82%;--y:25.36%;--c:#9AA0C0;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="桦岭石臼之间的泉"] input:checked){--fx:0.2982;--fy:0.2536;--n:"桦岭石臼之间的泉";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"桦岭和石臼当中，两头各走半天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="熊口"]{--x:32.73%;--y:21.5%;--c:#C96A6A;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="熊口"] input:checked){--fx:0.3273;--fy:0.215;--n:"熊口";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"灰桥往北十二三天，一道东西横着的冰岭当中唯一的口子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="羊圈坡"]{--x:33.0%;--y:21.07%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="羊圈坡"] input:checked){--fx:0.33;--fy:0.2107;--n:"羊圈坡";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"熊口北口外一面长雪坡的坡底";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="坐着的人"]{--x:37.41%;--y:14.79%;--c:#85E6A8;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="坐着的人"] input:checked){--fx:0.3741;--fy:0.1479;--n:"坐着的人";--r:"圣地 · 次要";--lv:"这一纪一直都在";--d:"冷火塘聚落北边一道雪梁的北坡，离聚落的火五十步";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="绳渡"]{--x:37.36%;--y:31.29%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="绳渡"] input:checked){--fx:0.3736;--fy:0.3129;--n:"绳渡";--r:"城 · 次要";--lv:"300 年起";--d:"西陆北边，灰桥往东那一条从东边流过来的河拐急弯的地方，弯里冲出来的一块高地，三面是水";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="九窖"]{--x:41.14%;--y:40.0%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="九窖"] input:checked){--fx:0.4114;--fy:0.4;--n:"九窖";--r:"城 · 次要";--lv:"380 年起";--d:"西陆东半那一大片平原当中一座矮丘";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="断柱坪"]{--x:43.86%;--y:41.79%;--c:#5CD6D2;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="断柱坪"] input:checked){--fx:0.4386;--fy:0.4179;--n:"断柱坪";--r:"城 · 次要";--lv:"这一纪一直都在";--d:"西陆东边的平原，往东一个月上下是星坑盆地的坑沿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="数星坡"]{--x:81.59%;--y:42.71%;--c:#A78BFA;--t:3}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="数星坡"] input:checked){--fx:0.8159;--fy:0.4271;--n:"数星坡";--r:"村 · 次要";--lv:"520 年起";--d:"东陆原初之森的西南缘，林子跟风铃高原的草碰头的地方";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="e1"],[data-y*="e2"],[data-y*="e3"],[data-y*="e4"],[data-y*="e5"],[data-y*="e6"],[data-y*="e7"],[data-y*="e8"],[data-y*="e9"],[data-y*="d1"],[data-y*="d2"],[data-y*="d3"],[data-y*="d4"],[data-y*="d5"],[data-y*="d6"],[data-y*="d7"],[data-y*="d8"],[data-y*="d9"],[data-y*="c1"],[data-y*="c2"],[data-y*="c3"],[data-y*="c4"],[data-y*="c5"],[data-y*="c6"],[data-y*="c7"],[data-y*="c8"],[data-y*="c9"],[data-y*="b1"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7000"],[data-y="abcde"][data-ji="月银纪"])) :is(.m[data-l="北海的大气旋"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="c3"],[data-y*="c4"],[data-y*="c5"],[data-y*="c6"],[data-y*="c7"],[data-y*="c8"],[data-y*="c9"],[data-y*="b1"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="绳渡"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="c38"],[data-y*="c39"],[data-y*="c4"],[data-y*="c5"],[data-y*="c6"],[data-y*="c7"],[data-y*="c8"],[data-y*="c9"],[data-y*="b1"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="九窖"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="c52"],[data-y*="c53"],[data-y*="c54"],[data-y*="c55"],[data-y*="c56"],[data-y*="c57"],[data-y*="c58"],[data-y*="c59"],[data-y*="c6"],[data-y*="c7"],[data-y*="c8"],[data-y*="c9"],[data-y*="b1"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="数星坡"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b102"],[data-y*="b103"],[data-y*="b104"],[data-y*="b105"],[data-y*="b106"],[data-y*="b107"],[data-y*="b108"],[data-y*="b109"],[data-y*="b11"],[data-y*="b12"],[data-y*="b13"],[data-y*="b14"],[data-y*="b15"],[data-y*="b160"],[data-y*="b161"],[data-y*="b162"],[data-y*="b163"],[data-y*="b164"],[data-y*="b165"],[data-y*="b166"],[data-y*="b167"],[data-y*="b168"],[data-y*="b1690"])) :is(.m[data-l="穗塔城"],.m[data-l="眠山村"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b102"],[data-y*="b103"],[data-y*="b104"],[data-y*="b105"],[data-y*="b106"],[data-y*="b107"],[data-y*="b108"],[data-y*="b109"],[data-y*="b11"],[data-y*="b12"],[data-y*="b13"],[data-y*="b14"],[data-y*="b15"],[data-y*="b160"],[data-y*="b161"],[data-y*="b162"],[data-y*="b163"],[data-y*="b164"],[data-y*="b165"],[data-y*="b166"],[data-y*="b167"],[data-y*="b168"],[data-y*="b1690"],[data-y*="b1691"],[data-y*="b1692"],[data-y*="b1693"])) :is(.m[data-l="双虹城"],.m[data-l="鸣轮城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b102"],[data-y*="b103"],[data-y*="b104"],[data-y*="b105"],[data-y*="b106"],[data-y*="b107"],[data-y*="b108"],[data-y*="b109"],[data-y*="b11"],[data-y*="b12"],[data-y*="b13"],[data-y*="b14"],[data-y*="b15"],[data-y*="b16"],[data-y*="b17"],[data-y*="b18"],[data-y*="b19"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b800"],[data-y*="b801"],[data-y*="b802"],[data-y*="b803"],[data-y*="b8040"])) :is(.m[data-l="金冕城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b102"],[data-y*="b103"],[data-y*="b104"],[data-y*="b105"],[data-y*="b106"],[data-y*="b107"],[data-y*="b108"],[data-y*="b109"],[data-y*="b11"],[data-y*="b12"],[data-y*="b13"],[data-y*="b14"],[data-y*="b15"],[data-y*="b16"],[data-y*="b17"],[data-y*="b18"],[data-y*="b19"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="神渡城"],.m[data-l="野泉城"],.m[data-l="鹿门城"],.m[data-l="朝峰城"],.m[data-l="银泉"],.m[data-l="月银原边上的矿镇"],.m[data-l="镜湖"],.m[data-l="白丘王城"],.m[data-l="九扇门的木屋"],.m[data-l="灰岭"],.m[data-l="黑潭"],.m[data-l="高地北边那几座空了的矿城"],.m[data-l="林界的白石"],.m[data-l="红枝厅"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b11"],[data-y*="b12"],[data-y*="b13"],[data-y*="b14"],[data-y*="b15"],[data-y*="b16"],[data-y*="b17"],[data-y*="b18"],[data-y*="b19"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="北境三座平顶的山"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b1206"],[data-y*="b1207"],[data-y*="b1208"],[data-y*="b1209"],[data-y*="b121"],[data-y*="b122"],[data-y*="b123"],[data-y*="b124"],[data-y*="b125"],[data-y*="b126"],[data-y*="b127"],[data-y*="b128"],[data-y*="b129"],[data-y*="b13"],[data-y*="b14"],[data-y*="b15"],[data-y*="b16"],[data-y*="b17"],[data-y*="b18"],[data-y*="b19"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="扛岛"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b15"],[data-y*="b16"],[data-y*="b17"],[data-y*="b18"],[data-y*="b19"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="轰鸣断崖"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b1693"],[data-y*="b1694"],[data-y*="b1695"],[data-y*="b1696"],[data-y*="b1697"],[data-y*="b1698"],[data-y*="b1699"],[data-y*="b17"],[data-y*="b18"],[data-y*="b19"],[data-y*="b2"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="赤原"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b2393"],[data-y*="b2394"],[data-y*="b2395"],[data-y*="b2396"],[data-y*="b2397"],[data-y*="b2398"],[data-y*="b2399"],[data-y*="b24"],[data-y*="b25"],[data-y*="b26"],[data-y*="b27"],[data-y*="b28"],[data-y*="b29"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="落日沟"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b2474"],[data-y*="b2475"],[data-y*="b2476"],[data-y*="b2477"],[data-y*="b2478"],[data-y*="b2479"],[data-y*="b248"],[data-y*="b249"],[data-y*="b25"],[data-y*="b26"],[data-y*="b27"],[data-y*="b28"],[data-y*="b29"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="白林"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b25"],[data-y*="b26"],[data-y*="b27"],[data-y*="b28"],[data-y*="b29"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="雷带最高的峰"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b28"],[data-y*="b29"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="潮门港"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b295"],[data-y*="b296"],[data-y*="b297"],[data-y*="b298"],[data-y*="b299"],[data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="曜冠山塌了半边的那一处"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b3"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="坛心岛与七十二坛"],.m[data-l="灰篱镇"],.m[data-l="南方粮原"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b3001"],[data-y*="b3002"],[data-y*="b3003"],[data-y*="b3004"],[data-y*="b3005"],[data-y*="b3006"],[data-y*="b3007"],[data-y*="b3008"],[data-y*="b3009"],[data-y*="b301"],[data-y*="b302"],[data-y*="b303"],[data-y*="b304"],[data-y*="b305"],[data-y*="b306"],[data-y*="b307"],[data-y*="b308"],[data-y*="b309"],[data-y*="b31"],[data-y*="b32"],[data-y*="b33"],[data-y*="b34"],[data-y*="b35"],[data-y*="b36"],[data-y*="b37"],[data-y*="b38"],[data-y*="b39"],[data-y*="b40"],[data-y*="b41"],[data-y*="b42"],[data-y*="b4300"])) :is(.m[data-l="谷底城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b3001"],[data-y*="b3002"],[data-y*="b3003"],[data-y*="b3004"],[data-y*="b3005"],[data-y*="b3006"],[data-y*="b3007"],[data-y*="b3008"],[data-y*="b3009"],[data-y*="b301"],[data-y*="b302"],[data-y*="b303"],[data-y*="b304"],[data-y*="b305"],[data-y*="b306"],[data-y*="b307"],[data-y*="b308"],[data-y*="b309"],[data-y*="b31"],[data-y*="b32"],[data-y*="b33"],[data-y*="b34"],[data-y*="b35"],[data-y*="b36"],[data-y*="b37"],[data-y*="b38"],[data-y*="b39"],[data-y*="b4"],[data-y*="b50"],[data-y*="b51"],[data-y*="b52"],[data-y*="b53"],[data-y*="b54"],[data-y*="b55"],[data-y*="b56"],[data-y*="b57"],[data-y*="b58"],[data-y*="b590"],[data-y*="b591"],[data-y*="b592"],[data-y*="b593"],[data-y*="b594"],[data-y*="b595"],[data-y*="b596"],[data-y*="b597"],[data-y*="b598"],[data-y*="b5990"])) :is(.m[data-l="黑石王都"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b3001"],[data-y*="b3002"],[data-y*="b3003"],[data-y*="b3004"],[data-y*="b3005"],[data-y*="b3006"],[data-y*="b3007"],[data-y*="b3008"],[data-y*="b3009"],[data-y*="b301"],[data-y*="b302"],[data-y*="b303"],[data-y*="b304"],[data-y*="b305"],[data-y*="b306"],[data-y*="b307"],[data-y*="b308"],[data-y*="b309"],[data-y*="b31"],[data-y*="b32"],[data-y*="b33"],[data-y*="b34"],[data-y*="b35"],[data-y*="b36"],[data-y*="b37"],[data-y*="b38"],[data-y*="b39"],[data-y*="b4"],[data-y*="b50"],[data-y*="b51"],[data-y*="b52"],[data-y*="b53"],[data-y*="b54"],[data-y*="b55"],[data-y*="b56"],[data-y*="b57"],[data-y*="b58"],[data-y*="b590"],[data-y*="b591"],[data-y*="b592"],[data-y*="b593"],[data-y*="b594"],[data-y*="b595"],[data-y*="b596"],[data-y*="b597"],[data-y*="b598"],[data-y*="b5990"],[data-y*="b5991"],[data-y*="b5992"],[data-y*="b5993"],[data-y*="b5994"],[data-y*="b5995"],[data-y*="b5996"],[data-y*="b5997"],[data-y*="b5998"])) :is(.m[data-l="铁井城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b3001"],[data-y*="b3002"],[data-y*="b3003"],[data-y*="b3004"],[data-y*="b3005"],[data-y*="b3006"],[data-y*="b3007"],[data-y*="b3008"],[data-y*="b3009"],[data-y*="b301"],[data-y*="b302"],[data-y*="b303"],[data-y*="b304"],[data-y*="b305"],[data-y*="b306"],[data-y*="b307"],[data-y*="b308"],[data-y*="b309"],[data-y*="b31"],[data-y*="b32"],[data-y*="b33"],[data-y*="b34"],[data-y*="b35"],[data-y*="b36"],[data-y*="b37"],[data-y*="b38"],[data-y*="b39"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="栗林城"],.m[data-l="麦桥城"],.m[data-l="贾曼尼"],.m[data-l="裂石城"],.m[data-l="北矿"],.m[data-l="青麦原"],.m[data-l="穹都"],.m[data-l="铜谷"],.m[data-l="星湖城"],.m[data-l="白鹿书塔"],.m[data-l="千湖"],.m[data-l="塘心岛"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b304"],[data-y*="b305"],[data-y*="b306"],[data-y*="b307"],[data-y*="b308"],[data-y*="b309"],[data-y*="b31"],[data-y*="b32"],[data-y*="b33"],[data-y*="b34"],[data-y*="b35"],[data-y*="b36"],[data-y*="b37"],[data-y*="b38"],[data-y*="b39"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="王道"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b34"],[data-y*="b35"],[data-y*="b360"],[data-y*="b361"],[data-y*="b362"],[data-y*="b363"],[data-y*="b364"],[data-y*="b365"],[data-y*="b366"],[data-y*="b3670"],[data-y*="b3671"],[data-y*="b3672"],[data-y*="b3673"],[data-y*="b3674"],[data-y*="b3675"],[data-y*="b3676"],[data-y*="b3677"])) :is(.m[data-l="松门城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b34"],[data-y*="b35"],[data-y*="b36"],[data-y*="b37"],[data-y*="b38"],[data-y*="b39"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="林边诸城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b3677"],[data-y*="b3678"],[data-y*="b3679"],[data-y*="b368"],[data-y*="b369"],[data-y*="b37"],[data-y*="b38"],[data-y*="b39"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="焦地"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b38"],[data-y*="b39"],[data-y*="b4"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="金沙河谷"],.m[data-l="金沙王城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b41"],[data-y*="b42"],[data-y*="b43"],[data-y*="b44"],[data-y*="b45"],[data-y*="b46"],[data-y*="b47"],[data-y*="b48"],[data-y*="b49"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="王道第八座祭火院"],.m[data-l="王道第十四座祭火院"],.m[data-l="栗林麦桥两城之间的祭火院"],.m[data-l="三橡院"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b463"],[data-y*="b464"],[data-y*="b465"],[data-y*="b466"],[data-y*="b467"],[data-y*="b468"],[data-y*="b469"],[data-y*="b47"],[data-y*="b48"],[data-y*="b49"],[data-y*="b5"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="铃尾商路"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b56"],[data-y*="b57"],[data-y*="b58"],[data-y*="b59"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="星冠圣城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b59"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="环山深矿"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b5961"],[data-y*="b5962"],[data-y*="b5963"],[data-y*="b5964"],[data-y*="b5965"],[data-y*="b5966"],[data-y*="b5967"],[data-y*="b5968"],[data-y*="b5969"],[data-y*="b597"],[data-y*="b598"],[data-y*="b599"],[data-y*="b6"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="候门谷"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b6007"],[data-y*="b6008"],[data-y*="b6009"],[data-y*="b601"],[data-y*="b602"],[data-y*="b603"],[data-y*="b604"],[data-y*="b605"],[data-y*="b606"],[data-y*="b607"],[data-y*="b608"],[data-y*="b609"],[data-y*="b61"],[data-y*="b62"],[data-y*="b63"],[data-y*="b64"],[data-y*="b65"],[data-y*="b66"],[data-y*="b67"],[data-y*="b68"],[data-y*="b69"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="坑沿镇"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b66"],[data-y*="b67"],[data-y*="b68"],[data-y*="b69"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="北口外坡上的猎户村"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b6645"],[data-y*="b6646"],[data-y*="b6647"],[data-y*="b6648"],[data-y*="b6649"],[data-y*="b665"],[data-y*="b666"],[data-y*="b667"],[data-y*="b668"],[data-y*="b669"],[data-y*="b67"],[data-y*="b68"],[data-y*="b69"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="背风村"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b679"],[data-y*="b68"],[data-y*="b69"],[data-y*="b7"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="头一条空路"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b706"],[data-y*="b707"],[data-y*="b708"],[data-y*="b709"],[data-y*="b71"],[data-y*="b72"],[data-y*="b73"],[data-y*="b74"],[data-y*="b75"],[data-y*="b76"],[data-y*="b77"],[data-y*="b78"],[data-y*="b79"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="废台"],.m[data-l="穹都往北的空路"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b715"],[data-y*="b716"],[data-y*="b717"],[data-y*="b718"],[data-y*="b719"],[data-y*="b72"],[data-y*="b73"],[data-y*="b74"],[data-y*="b75"],[data-y*="b76"],[data-y*="b77"],[data-y*="b78"],[data-y*="b79"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="北辰塔"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b789"],[data-y*="b79"],[data-y*="b8"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="客星城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b806"],[data-y*="b807"],[data-y*="b808"],[data-y*="b809"],[data-y*="b81"],[data-y*="b82"],[data-y*="b83"],[data-y*="b84"],[data-y*="b85"],[data-y*="b86"],[data-y*="b87"],[data-y*="b88"],[data-y*="b89"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="白冠城"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b8081"],[data-y*="b8082"],[data-y*="b8083"],[data-y*="b8084"],[data-y*="b8085"],[data-y*="b8086"],[data-y*="b8087"],[data-y*="b8088"],[data-y*="b8089"],[data-y*="b809"],[data-y*="b81"],[data-y*="b82"],[data-y*="b83"],[data-y*="b84"],[data-y*="b85"],[data-y*="b86"],[data-y*="b87"],[data-y*="b88"],[data-y*="b89"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="琉璃庭"],.m[data-l="长眠陵城"],.m[data-l="裂影之地"],.m[data-l="沉珠城"],.m[data-l="蓝焰铸城"],.m[data-l="金沙边郡"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b8142"],[data-y*="b8143"],[data-y*="b8144"],[data-y*="b8145"],[data-y*="b8146"],[data-y*="b8147"],[data-y*="b8148"],[data-y*="b8149"],[data-y*="b815"],[data-y*="b816"],[data-y*="b817"],[data-y*="b818"],[data-y*="b819"],[data-y*="b82"],[data-y*="b83"],[data-y*="b84"],[data-y*="b85"],[data-y*="b86"],[data-y*="b87"],[data-y*="b88"],[data-y*="b89"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="潮宫"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b8185"],[data-y*="b8186"],[data-y*="b8187"],[data-y*="b8188"],[data-y*="b8189"],[data-y*="b819"],[data-y*="b82"],[data-y*="b83"],[data-y*="b84"],[data-y*="b85"],[data-y*="b86"],[data-y*="b87"],[data-y*="b88"],[data-y*="b89"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="引雷台"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b8262"],[data-y*="b8263"],[data-y*="b8264"],[data-y*="b8265"],[data-y*="b8266"],[data-y*="b8267"],[data-y*="b8268"],[data-y*="b8269"],[data-y*="b827"],[data-y*="b828"],[data-y*="b829"],[data-y*="b83"],[data-y*="b84"],[data-y*="b85"],[data-y*="b86"],[data-y*="b87"],[data-y*="b88"],[data-y*="b89"],[data-y*="b9"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="风塔"],.m[data-l="风塔托起的空路"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b9095"],[data-y*="b9096"],[data-y*="b9097"],[data-y*="b9098"],[data-y*="b9099"],[data-y*="b91"],[data-y*="b92"],[data-y*="b93"],[data-y*="b94"],[data-y*="b95"],[data-y*="b96"],[data-y*="b97"],[data-y*="b98"],[data-y*="b99"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="西迁的路"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:not(:is([data-y*="b91"],[data-y*="b92"],[data-y*="b93"],[data-y*="b94"],[data-y*="b95"],[data-y*="b96"],[data-y*="b97"],[data-y*="b98"],[data-y*="b99"],[data-y*="a1000"],[data-y*="a1001"],[data-y*="a1002"],[data-y*="a1003"],[data-y*="a1004"],[data-y*="a1005"],[data-y*="a1006"],[data-y*="a1007"],[data-y*="a10080"],[data-y*="a10081"])) :is(.m[data-l="灰角谷"],.m[data-l="雾鳞谷"],.m[data-l="折翼谷"]){display:none}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="东陆"]{--hx:0.714;--hy:0.4933;--z0:1.4;--hd:block;--hl:" · 大致在东陆一带"}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="西陆"]{--hx:0.2522;--hy:0.4376;--z0:1.4;--hd:block;--hl:" · 大致在西陆一带"}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北境"]{--hx:0.5045;--hy:0.3478;--z0:1.4;--hd:block;--hl:" · 大致在北境一带"}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="雪原"]{--hx:0.4131;--hy:0.1282;--z0:1.4;--hd:block;--hl:" · 大致在雪原一带"}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="荫外的村子"]{--hx:0.2872;--hy:0.4829;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="南原的帐篷王庭"]{--hx:0.4636;--hy:0.7143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="梯林城"]{--hx:0.4613;--hy:0.7204;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="冷火塘"]{--hx:0.3786;--hy:0.1479;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="七十二坛"]:where(:not([data-loc*="往坛心岛与七十二坛"],[data-loc*="→坛心岛与七十二坛"],[data-loc*="去坛心岛与七十二坛"],[data-loc*="至坛心岛与七十二坛"])){--hx:0.5045;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="坛心岛"]:where(:not([data-loc*="往坛心岛与七十二坛"],[data-loc*="→坛心岛与七十二坛"],[data-loc*="去坛心岛与七十二坛"],[data-loc*="至坛心岛与七十二坛"])){--hx:0.5023;--hy:0.4861;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="祭火院"]{--hx:0.6944;--hy:0.4796;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="沉旌庭"]{--hx:0.5045;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="曜冠山下五国"]{--hx:0.634;--hy:0.2964;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="九矛"]{--hx:0.2522;--hy:0.2643;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="神渡"]:where(:not([data-loc*="往神渡城"],[data-loc*="→神渡城"],[data-loc*="去神渡城"],[data-loc*="至神渡城"])){--hx:0.5045;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="千穗原的三座空城"]{--hx:0.3568;--hy:0.6321;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="昼坠井"]{--hx:0.2845;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="裂影之地的谷"]{--hx:0.184;--hy:0.52;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="黑石十二家"]{--hx:0.3318;--hy:0.2857;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白礁国"]{--hx:0.05;--hy:0.5;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="网岛"]{--hx:0.0477;--hy:0.5061;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="垂雷窟"]{--hx:0.2954;--hy:0.8143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="三座平顶的山"]{--hx:0.499;--hy:0.3657;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风铃天池上的风塔"]{--hx:0.7945;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星坑盆地"]:where(:not([data-loc*="往星坑盆地"],[data-loc*="→星坑盆地"],[data-loc*="去星坑盆地"],[data-loc*="至星坑盆地"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="凛河"]:where(:not([data-loc*="往凛河"],[data-loc*="→凛河"],[data-loc*="去凛河"],[data-loc*="至凛河"])){--hx:0.5;--hy:0.4357;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="烬河"]:where(:not([data-loc*="往烬河"],[data-loc*="→烬河"],[data-loc*="去烬河"],[data-loc*="至烬河"])){--hx:0.38;--hy:0.57;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="吟河"]:where(:not([data-loc*="往吟河"],[data-loc*="→吟河"],[data-loc*="去吟河"],[data-loc*="至吟河"])){--hx:0.5227;--hy:0.4679;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="凛烬吟三河合流"]:where(:not([data-loc*="往凛烬吟三河合流"],[data-loc*="→凛烬吟三河合流"],[data-loc*="去凛烬吟三河合流"],[data-loc*="至凛烬吟三河合流"])){--hx:0.5555;--hy:0.724;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="往南流的那一条"]:where(:not([data-loc*="往往南流的那一条"],[data-loc*="→往南流的那一条"],[data-loc*="去往南流的那一条"],[data-loc*="至往南流的那一条"])){--hx:0.5555;--hy:0.724;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白石平原"]:where(:not([data-loc*="往白石平原"],[data-loc*="→白石平原"],[data-loc*="去白石平原"],[data-loc*="至白石平原"])){--hx:0.6136;--hy:0.5286;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="王道"]:where(:not([data-loc*="往王道"],[data-loc*="→王道"],[data-loc*="去王道"],[data-loc*="至王道"])){--hx:0.6045;--hy:0.5286;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="牧野"]:where(:not([data-loc*="往牧野"],[data-loc*="→牧野"],[data-loc*="去牧野"],[data-loc*="至牧野"])){--hx:0.6273;--hy:0.6071;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="南方粮原"]:where(:not([data-loc*="往南方粮原"],[data-loc*="→南方粮原"],[data-loc*="去南方粮原"],[data-loc*="至南方粮原"])){--hx:0.6364;--hy:0.6607;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星冠丘陵"]:where(:not([data-loc*="往星冠丘陵"],[data-loc*="→星冠丘陵"],[data-loc*="去星冠丘陵"],[data-loc*="至星冠丘陵"])){--hx:0.6899;--hy:0.4796;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="圣印湖"]:where(:not([data-loc*="往圣印湖"],[data-loc*="→圣印湖"],[data-loc*="去圣印湖"],[data-loc*="至圣印湖"])){--hx:0.7;--hy:0.42;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="曜冠山脉"]:where(:not([data-loc*="往曜冠山脉"],[data-loc*="→曜冠山脉"],[data-loc*="去曜冠山脉"],[data-loc*="至曜冠山脉"])){--hx:0.6;--hy:0.2539;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白林"]:where(:not([data-loc*="往白林"],[data-loc*="→白林"],[data-loc*="去白林"],[data-loc*="至白林"])){--hx:0.6295;--hy:0.2821;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="熄原出山处"]:where(:not([data-loc*="往熄原出山处"],[data-loc*="→熄原出山处"],[data-loc*="去熄原出山处"],[data-loc*="至熄原出山处"])){--hx:0.6841;--hy:0.2943;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="曜冠山塌了半边的那一处"]:where(:not([data-loc*="往曜冠山塌了半边的那一处"],[data-loc*="→曜冠山塌了半边的那一处"],[data-loc*="去曜冠山塌了半边的那一处"],[data-loc*="至曜冠山塌了半边的那一处"])){--hx:0.6841;--hy:0.2943;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="浮岩峡谷"]:where(:not([data-loc*="往浮岩峡谷"],[data-loc*="→浮岩峡谷"],[data-loc*="去浮岩峡谷"],[data-loc*="至浮岩峡谷"])){--hx:0.6114;--hy:0.3464;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="化圣雪原"]:where(:not([data-loc*="往化圣雪原"],[data-loc*="→化圣雪原"],[data-loc*="去化圣雪原"],[data-loc*="至化圣雪原"])){--hx:0.45;--hy:0.1941;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="霜线"]:where(:not([data-loc*="往霜线"],[data-loc*="→霜线"],[data-loc*="去霜线"],[data-loc*="至霜线"])){--hx:0.3182;--hy:0.1536;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="寒天之钉"]:where(:not([data-loc*="往寒天之钉"],[data-loc*="→寒天之钉"],[data-loc*="去寒天之钉"],[data-loc*="至寒天之钉"])){--hx:0.56;--hy:0.08;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="月银原"]:where(:not([data-loc*="往月银原"],[data-loc*="→月银原"],[data-loc*="去月银原"],[data-loc*="至月银原"])){--hx:0.4114;--hy:0.12;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北上背月银的路"]:where(:not([data-loc*="往北上背月银的路"],[data-loc*="→北上背月银的路"],[data-loc*="去北上背月银的路"],[data-loc*="至北上背月银的路"])){--hx:0.3341;--hy:0.1871;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北境沿海与长船诸部"]:where(:not([data-loc*="往北境沿海与长船诸部"],[data-loc*="→北境沿海与长船诸部"],[data-loc*="去北境沿海与长船诸部"],[data-loc*="至北境沿海与长船诸部"])){--hx:0.2;--hy:0.1321;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北海的大气旋"]:where(:not([data-loc*="往北海的大气旋"],[data-loc*="→北海的大气旋"],[data-loc*="去北海的大气旋"],[data-loc*="至北海的大气旋"])){--hx:0.1818;--hy:0.0643;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="西陆北边的林海"]:where(:not([data-loc*="往西陆北边的林海"],[data-loc*="→西陆北边的林海"],[data-loc*="去西陆北边的林海"],[data-loc*="至西陆北边的林海"])){--hx:0.2636;--hy:0.2271;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="黑丘"]:where(:not([data-loc*="往黑丘"],[data-loc*="→黑丘"],[data-loc*="去黑丘"],[data-loc*="至黑丘"])){--hx:0.2705;--hy:0.1843;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="黑石高地"]:where(:not([data-loc*="往黑石高地"],[data-loc*="→黑石高地"],[data-loc*="去黑石高地"],[data-loc*="至黑石高地"])){--hx:0.2773;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="青麦原"]:where(:not([data-loc*="往青麦原"],[data-loc*="→青麦原"],[data-loc*="去青麦原"],[data-loc*="至青麦原"])){--hx:0.3705;--hy:0.6143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="赤原"]:where(:not([data-loc*="往赤原"],[data-loc*="→赤原"],[data-loc*="去赤原"],[data-loc*="至赤原"])){--hx:0.3727;--hy:0.6036;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="千穗原东边的断崖"]:where(:not([data-loc*="往千穗原东边的断崖"],[data-loc*="→千穗原东边的断崖"],[data-loc*="去千穗原东边的断崖"],[data-loc*="至千穗原东边的断崖"])){--hx:0.3986;--hy:0.5786;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="穗河"]:where(:not([data-loc*="往穗河"],[data-loc*="→穗河"],[data-loc*="去穗河"],[data-loc*="至穗河"])){--hx:0.3727;--hy:0.6071;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="环山"]:where(:not([data-loc*="往环山"],[data-loc*="→环山"],[data-loc*="去环山"],[data-loc*="至环山"])){--hx:0.3;--hy:0.58;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="环山北口"]:where(:not([data-loc*="往环山北口"],[data-loc*="→环山北口"],[data-loc*="去环山北口"],[data-loc*="至环山北口"])){--hx:0.2791;--hy:0.4929;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="穹都往北的空路"]:where(:not([data-loc*="往穹都往北的空路"],[data-loc*="→穹都往北的空路"],[data-loc*="去穹都往北的空路"],[data-loc*="至穹都往北的空路"])){--hx:0.3309;--hy:0.305;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="头一条空路"]:where(:not([data-loc*="往头一条空路"],[data-loc*="→头一条空路"],[data-loc*="去头一条空路"],[data-loc*="至头一条空路"])){--hx:0.185;--hy:0.565;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="西迁的路"]:where(:not([data-loc*="往西迁的路"],[data-loc*="→西迁的路"],[data-loc*="去西迁的路"],[data-loc*="至西迁的路"])){--hx:0.3605;--hy:0.5271;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="薇丝拉之路"]:where(:not([data-loc*="往薇丝拉之路"],[data-loc*="→薇丝拉之路"],[data-loc*="去薇丝拉之路"],[data-loc*="至薇丝拉之路"])){--hx:0.3605;--hy:0.5271;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="裂影之地"]:where(:not([data-loc*="往裂影之地"],[data-loc*="→裂影之地"],[data-loc*="去裂影之地"],[data-loc*="至裂影之地"])){--hx:0.1795;--hy:0.52;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="盐原"]:where(:not([data-loc*="往盐原"],[data-loc*="→盐原"],[data-loc*="去盐原"],[data-loc*="至盐原"])){--hx:0.1705;--hy:0.6964;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="火山带西头的旱原"]:where(:not([data-loc*="往火山带西头的旱原"],[data-loc*="→火山带西头的旱原"],[data-loc*="去火山带西头的旱原"],[data-loc*="至火山带西头的旱原"])){--hx:0.2091;--hy:0.6893;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="碧湾"]:where(:not([data-loc*="往碧湾"],[data-loc*="→碧湾"],[data-loc*="去碧湾"],[data-loc*="至碧湾"])){--hx:0.15;--hy:0.8075;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="西海"]:where(:not([data-loc*="往西海"],[data-loc*="→西海"],[data-loc*="去西海"],[data-loc*="至西海"])){--hx:0.0455;--hy:0.5;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="扛岛"]:where(:not([data-loc*="往扛岛"],[data-loc*="→扛岛"],[data-loc*="去扛岛"],[data-loc*="至扛岛"])){--hx:0.05;--hy:0.3857;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="南部火山带"]:where(:not([data-loc*="往南部火山带"],[data-loc*="→南部火山带"],[data-loc*="去南部火山带"],[data-loc*="至南部火山带"])){--hx:0.2636;--hy:0.6679;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="铜谷"]:where(:not([data-loc*="往铜谷"],[data-loc*="→铜谷"],[data-loc*="去铜谷"],[data-loc*="至铜谷"])){--hx:0.2659;--hy:0.7464;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="雷暴荒地"]:where(:not([data-loc*="往雷暴荒地"],[data-loc*="→雷暴荒地"],[data-loc*="去雷暴荒地"],[data-loc*="至雷暴荒地"])){--hx:0.2909;--hy:0.8143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="眠山"]:where(:not([data-loc*="往眠山"],[data-loc*="→眠山"],[data-loc*="去眠山"],[data-loc*="至眠山"])){--hx:0.3159;--hy:0.6571;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="南原"]:where(:not([data-loc*="往南原"],[data-loc*="→南原"],[data-loc*="去南原"],[data-loc*="至南原"])){--hx:0.4591;--hy:0.7143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="金沙河谷"]:where(:not([data-loc*="往金沙河谷"],[data-loc*="→金沙河谷"],[data-loc*="去金沙河谷"],[data-loc*="至金沙河谷"])){--hx:0.5864;--hy:0.7071;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风啸"]:where(:not([data-loc*="往风啸"],[data-loc*="→风啸"],[data-loc*="去风啸"],[data-loc*="至风啸"])){--hx:0.755;--hy:0.4193;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风鸣"]:where(:not([data-loc*="往风鸣"],[data-loc*="→风鸣"],[data-loc*="去风鸣"],[data-loc*="至风鸣"])){--hx:0.755;--hy:0.4193;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风铃高原"]:where(:not([data-loc*="往风铃高原"],[data-loc*="→风铃高原"],[data-loc*="去风铃高原"],[data-loc*="至风铃高原"])){--hx:0.755;--hy:0.4193;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风墙"]:where(:not([data-loc*="往风墙"],[data-loc*="→风墙"],[data-loc*="去风墙"],[data-loc*="至风墙"])){--hx:0.725;--hy:0.4179;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风铃天池"]:where(:not([data-loc*="往风铃天池"],[data-loc*="→风铃天池"],[data-loc*="去风铃天池"],[data-loc*="至风铃天池"])){--hx:0.79;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风塔托起的空路"]:where(:not([data-loc*="往风塔托起的空路"],[data-loc*="→风塔托起的空路"],[data-loc*="去风塔托起的空路"],[data-loc*="至风塔托起的空路"])){--hx:0.8386;--hy:0.3336;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="原初之森"]:where(:not([data-loc*="往原初之森"],[data-loc*="→原初之森"],[data-loc*="去原初之森"],[data-loc*="至原初之森"])){--hx:0.88;--hy:0.25;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="焦地"]:where(:not([data-loc*="往焦地"],[data-loc*="→焦地"],[data-loc*="去焦地"],[data-loc*="至焦地"])){--hx:0.7227;--hy:0.395;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="落日沟"]:where(:not([data-loc*="往落日沟"],[data-loc*="→落日沟"],[data-loc*="去落日沟"],[data-loc*="至落日沟"])){--hx:0.7886;--hy:0.3143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星湖"]:where(:not([data-loc*="往星湖"],[data-loc*="→星湖"],[data-loc*="去星湖"],[data-loc*="至星湖"])){--hx:0.87;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星湖四周的盆地"]:where(:not([data-loc*="往星湖四周的盆地"],[data-loc*="→星湖四周的盆地"],[data-loc*="去星湖四周的盆地"],[data-loc*="至星湖四周的盆地"])){--hx:0.85;--hy:0.34;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星湖往东南出海的河"]:where(:not([data-loc*="往星湖往东南出海的河"],[data-loc*="→星湖往东南出海的河"],[data-loc*="去星湖往东南出海的河"],[data-loc*="至星湖往东南出海的河"])){--hx:0.8708;--hy:0.5204;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星湖的河流进的那一片海"]:where(:not([data-loc*="往星湖的河流进的那一片海"],[data-loc*="→星湖的河流进的那一片海"],[data-loc*="去星湖的河流进的那一片海"],[data-loc*="至星湖的河流进的那一片海"])){--hx:0.87;--hy:0.5747;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="千湖"]:where(:not([data-loc*="往千湖"],[data-loc*="→千湖"],[data-loc*="去千湖"],[data-loc*="至千湖"])){--hx:0.81;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="鹭湖"]:where(:not([data-loc*="往鹭湖"],[data-loc*="→鹭湖"],[data-loc*="去鹭湖"],[data-loc*="至鹭湖"])){--hx:0.8114;--hy:0.5607;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="蜜酒丘陵"]:where(:not([data-loc*="往蜜酒丘陵"],[data-loc*="→蜜酒丘陵"],[data-loc*="去蜜酒丘陵"],[data-loc*="至蜜酒丘陵"])){--hx:0.8545;--hy:0.732;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="铃尾商路"]:where(:not([data-loc*="往铃尾商路"],[data-loc*="→铃尾商路"],[data-loc*="去铃尾商路"],[data-loc*="至铃尾商路"])){--hx:0.8545;--hy:0.7314;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="轰鸣断崖崖下的河"]:where(:not([data-loc*="往轰鸣断崖崖下的河"],[data-loc*="→轰鸣断崖崖下的河"],[data-loc*="去轰鸣断崖崖下的河"],[data-loc*="至轰鸣断崖崖下的河"])){--hx:0.7063;--hy:0.8034;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="东陆南部山脉"]:where(:not([data-loc*="往东陆南部山脉"],[data-loc*="→东陆南部山脉"],[data-loc*="去东陆南部山脉"],[data-loc*="至东陆南部山脉"])){--hx:0.6864;--hy:0.8143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="龙眠天脊"]:where(:not([data-loc*="往龙眠天脊"],[data-loc*="→龙眠天脊"],[data-loc*="去龙眠天脊"],[data-loc*="至龙眠天脊"])){--hx:0.8;--hy:0.11;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="霜眠群峰"]:where(:not([data-loc*="往霜眠群峰"],[data-loc*="→霜眠群峰"],[data-loc*="去霜眠群峰"],[data-loc*="至霜眠群峰"])){--hx:0.78;--hy:0.17;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="霜河"]:where(:not([data-loc*="往霜河"],[data-loc*="→霜河"],[data-loc*="去霜河"],[data-loc*="至霜河"])){--hx:0.5;--hy:0.3657;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="霜渡"]:where(:not([data-loc*="往霜渡"],[data-loc*="→霜渡"],[data-loc*="去霜渡"],[data-loc*="至霜渡"])){--hx:0.4945;--hy:0.3657;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北境三座平顶的山"]:where(:not([data-loc*="往北境三座平顶的山"],[data-loc*="→北境三座平顶的山"],[data-loc*="去北境三座平顶的山"],[data-loc*="至北境三座平顶的山"])){--hx:0.5091;--hy:0.33;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="桦岭石臼之间的泉"]:where(:not([data-loc*="往桦岭石臼之间的泉"],[data-loc*="→桦岭石臼之间的泉"],[data-loc*="去桦岭石臼之间的泉"],[data-loc*="至桦岭石臼之间的泉"])){--hx:0.2982;--hy:0.2536;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="坛心岛与七十二坛"]:where(:not([data-loc*="往坛心岛与七十二坛"],[data-loc*="→坛心岛与七十二坛"],[data-loc*="去坛心岛与七十二坛"],[data-loc*="至坛心岛与七十二坛"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="客星城"]:where(:not([data-loc*="往客星城"],[data-loc*="→客星城"],[data-loc*="去客星城"],[data-loc*="至客星城"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="吟河上游的深潭"]:where(:not([data-loc*="往吟河上游的深潭"],[data-loc*="→吟河上游的深潭"],[data-loc*="去吟河上游的深潭"],[data-loc*="至吟河上游的深潭"])){--hx:0.6036;--hy:0.38;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白石台地"]:where(:not([data-loc*="往白石台地"],[data-loc*="→白石台地"],[data-loc*="去白石台地"],[data-loc*="至白石台地"])){--hx:0.5273;--hy:0.5086;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="王道第八座祭火院"]:where(:not([data-loc*="往王道第八座祭火院"],[data-loc*="→王道第八座祭火院"],[data-loc*="去王道第八座祭火院"],[data-loc*="至王道第八座祭火院"])){--hx:0.5523;--hy:0.5286;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="王道第十四座祭火院"]:where(:not([data-loc*="往王道第十四座祭火院"],[data-loc*="→王道第十四座祭火院"],[data-loc*="去王道第十四座祭火院"],[data-loc*="至王道第十四座祭火院"])){--hx:0.5909;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="栗林城"]:where(:not([data-loc*="往栗林城"],[data-loc*="→栗林城"],[data-loc*="去栗林城"],[data-loc*="至栗林城"])){--hx:0.5909;--hy:0.5714;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="麦桥城"]:where(:not([data-loc*="往麦桥城"],[data-loc*="→麦桥城"],[data-loc*="去麦桥城"],[data-loc*="至麦桥城"])){--hx:0.5973;--hy:0.5714;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="栗林麦桥两城之间的祭火院"]:where(:not([data-loc*="往栗林麦桥两城之间的祭火院"],[data-loc*="→栗林麦桥两城之间的祭火院"],[data-loc*="去栗林麦桥两城之间的祭火院"],[data-loc*="至栗林麦桥两城之间的祭火院"])){--hx:0.5941;--hy:0.5714;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="灰篱镇"]:where(:not([data-loc*="往灰篱镇"],[data-loc*="→灰篱镇"],[data-loc*="去灰篱镇"],[data-loc*="至灰篱镇"])){--hx:0.6659;--hy:0.5286;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="野泉城"]:where(:not([data-loc*="往野泉城"],[data-loc*="→野泉城"],[data-loc*="去野泉城"],[data-loc*="至野泉城"])){--hx:0.6295;--hy:0.6086;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="三橡院"]:where(:not([data-loc*="往三橡院"],[data-loc*="→三橡院"],[data-loc*="去三橡院"],[data-loc*="至三橡院"])){--hx:0.63;--hy:0.43;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="贾曼尼"]:where(:not([data-loc*="往贾曼尼"],[data-loc*="→贾曼尼"],[data-loc*="去贾曼尼"],[data-loc*="至贾曼尼"])){--hx:0.5386;--hy:0.3036;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="曜冠山的悬桥"]:where(:not([data-loc*="往曜冠山的悬桥"],[data-loc*="→曜冠山的悬桥"],[data-loc*="去曜冠山的悬桥"],[data-loc*="至曜冠山的悬桥"])){--hx:0.5523;--hy:0.2893;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="巢谷"]:where(:not([data-loc*="往巢谷"],[data-loc*="→巢谷"],[data-loc*="去巢谷"],[data-loc*="至巢谷"])){--hx:0.5568;--hy:0.28;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="鹿门城"]:where(:not([data-loc*="往鹿门城"],[data-loc*="→鹿门城"],[data-loc*="去鹿门城"],[data-loc*="至鹿门城"])){--hx:0.5864;--hy:0.3214;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="朝峰城"]:where(:not([data-loc*="往朝峰城"],[data-loc*="→朝峰城"],[data-loc*="去朝峰城"],[data-loc*="至朝峰城"])){--hx:0.6295;--hy:0.2964;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="千鼓的空角"]:where(:not([data-loc*="往千鼓的空角"],[data-loc*="→千鼓的空角"],[data-loc*="去千鼓的空角"],[data-loc*="至千鼓的空角"])){--hx:0.6295;--hy:0.2657;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="雷带最高的峰"]:where(:not([data-loc*="往雷带最高的峰"],[data-loc*="→雷带最高的峰"],[data-loc*="去雷带最高的峰"],[data-loc*="至雷带最高的峰"])){--hx:0.6295;--hy:0.2657;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="石城"]:where(:not([data-loc*="往石城"],[data-loc*="→石城"],[data-loc*="去石城"],[data-loc*="至石城"])){--hx:0.6614;--hy:0.3071;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="栖鸽城"]:where(:not([data-loc*="往栖鸽城"],[data-loc*="→栖鸽城"],[data-loc*="去栖鸽城"],[data-loc*="至栖鸽城"])){--hx:0.6614;--hy:0.3071;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="银泉"]:where(:not([data-loc*="往银泉"],[data-loc*="→银泉"],[data-loc*="去银泉"],[data-loc*="至银泉"])){--hx:0.6114;--hy:0.3414;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="终北的断谷"]:where(:not([data-loc*="往终北的断谷"],[data-loc*="→终北的断谷"],[data-loc*="去终北的断谷"],[data-loc*="至终北的断谷"])){--hx:0.45;--hy:0.1;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="赤金纪的黄金城"]:where(:not([data-loc*="往赤金纪的黄金城"],[data-loc*="→赤金纪的黄金城"],[data-loc*="去赤金纪的黄金城"],[data-loc*="至赤金纪的黄金城"])){--hx:0.5;--hy:0.06;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="冰晶林"]:where(:not([data-loc*="往冰晶林"],[data-loc*="→冰晶林"],[data-loc*="去冰晶林"],[data-loc*="至冰晶林"])){--hx:0.4727;--hy:0.1393;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="橙冰君王座"]:where(:not([data-loc*="往橙冰君王座"],[data-loc*="→橙冰君王座"],[data-loc*="去橙冰君王座"],[data-loc*="至橙冰君王座"])){--hx:0.4727;--hy:0.1393;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="雪原北缘的冰川"]:where(:not([data-loc*="往雪原北缘的冰川"],[data-loc*="→雪原北缘的冰川"],[data-loc*="去雪原北缘的冰川"],[data-loc*="至雪原北缘的冰川"])){--hx:0.4727;--hy:0.1393;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="霜线南边"]:where(:not([data-loc*="往霜线南边"],[data-loc*="→霜线南边"],[data-loc*="去霜线南边"],[data-loc*="至霜线南边"])){--hx:0.375;--hy:0.1464;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="挖银人的火塘"]:where(:not([data-loc*="往挖银人的火塘"],[data-loc*="→挖银人的火塘"],[data-loc*="去挖银人的火塘"],[data-loc*="至挖银人的火塘"])){--hx:0.375;--hy:0.1464;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="月银原边上的矿镇"]:where(:not([data-loc*="往月银原边上的矿镇"],[data-loc*="→月银原边上的矿镇"],[data-loc*="去月银原边上的矿镇"],[data-loc*="至月银原边上的矿镇"])){--hx:0.3782;--hy:0.1536;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="灰桥"]:where(:not([data-loc*="往灰桥"],[data-loc*="→灰桥"],[data-loc*="去灰桥"],[data-loc*="至灰桥"])){--hx:0.2864;--hy:0.275;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="灰桥往南两天路的那一堆火"]:where(:not([data-loc*="往灰桥往南两天路的那一堆火"],[data-loc*="→灰桥往南两天路的那一堆火"],[data-loc*="去灰桥往南两天路的那一堆火"],[data-loc*="至灰桥往南两天路的那一堆火"])){--hx:0.2864;--hy:0.295;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白丘王城"]:where(:not([data-loc*="往白丘王城"],[data-loc*="→白丘王城"],[data-loc*="去白丘王城"],[data-loc*="至白丘王城"])){--hx:0.2477;--hy:0.2643;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="黑丘脚下的冷泉与艾丹的坟"]:where(:not([data-loc*="往黑丘脚下的冷泉与艾丹的坟"],[data-loc*="→黑丘脚下的冷泉与艾丹的坟"],[data-loc*="去黑丘脚下的冷泉与艾丹的坟"],[data-loc*="至黑丘脚下的冷泉与艾丹的坟"])){--hx:0.2727;--hy:0.1929;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="九扇门的木屋"]:where(:not([data-loc*="往九扇门的木屋"],[data-loc*="→九扇门的木屋"],[data-loc*="去九扇门的木屋"],[data-loc*="至九扇门的木屋"])){--hx:0.2659;--hy:0.2129;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="坑沿镇"]:where(:not([data-loc*="往坑沿镇"],[data-loc*="→坑沿镇"],[data-loc*="去坑沿镇"],[data-loc*="至坑沿镇"])){--hx:0.2782;--hy:0.38;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="裂石城"]:where(:not([data-loc*="往裂石城"],[data-loc*="→裂石城"],[data-loc*="去裂石城"],[data-loc*="至裂石城"])){--hx:0.3273;--hy:0.2857;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="岩头"]:where(:not([data-loc*="往岩头"],[data-loc*="→岩头"],[data-loc*="去岩头"],[data-loc*="至岩头"])){--hx:0.3282;--hy:0.2736;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北矿"]:where(:not([data-loc*="往北矿"],[data-loc*="→北矿"],[data-loc*="去北矿"],[data-loc*="至北矿"])){--hx:0.3295;--hy:0.2557;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="灰岭"]:where(:not([data-loc*="往灰岭"],[data-loc*="→灰岭"],[data-loc*="去灰岭"],[data-loc*="至灰岭"])){--hx:0.3455;--hy:0.5429;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="黑潭"]:where(:not([data-loc*="往黑潭"],[data-loc*="→黑潭"],[data-loc*="去黑潭"],[data-loc*="至黑潭"])){--hx:0.3464;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="高地北边那几座空了的矿城"]:where(:not([data-loc*="往高地北边那几座空了的矿城"],[data-loc*="→高地北边那几座空了的矿城"],[data-loc*="去高地北边那几座空了的矿城"],[data-loc*="至高地北边那几座空了的矿城"])){--hx:0.3477;--hy:0.3357;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="铁井城"]:where(:not([data-loc*="往铁井城"],[data-loc*="→铁井城"],[data-loc*="去铁井城"],[data-loc*="至铁井城"])){--hx:0.3477;--hy:0.4143;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="穗塔城"]:where(:not([data-loc*="往穗塔城"],[data-loc*="→穗塔城"],[data-loc*="去穗塔城"],[data-loc*="至穗塔城"])){--hx:0.3523;--hy:0.6321;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="双虹城"]:where(:not([data-loc*="往双虹城"],[data-loc*="→双虹城"],[data-loc*="去双虹城"],[data-loc*="至双虹城"])){--hx:0.3705;--hy:0.6107;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="鸣轮城"]:where(:not([data-loc*="往鸣轮城"],[data-loc*="→鸣轮城"],[data-loc*="去鸣轮城"],[data-loc*="至鸣轮城"])){--hx:0.3886;--hy:0.5893;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="环山深矿"]:where(:not([data-loc*="往环山深矿"],[data-loc*="→环山深矿"],[data-loc*="去环山深矿"],[data-loc*="至环山深矿"])){--hx:0.28;--hy:0.5043;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="候门谷"]:where(:not([data-loc*="往候门谷"],[data-loc*="→候门谷"],[data-loc*="去候门谷"],[data-loc*="至候门谷"])){--hx:0.2786;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="头一个荫外"]:where(:not([data-loc*="往头一个荫外"],[data-loc*="→头一个荫外"],[data-loc*="去头一个荫外"],[data-loc*="至头一个荫外"])){--hx:0.2827;--hy:0.4829;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北口外坡上的猎户村"]:where(:not([data-loc*="往北口外坡上的猎户村"],[data-loc*="→北口外坡上的猎户村"],[data-loc*="去北口外坡上的猎户村"],[data-loc*="至北口外坡上的猎户村"])){--hx:0.2827;--hy:0.4829;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="背风村"]:where(:not([data-loc*="往背风村"],[data-loc*="→背风村"],[data-loc*="去背风村"],[data-loc*="至背风村"])){--hx:0.2477;--hy:0.5107;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="废台"]:where(:not([data-loc*="往废台"],[data-loc*="→废台"],[data-loc*="去废台"],[data-loc*="至废台"])){--hx:0.3273;--hy:0.3214;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="后来修成塔台驿"]:where(:not([data-loc*="往后来修成塔台驿"],[data-loc*="→后来修成塔台驿"],[data-loc*="去后来修成塔台驿"],[data-loc*="至后来修成塔台驿"])){--hx:0.3273;--hy:0.3214;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="灰角谷"]:where(:not([data-loc*="往灰角谷"],[data-loc*="→灰角谷"],[data-loc*="去灰角谷"],[data-loc*="至灰角谷"])){--hx:0.1773;--hy:0.5214;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="雾鳞谷"]:where(:not([data-loc*="往雾鳞谷"],[data-loc*="→雾鳞谷"],[data-loc*="去雾鳞谷"],[data-loc*="至雾鳞谷"])){--hx:0.1818;--hy:0.5171;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="折翼谷"]:where(:not([data-loc*="往折翼谷"],[data-loc*="→折翼谷"],[data-loc*="去折翼谷"],[data-loc*="至折翼谷"])){--hx:0.1845;--hy:0.5243;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="盐井城"]:where(:not([data-loc*="往盐井城"],[data-loc*="→盐井城"],[data-loc*="去盐井城"],[data-loc*="至盐井城"])){--hx:0.1864;--hy:0.6786;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="珠湾"]:where(:not([data-loc*="往珠湾"],[data-loc*="→珠湾"],[data-loc*="去珠湾"],[data-loc*="至珠湾"])){--hx:0.0864;--hy:0.6071;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="望潮塔"]:where(:not([data-loc*="往望潮塔"],[data-loc*="→望潮塔"],[data-loc*="去望潮塔"],[data-loc*="至望潮塔"])){--hx:0.0864;--hy:0.6057;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="火山带最大那座火山的火山心"]:where(:not([data-loc*="往火山带最大那座火山的火山心"],[data-loc*="→火山带最大那座火山的火山心"],[data-loc*="去火山带最大那座火山的火山心"],[data-loc*="至火山带最大那座火山的火山心"])){--hx:0.24;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="谷底城"]:where(:not([data-loc*="往谷底城"],[data-loc*="→谷底城"],[data-loc*="去谷底城"],[data-loc*="至谷底城"])){--hx:0.2477;--hy:0.7107;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="引雷台"]:where(:not([data-loc*="往引雷台"],[data-loc*="→引雷台"],[data-loc*="去引雷台"],[data-loc*="至引雷台"])){--hx:0.2909;--hy:0.8214;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="眠山村"]:where(:not([data-loc*="往眠山村"],[data-loc*="→眠山村"],[data-loc*="去眠山村"],[data-loc*="至眠山村"])){--hx:0.3168;--hy:0.6643;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="金沙王城"]:where(:not([data-loc*="往金沙王城"],[data-loc*="→金沙王城"],[data-loc*="去金沙王城"],[data-loc*="至金沙王城"])){--hx:0.5873;--hy:0.7086;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="南岸的岔口"]:where(:not([data-loc*="往南岸的岔口"],[data-loc*="→南岸的岔口"],[data-loc*="去南岸的岔口"],[data-loc*="至南岸的岔口"])){--hx:0.2682;--hy:0.8214;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="雾湾"]:where(:not([data-loc*="往雾湾"],[data-loc*="→雾湾"],[data-loc*="去雾湾"],[data-loc*="至雾湾"])){--hx:0.2773;--hy:0.82;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="青坡猎场"]:where(:not([data-loc*="往青坡猎场"],[data-loc*="→青坡猎场"],[data-loc*="去青坡猎场"],[data-loc*="至青坡猎场"])){--hx:0.75;--hy:0.475;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风塔"]:where(:not([data-loc*="往风塔"],[data-loc*="→风塔"],[data-loc*="去风塔"],[data-loc*="至风塔"])){--hx:0.79;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="林界的白石"]:where(:not([data-loc*="往林界的白石"],[data-loc*="→林界的白石"],[data-loc*="去林界的白石"],[data-loc*="至林界的白石"])){--hx:0.7227;--hy:0.3914;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="林边诸城"]:where(:not([data-loc*="往林边诸城"],[data-loc*="→林边诸城"],[data-loc*="去林边诸城"],[data-loc*="至林边诸城"])){--hx:0.7159;--hy:0.3986;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="松门城"]:where(:not([data-loc*="往松门城"],[data-loc*="→松门城"],[data-loc*="去松门城"],[data-loc*="至松门城"])){--hx:0.7386;--hy:0.3679;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="林市"]:where(:not([data-loc*="往林市"],[data-loc*="→林市"],[data-loc*="去林市"],[data-loc*="至林市"])){--hx:0.7327;--hy:0.3771;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="树山村"]:where(:not([data-loc*="往树山村"],[data-loc*="→树山村"],[data-loc*="去树山村"],[data-loc*="至树山村"])){--hx:0.75;--hy:0.33;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星湖湖底的石环"]:where(:not([data-loc*="往星湖湖底的石环"],[data-loc*="→星湖湖底的石环"],[data-loc*="去星湖湖底的石环"],[data-loc*="至星湖湖底的石环"])){--hx:0.87;--hy:0.35;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="塘心岛"]:where(:not([data-loc*="往塘心岛"],[data-loc*="→塘心岛"],[data-loc*="去塘心岛"],[data-loc*="至塘心岛"])){--hx:0.8091;--hy:0.5357;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="千湖王城"]:where(:not([data-loc*="往千湖王城"],[data-loc*="→千湖王城"],[data-loc*="去千湖王城"],[data-loc*="至千湖王城"])){--hx:0.8091;--hy:0.5357;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="蜜酒丘陵后头塌了顶的山谷"]:where(:not([data-loc*="往蜜酒丘陵后头塌了顶的山谷"],[data-loc*="→蜜酒丘陵后头塌了顶的山谷"],[data-loc*="去蜜酒丘陵后头塌了顶的山谷"],[data-loc*="至蜜酒丘陵后头塌了顶的山谷"])){--hx:0.8636;--hy:0.7486;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="插鳞石"]:where(:not([data-loc*="往插鳞石"],[data-loc*="→插鳞石"],[data-loc*="去插鳞石"],[data-loc*="至插鳞石"])){--hx:0.7886;--hy:0.1536;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="逆鳞谷"]:where(:not([data-loc*="往逆鳞谷"],[data-loc*="→逆鳞谷"],[data-loc*="去逆鳞谷"],[data-loc*="至逆鳞谷"])){--hx:0.7945;--hy:0.1429;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="红枝厅"]:where(:not([data-loc*="往红枝厅"],[data-loc*="→红枝厅"],[data-loc*="去红枝厅"],[data-loc*="至红枝厅"])){--hx:0.4977;--hy:0.3457;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="跪牛坡"]:where(:not([data-loc*="往跪牛坡"],[data-loc*="→跪牛坡"],[data-loc*="去跪牛坡"],[data-loc*="至跪牛坡"])){--hx:0.4977;--hy:0.3357;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="桦岭"]:where(:not([data-loc*="往桦岭"],[data-loc*="→桦岭"],[data-loc*="去桦岭"],[data-loc*="至桦岭"])){--hx:0.2968;--hy:0.2557;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="石臼"]:where(:not([data-loc*="往石臼"],[data-loc*="→石臼"],[data-loc*="去石臼"],[data-loc*="至石臼"])){--hx:0.3;--hy:0.2507;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="熊口"]:where(:not([data-loc*="往熊口"],[data-loc*="→熊口"],[data-loc*="去熊口"],[data-loc*="至熊口"])){--hx:0.3273;--hy:0.215;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="横在山口上的冰洞"]:where(:not([data-loc*="往横在山口上的冰洞"],[data-loc*="→横在山口上的冰洞"],[data-loc*="去横在山口上的冰洞"],[data-loc*="至横在山口上的冰洞"])){--hx:0.3273;--hy:0.215;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="羊圈坡"]:where(:not([data-loc*="往羊圈坡"],[data-loc*="→羊圈坡"],[data-loc*="去羊圈坡"],[data-loc*="至羊圈坡"])){--hx:0.33;--hy:0.2107;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="坐着的人"]:where(:not([data-loc*="往坐着的人"],[data-loc*="→坐着的人"],[data-loc*="去坐着的人"],[data-loc*="至坐着的人"])){--hx:0.3741;--hy:0.1479;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="绳渡"]:where(:not([data-loc*="往绳渡"],[data-loc*="→绳渡"],[data-loc*="去绳渡"],[data-loc*="至绳渡"])){--hx:0.3736;--hy:0.3129;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="九窖"]:where(:not([data-loc*="往九窖"],[data-loc*="→九窖"],[data-loc*="去九窖"],[data-loc*="至九窖"])){--hx:0.4114;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="断柱坪"]:where(:not([data-loc*="往断柱坪"],[data-loc*="→断柱坪"],[data-loc*="去断柱坪"],[data-loc*="至断柱坪"])){--hx:0.4386;--hy:0.4179;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="数星坡"]:where(:not([data-loc*="往数星坡"],[data-loc*="→数星坡"],[data-loc*="去数星坡"],[data-loc*="至数星坡"])){--hx:0.8159;--hy:0.4271;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="神渡城"]:where(:not([data-loc*="往神渡城"],[data-loc*="→神渡城"],[data-loc*="去神渡城"],[data-loc*="至神渡城"])){--hx:0.5;--hy:0.48;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="金冕城"]:where(:not([data-loc*="往金冕城"],[data-loc*="→金冕城"],[data-loc*="去金冕城"],[data-loc*="至金冕城"])){--hx:0.69;--hy:0.53;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白冠城"]:where(:not([data-loc*="往白冠城"],[data-loc*="→白冠城"],[data-loc*="去白冠城"],[data-loc*="至白冠城"])){--hx:0.5391;--hy:0.54;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星冠圣城"]:where(:not([data-loc*="往星冠圣城"],[data-loc*="→星冠圣城"],[data-loc*="去星冠圣城"],[data-loc*="至星冠圣城"])){--hx:0.63;--hy:0.4;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="北辰塔"]:where(:not([data-loc*="往北辰塔"],[data-loc*="→北辰塔"],[data-loc*="去北辰塔"],[data-loc*="至北辰塔"])){--hx:0.17;--hy:0.14;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="镜湖"]:where(:not([data-loc*="往镜湖"],[data-loc*="→镜湖"],[data-loc*="去镜湖"],[data-loc*="至镜湖"])){--hx:0.2259;--hy:0.2157;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="琉璃庭"]:where(:not([data-loc*="往琉璃庭"],[data-loc*="→琉璃庭"],[data-loc*="去琉璃庭"],[data-loc*="至琉璃庭"])){--hx:0.31;--hy:0.311;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="黑石王都"]:where(:not([data-loc*="往黑石王都"],[data-loc*="→黑石王都"],[data-loc*="去黑石王都"],[data-loc*="至黑石王都"])){--hx:0.2782;--hy:0.3857;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="穹都"]:where(:not([data-loc*="往穹都"],[data-loc*="→穹都"],[data-loc*="去穹都"],[data-loc*="至穹都"])){--hx:0.28;--hy:0.51;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="长眠陵城"]:where(:not([data-loc*="往长眠陵城"],[data-loc*="→长眠陵城"],[data-loc*="去长眠陵城"],[data-loc*="至长眠陵城"])){--hx:0.17;--hy:0.47;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="潮宫"]:where(:not([data-loc*="往潮宫"],[data-loc*="→潮宫"],[data-loc*="去潮宫"],[data-loc*="至潮宫"])){--hx:0.1624;--hy:0.7678;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="沉珠城"]:where(:not([data-loc*="往沉珠城"],[data-loc*="→沉珠城"],[data-loc*="去沉珠城"],[data-loc*="至沉珠城"])){--hx:0.0882;--hy:0.6129;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="潮门港"]:where(:not([data-loc*="往潮门港"],[data-loc*="→潮门港"],[data-loc*="去潮门港"],[data-loc*="至潮门港"])){--hx:0.09;--hy:0.62;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="蓝焰铸城"]:where(:not([data-loc*="往蓝焰铸城"],[data-loc*="→蓝焰铸城"],[data-loc*="去蓝焰铸城"],[data-loc*="至蓝焰铸城"])){--hx:0.24;--hy:0.7;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="金沙边郡"]:where(:not([data-loc*="往金沙边郡"],[data-loc*="→金沙边郡"],[data-loc*="去金沙边郡"],[data-loc*="至金沙边郡"])){--hx:0.4909;--hy:0.7929;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="精灵王庭"]:where(:not([data-loc*="往精灵王庭"],[data-loc*="→精灵王庭"],[data-loc*="去精灵王庭"],[data-loc*="至精灵王庭"])){--hx:0.94;--hy:0.22;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星湖城"]:where(:not([data-loc*="往星湖城"],[data-loc*="→星湖城"],[data-loc*="去星湖城"],[data-loc*="至星湖城"])){--hx:0.8873;--hy:0.3168;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白鹿书塔"]:where(:not([data-loc*="往白鹿书塔"],[data-loc*="→白鹿书塔"],[data-loc*="去白鹿书塔"],[data-loc*="至白鹿书塔"])){--hx:0.8999;--hy:0.3993;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="穴镇"]:where(:not([data-loc*="往穴镇"],[data-loc*="→穴镇"],[data-loc*="去穴镇"],[data-loc*="至穴镇"])){--hx:0.8602;--hy:0.6812;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="熔铁炉心"]:where(:not([data-loc*="往熔铁炉心"],[data-loc*="→熔铁炉心"],[data-loc*="去熔铁炉心"],[data-loc*="至熔铁炉心"])){--hx:0.71;--hy:0.79;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="外炉"]:where(:not([data-loc*="往外炉"],[data-loc*="→外炉"],[data-loc*="去外炉"],[data-loc*="至外炉"])){--hx:0.66;--hy:0.84;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="断崖桥"]:where(:not([data-loc*="往断崖桥"],[data-loc*="→断崖桥"],[data-loc*="去断崖桥"],[data-loc*="至断崖桥"])){--hx:0.66;--hy:0.84;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="轰鸣断崖"]:where(:not([data-loc*="往轰鸣断崖"],[data-loc*="→轰鸣断崖"],[data-loc*="去轰鸣断崖"],[data-loc*="至轰鸣断崖"])){--hx:0.66;--hy:0.84;--z0:2;--hd:block;--hl:""}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="头一个荫外"][data-loc*="荫外的村子"]{--hx:0.2872;--hy:0.4829}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="南原"][data-loc*="南原的帐篷王庭"]{--hx:0.4636;--hy:0.7143}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="南原"][data-loc*="梯林城"]{--hx:0.4613;--hy:0.7204}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="坐着的人"][data-loc*="冷火塘"]{--hx:0.3786;--hy:0.1479}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="坛心岛与七十二坛"][data-loc*="七十二坛"]:where(:not([data-loc*="往坛心岛与七十二坛"],[data-loc*="→坛心岛与七十二坛"],[data-loc*="去坛心岛与七十二坛"],[data-loc*="至坛心岛与七十二坛"])){--hx:0.5045;--hy:0.48}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="坛心岛与七十二坛"][data-loc*="坛心岛"]:where(:not([data-loc*="往坛心岛与七十二坛"],[data-loc*="→坛心岛与七十二坛"],[data-loc*="去坛心岛与七十二坛"],[data-loc*="至坛心岛与七十二坛"])){--hx:0.5023;--hy:0.4861}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星冠丘陵"][data-loc*="祭火院"]{--hx:0.6944;--hy:0.4796}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="星坑盆地"][data-loc*="沉旌庭"]{--hx:0.5045;--hy:0.48}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="朝峰城"][data-loc*="曜冠山下五国"]{--hx:0.634;--hy:0.2964}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="白丘王城"][data-loc*="九矛"]{--hx:0.2522;--hy:0.2643}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="神渡城"][data-loc*="神渡"]:where(:not([data-loc*="往神渡城"],[data-loc*="→神渡城"],[data-loc*="去神渡城"],[data-loc*="至神渡城"])){--hx:0.5045;--hy:0.48}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="穗塔城"][data-loc*="千穗原的三座空城"]{--hx:0.3568;--hy:0.6321}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="穹都"][data-loc*="昼坠井"]{--hx:0.2845;--hy:0.51}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="裂影之地"][data-loc*="裂影之地的谷"]{--hx:0.184;--hy:0.52}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="裂石城"][data-loc*="黑石十二家"]{--hx:0.3318;--hy:0.2857}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="西海"][data-loc*="白礁国"]{--hx:0.05;--hy:0.5}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="西海"][data-loc*="网岛"]{--hx:0.0477;--hy:0.5061}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="雷暴荒地"][data-loc*="垂雷窟"]{--hx:0.2954;--hy:0.8143}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="霜渡"][data-loc*="三座平顶的山"]{--hx:0.499;--hy:0.3657}
+.sz-map.sz-map.sz-map[data-e="moon"][data-loc*="风铃天池"][data-loc*="风铃天池上的风塔"]{--hx:0.7945;--hy:0.35}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往神渡城"],[data-loc*="→神渡城"],[data-loc*="去神渡城"],[data-loc*="至神渡城"]){--tx:0.5;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往神渡城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星坑盆地"],[data-loc*="→星坑盆地"],[data-loc*="去星坑盆地"],[data-loc*="至星坑盆地"]){--tx:0.5;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往星坑盆地的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往坛心岛与七十二坛"],[data-loc*="→坛心岛与七十二坛"],[data-loc*="去坛心岛与七十二坛"],[data-loc*="至坛心岛与七十二坛"]){--tx:0.5;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往坛心岛与七十二坛的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往客星城"],[data-loc*="→客星城"],[data-loc*="去客星城"],[data-loc*="至客星城"]){--tx:0.5;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往客星城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往烬河"],[data-loc*="→烬河"],[data-loc*="去烬河"],[data-loc*="至烬河"]){--tx:0.38;--ty:0.57;--z0:1.6;--hd:block;--hl:" · 往烬河的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往凛烬吟三河合流"],[data-loc*="→凛烬吟三河合流"],[data-loc*="去凛烬吟三河合流"],[data-loc*="至凛烬吟三河合流"],[data-loc*="往往南流的那一条"],[data-loc*="→往南流的那一条"],[data-loc*="去往南流的那一条"],[data-loc*="至往南流的那一条"]){--tx:0.5555;--ty:0.724;--z0:1.6;--hd:block;--hl:" · 往凛烬吟三河合流的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往吟河上游的深潭"],[data-loc*="→吟河上游的深潭"],[data-loc*="去吟河上游的深潭"],[data-loc*="至吟河上游的深潭"]){--tx:0.6036;--ty:0.38;--z0:1.6;--hd:block;--hl:" · 往吟河上游的深潭的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往白石台地"],[data-loc*="→白石台地"],[data-loc*="去白石台地"],[data-loc*="至白石台地"]){--tx:0.5273;--ty:0.5086;--z0:1.6;--hd:block;--hl:" · 往白石台地的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往金冕城"],[data-loc*="→金冕城"],[data-loc*="去金冕城"],[data-loc*="至金冕城"]){--tx:0.69;--ty:0.53;--z0:1.6;--hd:block;--hl:" · 往金冕城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往白冠城"],[data-loc*="→白冠城"],[data-loc*="去白冠城"],[data-loc*="至白冠城"]){--tx:0.5391;--ty:0.54;--z0:1.6;--hd:block;--hl:" · 往白冠城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往王道第八座祭火院"],[data-loc*="→王道第八座祭火院"],[data-loc*="去王道第八座祭火院"],[data-loc*="至王道第八座祭火院"]){--tx:0.5523;--ty:0.5286;--z0:1.6;--hd:block;--hl:" · 往王道第八座祭火院的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往王道第十四座祭火院"],[data-loc*="→王道第十四座祭火院"],[data-loc*="去王道第十四座祭火院"],[data-loc*="至王道第十四座祭火院"]){--tx:0.5909;--ty:0.53;--z0:1.6;--hd:block;--hl:" · 往王道第十四座祭火院的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往栗林城"],[data-loc*="→栗林城"],[data-loc*="去栗林城"],[data-loc*="至栗林城"]){--tx:0.5909;--ty:0.5714;--z0:1.6;--hd:block;--hl:" · 往栗林城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往麦桥城"],[data-loc*="→麦桥城"],[data-loc*="去麦桥城"],[data-loc*="至麦桥城"]){--tx:0.5973;--ty:0.5714;--z0:1.6;--hd:block;--hl:" · 往麦桥城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往栗林麦桥两城之间的祭火院"],[data-loc*="→栗林麦桥两城之间的祭火院"],[data-loc*="去栗林麦桥两城之间的祭火院"],[data-loc*="至栗林麦桥两城之间的祭火院"]){--tx:0.5941;--ty:0.5714;--z0:1.6;--hd:block;--hl:" · 往栗林麦桥两城之间的祭火院的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往灰篱镇"],[data-loc*="→灰篱镇"],[data-loc*="去灰篱镇"],[data-loc*="至灰篱镇"]){--tx:0.6659;--ty:0.5286;--z0:1.6;--hd:block;--hl:" · 往灰篱镇的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往野泉城"],[data-loc*="→野泉城"],[data-loc*="去野泉城"],[data-loc*="至野泉城"]){--tx:0.6295;--ty:0.6086;--z0:1.6;--hd:block;--hl:" · 往野泉城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星冠丘陵"],[data-loc*="→星冠丘陵"],[data-loc*="去星冠丘陵"],[data-loc*="至星冠丘陵"]){--tx:0.6899;--ty:0.4796;--z0:1.6;--hd:block;--hl:" · 往星冠丘陵的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星冠圣城"],[data-loc*="→星冠圣城"],[data-loc*="去星冠圣城"],[data-loc*="至星冠圣城"]){--tx:0.63;--ty:0.4;--z0:1.6;--hd:block;--hl:" · 往星冠圣城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往三橡院"],[data-loc*="→三橡院"],[data-loc*="去三橡院"],[data-loc*="至三橡院"]){--tx:0.63;--ty:0.43;--z0:1.6;--hd:block;--hl:" · 往三橡院的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往圣印湖"],[data-loc*="→圣印湖"],[data-loc*="去圣印湖"],[data-loc*="至圣印湖"]){--tx:0.7;--ty:0.42;--z0:1.6;--hd:block;--hl:" · 往圣印湖的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往曜冠山脉"],[data-loc*="→曜冠山脉"],[data-loc*="去曜冠山脉"],[data-loc*="至曜冠山脉"]){--tx:0.6;--ty:0.2539;--z0:1.6;--hd:block;--hl:" · 往曜冠山脉的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往贾曼尼"],[data-loc*="→贾曼尼"],[data-loc*="去贾曼尼"],[data-loc*="至贾曼尼"]){--tx:0.5386;--ty:0.3036;--z0:1.6;--hd:block;--hl:" · 往贾曼尼的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往曜冠山的悬桥"],[data-loc*="→曜冠山的悬桥"],[data-loc*="去曜冠山的悬桥"],[data-loc*="至曜冠山的悬桥"]){--tx:0.5523;--ty:0.2893;--z0:1.6;--hd:block;--hl:" · 往曜冠山的悬桥的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往巢谷"],[data-loc*="→巢谷"],[data-loc*="去巢谷"],[data-loc*="至巢谷"]){--tx:0.5568;--ty:0.28;--z0:1.6;--hd:block;--hl:" · 往巢谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往鹿门城"],[data-loc*="→鹿门城"],[data-loc*="去鹿门城"],[data-loc*="至鹿门城"]){--tx:0.5864;--ty:0.3214;--z0:1.6;--hd:block;--hl:" · 往鹿门城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往朝峰城"],[data-loc*="→朝峰城"],[data-loc*="去朝峰城"],[data-loc*="至朝峰城"]){--tx:0.6295;--ty:0.2964;--z0:1.6;--hd:block;--hl:" · 往朝峰城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往雷带最高的峰"],[data-loc*="→雷带最高的峰"],[data-loc*="去雷带最高的峰"],[data-loc*="至雷带最高的峰"],[data-loc*="往千鼓的空角"],[data-loc*="→千鼓的空角"],[data-loc*="去千鼓的空角"],[data-loc*="至千鼓的空角"]){--tx:0.6295;--ty:0.2657;--z0:1.6;--hd:block;--hl:" · 往雷带最高的峰的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往石城"],[data-loc*="→石城"],[data-loc*="去石城"],[data-loc*="至石城"],[data-loc*="往栖鸽城"],[data-loc*="→栖鸽城"],[data-loc*="去栖鸽城"],[data-loc*="至栖鸽城"]){--tx:0.6614;--ty:0.3071;--z0:1.6;--hd:block;--hl:" · 往石城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往银泉"],[data-loc*="→银泉"],[data-loc*="去银泉"],[data-loc*="至银泉"]){--tx:0.6114;--ty:0.3414;--z0:1.6;--hd:block;--hl:" · 往银泉的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往化圣雪原"],[data-loc*="→化圣雪原"],[data-loc*="去化圣雪原"],[data-loc*="至化圣雪原"]){--tx:0.45;--ty:0.1941;--z0:1.6;--hd:block;--hl:" · 往化圣雪原的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往寒天之钉"],[data-loc*="→寒天之钉"],[data-loc*="去寒天之钉"],[data-loc*="至寒天之钉"]){--tx:0.56;--ty:0.08;--z0:1.6;--hd:block;--hl:" · 往寒天之钉的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往终北的断谷"],[data-loc*="→终北的断谷"],[data-loc*="去终北的断谷"],[data-loc*="至终北的断谷"]){--tx:0.45;--ty:0.1;--z0:1.6;--hd:block;--hl:" · 往终北的断谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往赤金纪的黄金城"],[data-loc*="→赤金纪的黄金城"],[data-loc*="去赤金纪的黄金城"],[data-loc*="至赤金纪的黄金城"]){--tx:0.5;--ty:0.06;--z0:1.6;--hd:block;--hl:" · 往赤金纪的黄金城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往雪原北缘的冰川"],[data-loc*="→雪原北缘的冰川"],[data-loc*="去雪原北缘的冰川"],[data-loc*="至雪原北缘的冰川"],[data-loc*="往冰晶林"],[data-loc*="→冰晶林"],[data-loc*="去冰晶林"],[data-loc*="至冰晶林"],[data-loc*="往橙冰君王座"],[data-loc*="→橙冰君王座"],[data-loc*="去橙冰君王座"],[data-loc*="至橙冰君王座"]){--tx:0.4727;--ty:0.1393;--z0:1.6;--hd:block;--hl:" · 往雪原北缘的冰川的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往挖银人的火塘"],[data-loc*="→挖银人的火塘"],[data-loc*="去挖银人的火塘"],[data-loc*="至挖银人的火塘"],[data-loc*="往霜线南边"],[data-loc*="→霜线南边"],[data-loc*="去霜线南边"],[data-loc*="至霜线南边"]){--tx:0.375;--ty:0.1464;--z0:1.6;--hd:block;--hl:" · 往挖银人的火塘的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往月银原边上的矿镇"],[data-loc*="→月银原边上的矿镇"],[data-loc*="去月银原边上的矿镇"],[data-loc*="至月银原边上的矿镇"]){--tx:0.3782;--ty:0.1536;--z0:1.6;--hd:block;--hl:" · 往月银原边上的矿镇的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往灰桥"],[data-loc*="→灰桥"],[data-loc*="去灰桥"],[data-loc*="至灰桥"]){--tx:0.2864;--ty:0.275;--z0:1.6;--hd:block;--hl:" · 往灰桥的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往灰桥往南两天路的那一堆火"],[data-loc*="→灰桥往南两天路的那一堆火"],[data-loc*="去灰桥往南两天路的那一堆火"],[data-loc*="至灰桥往南两天路的那一堆火"]){--tx:0.2864;--ty:0.295;--z0:1.6;--hd:block;--hl:" · 往灰桥往南两天路的那一堆火的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往北辰塔"],[data-loc*="→北辰塔"],[data-loc*="去北辰塔"],[data-loc*="至北辰塔"]){--tx:0.17;--ty:0.14;--z0:1.6;--hd:block;--hl:" · 往北辰塔的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往镜湖"],[data-loc*="→镜湖"],[data-loc*="去镜湖"],[data-loc*="至镜湖"]){--tx:0.2259;--ty:0.2157;--z0:1.6;--hd:block;--hl:" · 往镜湖的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往白丘王城"],[data-loc*="→白丘王城"],[data-loc*="去白丘王城"],[data-loc*="至白丘王城"]){--tx:0.2477;--ty:0.2643;--z0:1.6;--hd:block;--hl:" · 往白丘王城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往黑丘脚下的冷泉与艾丹的坟"],[data-loc*="→黑丘脚下的冷泉与艾丹的坟"],[data-loc*="去黑丘脚下的冷泉与艾丹的坟"],[data-loc*="至黑丘脚下的冷泉与艾丹的坟"]){--tx:0.2727;--ty:0.1929;--z0:1.6;--hd:block;--hl:" · 往黑丘脚下的冷泉与艾丹的坟的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往九扇门的木屋"],[data-loc*="→九扇门的木屋"],[data-loc*="去九扇门的木屋"],[data-loc*="至九扇门的木屋"]){--tx:0.2659;--ty:0.2129;--z0:1.6;--hd:block;--hl:" · 往九扇门的木屋的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往琉璃庭"],[data-loc*="→琉璃庭"],[data-loc*="去琉璃庭"],[data-loc*="至琉璃庭"]){--tx:0.31;--ty:0.311;--z0:1.6;--hd:block;--hl:" · 往琉璃庭的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往黑石王都"],[data-loc*="→黑石王都"],[data-loc*="去黑石王都"],[data-loc*="至黑石王都"]){--tx:0.2782;--ty:0.3857;--z0:1.6;--hd:block;--hl:" · 往黑石王都的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往坑沿镇"],[data-loc*="→坑沿镇"],[data-loc*="去坑沿镇"],[data-loc*="至坑沿镇"]){--tx:0.2782;--ty:0.38;--z0:1.6;--hd:block;--hl:" · 往坑沿镇的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往裂石城"],[data-loc*="→裂石城"],[data-loc*="去裂石城"],[data-loc*="至裂石城"]){--tx:0.3273;--ty:0.2857;--z0:1.6;--hd:block;--hl:" · 往裂石城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往岩头"],[data-loc*="→岩头"],[data-loc*="去岩头"],[data-loc*="至岩头"]){--tx:0.3282;--ty:0.2736;--z0:1.6;--hd:block;--hl:" · 往岩头的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往北矿"],[data-loc*="→北矿"],[data-loc*="去北矿"],[data-loc*="至北矿"]){--tx:0.3295;--ty:0.2557;--z0:1.6;--hd:block;--hl:" · 往北矿的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往灰岭"],[data-loc*="→灰岭"],[data-loc*="去灰岭"],[data-loc*="至灰岭"]){--tx:0.3455;--ty:0.5429;--z0:1.6;--hd:block;--hl:" · 往灰岭的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往黑潭"],[data-loc*="→黑潭"],[data-loc*="去黑潭"],[data-loc*="至黑潭"]){--tx:0.3464;--ty:0.53;--z0:1.6;--hd:block;--hl:" · 往黑潭的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往高地北边那几座空了的矿城"],[data-loc*="→高地北边那几座空了的矿城"],[data-loc*="去高地北边那几座空了的矿城"],[data-loc*="至高地北边那几座空了的矿城"]){--tx:0.3477;--ty:0.3357;--z0:1.6;--hd:block;--hl:" · 往高地北边那几座空了的矿城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往铁井城"],[data-loc*="→铁井城"],[data-loc*="去铁井城"],[data-loc*="至铁井城"]){--tx:0.3477;--ty:0.4143;--z0:1.6;--hd:block;--hl:" · 往铁井城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往穗塔城"],[data-loc*="→穗塔城"],[data-loc*="去穗塔城"],[data-loc*="至穗塔城"]){--tx:0.3523;--ty:0.6321;--z0:1.6;--hd:block;--hl:" · 往穗塔城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往双虹城"],[data-loc*="→双虹城"],[data-loc*="去双虹城"],[data-loc*="至双虹城"]){--tx:0.3705;--ty:0.6107;--z0:1.6;--hd:block;--hl:" · 往双虹城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往鸣轮城"],[data-loc*="→鸣轮城"],[data-loc*="去鸣轮城"],[data-loc*="至鸣轮城"]){--tx:0.3886;--ty:0.5893;--z0:1.6;--hd:block;--hl:" · 往鸣轮城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往环山"],[data-loc*="→环山"],[data-loc*="去环山"],[data-loc*="至环山"]){--tx:0.3;--ty:0.58;--z0:1.6;--hd:block;--hl:" · 往环山的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往穹都"],[data-loc*="→穹都"],[data-loc*="去穹都"],[data-loc*="至穹都"]){--tx:0.28;--ty:0.51;--z0:1.6;--hd:block;--hl:" · 往穹都的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往环山深矿"],[data-loc*="→环山深矿"],[data-loc*="去环山深矿"],[data-loc*="至环山深矿"]){--tx:0.28;--ty:0.5043;--z0:1.6;--hd:block;--hl:" · 往环山深矿的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往候门谷"],[data-loc*="→候门谷"],[data-loc*="去候门谷"],[data-loc*="至候门谷"]){--tx:0.2786;--ty:0.48;--z0:1.6;--hd:block;--hl:" · 往候门谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往北口外坡上的猎户村"],[data-loc*="→北口外坡上的猎户村"],[data-loc*="去北口外坡上的猎户村"],[data-loc*="至北口外坡上的猎户村"],[data-loc*="往头一个荫外"],[data-loc*="→头一个荫外"],[data-loc*="去头一个荫外"],[data-loc*="至头一个荫外"]){--tx:0.2827;--ty:0.4829;--z0:1.6;--hd:block;--hl:" · 往北口外坡上的猎户村的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往背风村"],[data-loc*="→背风村"],[data-loc*="去背风村"],[data-loc*="至背风村"]){--tx:0.2477;--ty:0.5107;--z0:1.6;--hd:block;--hl:" · 往背风村的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往废台"],[data-loc*="→废台"],[data-loc*="去废台"],[data-loc*="至废台"],[data-loc*="往后来修成塔台驿"],[data-loc*="→后来修成塔台驿"],[data-loc*="去后来修成塔台驿"],[data-loc*="至后来修成塔台驿"]){--tx:0.3273;--ty:0.3214;--z0:1.6;--hd:block;--hl:" · 往废台的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往长眠陵城"],[data-loc*="→长眠陵城"],[data-loc*="去长眠陵城"],[data-loc*="至长眠陵城"]){--tx:0.17;--ty:0.47;--z0:1.6;--hd:block;--hl:" · 往长眠陵城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往灰角谷"],[data-loc*="→灰角谷"],[data-loc*="去灰角谷"],[data-loc*="至灰角谷"]){--tx:0.1773;--ty:0.5214;--z0:1.6;--hd:block;--hl:" · 往灰角谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往雾鳞谷"],[data-loc*="→雾鳞谷"],[data-loc*="去雾鳞谷"],[data-loc*="至雾鳞谷"]){--tx:0.1818;--ty:0.5171;--z0:1.6;--hd:block;--hl:" · 往雾鳞谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往折翼谷"],[data-loc*="→折翼谷"],[data-loc*="去折翼谷"],[data-loc*="至折翼谷"]){--tx:0.1845;--ty:0.5243;--z0:1.6;--hd:block;--hl:" · 往折翼谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往盐原"],[data-loc*="→盐原"],[data-loc*="去盐原"],[data-loc*="至盐原"]){--tx:0.1705;--ty:0.6964;--z0:1.6;--hd:block;--hl:" · 往盐原的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往盐井城"],[data-loc*="→盐井城"],[data-loc*="去盐井城"],[data-loc*="至盐井城"]){--tx:0.1864;--ty:0.6786;--z0:1.6;--hd:block;--hl:" · 往盐井城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往碧湾"],[data-loc*="→碧湾"],[data-loc*="去碧湾"],[data-loc*="至碧湾"]){--tx:0.15;--ty:0.8075;--z0:1.6;--hd:block;--hl:" · 往碧湾的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往潮宫"],[data-loc*="→潮宫"],[data-loc*="去潮宫"],[data-loc*="至潮宫"]){--tx:0.1624;--ty:0.7678;--z0:1.6;--hd:block;--hl:" · 往潮宫的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往西海"],[data-loc*="→西海"],[data-loc*="去西海"],[data-loc*="至西海"]){--tx:0.0455;--ty:0.5;--z0:1.6;--hd:block;--hl:" · 往西海的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往珠湾"],[data-loc*="→珠湾"],[data-loc*="去珠湾"],[data-loc*="至珠湾"]){--tx:0.0864;--ty:0.6071;--z0:1.6;--hd:block;--hl:" · 往珠湾的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往沉珠城"],[data-loc*="→沉珠城"],[data-loc*="去沉珠城"],[data-loc*="至沉珠城"]){--tx:0.0882;--ty:0.6129;--z0:1.6;--hd:block;--hl:" · 往沉珠城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往潮门港"],[data-loc*="→潮门港"],[data-loc*="去潮门港"],[data-loc*="至潮门港"]){--tx:0.09;--ty:0.62;--z0:1.6;--hd:block;--hl:" · 往潮门港的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往望潮塔"],[data-loc*="→望潮塔"],[data-loc*="去望潮塔"],[data-loc*="至望潮塔"]){--tx:0.0864;--ty:0.6057;--z0:1.6;--hd:block;--hl:" · 往望潮塔的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往火山带最大那座火山的火山心"],[data-loc*="→火山带最大那座火山的火山心"],[data-loc*="去火山带最大那座火山的火山心"],[data-loc*="至火山带最大那座火山的火山心"]){--tx:0.24;--ty:0.7;--z0:1.6;--hd:block;--hl:" · 往火山带最大那座火山的火山心的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往蓝焰铸城"],[data-loc*="→蓝焰铸城"],[data-loc*="去蓝焰铸城"],[data-loc*="至蓝焰铸城"]){--tx:0.24;--ty:0.7;--z0:1.6;--hd:block;--hl:" · 往蓝焰铸城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往谷底城"],[data-loc*="→谷底城"],[data-loc*="去谷底城"],[data-loc*="至谷底城"]){--tx:0.2477;--ty:0.7107;--z0:1.6;--hd:block;--hl:" · 往谷底城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往雷暴荒地"],[data-loc*="→雷暴荒地"],[data-loc*="去雷暴荒地"],[data-loc*="至雷暴荒地"]){--tx:0.2909;--ty:0.8143;--z0:1.6;--hd:block;--hl:" · 往雷暴荒地的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往引雷台"],[data-loc*="→引雷台"],[data-loc*="去引雷台"],[data-loc*="至引雷台"]){--tx:0.2909;--ty:0.8214;--z0:1.6;--hd:block;--hl:" · 往引雷台的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往眠山村"],[data-loc*="→眠山村"],[data-loc*="去眠山村"],[data-loc*="至眠山村"]){--tx:0.3168;--ty:0.6643;--z0:1.6;--hd:block;--hl:" · 往眠山村的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往南原"],[data-loc*="→南原"],[data-loc*="去南原"],[data-loc*="至南原"]){--tx:0.4591;--ty:0.7143;--z0:1.6;--hd:block;--hl:" · 往南原的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往金沙王城"],[data-loc*="→金沙王城"],[data-loc*="去金沙王城"],[data-loc*="至金沙王城"]){--tx:0.5873;--ty:0.7086;--z0:1.6;--hd:block;--hl:" · 往金沙王城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往金沙边郡"],[data-loc*="→金沙边郡"],[data-loc*="去金沙边郡"],[data-loc*="至金沙边郡"]){--tx:0.4909;--ty:0.7929;--z0:1.6;--hd:block;--hl:" · 往金沙边郡的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往南岸的岔口"],[data-loc*="→南岸的岔口"],[data-loc*="去南岸的岔口"],[data-loc*="至南岸的岔口"]){--tx:0.2682;--ty:0.8214;--z0:1.6;--hd:block;--hl:" · 往南岸的岔口的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往雾湾"],[data-loc*="→雾湾"],[data-loc*="去雾湾"],[data-loc*="至雾湾"]){--tx:0.2773;--ty:0.82;--z0:1.6;--hd:block;--hl:" · 往雾湾的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往青坡猎场"],[data-loc*="→青坡猎场"],[data-loc*="去青坡猎场"],[data-loc*="至青坡猎场"]){--tx:0.75;--ty:0.475;--z0:1.6;--hd:block;--hl:" · 往青坡猎场的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往风铃高原"],[data-loc*="→风铃高原"],[data-loc*="去风铃高原"],[data-loc*="至风铃高原"],[data-loc*="往风啸"],[data-loc*="→风啸"],[data-loc*="去风啸"],[data-loc*="至风啸"],[data-loc*="往风鸣"],[data-loc*="→风鸣"],[data-loc*="去风鸣"],[data-loc*="至风鸣"]){--tx:0.755;--ty:0.4193;--z0:1.6;--hd:block;--hl:" · 往风铃高原的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往风铃天池"],[data-loc*="→风铃天池"],[data-loc*="去风铃天池"],[data-loc*="至风铃天池"]){--tx:0.79;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往风铃天池的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往风塔"],[data-loc*="→风塔"],[data-loc*="去风塔"],[data-loc*="至风塔"]){--tx:0.79;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往风塔的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往原初之森"],[data-loc*="→原初之森"],[data-loc*="去原初之森"],[data-loc*="至原初之森"]){--tx:0.88;--ty:0.25;--z0:1.6;--hd:block;--hl:" · 往原初之森的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往精灵王庭"],[data-loc*="→精灵王庭"],[data-loc*="去精灵王庭"],[data-loc*="至精灵王庭"]){--tx:0.94;--ty:0.22;--z0:1.6;--hd:block;--hl:" · 往精灵王庭的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往林界的白石"],[data-loc*="→林界的白石"],[data-loc*="去林界的白石"],[data-loc*="至林界的白石"]){--tx:0.7227;--ty:0.3914;--z0:1.6;--hd:block;--hl:" · 往林界的白石的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往林边诸城"],[data-loc*="→林边诸城"],[data-loc*="去林边诸城"],[data-loc*="至林边诸城"]){--tx:0.7159;--ty:0.3986;--z0:1.6;--hd:block;--hl:" · 往林边诸城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往松门城"],[data-loc*="→松门城"],[data-loc*="去松门城"],[data-loc*="至松门城"]){--tx:0.7386;--ty:0.3679;--z0:1.6;--hd:block;--hl:" · 往松门城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往林市"],[data-loc*="→林市"],[data-loc*="去林市"],[data-loc*="至林市"]){--tx:0.7327;--ty:0.3771;--z0:1.6;--hd:block;--hl:" · 往林市的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往树山村"],[data-loc*="→树山村"],[data-loc*="去树山村"],[data-loc*="至树山村"]){--tx:0.75;--ty:0.33;--z0:1.6;--hd:block;--hl:" · 往树山村的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星湖"],[data-loc*="→星湖"],[data-loc*="去星湖"],[data-loc*="至星湖"]){--tx:0.87;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往星湖的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星湖城"],[data-loc*="→星湖城"],[data-loc*="去星湖城"],[data-loc*="至星湖城"]){--tx:0.8873;--ty:0.3168;--z0:1.6;--hd:block;--hl:" · 往星湖城的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星湖四周的盆地"],[data-loc*="→星湖四周的盆地"],[data-loc*="去星湖四周的盆地"],[data-loc*="至星湖四周的盆地"]){--tx:0.85;--ty:0.34;--z0:1.6;--hd:block;--hl:" · 往星湖四周的盆地的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星湖往东南出海的河"],[data-loc*="→星湖往东南出海的河"],[data-loc*="去星湖往东南出海的河"],[data-loc*="至星湖往东南出海的河"]){--tx:0.8708;--ty:0.5204;--z0:1.6;--hd:block;--hl:" · 往星湖往东南出海的河的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星湖的河流进的那一片海"],[data-loc*="→星湖的河流进的那一片海"],[data-loc*="去星湖的河流进的那一片海"],[data-loc*="至星湖的河流进的那一片海"]){--tx:0.87;--ty:0.5747;--z0:1.6;--hd:block;--hl:" · 往星湖的河流进的那一片海的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往星湖湖底的石环"],[data-loc*="→星湖湖底的石环"],[data-loc*="去星湖湖底的石环"],[data-loc*="至星湖湖底的石环"]){--tx:0.87;--ty:0.35;--z0:1.6;--hd:block;--hl:" · 往星湖湖底的石环的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往白鹿书塔"],[data-loc*="→白鹿书塔"],[data-loc*="去白鹿书塔"],[data-loc*="至白鹿书塔"]){--tx:0.8999;--ty:0.3993;--z0:1.6;--hd:block;--hl:" · 往白鹿书塔的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往千湖"],[data-loc*="→千湖"],[data-loc*="去千湖"],[data-loc*="至千湖"]){--tx:0.81;--ty:0.54;--z0:1.6;--hd:block;--hl:" · 往千湖的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往塘心岛"],[data-loc*="→塘心岛"],[data-loc*="去塘心岛"],[data-loc*="至塘心岛"],[data-loc*="往千湖王城"],[data-loc*="→千湖王城"],[data-loc*="去千湖王城"],[data-loc*="至千湖王城"]){--tx:0.8091;--ty:0.5357;--z0:1.6;--hd:block;--hl:" · 往塘心岛的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往蜜酒丘陵"],[data-loc*="→蜜酒丘陵"],[data-loc*="去蜜酒丘陵"],[data-loc*="至蜜酒丘陵"]){--tx:0.8545;--ty:0.732;--z0:1.6;--hd:block;--hl:" · 往蜜酒丘陵的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往穴镇"],[data-loc*="→穴镇"],[data-loc*="去穴镇"],[data-loc*="至穴镇"]){--tx:0.8602;--ty:0.6812;--z0:1.6;--hd:block;--hl:" · 往穴镇的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往蜜酒丘陵后头塌了顶的山谷"],[data-loc*="→蜜酒丘陵后头塌了顶的山谷"],[data-loc*="去蜜酒丘陵后头塌了顶的山谷"],[data-loc*="至蜜酒丘陵后头塌了顶的山谷"]){--tx:0.8636;--ty:0.7486;--z0:1.6;--hd:block;--hl:" · 往蜜酒丘陵后头塌了顶的山谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往熔铁炉心"],[data-loc*="→熔铁炉心"],[data-loc*="去熔铁炉心"],[data-loc*="至熔铁炉心"]){--tx:0.71;--ty:0.79;--z0:1.6;--hd:block;--hl:" · 往熔铁炉心的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往轰鸣断崖"],[data-loc*="→轰鸣断崖"],[data-loc*="去轰鸣断崖"],[data-loc*="至轰鸣断崖"],[data-loc*="往外炉"],[data-loc*="→外炉"],[data-loc*="去外炉"],[data-loc*="至外炉"],[data-loc*="往断崖桥"],[data-loc*="→断崖桥"],[data-loc*="去断崖桥"],[data-loc*="至断崖桥"]){--tx:0.66;--ty:0.84;--z0:1.6;--hd:block;--hl:" · 往轰鸣断崖的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往轰鸣断崖崖下的河"],[data-loc*="→轰鸣断崖崖下的河"],[data-loc*="去轰鸣断崖崖下的河"],[data-loc*="至轰鸣断崖崖下的河"]){--tx:0.7063;--ty:0.8034;--z0:1.6;--hd:block;--hl:" · 往轰鸣断崖崖下的河的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往龙眠天脊"],[data-loc*="→龙眠天脊"],[data-loc*="去龙眠天脊"],[data-loc*="至龙眠天脊"]){--tx:0.8;--ty:0.11;--z0:1.6;--hd:block;--hl:" · 往龙眠天脊的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往霜眠群峰"],[data-loc*="→霜眠群峰"],[data-loc*="去霜眠群峰"],[data-loc*="至霜眠群峰"]){--tx:0.78;--ty:0.17;--z0:1.6;--hd:block;--hl:" · 往霜眠群峰的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往插鳞石"],[data-loc*="→插鳞石"],[data-loc*="去插鳞石"],[data-loc*="至插鳞石"]){--tx:0.7886;--ty:0.1536;--z0:1.6;--hd:block;--hl:" · 往插鳞石的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往逆鳞谷"],[data-loc*="→逆鳞谷"],[data-loc*="去逆鳞谷"],[data-loc*="至逆鳞谷"]){--tx:0.7945;--ty:0.1429;--z0:1.6;--hd:block;--hl:" · 往逆鳞谷的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往红枝厅"],[data-loc*="→红枝厅"],[data-loc*="去红枝厅"],[data-loc*="至红枝厅"]){--tx:0.4977;--ty:0.3457;--z0:1.6;--hd:block;--hl:" · 往红枝厅的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往跪牛坡"],[data-loc*="→跪牛坡"],[data-loc*="去跪牛坡"],[data-loc*="至跪牛坡"]){--tx:0.4977;--ty:0.3357;--z0:1.6;--hd:block;--hl:" · 往跪牛坡的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往桦岭"],[data-loc*="→桦岭"],[data-loc*="去桦岭"],[data-loc*="至桦岭"]){--tx:0.2968;--ty:0.2557;--z0:1.6;--hd:block;--hl:" · 往桦岭的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往石臼"],[data-loc*="→石臼"],[data-loc*="去石臼"],[data-loc*="至石臼"]){--tx:0.3;--ty:0.2507;--z0:1.6;--hd:block;--hl:" · 往石臼的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往熊口"],[data-loc*="→熊口"],[data-loc*="去熊口"],[data-loc*="至熊口"],[data-loc*="往横在山口上的冰洞"],[data-loc*="→横在山口上的冰洞"],[data-loc*="去横在山口上的冰洞"],[data-loc*="至横在山口上的冰洞"]){--tx:0.3273;--ty:0.215;--z0:1.6;--hd:block;--hl:" · 往熊口的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往羊圈坡"],[data-loc*="→羊圈坡"],[data-loc*="去羊圈坡"],[data-loc*="至羊圈坡"]){--tx:0.33;--ty:0.2107;--z0:1.6;--hd:block;--hl:" · 往羊圈坡的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往坐着的人"],[data-loc*="→坐着的人"],[data-loc*="去坐着的人"],[data-loc*="至坐着的人"]){--tx:0.3741;--ty:0.1479;--z0:1.6;--hd:block;--hl:" · 往坐着的人的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往绳渡"],[data-loc*="→绳渡"],[data-loc*="去绳渡"],[data-loc*="至绳渡"]){--tx:0.3736;--ty:0.3129;--z0:1.6;--hd:block;--hl:" · 往绳渡的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往九窖"],[data-loc*="→九窖"],[data-loc*="去九窖"],[data-loc*="至九窖"]){--tx:0.4114;--ty:0.4;--z0:1.6;--hd:block;--hl:" · 往九窖的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往断柱坪"],[data-loc*="→断柱坪"],[data-loc*="去断柱坪"],[data-loc*="至断柱坪"]){--tx:0.4386;--ty:0.4179;--z0:1.6;--hd:block;--hl:" · 往断柱坪的路上"}
+.sz-map.sz-map.sz-map[data-e="moon"]:is([data-loc*="往数星坡"],[data-loc*="→数星坡"],[data-loc*="去数星坡"],[data-loc*="至数星坡"]){--tx:0.8159;--ty:0.4271;--z0:1.6;--hd:block;--hl:" · 往数星坡的路上"}

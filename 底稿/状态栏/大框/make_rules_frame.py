@@ -47,7 +47,10 @@ MAP_HTML = ('</ol></details></div></div></div></div></section><section class="sz
             '<div class="mz">' + MAP_ZB + '<label class="mzb mme"><input type="radio" name="sz-mp"><b>我在哪</b></label></div></div>'
             '<div class="ml">' + MAP_LEG + '</div>'
             '<div class="mc"><i class="mc-a"></i><span class="mc-t"><b class="mc-n"></b><small class="mc-r"></small><em class="mc-lv"></em><span class="mc-d"></span></span></div></div>')
-rule('地图页', r'/^([^§]*§底座｜(?:纪元：)?迷宫纪[^\s\n]{0,44} · \d{1,2}[:：]\d{2}\s?[^\n·]{0,20}· ((?:[^\s"]| (?!· )){1,60}) · [\s\S]*)\n[ⓂⓈ]?ⓩ\s*$/', '$1\n' + MAP_HTML + 'ⓔ\nⓩ')
+rule('地图页', r'/^([^§]*§底座｜(?:纪元：)?迷宫纪(?=\d{4})(?!1000年)[^\s\n]{0,44} · \d{1,2}[:：]\d{2}\s?[^\n·]{0,20}· ((?:[^\s"]| (?!· )){1,60}) · [\s\S]*)\n[ⓂⓈ]?ⓩ\s*$/', '$1\n' + MAP_HTML + 'ⓔ\nⓩ')
+# 12-01 前四纪各一张地图页（era_map.py，方向稿 前四纪地图页_方向稿.md）。1001 那一条上面收窄成只认四位数的年份、不认 1000 年，前传不再落到它头上
+import era_map as _EM
+R.extend(_EM.rules(MAP_CELL, BACK))
 rule('去回车', r'/\r/g', '')
 rule('去行首空白', r'/^[ \t　]+' + G + '/gm', '')
 rule('记录行的半角竖线', r'/^(§[^\n|]{1,12})\|' + G + '/gm', '$1｜')
