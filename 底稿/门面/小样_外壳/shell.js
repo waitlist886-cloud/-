@@ -129,7 +129,16 @@
 
   /* ---------- 世界观速览（11-29，common/quickref.js）：牌桌上常在的一枚（横屏左上角，竖屏右边贴边、排在喇叭底下），点开盖一层整页，八节。
      不自动弹（沙箱里记不住看没看过）。开着的时候牌桌停画；书、建档开着的时候这一枚跟大图书馆那一枚一起收起（样子在 common/quickref.css 的 #qrBtn）。 ---------- */
-  if (window.QuickRef) {
+  /* 12-03：规则之书（common/rulebook.js）替下速览那一枚：钮还叫 #qrBtn（位置照旧），点开是规则之书，速览的八节并在它入门那一章头上。
+     规则之书没载到（老缓存、文件没取到）才退回原来的速览。剧透那一道开关跟书、图书馆是同一个。 */
+  if (window.RuleBook) {
+    const qrBtn = mk('button', 'qrBtn', RuleBook.entryHTML(window.A));
+    qrBtn.type = 'button'; qrBtn.setAttribute('aria-label', '规则之书：头一回来，先看这里');
+    RuleBook.init({ A: window.A, spoil: () => spoil, setSpoil: (v) => { spoil = v; if (window.Library) Library.syncSpoil(); if (window.Codex) Codex.syncSpoil(); },
+      onOpen: () => { window.__tbPause = true; }, onClose: () => { if (!cur && buildEl.hidden && !libOpen() && !(window.Codex && Codex.isOpen())) window.__tbPause = false; } });
+    qrBtn.addEventListener('click', () => RuleBook.open());
+    setTimeout(() => qrBtn.classList.add('on'), 1500);
+  } else if (window.QuickRef) {
     const qrBtn = mk('button', 'qrBtn', QuickRef.entryHTML);
     qrBtn.type = 'button'; qrBtn.setAttribute('aria-label', '世界观速览：第一次来，先看这里');
     QuickRef.init({ onOpen: () => { window.__tbPause = true; }, onClose: () => { if (!cur && buildEl.hidden && !libOpen() && !(window.Codex && Codex.isOpen())) window.__tbPause = false; } });

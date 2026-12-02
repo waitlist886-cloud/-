@@ -66,7 +66,7 @@ def copy():
             if rel.startswith('__pycache__'):
                 continue
             if rel == '.':
-                files = [f for f in files if f in ('codex.js', 'codex.css', 'atlas.js', 'atlas.css', 'life.js', 'life.css', 'library.js', 'library.css', 'quickref.js', 'quickref.css')]      # 顶上只拷页面要载的这几个（世界之书、图鉴、大图书馆）；脚本、说明、推图床的清单（front*.json）都不拷
+                files = [f for f in files if f in ('codex.js', 'codex.css', 'atlas.js', 'atlas.css', 'life.js', 'life.css', 'library.js', 'library.css', 'quickref.js', 'quickref.css', 'rulebook.js', 'rulebook.css')]      # 顶上只拷页面要载的这几个（世界之书、图鉴、大图书馆）；脚本、说明、推图床的清单（front*.json）都不拷
             elif rel.split(os.sep)[0] not in ('data', 'assets'):
                 continue
             elif rel.replace(os.sep, '/').startswith('assets/lib/plates') and d != '小样_外壳':

@@ -132,6 +132,16 @@
         "8774"
       ],
       "port": 8774
+    },
+    {
+      "name": "front-utf8b",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-I",
+        "E:/aldran_art/底稿/门面/共用/utf8_server.py",
+        "8776"
+      ],
+      "port": 8776
     }
   ]
 }

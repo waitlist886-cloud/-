@@ -257,6 +257,7 @@
     isOpen: function () { return opened; },
     cur: function () { return cur; },
     count: SECS.length,
+    secs: SECS,          /* 12-03：规则之书把这八节并进入门那一章（rulebook.js 的 quickHTML），那时候这一层自己不建 */
     entryHTML: '<span class="qb-card" aria-hidden="true"><i></i>' + ic('star') + '</span><span class="qb-t"><b>世界观速览</b><em>第一次来，先看这里</em></span>'
   };
   window.QuickRef = api;
