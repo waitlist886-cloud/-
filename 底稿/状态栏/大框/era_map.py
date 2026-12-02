@@ -250,10 +250,13 @@ def build_css(key, pins, subs, regs, img_base):
     w('@media (max-width:639px){%s .mwhere::after{flex-basis:100%%;margin-left:0;padding-left:0;text-align:left}}' % S)
     for z, _, c, _ in KIND:
         w('%s .ml [data-z="%s"]{--c:%s}' % (S, z, c))
+    af = os.path.join(OUT, 'art.json')      # 12-02 地标原画（era_map_art.py push 写的）：有图的地点卡片左边出画
+    arts = json.load(open(af, encoding='utf-8')).get(key, {}) if os.path.exists(af) else {}
     for p in pins:
         w('%s .m[data-l="%s"]{--x:%s%%;--y:%s%%;--c:%s;--t:%s}' % (S, p['n'], p['x'], p['y'], dict((k[0], k[2]) for k in KIND)[p['z']], p['t']))
-        w('%s:has(.m[data-l="%s"] input:checked){--fx:%s;--fy:%s;--n:%s;--r:%s;--lv:%s;--d:%s;--ad:none}' % (
-            S, p['n'], round(p['x'] / 100, 4), round(p['y'] / 100, 4), cs(p['n']), cs(p['k'] + ' · ' + ('主要' if p['main'] else '次要')), cs(years_text(p['a'], p['b'], E)), cs(p['d'])))
+        w('%s:has(.m[data-l="%s"] input:checked){--fx:%s;--fy:%s;--n:%s;--r:%s;--lv:%s;--d:%s;%s}' % (
+            S, p['n'], round(p['x'] / 100, 4), round(p['y'] / 100, 4), cs(p['n']), cs(p['k'] + ' · ' + ('主要' if p['main'] else '次要')), cs(years_text(p['a'], p['b'], E)), cs(p['d']),
+            '--art:url("%s");--ad:block' % arts[p['n']] if p['n'] in arts else '--ad:none'))
     # 照年份藏：同一段年份的几处并一条
     by = {}
     for p in pins:
