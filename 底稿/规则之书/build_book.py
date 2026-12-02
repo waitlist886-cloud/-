@@ -39,6 +39,8 @@ CHAPS = [
 ]
 GROUP_ORDER = {'器物': ['月银纪', '纷争纪', '山铜纪', '迷宫纪', '凡世至强与传奇']}
 TIER = {'明面': 0, '剧透': 1, '真相': 2}
+# 收稿时改的档：笔记标的是剧透，整条讲的其实是真相层的事（见 收稿改动.py 开头）
+TIER_FIX = {'千风之种': '真相'}
 ESC = html.escape
 
 
@@ -127,7 +129,7 @@ def main():
         gi = list(groups[ci]).index(e['组'])
         groups[ci][e['组']].append(n)
         d = drafts.get(e['名'])
-        t = TIER.get(e['档'], 0)
+        t = TIER.get(TIER_FIX.get(e['名'], e['档']), 0)
         row = {'n': e['名'], 'c': ci, 'g': gi, 't': t, 'w': 1 if d else 0}
         if e.get('扩展'):
             row['x'] = e['扩展']
@@ -182,6 +184,8 @@ def main():
             k, v = m.group(1).strip(), m.group(2).strip()
             if k in seen or len(k) > 14:
                 continue
+            if r['t'] == 1:
+                continue          # 剧透档的条，名词的解释也可能带剧透，不进公开的名词表
             seen.add(k)
             (gloss_truth if r['t'] == 2 else gloss).append([k, v, n])
 
