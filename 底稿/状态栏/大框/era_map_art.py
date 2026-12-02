@@ -84,6 +84,18 @@ def git(cwd, *a):
     return r.stdout
 
 
+def has_bars(path):
+    try:
+        from PIL import Image
+        im = Image.open(path)
+        g = im.convert('L')
+        w, h = g.size
+        xs = range(0, w, max(1, w // 60))
+        return int(all(max(g.getpixel((x, y)) for x in xs) < 14 for y in (2, 8, h - 9, h - 3)))
+    except Exception:
+        return 0
+
+
 def trim_bars(im):
     # 12-02 Midjourney 有几张自己带了上下黑边（宽银幕那种），地图卡上是一条黑带：整行近乎全黑的从上下剪掉，再居中裁回 16:9
     g = im.convert('L')
@@ -109,8 +121,10 @@ def trim_bars(im):
 
 
 def cmd_push():
+    # 12-03 一纪一个孤立分支（前传一档单独一支）：960 张 webp 合起来一百多 MB，jsDelivr 一个分支过了 50 MB 取不到（card_css 撞过）。
+    # 每回把本地这一支的图整支重推（图在 底稿/地图/原画_四纪/<纪名>/，不进库），art.json 里各支钉各自的提交号。
     from PIL import Image
-    found = {}
+    groups = {}
     for key, ji, pre in ERAS:
         rows = load_list(ji)
         by_id = {r['编号']: r for r in rows}
@@ -118,6 +132,7 @@ def cmd_push():
         d = os.path.join(ART, ji)
         if not os.path.isdir(d):
             continue
+        seen = set()
         for fn in sorted(os.listdir(d)):
             stem, ext = os.path.splitext(fn)
             if ext.lower() not in ('.png', '.jpg', '.jpeg', '.webp'):
@@ -127,37 +142,43 @@ def cmd_push():
             if not r:
                 print('认不出是哪一处，跳过：', ji, fn)
                 continue
-            if (key, r['名字']) in found:
+            if r['名字'] in seen:
                 continue
+            seen.add(r['名字'])
             im = trim_bars(Image.open(os.path.join(d, fn)).convert('RGB'))
             w = 1280
             im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
             buf = io.BytesIO()
-            im.save(buf, 'WEBP', quality=82, method=6)
-            found[(key, r['名字'])] = (r['编号'], buf.getvalue())
-    if not found:
+            im.save(buf, 'WEBP', quality=80, method=6)
+            br = 'st5_art_%s%s' % (key, '1' if key == 'maze' and r['档'] == '一' else ('2' if key == 'maze' else ''))
+            groups.setdefault(br, []).append((key, r['名字'], r['编号'], buf.getvalue()))
+    if not groups:
         raise SystemExit('一张图也没有')
-    tmp = tempfile.mkdtemp(prefix='ghmapart_')
-    try:
-        url = 'https://github.com/%s.git' % REPO
-        git(tmp, 'clone', '-q', '--depth', '1', '--branch', BRANCH, url, 'r')
-        wd = os.path.join(tmp, 'r')
-        os.makedirs(os.path.join(wd, 'art'), exist_ok=True)
-        for (key, name), (pid, data) in found.items():
-            open(os.path.join(wd, 'art', pid + '.webp'), 'wb').write(data)
-        git(wd, 'add', '-A')
-        if git(wd, 'status', '--porcelain').strip():
-            git(wd, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'st5_map：前四纪地标原画 %d 张' % len(found))
-            git(wd, 'push', '-q', url, 'HEAD:refs/heads/%s' % BRANCH)
-        commit = git(wd, 'rev-parse', 'HEAD').strip()
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
-    base = 'https://cdn.jsdelivr.net/gh/%s@%s/art/' % (REPO, commit)
     out = {}
-    for (key, name), (pid, data) in found.items():
-        out.setdefault(key, {})[name] = base + pid + '.webp'
+    url = 'https://github.com/%s.git' % REPO
+    for br, items in sorted(groups.items()):
+        size = sum(len(x[3]) for x in items)
+        assert size < 48 * 1048576, ('这一支过了 48 MB，要再拆', br, size)
+        tmp = tempfile.mkdtemp(prefix='ghmapart_')
+        try:
+            wd = os.path.join(tmp, 'r')
+            os.makedirs(os.path.join(wd, 'art'))
+            git(wd, 'init', '-q')
+            git(wd, 'checkout', '-q', '-b', br)
+            for key, name, pid, data in items:
+                open(os.path.join(wd, 'art', pid + '.webp'), 'wb').write(data)
+            git(wd, 'add', '-A')
+            git(wd, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', '%s：前四纪地标原画 %d 张' % (br, len(items)))
+            git(wd, 'push', '-q', '-f', url, 'HEAD:refs/heads/%s' % br)
+            commit = git(wd, 'rev-parse', 'HEAD').strip()
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        base = 'https://cdn.jsdelivr.net/gh/%s@%s/art/' % (REPO, commit)
+        for key, name, pid, data in items:
+            out.setdefault(key, {})[name] = base + pid + '.webp'
+        print('推了 %s %d 张 %.1f MB %s' % (br, len(items), size / 1048576, commit[:10]))
     json.dump(out, open(os.path.join(OUT, 'art.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('推了', len(found), '张', base, {k: len(v) for k, v in out.items()})
+    print('合计', {k: len(v) for k, v in out.items()})
 
 
 def img_url(u):
@@ -270,8 +291,9 @@ def cmd_sort():
     cand = [(r[2], norm(r[6])) for r in recs]
     found, miss = {}, []
     for d in dirs:
-        for fn in sorted(os.listdir(d)):
-            p = os.path.join(d, fn)
+        for dp, _, fns in os.walk(d):
+          for fn in sorted(fns):
+            p = os.path.join(dp, fn)
             if not fn.lower().endswith('.png'):
                 continue
             desc = norm(png_desc(p))
@@ -279,7 +301,10 @@ def cmd_sort():
                 miss.append((fn, '图里没有提示词'))
                 continue
             best, score = None, 0.0
-            for pid, en in cand:
+            hit = [pid for pid, en in cand if en[:80] in desc]   # 先找一字不差的，几百张图时不用逐条比
+            if len(hit) == 1:
+                best, score = hit[0], 1.0
+            for pid, en in (cand if not best else []):
                 if en[:60] in desc:
                     sc = 1.0
                 else:
@@ -291,6 +316,8 @@ def cmd_sort():
                 miss.append((fn, '最像 %s，只对上 %.0f%%' % (best, score * 100)))
                 continue
             found.setdefault(best, []).append((fn, p, score))
+    for pid in found:   # 12-03 一组四张都下来了：不带上下黑边的排前头
+        found[pid].sort(key=lambda v: (has_bars(v[1]), v[0]))
     print('认出 %d 处（%d 张），认不出 %d 张' % (len(found), sum(len(v) for v in found.values()), len(miss)))
     names = {r[2]: r[3] for r in recs}
     for pid in sorted(found):

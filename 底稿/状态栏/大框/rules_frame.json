@@ -833,8 +833,8 @@
  },
  {
   "name": "浮栏·主角",
-  "regex": "/ⓟ始\\n(?=[\\s\\S]*?\\n§面板｜身份｜([^｜\\n\"<>]{1,14})[^\\n]*\\n)(?=[\\s\\S]*?\\n§面板｜资源｜(HP \\d{1,6}\\/\\d{1,6} MP \\d{1,6}\\/\\d{1,6} SP \\d{1,6}\\/\\d{1,6} 架势 \\d{1,6}\\/\\d{1,6}))/",
-  "replaceString": "ⓟ始\n§角色｜$1｜主角\n§角色签｜主角｜主角\n§角色行｜状态｜$2\n",
+  "regex": "/ⓟ始\\n(?=[\\s\\S]*?\\n§面板｜身份｜([^｜\\n\"<>]{1,14})[^\\n]*\\n)(?=[\\s\\S]*?\\n§面板｜资源｜(HP \\d{1,6}\\/\\d{1,6} MP \\d{1,6}\\/\\d{1,6} SP \\d{1,6}\\/\\d{1,6} 架势 \\d{1,6}\\/\\d{1,6}))(?=[\\s\\S]*?\\n§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4})|)/",
+  "replaceString": "ⓟ始\n§角色｜$1｜主角｜ⓟ设$3-$4-$5\n§角色签｜主角｜主角\n§角色行｜状态｜$2\n",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -843,6 +843,14 @@
   "name": "浮栏·改名",
   "regex": "/^§角色(?=[\\s\\S]*\\nⓟ终)/gm",
   "replaceString": "§浮",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "浮栏·人·主角",
+  "regex": "/^§浮｜(([^｜\\n·\"<>]{1,12})[^｜\\n\"<>]{0,20})｜主角｜ⓟ设([^｜\\n\"<>]{0,24})$(?=(?:(?!\\n§浮｜)[\\s\\S]){0,3000}?\\n§浮行｜状态｜HP (\\d{1,6})\\/(\\d{1,6}) MP (\\d{1,6})\\/(\\d{1,6}) SP [^ ｜\\n]{1,14} 架势 (\\d{1,6})\\/(\\d{1,6})|)(?=(?:(?!\\n§浮｜)[\\s\\S]){0,3000}?\\n§浮行｜此刻｜(?:动作[ ：:]|)([^｜\\n\"<>]{0,30})(?:｜ ?增益[ ：:]([^｜\\n\"<>]{0,90})|)(?:｜ ?减益[ ：:]([^｜\\n\"<>]{0,90})|)|)/gm",
+  "replaceString": "</span></label><label class=\"sz-pfc\" data-pc=\"$3\" data-portrait=\"$2\" style=\"--hv:$4;--hm:$5\"><input type=\"checkbox\"><i class=\"sz-pfa\" data-n=\"$1\"></i><b class=\"sz-pfn\">$2</b><span class=\"sz-pfb\" data-hp=\"$4\"><i class=\"hp\" style=\"--v:$4;--m:$5\"></i><i class=\"mp\" style=\"--v:$6;--m:$7\"></i><i class=\"st\" style=\"--v:$8;--m:$9\"></i></span><span class=\"sz-pfi\"><i class=\"a\" data-v=\"$10\" title=\"$10\"></i><s>、$11</s><del>、$12</del></span><span class=\"sz-pfk\"><b class=\"k-n\">$1</b>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1097,8 +1105,8 @@
  },
  {
   "name": "判·主角",
-  "regex": "/(<span class=\"jg-w [lr])(\" data-portrait=\"(?:(?:你|我|主角|玩家)\"(?=[\\s\\S]*\\n§面板｜身份｜[^｜\\n]{1,30}｜([^｜\\n\"<>]{0,12})｜[^｜\\n]{0,12}｜([^｜\\n\"<>]{0,6}))|([^\"]{1,12})\"(?=[\\s\\S]*\\n§面板｜身份｜\\5(?:[·・（( ][^｜\\n]{0,20}|)｜([^｜\\n\"<>]{0,12})｜[^｜\\n]{0,12}｜([^｜\\n\"<>]{0,6}))))(?=[\\s\\S]*\\n§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})|)/g",
-  "replaceString": "$1 jg-pc$2 data-r=\"$3$6\" data-g=\"$4$7\" data-e=\"$8\"",
+  "regex": "/(<span class=\"jg-w [lr])(\" data-portrait=\"(?:(?:你|我|主角|玩家)\"(?=[\\s\\S]*\\n§面板｜身份｜[^｜\\n]{1,30}｜([^｜\\n\"<>]{0,12})｜[^｜\\n]{0,12}｜([^｜\\n\"<>]{0,6}))|([^\"]{1,12})\"(?=[\\s\\S]*\\n§面板｜身份｜\\5(?:[·・（( ][^｜\\n]{0,20}|)｜([^｜\\n\"<>]{0,12})｜[^｜\\n]{0,12}｜([^｜\\n\"<>]{0,6}))))(?=[\\s\\S]*\\n§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4})|)/g",
+  "replaceString": "$1 jg-pc$2 data-r=\"$3$6\" data-g=\"$4$7\" data-e=\"$8\" data-pc=\"$8-$9-$10\"",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1409,8 +1417,8 @@
  },
  {
   "name": "主角·立绘·预设",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^\\n]*)(?=[\\s\\S]*?§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4}))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-$5)!important;--fsz:300% 300%!important;--art:var(--pca-$3-$4-$5)!important;--por:var(--pcp-$3-$4-$5)!important;--init:var(--pci-$3-$4-$5)!important}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5)!important;--pcsz:var(--pcs-$3-$4-$5)!important;--pcon:var(--pcn-$3-$4-$5)!important;--art:var(--pca-$3-$4-$5)!important;--por:var(--pcp-$3-$4-$5)!important}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)!important}</style>$1",
+  "regex": "/<div class=\"sz-say\" data-portrait=\"([^\"]{1,14})\"(?=[\\s\\S]*?§面板｜身份｜\\1[·・（( ｜][^\\n]*\\n[\\s\\S]*?§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4}))/g",
+  "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-pc=\"$2-$3-$4\"",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1432,25 +1440,17 @@
   "applyMode": "front-end"
  },
  {
-  "name": "主角·立绘·照身份·大族",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(兽耳族|半兽人|提夫林|半身人|兽人|龙裔|精灵|魔族|矮人|人类)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "主角·立绘·照身份·分支",
-  "regex": "/(§面板｜身份｜([^｜\\n·（(<>\"\\s]{1,14})[^｜\\n]{0,20}｜[^｜\\n]*(边境提夫林|迷宫都市人|垒生半兽人|丘陵半身人|营地半兽人|商旅半身人|火门提夫林|混居半兽人|赎罪者之后|列车提夫林|市集半身人|天脊龙裔|断崖矮人|铃尾狐族|圣堂属民|苍银龙裔|被捡到的|赤焰龙裔|垒工矮人|林猎支系|逐风狼族|圣域之卵|高等精灵|帝都魔族|城市兽耳|骨谷孤雏|契约矮人|炉脉矮人|晨曦人|暗精灵|夜翼系|白骸系|木精灵|轰狱系|海港人|绯宴系|梦魇系|蔷薇人|深潮系|月镜人|半精灵|契约民|风铃人|炎角系|远裔|垒民)[^｜\\n]*｜[^｜\\n]*｜([男女])[^\\n]*)(?![\\s\\S]*?§面板｜立绘[｜:：][^\\n]{0,24}?(?:预设·|https?:|不要))/",
-  "replaceString": "<style>.custom-styles .sz-say[data-portrait=\"$2\"],.custom-styles .sz-pfc[data-portrait=\"$2\"],.custom-styles .jg-w.jg-pc{--face:var(--pcf-$3-$4-默认);--fsz:300% 300%;--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认);--init:var(--pci-$3-$4-默认)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-默认);--pcsz:var(--pcs-$3-$4-默认);--pcon:var(--pcn-$3-$4-默认);--art:var(--pca-$3-$4-默认);--por:var(--pcp-$3-$4-默认)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-默认)}</style>$1",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
   "name": "主角·衣着",
   "regex": "/<i class=\"sz-doll-fig\">(?=[\\s\\S]*?§面板｜立绘｜[^\\n]*?衣着[:：]([^｜\\n]{1,4}))/",
   "replaceString": "<i class=\"sz-doll-fig\" data-o=\"$1\">",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "主角·立绘·人形",
+  "regex": "/<i class=\"sz-doll-fig\"((?: data-o=\"[^\"]*\"|))>(?=[\\s\\S]*?§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4}))/",
+  "replaceString": "<i class=\"sz-doll-fig\"$1 data-pc=\"$2-$3-$4\">",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

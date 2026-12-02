@@ -49,35 +49,17 @@ def presets():
 
 
 def css_lines():
-    """一个预设一组变量，挂在外壳上（:root 平台换成 .custom-styles），对话框和面板那一段样式照键指过来。"""
+    """12-03 一个预设一条规则，认 data-pc（显示规则把「§面板｜立绘｜预设·族属·性别·体格」的键写到主角的对话框、浮栏那一格、检定面板那一边、面板人形上）。
+    原来是一个预设一组变量挂在外壳上（198 个预设加一百多组「默认」的别名，2170 个自定义属性压在根上，整页每个元素都继承），
+    玩家说从加了主角立绘那一回起手机上巨卡、头像闪、页面隔两分钟自己重载。根上的表拿掉，样式照键直接给图，一条回复管自己的，不串到别的回复上。"""
     lines = []
     for nm, u in sorted(presets().items()):
         k = nm.replace('·', '-')
-        v = ['--pcp-%s:url("%s")' % (k, u['por']), '--pcf-%s:url("%s")' % (k, u['face']), '--pci-%s:none' % k, '--pcs-%s:auto 100%%' % k,
-             '--pcn-%s:1' % k, '--pcz-%s:block' % k]
+        v = ['--face:url("%s")' % u['face'], '--fsz:300% 300%', '--por:url("%s")' % u['por'], '--init:none',
+             '--pcd:url("%s")' % u['por'], '--pcsz:auto 100%', '--pcon:1', '--pczd:block']
         if u['art']:
-            v.append('--pca-%s:url("%s")' % (k, u['art']))
-        lines.append(':root:has(#conversation){%s}' % ';'.join(v))
-    # 11-30 玩家截图（前传，高等精灵女主角，立绘和头像都空着）：建档默认「不要立绘」，凭证写 立绘：无，回复里没有 §面板｜立绘 的预设，
-    # 面板上那一道深色剪影在前传的深棕底上看不见。显示层兜底（make_rules_frame 的「主角·立绘·照身份」）：没写预设也没贴图的，
-    # 照身份那一行的族属、性别挑一张，所以这里给每一族每一性别添一组「默认」（中间那一种体格），光写大族名的照下面 BASE_FOLK 指过去。
-    pre = presets()
-    by = {}
-    for nm in pre:
-        f, s, b = nm.split('·')
-        by.setdefault((f, s), []).append(b)
-    def pick(f, s):
-        bs = by.get((f, s), [])
-        for want in ('均匀', '中等'):
-            if want in bs:
-                return want
-        return bs[0] if bs else None
-    for (f, s) in sorted(by):
-        lines.append(alias(f, s, f, s, pick(f, s)))
-    for base, f in BASE_FOLK.items():
-        for s in ('男', '女'):
-            if pick(f, s):
-                lines.append(alias(base, s, f, s, pick(f, s)))
+            v.append('--art:url("%s")' % u['art'])
+        lines.append(':is(.sz-say,.sz-pfc,.jg-w,.sz-doll-fig)[data-pc="%s"]{%s}' % (k, ';'.join(x + '!important' for x in v)))
     return lines
 
 

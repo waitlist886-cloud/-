@@ -264,30 +264,28 @@ F = '([^｜\\n]*)'
 # ---- 面板：档案那一栏 ----
 # 11-10 主角立绘（pc_portrait.py）：面板里一行 §面板｜立绘｜预设·族属·性别·体格｜衣着:常服（或者图片地址），回复里放一段样式，
 # 主角开口的对话框照身份那一行的名字认头像，面板上的人形换成这一套立绘，点开放大用艺术照；预设没画的照旧是剪影
-rule('主角·立绘·预设', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘｜预设·([^｜\n·<>"\s;:{}]{1,8})·([男女])·([^｜\n·<>"\s;:{}]{1,4}))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:var(--pcf-$3-$4-$5);--fsz:300% 300%;--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5);--init:var(--pci-$3-$4-$5)}.custom-styles .sz-doll-fig{--pcd:var(--pcp-$3-$4-$5);--pcsz:var(--pcs-$3-$4-$5);--pcon:var(--pcn-$3-$4-$5);--art:var(--pca-$3-$4-$5);--por:var(--pcp-$3-$4-$5)}.custom-styles .sz-doll-fig{--pczd:var(--pcz-$3-$4-$5)}</style>$1')
+# 12-03 预设不再放样式：主角开口的对话框（名字「·」前那一段跟 §面板｜身份 的姓名对得上的）写上 data-pc=族属-性别-体格，样式照键给图（pc_portrait.css_lines）。
+# 这时候 §话 已经展开、§面板 那几行还是原文。只在对话框的开标签上往后看，一条回复几十处。
+rule('主角·立绘·预设', r'/<div class="sz-say" data-portrait="([^"]{1,14})"(?=[\s\S]*?§面板｜身份｜\1[·・（( ｜][^\n]*\n[\s\S]*?§面板｜立绘｜预设·([^｜\n·<>"\s;:{}]{1,8})·([男女])·([^｜\n·<>"\s;:{}]{1,4}))/g',
+     '<div class="sz-say" data-portrait="$1" data-pc="$2-$3-$4"')
 rule('主角·立绘·地址·头像', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘[｜:：]\s*[^｜\nh<]{0,10}?(https?:\/\/[^\s"\'<>()\\｜]{8,400})[^｜\n]{0,4}｜\s*头像[:：]\s*[^｜\nh<]{0,4}?(https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜]))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$4");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
 rule('主角·立绘·地址', r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^\n]*)(?=[\s\S]*?§面板｜立绘[｜:：]\s*[^｜\nh<]{0,10}?(https?:\/\/[^\s"\'<>()\\｜]{8,400})(?![^\s"\'<>()\\｜])(?![^｜\n]{0,4}｜\s*头像))/', '<style>.custom-styles .sz-say[data-portrait="$2"]{--face:url("$3");--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:url("$3");--por:none}.custom-styles .sz-doll-fig{--pcd:url("$3");--pcsz:contain;--pcon:0;--art:url("$3");--por:none;--pczd:block}</style>$1')
 # 11-25 检定面板主角那一边也用这一套（judge_fx.py「判·主角」给那一边挂了 jg-pc）：上面三条放的样式多认一个 .jg-w.jg-pc
-for _r in R[-3:]:
-    assert _r['name'].startswith('主角·立绘·') and _r['replaceString'].count('.custom-styles .sz-say[data-portrait="$2"]{') == 1, _r['name']
+for _r in R[-2:]:
+    assert _r['name'].startswith('主角·立绘·地址') and _r['replaceString'].count('.custom-styles .sz-say[data-portrait="$2"]{') == 1, _r['name']
     _r['replaceString'] = _r['replaceString'].replace('.custom-styles .sz-say[data-portrait="$2"]{', '.custom-styles .sz-say[data-portrait="$2"],.custom-styles .sz-pfc[data-portrait="$2"],.custom-styles .jg-w.jg-pc{')
 # 12-01 玩家（深海提督）截图：主角贴了自己的图，头像成了九格小脸。早一条回复贴了图（--face 是那张图、--fsz:cover），新一条模型漏写了立绘那一行，
 # 下面「照身份」的兜底挑了高等精灵女的预设九格表情图，样式是全页通用的，后来的 --face 盖掉了前头的图，--fsz:cover 还留着，九格整张缩进了圆框。
 # 改成：自己挑的（预设、贴图）一律 !important，整段对话里出现过一回就压得住兜底；兜底那两条去掉 !important，只在从来没挑过的时候起作用。
-for _r in R[-3:]:
+for _r in R[-2:]:
     _r['replaceString'] = re.sub(r'(--[a-z0-9-]+:[^;{}]+?)(?<!!important)(?=[;}])', lambda m: m.group(1) + '!important', _r['replaceString'])
 # 11-30 玩家截图（前传，高等精灵女主角，立绘和头像都空着）：建档默认「不要立绘」，凭证写 立绘：无，回复里没有预设和贴图。
 # 兜底：没写预设、没贴图、也没写「不要」的，照身份那一行（§面板｜身份｜名｜族属｜年龄｜性别｜…）的族属和性别挑「默认」那一套
 # （pc_portrait.css_lines 的 alias：每族每性别中间那一种体格，光写大族名的照 BASE_FOLK）。先认大族名、再认各支，后写的样式排在后头、盖得住前头的。
-import pc_portrait as _PC
-_FOLK_ALL = _PC.folk_names()
-_FOLK_BASE = '|'.join(f for f in _FOLK_ALL if f in _PC.BASE_FOLK)
-_FOLK_SUB = '|'.join(f for f in _FOLK_ALL if f not in _PC.BASE_FOLK)
-_AUTO_REP = R[-3]['replaceString'].replace('!important', '').replace('-$3-$4-$5', '-$3-$4-默认')
-assert R[-3]['name'] == '主角·立绘·预设' and '默认' in _AUTO_REP and '$5' not in _AUTO_REP
-for _nm, _fk in (('主角·立绘·照身份·大族', _FOLK_BASE), ('主角·立绘·照身份·分支', _FOLK_SUB)):
-    rule(_nm, r'/(§面板｜身份｜([^｜\n·（(<>"\s]{1,14})[^｜\n]{0,20}｜[^｜\n]*(' + _fk + r')[^｜\n]*｜[^｜\n]*｜([男女])[^\n]*)(?![\s\S]*?§面板｜立绘[｜:：][^\n]{0,24}?(?:预设·|https?:|不要))/', _AUTO_REP)
+# 12-03 玩家：建档头像选了无，对话里还出默认立绘，叫模型别加以后头像一闪一闪、页面重载。「照身份」那两条兜底拿掉：
+# 立绘写 无、不要，或者漏写那一行的，这一条回复就不出主角立绘（对话框出名字头一个字，面板出剪影），不再照族属挑一张。
 rule('主角·衣着', r'/<i class="sz-doll-fig">(?=[\s\S]*?§面板｜立绘｜[^\n]*?衣着[:：]([^｜\n]{1,4}))/', '<i class="sz-doll-fig" data-o="$1">')
+rule('主角·立绘·人形', r'/<i class="sz-doll-fig"((?: data-o="[^"]*"|))>(?=[\s\S]*?§面板｜立绘｜预设·([^｜\n·<>"\s;:{}]{1,8})·([男女])·([^｜\n·<>"\s;:{}]{1,4}))/', '<i class="sz-doll-fig"$1 data-pc="$2-$3-$4">')
 rule('主角·立绘·收', r'/§面板｜立绘[｜:：][^\n]*\n?/g', '')
 rule('容貌·去空杯', r'/(§面板｜容貌｜[^\n]*) · -(?=｜)/', '$1')
 rule('档案·容貌', r'/ⓐ([\s\S]*)§面板｜容貌｜' + '｜'.join([F] * 6) + '｜评＝' + F + '｜魅力＝([^·\\n]{1,4})·([^\\n]*)/',
