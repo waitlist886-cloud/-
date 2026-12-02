@@ -84,6 +84,30 @@ def git(cwd, *a):
     return r.stdout
 
 
+def trim_bars(im):
+    # 12-02 Midjourney 有几张自己带了上下黑边（宽银幕那种），地图卡上是一条黑带：整行近乎全黑的从上下剪掉，再居中裁回 16:9
+    g = im.convert('L')
+    w, h = g.size
+    xs = range(0, w, max(1, w // 80))
+
+    def dark(y):
+        return max(g.getpixel((x, y)) for x in xs) < 14
+    t = 0
+    while t < h // 4 and dark(t):
+        t += 1
+    b = 0
+    while b < h // 4 and dark(h - 1 - b):
+        b += 1
+    if t > 3 or b > 3:
+        im = im.crop((0, t, w, h - b))
+        w, h = im.size
+        nw = round(h * 16 / 9)
+        if nw < w:
+            x0 = (w - nw) // 2
+            im = im.crop((x0, 0, x0 + nw, h))
+    return im
+
+
 def cmd_push():
     from PIL import Image
     found = {}
@@ -105,7 +129,7 @@ def cmd_push():
                 continue
             if (key, r['名字']) in found:
                 continue
-            im = Image.open(os.path.join(d, fn)).convert('RGB')
+            im = trim_bars(Image.open(os.path.join(d, fn)).convert('RGB'))
             w = 1280
             im = im.resize((w, round(w * im.height / im.width)), Image.LANCZOS)
             buf = io.BytesIO()
@@ -206,5 +230,83 @@ def cmd_pull():
     print('取了 %d，跳过 %d，没取到 %d；本地一共 %d 处有链接记录' % (ok, skip, bad, len(state)))
 
 
+def png_desc(path):
+    # Midjourney 下载的 png 在 tEXt 里写着 Description（整段提示词），文件名只留提示词开头几个词，认不出是哪一处
+    import struct
+    d = open(path, 'rb').read()
+    if d[:8] != bytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]):
+        return ''
+    i = 8
+    while i + 8 <= len(d):
+        n = struct.unpack('>I', d[i:i + 4])[0]
+        t = d[i + 4:i + 8]
+        if t == b'tEXt':
+            k, _, v = d[i + 8:i + 8 + n].partition(bytes([0]))
+            if k == b'Description':
+                return v.decode('utf-8', 'replace')
+        if t == b'IDAT':
+            break
+        i += 12 + n
+    return ''
+
+
+def norm(s):
+    s = s.lower()
+    s = re.sub(r'--\w+.*$', '', s)   # 参数以后都不算
+    return re.sub(r'[^a-z]+', ' ', s).strip()
+
+
+def cmd_sort():
+    # 用户把 Midjourney 的图原样放进一个或几个文件夹，照图里写着的提示词认出是哪一处，拷成 <纪名>/<编号>.png。
+    #   era_map_art.py sort <文件夹> [<文件夹>…] [--apply]   不加 --apply 只报
+    # 认法：拿 底稿/地图/原画_四纪/页面/prompts.json 里每一处的英文画面，跟图里的提示词比最长的公共一段（去掉题材词和画风词以后）。
+    # 同一处有几张的，取文件名排前头的那一张，别的列出来给用户挑；认不出的列出来。
+    import difflib
+    import shutil as _sh
+    apply = '--apply' in sys.argv
+    dirs = [a for a in sys.argv[2:] if not a.startswith('--')]
+    recs = json.load(open(os.path.join(ART, '页面', 'prompts.json'), encoding='utf-8'))
+    ji_dir = {pre: ji for key, ji, pre in ERAS}
+    cand = [(r[2], norm(r[6])) for r in recs]
+    found, miss = {}, []
+    for d in dirs:
+        for fn in sorted(os.listdir(d)):
+            p = os.path.join(d, fn)
+            if not fn.lower().endswith('.png'):
+                continue
+            desc = norm(png_desc(p))
+            if not desc:
+                miss.append((fn, '图里没有提示词'))
+                continue
+            best, score = None, 0.0
+            for pid, en in cand:
+                if en[:60] in desc:
+                    sc = 1.0
+                else:
+                    m = difflib.SequenceMatcher(None, en, desc, autojunk=False).find_longest_match(0, len(en), 0, len(desc))
+                    sc = m.size / max(1, len(en))
+                if sc > score:
+                    best, score = pid, sc
+            if score < 0.5:
+                miss.append((fn, '最像 %s，只对上 %.0f%%' % (best, score * 100)))
+                continue
+            found.setdefault(best, []).append((fn, p, score))
+    print('认出 %d 处（%d 张），认不出 %d 张' % (len(found), sum(len(v) for v in found.values()), len(miss)))
+    names = {r[2]: r[3] for r in recs}
+    for pid in sorted(found):
+        v = found[pid]
+        extra = '' if len(v) == 1 else '（另有 %d 张：%s）' % (len(v) - 1, '、'.join(f[:12] + '…' + f[-12:] for f, _, _ in v[1:]))
+        print('  %s %s ← %s…%s %s' % (pid, names[pid], v[0][0][:14], v[0][0][-14:], extra))
+        if apply:
+            dst_dir = os.path.join(ART, ji_dir[pid[0]])
+            os.makedirs(dst_dir, exist_ok=True)
+            for f in os.listdir(dst_dir):
+                if f.startswith(pid + '.'):
+                    os.remove(os.path.join(dst_dir, f))
+            _sh.copyfile(v[0][1], os.path.join(dst_dir, pid + '.png'))
+    for fn, why in miss:
+        print('  认不出', fn[:40], why)
+
+
 if __name__ == '__main__':
-    {'list': cmd_list, 'push': cmd_push, 'pull': cmd_pull}[sys.argv[1]]()
+    {'list': cmd_list, 'push': cmd_push, 'pull': cmd_pull, 'sort': cmd_sort}[sys.argv[1]]()
