@@ -226,6 +226,10 @@ async function pass(w, h, mobile, pre) {
     if (!r) { if (!mobile) report.push(`\n━━ 页 ${k}：点不到页签`); continue; }
     const tag = String(n++).padStart(2, '0');
     await shot(`${pre}${tag}_${k}.png`);
+    if (opt.click) {   // click=选择器：切到这一页以后点一下（收缩框的把手这类），再截一张 _点开
+      const hit = await evalJs(`(()=>{const last=[...document.querySelectorAll('.rili-markdown-renderer')].pop();const e=[...last.querySelectorAll(${JSON.stringify(opt.click)})].find((x)=>x.offsetParent);if(!e)return 0;e.click();return 1})()`);
+      if (hit) { await sleep(400); await shot(`${pre}${tag}_${k}_点开.png`); }
+    }
     if (opt.panescroll) {
       const sc = await evalJs(`(()=>{const last=[...document.querySelectorAll('.rili-markdown-renderer')].pop();const b=[...last.querySelectorAll('.sz-pane>.sz-pane-body')].find((x)=>x.offsetParent);if(!b||b.scrollHeight<=b.clientHeight+4)return 0;b.scrollTop=${Number(opt.panescroll)};return b.scrollTop})()`);
       if (sc) { await sleep(300); await shot(`${pre}${tag}_${k}_页里滚.png`); await evalJs(`(()=>{const last=[...document.querySelectorAll('.rili-markdown-renderer')].pop();const b=[...last.querySelectorAll('.sz-pane>.sz-pane-body')].find((x)=>x.offsetParent);if(b)b.scrollTop=0;return 1})()`); }

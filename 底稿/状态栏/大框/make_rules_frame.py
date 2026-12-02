@@ -215,7 +215,7 @@ opener(['背包', '物品'], 'bag', '背包与仓库', BAGTOP)
 opener('见闻', 'news', '冒险见闻')
 opener('记忆', 'mem', '记忆')
 rule('同行开页', r'/^§角色｜/m',
-     CLOSE + '<section class="sz-page sz-pane p-party"><div class="sz-pane-head"><i></i><b>同行与在场</b>%s</div><div class="sz-pane-body"><div class="sz-npcs"><div hidden><div>§角色｜' % BACK)
+     CLOSE + '<section class="sz-page sz-pane p-party"><div class="sz-pane-head"><i></i><b>同行与在场</b>%s</div><div class="sz-pane-body"><div class="sz-npcs"><label class="sz-npx"><input type="checkbox"><i></i></label><div hidden><div>§角色｜' % BACK)
 # 背包页头的钱和负重在面板那一行，趁它还没展开先抄过去
 # 钱的三格：迷宫纪写巴尔、索恩、便士，月银纪 8081 年以后写金币、银币、铜币，以前世上没有通行的钱，写金、银、铜，是秤上的折算（月银纪·钱与兑那一条）
 COIN_NAMES = [('巴尔', '索恩', '便士'), ('金币', '银币', '铜币'), ('金', '银', '铜')]

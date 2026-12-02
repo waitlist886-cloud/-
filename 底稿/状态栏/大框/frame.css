@@ -677,6 +677,42 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .sz-npcs:has(>.sz-npc:nth-child(22 of .sz-npc)){--nn:22}
 .sz-npcs:has(>.sz-npc:nth-child(23 of .sz-npc)){--nn:23}
 .sz-npcs:has(>.sz-npc:nth-child(24 of .sz-npc)){--nn:24}
+.sz-npcs:has(>.sz-npc:nth-child(25 of .sz-npc)){--nn:25}
+.sz-npcs:has(>.sz-npc:nth-child(26 of .sz-npc)){--nn:26}
+.sz-npcs:has(>.sz-npc:nth-child(27 of .sz-npc)){--nn:27}
+.sz-npcs:has(>.sz-npc:nth-child(28 of .sz-npc)){--nn:28}
+.sz-npcs:has(>.sz-npc:nth-child(29 of .sz-npc)){--nn:29}
+.sz-npcs:has(>.sz-npc:nth-child(30 of .sz-npc)){--nn:30}
+.sz-npcs:has(>.sz-npc:nth-child(31 of .sz-npc)){--nn:31}
+.sz-npcs:has(>.sz-npc:nth-child(32 of .sz-npc)){--nn:32}
+.sz-npcs:has(>.sz-npc:nth-child(33 of .sz-npc)){--nn:33}
+.sz-npcs:has(>.sz-npc:nth-child(34 of .sz-npc)){--nn:34}
+.sz-npcs:has(>.sz-npc:nth-child(35 of .sz-npc)){--nn:35}
+.sz-npcs:has(>.sz-npc:nth-child(36 of .sz-npc)){--nn:36}
+.sz-npcs:has(>.sz-npc:nth-child(37 of .sz-npc)){--nn:37}
+.sz-npcs:has(>.sz-npc:nth-child(38 of .sz-npc)){--nn:38}
+.sz-npcs:has(>.sz-npc:nth-child(39 of .sz-npc)){--nn:39}
+.sz-npcs:has(>.sz-npc:nth-child(40 of .sz-npc)){--nn:40}
+.sz-npcs:has(>.sz-npc:nth-child(41 of .sz-npc)){--nn:41}
+.sz-npcs:has(>.sz-npc:nth-child(42 of .sz-npc)){--nn:42}
+.sz-npcs:has(>.sz-npc:nth-child(43 of .sz-npc)){--nn:43}
+.sz-npcs:has(>.sz-npc:nth-child(44 of .sz-npc)){--nn:44}
+.sz-npcs:has(>.sz-npc:nth-child(45 of .sz-npc)){--nn:45}
+.sz-npcs:has(>.sz-npc:nth-child(46 of .sz-npc)){--nn:46}
+.sz-npcs:has(>.sz-npc:nth-child(47 of .sz-npc)){--nn:47}
+.sz-npcs:has(>.sz-npc:nth-child(48 of .sz-npc)){--nn:48}
+.sz-npcs:has(>.sz-npc:nth-child(49 of .sz-npc)){--nn:49}
+.sz-npcs:has(>.sz-npc:nth-child(50 of .sz-npc)){--nn:50}
+.sz-npcs:has(>.sz-npc:nth-child(51 of .sz-npc)){--nn:51}
+.sz-npcs:has(>.sz-npc:nth-child(52 of .sz-npc)){--nn:52}
+.sz-npcs:has(>.sz-npc:nth-child(53 of .sz-npc)){--nn:53}
+.sz-npcs:has(>.sz-npc:nth-child(54 of .sz-npc)){--nn:54}
+.sz-npcs:has(>.sz-npc:nth-child(55 of .sz-npc)){--nn:55}
+.sz-npcs:has(>.sz-npc:nth-child(56 of .sz-npc)){--nn:56}
+.sz-npcs:has(>.sz-npc:nth-child(57 of .sz-npc)){--nn:57}
+.sz-npcs:has(>.sz-npc:nth-child(58 of .sz-npc)){--nn:58}
+.sz-npcs:has(>.sz-npc:nth-child(59 of .sz-npc)){--nn:59}
+.sz-npcs:has(>.sz-npc:nth-child(60 of .sz-npc)){--nn:60}
 .sz-t>.sz-tip[data-t="阿卡迪亚大迷宫"]{--c:" · 迷宫";--g:"世界中央那道裂口往下的一百层。公会的纪录止于第五十五层，黑潮远征最远打到第五十七层。"}
 .sz-t:has(>.sz-tip[data-t="阿卡迪亚大迷宫"])~.sz-t:has(>.sz-tip[data-t="阿卡迪亚大迷宫"]){color:inherit;text-decoration:none;cursor:inherit;pointer-events:none}
 :is(p,.sz-say):has(.sz-tip[data-t="阿卡迪亚大迷宫"])~* .sz-t:has(>.sz-tip[data-t="阿卡迪亚大迷宫"]),:is(p,.sz-say):has(.sz-tip[data-t="阿卡迪亚大迷宫"])~.sz-t:has(>.sz-tip[data-t="阿卡迪亚大迷宫"]){color:inherit;text-decoration:none;cursor:inherit;pointer-events:none}
@@ -2202,16 +2238,31 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 /* ---------- 同行：头像一排，点谁看谁；左边一幅立绘，右边状态，底下分页，一次只看一页 ---------- */
 .rili-markdown-renderer:has(.sz-hud) .sz-npcs{display:grid;grid-template-columns:repeat(auto-fill,68px);justify-content:start;gap:0 8px}
 .rili-markdown-renderer:has(.sz-hud) .sz-npc{display:contents}
-.rili-markdown-renderer:has(.sz-hud) .sz-av{grid-row:1;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;margin-bottom:16px}
+.rili-markdown-renderer:has(.sz-hud) .sz-av{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;margin-bottom:16px}
 .rili-markdown-renderer:has(.sz-hud) .sz-av i{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-style:normal;font-family:var(--fm-serif);font-size:22px;color:var(--fm-head);background:var(--face, none) 0 0/var(--fsz, 300% 300%) no-repeat, radial-gradient(circle at 50% 28%, var(--fm-por1), var(--fm-por2));box-shadow:inset 0 0 0 1px var(--fm-edge2), 0 4px 12px rgb(0 0 0 / .35);transition:transform .16s, box-shadow .16s}
 .rili-markdown-renderer:has(.sz-hud) .sz-av i::before{content:attr(data-n);display:var(--init, block);width:1em;overflow:hidden;white-space:nowrap}
 .rili-markdown-renderer:has(.sz-hud) .sz-av b{max-width:68px;font-size:11.5px!important;font-weight:500!important;color:var(--fm-ink2)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rili-markdown-renderer:has(.sz-hud) .sz-av:hover i{transform:translateY(-2px)}
 .rili-markdown-renderer:has(.sz-hud) .sz-npc:has(>.sz-av input:checked)>.sz-av i,.rili-markdown-renderer:has(.sz-hud) .sz-npcs:not(:has(.sz-av input:checked)) div[hidden] + .sz-npc>.sz-av i{box-shadow:inset 0 0 0 1.5px var(--fm-acc2), 0 0 0 3px color-mix(in srgb, var(--fm-acc) 25%, transparent), 0 0 18px color-mix(in srgb, var(--fm-acc2) 50%, transparent)}
 .rili-markdown-renderer:has(.sz-hud) .sz-npc:has(>.sz-av input:checked)>.sz-av b,.rili-markdown-renderer:has(.sz-hud) .sz-npcs:not(:has(.sz-av input:checked)) div[hidden] + .sz-npc>.sz-av b{color:var(--fm-acc2)!important}
-.rili-markdown-renderer:has(.sz-hud) .sz-npc-b{display:none;grid-row:2;grid-column:1 / -1;grid-template-columns:232px minmax(0,1fr);column-gap:22px;align-items:start;animation:sz-up .3s ease-out both}
+.rili-markdown-renderer:has(.sz-hud) .sz-npc-b{display:none;order:2;grid-column:1 / -1;grid-template-columns:232px minmax(0,1fr);column-gap:22px;align-items:start;animation:sz-up .3s ease-out both}
 .rili-markdown-renderer:has(.sz-hud) .sz-npc:has(>.sz-av input:checked)>.sz-npc-b,.rili-markdown-renderer:has(.sz-hud) .sz-npcs:not(:has(.sz-av input:checked)) div[hidden] + .sz-npc>.sz-npc-b{display:grid}
 .rili-markdown-renderer:has(.sz-hud) .sz-npc-b>*{grid-column:-2 / -1;min-width:0}
+/* 12-03 收缩框（玩家：城里人一多后面的不显示；用户：默认一排，人多了可以保持一排，也可以下拉不限排数）。
+   .sz-npx 是头像排底下的一道把手（勾选框），排在头像后头、档案前头（靠 order 排：头像 0、把手 1、档案 2、魔宠坐骑 3，都自动落行）；收着的时候电脑上只留头七位，手机上照旧一排横着滑，点开都折行排满 */
+.rili-markdown-renderer:has(.sz-hud) .sz-npcs>.sz-pet{order:3}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx{display:none;order:1;grid-column:1 / -1;align-items:center;gap:10px;box-sizing:border-box;margin:-8px 0 12px;cursor:pointer;counter-reset:nn var(--nn, 0);-webkit-tap-highlight-color:transparent}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx>input{position:absolute;opacity:0;pointer-events:none}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx::before,.rili-markdown-renderer:has(.sz-hud) .sz-npx::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--fm-line))}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx::after{transform:scaleX(-1)}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx>i{flex:none;padding:2px 14px;border-radius:12px;font-style:normal;font-size:11.5px;letter-spacing:.06em;color:var(--fm-ink2);background:var(--fm-panel);box-shadow:inset 0 0 0 1px var(--fm-line);transition:color .16s, box-shadow .16s}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx>i::before{content:"展开全部 " counter(nn) " 人 ▾"}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx:has(>input:checked)>i::before{content:"收起 ▴"}
+.rili-markdown-renderer:has(.sz-hud) .sz-npx:hover>i{color:var(--fm-acc2);box-shadow:inset 0 0 0 1px var(--fm-acc)}
+@media (min-width:1100px){
+  .rili-markdown-renderer:has(.sz-hud) .sz-npcs:has(>.sz-npc:nth-child(8 of .sz-npc))>.sz-npx{display:flex}
+  .rili-markdown-renderer:has(.sz-hud) .sz-npcs:not(:has(>.sz-npx input:checked))>.sz-npc:nth-child(n+8 of .sz-npc)>.sz-av{display:none}
+}
 .rili-markdown-renderer:has(.sz-hud) .sz-npc[data-walkon] .sz-npc-b{grid-template-columns:minmax(0,1fr)}
 .rili-markdown-renderer:has(.sz-hud) .sz-npc[data-walkon] .sz-por{display:none}
 /* 立绘位：2:3，翻长的档案时它跟着。有图（portraits.json）就是图，没有图先留一个披斗篷的影子和名字头一个字 */
@@ -2665,8 +2716,13 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
      档案那一块在第二行占满这几格，粘在窗口左边（sticky），滑头像时它不跟着走；宽用 100cqw（这一排自己的宽），不认 cqw 的退回屏宽减边 */
   .rili-markdown-renderer:has(.sz-hud) .sz-npcs{container-type:inline-size;grid-template-columns:repeat(var(--nn, 1), 62px);grid-auto-columns:62px;column-gap:6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
   .rili-markdown-renderer:has(.sz-hud) .sz-npcs::-webkit-scrollbar{display:none}
-  .rili-markdown-renderer:has(.sz-hud) .sz-av{margin-bottom:12px}
+  .rili-markdown-renderer:has(.sz-hud) .sz-av{grid-row:1;margin-bottom:12px}
   .rili-markdown-renderer:has(.sz-hud) .sz-av b{max-width:62px}
+  /* 12-03 收缩框：六位起底下出把手（.sz-npx），点开改成折行、不限排数，档案那一块不再粘着 */
+  .rili-markdown-renderer:has(.sz-hud) .sz-npcs:has(>.sz-npc:nth-child(6 of .sz-npc))>.sz-npx{display:flex;position:sticky;left:0;width:calc(100vw - 60px);width:100cqw}
+  .rili-markdown-renderer:has(.sz-hud) .sz-npcs:has(>.sz-npx input:checked){grid-template-columns:repeat(auto-fill,62px);overflow:visible}
+  .rili-markdown-renderer:has(.sz-hud) .sz-npcs:has(>.sz-npx input:checked) .sz-av{grid-row:auto}
+  .rili-markdown-renderer:has(.sz-hud) .sz-npcs:has(>.sz-npx input:checked) :is(.sz-npc-b,.sz-npx){position:static;width:auto}
   .rili-markdown-renderer:has(.sz-hud) .sz-npc-b{position:sticky;left:0;width:calc(100vw - 60px);width:100cqw;grid-template-columns:104px minmax(0,1fr);column-gap:12px}
   .rili-markdown-renderer:has(.sz-hud) .sz-npc-b>*{grid-column:1 / -1}
   .rili-markdown-renderer:has(.sz-hud) .sz-npc-b>.sz-por{grid-column:1;grid-row:1 / span 2;position:relative;top:auto;margin-bottom:12px}
@@ -4789,9 +4845,10 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it:is([data-n*="真银"],[data-n*="秘银"],[data-n*="月银"]){--ix:10;--iy:13;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="铜矿"],[data-n*="铜砂"]){--ix:0;--iy:13;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="银矿"],[data-n*="银砂"]){--ix:1;--iy:13;--isp:initial;--iny:initial}
-.sz-it:is([data-n*="金矿"],[data-n*="金砂"],[data-n*="砂金"],[data-n*="金块"]){--ix:2;--iy:13;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="金矿"],[data-n*="金砂"],[data-n*="砂金"],[data-n*="金块"],[data-n*="金粒"]){--ix:2;--iy:13;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="山铜矿"],[data-n*="山铜原石"]){--ix:3;--iy:13;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="真银矿"],[data-n*="秘银矿"],[data-n*="月银矿"]){--ix:4;--iy:13;--isp:initial;--iny:initial}
+.sz-it[data-n*="盐"]{--ix:0;--iy:3;--isp:initial;--iny:initial}
 .sz-it[data-n*="肉"]{--ix:1;--iy:2;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="饼"],[data-n*="面包"],[data-n*="粮"]){--ix:0;--iy:2;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="水囊"],[data-n*="皮囊"],[data-n*="水壶"],[data-n*="水袋"]){--ix:2;--iy:2;--isp:initial;--iny:initial}
@@ -4932,7 +4989,6 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it:is([data-n*="铆钉"],[data-n*="山铜碎块"],[data-n*="山铜片"]){--ix:8;--iy:17;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="揭下来的活"],[data-n*="的约"],[data-n*="熏鱼的凭条"]){--ix:1;--iy:4;--isp:initial;--iny:initial}
 .sz-it[data-n*="旗角"]{--ix:5;--iy:3;--isp:initial;--iny:initial}
-.sz-it[data-n*="盐"]{--ix:0;--iy:3;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="机兵"],[data-n*="指节"],[data-n*="魔导零件"]){--ix:7;--iy:17;--isp:initial;--iny:initial}
 .sz-it[data-n*="烙铁"]{--ix:1;--iy:0;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="层带"],[data-n*="迷宫苔"],[data-n*="井壁"]){--ix:10;--iy:17;--isp:initial;--iny:initial}

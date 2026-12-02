@@ -206,7 +206,7 @@ def tables():
     for sel, x, y in [('笑', 1, 0), ('开怀|大笑|欢|喜', 2, 0), ('认真|肃|坚|决|冷|沉', 0, 1), ('怒|气', 1, 1), ('悲|哀|哭|泪|伤心|难过', 2, 1), ('惊|愕|诧', 0, 2), ('羞|赧|脸红', 1, 2), ('痛|受伤|咬牙', 2, 2)]:
         w('.sz-say:is(%s){--fx:%d;--fy:%d}' % (','.join('[data-em*="%s"]' % k for k in sel.split('|')), x, y))
     # 同行：数这一页有几个人（手机上头像一排横着滑，档案那一块要占满这几格才粘得住）
-    for k in range(1, 25):
+    for k in range(1, 61):
         w('.sz-npcs:has(>.sz-npc:nth-child(%d of .sz-npc)){--nn:%d}' % (k, k))
     # 正文里的专名：表在 glossary.tsv
     for g in (l.rstrip('\r\n').split('\t') for l in open(os.path.join(HERE, 'glossary.tsv'), encoding='utf-8') if l.strip() and not l.startswith('#')):
@@ -561,16 +561,31 @@ MODULES = r'''
 /* ---------- 同行：头像一排，点谁看谁；左边一幅立绘，右边状态，底下分页，一次只看一页 ---------- */
 @R@ .sz-npcs{display:grid;grid-template-columns:repeat(auto-fill,68px);justify-content:start;gap:0 8px}
 @R@ .sz-npc{display:contents}
-@R@ .sz-av{grid-row:1;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;margin-bottom:16px}
+@R@ .sz-av{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;margin-bottom:16px}
 @R@ .sz-av i{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-style:normal;font-family:var(--fm-serif);font-size:22px;color:var(--fm-head);background:var(--face, none) 0 0/var(--fsz, 300% 300%) no-repeat, radial-gradient(circle at 50% 28%, var(--fm-por1), var(--fm-por2));box-shadow:inset 0 0 0 1px var(--fm-edge2), 0 4px 12px rgb(0 0 0 / .35);transition:transform .16s, box-shadow .16s}
 @R@ .sz-av i::before{content:attr(data-n);display:var(--init, block);width:1em;overflow:hidden;white-space:nowrap}
 @R@ .sz-av b{max-width:68px;font-size:11.5px!important;font-weight:500!important;color:var(--fm-ink2)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @R@ .sz-av:hover i{transform:translateY(-2px)}
 @R@ .sz-npc:has(>.sz-av input:checked)>.sz-av i,@R@ .sz-npcs:not(:has(.sz-av input:checked)) div[hidden] + .sz-npc>.sz-av i{box-shadow:inset 0 0 0 1.5px var(--fm-acc2), 0 0 0 3px color-mix(in srgb, var(--fm-acc) 25%, transparent), 0 0 18px color-mix(in srgb, var(--fm-acc2) 50%, transparent)}
 @R@ .sz-npc:has(>.sz-av input:checked)>.sz-av b,@R@ .sz-npcs:not(:has(.sz-av input:checked)) div[hidden] + .sz-npc>.sz-av b{color:var(--fm-acc2)!important}
-@R@ .sz-npc-b{display:none;grid-row:2;grid-column:1 / -1;grid-template-columns:232px minmax(0,1fr);column-gap:22px;align-items:start;animation:sz-up .3s ease-out both}
+@R@ .sz-npc-b{display:none;order:2;grid-column:1 / -1;grid-template-columns:232px minmax(0,1fr);column-gap:22px;align-items:start;animation:sz-up .3s ease-out both}
 @R@ .sz-npc:has(>.sz-av input:checked)>.sz-npc-b,@R@ .sz-npcs:not(:has(.sz-av input:checked)) div[hidden] + .sz-npc>.sz-npc-b{display:grid}
 @R@ .sz-npc-b>*{grid-column:-2 / -1;min-width:0}
+/* 12-03 收缩框（玩家：城里人一多后面的不显示；用户：默认一排，人多了可以保持一排，也可以下拉不限排数）。
+   .sz-npx 是头像排底下的一道把手（勾选框），排在头像后头、档案前头（靠 order 排：头像 0、把手 1、档案 2、魔宠坐骑 3，都自动落行）；收着的时候电脑上只留头七位，手机上照旧一排横着滑，点开都折行排满 */
+@R@ .sz-npcs>.sz-pet{order:3}
+@R@ .sz-npx{display:none;order:1;grid-column:1 / -1;align-items:center;gap:10px;box-sizing:border-box;margin:-8px 0 12px;cursor:pointer;counter-reset:nn var(--nn, 0);-webkit-tap-highlight-color:transparent}
+@R@ .sz-npx>input{position:absolute;opacity:0;pointer-events:none}
+@R@ .sz-npx::before,@R@ .sz-npx::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--fm-line))}
+@R@ .sz-npx::after{transform:scaleX(-1)}
+@R@ .sz-npx>i{flex:none;padding:2px 14px;border-radius:12px;font-style:normal;font-size:11.5px;letter-spacing:.06em;color:var(--fm-ink2);background:var(--fm-panel);box-shadow:inset 0 0 0 1px var(--fm-line);transition:color .16s, box-shadow .16s}
+@R@ .sz-npx>i::before{content:"展开全部 " counter(nn) " 人 ▾"}
+@R@ .sz-npx:has(>input:checked)>i::before{content:"收起 ▴"}
+@R@ .sz-npx:hover>i{color:var(--fm-acc2);box-shadow:inset 0 0 0 1px var(--fm-acc)}
+@media (min-width:1100px){
+  @R@ .sz-npcs:has(>.sz-npc:nth-child(8 of .sz-npc))>.sz-npx{display:flex}
+  @R@ .sz-npcs:not(:has(>.sz-npx input:checked))>.sz-npc:nth-child(n+8 of .sz-npc)>.sz-av{display:none}
+}
 @R@ .sz-npc[data-walkon] .sz-npc-b{grid-template-columns:minmax(0,1fr)}
 @R@ .sz-npc[data-walkon] .sz-por{display:none}
 /* 立绘位：2:3，翻长的档案时它跟着。有图（portraits.json）就是图，没有图先留一个披斗篷的影子和名字头一个字 */
@@ -1024,8 +1039,13 @@ MODULES = r'''
      档案那一块在第二行占满这几格，粘在窗口左边（sticky），滑头像时它不跟着走；宽用 100cqw（这一排自己的宽），不认 cqw 的退回屏宽减边 */
   @R@ .sz-npcs{container-type:inline-size;grid-template-columns:repeat(var(--nn, 1), 62px);grid-auto-columns:62px;column-gap:6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
   @R@ .sz-npcs::-webkit-scrollbar{display:none}
-  @R@ .sz-av{margin-bottom:12px}
+  @R@ .sz-av{grid-row:1;margin-bottom:12px}
   @R@ .sz-av b{max-width:62px}
+  /* 12-03 收缩框：六位起底下出把手（.sz-npx），点开改成折行、不限排数，档案那一块不再粘着 */
+  @R@ .sz-npcs:has(>.sz-npc:nth-child(6 of .sz-npc))>.sz-npx{display:flex;position:sticky;left:0;width:calc(100vw - 60px);width:100cqw}
+  @R@ .sz-npcs:has(>.sz-npx input:checked){grid-template-columns:repeat(auto-fill,62px);overflow:visible}
+  @R@ .sz-npcs:has(>.sz-npx input:checked) .sz-av{grid-row:auto}
+  @R@ .sz-npcs:has(>.sz-npx input:checked) :is(.sz-npc-b,.sz-npx){position:static;width:auto}
   @R@ .sz-npc-b{position:sticky;left:0;width:calc(100vw - 60px);width:100cqw;grid-template-columns:104px minmax(0,1fr);column-gap:12px}
   @R@ .sz-npc-b>*{grid-column:1 / -1}
   @R@ .sz-npc-b>.sz-por{grid-column:1;grid-row:1 / span 2;position:relative;top:auto;margin-bottom:12px}

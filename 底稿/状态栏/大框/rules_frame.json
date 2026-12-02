@@ -1258,7 +1258,7 @@
  {
   "name": "同行开页",
   "regex": "/^§(角色|宠)｜/m",
-  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-party\"><div class=\"sz-pane-head\"><i></i><b><span class=\"lw\"><span class=\"w0\">同行与在场</span><span class=\"wm\">同行的人</span><span class=\"ws\">同一班的人</span><span class=\"wb\">团里的人</span></span></b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\"><div class=\"sz-npcs\"><div hidden><div>§$1｜",
+  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-party\"><div class=\"sz-pane-head\"><i></i><b><span class=\"lw\"><span class=\"w0\">同行与在场</span><span class=\"wm\">同行的人</span><span class=\"ws\">同一班的人</span><span class=\"wb\">团里的人</span></span></b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\"><div class=\"sz-npcs\"><label class=\"sz-npx\"><input type=\"checkbox\"><i></i></label><div hidden><div>§$1｜",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
