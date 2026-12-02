@@ -180,3 +180,9 @@
 #atl .at-panel .a-dom{margin-top:20px;padding-top:2px;border-top:1px solid var(--line)}
 #atl .at-panel .a-domh{font-size:15px;letter-spacing:.4em;color:#fff}
 #atl .at-panel .a-dom b{font-weight:400;color:var(--acc);letter-spacing:.12em}
+
+/* 12-01 名产与名锅：生活图标一格（life.webp，12 列 16 行） */
+#atl .a-lic{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(232,160,74,.22),#0e0f14 72%)}
+#atl .a-lic i{display:block;width:78%;aspect-ratio:1;background-size:1200% 1600%;background-repeat:no-repeat;background-position:calc(var(--x) * 100% / 11) calc(var(--y) * 100% / 15);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+#atl .a-hero .a-lic{width:200px;height:200px;border-radius:50%}
+#atl .a-trs{display:flex;flex-wrap:wrap;gap:4px 12px}#atl .a-trs span{white-space:nowrap;color:#f2d9a2}

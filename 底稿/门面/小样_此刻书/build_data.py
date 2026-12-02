@@ -324,6 +324,10 @@ def main():
                  periods=[dict(id='now', t='一千零一年', lb='', y='迷宫纪', y0=1001, y1=1001, img='assets/main.webp', part=None)],
                  pa=PA, people=P, foes=foes, gods=gods, beasts=[])
     json.dump(atlas, open(os.path.join(HERE, 'data', 'atlas.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+    # 12-01 名产与名锅（生活技能 DLC）：从 底稿/生活技能/成稿/ 抽，写进 atlas.json 的 goods
+    sys.path.insert(0, os.path.join(FRONT, '..', '生活技能'))
+    import atlas_goods
+    atlas_goods.apply(os.path.join(HERE, 'data', 'atlas.json'))
     print('atlas.json：人物', len(P), '（旅伴', sum(1 for x in P if x['at']['now'] == '旅伴'), '，相遇', sum(1 for x in P if x['at']['now'] == '相遇'),
           '，传奇', sum(1 for x in P if x['at']['now'] == '传奇'), '），没立绘的', [x['n'] for x in P if not x.get('key')], '，神', len(gods))
     json.dump({'pa': {k: [x['key'] for x in P if x.get('pa', [''])[0] == k] for k in PA}}, open(os.path.join(HERE, 'data', 'pa_keys.json'), 'w', encoding='utf-8'), ensure_ascii=False)

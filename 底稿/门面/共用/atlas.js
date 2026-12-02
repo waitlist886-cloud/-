@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const TABS = [['people', '人物'], ['foes', '强敌'], ['gods', '神'], ['beasts', '生物']];
+  const TABS = [['people', '人物'], ['foes', '强敌'], ['gods', '神'], ['beasts', '生物'], ['goods', '名产与名锅']];   // 12-01 名产与名锅只有此刻那一本有（底稿/生活技能/atlas_goods.py）
   const ELEM = { 赤火: '#e0654a', 橙冰: '#f0a35a', 黄岩: '#cfa94c', 绿草: '#7fb46a', 青风: '#5fc6c0', 蓝水: '#5b8fd8', 紫雷: '#a07ad8' };
   const SPL = '<button class="a-spl" type="button" aria-label="剧透开关"><i></i><span>剧透　<em class="off">关着</em><em class="on">开着</em></span></button>';
   let C = null, D = null, root = null, axis, bar, chips, list, panel, opened = false, ready = null, want = null, warmed = null;
@@ -195,6 +195,8 @@
     return `<span class="${cls}"><i class="a-spr" style="--c:${c};--r:${r};--x:${i % c};--y:${Math.floor(i / c)};background-image:url('${A('assets/pa/' + x.pa[0] + '.webp')}')"></i></span>`;
   }
   const sigil = (x) => `<span class="a-im a-sig" style="--el:${ELEM[(x.elem || '').replace(/[。，].*$/, '')] || 'var(--acc2)'}"><i>${esc((x.n || '').replace(/[，·（].*$/, '').slice(-1))}</i></span>`;
+  // 12-01 名产与名锅的图标：图床上那一张生活图标（12 列 16 行），格子照 ic
+  const lic = (x, cls) => (x.ic && D.lifeimg ? `<span class="${cls} a-lic"><i style="--x:${x.ic[0]};--y:${x.ic[1]};background-image:url('${esc(D.lifeimg)}')"></i></span>` : sigil(x));
   const pic = (u, pos) => (u ? `<span class="a-im"><img loading="lazy" decoding="async" alt="" src="${esc(u)}"${pos ? ` style="object-position:${pos}"` : ''}></span>` : '<span class="a-im none"></span>');
 
   function cardHTML(t, x, k) {
@@ -220,6 +222,9 @@
     } else if (t === 'gods') {
       im = pic(x.img, '50% 16%');
       sub = (x.tag ? x.tag + '，' : '') + (x.rule || '');
+    } else if (t === 'goods') {
+      im = lic(x, 'a-im');
+      sub = x.what || '';
     } else {
       im = sigil(x);
       sub = x.what || x.src || '';
@@ -288,6 +293,12 @@
       h += '<h3>在这几段里</h3>' + perChips(x.at, 10);
       const pid = x.prof ? (here && x.prof.includes(here) ? here : x.prof[0]) : null;
       if (pid) h += `<div class="a-btns"><button class="a-bt pri" type="button" data-prof="${pid}">看档案</button></div>`;
+    } else if (sel.t === 'goods') {
+      h += `<div class="a-hero a-sig">${lic(x, 'a-big')}</div><h2>${esc(x.n)}</h2>`;
+      h += `<p class="a-meta"><span class="a-tg">${esc(x.kind)}</span></p>`;
+      if (x.what) h += `<p class="a-tx">${esc(x.what)}</p>`;
+      if ((x.tr || []).length) h += '<h3>牌面</h3><p class="a-tx a-trs">' + x.tr.map((s) => `<span>${esc(s)}</span>`).join('') + '</p>';
+      for (const s of x.sec || []) h += `<h3>${esc(s[0])}</h3><p class="a-tx">${esc(s[1])}</p>`;
     } else {
       h += `<div class="a-hero a-sig">${sigil(x)}</div><h2>${esc(x.n)}</h2>`;
       h += `<p class="a-meta"><span class="a-tg">${esc(kindOf('beasts', x))}</span>${x.tier ? `<span class="a-tg lg">${esc(x.tier)}</span>` : ''}${x.rank ? `<span class="a-tg">${esc(x.rank.replace(/。$/, ''))}</span>` : ''}${x.elem ? `<span class="a-tg">${esc(x.elem.replace(/。$/, ''))}</span>` : ''}</p>`;

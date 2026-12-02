@@ -28,7 +28,7 @@ PLATES = os.path.join(HERE, 'assets', 'lib', 'plates')      # 书里的插图（
 # 哪一段将来过了 120MB（deploy_front.py 会报），再添一段、把一个厅挪过去。
 PLATE_SEG = {'ming': 'p1',
              'yuan': 'p2', 'shen': 'p2', 'moon': 'p2', 'strife': 'p2', 'bronze': 'p2', 'maze': 'p2', 'crown': 'p2', 'craft': 'p2', 'stage': 'p2',
-             'arcane': 'p3', 'child': 'p3', 'dragon': 'p3'}
+             'arcane': 'p3', 'child': 'p3', 'dragon': 'p3', 'hearth': 'p3'}
 PLATE_SEGS = sorted(set(PLATE_SEG.values()))
 
 
@@ -48,13 +48,14 @@ HALLS = [
     ('arcane', '奥法与工程厅', '奥法与工程厅', '先算，再做。做出第二台，才算真的'),
     ('crown', '星冠圣堂厅', '星冠圣堂厅', '七十二殿的祷书，描金的羊皮纸，一殿一卷'),
     ('craft', '行当的歌', '行当的歌', '抡锤的，放绳的，吹号的，干活时嘴里哼的那几句'),
+    ('hearth', '炉火廊', '炉火廊', '页边有油点和泥手印，翻到哪一页都闻得见香'),   # 12-01 生活技能 DLC：菜谱、育种手记、名产志
     ('child', '孩子的一架', '孩子的一架', '书角都卷着，是翻得最多的那几本'),
     ('stage', '戏台与说书', '戏台与说书', '往事上了台，唱大了，也唱远了'),
     ('past', '', '往前的廊', '书脊是烫的，抽不出来'),
     ('future', '', '往后的廊', '书脊一格比一格白，最末一格空着'),
 ]
 HALL_DEFAULT_PAPER = {'yuan': 'bone', 'ming': 'print', 'shen': 'vellum', 'moon': 'hide', 'strife': 'report', 'bronze': 'ledger',
-                      'maze': 'print', 'arcane': 'type', 'crown': 'vellum', 'craft': 'hide', 'child': 'kid', 'stage': 'bill', 'dragon': 'hide'}
+                      'maze': 'print', 'arcane': 'type', 'crown': 'vellum', 'craft': 'hide', 'child': 'kid', 'stage': 'bill', 'dragon': 'hide', 'hearth': 'ledger'}
 # 装帧那一行里的字 → 纸（先看到哪一样算哪一样，排在前头的优先）
 PAPER_KEYS = [('bill', ['戏单', '彩印', '戏本']), ('type', ['打字机']), ('rubbing', ['碑拓', '拓片', '拓本', '拓下', '拓的']),
               ('report', ['战报纸', '炭笔']), ('form', ['委托单']), ('annal', ['编年院']), ('vellum', ['羊皮纸', '描金']), ('hide', ['兽皮', '鞣过的', '鹿皮']),
