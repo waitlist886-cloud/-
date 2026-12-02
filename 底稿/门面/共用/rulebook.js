@@ -22,6 +22,64 @@
   var reduced = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  /* 界面上的字都在这张表里：底稿/规则之书/界面字/界面字.json，apply_ui.py apply 写进来。改字改那一份，别改这里。章的副题和介绍在 index.json 里。 */
+  /*T<*/var TX = {
+   "btn.sub": "开局引路，旅途备查",
+   "top.slogan": "旅途有惑，随时翻看",
+   "top.search": "搜规矩、器物与名词……",
+   "top.close": "合上",
+   "top.back": "返回",
+   "wait": "正在翻开书页……",
+   "fail": "书页一时没翻开，先合上再点开试试。",
+   "toc.home": "扉页",
+   "gloss.sub": "查清陌生名词",
+   "gloss.d": "路上碰见陌生的词，随时来这里查。每个词都有简短解释，点开还能去细讲它的条目。",
+   "gloss.kicker": "附录",
+   "gloss.lead": "共收了 {n} 个词，按拼音排列。点开就能跳去细讲它的条目。想直接找某个词，用顶上的搜索框更快。",
+   "home.p1": "牌桌上的规矩与奥尔德兰的风物，都收在这一册里。",
+   "home.p2": "不必从头读完，路上碰见什么再翻也不迟。",
+   "home.go": "初次落座，先从入门读起",
+   "home.find": "直接搜一个词",
+   "home.note": "全书共 {n} 条，现已写好 {m} 条，余下的书页还在陆续补齐。",
+   "chap.kicker": "第{n}章",
+   "gate.h": "留到旅途尽头，再推开这道门吧",
+   "gate.p": "这里记着世界最深的底，讲太古的三纪发生了什么、十兆背后是什么、门的后面又是什么。先去路上走一遭，日后再翻开，滋味好得多。",
+   "gate.open": "打开这一章",
+   "gate.ask": "真要推门？谜底揭开就合不上了。",
+   "gate.yes": "我想好了，打开",
+   "gate.no": "先留着不看",
+   "quick.h": "五分钟速览",
+   "quick.hs": "共八节，读完就能开局",
+   "quick.prev": "上一节",
+   "quick.next": "下一节",
+   "quick.more": "想细看各条，请往下翻",
+   "group.n": "{n} 条",
+   "group.fold": "，点名字展开",
+   "group.up": "回到「{x}」",
+   "e.alias": "别称：",
+   "e.ex": "举个例子",
+   "e.spoil": "剧透",
+   "e.spoil.off": "这里收起了一段剧透。",
+   "e.spoil.on": "打开剧透",
+   "e.lock": "开启「{x}」后才能看这一条。",
+   "e.lock.truth": "去「真相」那一章",
+   "e.todo": "这一页还在续写中。",
+   "e.loading": "正在翻到这一页……",
+   "e.ext": "需装扩展：",
+   "e.rel": "相关",
+   "e.era": "年代",
+   "e.can": "做得到什么",
+   "e.origin": "来历",
+   "pop.self": "细看这一条",
+   "pop.from": "出自「{x}」",
+   "s.h": "搜「{x}」",
+   "s.count": "条目 {n} 条，名词 {m} 个",
+   "s.none": "没找到相关内容。换个叫法试试吧，比如“护甲”“PV”“防御”是同一条。",
+   "s.locked": "需先开启「{x}」。",
+   "s.more": "还有 {n} 条，把词写细些吧。",
+   "s.from": "出自 {x}"
+  };/*>T*/
+  var F = function (k, a) { var t = TX[k] == null ? '' : String(TX[k]); if (a) for (var x in a) if (Object.prototype.hasOwnProperty.call(a, x)) t = t.split('{' + x + '}').join(a[x]); return esc(t); };
   var IC = {
     search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.4 5.4"/>',
     menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
@@ -92,7 +150,7 @@
     if (!T) return;
     var e = IDX.ents[T.e], txt = T.d || (e && e.s) || '';
     elPop.innerHTML = '<b>' + esc(k) + '</b><p>' + esc(txt) + '</p>'
-      + (e && !locked(e) && e.w ? '<button type="button" data-go="' + T.e + '">' + (T.self ? '看这一条' : '出自「' + esc(e.n) + '」') + ic('go') + '</button>' : '');
+      + (e && !locked(e) && e.w ? '<button type="button" data-go="' + T.e + '">' + (T.self ? F('pop.self') : F('pop.from', { x: e.n })) + ic('go') + '</button>' : '');
     elPop.hidden = false;
     var r = u.getBoundingClientRect(), R = root.getBoundingClientRect(), w = Math.min(340, R.width - 24);
     elPop.style.width = w + 'px';
@@ -114,11 +172,11 @@
   }
   function countW(ids) { var w = 0; ids.forEach(function (n) { w += IDX.ents[n].w; }); return w; }
   function chapIds(c) { var a = []; c.g.forEach(function (g) { a = a.concat(g.e); }); return a; }
-  var GLOSS = { id: 'gloss', n: '名词表', sub: '听不懂的词查这里' };
+  var GLOSS = { id: 'gloss', n: '名词表', sub: TX['gloss.sub'] || '' };
 
   /* ---------- 目录 ---------- */
   function renderToc() {
-    var h = '<button type="button" class="rb-tc rb-home' + (view.k === 'home' ? ' on' : '') + '" data-v="home"><b>扉页</b></button>';
+    var h = '<button type="button" class="rb-tc rb-home' + (view.k === 'home' ? ' on' : '') + '" data-v="home"><b>' + F('toc.home') + '</b></button>';
     IDX.chaps.forEach(function (c, ci) {
       var on = (view.k === 'chap' || view.k === 'group') && view.c === ci, tr = c.id === 'truth';
       if (tr) h += glossRow();
@@ -132,23 +190,23 @@
       h += '</div>';
     });
     elToc.querySelector('.rb-tocin').innerHTML = h;
-    function glossRow() { return '<button type="button" class="rb-tc' + (view.k === 'gloss' ? ' on' : '') + '" data-v="gloss"><i>词</i><b>名词表</b><em>' + GLOSS.sub + '</em></button>'; }
+    function glossRow() { return '<button type="button" class="rb-tc' + (view.k === 'gloss' ? ' on' : '') + '" data-v="gloss"><i>词</i><b>名词表</b><em>' + esc(GLOSS.sub) + '</em></button>'; }
   }
 
   /* ---------- 扉页 ---------- */
   function renderHome() {
     var total = IDX.ents.length, w = countW(IDX.ents.map(function (e, i) { return i; }));
     var h = '<div class="rb-hero' + (IDX.art.hero ? '' : ' rb-hero0') + '">' + (IDX.art.hero ? '<img alt="" src="' + A('common/assets/rule/hero.webp') + '">' : '')
-      + '<div class="rb-herot"><h1>规则之书</h1><p>这张卡的规矩、世界观和名词，用平常话写在一处。</p><p>不用从头读到尾。用到哪条，查哪条。</p>'
-      + '<div class="rb-heroa"><button type="button" class="rb-btn go" data-v="chap" data-c="0">头一回来，从入门读起' + ic('go') + '</button><button type="button" class="rb-btn" data-a="focus">' + ic('search') + '直接搜一个词</button></div></div></div>';
+      + '<div class="rb-herot"><h1>规则之书</h1><p>' + F('home.p1') + '</p><p>' + F('home.p2') + '</p>'
+      + '<div class="rb-heroa"><button type="button" class="rb-btn go" data-v="chap" data-c="0">' + F('home.go') + ic('go') + '</button><button type="button" class="rb-btn" data-a="focus">' + ic('search') + F('home.find') + '</button></div></div></div>';
     h += '<div class="rb-cards">';
     IDX.chaps.forEach(function (c, ci) {
       var ids = chapIds(c), tr = c.id === 'truth';
-      if (tr) h += card(GLOSS, 'gloss', IDX.gloss.length + ' 个词', '听到一个不认识的词，先来这里查。每个词一两句话，点得到讲它的那一条。', '词');
-      h += card(c, 'chap" data-c="' + ci, ids.length + ' 条', c.d, NUM[ci], tr && !truth);
+      if (tr) h += card(GLOSS, 'gloss', IDX.gloss.length + ' 个词', TX['gloss.d'] || '', '词');
+      h += card(c, 'chap" data-c="' + ci, F('group.n', { n: ids.length }), c.d, NUM[ci], tr && !truth);
     });
     h += '</div>';
-    if (w < total) h += '<p class="rb-note">' + ic('pen') + '这本书还在写：' + total + ' 条里写好了 ' + w + ' 条，没写的先占着位置。</p>';
+    if (w < total) h += '<p class="rb-note">' + ic('pen') + F('home.note', { n: total, m: w }) + '</p>';
     return h;
     function card(c, v, cnt, d, no, lk) {
       return '<button type="button" class="rb-card' + (lk ? ' lk' : '') + '" data-v="' + v + '">' + banner(c, 'sm') + '<span class="rb-cardt"><i>' + no + '</i><b>' + esc(c.n) + '</b><em>' + esc(c.sub) + '</em><small>' + cnt + '</small></span><span class="rb-cardd">' + esc(d) + '</span>' + (lk ? ic('lock', 'lk') : '') + '</button>';
@@ -157,7 +215,7 @@
 
   /* ---------- 一章 ---------- */
   function chapHead(c, ci, extra) {
-    return '<header class="rb-ch">' + banner(c) + '<div class="rb-cht"><small>第' + NUM[ci] + '章</small><h1>' + esc(c.n) + '<em>' + esc(c.sub) + '</em></h1></div></header>' + (extra || '');
+    return '<header class="rb-ch">' + banner(c) + '<div class="rb-cht"><small>' + F('chap.kicker', { n: NUM[ci] }) + '</small><h1>' + esc(c.n) + '<em>' + esc(c.sub) + '</em></h1></div></header>' + (extra || '');
   }
   function renderChap(ci) {
     var c = IDX.chaps[ci];
@@ -165,7 +223,7 @@
     var h = chapHead(c, ci, '<p class="rb-lead">' + esc(c.d) + '</p>');
     if (c.id === 'intro') h += quickHTML();
     h += '<div class="rb-gl">' + c.g.map(function (g, gi) {
-      return '<section class="rb-g"><button type="button" class="rb-gh" data-v="group" data-c="' + ci + '" data-g="' + gi + '">' + med(g.m, g.n.charAt(0)) + '<b>' + esc(g.n) + '</b><small>' + g.e.length + ' 条</small>' + ic('go') + '</button><div class="rb-chips">'
+      return '<section class="rb-g"><button type="button" class="rb-gh" data-v="group" data-c="' + ci + '" data-g="' + gi + '">' + med(g.m, g.n.charAt(0)) + '<b>' + esc(g.n) + '</b><small>' + F('group.n', { n: g.e.length }) + '</small>' + ic('go') + '</button><div class="rb-chips">'
         + g.e.map(function (n) { return chip(n, ci, gi); }).join('') + '</div></section>';
     }).join('') + '</div>';
     return h;
@@ -176,26 +234,26 @@
   }
   function truthGate() {
     return '<div class="rb-gate">' + (IDX.art.seal_truth ? '<img alt="" src="' + A('common/assets/rule/seal_truth.webp') + '">' : ic('lock', 'big'))
-      + '<h2>这是整个故事最后才该知道的事</h2><p>这一章写的是世界的底：太古的三纪到底发生了什么，十兆背后是什么，门的后面是什么。先玩过再回来看，味道好得多。</p>'
-      + (truthAsk ? '<p class="rb-ask">真的要看？看过就回不去了。</p><div class="rb-heroa"><button type="button" class="rb-btn go" data-a="truth-yes">我想好了，打开</button><button type="button" class="rb-btn" data-a="truth-no">算了，先不看</button></div>'
-        : '<div class="rb-heroa"><button type="button" class="rb-btn" data-a="truth-ask">' + ic('lock') + '打开这一章</button></div>') + '</div>';
+      + '<h2>' + F('gate.h') + '</h2><p>' + F('gate.p') + '</p>'
+      + (truthAsk ? '<p class="rb-ask">' + F('gate.ask') + '</p><div class="rb-heroa"><button type="button" class="rb-btn go" data-a="truth-yes">' + F('gate.yes') + '</button><button type="button" class="rb-btn" data-a="truth-no">' + F('gate.no') + '</button></div>'
+        : '<div class="rb-heroa"><button type="button" class="rb-btn" data-a="truth-ask">' + ic('lock') + F('gate.open') + '</button></div>') + '</div>';
   }
   /* 世界观速览的八节并在入门这一章头上（quickref.js 的 SECS，样子照它自己的 quickref.css） */
   function quickHTML() {
     var Q = window.QuickRef && window.QuickRef.secs;
     if (!Q || !Q.length) return '';
-    return '<section class="rb-qr"><h2 class="rb-h2">' + ic('star') + '五分钟速览<small>八节，看完就能开玩</small></h2><div class="rb-qtabs" role="tablist">'
+    return '<section class="rb-qr"><h2 class="rb-h2">' + ic('star') + F('quick.h') + '<small>' + F('quick.hs') + '</small></h2><div class="rb-qtabs" role="tablist">'
       + Q.map(function (s, i) { return '<button type="button" role="tab" class="rb-qtab' + (i === qrCur ? ' on' : '') + '" data-q="' + i + '"><i>' + NUM[i] + '</i>' + esc(s.t) + '</button>'; }).join('')
       + '</div><div id="qr" class="qr-embed"><div class="qr-main"><section class="qr-sec"><h2><i aria-hidden="true"></i>' + esc(Q[qrCur].t) + (Q[qrCur].sub ? '<small>' + esc(Q[qrCur].sub) + '</small>' : '') + '</h2>' + Q[qrCur].html() + '</section></div></div>'
-      + '<div class="rb-qft"><button type="button" class="rb-btn" data-q="' + (qrCur - 1) + '"' + (qrCur ? '' : ' disabled') + '>' + ic('back') + '上一节</button><span>' + (qrCur + 1) + ' / ' + Q.length + '</span><button type="button" class="rb-btn' + (qrCur < Q.length - 1 ? ' go' : '') + '" data-q="' + (qrCur + 1) + '"' + (qrCur < Q.length - 1 ? '' : ' disabled') + '>下一节' + ic('go') + '</button></div></section>'
-      + '<h2 class="rb-h2">' + ic('pen') + '想细看的，往下翻</h2>';
+      + '<div class="rb-qft"><button type="button" class="rb-btn" data-q="' + (qrCur - 1) + '"' + (qrCur ? '' : ' disabled') + '>' + ic('back') + F('quick.prev') + '</button><span>' + (qrCur + 1) + ' / ' + Q.length + '</span><button type="button" class="rb-btn' + (qrCur < Q.length - 1 ? ' go' : '') + '" data-q="' + (qrCur + 1) + '"' + (qrCur < Q.length - 1 ? '' : ' disabled') + '>' + F('quick.next') + ic('go') + '</button></div></section>'
+      + '<h2 class="rb-h2">' + ic('pen') + F('quick.more') + '</h2>';
   }
 
   /* ---------- 一组：这一组的条一条一条排下去；器物多，先收着，点开才展开 ---------- */
   function renderGroup(ci, gi) {
     var c = IDX.chaps[ci], g = c.g[gi], fold = c.id === 'relic';
     var h = '<nav class="rb-crumb"><button type="button" data-v="chap" data-c="' + ci + '">' + esc(c.n) + '</button><span>›</span><b>' + esc(g.n) + '</b></nav>'
-      + '<header class="rb-ghd">' + med(g.m, g.n.charAt(0)) + '<div><h1>' + esc(g.n) + '</h1><p>' + esc(c.n) + ' · ' + g.e.length + ' 条' + (fold ? '，点名字展开' : '') + '</p></div></header>';
+      + '<header class="rb-ghd">' + med(g.m, g.n.charAt(0)) + '<div><h1>' + esc(g.n) + '</h1><p>' + esc(c.n) + ' · ' + F('group.n', { n: g.e.length }) + (fold ? F('group.fold') : '') + '</p></div></header>';
     if (!fold && g.e.length > 3) h += '<div class="rb-chips idx">' + g.e.map(function (n) { var e = IDX.ents[n]; return '<button type="button" class="rb-chip' + (e.w ? '' : ' todo') + '" data-j="' + n + '">' + esc(e.n) + '</button>'; }).join('') + '</div>';
     h += '<div class="rb-es' + (fold ? ' fold' : '') + '">' + g.e.map(function (n) { return entryHTML(n, fold); }).join('') + '</div>';
     h += pager(ci, gi);
@@ -204,7 +262,7 @@
   function pager(ci, gi) {
     var c = IDX.chaps[ci], p = c.g[gi - 1], n = c.g[gi + 1];
     return '<div class="rb-pg">' + (p ? '<button type="button" class="rb-btn" data-v="group" data-c="' + ci + '" data-g="' + (gi - 1) + '">' + ic('back') + esc(p.n) + '</button>' : '<span></span>')
-      + (n ? '<button type="button" class="rb-btn go" data-v="group" data-c="' + ci + '" data-g="' + (gi + 1) + '">' + esc(n.n) + ic('go') + '</button>' : '<button type="button" class="rb-btn" data-v="chap" data-c="' + ci + '">回到「' + esc(c.n) + '」</button>') + '</div>';
+      + (n ? '<button type="button" class="rb-btn go" data-v="group" data-c="' + ci + '" data-g="' + (gi + 1) + '">' + esc(n.n) + ic('go') + '</button>' : '<button type="button" class="rb-btn" data-v="chap" data-c="' + ci + '">' + F('group.up', { x: c.n }) + '</button>') + '</div>';
   }
   function entryHTML(n, fold) {
     var e = IDX.ents[n], b = body(n), lk = locked(e);
@@ -213,22 +271,22 @@
       + (e.t === 1 ? '<em class="tg sp">剧透</em>' : e.t === 2 ? '<em class="tg tr">真相</em>' : '')
       + (fold ? '<small>' + esc(lk ? '' : (e.s || (b && b.s) || '')) + '</small>' + ic('go', 'ar') + '</button>' : '') + '</h3>';
     var art = '<article class="rb-e' + (fold ? ' fold' : '') + '" id="rb-e' + n + '" data-n="' + n + '">' + head;
-    if (lk) return art + '<div class="rb-eb"><div class="rb-lock">' + ic('lock') + '<span>这一条要开' + (e.t === 2 ? '真相' : '剧透') + '才看得到。</span><button type="button" class="rb-btn" data-a="' + (e.t === 2 ? 'truth-go' : 'spoil-on') + '">' + (e.t === 2 ? '去真相那一章' : '打开剧透') + '</button></div></div></article>';
-    if (!e.w || !b) return art + '<div class="rb-eb"><div class="rb-todo">' + ic('pen') + '<span>' + (e.w ? '正在翻到这一页……' : '这一条还在写。') + '</span></div></div></article>';
+    if (lk) return art + '<div class="rb-eb"><div class="rb-lock">' + ic('lock') + '<span>' + F('e.lock', { x: e.t === 2 ? '真相' : '剧透' }) + '</span><button type="button" class="rb-btn" data-a="' + (e.t === 2 ? 'truth-go' : 'spoil-on') + '">' + (e.t === 2 ? F('e.lock.truth') : F('e.spoil.on')) + '</button></div></div></article>';
+    if (!e.w || !b) return art + '<div class="rb-eb"><div class="rb-todo">' + ic('pen') + '<span>' + (e.w ? F('e.loading') : F('e.todo')) + '</span></div></div></article>';
     var s = e.s || b.s || '';
     var h = '<div class="rb-eb">';
-    if (e.a && e.a.length) h += '<p class="rb-al">又叫：' + e.a.map(esc).join('、') + '</p>';
+    if (e.a && e.a.length) h += '<p class="rb-al">' + F('e.alias') + e.a.map(esc).join('、') + '</p>';
     if (s && !fold) h += '<p class="rb-one">' + esc(s) + '</p>';
     if (e.k) {
-      if (b.era) h += '<p class="rb-era"><b>年代</b>' + esc(b.era) + '</p>';
-      h += '<div class="rb-body"><h4>做得到什么</h4>' + (b.b || '') + (b.o ? '<h4>来历</h4>' + b.o : '') + '</div>';
+      if (b.era) h += '<p class="rb-era"><b>' + F('e.era') + '</b>' + esc(b.era) + '</p>';
+      h += '<div class="rb-body"><h4>' + F('e.can') + '</h4>' + (b.b || '') + (b.o ? '<h4>' + F('e.origin') + '</h4>' + b.o : '') + '</div>';
     } else {
       h += '<div class="rb-body">' + (b.b || '') + '</div>';
-      if (b.e) h += '<div class="rb-ex"><b>举个例子</b>' + b.e + '</div>';
+      if (b.e) h += '<div class="rb-ex"><b>' + F('e.ex') + '</b>' + b.e + '</div>';
     }
-    if (b.sp) h += C.spoil() ? '<div class="rb-sp"><b>剧透</b>' + b.sp + '</div>' : '<div class="rb-sp off">' + ic('lock') + '<span>这一条还有一段剧透。</span><button type="button" class="rb-btn" data-a="spoil-on">打开剧透</button></div>';
-    if (e.x) h += '<p class="rb-ext">' + ic('ext') + '要装扩展：' + esc(e.x) + '</p>';
-    if (b.r && b.r.length) h += '<div class="rb-rel"><b>相关</b>' + b.r.map(function (j) { var r = IDX.ents[j]; return '<button type="button" class="rb-chip" data-go="' + j + '">' + (locked(r) ? ic('lock') : '') + esc(r.n) + '</button>'; }).join('') + '</div>';
+    if (b.sp) h += C.spoil() ? '<div class="rb-sp"><b>' + F('e.spoil') + '</b>' + b.sp + '</div>' : '<div class="rb-sp off">' + ic('lock') + '<span>' + F('e.spoil.off') + '</span><button type="button" class="rb-btn" data-a="spoil-on">' + F('e.spoil.on') + '</button></div>';
+    if (e.x) h += '<p class="rb-ext">' + ic('ext') + F('e.ext') + esc(e.x) + '</p>';
+    if (b.r && b.r.length) h += '<div class="rb-rel"><b>' + F('e.rel') + '</b>' + b.r.map(function (j) { var r = IDX.ents[j]; return '<button type="button" class="rb-chip" data-go="' + j + '">' + (locked(r) ? ic('lock') : '') + esc(r.n) + '</button>'; }).join('') + '</div>';
     return art + h + '</div></article>';
   }
 
@@ -248,8 +306,8 @@
     var by = {}, keys = [];
     list.forEach(function (g) { var k = initial(g[0]); if (!by[k]) { by[k] = []; keys.push(k); } by[k].push(g); });
     keys.sort();
-    var h = '<header class="rb-ch">' + banner(GLOSS) + '<div class="rb-cht"><small>查词</small><h1>名词表<em>' + GLOSS.sub + '</em></h1></div></header>'
-      + '<p class="rb-lead">一共 ' + list.length + ' 个词，照拼音排。点一个词，去讲它的那一条。要找某个词，顶上的搜索框更快。</p>'
+    var h = '<header class="rb-ch">' + banner(GLOSS) + '<div class="rb-cht"><small>' + F('gloss.kicker') + '</small><h1>名词表<em>' + esc(GLOSS.sub) + '</em></h1></div></header>'
+      + '<p class="rb-lead">' + F('gloss.lead', { n: list.length }) + '</p>'
       + '<div class="rb-az">' + keys.map(function (k) { return '<button type="button" data-az="' + k + '">' + k + '</button>'; }).join('') + '</div>';
     keys.forEach(function (k) {
       h += '<section class="rb-gs" id="rb-az-' + (k === '#' ? '0' : k) + '"><h2>' + k + '</h2><dl>' + by[k].map(function (g) {
@@ -303,7 +361,7 @@
   function renderSearch(q0) {
     var R = search(q0);
     if (!R) return renderHome();
-    var h = '<header class="rb-sh"><h1>' + ic('search') + '搜「' + esc(q0.trim()) + '」</h1><p>' + (R.ents.length + R.gloss.length ? '条目 ' + R.ents.length + ' 条，名词 ' + R.gloss.length + ' 个' : '没搜到。换个说法试试，比如“护甲”“PV”“防御”搜的是同一条。') + '</p></header>';
+    var h = '<header class="rb-sh"><h1>' + ic('search') + F('s.h', { x: q0.trim() }) + '</h1><p>' + (R.ents.length + R.gloss.length ? F('s.count', { n: R.ents.length, m: R.gloss.length }) : F('s.none')) + '</p></header>';
     var groups = [['规矩', [0, 1, 2, 3]], ['纪元', [4]], ['器物', [5]], ['真相', [6]]];
     groups.forEach(function (G) {
       var rows = R.ents.filter(function (r) { return G[1].indexOf(IDX.ents[r.n].c) >= 0; });
@@ -311,13 +369,13 @@
       h += '<section class="rb-sr"><h2>' + G[0] + '<small>' + rows.length + '</small></h2>' + rows.slice(0, 40).map(function (r) {
         var e = IDX.ents[r.n], c = IDX.chaps[e.c], lk = locked(e);
         return '<button type="button" class="rb-sri' + (e.w ? '' : ' todo') + '" data-go="' + r.n + '"><b>' + (lk ? ic('lock') : '') + hl(e.n, R.q) + '</b><em>' + esc(c.n) + ' · ' + esc(c.g[e.g].n) + '</em><span>'
-          + (lk ? '这一条要开' + (e.t === 2 ? '真相' : '剧透') + '。' : !e.w ? '这一条还在写。' : (r.why || esc(e.s || ''))) + '</span></button>';
-      }).join('') + (rows.length > 40 ? '<p class="rb-more">还有 ' + (rows.length - 40) + ' 条，把词写细一点。</p>' : '') + '</section>';
+          + (lk ? F('s.locked', { x: e.t === 2 ? '真相' : '剧透' }) : !e.w ? F('e.todo') : (r.why || esc(e.s || ''))) + '</span></button>';
+      }).join('') + (rows.length > 40 ? '<p class="rb-more">' + F('s.more', { n: rows.length - 40 }) + '</p>' : '') + '</section>';
     });
     if (R.gloss.length) {
       h += '<section class="rb-sr"><h2>名词<small>' + R.gloss.length + '</small></h2>' + R.gloss.slice(0, 40).map(function (r) {
         var e = IDX.ents[r.g[2]];
-        return '<button type="button" class="rb-sri gl" data-go="' + r.g[2] + '"><b>' + hl(r.g[0], R.q) + '</b><em>' + (e ? '出自 ' + esc(e.n) : '') + '</em><span>' + hl(r.g[1], R.q) + '</span></button>';
+        return '<button type="button" class="rb-sri gl" data-go="' + r.g[2] + '"><b>' + hl(r.g[0], R.q) + '</b><em>' + (e ? F('s.from', { x: e.n }) : '') + '</em><span>' + hl(r.g[1], R.q) + '</span></button>';
       }).join('') + '</section>';
     }
     return h;
@@ -396,14 +454,14 @@
     root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', '规则之书');
     root.innerHTML = '<div class="rb-wrap">'
       + '<div class="rb-top"><button type="button" class="rb-tb rb-menu" data-a="drawer" aria-label="目录">' + ic('menu') + '</button>'
-      + '<button type="button" class="rb-tb rb-bk" data-a="back" aria-label="回上一页" disabled>' + ic('back') + '<span>返回</span></button>'
-      + '<div class="rb-ti"><b>规则之书</b><span>用到哪条，查哪条</span></div>'
-      + '<label class="rb-search">' + ic('search') + '<input type="search" placeholder="搜规矩、名词、器物……" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜规则之书"><button type="button" class="rb-sx" data-a="clear" aria-label="清掉" hidden>×</button></label>'
+      + '<button type="button" class="rb-tb rb-bk" data-a="back" aria-label="回上一页" disabled>' + ic('back') + '<span>' + F('top.back') + '</span></button>'
+      + '<div class="rb-ti"><b>规则之书</b><span>' + F('top.slogan') + '</span></div>'
+      + '<label class="rb-search">' + ic('search') + '<input type="search" placeholder="' + F('top.search') + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜规则之书"><button type="button" class="rb-sx" data-a="clear" aria-label="清掉" hidden>×</button></label>'
       + '<div class="rb-sw"><button type="button" class="rb-tog" data-a="spoil" aria-pressed="false"><i></i><span>剧透</span></button><button type="button" class="rb-tog tr" data-a="truth" aria-pressed="false"><i></i><span>真相</span></button></div>'
-      + '<button type="button" class="rb-x" data-a="close" aria-label="合上规则之书"><i aria-hidden="true">×</i><span>合上</span></button></div>'
+      + '<button type="button" class="rb-x" data-a="close" aria-label="合上规则之书"><i aria-hidden="true">×</i><span>' + F('top.close') + '</span></button></div>'
       + '<nav class="rb-toc" aria-label="目录"><div class="rb-tocin"></div></nav>'
       + '<div class="rb-shade" data-a="drawer-off"></div>'
-      + '<main class="rb-main" tabindex="-1"><div class="rb-page"><p class="rb-wait">正在翻开……</p></div></main>'
+      + '<main class="rb-main" tabindex="-1"><div class="rb-page"><p class="rb-wait">' + F('wait') + '</p></div></main>'
       + '<div class="rb-pop" hidden></div>'
       + '</div>';
     (C.host || document.body).appendChild(root);
@@ -507,7 +565,7 @@
       void root.offsetWidth; root.classList.add('rb-on');
     }
     load().then(function (d) {
-      if (!d) { elMain.innerHTML = '<div class="rb-page"><p class="rb-wait">这本书没取到。合上再开一回试试。</p></div>'; return; }
+      if (!d) { elMain.innerHTML = '<div class="rb-page"><p class="rb-wait">' + F('fail') + '</p></div>'; return; }
       syncSpoil();
       if (target != null) {
         var ci = -1;
@@ -535,7 +593,7 @@
     data: function () { return IDX; },
     entryHTML: function (Afn) {
       var src = (Afn || A)('common/assets/rule/tome.webp');
-      return '<span class="qb-tome" aria-hidden="true"><img alt="" src="' + src + '" onerror="this.parentNode.className=\'qb-tome qb-tome0\';this.remove()"></span><span class="qb-t"><b>规则之书</b><em>头一回来，先看这里</em></span>';
+      return '<span class="qb-tome" aria-hidden="true"><img alt="" src="' + src + '" onerror="this.parentNode.className=\'qb-tome qb-tome0\';this.remove()"></span><span class="qb-t"><b>规则之书</b><em>' + F('btn.sub') + '</em></span>';
     }
   };
   window.RuleBook = api;

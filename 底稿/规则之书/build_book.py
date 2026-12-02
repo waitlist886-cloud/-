@@ -190,8 +190,14 @@ def main():
     if os.path.exists(mp):
         mj = json.load(open(mp, encoding='utf-8'))
         meds = {k: mj['at'][v] for k, v in mj['of'].items() if v in mj['at']}
+    # 章的副题和介绍照 界面字/界面字.json（apply_ui.py 管）；那一份里没有的才用上头 CHAPS 写的
+    ui = {}
+    up = os.path.join(HERE, '界面字', '界面字.json')
+    if os.path.exists(up):
+        ui = json.load(open(up, encoding='utf-8'))
     chaps = []
     for ci, c in enumerate(CHAPS):
+        c = (c[0], c[1], c[2], ui.get('chap.%s.sub' % c[0], c[3]), ui.get('chap.%s.d' % c[0], c[4]))
         gs = []
         for g, ids in groups[ci].items():
             row = {'n': g, 'e': ids}
