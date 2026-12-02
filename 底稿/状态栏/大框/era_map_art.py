@@ -2,6 +2,8 @@
 # 12-02 前四纪地图页的地标原画：给每一处地点留一个原画位（跟 1001 那一张一样，点开地标，卡片左边出一张 16:9 的画）。
 #   python -I -X utf8 底稿/状态栏/大框/era_map_art.py list            出画单（底稿/地图/原画_四纪/画单_<纪名>.tsv、画单.md），编号定了就不再变
 #   <带 PIL 的 python> 底稿/状态栏/大框/era_map_art.py push           收图、转 webp、推图床 st5_map 分支 art/ 底下，写 era_map/art.json
+#   python -I -X utf8 底稿/状态栏/大框/era_map_art.py pull <链接.json>  照 {编号: 图床链接} 把图取到 <纪名>/<编号>.<ext>（链接是用户在出图页面里贴的，
+#                                                                    主会话拿 ArtifactData 读 imgs 那一集存成 json；取过没变的跳过），取完再 push
 #   然后照旧 era_map.py <全本卡> 重出样式（读 art.json，有图的地点挂 --art、--ad:block），再打卡。
 # 放图：底稿/地图/原画_四纪/<纪名>/ 底下，文件名写编号或者地名都认（m012.png、神渡城.png、m012_神渡城.png），png、jpg、webp 都行。
 #   同一处放了几张，取文件名排在前头的那一张。图不进库（.gitignore），只进图床。
@@ -134,5 +136,75 @@ def cmd_push():
     print('推了', len(found), '张', base, {k: len(v) for k, v in out.items()})
 
 
+def img_url(u):
+    # imgur 的页面链接换成直链；图集（/a/、/gallery/）换不了
+    m = re.match(r'^https?://(?:www\.|m\.)?imgur\.com/([A-Za-z0-9]{5,8})(?:[/?#].*)?$', u)
+    if m:
+        return 'https://i.imgur.com/%s.png' % m.group(1)
+    return u
+
+
+def kind(data):
+    if data[:8] == bytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]):
+        return '.png'
+    if data[:3] == bytes([0xFF, 0xD8, 0xFF]):
+        return '.jpg'
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return '.webp'
+    return ''
+
+
+def cmd_pull():
+    # 用户在出图页面（底稿/地图/原画_四纪/页面/）里贴的图床链接，主会话读出来存成 {编号: 链接} 的 json，
+    # 这一步照它把图取到 底稿/地图/原画_四纪/<纪名>/<编号>.<ext>；取过、链接没变的跳过，换了链接的重取。
+    import time
+    import urllib.request
+    src = sys.argv[2]
+    links = json.load(open(src, encoding='utf-8'))
+    state_f = os.path.join(ART, '_links.json')
+    state = json.load(open(state_f, encoding='utf-8')) if os.path.exists(state_f) else {}
+    ji_of = {pre: ji for key, ji, pre in ERAS}
+    known = {r['编号'] for key, ji, pre in ERAS for r in load_list(ji)}
+    ok = skip = bad = 0
+    for pid in sorted(links):
+        u = (links[pid] or '').strip()
+        if pid not in known or not re.match(r'^https?://', u):
+            print('不认：', pid, u[:80])
+            bad += 1
+            continue
+        d = os.path.join(ART, ji_of[pid[0]])
+        os.makedirs(d, exist_ok=True)
+        have = [f for f in os.listdir(d) if f.startswith(pid + '.')]
+        if state.get(pid) == u and have:
+            skip += 1
+            continue
+        data = None
+        err = ''
+        for i in range(4):
+            try:
+                req = urllib.request.Request(img_url(u), headers={'User-Agent': 'Mozilla/5.0'})
+                data = urllib.request.urlopen(req, timeout=90).read()
+                break
+            except Exception as e:
+                err = str(e)[:100]
+                time.sleep(3 * (i + 1))
+        ext = kind(data) if data else ''
+        if not ext:
+            print('取不到或者不是图：', pid, u, err)
+            bad += 1
+            continue
+        for f in have:
+            os.remove(os.path.join(d, f))
+        open(os.path.join(d, pid + ext), 'wb').write(data)
+        state[pid] = u
+        ok += 1
+        if ok % 20 == 0:
+            print('已取', ok)
+            json.dump(state, open(state_f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+        time.sleep(0.4)
+    json.dump(state, open(state_f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    print('取了 %d，跳过 %d，没取到 %d；本地一共 %d 处有链接记录' % (ok, skip, bad, len(state)))
+
+
 if __name__ == '__main__':
-    {'list': cmd_list, 'push': cmd_push}[sys.argv[1]]()
+    {'list': cmd_list, 'push': cmd_push, 'pull': cmd_pull}[sys.argv[1]]()
