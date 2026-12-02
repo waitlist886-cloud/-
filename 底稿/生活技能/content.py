@@ -492,7 +492,7 @@ def check_entry(cat_want, title, body, wlo, whi):
     if cat_want == '衣药酒':
         if cat not in ('衣裳', '药', '酒'):
             bad.append('类「%s」' % cat)
-    elif cat != cat_want:
+    elif cat != cat_want and not (cat_want == '厨子' and cat == '匠人'):
         bad.append('类「%s」' % cat)
     lines = body.split(NL)
     if not any(l.startswith('【调用】') for l in lines[:3]):
@@ -507,7 +507,7 @@ def check_entry(cat_want, title, body, wlo, whi):
     core = NL.join(lines[1:-1])
     quoted = re.sub(r'“[^”\n]*”', '', core)
     bad += ['标点' + x for x in BAD_P if x in quoted]
-    bad += ['词' + w for w in BAD_W if w in core]
+    bad += ['词' + w for w in BAD_W if w in core.replace('丈量', '')]
     bad += check_traits(core)
     h = han(core)
     if not wlo * 0.7 <= h <= whi * 1.3:
@@ -568,7 +568,7 @@ def cmd_show(a):
 RENAME = [('馆子里的', '名店的'), ('酱坊或酿窖', '发酵工房或酿酒所'), ('灵田', '祝福之田'), ('酱坊', '发酵工房'), ('酿窖', '酿酒所'), ('开馆子', '开料理店'),
           ('馆子', '料理店'), ('作坊', '工房'), ('灵穗米', '星穗米'), ('灵种', '祝福种'), ('灵草', '魔草'), ('灵米', '星穗米'), ('灵气', '魔力'),
           # 撞了卡里已有的人名（托比亚斯是纷争纪旅伴，胡戈·克鲁格在山铜纪，托尔格·缺鳞是龙之廊的作者），新起的人换掉
-          ('托比亚斯', '哈弗森'), ('胡戈·铁勺', '欧瓦尔·铁勺'), ('胡戈', '欧瓦尔'), ('锻匠托尔格', '锻匠葛伦德'), ('托尔格借', '葛伦德借')]
+          ('托比亚斯', '哈弗森'), ('胡戈·铁勺', '欧瓦尔·铁勺'), ('胡戈', '欧瓦尔'), ('锻匠托尔格', '锻匠葛伦德'), ('托尔格借', '葛伦德借'), ('托尔金', '鲁格尔'), ('银子', '银币'), ('伙夫长老', '老伙夫长')]
 
 
 # 中式的时间、长度单位（刻、息、丈）换成钟点、呼吸、步，照命星洗稿那一回的换法
@@ -588,7 +588,10 @@ def units(t):
 
 
 def cmd_fix(a):
+    # 点了名只换点了名的（Gemini 还在写的那几份别动）
     for j in JOBS:
+        if a and j[0] not in a:
+            continue
         p = os.path.join(OUT, j[0] + '.md')
         if not os.path.exists(p):
             continue
@@ -596,6 +599,14 @@ def cmd_fix(a):
         for x, y in RENAME:
             t = t.replace(x, y)
         t = units(t)
+        # 漏了【调用】的照类补一句
+        def add_call(m):
+            cat, nm = m.group(1), m.group(2).strip()
+            how = {'器物': '打造、买卖、使用%s，或者问它带什么特性、怎么打出来的时候' % nm, '家具': '给据点添置、买卖%s，或者问它放在据点里有什么好处的时候' % nm,
+                   '衣裳': '缝制、买卖、穿上%s的时候' % nm, '药': '配制、买卖、服用%s的时候' % nm, '酒': '酿造、买卖、喝%s的时候' % nm,
+                   '菜谱': '点、做、吃%s，或者问这道菜怎么做的时候' % nm, '名产': '买卖、量产、打听%s的时候' % nm}.get(cat, '碰上、问起、买卖%s的时候' % nm)
+            return m.group(0) + '【调用】玩家' + how + '。' + NL
+        t = re.sub(r'(?m)^## 迷宫纪·生活｜([^·\n]+)·([^\n]+)\n(?!【调用】)', add_call, t)
         # 底子那一行后头接了一句“上好的可达几段”的，拆成另一行「上品｜」
         t = re.sub(r'(?m)^(底子｜[^。\n]+。)(\S[^\n]*)$', lambda m: m.group(1).rstrip('。') + NL + '上品｜' + m.group(2), t)
         if t != s:

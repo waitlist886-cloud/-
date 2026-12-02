@@ -141,12 +141,13 @@ def _grades():
 def _icons():
     o = []
     # 只认类型写了料理、器具的格子（和开饭卡），原来的格子照 bag_icons 认的图不动
-    o.append('@R@ .sz-it[data-t*="料理"]{--ix:%d;--iy:%d;--isp:initial;--iny:17}' % g(105))
-    o.append('@R@ .sz-it[data-t*="器具"]:is([data-n*="锅"],[data-n*="釜"]){--ix:%d;--iy:%d;--isp:initial;--iny:17}' % g(105))
+    # 12-01 生活图标（life.webp，bag_icons 的 LIFE）出来以后，这几条退成兜底：包一层 :where 不占特异度，名字认得出生活图标的照生活图标
+    o.append(':where(@R@ .sz-it[data-t*="料理"]){--ix:%d;--iy:%d;--isp:initial;--iny:17}' % g(105))
+    o.append(':where(@R@ .sz-it[data-t*="器具"]:is([data-n*="锅"],[data-n*="釜"])){--ix:%d;--iy:%d;--isp:initial;--iny:17}' % g(105))
     for (x, y), words in ICON_NAME:
-        o.append('@R@ :is(.sz-it[data-t*="料理"],.sz-meal):is(%s){--ix:%d;--iy:%d;--isp:initial;--iny:17}' % (','.join('[data-n*="%s"]' % k for k in words), x, y))
+        o.append(':where(@R@ :is(.sz-it[data-t*="料理"],.sz-meal):is(%s)){--ix:%d;--iy:%d;--isp:initial;--iny:17}' % (','.join('[data-n*="%s"]' % k for k in words), x, y))
     for (x, y), words in ICON_RAW:
-        o.append('@R@ .sz-it[data-t*="食材"]:is(%s){--ix:%d;--iy:%d}' % (','.join('[data-n*="%s"]' % k for k in words), x, y))
+        o.append(':where(@R@ .sz-it[data-t*="食材"]:is(%s)){--ix:%d;--iy:%d;--isp:initial;--iny:17}' % (','.join('[data-n*="%s"]' % k for k in words), x, y))
     return '\n'.join(o)
 
 
@@ -178,12 +179,12 @@ CSS = r'''
 @R@ .sz-tp[data-p="饭技能"] .sz-or::before{content:"";width:10px;height:10px;background:#f0c76a;-webkit-mask:@SPARK@ center/contain no-repeat;mask:@SPARK@ center/contain no-repeat}
 @R@ .sz-or:empty{display:none!important}
 /* 一条特性：【词】、管哪一维、一排小方块（食材七格、器物五格），正的金、负的暗红、稀有的带光 */
-@R@ .sz-tr{--tc:#e9bd5c;--tw:#f6d68a;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:9px;padding:2px 0;font-size:13px;line-height:1.55}
+@R@ .sz-tr{--tc:#e9bd5c;--tw:#f6d68a;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:9px;padding:2px 0;font-size:13px;line-height:1.55}
 @R@ .sz-tr[data-w=""][data-k=""]{display:none}
-@R@ .sz-tr>b{font-weight:700!important;color:var(--tw)!important;white-space:nowrap}
+@R@ .sz-tr>b{font-weight:700!important;color:var(--tw)!important}   /* 12-01 词长的（大地本身的味道）自己折行，管哪一维那一栏不压窄 */
 @R@ .sz-tr>b:not(:empty)::before{content:"【";opacity:.6}
 @R@ .sz-tr>b:not(:empty)::after{content:"】";opacity:.6}
-@R@ .sz-tr>small{min-width:0;font-size:12px;color:#c4baa3;overflow-wrap:anywhere}
+@R@ .sz-tr>small{font-size:12px;color:#c4baa3;white-space:nowrap;text-align:right}
 @R@ .sz-tr>i{display:var(--tb, none);width:calc(var(--tn, 7) * 8px - 2px);height:8px;border-radius:1px;
   background:linear-gradient(90deg, var(--tc) 0 calc(var(--tl, 0) * 8px), rgb(255 255 255 / .14) 0);
   -webkit-mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px)}
@@ -201,7 +202,7 @@ CSS = r'''
   animation:ml-in .5s cubic-bezier(.2,.9,.3,1) both}
 @keyframes ml-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @R@ .sz-meal :is(i,em){font-style:normal}
-@R@ .sz-meal{--ix:8;--iy:14}
+:where(@R@ .sz-meal){--ix:8;--iy:14;--isp:initial;--iny:17}
 @R@ .ml-fx{position:absolute;inset:0;z-index:-1;border-radius:12px;overflow:hidden;pointer-events:none}
 @R@ .ml-art{position:relative;display:block;width:132px;height:132px;border-radius:50%;
   background:radial-gradient(circle at 50% 42%, rgb(255 255 255 / .16), rgb(255 255 255 / .04) 58%, transparent 60%), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--mc) 34%, transparent) 0 62%, transparent 64%);

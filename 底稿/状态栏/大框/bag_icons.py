@@ -263,7 +263,8 @@ def _life_order(cells):
 def life_decls(cats):
     out = []
     for c in _life_order([c for c in life_cells() if c['cat'] in cats]):
-        out.append('%s{--isp:var(--bag-life);--iny:%d;--ix:%d;--iy:%d}' % (_sel('n', c['w'], c['also']), LIFE_ROWS - 1, c['x'], c['y']))
+        pre = ':is(.sz-it,.sz-meal)' if c['cat'] == '料理' else '.sz-it'   # 料理那几格也给开饭卡（life_fx 的 §膳）用
+        out.append('%s{--isp:var(--bag-life);--iny:%d;--ix:%d;--iy:%d}' % (_sel('n', c['w'], c['also'], pre=pre), LIFE_ROWS - 1, c['x'], c['y']))
     return out
 
 

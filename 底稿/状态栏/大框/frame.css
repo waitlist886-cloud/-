@@ -5057,54 +5057,54 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it[data-n*="靴"]:where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:15}
 .sz-it:is([data-n*="斗篷"],[data-n*="披风"]):where([data-n*="龙鳞"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:15}
 .sz-it[data-n*="弓"]:where([data-n*="龙骨"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:15}
-.sz-it:is([data-n*="篝火烤肉"],[data-n*="烤肉串"],[data-n*="串烧"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:0}
-.sz-it:is([data-n*="炖菜锅"],[data-n*="杂烩"],[data-n*="一锅炖"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:0}
-.sz-it:is([data-n*="浓汤"],[data-n*="奶油汤"],[data-n*="浓羹"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:0}
-.sz-it:is([data-n*="烩饭"],[data-n*="炖饭"],[data-n*="焗饭"],[data-n*="炒饭"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:0}
-.sz-it:is([data-n*="大份套餐"],[data-n*="冒险者套餐"],[data-n*="套餐"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:0}
-.sz-it:is([data-n*="肋排"],[data-n*="排骨"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:0}
-.sz-it:is([data-n*="鱼排"],[data-n*="煎鱼"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:0}
-.sz-it:is([data-n*="肉派"],[data-n*="馅饼"],[data-n*="咸派"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:0}
-.sz-it:is([data-n*="厚切"],[data-n*="牛排"],[data-n*="雪花肉排"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:0}
-.sz-it:is([data-n*="烤全禽"],[data-n*="烤全鸡"],[data-n*="全鸡"],[data-n*="烤鹅"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:0}
-.sz-it:is([data-n*="腌肉"],[data-n*="熏肉"],[data-n*="火腿"],[data-n*="培根"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:0}
-.sz-it:is([data-n*="香肠"],[data-n*="腊肠"],[data-n*="烤肠"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:0}
-.sz-it:is([data-n*="松软的面包"],[data-n*="软面包"],[data-n*="白面包"],[data-n*="面包篮"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:1}
-.sz-it:is([data-n*="三明治"],[data-n*="夹肉面包"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:1}
-.sz-it:is([data-n*="滚锅"],[data-n*="火锅"],[data-n*="涮锅"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:1}
-.sz-it:is([data-n*="焗烤"],[data-n*="焗菜"],[data-n*="奶汁烤"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:1}
-.sz-it:is([data-n*="炸肉排"],[data-n*="炸排"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:1}
-.sz-it:is([data-n*="炸鱼"],[data-n*="炸物"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:1}
-.sz-it:is([data-n*="烤蟹"],[data-n*="蒸蟹"],[data-n*="蟹肉"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:1}
-.sz-it:is([data-n*="鳗鱼饭"],[data-n*="烤鳗"],[data-n*="鳗饭"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:1}
-.sz-it:is([data-n*="海鲜锅"],[data-n*="海鲜饭"],[data-n*="海鲜"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:1}
-.sz-it:is([data-n*="欧姆蛋"],[data-n*="蛋包饭"],[data-n*="煎蛋"],[data-n*="蛋卷"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:1}
-.sz-it:is([data-n*="沙拉"],[data-n*="凉拌"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:1}
-.sz-it:is([data-n*="炖豆"],[data-n*="豆子汤"],[data-n*="烩豆"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:1}
-.sz-it:is([data-n*="大蛋糕"],[data-n*="层蛋糕"],[data-n*="生日蛋糕"],[data-n*="婚礼蛋糕"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:2}
-.sz-it:is([data-n*="可丽饼"],[data-n*="薄饼"],[data-n*="卷饼"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:2}
-.sz-it:is([data-n*="圣烛甜糖"],[data-n*="圣烛糖"],[data-n*="白烛糖"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:2}
-.sz-it:is([data-n*="茶点"],[data-n*="下午茶"],[data-n*="茶会"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:2}
-.sz-it:is([data-n*="松饼"],[data-n*="厚松饼"],[data-n*="煎饼"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:2}
-.sz-it:is([data-n*="布丁"],[data-n*="焦糖布丁"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:2}
-.sz-it:is([data-n*="果挞"],[data-n*="水果挞"],[data-n*="蛋挞"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:2}
-.sz-it:is([data-n*="苹果派"],[data-n*="果派"],[data-n*="甜派"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:2}
-.sz-it:is([data-n*="曲奇"],[data-n*="饼干"],[data-n*="小圆饼"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:2}
-.sz-it:is([data-n*="冰淇淋"],[data-n*="冰沙"],[data-n*="雪糕"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:2}
-.sz-it:is([data-n*="糖果"],[data-n*="硬糖"],[data-n*="软糖"],[data-n*="星屑糖"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:2}
-.sz-it:is([data-n*="果冻"],[data-n*="魔力果冻"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:2}
-.sz-it:is([data-n*="长桌大菜"],[data-n*="盛宴"],[data-n*="宴席"],[data-n*="大菜"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:3}
-.sz-it:is([data-n*="野餐篮"],[data-n*="餐篮"],[data-n*="便当"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:3}
-.sz-it:is([data-n*="冷盘"],[data-n*="开胃菜"],[data-n*="小食"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:3}
-.sz-it:is([data-n*="葡萄酒"],[data-n*="红酒"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:3}
-.sz-it:is([data-n*="烈酒"],[data-n*="火酒"],[data-n*="白兰地"],[data-n*="威士忌"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:3}
-.sz-it:is([data-n*="果汁"],[data-n*="鲜榨"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:3}
-.sz-it:is([data-n*="可可"],[data-n*="热巧克力"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:3}
-.sz-it:is([data-n*="牛奶"],[data-n*="鲜奶"],[data-n*="热奶"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:3}
-.sz-it:is([data-n*="药草茶"],[data-n*="花草茶"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:3}
-.sz-it:is([data-n*="果茶"],[data-n*="冰茶"],[data-n*="柠檬茶"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:3}
-.sz-it:is([data-n*="汽水"],[data-n*="魔力饮"],[data-n*="气泡饮"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:3}
-.sz-it:is([data-n*="鸡尾酒"],[data-n*="调酒"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="篝火烤肉"],[data-n*="烤肉串"],[data-n*="串烧"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="炖菜锅"],[data-n*="杂烩"],[data-n*="一锅炖"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="浓汤"],[data-n*="奶油汤"],[data-n*="浓羹"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="烩饭"],[data-n*="炖饭"],[data-n*="焗饭"],[data-n*="炒饭"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="大份套餐"],[data-n*="冒险者套餐"],[data-n*="套餐"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="肋排"],[data-n*="排骨"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="鱼排"],[data-n*="煎鱼"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="肉派"],[data-n*="馅饼"],[data-n*="咸派"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="厚切"],[data-n*="牛排"],[data-n*="雪花肉排"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="烤全禽"],[data-n*="烤全鸡"],[data-n*="全鸡"],[data-n*="烤鹅"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="腌肉"],[data-n*="熏肉"],[data-n*="火腿"],[data-n*="培根"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="香肠"],[data-n*="腊肠"],[data-n*="烤肠"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:0}
+:is(.sz-it,.sz-meal):is([data-n*="松软的面包"],[data-n*="软面包"],[data-n*="白面包"],[data-n*="面包篮"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="三明治"],[data-n*="夹肉面包"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="滚锅"],[data-n*="火锅"],[data-n*="涮锅"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="焗烤"],[data-n*="焗菜"],[data-n*="奶汁烤"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="炸肉排"],[data-n*="炸排"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="炸鱼"],[data-n*="炸物"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="烤蟹"],[data-n*="蒸蟹"],[data-n*="蟹肉"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="鳗鱼饭"],[data-n*="烤鳗"],[data-n*="鳗饭"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="海鲜锅"],[data-n*="海鲜饭"],[data-n*="海鲜"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="欧姆蛋"],[data-n*="蛋包饭"],[data-n*="煎蛋"],[data-n*="蛋卷"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="沙拉"],[data-n*="凉拌"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="炖豆"],[data-n*="豆子汤"],[data-n*="烩豆"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:1}
+:is(.sz-it,.sz-meal):is([data-n*="大蛋糕"],[data-n*="层蛋糕"],[data-n*="生日蛋糕"],[data-n*="婚礼蛋糕"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="可丽饼"],[data-n*="薄饼"],[data-n*="卷饼"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="圣烛甜糖"],[data-n*="圣烛糖"],[data-n*="白烛糖"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="茶点"],[data-n*="下午茶"],[data-n*="茶会"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="松饼"],[data-n*="厚松饼"],[data-n*="煎饼"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="布丁"],[data-n*="焦糖布丁"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="果挞"],[data-n*="水果挞"],[data-n*="蛋挞"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="苹果派"],[data-n*="果派"],[data-n*="甜派"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="曲奇"],[data-n*="饼干"],[data-n*="小圆饼"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="冰淇淋"],[data-n*="冰沙"],[data-n*="雪糕"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="糖果"],[data-n*="硬糖"],[data-n*="软糖"],[data-n*="星屑糖"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="果冻"],[data-n*="魔力果冻"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:2}
+:is(.sz-it,.sz-meal):is([data-n*="长桌大菜"],[data-n*="盛宴"],[data-n*="宴席"],[data-n*="大菜"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="野餐篮"],[data-n*="餐篮"],[data-n*="便当"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="冷盘"],[data-n*="开胃菜"],[data-n*="小食"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="葡萄酒"],[data-n*="红酒"]){--isp:var(--bag-life);--iny:15;--ix:3;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="烈酒"],[data-n*="火酒"],[data-n*="白兰地"],[data-n*="威士忌"]){--isp:var(--bag-life);--iny:15;--ix:4;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="果汁"],[data-n*="鲜榨"]){--isp:var(--bag-life);--iny:15;--ix:5;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="可可"],[data-n*="热巧克力"]){--isp:var(--bag-life);--iny:15;--ix:6;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="牛奶"],[data-n*="鲜奶"],[data-n*="热奶"]){--isp:var(--bag-life);--iny:15;--ix:7;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="药草茶"],[data-n*="花草茶"]){--isp:var(--bag-life);--iny:15;--ix:8;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="果茶"],[data-n*="冰茶"],[data-n*="柠檬茶"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="汽水"],[data-n*="魔力饮"],[data-n*="气泡饮"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:3}
+:is(.sz-it,.sz-meal):is([data-n*="鸡尾酒"],[data-n*="调酒"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:3}
 .sz-it[data-c="未装备"]:where([data-t*="衣"],[data-t*="裤"],[data-t*="衫"]){--ix:11;--iy:1;--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="甲"],[data-t*="铠"]){--ix:0;--iy:1;--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="皮甲"]){--ix:1;--iy:1;--isp:initial;--iny:initial}
@@ -5346,12 +5346,12 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .sz-tp[data-p="饭技能"] .sz-or::before{content:"";width:10px;height:10px;background:#f0c76a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l1.800 6.200L20 12l-6.200 1.800L12 21l-1.800-7.200L4 12l6.200-2.800z%22 fill=%22black%22/%3E%3C/svg%3E") center/contain no-repeat}
 .rili-markdown-renderer:has(.sz-hud) .sz-or:empty{display:none!important}
 /* 一条特性：【词】、管哪一维、一排小方块（食材七格、器物五格），正的金、负的暗红、稀有的带光 */
-.rili-markdown-renderer:has(.sz-hud) .sz-tr{--tc:#e9bd5c;--tw:#f6d68a;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:9px;padding:2px 0;font-size:13px;line-height:1.55}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr{--tc:#e9bd5c;--tw:#f6d68a;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:9px;padding:2px 0;font-size:13px;line-height:1.55}
 .rili-markdown-renderer:has(.sz-hud) .sz-tr[data-w=""][data-k=""]{display:none}
-.rili-markdown-renderer:has(.sz-hud) .sz-tr>b{font-weight:700!important;color:var(--tw)!important;white-space:nowrap}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr>b{font-weight:700!important;color:var(--tw)!important}   /* 12-01 词长的（大地本身的味道）自己折行，管哪一维那一栏不压窄 */
 .rili-markdown-renderer:has(.sz-hud) .sz-tr>b:not(:empty)::before{content:"【";opacity:.6}
 .rili-markdown-renderer:has(.sz-hud) .sz-tr>b:not(:empty)::after{content:"】";opacity:.6}
-.rili-markdown-renderer:has(.sz-hud) .sz-tr>small{min-width:0;font-size:12px;color:#c4baa3;overflow-wrap:anywhere}
+.rili-markdown-renderer:has(.sz-hud) .sz-tr>small{font-size:12px;color:#c4baa3;white-space:nowrap;text-align:right}
 .rili-markdown-renderer:has(.sz-hud) .sz-tr>i{display:var(--tb, none);width:calc(var(--tn, 7) * 8px - 2px);height:8px;border-radius:1px;
   background:linear-gradient(90deg, var(--tc) 0 calc(var(--tl, 0) * 8px), rgb(255 255 255 / .14) 0);
   -webkit-mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px)}
@@ -5390,7 +5390,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
   animation:ml-in .5s cubic-bezier(.2,.9,.3,1) both}
 @keyframes ml-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .rili-markdown-renderer:has(.sz-hud) .sz-meal :is(i,em){font-style:normal}
-.rili-markdown-renderer:has(.sz-hud) .sz-meal{--ix:8;--iy:14}
+:where(.rili-markdown-renderer:has(.sz-hud) .sz-meal){--ix:8;--iy:14;--isp:initial;--iny:17}
 .rili-markdown-renderer:has(.sz-hud) .ml-fx{position:absolute;inset:0;z-index:-1;border-radius:12px;overflow:hidden;pointer-events:none}
 .rili-markdown-renderer:has(.sz-hud) .ml-art{position:relative;display:block;width:132px;height:132px;border-radius:50%;
   background:radial-gradient(circle at 50% 42%, rgb(255 255 255 / .16), rgb(255 255 255 / .04) 58%, transparent 60%), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--mc) 34%, transparent) 0 62%, transparent 64%);
@@ -5450,19 +5450,19 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 /* 背包里料理的七档：焦糊整格发黑 */
 .rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="焦糊"] .sz-pad .sz-ic,.rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="焦糊"] .sz-tip-h>.sz-ic{filter:brightness(.26) sepia(.5) contrast(1.25) drop-shadow(0 3px 3px rgb(0 0 0 / .42))}
 .rili-markdown-renderer:has(.sz-hud) .sz-it[data-q*="勉强"] .sz-pad .sz-ic{filter:saturate(.45) brightness(.82) drop-shadow(0 3px 3px rgb(0 0 0 / .42))}
-.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="料理"]{--ix:8;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="器具"]:is([data-n*="锅"],[data-n*="釜"]){--ix:8;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="肉"],[data-n*="排"],[data-n*="烤"],[data-n*="腌肉"]){--ix:7;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="饭"],[data-n*="烩"],[data-n*="炖"],[data-n*="汤"],[data-n*="粥"],[data-n*="锅"],[data-n*="羹"],[data-n*="面"]){--ix:8;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="糕"],[data-n*="甜"],[data-n*="点心"],[data-n*="糖"],[data-n*="派"],[data-n*="饼干"]){--ix:11;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="面包"],[data-n*="饼"]){--ix:0;--iy:2;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="酒"]){--ix:9;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="茶"]){--ix:10;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="旅粮"],[data-n*="干粮"]){--ix:6;--iy:14;--isp:initial;--iny:17}
-.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="果"],[data-n*="瓜"]){--ix:11;--iy:2}
-.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="菜"],[data-n*="薯"],[data-n*="椒"],[data-n*="草"],[data-n*="叶"],[data-n*="花"]){--ix:6;--iy:2}
-.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="米"],[data-n*="麦"],[data-n*="谷"],[data-n*="穗"],[data-n*="豆"]){--ix:0;--iy:2}
-.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="肉"],[data-n*="心"],[data-n*="肝"],[data-n*="髓"]){--ix:1;--iy:2}
+:where(.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="料理"]){--ix:8;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="器具"]:is([data-n*="锅"],[data-n*="釜"])){--ix:8;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="肉"],[data-n*="排"],[data-n*="烤"],[data-n*="腌肉"])){--ix:7;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="饭"],[data-n*="烩"],[data-n*="炖"],[data-n*="汤"],[data-n*="粥"],[data-n*="锅"],[data-n*="羹"],[data-n*="面"])){--ix:8;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="糕"],[data-n*="甜"],[data-n*="点心"],[data-n*="糖"],[data-n*="派"],[data-n*="饼干"])){--ix:11;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="面包"],[data-n*="饼"])){--ix:0;--iy:2;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="酒"])){--ix:9;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="茶"])){--ix:10;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) :is(.sz-it[data-t*="料理"],.sz-meal):is([data-n*="旅粮"],[data-n*="干粮"])){--ix:6;--iy:14;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="果"],[data-n*="瓜"])){--ix:11;--iy:2;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="菜"],[data-n*="薯"],[data-n*="椒"],[data-n*="草"],[data-n*="叶"],[data-n*="花"])){--ix:6;--iy:2;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="米"],[data-n*="麦"],[data-n*="谷"],[data-n*="穗"],[data-n*="豆"])){--ix:0;--iy:2;--isp:initial;--iny:17}
+:where(.rili-markdown-renderer:has(.sz-hud) .sz-it[data-t*="食材"]:is([data-n*="肉"],[data-n*="心"],[data-n*="肝"],[data-n*="髓"])){--ix:1;--iy:2;--isp:initial;--iny:17}
 
 /* ---------- 家业：祝福之田、发酵工房（酿酒所）、料理店、工房（卡的样子照产业那一张；母种、母曲一格压一枚记号，育了几代、陈了几年一个大数） ---------- */
 .rili-markdown-renderer:has(.sz-hud) .sz-es:is([data-k="祝福之田"],[data-k="发酵工房"],[data-k="酿酒所"],[data-k="料理店"],[data-k="工房"]){grid-column:auto}
