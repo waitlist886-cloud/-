@@ -1,5 +1,5 @@
 /* 规则之书（12-03）：牌桌左上角那一枚点开，盖一层的整页。左边目录（章、组），右边正文；手机上目录收成抽屉。
-   七章加一张名词表：入门（世界观速览的八节并在这一章头上）、规矩、深处、世界、纪元、器物、真相。
+   七章加一张名词表：入门（世界观速览的八节并在这一章头上）、规则、深处、世界、纪元、器物、真相。
    字在 common/data/rule/（底稿/规则之书/build_book.py 出）：index.json 一开就取（章、组、条名、别名、一句话、名词表），
    c_<章>.json 翻到那一章才取，头一回搜东西的时候在后台取齐；c_truth.json 点了第二道开关、确认过才取。
    图在 common/assets/rule/（底稿/门面/第二轮/规则之书/tools/gen_rule.py 出）：章题图 ban_<章>.webp、组徽 meds.webp、扉页 hero.webp、入口 tome.webp、封印两枚。
@@ -26,7 +26,7 @@
   /*T<*/var TX = {
    "btn.sub": "开局引路，旅途备查",
    "top.slogan": "旅途有惑，随时翻看",
-   "top.search": "搜规矩、器物与名词……",
+   "top.search": "搜规则、器物与名词……",
    "top.close": "合上",
    "top.back": "返回",
    "wait": "正在翻开书页……",
@@ -36,7 +36,7 @@
    "gloss.d": "路上碰见陌生的词，随时来这里查。每个词都有简短解释，点开还能去细讲它的条目。",
    "gloss.kicker": "附录",
    "gloss.lead": "共收了 {n} 个词，按拼音排列。点开就能跳去细讲它的条目。想直接找某个词，用顶上的搜索框更快。",
-   "home.p1": "牌桌上的规矩与奥尔德兰的风物，都收在这一册里。",
+   "home.p1": "牌桌上的规则与奥尔德兰的风物，都收在这一册里。",
    "home.p2": "不必从头读完，路上碰见什么再翻也不迟。",
    "home.go": "初次落座，先从入门读起",
    "home.find": "直接搜一个词",
@@ -362,7 +362,7 @@
     var R = search(q0);
     if (!R) return renderHome();
     var h = '<header class="rb-sh"><h1>' + ic('search') + F('s.h', { x: q0.trim() }) + '</h1><p>' + (R.ents.length + R.gloss.length ? F('s.count', { n: R.ents.length, m: R.gloss.length }) : F('s.none')) + '</p></header>';
-    var groups = [['规矩', [0, 1, 2, 3]], ['纪元', [4]], ['器物', [5]], ['真相', [6]]];
+    var groups = [['规则', [0, 1, 2, 3]], ['纪元', [4]], ['器物', [5]], ['真相', [6]]];
     groups.forEach(function (G) {
       var rows = R.ents.filter(function (r) { return G[1].indexOf(IDX.ents[r.n].c) >= 0; });
       if (!rows.length) return;
