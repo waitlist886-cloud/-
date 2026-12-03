@@ -106,7 +106,7 @@ frame = json.loads(read(HERE, 'rules_frame.json'))
 # 11-24：“稳”那几条的名目表添了 判、家业、宠（robust_rules.REC），底本发布卡里还是旧名目表，核对时换回旧的再比
 import robust_rules as _RR0   # noqa: E402
 # 11-29r：转换那一组添了「稳·提到的记录名」（推演里带反引号提到记录名的不当记录），底本发布卡里没有这一条，核对时先放一边
-_conv_old = [r for r in convert if r.get('name') not in ('稳·提到的记录名', '稳·正文那一行写长了', '稳·正文那一行写长了·兜底')]          # 11-30 正文那一行写长了的两条，底本发布卡里也没有
+_conv_old = [r for r in convert if r.get('name') not in ('稳·提到的记录名', '稳·正文那一行写长了', '稳·正文那一行写长了·兜底', '稳·正文那一行写歪了', '稳·补正文那一行')]          # 11-30 正文那一行写长了的两条，底本发布卡里也没有
 assert all(P['assistantRegexReplace'][k]['regex'] == _conv_old[k]['regex'].replace(_RR0.REC, _RR0.REC_OLD) for k in range(len(_conv_old))), '转换那一组跟发布卡的不一样'
 # 11-23 状态栏第三轮（用户回“按照倾向”）：“转”那一组一百三十二条是把老卡的旧 HTML 回复转成记录的，四纪大框是新卡，没有那样的对话，拿掉，
 # 给检定演出、命星页、家业页腾显示正则的条数（日里上限五百）。“稳”那四十三条（模型写歪了的兜底）留着。

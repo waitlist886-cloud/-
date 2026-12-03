@@ -841,7 +841,7 @@
  },
  {
   "name": "正文开卷",
-  "regex": "/^§正文｜([^\\n]{1,120})$/m",
+  "regex": "/^§正文｜([^\\n]{0,120})$/m",
   "replaceString": "</div></details><div class=\"sz-page sz-prose\">ⓓ<div class=\"sz-sec\"><span>$1</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",

@@ -115,7 +115,7 @@ rule('推演九行', r'/^§推演｜(\d)｜([^｜\n]{1,8})｜([^\n]*)$/gm', '<di
 rule('评定', r'/^§评定｜([^｜\n]{1,8})｜([^\n]*)$/m', '<div class="sz-f d"><b>$1</b><span class="sz-dl">ⓔ\n§条 $2ⓛ条\n</span></div>ⓔ')
 rule('功能命令', r'/^§功能｜([^\n]{1,30})$/m', '<div class="sz-f d"><b>功能命令</b><span>$1</span></div>ⓔ')
 # ---- 手札这一页 ----
-rule('正文开卷', r'/^§正文｜([^\n]{1,120})$/m', '</div></details><div class="sz-page sz-prose">ⓓ<div class="sz-sec"><span>$1</span></div>ⓔ')
+rule('正文开卷', r'/^§正文｜([^\n]{0,120})$/m', '</div></details><div class="sz-page sz-prose">ⓓ<div class="sz-sec"><span>$1</span></div>ⓔ')
 rule('篇章题', r'/(<div class="sz-sec"><span>[^<\n]{1,40}<\/span><\/div>ⓔ\s*)([^\n<§｜]{2,10})｜([^\n<§｜]{4,14})\n+([^\n<§｜]{8,80})\n/',
      '$1<div class="sz-qc"><span class="qc-pian">$2</span><b class="qc-ml">$3</b><span class="qc-desc">$4</span></div>ⓔ\n')
 # ---- 队友浮栏（11-22）：§角色 那一段抄一份到手札页头上，拼成一排头像（party_float.py）----

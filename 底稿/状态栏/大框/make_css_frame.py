@@ -225,6 +225,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 @R@ .sz-sec::before,@R@ .sz-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--fm-acc))}
 @R@ .sz-sec::after{background:linear-gradient(270deg, transparent, var(--fm-acc))}
 @R@ .sz-sec span{font-family:var(--fm-serif);font-size:17px;font-weight:700;letter-spacing:.14em;color:var(--fm-head);text-align:center}
+@R@ .sz-sec span:empty{display:none}
 @R@ .sz-prose p{margin:0 0 16px!important;font-family:var(--fm-serif);font-size:16.5px;line-height:1.95;color:var(--fm-ink);text-indent:0}
 @R@ .sz-sec + p::first-letter{font-size:1.3em;font-weight:700;color:var(--fm-acc2)}
 @R@ .sz-qc{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 16px;padding:10px 0;border-top:1px solid var(--fm-line);border-bottom:1px solid var(--fm-line)}
