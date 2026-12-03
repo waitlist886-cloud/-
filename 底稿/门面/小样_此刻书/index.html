@@ -105,10 +105,36 @@ body.lock #bar{opacity:0;pointer-events:none}
 .grp > h3 small{font-size:12.5px;font-weight:400;letter-spacing:.24em;color:rgba(var(--brass),.95)}
 .grp > .gd{margin:-8px 0 26px;max-width:42em;font-size:15px;line-height:2;letter-spacing:.04em;color:var(--stone);border-left:1.5px solid rgba(var(--lamp),.45);padding-left:16px}
 .grp .pic{position:relative;width:100%;aspect-ratio:3/2;border-radius:min(32vw,360px) min(32vw,360px) 6px 6px/150px 150px 6px 6px;overflow:hidden;
-  box-shadow:0 0 0 1.5px rgba(var(--brass),.7),0 0 0 7px rgba(8,12,30,.9),0 0 0 8.5px rgba(var(--brass),.28),0 30px 60px rgba(0,0,0,.55);margin-bottom:30px}
+  box-shadow:0 0 0 1.5px rgba(var(--brass),.7),0 0 0 7px rgba(8,12,30,.9),0 0 0 8.5px rgba(var(--brass),.28),0 30px 60px rgba(0,0,0,.55);margin-bottom:30px;
+  background:radial-gradient(120% 80% at 50% 100%,rgba(var(--lamp),.16),rgba(var(--lamp),0) 60%),linear-gradient(180deg,#0d1640,#0a1030)}   /* 12-04 图还没取到的时候不是一块空框 */
 .grp .pic i{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}
 .grp.seen .pic i{transform:none}
 .grp .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,20,.35),rgba(5,7,20,0) 30%)}
+/* 时间轴收放（12-04 玩家齿轮：“时间可以搞个缩放，就是点开再显示这段时间发生了什么，不过得明显点，不然有人会注意不到”）：
+   一年一组，默认只开此刻这一年，别的年份收成一行（年份、几站、站名），点年份或者那枚亮着的钮展开；页头两枚钮切“一年一年看／全部摊开” */
+.gt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em 1em;width:100%}
+.gt .gn{margin-left:auto;font-size:12.5px;font-weight:400;letter-spacing:.2em;text-indent:.2em;color:rgba(var(--lamp),.95);padding:2px 12px;border:1px solid rgba(var(--lamp),.5);border-radius:999px;white-space:nowrap}
+.gt .chev{align-self:center;flex:none;width:9px;height:9px;margin:0 6px 0 -2px;border-right:2px solid rgba(var(--lamp),.95);border-bottom:2px solid rgba(var(--lamp),.95);transform:translateY(-3px) rotate(45deg);transition:transform .35s}
+.grp:not(.shut) .gt .chev{transform:translateY(2px) rotate(225deg)}
+.gt:hover .gy,.gt:focus-visible .gy{color:#fff}
+.gt:focus-visible{outline:1px solid rgba(var(--lamp),.9);outline-offset:6px}
+.grp.shut{margin-bottom:30px}
+.grp.shut > h3{margin-bottom:12px}
+.grp.shut .gb{display:none}
+.grp:not(.shut) .gs{display:none}
+.grp:not(.shut) .gb{animation:gbin .5s ease both}
+@keyframes gbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gs{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.gs span{font-size:13.5px;letter-spacing:.08em;color:var(--stone);padding:3px 12px;border-left:1.5px solid rgba(var(--brass),.5);background:rgba(var(--brass),.06)}
+.gopen{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.18em;text-indent:.18em;color:#0b1230;background:rgba(var(--lamp),.95);padding:6px 16px;border-radius:999px;white-space:nowrap}
+.gopen:hover,.gopen:focus-visible{background:#fff;outline:none}
+.grp.now + .grp.shut .gopen,.grp:first-child.shut .gopen{animation:gopulse 2.4s ease-out infinite}
+@keyframes gopulse{0%{box-shadow:0 0 0 0 rgba(var(--lamp),.6)}70%,100%{box-shadow:0 0 0 12px rgba(var(--lamp),0)}}
+.zm{display:inline-flex;margin:22px auto 0;border:1px solid rgba(var(--brass),.55);border-radius:999px;overflow:hidden}
+.zm button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 20px;font-size:13.5px;letter-spacing:.22em;text-indent:.22em;color:var(--dim);transition:background .3s,color .3s}
+.zm button[aria-pressed="true"]{background:rgba(var(--lamp),.95);color:#0b1230;font-weight:600}
+.zm button:focus-visible{outline:1px solid rgba(var(--lamp),.9);outline-offset:-3px}
+.zmh{margin:.8em auto 0;font-size:12.5px;letter-spacing:.14em;color:rgba(var(--lamp),.85)}
 .st{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:62px minmax(0,1fr);gap:22px;align-items:start;width:100%;padding:18px 18px 18px 0;border-top:1px solid rgba(var(--brass),.14);opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease,background .3s}
 .grp.seen .st{opacity:1;transform:none}
 .st:hover,.st:focus-visible{background:linear-gradient(90deg,rgba(var(--lamp),.06),rgba(var(--lamp),0));outline:none}
@@ -342,6 +368,10 @@ body.spoil-on #ln li.sp-txt{display:none}
   .grp .lamp{left:-44px;width:24px;height:24px}
   .grp .lamp::after{inset:5px}
   .grp{margin-bottom:46px}
+  .grp.shut{margin-bottom:26px}
+  .gs span{font-size:13px;padding:3px 10px}
+  .gt .gn{font-size:12px;padding:2px 10px}
+  .zm button{padding:8px 16px;font-size:13px}
   .grp .pic{border-radius:46vw 46vw 6px 6px/70px 70px 6px 6px;margin-bottom:18px}
   .st{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 4px 14px 0}
   .st .seal{width:44px;height:44px}
@@ -386,6 +416,8 @@ body.spoil-on #ln li.sp-txt{display:none}
       <div class="k">下部 · 迷宫纪</div>
       <h2>此刻以后的路</h2>
       <p>二十五座城，六片大地，各有各的事埋在明处，看得见，碰不动，各自等着属于它的那一年。点一站，看那一段的路。</p>
+      <div class="zm" role="group" aria-label="时间轴收放"><button type="button" data-zm="year" aria-pressed="true">一年一年看</button><button type="button" data-zm="all" aria-pressed="false">全部摊开</button></div>
+      <p class="zmh">点年份，展开那一年发生的事</p>
       <i class="orn"></i>
     </div>
     <div class="wrap">
@@ -488,12 +520,14 @@ function main() {
   const G = D.groups, n = G.length;
   $('#line').innerHTML = G.map((g, gi) => {
     const lit = (1 - gi / (n + 1.2)).toFixed(2);
-    return `<div class="grp${gi === 0 ? ' now' : ''}" data-g="${gi}" id="g${g.z}" style="--lit:${lit}"><i class="lamp"></i>
-<h3>${esc(g.yt)}${g.name ? `<small>${esc(g.name)}</small>` : ''}${gi === 0 ? '<small>此刻</small>' : ''}</h3>
+    return `<div class="grp${gi === 0 ? ' now' : ' shut'}" data-g="${gi}" id="g${g.z}" style="--lit:${lit}"><i class="lamp"></i>
+<h3><button class="gt" type="button" aria-expanded="${gi === 0}" aria-controls="gb${g.z}"><span class="gy">${esc(g.yt)}</span>${g.name ? `<small>${esc(g.name)}</small>` : ''}${gi === 0 ? '<small>此刻</small>' : ''}<span class="gn">${g.lines.length} 站</span><i class="chev"></i></button></h3>
+<div class="gs">${g.lines.map((id) => `<span>${esc(L[id].title)}</span>`).join('')}<button class="gopen" type="button">点开这一年</button></div>
+<div class="gb" id="gb${g.z}">
 ${g.d ? `<p class="gd">${esc(g.d)}</p>` : ''}
 ${g.img ? `<div class="pic"><i style="background-image:url(${A('assets/' + g.img + '.webp')})"></i></div>` : ''}
 ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] && CG[id].th; return `<button class="st${big ? ' big' : ''}${th ? ' has-th' : ''}" type="button" data-l="${id}"><span class="seal"><b>${big ? '大地' : '一城'}</b></span><span><span class="tag">${esc(x.prefix)}<span>${esc(x.place)}</span></span><h4>${esc(x.title)}</h4><p>${esc(x.intro)}</p><span class="more">${big ? '四幕' : '三幕'}　看这一段的路</span></span>${th ? `<span class="th"><img loading="lazy" alt="" src="${A(th)}"></span>` : ''}</button>`; }).join('')}
-</div>`;
+</div></div>`;
   }).join('');
   $('#tt ol').innerHTML = G.map((g, gi) => `<li data-g="${gi}" style="--o:${(1 - gi * .075).toFixed(3)}"><button type="button" data-tt="${gi}"><i></i><b>${esc(g.yt)}</b><span>${g.lines.length} 站</span></button></li>`).join('');
   $('#far ol').innerHTML = D.song.map((s, i) => `<li aria-hidden="true" style="--o:${(1 - i * .085).toFixed(3)};--g:${i ? .6 + i * .04 : 0};--b:${(1 - i * .07).toFixed(2)};--bl:${i < 1 ? 0 : (.4 + i * .28).toFixed(2)}px"><span class="lp"></span><em>${esc(s)}</em></li>`).join('');
@@ -592,8 +626,14 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
     openDlg($('#ln'));
   }
   $('#line').addEventListener('click', (e) => { const b = e.target.closest('.st'); if (b) openLine(b.dataset.l); });
+  /* 时间轴收放 */
+  const zmBtns = [...document.querySelectorAll('[data-zm]')];
+  function setShut(g, shut) { g.classList.toggle('shut', shut); const b = g.querySelector('.gt'); if (b) b.setAttribute('aria-expanded', String(!shut)); if (!shut) g.classList.add('seen'); }
+  function syncZoom() { const all = !document.querySelector('.grp.shut'); zmBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.zm === 'all') === all))); }
+  $('#line').addEventListener('click', (e) => { const t = e.target.closest('.gt, .gopen'); if (!t) return; const g = t.closest('.grp'); setShut(g, !g.classList.contains('shut')); syncZoom(); });
+  document.querySelector('.zm').addEventListener('click', (e) => { const b = e.target.closest('[data-zm]'); if (!b) return; const all = b.dataset.zm === 'all'; document.querySelectorAll('.grp').forEach((g, i) => setShut(g, all ? false : i !== 0)); syncZoom(); if (!all) document.querySelector('.grp').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   $('#ln').addEventListener('click', (e) => { const b = e.target.closest('.cgb'); if (b) { e.stopPropagation(); showCG(cgList.filter((c) => SPOIL || !c.sp).findIndex((c) => c.i === +b.dataset.cg)); } });
-  $('#tt').addEventListener('click', (e) => { const b = e.target.closest('[data-tt]'); if (b) { const el = document.querySelector(`.grp[data-g="${b.dataset.tt}"]`); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } });
+  $('#tt').addEventListener('click', (e) => { const b = e.target.closest('[data-tt]'); if (b) { const el = document.querySelector(`.grp[data-g="${b.dataset.tt}"]`); if (el) { setShut(el, false); syncZoom(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } } });
 
   function openProf(name) {
     window.SFX && SFX('arch_open'); /*sfx*/ 
@@ -685,8 +725,8 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
   addEventListener('scroll', () => { if (tk) return; tk = requestAnimationFrame(() => { tk = 0; let hit = 0; const mid = innerHeight * .4; grps.forEach((g, i) => { if (g.getBoundingClientRect().top < mid) hit = i; }); tts.forEach((t, i) => t.classList.toggle('hit', i === hit)); }); }, { passive: true });
 
   requestAnimationFrame(() => requestAnimationFrame(() => book.classList.add('on')));
-  window.__now = { openLine, openProf, setOutfit, get PSK() { return PSK; }, showLand, enter, setSpoil, goTo, cg: showCG, cgClose: hideCG, get D() { return D; }, get AT() { return AT; }, get CG() { return CG; }, get cgAt() { return cgAt; } };
-  if (STILL) { document.documentElement.classList.add('still'); book.classList.add('on'); if (STILL !== 'top') setTimeout(() => goTo(STILL), 50); }
+  window.__now = { setShut, syncZoom, openLine, openProf, setOutfit, get PSK() { return PSK; }, showLand, enter, setSpoil, goTo, cg: showCG, cgClose: hideCG, get D() { return D; }, get AT() { return AT; }, get CG() { return CG; }, get cgAt() { return cgAt; } };
+  if (STILL) { document.querySelectorAll('.grp').forEach((g) => setShut(g, false)); syncZoom(); document.documentElement.classList.add('still'); book.classList.add('on'); if (STILL !== 'top') setTimeout(() => goTo(STILL), 50); }
 }
 })();
 </script>

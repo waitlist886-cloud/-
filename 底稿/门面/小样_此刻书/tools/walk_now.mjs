@@ -22,6 +22,30 @@ ok(gd && gd === D.groups[0].d, '兆一那一段的牌面字在：' + gd.slice(0,
 ok(!(await P.ev('return document.querySelectorAll(".grp .gd").length > 1')), '只有头一段有牌面字');
 await banCheck('路', '#road');
 
+// ---------- 时间轴收放（12-04）：默认只开此刻这一年，别的收成一行；点年份、点那枚钮、点时刻表都展开；页头两枚钮切全部 ----------
+{
+  const st = () => P.ev(`return [...document.querySelectorAll('.grp')].map((g) => [g.classList.contains('shut'), getComputedStyle(g.querySelector('.gb')).display !== 'none', getComputedStyle(g.querySelector('.gs')).display !== 'none', g.querySelector('.gt').getAttribute('aria-expanded')])`);
+  let a = await st();
+  ok(a.length === D.groups.length && !a[0][0] && a.slice(1).every((x) => x[0]), `进门只开此刻这一年，别的 ${a.length - 1} 年收着`);
+  ok(a.every(([shut, body, sum, ex]) => body === !shut && sum === shut && ex === String(!shut)), '收着的只露一行站名，开着的露全文，钮上的开合状态对得上');
+  const sums = await P.ev(`return [...document.querySelectorAll('.grp')].map((g) => [...g.querySelectorAll('.gs span')].map((e) => e.textContent))`);
+  ok(sums.every((t, i) => t.length === D.groups[i].lines.length && t.every((x, j) => x === D.lines.find((l) => l.id === D.groups[i].lines[j]).title)), '每一年收着时露的站名跟这一年的站对得上');
+  const vis = await P.ev(`const b = document.querySelector('.grp.shut .gopen'), z = document.querySelector('.zm'); const r = b.getBoundingClientRect(), rz = z.getBoundingClientRect(); return [r.width, r.height, rz.width, getComputedStyle(b).animationName]`);
+  ok(vis[0] > 80 && vis[1] >= 28 && vis[2] > 150 && vis[3] === 'gopulse', `展开的钮够大（${Math.round(vis[0])}×${Math.round(vis[1])}），紧挨着此刻的那一枚在闪`);
+  await P.ev('document.querySelector("#g1").scrollIntoView(); return 1'); await sleep(700); await P.shot(`${OUT}_road_shut.jpg`);
+  await P.ev('document.querySelectorAll(".grp")[2].querySelector(".gopen").click(); return 1'); await sleep(300); a = await st();
+  ok(!a[2][0] && a[2][1] && a[1][0], '点第三年那枚钮，只展开第三年');
+  await P.ev('document.querySelectorAll(".grp")[2].querySelector(".gt").click(); return 1'); await sleep(300); a = await st();
+  ok(a[2][0], '再点年份，收回去');
+  await P.ev('document.querySelector("[data-tt=\\"4\\"]").click(); return 1'); await sleep(900); a = await st();
+  ok(!a[4][0], '点时刻表的第五年，那一年展开');
+  await P.ev('document.querySelector("[data-zm=all]").click(); return 1'); await sleep(300); a = await st();
+  ok(a.every((x) => !x[0]) && (await P.ev('return document.querySelector("[data-zm=all]").getAttribute("aria-pressed")')) === 'true', '点“全部摊开”，九年都开着，钮亮着');
+  await P.ev('document.querySelector("[data-zm=year]").click(); return 1'); await sleep(300); a = await st();
+  ok(!a[0][0] && a.slice(1).every((x) => x[0]), '点“一年一年看”，收回只开此刻');
+  await P.ev('document.querySelector("[data-zm=all]").click(); return 1'); await sleep(300);   // 后头的检查照全部摊开的样子走
+}
+
 // ---------- 主线原画：数据 ----------
 const ids = new Set(D.lines.map((x) => x.id));
 const cgLines = Object.keys(CG);
