@@ -4948,17 +4948,17 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it:is([data-n*="火囊"],[data-n*="炎囊"],[data-n*="焰囊"]){--isp:var(--bag-life);--iny:15;--ix:9;--iy:9}
 .sz-it:is([data-n*="霜囊"],[data-n*="冰囊"]){--isp:var(--bag-life);--iny:15;--ix:10;--iy:9}
 .sz-it:is([data-n*="骨粉"],[data-n*="骨肥"]){--isp:var(--bag-life);--iny:15;--ix:11;--iy:9}
-.sz-it[data-n*="剑"]:where(:not([data-c="材料"])){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="剑"],[data-n*="无饥之月"]):where(:not([data-c="材料"])){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it[data-n*="刀"]:where(:not([data-c="材料"])){--ix:1;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 2,2 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it:is([data-n*="枪"],[data-n*="矛"],[data-n*="戟"],[data-n*="槊"]):where(:not([data-c="材料"])){--ix:4;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 5,5 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
-.sz-it[data-n*="斧"]:where(:not([data-c="材料"])){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="斧"],[data-n*="船首之牙"]):where(:not([data-c="材料"])){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it:is([data-n*="锤"],[data-n*="槌"]):where(:not([data-c="材料"])){--ix:6;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 6,6 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
-.sz-it[data-n*="弓"]:where(:not([data-c="材料"])){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="弓"],[data-n*="叶隙之弦"]):where(:not([data-c="材料"])){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it[data-n*="弩"]:where(:not([data-c="材料"])){--ix:8;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
-.sz-it[data-n*="杖"]:where(:not([data-c="材料"])){--ix:9;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="杖"],[data-n*="烛心"],[data-n*="止澜"],[data-n*="一枝春"],[data-n*="烬流"]):where(:not([data-c="材料"])){--ix:9;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
 .sz-it[data-n*="盾"]:where(:not([data-c="材料"])){--ix:10;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
-.sz-it:is([data-n*="短剑"],[data-n*="匕"],[data-n*="短刃"],[data-n*="短刀"]):where(:not([data-c="材料"])){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
-.sz-it:is([data-n*="大剑"],[data-n*="巨剑"],[data-n*="双手剑"],[data-n*="重剑"],[data-n*="阔剑"]):where(:not([data-c="材料"])){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="短剑"],[data-n*="匕"],[data-n*="短刃"],[data-n*="短刀"],[data-n*="巷底之刺"],[data-n*="归燕"]):where(:not([data-c="材料"])){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it:is([data-n*="大剑"],[data-n*="巨剑"],[data-n*="双手剑"],[data-n*="重剑"],[data-n*="阔剑"],[data-n*="不退之堑"]):where(:not([data-c="材料"])){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it:is([data-n*="铳"],[data-n*="火枪"]):where(:not([data-c="材料"])){--ix:11;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
 .sz-it:is([data-n*="小刀"],[data-n*="折叠刀"]){--ix:6;--iy:4;--isp:initial;--iny:initial}
 .sz-it[data-n*="镰"]{--ix:3;--iy:0;--isp:initial;--iny:initial}
@@ -5013,7 +5013,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it:is([data-n*="腿甲"],[data-n*="胫甲"],[data-n*="护腿"],[data-n*="护膝"]){--isp:var(--bag-gear);--iny:3;--ix:5;--iy:1}
 .sz-it:is([data-n*="指套"],[data-n*="露指手套"],[data-n*="半指手套"]){--isp:var(--bag-gear);--iny:3;--ix:6;--iy:1}
 .sz-it:is([data-n*="护腕"],[data-n*="护臂"],[data-n*="臂甲"]){--isp:var(--bag-gear);--iny:3;--ix:7;--iy:1}
-.sz-it:is([data-n*="手甲"],[data-n*="铁手套"],[data-n*="拳套"]){--isp:var(--bag-gear);--iny:3;--ix:8;--iy:1}
+.sz-it:is([data-n*="手甲"],[data-n*="铁手套"],[data-n*="拳套"],[data-n*="留灯"]){--isp:var(--bag-gear);--iny:3;--ix:8;--iy:1}
 .sz-it:is([data-n*="便鞋"],[data-n*="布鞋"],[data-n*="软鞋"],[data-n*="平底鞋"]){--isp:var(--bag-gear);--iny:3;--ix:9;--iy:1}
 .sz-it:is([data-n*="凉鞋"],[data-n*="绑带鞋"],[data-n*="草鞋"]){--isp:var(--bag-gear);--iny:3;--ix:10;--iy:1}
 .sz-it:is([data-n*="绑腿"],[data-n*="裹腿"],[data-n*="护胫"]){--isp:var(--bag-gear);--iny:3;--ix:11;--iy:1}
@@ -5220,17 +5220,17 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it[data-c="未装备"]:where([data-t*="腰带"]){--ix:7;--iy:1;--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="戒"]){--ix:8;--iy:1;--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="项链"],[data-t*="护符"],[data-t*="坠"]){--ix:9;--iy:1;--isp:initial;--iny:initial}
-.sz-it[data-c="未装备"]:where([data-t*="剑"]){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="剑"],[data-t*="无饥之月"]){--ix:0;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="刀"]){--ix:1;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 2,2 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="枪"],[data-t*="矛"],[data-t*="戟"],[data-t*="槊"]){--ix:4;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 5,5 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
-.sz-it[data-c="未装备"]:where([data-t*="斧"]){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="斧"],[data-t*="船首之牙"]){--ix:5;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 1,1 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="锤"],[data-t*="槌"]){--ix:6;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 6,6 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
-.sz-it[data-c="未装备"]:where([data-t*="弓"]){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="弓"],[data-t*="叶隙之弦"]){--ix:7;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 7,7 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="弩"]){--ix:8;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
-.sz-it[data-c="未装备"]:where([data-t*="杖"]){--ix:9;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="杖"],[data-t*="烛心"],[data-t*="止澜"],[data-t*="一枝春"],[data-t*="烬流"]){--ix:9;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="盾"]){--ix:10;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
-.sz-it[data-c="未装备"]:where([data-t*="短剑"],[data-t*="匕"],[data-t*="短刃"],[data-t*="短刀"]){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
-.sz-it[data-c="未装备"]:where([data-t*="大剑"],[data-t*="巨剑"],[data-t*="双手剑"],[data-t*="重剑"],[data-t*="阔剑"]){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="短剑"],[data-t*="匕"],[data-t*="短刃"],[data-t*="短刀"],[data-t*="巷底之刺"],[data-t*="归燕"]){--ix:2;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 3,3 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
+.sz-it[data-c="未装备"]:where([data-t*="大剑"],[data-t*="巨剑"],[data-t*="双手剑"],[data-t*="重剑"],[data-t*="阔剑"],[data-t*="不退之堑"]){--ix:3;--iy:calc(6 + min(var(--w,0),2 - min(1,max(var(--e,0) - 4,4 - var(--e,0))) * min(1,var(--e,0))));--isp:initial;--iny:initial}
 .sz-it[data-c="未装备"]:where([data-t*="铳"],[data-t*="火枪"]){--ix:11;--iy:calc(6 + var(--w,0));--isp:initial;--iny:initial}
 .sz-it:is([data-n*="拂晓不至"],[data-n*="晚祷下阕"],[data-n*="炭巷长女"],[data-n*="凛塔银羽"],[data-n*="空谷之债"],[data-n*="众手之典"],[data-n*="灰旗之名"],[data-n*="挑冠之枝"],[data-n*="挽昼"],[data-n*="银露抄"],[data-n*="骨钟"],[data-n*="穿石之掷"]){--isp:var(--bagr-b);--iny:2;--q:#e0a63c;--re:"山铜纪 · ";--rx:"";--rt:"Legend";--ri:none;--rp:15px;--cm:"";--cmi:var(--bag-mr);--sx:initial;--ux:initial;--u:0;--ubg:initial;--ust:initial;--usb:initial;--utb:initial;--star:initial;--qp:5;--ql:"Legend";--sx:""}
 .sz-it:is([data-n*="隔火相望"],[data-n*="未曾勒缰"],[data-n*="叩门者"],[data-n*="余烬回声"],[data-n*="寒林哨音"],[data-n*="雪下旧铁"],[data-n*="冰洞铦"],[data-n*="雏菊与陈酒"],[data-n*="雪线怀果"],[data-n*="素面符"],[data-n*="葬山铁"],[data-n*="虹尽长鸣"],[data-n*="霜鹫归羽"],[data-n*="暗巷歌谱"],[data-n*="雷木之果"],[data-n*="平安银符"],[data-n*="山中铁胎"]){--isp:var(--bagr-b);--iny:2;--q:#a06be0;--re:"山铜纪 · ";--rx:"";--rt:"Epic";--ri:none;--rp:15px;--cm:"";--cmi:var(--bag-mr);--sx:initial;--ux:initial;--u:0;--ubg:initial;--ust:initial;--usb:initial;--utb:initial;--star:initial;--qp:4;--ql:"Epic"}
@@ -5926,6 +5926,17 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
   .rili-markdown-renderer:has(.sz-hud) .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"])>.sz-gears{grid-template-columns:46px 46px;grid-template-rows:repeat(4,66px);grid-auto-flow:column;justify-content:space-between;gap:6px 0}
   .rili-markdown-renderer:has(.sz-hud) .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr{position:relative;flex-direction:column;gap:3px;pointer-events:auto}
   .rili-markdown-renderer:has(.sz-hud) .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr>.sz-ic{width:46px;height:46px}
+  /* 12-03 认不出名字的装备照部位给一个兜底图标（原来落到通用的皮包上）。不带 .rili-markdown-renderer:has(.sz-hud) 前缀、整条包在 :where 里，权重低过 bag_icons 照名字认的 */
+  :where(.sz-gr[data-s^="主手"]){--ix:0;--iy:0}
+  :where(.sz-gr[data-s^="副手"]){--ix:7;--iy:0}
+  :where(.sz-gr[data-s^="头"]){--ix:3;--iy:1}
+  :where(.sz-gr:is([data-s^="上衣"],[data-s^="甲"])){--ix:1;--iy:1}
+  :where(.sz-gr[data-s^="下装"]){--ix:7;--iy:1}
+  :where(.sz-gr:is([data-s^="鞋"],[data-s^="足"])){--ix:5;--iy:1}
+  :where(.sz-gr[data-s^="手套"]){--ix:4;--iy:1}
+  :where(.sz-gr:is([data-s^="披挂"],[data-s^="外层"])){--ix:6;--iy:1}
+  :where(.sz-gr:is([data-s^="内衣"],[data-s^="内裤"],[data-s^="袜"],[data-s^="内层"])){--ix:11;--iy:1}
+  :where(.sz-nc[data-k="饰品"] .sz-gr){--ix:8;--iy:1}
   .rili-markdown-renderer:has(.sz-hud) .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr::after{content:attr(data-s);font-size:10.5px;line-height:1.2;letter-spacing:.06em;color:var(--fm-ink2);white-space:nowrap}
   .rili-markdown-renderer:has(.sz-hud) .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr>span{display:none;position:absolute;left:54px;top:-4px;z-index:9;width:214px;padding:10px 13px 11px;border-radius:10px;background:color-mix(in srgb, var(--fm-band, #12123a) 96%, #000);box-shadow:0 10px 26px rgb(0 0 0 / .55), inset 0 0 0 1px color-mix(in srgb, var(--q, var(--fm-acc)) 60%, transparent)}
   .rili-markdown-renderer:has(.sz-hud) .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr:nth-child(n+5)>span{left:auto;right:54px}
@@ -5941,6 +5952,14 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
   .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:not(:has(.sz-lay label[data-l="饰品"] input:checked))>.sz-nc[data-k="饰品"]{visibility:hidden}
   .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:not(:has(.sz-lay label[data-l="内层"] input:checked))>.sz-nc[data-k="内层"]{visibility:hidden}
   .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:has(.sz-lay label:not([data-l="外层"]) input:checked)>.sz-nc[data-k="装备"]>.sz-gears{visibility:hidden}
+  /* 12-03 同上（gear3.py 那一段）：认“选中的是哪一层”的正面写法，跟上头两条“没选中就藏”并着用 */
+  .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:has(.sz-lay label:not([data-l="饰品"]) input:checked)>.sz-nc[data-k="饰品"]{visibility:hidden!important}
+  .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:has(.sz-lay label:not([data-l="内层"]) input:checked)>.sz-nc[data-k="内层"]{visibility:hidden!important}
+  .rili-markdown-renderer:has(.sz-hud) .sz-lay:has(label:not([data-l="外层"]) input:checked)>label[data-l="外层"]{color:var(--fm-ink2);background:none}
+  /* 12-04 群里：“有些人居然不穿内层的”。骨架只在贴身衣物里有超凡款时才写内层那一行，多数人这一层是空的；空着的时候在钮底下补一句 */
+  .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:not(:has(>.sz-nc[data-k="内层"])) .sz-lay:has(label[data-l="内层"] input:checked)::after,.rili-markdown-renderer:has(.sz-hud) .sz-npc-b:not(:has(>.sz-nc[data-k="饰品"])) .sz-lay:has(label[data-l="饰品"] input:checked)::after{position:absolute;left:-30px;right:-30px;top:calc(100% + 10px);text-align:center;font-size:11.5px;line-height:1.6;letter-spacing:.06em;color:var(--fm-ink2);pointer-events:none}
+  .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:not(:has(>.sz-nc[data-k="内层"])) .sz-lay:has(label[data-l="内层"] input:checked)::after{content:"贴身穿的是寻常衣物，没有带效果的"}
+  .rili-markdown-renderer:has(.sz-hud) .sz-npc-b:not(:has(>.sz-nc[data-k="饰品"])) .sz-lay:has(label[data-l="饰品"] input:checked)::after{content:"身上没有戴饰品"}
   /* 负担：饰品层底下一条 */
   .rili-markdown-renderer:has(.sz-hud) .sz-load{position:absolute;left:0;right:0;top:330px;display:block;pointer-events:auto}
 }
@@ -5962,6 +5981,16 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .p-panel:not(:has(.sz-sl:is([data-s="甲"],[data-s="外层"],[data-s="足"]))):has(.ly-acc input:checked) .sz-doll-fig{opacity:.45}
 .rili-markdown-renderer:has(.sz-hud) .sz-ak{--ix:8;--iy:1}
 .rili-markdown-renderer:has(.sz-hud) .sz-ak>small{display:none}
+/* 12-03 玩家（qz888555）：左上角那一格头、内衣、配饰的字叠在一起。本地 Chrome 和 WebKit 18 复现不出，对得上的病根是旧内核在单选钮被同组别的钮顶掉时
+   不重算 :not(:has(… input:checked)) 这种“没选中就藏”的规则：看过饰品再回外层，饰品还留在左上角，内层的格子也没收回去。
+   下面几条是同一件事的正面写法（认“眼下选中的是哪一层”，点哪个钮哪条就生效），跟上头那几条并着用。旧八格存档的切换钮是藏着的，点不到，不受影响。 */
+.rili-markdown-renderer:has(.sz-hud) .p-panel:has(.ly-out input:checked) :is(.sz-sk,.sz-sl):is([data-s="内衣"],[data-s="内裤"],[data-s="袜"]){display:none!important}
+.rili-markdown-renderer:has(.sz-hud) .p-panel:has(.ly-out input:checked) :is(.sz-sl:not(:is([data-s="头"],[data-s="上衣"],[data-s="下装"],[data-s="鞋"],[data-s="主手"],[data-s="副手"],[data-s="手套"],[data-s="披挂"],[data-s="内衣"],[data-s="内裤"],[data-s="袜"],[data-s="内层"],[data-s="甲"],[data-s="外层"],[data-s="足"])),.sz-ak){display:none!important}
+.rili-markdown-renderer:has(.sz-hud) .p-panel:has(.ly-in input:checked) :is(.sz-sk,.sz-sl):is([data-s="头"],[data-s="上衣"],[data-s="下装"],[data-s="鞋"],[data-s="主手"],[data-s="副手"],[data-s="手套"],[data-s="披挂"],[data-s="饰品"],[data-s="配饰"]){display:none!important}
+.rili-markdown-renderer:has(.sz-hud) .p-panel:has(.ly-in input:checked) :is(.sz-sl:not(:is([data-s="头"],[data-s="上衣"],[data-s="下装"],[data-s="鞋"],[data-s="主手"],[data-s="副手"],[data-s="手套"],[data-s="披挂"],[data-s="内衣"],[data-s="内裤"],[data-s="袜"],[data-s="内层"],[data-s="甲"],[data-s="外层"],[data-s="足"])),.sz-ak){display:none!important}
+.rili-markdown-renderer:has(.sz-hud) .p-panel:has(.ly-acc input:checked) :is(.sz-sk:not(.sz-ak),.sz-sl:is([data-s="头"],[data-s="上衣"],[data-s="下装"],[data-s="鞋"],[data-s="主手"],[data-s="副手"],[data-s="手套"],[data-s="披挂"],[data-s="内衣"],[data-s="内裤"],[data-s="袜"],[data-s="内层"],[data-s="甲"],[data-s="外层"],[data-s="足"])){display:none!important}
+.rili-markdown-renderer:has(.sz-hud) .sz-ly:has(:is(.ly-acc,.ly-in) input:checked) .ly-out{background:none;box-shadow:none}
+.rili-markdown-renderer:has(.sz-hud) .sz-ly:has(:is(.ly-acc,.ly-in) input:checked) .ly-out b{color:var(--fm-ink2)!important}
 /* 饰品认不出名字的时候照部位给一个兜底的图标。这两条不带 .rili-markdown-renderer:has(.sz-hud) 前缀、用 :where 压低权重：照名字认出来的图标（bag_icons 那些不带前缀的规则）和旧存档饰品、配饰两格原来的图标照旧优先 */
 .sz-sl:where(:not(:is([data-s="头"],[data-s="上衣"],[data-s="下装"],[data-s="鞋"],[data-s="主手"],[data-s="副手"],[data-s="手套"],[data-s="披挂"],[data-s="内衣"],[data-s="内裤"],[data-s="袜"],[data-s="内层"],[data-s="甲"],[data-s="外层"],[data-s="足"]))){--ix:8;--iy:1}
 .sz-sl:where(:not(:is([data-s="头"],[data-s="上衣"],[data-s="下装"],[data-s="鞋"],[data-s="主手"],[data-s="副手"],[data-s="手套"],[data-s="披挂"],[data-s="内衣"],[data-s="内裤"],[data-s="袜"],[data-s="内层"],[data-s="甲"],[data-s="外层"],[data-s="足"]))):where([data-s*="链"],[data-s*="坠"],[data-s*="符"]){--ix:9;--iy:1}

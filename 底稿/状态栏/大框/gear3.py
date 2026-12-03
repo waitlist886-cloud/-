@@ -31,6 +31,16 @@ CSS3 = r'''
 @NL@:has(.ly-acc input:checked) .sz-doll-fig{opacity:.45}
 @R@ .sz-ak{--ix:8;--iy:1}
 @R@ .sz-ak>small{display:none}
+/* 12-03 玩家（qz888555）：左上角那一格头、内衣、配饰的字叠在一起。本地 Chrome 和 WebKit 18 复现不出，对得上的病根是旧内核在单选钮被同组别的钮顶掉时
+   不重算 :not(:has(… input:checked)) 这种“没选中就藏”的规则：看过饰品再回外层，饰品还留在左上角，内层的格子也没收回去。
+   下面几条是同一件事的正面写法（认“眼下选中的是哪一层”，点哪个钮哪条就生效），跟上头那几条并着用。旧八格存档的切换钮是藏着的，点不到，不受影响。 */
+@R@ .p-panel:has(.ly-out input:checked) :is(.sz-sk,.sz-sl):is([data-s="内衣"],[data-s="内裤"],[data-s="袜"]){display:none!important}
+@R@ .p-panel:has(.ly-out input:checked) :is(@ACC@,.sz-ak){display:none!important}
+@R@ .p-panel:has(.ly-in input:checked) :is(.sz-sk,.sz-sl):is([data-s="头"],[data-s="上衣"],[data-s="下装"],[data-s="鞋"],[data-s="主手"],[data-s="副手"],[data-s="手套"],[data-s="披挂"],[data-s="饰品"],[data-s="配饰"]){display:none!important}
+@R@ .p-panel:has(.ly-in input:checked) :is(@ACC@,.sz-ak){display:none!important}
+@R@ .p-panel:has(.ly-acc input:checked) :is(.sz-sk:not(.sz-ak),.sz-sl:is(@KNOWN@)){display:none!important}
+@R@ .sz-ly:has(:is(.ly-acc,.ly-in) input:checked) .ly-out{background:none;box-shadow:none}
+@R@ .sz-ly:has(:is(.ly-acc,.ly-in) input:checked) .ly-out b{color:var(--fm-ink2)!important}
 /* 饰品认不出名字的时候照部位给一个兜底的图标。这两条不带 @R@ 前缀、用 :where 压低权重：照名字认出来的图标（bag_icons 那些不带前缀的规则）和旧存档饰品、配饰两格原来的图标照旧优先 */
 .sz-sl:where(:not(:is(@KNOWN@))){--ix:8;--iy:1}
 .sz-sl:where(:not(:is(@KNOWN@))):where([data-s*="链"],[data-s*="坠"],[data-s*="符"]){--ix:9;--iy:1}

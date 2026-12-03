@@ -59,6 +59,17 @@ CSS = r'''
   @R@ .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"])>.sz-gears{grid-template-columns:46px 46px;grid-template-rows:repeat(4,66px);grid-auto-flow:column;justify-content:space-between;gap:6px 0}
   @R@ .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr{position:relative;flex-direction:column;gap:3px;pointer-events:auto}
   @R@ .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr>.sz-ic{width:46px;height:46px}
+  /* 12-03 认不出名字的装备照部位给一个兜底图标（原来落到通用的皮包上）。不带 @R@ 前缀、整条包在 :where 里，权重低过 bag_icons 照名字认的 */
+  :where(.sz-gr[data-s^="主手"]){--ix:0;--iy:0}
+  :where(.sz-gr[data-s^="副手"]){--ix:7;--iy:0}
+  :where(.sz-gr[data-s^="头"]){--ix:3;--iy:1}
+  :where(.sz-gr:is([data-s^="上衣"],[data-s^="甲"])){--ix:1;--iy:1}
+  :where(.sz-gr[data-s^="下装"]){--ix:7;--iy:1}
+  :where(.sz-gr:is([data-s^="鞋"],[data-s^="足"])){--ix:5;--iy:1}
+  :where(.sz-gr[data-s^="手套"]){--ix:4;--iy:1}
+  :where(.sz-gr:is([data-s^="披挂"],[data-s^="外层"])){--ix:6;--iy:1}
+  :where(.sz-gr:is([data-s^="内衣"],[data-s^="内裤"],[data-s^="袜"],[data-s^="内层"])){--ix:11;--iy:1}
+  :where(.sz-nc[data-k="饰品"] .sz-gr){--ix:8;--iy:1}
   @R@ .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr::after{content:attr(data-s);font-size:10.5px;line-height:1.2;letter-spacing:.06em;color:var(--fm-ink2);white-space:nowrap}
   @R@ .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr>span{display:none;position:absolute;left:54px;top:-4px;z-index:9;width:214px;padding:10px 13px 11px;border-radius:10px;background:color-mix(in srgb, var(--fm-band, #12123a) 96%, #000);box-shadow:0 10px 26px rgb(0 0 0 / .55), inset 0 0 0 1px color-mix(in srgb, var(--q, var(--fm-acc)) 60%, transparent)}
   @R@ .sz-nc:is([data-k="装备"],[data-k="饰品"],[data-k="内层"]) .sz-gr:nth-child(n+5)>span{left:auto;right:54px}
@@ -74,6 +85,14 @@ CSS = r'''
   @R@ .sz-npc-b:not(:has(.sz-lay label[data-l="饰品"] input:checked))>.sz-nc[data-k="饰品"]{visibility:hidden}
   @R@ .sz-npc-b:not(:has(.sz-lay label[data-l="内层"] input:checked))>.sz-nc[data-k="内层"]{visibility:hidden}
   @R@ .sz-npc-b:has(.sz-lay label:not([data-l="外层"]) input:checked)>.sz-nc[data-k="装备"]>.sz-gears{visibility:hidden}
+  /* 12-03 同上（gear3.py 那一段）：认“选中的是哪一层”的正面写法，跟上头两条“没选中就藏”并着用 */
+  @R@ .sz-npc-b:has(.sz-lay label:not([data-l="饰品"]) input:checked)>.sz-nc[data-k="饰品"]{visibility:hidden!important}
+  @R@ .sz-npc-b:has(.sz-lay label:not([data-l="内层"]) input:checked)>.sz-nc[data-k="内层"]{visibility:hidden!important}
+  @R@ .sz-lay:has(label:not([data-l="外层"]) input:checked)>label[data-l="外层"]{color:var(--fm-ink2);background:none}
+  /* 12-04 群里：“有些人居然不穿内层的”。骨架只在贴身衣物里有超凡款时才写内层那一行，多数人这一层是空的；空着的时候在钮底下补一句 */
+  @R@ .sz-npc-b:not(:has(>.sz-nc[data-k="内层"])) .sz-lay:has(label[data-l="内层"] input:checked)::after,@R@ .sz-npc-b:not(:has(>.sz-nc[data-k="饰品"])) .sz-lay:has(label[data-l="饰品"] input:checked)::after{position:absolute;left:-30px;right:-30px;top:calc(100% + 10px);text-align:center;font-size:11.5px;line-height:1.6;letter-spacing:.06em;color:var(--fm-ink2);pointer-events:none}
+  @R@ .sz-npc-b:not(:has(>.sz-nc[data-k="内层"])) .sz-lay:has(label[data-l="内层"] input:checked)::after{content:"贴身穿的是寻常衣物，没有带效果的"}
+  @R@ .sz-npc-b:not(:has(>.sz-nc[data-k="饰品"])) .sz-lay:has(label[data-l="饰品"] input:checked)::after{content:"身上没有戴饰品"}
   /* 负担：饰品层底下一条 */
   @R@ .sz-load{position:absolute;left:0;right:0;top:330px;display:block;pointer-events:auto}
 }
@@ -104,7 +123,7 @@ def patch_rules(R):
         if r['regex'].startswith('/^§装 ([^\\s\\n]{1,6}) ') and 'class="sz-it sz-gr"' in r['replaceString']:
             r['replaceString'] = r['replaceString'].replace('class="sz-it sz-gr"', 'class="sz-it sz-gr" data-s="$1"')
     i = find(lambda r: r['regex'].startswith('/§角色细｜装备｜'))
-    R[i]['replaceString'] = R[i]['replaceString'].replace('<b class="sz-ht">装备</b>', '<b class="sz-ht">装备</b><span class="sz-lay"><label data-l="外层"><input type="radio" name="sz-ly"></label><label data-l="饰品"><input type="radio" name="sz-ly"></label><label data-l="内层"><input type="radio" name="sz-ly"></label></span>')
+    R[i]['replaceString'] = R[i]['replaceString'].replace('<b class="sz-ht">装备</b>', '<b class="sz-ht">装备</b><span class="sz-lay"><label data-l="外层"><input type="radio" name="sz-nly"></label><label data-l="饰品"><input type="radio" name="sz-nly"></label><label data-l="内层"><input type="radio" name="sz-nly"></label></span>')
     BAR = '<span class="sz-bar ld" style="--v:$1;--m:$2"><b>负担</b><em>$1 / $2</em><span class="sz-trk"></span></span>'
     R.insert(i, mk(r'/§角色细｜饰品｜负担 (\d{1,4})\/(\d{1,4})(?:·(吃力|过载|撑裂))?｜([^\n]*)/g',
                    '<div class="sz-nc" data-t="行装" data-k="饰品"><b class="sz-ht">饰品</b><div class="sz-gears">ⓔ\n§装 $4ⓚ装\n</div><span class="sz-load" data-o="$3">' + BAR + '</span></div>ⓔ', '角色·饰品'))

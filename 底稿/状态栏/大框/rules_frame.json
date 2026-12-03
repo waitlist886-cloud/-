@@ -2474,7 +2474,7 @@
  {
   "name": "角色·装备",
   "regex": "/§角色细｜装备｜([^\\n]*)/g",
-  "replaceString": "<div class=\"sz-nc\" data-t=\"行装\" data-k=\"装备\"><b class=\"sz-ht\">装备</b><span class=\"sz-lay\"><label data-l=\"外层\"><input type=\"radio\" name=\"sz-ly\"></label><label data-l=\"饰品\"><input type=\"radio\" name=\"sz-ly\"></label><label data-l=\"内层\"><input type=\"radio\" name=\"sz-ly\"></label></span><div class=\"sz-gears\">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ",
+  "replaceString": "<div class=\"sz-nc\" data-t=\"行装\" data-k=\"装备\"><b class=\"sz-ht\">装备</b><span class=\"sz-lay\"><label data-l=\"外层\"><input type=\"radio\" name=\"sz-nly\"></label><label data-l=\"饰品\"><input type=\"radio\" name=\"sz-nly\"></label><label data-l=\"内层\"><input type=\"radio\" name=\"sz-nly\"></label></span><div class=\"sz-gears\">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

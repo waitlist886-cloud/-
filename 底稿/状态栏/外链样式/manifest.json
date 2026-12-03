@@ -298,5 +298,25 @@
   "commit": "0da1a28d8695faed76779b7a17f3c1ff51584a89",
   "bytes": 2901452,
   "from": "aldran_6cc37f45f9bd.css"
+ },
+ "aldran_56574b5dae1a.css": {
+  "commit": "26fab19b1668a9046d04dd907d10b628e23bc118",
+  "bytes": 3113509,
+  "src_chars": 2786933
+ },
+ "aldran_m_e3e578be4c21.css": {
+  "commit": "26fab19b1668a9046d04dd907d10b628e23bc118",
+  "bytes": 2906244,
+  "from": "aldran_56574b5dae1a.css"
+ },
+ "aldran_735973326041.css": {
+  "commit": "d5521fa797b480783c8afcbb39f21545f2735422",
+  "bytes": 3114600,
+  "src_chars": 2787766
+ },
+ "aldran_m_b4925e91f043.css": {
+  "commit": "d5521fa797b480783c8afcbb39f21545f2735422",
+  "bytes": 2907369,
+  "from": "aldran_735973326041.css"
  }
 }
