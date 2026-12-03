@@ -22,9 +22,15 @@
 #   --dry：只把两份样式写进 out/、印名字和大小，不推、不写卡（推图床交给主会话跑）。--no-push 照旧（不推，卡里写 NOPUSH）。
 # 12-01 前四纪地图页（大框/era_map.py）：一纪一份地图样式 大框/era_map/map_<纪>.css，照样加作用域、照 sha 起名 aldran_map_<纪>_<sha>.css，
 #   跟大样式一回推上去；地址填回那一纪「地图页·X」规则替换串里的 @MAPCSS_<纪>@（link 写在地图页里，只在那一纪的局里下载）。
+# 12-04 立绘表按纪拆开（用户问网页和手机怎么优化，定了先做这一样）：样式里一半多是“照名字和纪认人”的立绘、神、史诗战的图
+#   （four_era_art.py 出的，条条带 :has(.sz-era.era-x)），每一局只用得上这一纪的。split_era 把这些行照纪分成五份，
+#   各自加作用域、出手机那一份，再把认纪的那一截换成重复的类名（era_strip，一纪一个文件就不用再认纪；权重比原来高一级，
+#   因为这一份的 link 插在回复开头，排在大样式前头，同权重会输给大样式），照 sha 起名 aldran_por_<纪>_<sha>.css、aldran_m_por_<纪>_<sha>.css，
+#   跟大样式一回推上去；link 接在「纪元·era-x」那几条规则的替换串后头（认出是哪一纪就插那一纪的两份，各带 media）。
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -44,6 +50,41 @@ MARK = '/* 奥尔德兰：样式在图床'
 LINK_RULE_TAG = 'data-aldran-css'
 MEDIA_PC = '(min-width:640px) and (min-height:521px)'
 MEDIA_M = '(max-width:639px),(max-height:520px)'
+
+
+ERAS = ['moon', 'strife', 'bronze', 'pre', 'maze']
+ERA_ONE = re.compile(r':has\(\.sz-era\.era-(\w+)')
+ERA_ANY = re.compile(r':has\(\.sz-era:is\(((?:\.era-\w+,?)+)\)\)')
+ERA_ANY_SP = re.compile(r':has\(\.sz-era:is\(((?:\.era-\w+,?)+)\)\) ')
+
+
+def split_era(css):
+    """(留在大样式里的, {纪: 这一纪的立绘那几行})。只挪整行是一条规则的；认不出是哪一纪的留在大样式里"""
+    main, era = [], {e: [] for e in ERAS}
+    n = 0
+    for line in css.split('\n'):
+        t = line.strip()
+        if ':has(.sz-era' in t and t.count('{') == 1 and t.endswith('}') and not t.startswith('@'):
+            m1, m2 = ERA_ONE.search(t), ERA_ANY.search(t)
+            es = [m1.group(1)] if m1 else [x[5:] for x in m2.group(1).split(',') if x] if m2 else []
+            if es and all(e in era for e in es):
+                for e in es:
+                    era[e].append(line)
+                n += 1
+                continue
+        main.append(line)
+    return '\n'.join(main), {e: '\n'.join(v) for e, v in era.items()}, n
+
+
+def era_strip(css, e):
+    """一纪一份的文件里，认纪的那一截 :has(.sz-era.era-x…) 换成认状态栏前头那枚同级的记号（.sz-eram，显示正则「纪元·旁记」放的）：
+    `守门:has(.sz-era.era-x) 后半截` → `守门 .sz-eram.sz-eram.era-x ~ * 后半截`，带年份的把 :is([data-y^=…]) 接在记号上。
+    还认纪，是因为样式表整页共用，一段对话里跨了纪、两纪的回复同时挂在页面上时不能串。权重各比原来高一级（见文件头 12-04 那一段）"""
+    mark = ' .sz-eram.sz-eram.era-%s' % e
+    css, n1 = re.subn(r':has\(\.sz-era\.era-%s(:is\([^()]*\))?\) ' % e, lambda m: mark + (m.group(1) or '') + ' ~ * ', css)
+    css, n2 = ERA_ANY_SP.subn(lambda m: mark + ' ~ * ' if ('.era-' + e) in m.group(1).split(',') else m.group(0), css)
+    assert '.sz-era.era-' not in css and ':is(.era-' not in css and ':has(.sz-era' not in css, [l[:200] for l in css.split(chr(10)) if '.sz-era.era-' in l or ':is(.era-' in l or ':has(.sz-era' in l][:3]
+    return css
 
 
 def git(cwd, *a, check=True):
@@ -122,8 +163,26 @@ def main():
         raise SystemExit('这张卡的样式已经在图床上了')
     rules = card['assistantRegexReplace']
     assert not any(LINK_RULE_TAG in r['replaceString'] for r in rules)
+    css_all = css
+    css, era_raw, n_era = split_era(css_all)
     scoped = scope(css)
     mob, st = mobile_css.mobile(scoped)
+    eras = {}
+    for e in ERAS:
+        if not era_raw[e].strip():
+            continue
+        sc = scope(era_raw[e])
+        mb, _ = mobile_css.mobile(sc)
+        pair = []
+        for pre, text in (('aldran_por_%s_' % e, era_strip(sc, e)), ('aldran_m_por_%s_' % e, era_strip(mb, e))):
+            data = text.encode('utf-8')
+            fname = '%s%s.css' % (pre, hashlib.sha256(data).hexdigest()[:12])
+            open(os.path.join(OUTDIR, fname), 'wb').write(data)
+            pair.append((fname, data))
+        eras[e] = pair
+    print('立绘表照纪拆开：挪出 %d 条，' % n_era + '；'.join('%s %d KB' % (e, len(v[0][1]) // 1024) for e, v in eras.items()))
+    era_rules = [r for r in rules if re.search(r'<i class="sz-era era-(\w+)"', r['replaceString'])]
+    assert len(era_rules) >= len(eras), '认纪的规则少了'
     # 12-01 前四纪的地图样式
     mapdir = os.path.join(HERE, '..', '大框', 'era_map')
     maps = {}
@@ -149,6 +208,7 @@ def main():
     man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
     allf = dict(out)
     allf.update({f: d for f, d in maps.values()})
+    allf.update({f: d for pair in eras.values() for f, d in pair})
     todo = {f: d for f, d in allf.items() if f not in man}
     if not todo:
         print('两份都推过了')
@@ -158,7 +218,7 @@ def main():
     else:
         commit = push(todo)
         for f, d in todo.items():
-            man[f] = {'commit': commit, 'bytes': len(d), 'src_chars': len(css)} if f == fpc else {'commit': commit, 'bytes': len(d), 'from': fpc if f in out else 'era_map'}
+            man[f] = {'commit': commit, 'bytes': len(d), 'src_chars': len(css)} if f == fpc else {'commit': commit, 'bytes': len(d), 'from': fpc if f in out else 'era_por' if '_por_' in f else 'era_map'}
         json.dump(man, open(MAN, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
         print('推好了', commit, '、'.join(todo))
     url = {f: 'https://cdn.jsdelivr.net/gh/%s@%s/%s' % (REPO, man[f]['commit'], f) for f in allf}
@@ -178,6 +238,15 @@ def main():
         for r in rules:
             r['replaceString'] = r['replaceString'].replace('@MAPCSS_%s@' % key, url[f])
     assert not any('@MAPCSS_' in r['replaceString'] for r in rules), '地图样式的占位没填上'
+
+    def era_links(t):          # 认纪的那几条规则：替换串后头接这一纪的立绘样式（电脑、手机各一份）
+        m = re.search(r'<i class="sz-era era-(\w+)"', t)
+        if not m or m.group(1) not in eras:
+            return t
+        (f1, _), (f2, _) = eras[m.group(1)]
+        return t + '<link rel="stylesheet" media="%s" href="%s"><link rel="stylesheet" media="%s" href="%s">' % (MEDIA_PC, url[f1], MEDIA_M, url[f2])
+    for r in rules:
+        r['replaceString'] = era_links(r['replaceString'])
     rules.append({'regex': '/$/', 'replaceString': '\n\n' + links,
                   'enabled': True, 'messageRole': 'assistant', 'applyMode': 'front-end'})
     old = json.load(open(src, encoding='utf-8'))
@@ -186,9 +255,10 @@ def main():
     for r in old['assistantRegexReplace']:
         for key, (f, d) in maps.items():
             r['replaceString'] = r['replaceString'].replace('@MAPCSS_%s@' % key, url[f])
+        r['replaceString'] = era_links(r['replaceString'])
     assert old['assistantRegexReplace'] == rules[:-1]
     json.dump(card, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('ok', dst, os.path.getsize(dst) // 1024, 'KB（原', os.path.getsize(src) // 1024, 'KB）；样式', len(css), '字挪上图床', url[fpc], '手机', url[fm])
+    print('ok', dst, os.path.getsize(dst) // 1024, 'KB（原', os.path.getsize(src) // 1024, 'KB）；样式', len(css_all), '字挪上图床', url[fpc], '手机', url[fm])
 
 
 if __name__ == '__main__':

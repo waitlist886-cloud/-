@@ -122,6 +122,10 @@ k = max(i for i, r in enumerate(rules) if '<i class="sz-era era-' in r['replaceS
 maze = next(r for r in rules if '<i class="sz-era era-maze"' in r['replaceString'])
 rules.insert(k, dict(maze, regex='/(<summary class="sz-head">)(?!<i class="sz-era)/',
                      replaceString=re.sub(r' data-y="[^"]*"', ' data-y=""', maze['replaceString'])))
+# 12-04 立绘表按纪拆开（外链样式/css_cdn.py 文件头）：纪的记号在 <summary> 里头，样式要认它只能靠 :has；这里把它再抄一枚放在状态栏前头，
+# 跟各页同级，一纪一份的立绘样式拿「记号 ~ 各页」认，不用 :has。排在认纪元那几条和上头兜底那一条后头
+rules.insert(k + 1, dict(maze, regex='/(<details class="sz-hud"[^>]*>)(?=<summary class="sz-head"><i class="sz-era (era-[a-z]+)" data-y="([^"]*)")/',
+                         replaceString='<div class="sz-eram $2" data-y="$3"></div>$1'))
 rules = FA.rules(rules)
 card['assistantRegexReplace'] = rules
 assert len(rules) <= 500, len(rules)

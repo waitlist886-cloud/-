@@ -158,6 +158,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 @R@ details.sz-hud>summary.sz-head::after{content:none!important}
 /* 认纪元的那个空记号不占地方 */
 @R@ .sz-era{display:none}
+.sz-eram{display:none!important}
 /* 旧回复：一行，钟点打头 */
 @R@ .sz-dial{display:contents;font-style:normal}
 @R@ .sz-dial>i{display:none}
