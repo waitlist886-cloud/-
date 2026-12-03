@@ -53,6 +53,12 @@ FORM = {
 BASE_NAMED = {'r100', 'r101', 'r102', 'r103', 'r104', 'r105'}   # 底卡里“在世的名器”那六件，别的是遗物
 
 
+def relic_alias():
+    """新名 → 旧名（12-03 早期器物改名，底稿/器物补全/改名/别名.json）：老存档的背包里还是旧名字，图标两个名字都认"""
+    p = os.path.join(ROOT, '底稿', '器物补全', '改名', '别名.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+
+
 def relics():
     out = []
     for f in ('A', 'B'):
@@ -305,6 +311,7 @@ def tables():
     # 专属器物：一组（纪、品阶）一条把图、颜色、星数、小卡上的字钉死，再一件一条给格子和原画
     lay = relic_layout()
     rs = relics()
+    al = relic_alias()
     era_name = {e[1]: e[0] for e in ERAS}
     groups = {}
     for r in rs:
@@ -314,10 +321,11 @@ def tables():
     for (s, tier, lab), items in groups.items():
         decl = '--isp:var(--bagr-%s);--iny:%d;--q:%s;--re:"%s · ";--rx:"";--rt:"%s";--ri:none;--rp:15px;--cm:"";--cmi:var(--bag-mr);' % (s, SHEETS[s][1] - 1, TIERC[tier], lab, tier)
         decl += {'Epic': RESET + ';--qp:4;--ql:"Epic"', 'Legend': RESET + ';--qp:5;--ql:"Legend";--sx:""', 'Unique': UNIQUE}[tier]
-        w('.sz-it:is(%s){%s}' % (_attr('n', [r['name'] for r in items]), decl))
+        w('.sz-it:is(%s){%s}' % (_attr('n', [r['name'] for r in items] + [al[r['name']] for r in items if r['name'] in al]), decl))
     for r in rs:
         _, x, y = lay[r['key']]
-        w('.sz-it[data-n*="%s"]{--ix:%d;--iy:%d;--ra:url("__ART__/ra_%s.webp");--rk:"%s"}' % (r['name'], x, y, r['key'], FORM[r['key']]))
+        sel = '[data-n*="%s"]' % r['name'] if r['name'] not in al else ':is([data-n*="%s"],[data-n*="%s"])' % (r['name'], al[r['name']])
+        w('.sz-it%s{--ix:%d;--iy:%d;--ra:url("__ART__/ra_%s.webp");--rk:"%s"}' % (sel, x, y, r['key'], FORM[r['key']]))
     return '\n'.join(o)
 
 

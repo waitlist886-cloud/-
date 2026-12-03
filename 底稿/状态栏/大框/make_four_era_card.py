@@ -221,6 +221,11 @@ import tide_tol as TT  # noqa: E402
 print('11-26 头一轮叫醒这一条主线的旅伴：%d 条主线、%d 条旅伴添了开局时段' % TT.opening_companions(card['prompt']['lorebook']))
 print('11-26 潮汐格漏点也认：改了 %d 条、%d 处' % TT.apply(card['prompt']['lorebook']))
 print('11-26 入局两轮：建档那一层扫描深度提到 3 的 %d 条；若娜瓦那一条认凭证' % TT.ruju(card['prompt']['lorebook'], ROOT))
+# 12-03 早期器物改名：正文和标题是新名，底本带来的触发只认旧名，照 别名.json 两个名字都认（relic_alias.py）
+import relic_alias as RA  # noqa: E402
+_ra = RA.apply(card['prompt']['lorebook'])
+assert not _ra[2], ('改了名的器物有新名一条触发也没挂上', _ra[2])
+print('12-03 器物改名：%d 条的触发添了新名，%d 处' % _ra[:2])
 _n_idx, _idx_miss, _idx_diff = _g25['目录条']
 print('目录条：卡里 %d 条%s' % (_n_idx, '，跟这张卡现在该出的一样' if not (_idx_miss or _idx_diff) else
                          '；过期了，拿这张卡重跑 底稿/DLC/tools/make_index.py 再打一回（少了 %d 条：%s；不一样 %d 条：%s）' % (
