@@ -393,7 +393,7 @@
  },
  {
   "name": "稳·三录·理顺",
-  "regex": "/^(?:(?:[-*+>] {1,3}|)(?:(?:```|~~~)[a-zA-Z]{0,12}|(`{1,2}|[“\"\\'‘「『《【（(\\[]))[ \\t]*\\n|)(?:[-*+>] {1,3}|\\d{1,2}[.)、] {0,3}|)(?:[【\\[〔](?=(?:判|家业|宠)[】\\]〕])|(`{1,3}|[“\"\\'‘「『《【（(\\[]|[｜|︱丨│¦]|)[ 　]?(?:[§#＃$＄※¶★☆◆◇■□▪▫▶▷►●○•·]{1,2}[ 　]?|))(判|家业|宠)(?:[】\\]〕][ 　]{0,2}[｜|︱丨│¦:：]?|[ 　]{0,2}[｜|︱丨│¦:：])[ 　]{0,2}(?=[^\\n]{0,400}[｜|︱丨│¦])([^\\n]*)$(?=[\\s\\S]*ⓩ)/gm",
+  "regex": "/^(?:(?:[-*+>] {1,3}|)(?:(?:```|~~~)[a-zA-Z]{0,12}|(`{1,2}|[“\"\\'‘「『《【（(\\[]))[ \\t]*\\n|)(?:[-*+>] {1,3}|\\d{1,2}[.)、] {0,3}|)(?:[【\\[〔](?=(?:判|家业|宠|在场)[】\\]〕])|(`{1,3}|[“\"\\'‘「『《【（(\\[]|[｜|︱丨│¦]|)[ 　]?(?:[§#＃$＄※¶★☆◆◇■□▪▫▶▷►●○•·]{1,2}[ 　]?|))(判|家业|宠|在场)(?:[】\\]〕][ 　]{0,2}[｜|︱丨│¦:：]?|[ 　]{0,2}[｜|︱丨│¦:：])[ 　]{0,2}(?=[^\\n]{0,400}[｜|︱丨│¦])([^\\n]*)$(?=[\\s\\S]*ⓩ)/gm",
   "replaceString": "§$3｜$4Ⓥ$1$2",
   "enabled": true,
   "messageRole": "assistant",
@@ -1297,7 +1297,7 @@
  },
  {
   "name": "同行开页",
-  "regex": "/^§(角色|宠)｜/m",
+  "regex": "/^§(角色|宠|在场)｜/m",
   "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-party\"><div class=\"sz-pane-head\"><i></i><b><span class=\"lw\"><span class=\"w0\">同行与在场</span><span class=\"wm\">同行的人</span><span class=\"ws\">同一班的人</span><span class=\"wb\">团里的人</span></span></b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\"><div class=\"sz-npcs\"><label class=\"sz-npx\"><input type=\"checkbox\"><i></i></label><div hidden><div>§$1｜",
   "enabled": true,
   "messageRole": "assistant",
@@ -2801,7 +2801,7 @@
  },
  {
   "name": "家业·无",
-  "regex": "/^§(?:家业|宠)｜(?:无|暂无|没有|还没有)[^｜\\n]{0,12}(?:\\n|$)/gm",
+  "regex": "/^§(?:家业|宠|在场)｜(?:无|暂无|没有|还没有)[^｜\\n]{0,12}(?:\\n|$)/gm",
   "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
@@ -2859,6 +2859,22 @@
   "name": "宠·别的",
   "regex": "/§宠｜([^\\n]*)$/gm",
   "replaceString": "</div></div><div class=\"sz-pet\" data-s=\"\" data-r=\"\" data-w=\"\"><ul class=\"es-b\">ⓔ\n§业 $1\n</ul></div><div class=\"sz-pz\"><div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "在场",
+  "regex": "/§在场｜(?=[“”\"「」『』‘’《》]{0,2}([^｜\\n\"<>]))([^｜\\n\"<>]{1,16})｜ ?(?:情绪[ ：:]|)([^｜\\n\"<>]{0,24})｜ ?(?:外表[ ：:]|)([^｜\\n\"<>]{0,80})｜ ?(?:动作[ ：:]|)([^｜\\n\"<>]{0,60})｜ ?(?:心里[ ：:]|)([^｜\\n\"<>]{0,80})(?:｜ ?(?:实力[ ：:]|)([^｜\\n\"<>]{0,16})|)[^\\n]*$/gm",
+  "replaceString": "</div></div><div class=\"sz-by\"><i class=\"by-a\" data-n=\"$1\"></i><div class=\"by-h\"><b>$2</b><em class=\"by-r\" data-v=\"$7\">$7</em><span class=\"by-m\" data-v=\"$3\">$3</span></div><span class=\"by-l\" data-v=\"$4\">$4</span><span class=\"by-d\" data-v=\"$5\">$5</span><span class=\"by-q\" data-v=\"$6\">$6</span></div><div class=\"sz-pz\"><div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "在场·别的",
+  "regex": "/§在场｜(?=[“”\"「」『』‘’《》]{0,2}([^｜\\n\"<>]))([^｜\\n\"<>]{1,16})(?:｜([^\\n\"<>]*)|)$/gm",
+  "replaceString": "</div></div><div class=\"sz-by\"><i class=\"by-a\" data-n=\"$1\"></i><div class=\"by-h\"><b>$2</b></div><span class=\"by-l\" data-v=\"$3\">$3</span></div><div class=\"sz-pz\"><div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

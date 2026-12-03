@@ -82,6 +82,10 @@ CARD = ('<div class="sz-es" data-k="%s"><div class="es-h"><i class="es-ic" data-
 # 魔宠、坐骑：同行页里一只一张。前头收掉上一位队友（或者页头那一对空壳），后头再留一对空壳给下一位队友收
 PET_OPEN = '</div></div><div class="sz-pet" data-s="$2" data-r="$3" data-w="$4"><i class="pt-a" data-n="$1"><u></u></i><div class="pt-h"><b>$1</b><small>$2</small><em class="pt-r">$3</em><em class="pt-w" data-v="$4">$4</em></div>'
 PET_CLOSE = '</div><div class="sz-pz"><div>ⓔ'
+# 在场的人：一人一条。开合跟魔宠那一张一样（前头收掉上一位，后头留一对空壳）
+BY_CARD = ('</div></div><div class="sz-by"><i class="by-a" data-n="$1"></i><div class="by-h"><b>$2</b><em class="by-r" data-v="$7">$7</em><span class="by-m" data-v="$3">$3</span></div>'
+           '<span class="by-l" data-v="$4">$4</span><span class="by-d" data-v="$5">$5</span><span class="by-q" data-v="$6">$6</span>' + PET_CLOSE)
+BY_PLAIN = '</div></div><div class="sz-by"><i class="by-a" data-n="$1"></i><div class="by-h"><b>$2</b></div><span class="by-l" data-v="$3">$3</span>' + PET_CLOSE
 PB = '<span class="sz-bar %s" style="--v:$%d;--m:$%d"><b>%s</b><em>$%d / $%d</em><span class="sz-trk"></span></span>'
 PET_BARS = '<div class="pt-bars sz-res-bars">' + PB % ('hp', 5, 6, 'HP', 5, 6) + PB % ('mp', 7, 8, 'MP', 7, 8) + PB % ('sp', 9, 10, 'SP', 9, 10) + PB % ('st', 11, 12, '架势', 11, 12) + '</div>'
 PET_HEAD = r'｜([^｜\n·"<>]{1,12})｜(' + V + r'{1,24})｜([^｜\n·"<>]{1,6})(?:·(' + V + r'{1,8})|)'
@@ -96,7 +100,7 @@ PET_FLOAT = ('</span></label><label class="sz-pfc sz-pfp" data-pet="$2" style="-
 
 # 甲：排在「拆行·去句尾」前头（这时候 §家业、§宠 都还是原样的记录行）
 RULES_A = [
-    ('家业·无', r'/^§(?:家业|宠)｜(?:无|暂无|没有|还没有)[^｜\n]{0,12}(?:\n|$)/gm', ''),
+    ('家业·无', r'/^§(?:家业|宠|在场)｜(?:无|暂无|没有|还没有)[^｜\n]{0,12}(?:\n|$)/gm', ''),
     ('家业开页', r'/^§家业｜/m', PAGE_OPEN + 'ⓔ\n§家业｜'),
     # 一张卡：类｜名·副名｜后头几栏。类只认这五个字，写漏了类的走下一条（名字当题，不分类）
     ('家业·卡', r'/^§家业｜(' + KINDS + r')｜([^｜\n·"<>]{1,20})(?:·(' + V + r'{1,30})|)(?:｜([^\n]*)|)$/gm', CARD % ('$1', '$2', '$1', '$2', '$3', '$3', '$4')),
@@ -107,6 +111,11 @@ RULES_A = [
     ('宠', r'/§宠' + PET_HEAD + PET_ST + r'(?:｜([^\n]*)|)$/gm', PET_OPEN + PET_BARS + '<ul class="es-b">ⓔ\n§业 $13\n</ul>' + PET_CLOSE),
     ('宠·没条', r'/§宠' + PET_HEAD + r'(?:｜([^\n]*)|)$/gm', PET_OPEN + '<ul class="es-b">ⓔ\n§业 $5\n</ul>' + PET_CLOSE),
     ('宠·别的', r'/§宠｜([^\n]*)$/gm', '</div></div><div class="sz-pet" data-s="" data-r="" data-w=""><ul class="es-b">ⓔ\n§业 $1\n</ul>' + PET_CLOSE),
+    # 12-04 在场的人（玩家：“可不可以加一个能简要描述周围人物的内容，感觉只有同行人物有点难受”；照用户以前玩的那张卡「其他角色」一栏的做法）：
+    # 没立组的路人一人一行 §在场｜称呼｜情绪｜外表｜动作｜心里｜实力，同行页里排在队友和魔宠底下，一人一条窄卡。栏前头的名目（情绪、外表……）写不写都认；
+    # 栏数对不上的走第二条（称呼当题，后头照字出）。不进浮栏（浮栏那一份只抄 §角色、§宠）
+    ('在场', r'/§在场｜(?=[“”"「」『』‘’《》]{0,2}([^｜\n"<>]))([^｜\n"<>]{1,16})｜ ?(?:情绪[ ：:]|)(' + V + r'{0,24})｜ ?(?:外表[ ：:]|)(' + V + r'{0,80})｜ ?(?:动作[ ：:]|)(' + V + r'{0,60})｜ ?(?:心里[ ：:]|)(' + V + r'{0,80})(?:｜ ?(?:实力[ ：:]|)(' + V + r'{0,16})|)[^\n]*$/gm', BY_CARD),
+    ('在场·别的', r'/§在场｜(?=[“”"「」『』‘’《》]{0,2}([^｜\n"<>]))([^｜\n"<>]{1,16})(?:｜([^\n"<>]*)|)$/gm', BY_PLAIN),
     # 后头几栏一栏一行（只认紧挨着 </ul> 的那一行，括号里的竖线不拆）
     ('业·拆', r'/ ?｜ ?(?![^（\n]*）)(?=[^\n]*\n<\/ul>)/g', '\n§业 '),
     # 阶梯：头一格后头紧跟一个箭头的那一行。格与格之间拿箭头隔（顿号、逗号也认），所在的那一格带星号
@@ -140,7 +149,7 @@ RULES = RULES_A + RULES_B + RULES_C
 
 # 现成规则里要改的字（apply_rules 做；规则照名字找，卡里的规则没有名字就照正则找）
 PARTY_OPEN_RX = r'/^§角色｜/m'                  # 同行开页：§宠 打头也开这一页（只有魔宠没有队友的时候）
-PARTY_OPEN_RX_NEW = r'/^§(角色|宠)｜/m'
+PARTY_OPEN_RX_NEW = r'/^§(角色|宠|在场)｜/m'       # 12-04 只有路人没有队友的时候，§在场 打头也开
 FLOAT_COPY_OLD = r'\n(§角色｜[\s\S]*?)\n§(?:见闻|MOD|记忆)｜'   # 浮栏·抄：从头一个 §角色 或者 §宠 抄起，到 §家业 也停
 # 11-26 格式崩坏核对（底稿/收尾_11-26/格式崩坏_反馈核对.md）：原来从头一个 §角色 一直抄到 §见闻，中间夹着别的记录（打完仗写在角色后头的战斗栏、
 # 战利品的 §物品、又抄了一遍的面板、一段正文）也一起抄进手札页头上，那几种行的「开页」认的是头一个，就在浮栏里开了页，整页正文和分支跟着掉进战斗、背包那一页，
@@ -554,6 +563,31 @@ CSS = r'''
 }
 /* 同行页在窄屏上是横着滑的一排头像，魔宠那几张跟队友的那一栏一样钉在左边、占满一屏宽 */
 @media (max-width:899px){@R@ .sz-npcs>.sz-pet{position:sticky;left:0;width:100cqw;max-width:calc(100vw - 44px)}}
+/* ---------- 在场的人（12-04）：没立组的路人，同行页里排在队友和魔宠底下，一人一条窄卡 ---------- */
+@R@ .sz-by{order:4;grid-column:1 / -1;position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,1.3fr);column-gap:13px;row-gap:3px;align-items:center;min-width:0;margin-top:8px;padding:9px 15px 9px 10px;border-radius:26px 12px 12px 26px;
+  background:linear-gradient(100deg, color-mix(in srgb, var(--fm-acc) 9%, transparent), transparent 55%), var(--fm-panel);box-shadow:inset 0 0 0 1px var(--fm-line)}
+@R@ .sz-by:not(.sz-by ~ .sz-by){margin-top:40px}
+@R@ .sz-by:not(.sz-by ~ .sz-by)::before{content:"在场的人";position:absolute;left:4px;top:-26px;font-family:var(--fm-serif);font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--fm-ink2)}
+@R@ .sz-by:not(.sz-by ~ .sz-by)::after{content:"";position:absolute;left:6.6em;right:0;top:-16px;height:1px;background:linear-gradient(90deg, var(--fm-line), transparent)}
+@R@ .by-a{grid-row:1 / 3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;overflow:hidden;font-style:normal;background:radial-gradient(circle at 50% 28%, var(--fm-por1), var(--fm-por2));box-shadow:0 0 0 1px var(--fm-line), 0 3px 8px rgb(0 0 0 / .35)}
+@R@ .by-a::after{content:attr(data-n);width:1em;overflow:hidden;white-space:nowrap;font-family:var(--fm-serif);font-size:17px;line-height:1.2;color:var(--fm-head)}
+@R@ .by-h{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+@R@ .by-h>b{font-family:var(--fm-serif);font-size:15px!important;font-weight:700!important;letter-spacing:.04em;color:var(--fm-head)!important}
+@R@ .by-r{font-style:normal;font-size:11px;letter-spacing:.06em;line-height:18px;padding:0 7px;border-radius:999px;color:var(--fm-acc2);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc2) 50%, transparent)}
+@R@ .by-m{font-size:12px;color:var(--fm-ink2)}
+@R@ .by-l{grid-column:2;grid-row:2;font-size:12.5px;line-height:1.6;color:var(--fm-ink)}
+@R@ .by-d{grid-column:3;grid-row:1;font-size:12.5px;line-height:1.6;color:var(--fm-ink)}
+@R@ :is(.by-d,.by-q)::before{margin-right:8px;font-size:11px;letter-spacing:.16em;color:var(--fm-ink2)}
+@R@ .by-d::before{content:"此刻"}
+@R@ .by-q{grid-column:3;grid-row:2;padding:3px 10px;border-radius:9px;font-size:12.5px;line-height:1.6;color:var(--fm-head);background:color-mix(in srgb, var(--fm-acc) 9%, transparent);box-shadow:inset 2px 0 0 color-mix(in srgb, var(--fm-acc) 60%, transparent)}
+@R@ .by-q::before{content:"心里"}
+@R@ :is(.by-r,.by-m,.by-l,.by-d,.by-q)[data-v=""]{display:none}
+@RP@ .sz-by{background:linear-gradient(180deg, #f3ead3, #e6d8b8);box-shadow:inset 0 0 0 1px rgb(120 80 40 / .38)}
+@media (max-width:899px){
+  @R@ .sz-npcs>.sz-by{position:sticky;left:0;width:100cqw;max-width:calc(100vw - 44px);grid-template-columns:34px minmax(0,1fr);column-gap:10px;padding:9px 12px 10px 9px;border-radius:14px}
+  @R@ .by-a{width:34px;height:34px;grid-row:1}
+  @R@ .by-l,@R@ .by-d,@R@ .by-q{grid-column:1 / -1;grid-row:auto}
+}
 @media (prefers-reduced-motion:reduce){@R@ :is(.sz-es,.sz-pet,.es-lad>i>b::before,.es-trk::after){animation:none!important;transition:none!important}}
 '''
 
