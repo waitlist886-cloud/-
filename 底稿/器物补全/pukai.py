@@ -276,7 +276,7 @@ def keep_quotes(d):
 
 
 def strip_ai(t):
-    return re.sub(r'只给 AI，[^。\n]*。', '', t)
+    return re.sub(r'（★[^）]*）', '', re.sub(r'只给 AI，[^。\n]*。', '', t))
 
 
 def ctx_dash(d):
@@ -408,10 +408,10 @@ def piece_md(u):
     elif d['style'] == 'dk':
         out += ['', '条目：', '', (d['body'] if d['single'] else d['text']).strip(), '']
     elif d['style'] == 'bold':
-        out += ['', '条目：', '', d['text'].strip(), '']
+        out += ['', '条目：', '', re.sub(r'（★[^）]*）', '', d['text']).strip(), '']
     else:
         if len(u['same_name']) > 1:
-            out.append('这一件在卡里有几个年代的条目，特性几条共用，所以只写它一直不变的样子。')
+            out.append('这一件在卡里有几个年代的条目，特性几条共用，所以只写它一直不变的样子：不写年数（“沉了八千来年”这种算到某一年的数，换一个年代的条目就不对了），不写哪一年以后才发生的事。')
         out += ['', '条目里跟这两行有关的几栏：', '', ctx_dash(d), '']
     return out
 

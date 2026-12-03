@@ -1,6 +1,6 @@
 [
  {
-  "block": "C07 魔兽条里的大东西·骸鬣领群的那一头",
+  "block": "C07 魔兽条里的大东西·骸鬣群首",
   "tag": null,
   "design": "A giant hyena-like scavenger beast, the pack leader, tall as a watchtower, its skin stretched over a ridge of spiny vertebrae, powerful jaws built to crack bone. Its belly is thin enough to glow faintly from the divine bone it has swallowed. Coarse dusty fur, scarred muzzle, small mean eyes.",
   "person": null,
@@ -17,7 +17,7 @@
   ]
  },
  {
-  "block": "C07 魔兽条里的大东西·最大的铁狼",
+  "block": "C07 魔兽条里的大东西·祭火铁狼",
   "tag": null,
   "design": "A huge bone-and-iron wolf built by white-bone smiths, large as a tower, its ribs a cage with wind whistling through the gaps so it howls like a wolf. An iron band around the chest carries a number carved in runic marks, behind which an altar-fire core burns. The biggest of them equals a hero in strength.",
   "person": null,
@@ -178,7 +178,7 @@
   ]
  },
  {
-  "block": "C09 支线野外·顶冰的",
+  "block": "C09 支线野外·顶冰鲸",
   "tag": null,
   "design": "An ancient narwhal beneath the ice, longer than a long ship, with a single white tusk like a column of ice jutting from its snout. Mottled grey-white skin scarred and old.",
   "person": null,
@@ -313,7 +313,7 @@
   ]
  },
  {
-  "block": "C09 支线野外·守舱的",
+  "block": "C09 支线野外·守舱魔像",
   "tag": null,
   "design": "A hulking mountain-bronze guardian, a big golem-like construct of dull bronze plates with a visible split of dark seams, standing at a chamber door by a furnace. Solid and slow. A magic crystal core sits in the chest behind the armour plating.",
   "person": null,
@@ -338,7 +338,7 @@
    {
     "key": "strife_other_069_3",
     "no": 3,
-    "name": "裂甲而现的魔晶，守舱的",
+    "name": "裂甲而现的魔晶，守舱魔像",
     "prev": "strife_other_069_2",
     "dead": false,
     "prompt": "The armour on its chest splits open and the magic crystal heart shows through, glowing deep blue. Close dramatic composition with bronze plate shards falling. Palette: bronze, crystal blue, soot black, furnace red."
