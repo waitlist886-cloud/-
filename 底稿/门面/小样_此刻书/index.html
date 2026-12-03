@@ -124,8 +124,34 @@ body.lock #bar{opacity:0;pointer-events:none}
 .grp:not(.shut) .gs{display:none}
 .grp:not(.shut) .gb{animation:gbin .5s ease both}
 @keyframes gbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.gs{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-.gs span{font-size:13.5px;letter-spacing:.08em;color:var(--stone);padding:3px 12px;border-left:1.5px solid rgba(var(--brass),.5);background:rgba(var(--brass),.06)}
+/* 收着的那一年是一张小时刻牌（12-04 用户：“可以加点美化，任务名可以加上对应的‘xxxx旅纪’”）：
+   一站一行，小印（大地／一城）、某某旅纪、站名；右边垫这一年的组图（滚到眼前才取，取不到也不空）；点牌上哪里都展开，点某一站展开以后滚到那一站 */
+.gs{position:relative;cursor:pointer;padding:16px 22px 15px 20px;border:1px solid rgba(var(--brass),.32);border-radius:3px;overflow:hidden;
+  background:linear-gradient(100deg,rgba(var(--brass),.1),rgba(var(--brass),.03) 55%,rgba(var(--cool),.05));
+  box-shadow:inset 0 0 0 4px rgba(8,12,30,.55),inset 0 0 0 5px rgba(var(--brass),.13),0 14px 30px rgba(0,0,0,.28);transition:border-color .3s,box-shadow .3s}
+.gs:hover{border-color:rgba(var(--lamp),.75);box-shadow:inset 0 0 0 4px rgba(8,12,30,.55),inset 0 0 0 5px rgba(var(--lamp),.22),0 14px 30px rgba(0,0,0,.28)}
+.gs::before,.gs::after{content:"";position:absolute;z-index:1;width:13px;height:13px;border:1.5px solid rgba(var(--lamp),.9);pointer-events:none}
+.gs::before{left:6px;top:6px;border-right:0;border-bottom:0}
+.gs::after{right:6px;bottom:6px;border-left:0;border-top:0}
+.gsa{position:absolute;top:0;right:0;bottom:0;width:min(48%,360px);background:center/cover no-repeat;opacity:0;transition:opacity 1.4s;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 78%);mask-image:linear-gradient(90deg,transparent,#000 78%)}
+.grp.seen .gsa{background-image:var(--art);opacity:.36}
+.gs:hover .gsa{opacity:.5}
+.gsl{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.gsi{display:grid;grid-template-columns:32px 7.6em minmax(0,1fr);gap:0 12px;align-items:center;padding:4px 8px 4px 0;border-radius:2px;transition:background .25s}
+.gsi:hover{background:linear-gradient(90deg,rgba(var(--lamp),.12),rgba(var(--lamp),0))}
+.gsi .sl{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#16245a,#0b1434);box-shadow:inset 0 0 0 1px rgba(var(--brass),.8),inset 0 0 0 3px rgba(8,12,30,.8)}
+.gsi .sl b{font-size:11px;font-weight:600;letter-spacing:0;line-height:1;color:rgba(var(--brass),1)}
+.gsi.big .sl{box-shadow:inset 0 0 0 1px rgba(var(--lamp),.95),inset 0 0 0 3px rgba(8,12,30,.8),0 0 12px rgba(var(--lamp),.32)}
+.gsi.big .sl b{color:rgba(var(--lamp),1)}
+.gsi .gp{font-size:12.5px;letter-spacing:.2em;margin-right:-.2em;text-align:right;white-space:nowrap;color:rgba(var(--brass),1)}
+.gsi.big .gp{color:rgba(var(--lamp),1)}
+.gsi .gtt{font-size:16px;font-weight:600;letter-spacing:.1em;line-height:1.5;color:var(--pale);padding-left:13px;border-left:1px solid rgba(var(--brass),.5);text-shadow:0 1px 6px rgba(5,7,20,.9)}
+.gs.noart .gsl::after{content:"";position:absolute;right:34px;top:50%;width:66px;height:66px;transform:translateY(-50%) rotate(45deg);border:1px solid rgba(var(--brass),.26);box-shadow:inset 0 0 0 9px rgba(8,12,30,0),inset 0 0 0 10px rgba(var(--brass),.14),0 0 0 9px rgba(8,12,30,0),0 0 0 10px rgba(var(--brass),.1);pointer-events:none}   /* 没有组图的那几年，右边垫一枚菱印 */
+.gsf{position:relative;display:flex;align-items:center;gap:14px;margin-top:11px;padding-top:12px;border-top:1px dashed rgba(var(--brass),.3)}
+.gsf::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--brass),.5),rgba(var(--brass),0))}
+.st.hit{animation:sthit 1.8s ease-out}
+@keyframes sthit{0%,35%{background:linear-gradient(90deg,rgba(var(--lamp),.22),rgba(var(--lamp),0))}100%{background:linear-gradient(90deg,rgba(var(--lamp),0),rgba(var(--lamp),0))}}
 .gopen{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.18em;text-indent:.18em;color:#0b1230;background:rgba(var(--lamp),.95);padding:6px 16px;border-radius:999px;white-space:nowrap}
 .gopen:hover,.gopen:focus-visible{background:#fff;outline:none}
 .grp.now + .grp.shut .gopen,.grp:first-child.shut .gopen{animation:gopulse 2.4s ease-out infinite}
@@ -369,7 +395,16 @@ body.spoil-on #ln li.sp-txt{display:none}
   .grp .lamp::after{inset:5px}
   .grp{margin-bottom:46px}
   .grp.shut{margin-bottom:26px}
-  .gs span{font-size:13px;padding:3px 10px}
+  .gs{padding:13px 12px 13px 13px}
+  .gsa{width:62%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 88%);mask-image:linear-gradient(90deg,transparent,#000 88%)}
+  .grp.seen .gsa{opacity:.26}
+  .gsl{gap:0}
+  .gs.noart .gsl::after{display:none}
+  .gsi{grid-template-columns:32px minmax(0,1fr);gap:1px 12px;padding:7px 0}   /* 窄屏上旅纪叠在站名上头，站名不折行 */
+  .gsi + .gsi{border-top:1px solid rgba(var(--brass),.13)}
+  .gsi .sl{grid-row:1/3}
+  .gsi .gp{font-size:12px;letter-spacing:.2em;margin-right:0;text-align:left}
+  .gsi .gtt{font-size:16px;letter-spacing:.08em;padding-left:0;border-left:0}
   .gt .gn{font-size:12px;padding:2px 10px}
   .zm button{padding:8px 16px;font-size:13px}
   .grp .pic{border-radius:46vw 46vw 6px 6px/70px 70px 6px 6px;margin-bottom:18px}
@@ -522,7 +557,7 @@ function main() {
     const lit = (1 - gi / (n + 1.2)).toFixed(2);
     return `<div class="grp${gi === 0 ? ' now' : ' shut'}" data-g="${gi}" id="g${g.z}" style="--lit:${lit}"><i class="lamp"></i>
 <h3><button class="gt" type="button" aria-expanded="${gi === 0}" aria-controls="gb${g.z}"><span class="gy">${esc(g.yt)}</span>${g.name ? `<small>${esc(g.name)}</small>` : ''}${gi === 0 ? '<small>此刻</small>' : ''}<span class="gn">${g.lines.length} 站</span><i class="chev"></i></button></h3>
-<div class="gs">${g.lines.map((id) => `<span>${esc(L[id].title)}</span>`).join('')}<button class="gopen" type="button">点开这一年</button></div>
+<div class="gs${g.img ? '' : ' noart'}">${g.img ? `<i class="gsa" style="--art:url(${A('assets/' + g.img + '.webp')})"></i>` : ''}<ol class="gsl">${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕'; return `<li class="gsi${big ? ' big' : ''}" data-l="${id}"><span class="sl"><b>${big ? '大地' : '一城'}</b></span><span class="gp">${esc(x.prefix)}</span><span class="gtt">${esc(x.title)}</span></li>`; }).join('')}</ol><div class="gsf"><button class="gopen" type="button">点开这一年</button></div></div>
 <div class="gb" id="gb${g.z}">
 ${g.d ? `<p class="gd">${esc(g.d)}</p>` : ''}
 ${g.img ? `<div class="pic"><i style="background-image:url(${A('assets/' + g.img + '.webp')})"></i></div>` : ''}
@@ -630,7 +665,9 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
   const zmBtns = [...document.querySelectorAll('[data-zm]')];
   function setShut(g, shut) { g.classList.toggle('shut', shut); const b = g.querySelector('.gt'); if (b) b.setAttribute('aria-expanded', String(!shut)); if (!shut) g.classList.add('seen'); }
   function syncZoom() { const all = !document.querySelector('.grp.shut'); zmBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.zm === 'all') === all))); }
-  $('#line').addEventListener('click', (e) => { const t = e.target.closest('.gt, .gopen'); if (!t) return; const g = t.closest('.grp'); setShut(g, !g.classList.contains('shut')); syncZoom(); });
+  $('#line').addEventListener('click', (e) => { const t = e.target.closest('.gt, .gs'); if (!t) return; const g = t.closest('.grp'); setShut(g, !g.classList.contains('shut')); syncZoom();
+    const it = e.target.closest('.gsi'), s = it && g.querySelector(`.st[data-l="${it.dataset.l}"]`);
+    if (s) { s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); s.classList.add('hit'); setTimeout(() => s.classList.remove('hit'), 1900); } });
   document.querySelector('.zm').addEventListener('click', (e) => { const b = e.target.closest('[data-zm]'); if (!b) return; const all = b.dataset.zm === 'all'; document.querySelectorAll('.grp').forEach((g, i) => setShut(g, all ? false : i !== 0)); syncZoom(); if (!all) document.querySelector('.grp').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   $('#ln').addEventListener('click', (e) => { const b = e.target.closest('.cgb'); if (b) { e.stopPropagation(); showCG(cgList.filter((c) => SPOIL || !c.sp).findIndex((c) => c.i === +b.dataset.cg)); } });
   $('#tt').addEventListener('click', (e) => { const b = e.target.closest('[data-tt]'); if (b) { const el = document.querySelector(`.grp[data-g="${b.dataset.tt}"]`); if (el) { setShut(el, false); syncZoom(); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } } });
