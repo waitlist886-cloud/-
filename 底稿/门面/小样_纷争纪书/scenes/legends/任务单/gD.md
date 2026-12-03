@@ -203,7 +203,7 @@
   - who：Tanis, a demon-kind archer of the old arrow-god's clan, a legend who looks thirty-something: tall, about 178 cm, lean, with wide shoulders and back, her bow arm visibly thicker than the other. Deep brown skin, like wood seasoned in the sun. A pair of slim horns sweeping back from the forehead, the tips worn smooth and shiny (both horns intact). Straight hair cut to ear length, the rest of it long ago cut off and twisted into her bowstring. Pale gold eyes that do not squint at long distances. On her back a long bow made of bone, blue-white and heavier than iron. Quiet, steady, patient, a believer who has learned to hold still.
   - palette：bone blue-white, deep wood brown, pale gold, dark ash grey, a little dull red
   - 立绘资料：`底稿/状态栏/comfy/cast/纷争纪/z5c.json`（四套衣服各一段）
-- 总表第 275 行：| 祂的箭·塔妮丝 | 系底卡没写 | 底卡 #990 | 族里最好的射手，祂记得她的名字，在别人面前提她，给她的东西比给谁的都多（#990）。约7040年一箭射落一座浮空塔，祂的箭是祂先叫的，魔族跟着唱（★年份）。约7080年在死域西边射停联军五台魔导蒸汽机甲，到天灾，7166年那一箭离弦的时候走上圣座（★） | 射主的那一位，弓叫弑主长弓，她的族人至今不提那张弓（#990） | 第十五张 | 第十五张殁，7166年（★）。她射死的是不愈之镞勒莱耶，弓与射艺之神卡瑟蕾的倒影（#109，★）。一箭射进自己的神的胸口，没有一位神在场、死在凡躯手里的魔神，祂是头一尊，魔神死在自己族人手里也是头一回，祂死的时候把那一整片地带走了，她也在里面，落在神性上。那一箭以后她的族人不再唱这个名字，后来血誓派又划了一遍（★） |
+- 总表第 275 行：| 祂的箭·塔妮丝 | 系底卡没写 | 底卡 #990 | 族里最好的射手，祂记得她的名字，在别人面前提她，给她的东西比给谁的都多（#990）。约7040年一箭射落一座浮空塔，祂的箭是祂先叫的，魔族跟着唱（★年份）。约7080年在死域西边射停联军五台魔导蒸汽机甲，到天灾，7166年那一箭离弦的时候走上圣座（★） | 射主的那一位，弓叫发与神骸，她的族人至今不提那张弓（#990） | 第十五张 | 第十五张殁，7166年（★）。她射死的是不愈之镞勒莱耶，弓与射艺之神卡瑟蕾的倒影（#109，★）。一箭射进自己的神的胸口，没有一位神在场、死在凡躯手里的魔神，祂是头一尊，魔神死在自己族人手里也是头一回，祂死的时候把那一整片地带走了，她也在里面，落在神性上。那一箭以后她的族人不再唱这个名字，后来血誓派又划了一遍（★） |
 - `纷争纪/纷争纪时段_七_号角的年月.md`（2494 行）
   - 「裁定锁」里第 133、228 行
   - 「绝后者，伤亡册第四百一十二卷上那一尊，亚蒙（人物）」里第 1638 行
@@ -241,7 +241,7 @@
 - `纷争纪/补卷/补卷_60_神谱_离弦.md`（332 行）
   - 「纷争纪·神谱｜不愈之镞勒莱耶」里第 228、229 行
 - `纷争纪/补卷/补卷_77_装备与名器.md`（288 行）
-  - 「纷争纪·名器｜弑主长弓」里第 210、212、214、218、221、224 行
+  - 「纷争纪·名器｜发与神骸」里第 210、212、214、218、221、224 行
 - `纷争纪/补卷/补卷_81_史诗战对手_魔神甲.md`（80 行）
   - 「纷争纪·史诗战｜对手与阶段名号（浮塔的年月）」里第 28 行
 - `纷争纪/补卷/补卷_83_史诗战对手_其余.md`（264 行）
