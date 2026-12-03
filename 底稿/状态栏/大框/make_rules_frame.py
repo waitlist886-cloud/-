@@ -702,6 +702,8 @@ R[_j:_j] = [dict(r) for r in _RR.FRAME_REC3]
 # 11-26 格式崩坏核对：写错了地方的战斗栏、角色后头的 §物品 挪回骨架的次序（排在「战斗·空行」后头，写「无」的那几行先拿掉），模型写进来的 HTML 标签拿掉（功能轮后头、地图页前头）
 _j = next(i for i, r in enumerate(R) if r['name'] == '战斗·空行')
 R[_j:_j] = [dict(r) for r in _RR.FRAME_BAR]       # 记录行中间的半角竖线整行换全角，排在判家业宠那三条后头、「战斗·空行」前头
+_j = next(i for i, r in enumerate(R) if r['name'] == '战斗·空行')
+R[_j:_j] = [dict(r) for r in _RR.FRAME_NUM]       # 12-04 数值行理顺（HP a/b MP a/b SP a/b 架势 a/b 写歪了的），排在半角竖线换全角后头、所有认数值行的规则前头
 _j = next(i for i, r in enumerate(R) if r['name'] == '战斗·空行') + 1
 R[_j:_j] = [dict(r) for r in _RR.FRAME_ORDER]
 _j = next(i for i, r in enumerate(R) if r['name'] == '地图页')
