@@ -140,7 +140,24 @@ FAST = '''# 节奏·快速
 OUTLINE = '''# 节奏·大纲
 §底座 写着 节奏 大纲 的局照这一条。玩家写下的是一份提纲，他写了几步就展开几步，照他的次序写，不添他没提的支线和新事，他没写到的地方一笔带过。尝试照旧要判，做不成的照写做不成。世界照常自转，只记在推演里，正文不展开。'''
 
-TONE_TAIL = '规则、数值、人物和设定照旧，只换口气和取材。\n示范：主角把找回来的铜铃交回公会，失主玛尔塔在柜台前等着。\n'
+TONE_TAIL = '规则、数值、人物和设定照旧，只换口气和取材。\n'
+# 12-03：各调子的示范换成同一个场面写十一遍的短段（用户认的样稿，源在 底稿/主提示词/示范_调子_12-03/样稿_Claude.md，
+#   抽成 tone_demo.json）。原来 TONES 里五段“交回铜铃”的旧示范不用了（留着没删，switch_entries 不读它）。
+#   十一种调子一条：玩家锁定了（§底座 调子 X、【调子：X】），或者上一轮随场挑到了（§推演｜0 的调子格里有 X，转、带连着的也算），就带那一段。
+TONE_ORDER = ['史诗', '冒险', '热血', '权谋', '温情', '悬疑', '日常', '民谣', '阴郁', '歌剧', '荒诞']
+TONE_DEMO_HEAD = '示范（同一处现编的场面，各调子各写一遍。只示口气和格式，地方、人、事不进剧情，也不照着它安排别的戏。人名是占位，照骨架写这一场真在场的人的全名）：\n'
+
+
+def _tone_demo():
+    import json as _j, os as _o
+    return _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'tone_demo.json'), encoding='utf-8'))
+
+
+def _tone(name):
+    tr = ['/调子[ ：:]{0,2}[^｜·\\n]{0,14}%s/' % name]
+    if name == '冒险':      # 头一轮还没有上一轮的推演，开局先带冒险那一段
+        tr.append('/命途已确认|开局时段：|推开门扉/')
+    return tr
 
 TONES = {
     '日常': ('口气轻快，像一部日常番，人物爱斗嘴、常改口，小事写足，严肃的事旁边也有人嫌汤凉了。句子短，语气词多一点。不用网络梗。',
@@ -173,9 +190,13 @@ def switch_entries():
            _entry('节奏·慢速', _sw('节奏', '慢速'), SLOW, rng=('user', 'assistant'), depth=2, prio=21),
            _entry('节奏·快速', _sw('节奏', '快速'), FAST, rng=('user', 'assistant'), depth=2, prio=22),
            _entry('节奏·大纲', _sw('节奏', '大纲'), OUTLINE, rng=('user', 'assistant'), depth=2, prio=23)]
-    for k, (name, (guide, demo)) in enumerate(TONES.items()):
-        txt = '# 调子·%s\n§底座 写着 调子 %s 的局照这一条。%s%s%s' % (name, name, guide, TONE_TAIL, demo)
-        out.append(_entry('调子·' + name, _sw('调子', name), txt, rng=('user', 'assistant'), depth=2, prio=30 + k))
+    demos = _tone_demo()
+    for k, name in enumerate(TONE_ORDER):
+        if name in TONES:
+            txt = '# 调子·%s\n这一轮的调子里有 %s 就照这一条（玩家锁定了，或者随场挑到了）。%s%s%s%s' % (name, name, TONES[name][0], TONE_TAIL, TONE_DEMO_HEAD, demos[name])
+        else:
+            txt = '# 调子·%s\n这一轮的调子里有 %s 就带这一段，口气照主提示词「各种调子的写法」里 %s 那一条。\n%s%s' % (name, name, name, TONE_DEMO_HEAD, demos[name])
+        out.append(_entry('调子·' + name, _tone(name), txt, rng=('user', 'assistant'), depth=2, prio=30 + k))
     return out
 
 
