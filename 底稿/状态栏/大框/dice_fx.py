@@ -243,8 +243,12 @@ def weave_css(sel, box='', panel=True):
 #   线和字挂在那一块上，里头的小点藏起来。思考过程的块这一回没见到（deepseek-v4.1-flash 不出思考），下面第二条照旧是推的。
 # 11-28 玩家反馈：点了正文的编辑，平台把正文那一格换成一个带输入框的编辑块，原来“renderer 以外的那一块”把它也认成了等待，骰子盖在编辑框上。
 #   改成两头认：里头有那几颗圆点（rounded-full），而且没有输入框、没有可编辑的块，才是等待那一块。
-RILI_WAIT_SEL = ('.is-assistant .space-y-3 > :not(.rili-markdown-renderer):has([class*="rounded-full"])'
-                 ':not(:has(textarea, input, [contenteditable="true"], [contenteditable=""]))')
+# 12-04 玩家（烤鹅）截图：一条写完了的回复，正文那一格只剩“群星正在各自落位”这块等待动画，“正文内容被前置思考美化覆盖”。
+#   那一条的页面结构没拿到。推断是回复出来以后气泡里还有别的块带圆角的东西（思考过程那一条、长回复的“展开全部”钮、附件），又被认成了等待，
+#   它里头的东西全被藏掉。再收两道：一，气泡里的渲染器已经有东西了（.rili-markdown-renderer > *），就不是等待；
+#   二，那一块里头有钮、折叠框、段落、代码、图的，不是那几颗跳动的小点，也不认。宁可认不出来（退回平台自己的三点），不盖正文。
+RILI_WAIT_SEL = ('.is-assistant .space-y-3:not(:has(.rili-markdown-renderer > *)) > :not(.rili-markdown-renderer):has([class*="rounded-full"])'
+                 ':not(:has(textarea, input, button, details, summary, p, pre, img, [contenteditable="true"], [contenteditable=""]))')
 RILI_THINK_SEL = '.is-assistant :is([class*="reasoning" i],[class*="thinking" i])'
 CHROME_BEGIN = '/* ==== 11-27 等待那几秒（dice_fx.py --chrome 写的，改 dice_fx.py 再跑）'
 CHROME_END = '/* ==== 等待那几秒 完 ==== */'
