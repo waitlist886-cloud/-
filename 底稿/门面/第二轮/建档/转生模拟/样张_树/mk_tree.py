@@ -60,7 +60,7 @@ P = [
     ('hedeng', '河灯镇的木桥边', '夜里家家放河灯，漂向迷宫入口。涨水三遍铜锣，带着孩子撤高台。', {'race2': ['halfling', 'human', 'beastkin']}, {'鼎镬': 1, '悲悯': 1}, 'lifenow_birth_hedeng'),
     ('lingwei', '铃尾市集（蜜酒丘陵）', '蜂棚、酒窖和算珠声。狐耳的孩子从小学的是怎么把话说得没有缝。', {'sub': ['狐耳', '兔耳', '犬耳', '鹿耳', '猫耳', '熊耳']}, {'天平': 1, '鼎镬': 1}, None),
     ('beastcamp', '高岚城外环的兽耳聚落', '进门先接过盐。同族先闻，再递盐。', {'race': ['beastkin']}, {'行猎': 1, '魔梭': 1}, None),
-    ('shiyuan', '白碑草原的狮原部', '草原上的部族，狮耳和雪豹耳的老家。', {'sub': ['少见的几支', '熊耳']}, {'摧锋': 1, '沸血': 1}, None),
+    ('shiyuan', '白碑草原的狮原部', '草原上的部族，狮耳的老家。', {'sub': ['少见的几支', '熊耳']}, {'摧锋': 1, '沸血': 1}, None),
     ('rockfold', '高原背风的崖下', '岩羊耳的老寨。孩子生下来先抱到日头底下叫一遍名字，角上不许挂铃。', {'sub': ['岩羊耳']}, {'渊垒': 1, '行猎': 1}, None),
     ('horn', '苍焰角城·誓场边', '角城不收没挨过的人。上誓场，叫人顶出圈，爬起来，没往后退那半步。', {'sub': ['炎角']}, {'摧锋': 1, '沸血': 1}, None),
     ('rose', '血棘红园·花市', '花市之下是根道，侍者、信使和夜医在底下走。', {'sub': ['绯宴']}, {'天平': 1, '死舞': 1}, None),
@@ -658,7 +658,7 @@ def check(keys):
             for sb in subs:
                 pl = [o for o in NODES if o['L'] == 'place' and (r_ in (o.get('need') or {}).get('race', []) or sb in (o.get('need') or {}).get('sub', []) or r_ in (o.get('need') or {}).get('orrace', []))]
                 mine = [o for o in pl if o['place'] != 'elsewhere']
-                if len(mine) < 2:
+                if len(mine) < 2 and r_ not in ('truedragon', 'custom'):          # 真龙幼体卡里只有风眼腔道一处巢；自定义的族只有“一处寻常的城镇”和玩家自己写的
                     issues[key].append('%s·%s 长得出的出生地只有 %d 处（连现有的一起算，要两处往上）：%s' % (r_, sb or '无支系', len(mine), '、'.join(o['t'] for o in mine)))
         mypl = {o['place'] for o in NODES if o['L'] == 'place' and (o.get('src') == key or OWN.get(o['place']) == key)}
         for o in NODES:

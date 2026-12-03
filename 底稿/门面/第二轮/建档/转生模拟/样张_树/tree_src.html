@@ -332,7 +332,7 @@ function slotParts(i) {
   const r = rnd(seedOf(i) + '#' + (rr[L.k] || 0));
   const miaoOn = (n) => n.miao && c.fl.has('m_' + n.miao);
   const lead = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]).filter((x) => x[1] > 0).slice(0, 2).map((x) => x[0]);
-  const w = (n) => r() + (n.orgc ? 0.8 : 0) + (n.loc ? 0.6 : 0) + (n.rc ? 0.6 : 0) + (miaoOn(n) ? 0.9 : 0) + (n.mk && lead.some((p) => n.mk[p]) ? 0.4 : 0) + (n.star ? 0.5 : 0) - (n.fr && n.fr.some((f) => f.startsWith('c_')) ? 0.7 : 0);
+  const w = (n) => r() + (n.orgc ? 0.8 : 0) + (n.loc ? 0.6 : 0) + (n.rc ? 0.6 : 0) + (n.src ? 0.8 : 0) + (miaoOn(n) ? 0.9 : 0) + (n.mk && lead.some((p) => n.mk[p]) ? 0.4 : 0) + (n.star ? 0.5 : 0) - (n.fr && n.fr.some((f) => f.startsWith('c_')) ? 0.7 : 0);
   const others = list.filter((n) => !n.year && !isKid(n)).map((n) => [w(n), n]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   return { c, head, kids, others, prev };
 }
