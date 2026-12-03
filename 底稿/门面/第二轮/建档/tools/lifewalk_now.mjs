@@ -44,7 +44,7 @@ for (let i = 0; i < L.length; i++) {
   const info = await P.ev(`const cs = [...document.querySelectorAll('#sh-build .bx-lopt.rich')]; return { n: cs.length, pics: cs.filter((c) => /lifenow_/.test((c.querySelector('.pic') || {}).style?.backgroundImage || '')).length, nopic: cs.filter((c) => !c.querySelector('.pic')).length, gain: cs.filter((c) => c.querySelector('.gn')).length, lx: cs.reduce((a, c) => a + c.querySelectorAll('.lx > span').length, 0), vign: !!document.querySelector('#sh-build .bx-vign'), head: (document.querySelector('#sh-build .bx-hd h2') || {}).textContent }`);
   console.log(k, JSON.stringify(info));
   must(info.n === LIFE[k].length, `${k} 牌数 ${info.n}，该 ${LIFE[k].length}`);
-  must(info.gain === LIFE[k].filter((x) => x.gain).length, `${k} 写着收益的牌少了`);
+  must(info.gain === LIFE[k].filter((x) => x.gain || x.st || x.sk).length, `${k} 写着收益的牌少了`);
   must(info.lx === LIFE[k].reduce((a, x) => a + ['item', 'contact', 'hook'].filter((f) => x[f]).length, 0), `${k} 带着认得背着的行数不对`);
   must(!info.vign, `${k} 顶上那张小画没收起来`);
   if (k === 'birth') await shot('l1birth_top');

@@ -52,6 +52,7 @@ def new_item(it):
     if not NO_DESC and it.get('d'): o['d'] = it['d']
     if it.get('from') is not None: o['from'] = it['from']
     if it.get('to') is not None: o['to'] = it['to']
+    if it.get('g'): o['g'] = it['g']          # 12-03 分组（1001 年那一段换成卡里的 Skill 名以后带的）
     return o
 
 print('== build.json')

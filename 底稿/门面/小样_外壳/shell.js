@@ -896,7 +896,7 @@
 <aside class="bx-aside" aria-label="这个人"><button type="button" class="bx-ax" data-a="idclose">收起</button><div class="bx-lb"><b>${esc(it[0])}</b>${esc(it[1])}</div>
 <div class="bx-id" data-era="${v}"><div class="fr"${idImg ? ` style="background-image:url('${idImg}')"` : ''}></div><div class="niche"><img alt="" referrerpolicy="no-referrer">${SIL}</div>
 <div class="rows"><div class="nm" ${idGo(2, '名字')}></div><div class="ln l1" ${idGo(3, '种族')}></div><div class="ln l2" ${idGo(7, BS.book === 'moon' ? '兵器与技艺' : '命路')}></div><div class="sx" ${idGo(6, '六维')}></div><div class="st sS" ${idGo(8, '命星')}></div><div class="st sP" ${idGo(8, '命星')}></div><div class="st sA" ${idGo(8, '命星')}></div></div><div class="mark" aria-hidden="true"></div></div>
-<div class="bx-hint">点哪一栏，就回那一步改。</div><p class="bx-first"></p><button type="button" class="bx-wsb" data-a="wset"><b>世界设置</b><small></small></button></aside>
+<div class="bx-lp" hidden></div><div class="bx-hint">点哪一栏，就回那一步改。</div><p class="bx-first"></p><button type="button" class="bx-wsb" data-a="wset"><b>世界设置</b><small></small></button></aside>
 <button type="button" class="bx-idm" data-a="idopen" aria-label="看这个人"><span class="th"><img alt="" referrerpolicy="no-referrer">${SIL}</span><span class="tx"><b></b><i></i></span><span class="ch"><em class="sS"></em><em class="sP"></em><em class="sA"></em></span></button>
 <div class="bx-flash" aria-hidden="true"></div>
 </div>`;
@@ -1038,7 +1038,7 @@
     if (r.after) r.after(enter);
     if (enter) dealIn($$b('.bx-body [data-deal]'), typeof r.deal === 'function' ? r.deal() : (r.deal || {}));
   }
-  const PRE_NOTE = { 5: '起点照离家那一章', 6: '六维照几章的收获往两头偏', 9: '誓心、出身那几栏、本事照几章选的', 10: '初心照离家那一章' };
+  const PRE_NOTE = { 5: '起点照离家那一章', 6: '六维已算上前半生所得，未定点数也已平摊，还能自己改', 9: '誓心、出身那几栏、本事照几章选的', 10: '初心照离家那一章' };
   function ctlSync() {
     const f = BS.focus && SIDE[BS.focus.k] ? SIDE[BS.focus.k](BS.focus.v) : null;
     for (const nb of $$b('.bx-ctl [data-a="next"], .bx-dbtn [data-a="next"]')) nb.textContent = f && f.primary ? f.primary : BS.primary;
@@ -1087,7 +1087,7 @@
     const l1 = [soul || '魂未定', R ? raceText() : (ai[3] ? '胎骨交给她' : '胎骨未定')].join(' · ');
     const l2 = [tierKey(), pathShort() || (ai[7] ? '交给她' : BS.book === 'moon' ? '兵器未认' : '路还没定')].join(' · ');
     const name = String(F.name || '').trim() || (ai[2] ? '名字交给她' : '未署名');
-    idSideSync();
+    idSideSync(); lpSync();
     const set = (sel, t, empty) => { for (const e of $$b(sel)) { e.textContent = t; e.classList.toggle('e', !!empty); } };
     set('.bx-id .nm', name, !F.name); set('.bx-idm .tx b', name, !F.name);
     set('.bx-id .l1', l1, !F.soul && !R); set('.bx-id .l2', l2, !F.tier && !pathShort()); set('.bx-idm .tx i', l1, !F.soul && !R);
@@ -1602,7 +1602,8 @@ ${F['star' + k] === '*' ? `<div class="bx-sact"><span class="at">留下的</span
   // 九、誓心与出身：九张誓心牌，一张一句誓词；底下是这一纪的册子
   STEP[9] = () => {
     const P = curP(), S = sheetOf(P), y = oyear(), isk = F.soul === 'isekai';
-    const sks = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y));          // 11-24 第二轮起一项可以带 d（一句说明）：挑上的那一项按钮里多一行小字，电脑上悬停也浮出来；凭证照旧只写短名
+    const sks = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)), skG = sks.some((k) => k.g) ? [...new Set(sks.map((k) => k.g || ''))] : [];
+    const skBtn = (k) => `<button type="button" class="bx-sk${k.d ? ' d' : ''}" data-a="skill" data-v="${esc(k.s)}" aria-pressed="${(F.skills || []).includes(k.s)}"><b>${esc(k.s)}</b>${k.d ? `<small>${esc(clean(k.d))}</small>` : ''}</button>`;          // 11-24 第二轮起一项可以带 d（一句说明）：挑上的那一项按钮里多一行小字，电脑上悬停也浮出来；凭证照旧只写短名
     const cols = (S.cols || []).map((c) => {
       let v = (F.sheet || {})[c] || '', ro = '', ph = '';
       if (c === '名字') { v = F.name || ''; ro = '照第二步'; }
@@ -1629,7 +1630,7 @@ ${F['star' + k] === '*' ? `<div class="bx-sact"><span class="at">留下的</span
 <h3 class="bx-gh">出身<small>${esc(P.name || '')}</small></h3>
 <div class="bx-paper b2-sheet"><div class="hd"><img src="${A('common/assets/ui/emblem_' + (BS.book === 'now' ? 'maze' : BS.book) + '.webp')}" alt=""><div><b>${esc(S.title || '登记')}</b><small>${esc(S.who || '')}${S.ask ? '　' + esc(S.ask) : ''}</small></div></div>${cols}${extraCol}
 ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}</p>` : ''}${(S.more || []).length ? `<details class="more"><summary>册子上别的几栏</summary>${S.more.map((x) => `<p><b>${esc(x.label)}</b>　${esc(clean(x.line))}</p>`).join('')}</details>` : ''}</div>
-<h3 class="bx-gh">这一段的本事<small>挑一两样想往哪边长，也可以自己写</small></h3><div class="bx-sks">${sks.map((k) => `<button type="button" class="bx-sk${k.d ? ' d' : ''}" data-a="skill" data-v="${esc(k.s)}" aria-pressed="${(F.skills || []).includes(k.s)}"><b>${esc(k.s)}</b>${k.d ? `<small>${esc(clean(k.d))}</small>` : ''}</button>`).join('')}</div>
+<h3 class="bx-gh">这一段的本事<small>${skG.length ? (lifeActive() && F._life && F._life.left ? '前半生里学会的已选上，还能再添，一共至多六样' : '挑几样起步就会的，至多六样') : '挑一两样想往哪边长，也可以自己写'}</small></h3>${skG.length ? skG.map((g) => `<div class="bx-skg"><h4>${esc(g)}</h4><div class="bx-sks">${sks.filter((k) => (k.g || '') === g).map(skBtn).join('')}</div></div>`).join('') : `<div class="bx-sks">${sks.map(skBtn).join('')}</div>`}
 <div class="b2-f"><input type="text" maxlength="60" data-f="skill2" value="${esc(F.skill2 || '')}" placeholder="最想要的一样本事，一句话，可不填"></div>${gifts}`,
       primary: '往下走',
       deal: { stagger: 40 },
@@ -2312,7 +2313,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
         case 'sct': { const [k, x] = v.split('|'); F['sc' + k + 't'] = x; focusOn('star', k + '|*', false); return; }
         case 'scr': { const [k, x] = v.split('|'); F['sc' + k + 'r'] = x; focusOn('star', k + '|*', false); return; }
         case 'oath': F.oath = F.oath === v ? '' : v; keep('oath', v); tapAfter(a, v); popId(); return;
-        case 'skill': { const s = F.skills = F.skills || []; const i = s.indexOf(v); if (i >= 0) s.splice(i, 1); else { if (s.length >= 2) return; s.push(v); } t.setAttribute('aria-pressed', String(i < 0)); return; }
+        case 'skill': { const s = F.skills = F.skills || []; const i = s.indexOf(v); if (i >= 0) s.splice(i, 1); else { if (s.length >= skLim()) { flashErr(`本事至多挑${skLim() === 6 ? '六' : '两'}样，先取消一样再选。`); return; } s.push(v); } t.setAttribute('aria-pressed', String(i < 0)); return; }
         case 'regift': drawGifts(); F.giftN = ''; keep(null); return;
         case 'gift': F.giftN = v; keep('gift', v); tapAfter(a, v); return;
         case 'pin': if (BS.free) { F.placeI = +v; F.place = ''; } keep('pin', v); if (BS.free) { const s = $b('.bx-pinseal'); if (s && !RMo()) s.classList.add('drop'); } return;
@@ -2534,9 +2535,23 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     return o.d || '';
   }
   const LIFE_X = [['item', '带着'], ['contact', '认得'], ['hook', '背着']];
+  /* 12-03 牌上的收益写成明数。属性一份折成 lifeUnitNow() 点（照眼下的种族和起步那一档算），本事写卡里的正式名字，
+     誓心写往哪边偏，命星写这张牌带的字（抽命星时名字里带这些字的更容易出）。起步那一档的牌照旧留那一句话，另添上限和点数 */
+  const AL_CN = { law: '守序', chaos: '混乱', good: '善良', evil: '邪恶' };
+  function lifeChips(k, o) {
+    const c = [];
+    if (o.tier) { const r = withTier(o.tier, () => lifeCalc({})); c.push(`<span class="c-tr">单项上限 ${tierOf(o.tier)[2]}</span>`, `<span class="c-tr">六维共 ${r.B} 点</span>`); }
+    else { const u = lifeUnitNow(); for (const [s] of STAT) if (o.st && o.st[s] > 0) c.push(`<span class="c-st"><i>${s}</i>${STAT_CN[s]} +${o.st[s] * u}</span>`); }
+    for (const n of lifeSkills([o])) c.push(`<span class="c-sk"><i>会</i>${esc(n)}</span>`);
+    for (const a in (o.al || {})) if (AL_CN[a] && o.al[a] > 0) c.push(`<span class="c-al">偏${AL_CN[a]}</span>`);
+    if (o.tilt && o.tilt.length) c.push(`<span class="c-tl" title="${esc(LP_TX.tilt)}"><i>命星</i>${o.tilt.map(esc).join('·')}</span>`);
+    const head = o.tier && o.gain ? `<span class="gt">${esc(o.gain)}</span>` : '';
+    if (!c.length) return o.gain ? `<span class="gn">${esc(o.gain)}</span>` : '';
+    return `<span class="gn chips">${head}${c.join('')}</span>`;
+  }
   function lifeRich(k, o, i, on) {
     const pic = lifePic(k, o), x = LIFE_X.filter(([f]) => o[f]);
-    return `<button type="button" class="bx-lopt rich${on ? ' picked' : ''}${pic ? '' : ' nopic'}" data-deal data-a="lpick" data-v="${k}|${i}" aria-pressed="${on}">${pic ? `<i class="pic" aria-hidden="true" style="background-image:url('${pic}')"></i>` : ''}<span class="tx"><b>${esc(o.t)}</b><span class="dd">${esc(lifeD(k, o))}</span>${o.gain ? `<span class="gn">${esc(o.gain)}</span>` : ''}${x.length ? `<span class="lx">${x.map(([f, n]) => `<span class="x-${f}"><em>${n}</em>${esc(o[f])}</span>`).join('')}</span>` : ''}</span></button>`;
+    return `<button type="button" class="bx-lopt rich${on ? ' picked' : ''}${pic ? '' : ' nopic'}" data-deal data-a="lpick" data-v="${k}|${i}" aria-pressed="${on}">${pic ? `<i class="pic" aria-hidden="true" style="background-image:url('${pic}')"></i>` : ''}<span class="tx"><b>${esc(o.t)}</b><span class="dd">${esc(lifeD(k, o))}</span>${lifeChips(k, o)}${x.length ? `<span class="lx">${x.map(([f, n]) => `<span class="x-${f}"><em>${n}</em>${esc(o[f])}</span>`).join('')}</span>` : ''}</span></button>`;
   }
   // 前半生带出来的东西（11-30）：只在翻了前半生、翻到过金血那一头、挑的牌上有这几样时，凭证【六】本事那一行后头一样一行
   function lifeCarry() {
@@ -2682,7 +2697,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     const intro = (G.intro || {})[k] || '', img = (G[k] || []).some((o) => o && o.id) ? '' : LIFE_IMG[k];          // 11-30 牌上各有图的那一章不再挂这一张
     const main = lifeOpts(k), primary = lifeHas(k) ? (k === 'birth' ? '记下这户人家' : '记下这一段') : '留白，往下翻';
     const title = (G.title || {})[k] || '';
-    body.innerHTML = `<header class="bx-hd life"><small>前半生 · ${esc(LIFE_LA[k])}</small><h2>${esc(LIFE_NAME[k])}${title ? '<span> · ' + esc(title) + '</span>' : ''}</h2>${intro ? `<p data-a="hdp">${esc(intro)}</p>` : ''}</header>${hasArt(img) ? `<div class="bx-vign" data-deal style="background-image:url('${artUrl(img)}')"></div>` : ''}` + main;
+    body.innerHTML = `<header class="bx-hd life"><small>前半生 · ${esc(LIFE_LA[k])}</small><h2>${esc(LIFE_NAME[k])}${title ? '<span> · ' + esc(title) + '</span>' : ''}</h2>${intro ? `<p data-a="hdp">${esc(intro)}</p>` : ''}</header><button type="button" class="bx-lps" data-a="idopen" aria-label="${LP_TX.strip}"></button>${hasArt(img) ? `<div class="bx-vign" data-deal style="background-image:url('${artUrl(img)}')"></div>` : ''}` + main;
     const lay = $b('.bx-lay'); if (lay) lay.innerHTML = '';
     const nb = $b('.bx-ctl [data-a="next"]'); if (nb) nb.textContent = primary; BS.primary = primary;
     const bp = $b('.bx-ctl [data-a="prev"]'); if (bp) { bp.disabled = false; bp.textContent = '上一步'; }
@@ -2705,9 +2720,10 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   }
   function lifeFinish(n) { F.lifeOn = true; F._life = F._life || { i: 0, max: 0, picks: {} }; lifeLeave(n); }          // 走查用（__bd.finish）
   /* 选了的几页落到十一步上：出身那几栏、本事、起点、六维往哪边偏、誓心、初心、落在哪 */
+  const skLim = () => ((curP().skills || []).some((s) => s && s.g) ? 6 : 2);          // 12-03 带分组的名册（卡里的正式 Skill 名）起步至多六样
   function lifeSkills(opts) {
     const P = curP(), y = oyear(), ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s), out = [];
-    for (const o of opts) for (const h of o.sk || []) { const hit = o.own && ok.includes(h) ? (out.includes(h) ? '' : h) : ok.find((s) => s.indexOf(h) >= 0 && !out.includes(s)); if (hit && out.length < 2) out.push(hit); }          // 自述认出来的是整名，照整名
+    for (const o of opts) for (const h of o.sk || []) { const hit = ok.includes(h) ? (out.includes(h) ? '' : h) : o.own ? '' : ok.find((s) => s.indexOf(h) >= 0 && !out.includes(s)); if (hit && out.length < skLim()) out.push(hit); }          // 先找一字不差的；自述认出来的只照整名
     return out;
   }
   const lifeSig = () => JSON.stringify([oyear(), F.race, F.sub, lifeList().map((k) => (isOwn(k) ? ['own', ((F.lifeOwn || {})[k] || {}).g || '', ownFilled(k)] : F._life.picks[k] == null ? null : F._life.picks[k]))]);
@@ -2725,8 +2741,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     if (dp && dp.wish) { if ((WISH[BS.book] || []).concat(WISH_ALL).some((w) => w[0] === dp.wish)) { F.wishPick = dp.wish; pre[10] = 1; } else if (!F.wish) { F.wish = dp.wish; pre[10] = 1; } }
     if (dp && dp.place && BS.free && F.placeI == null && !F.place) { F.place = dp.place; pre[10] = 1; }
     // 六维：底子照胎骨和起点（上限的一半），往选过的那几样偏
-    const w = {}; for (const [k] of STAT) w[k] = 0;
-    for (const o of opts) for (const k in (o.st || {})) if (k in w) w[k] += +o.st[k] || 0;
+    const w = lifeW(opts);
     F.stats = lean(w); F.statMode = 'manual'; F.statKey = statKey(); F._lean = w; pre[6] = 1;          // 偏向留着：后面起点一换，六维照同样的偏向重分
     // 誓心：守序和混乱、善良和邪恶各记一笔
     const al = { law: 0, chaos: 0, good: 0, evil: 0 };
@@ -2735,17 +2750,73 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     const a1 = lc >= 1 ? '守序' : lc <= -1 ? '混乱' : '中立', a2 = ge >= 1 ? '善良' : ge <= -1 ? '邪恶' : '中立';
     if (opts.some((o) => o.al)) { F.oath = a1 === '中立' && a2 === '中立' ? '绝对中立' : a1 + a2; pre[9] = 1; }
   }
-  function lean(w) {
-    const c = caps(), B = budget(), s = {};
-    const f = {}; let tot = 0; for (const [k] of STAT) { f[k] = c[k] * (1 + 0.5 * Math.max(0, w[k] || 0)); tot += f[k]; }
-    let used = 0; const rem = [];
-    for (const [k] of STAT) { const raw = B * f[k] / tot, v = Math.max(1, Math.min(c[k], Math.floor(raw))); s[k] = v; used += v; rem.push([raw - v, k]); }
+  /* 12-03 前半生的收获改成明数（原来是权重，牌上只写得出“多一点”）。
+     六维的点数（单项上限总和的一半）先扣出四章的份（LIFE_SHARES 份，一份 lifeUnit 点，启源的人类是 3 点），剩下的照上限摊成底子；
+     一张牌 st 里写几份，那一维就加几份的点，加到上限为止。没挑满的份记成“未定”，离开前半生时照上限摊回去（lean），六维那一步照样能改。 */
+  const LIFE_SHARES = 8;
+  const LP_TX = { title: '六维', unit: (t, u) => `${t}，牌上每份 ${u} 点`, free: '未定', freeNote: '没挑牌的点数，到六维那步会平摊，还能自己改', sk: '本事', al: '誓心', tilt: '抽命星时，名字里带这些字的更容易抽到', tl: '命星', none: '还没有', strip: '看六维' };
+  function withTier(t, fn) { const old = F.tier; if (t) F.tier = t; try { return fn(); } finally { F.tier = old; } }
+  function lifeCalc(w) {
+    const c = caps(), T = capSum(c), B = Math.max(6, Math.floor(T * 0.5)), u = Math.max(1, Math.round(B / 30)), R = Math.min(LIFE_SHARES * u, Math.max(0, B - 6)), B0 = B - R;
+    const base = {}, gain = {}, st = {}; let used = 0; const rem = [];
+    for (const [k] of STAT) { const raw = B0 * c[k] / T, v = Math.max(1, Math.min(c[k], Math.floor(raw))); base[k] = v; used += v; rem.push([raw - v, k]); }
     rem.sort((a, b) => b[0] - a[0]);
-    for (let g = 0; used < B && g < 5000; g++) { let moved = false; for (const [, k] of rem) { if (used >= B) break; if (s[k] < c[k]) { s[k]++; used++; moved = true; } } if (!moved) break; }
-    for (let g = 0; used > B && g < 5000; g++) { const k = STAT.map((x) => x[0]).sort((a, b) => s[b] - s[a])[0]; if (s[k] <= 1) break; s[k]--; used--; }
-    return s;
+    for (let g = 0; used < B0 && g < 5000; g++) { let mv = false; for (const [, k] of rem) { if (used >= B0) break; if (base[k] < c[k]) { base[k]++; used++; mv = true; } } if (!mv) break; }
+    let left = B - used;
+    for (const [k] of STAT) { const g = Math.max(0, Math.min(Math.round((+(w || {})[k] || 0) * u), c[k] - base[k], left)); gain[k] = g; st[k] = base[k] + g; left -= g; }
+    return { c, B, u, base, gain, s: st, free: left };
   }
-
+  function lean(w) {
+    const r = lifeCalc(w), c = r.c, st = Object.assign({}, r.s), T = capSum(c), left = r.free;
+    const add = {}; let given = 0; const rem = [];
+    for (const [k] of STAT) { const raw = left * c[k] / T, v = Math.max(0, Math.min(c[k] - st[k], Math.floor(raw))); add[k] = v; given += v; rem.push([raw - v, k]); }
+    rem.sort((a, b) => b[0] - a[0]);
+    for (let g = 0; given < left && g < 5000; g++) { let mv = false; for (const [, k] of rem) { if (given >= left) break; if (st[k] + add[k] < c[k]) { add[k]++; given++; mv = true; } } if (!mv) break; }
+    for (const [k] of STAT) st[k] += add[k];
+    return st;
+  }
+  // 这一章眼下挑的是哪张（over 是临时换一章的选法，悬停预览用：{章: 第几张}）
+  function lifeOptX(ch, over) {
+    if (over && ch in over) { const G = lifeGroup(), o = over[ch] == null || !G || !G[ch] ? null : G[ch][over[ch]] || null; return optOn(o) ? o : null; }
+    if (!F._life) return null;
+    return isOwn(ch) && ownFilled(ch) ? ownParse(ch) : lifeOpt(ch);
+  }
+  const lifeOptsX = (over) => ['birth', 'home', 'child', 'youth', 'depart'].map((ch) => lifeOptX(ch, over)).filter(Boolean);
+  function lifeW(opts) { const w = {}; for (const [k] of STAT) w[k] = 0; for (const o of opts) for (const k in (o.st || {})) if (k in w) w[k] += +o.st[k] || 0; return w; }
+  const lifeTierX = (over) => { const dp = lifeOptX('depart', over); return dp && dp.tier && TIERS.some((t) => t[0] === dp.tier) ? dp.tier : ''; };
+  const lifeUnitNow = () => withTier(lifeTierX(null), () => lifeCalc({}).u);
+  function lpCalc(over) {
+    const opts = lifeOptsX(over), tier = lifeTierX(over);
+    const r = withTier(tier, () => Object.assign(lifeCalc(lifeW(opts)), { tier: tierKey() }));
+    r.sk = lifeSkills(opts);
+    const al = { law: 0, chaos: 0, good: 0, evil: 0 }; for (const o of opts) for (const k in (o.al || {})) if (k in al) al[k] += +o.al[k] || 0;
+    const lc = al.law - al.chaos, ge = al.good - al.evil, a1 = lc >= 1 ? '守序' : lc <= -1 ? '混乱' : '中立', a2 = ge >= 1 ? '善良' : ge <= -1 ? '邪恶' : '中立';
+    r.oath = opts.some((o) => o.al) ? (a1 === '中立' && a2 === '中立' ? '绝对中立' : a1 + a2) : '';
+    r.tilt = []; for (const o of opts) for (const t of (o.own ? [] : o.tilt) || []) if (t && !r.tilt.includes(t)) r.tilt.push(t);
+    return r;
+  }
+  /* 实时六维：电脑上在右边身份牌底下（.bx-lp），手机上是这一章顶上一条（.bx-lps，点一下开身份牌那一层）。
+     over 是鼠标停在哪张牌上（{章: 第几张}），那几维旁边写出挑了它会加减几点 */
+  function lpSync(over) {
+    const x = root(), el = $b('.bx-lp'); if (!x || !BS) return;
+    const on = BS.mode === 'life' && lifeActive() && !!F._life;
+    x.classList.toggle('lifing', on);
+    if (el) el.hidden = !on;
+    if (!on) return;
+    const now = lpCalc(null), pv = over ? lpCalc(over) : null, v = pv || now;
+    const rows = STAT.map(([k]) => {
+      const c = v.c[k], d = pv ? pv.s[k] - now.s[k] : 0, cd = pv ? pv.c[k] - now.c[k] : 0;
+      return `<div class="rw${v.gain[k] ? ' g' : ''}${d ? (d > 0 ? ' up' : ' dn') : ''}"><i>${k}</i><em>${STAT_CN[k]}</em><span class="bar"><s class="b" style="width:${(100 * v.base[k] / c).toFixed(1)}%"></s><s class="a" style="width:${(100 * v.gain[k] / c).toFixed(1)}%"></s></span><b>${v.s[k]}</b><small>/${c}</small>${d ? `<u>${d > 0 ? '+' : '−'}${Math.abs(d)}</u>` : cd ? `<u>上限${cd > 0 ? '+' : '−'}${Math.abs(cd)}</u>` : ''}</div>`;
+    }).join('');
+    const fd = pv ? pv.free - now.free : 0;
+    const html = `<div class="hd"><b>${LP_TX.title}</b><small>${esc(LP_TX.unit(v.tier, v.u))}</small></div>${rows}
+<div class="fr${v.free ? '' : ' z'}"><em>${LP_TX.free}</em><b>${v.free}</b> 点${fd ? `<u>${fd > 0 ? '+' : '−'}${Math.abs(fd)}</u>` : ''}<small>${LP_TX.freeNote}</small></div>
+<div class="ex"><em>${LP_TX.sk}</em>${v.sk.length ? v.sk.map((n) => `<span${pv && !now.sk.includes(n) ? ' class="nw"' : ''}>${esc(n)}</span>`).join('') : `<span class="e">${LP_TX.none}</span>`}</div>
+<div class="ex"><em>${LP_TX.al}</em>${v.oath ? `<span${pv && pv.oath !== now.oath ? ' class="nw"' : ''}>${esc(v.oath)}</span>` : `<span class="e">${LP_TX.none}</span>`}${v.tilt.length ? `<em title="${esc(LP_TX.tilt)}">${LP_TX.tl}</em><span title="${esc(LP_TX.tilt)}">${v.tilt.map(esc).join('·')}</span>` : ''}</div>`;
+    if (el) { el.innerHTML = html; el.classList.toggle('pv', !!pv); }
+    const sp = $b('.bx-lps'); if (sp) sp.innerHTML = lpStrip(now);
+  }
+  const lpStrip = (r) => STAT.map(([k]) => `<span${r.gain[k] ? ' class="g"' : ''}><i>${k}</i>${r.s[k]}</span>`).join('') + `<span class="f${r.free ? '' : ' z'}"><i>${LP_TX.free}</i>${r.free}</span>`;
   /* ---------- 铸印：这一纪的印自己压下去，身份牌收成一本薄书，飞上书架 ---------- */
   function stampSVG(v) {
     const b = v || (BS ? BS.vis : 'maze');
@@ -2904,6 +2975,13 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   Shell.resume = (m) => { startBuild(m || pend || { book: 'maze', at: 'free' }).then(() => openResume()); };          // 书里“接续旅印”那一枚可以直接叫这个
   addEventListener('resize', () => { if (buildEl.hidden || !BS || BS.mode === 'quick') return; clearTimeout(BX.rz); BX.rz = setTimeout(() => { layoutFan(); layoutRing(); if (BS.mode === 'step' && BS.step === 11 && !BX.busy) placeMintCard(); }, 150); });
   for (const ev of ['pointerdown', 'keydown']) buildEl.addEventListener(ev, poke);
+  // 12-03 前半生：鼠标停在一张牌上，右边六维写出挑了它会加减几点；挪开恢复
+  { let hv = '';
+    const pick = (t) => { const b = t && t.closest ? t.closest('.bx-lopt[data-a="lpick"]') : null; return b ? b.dataset.v : ''; };
+    const set = (v) => { if (v === hv || !BS || BS.mode !== 'life') { if (!v) hv = ''; return; } hv = v; if (!v) { lpSync(); return; } const [k, i] = v.split('|'); lpSync(F._life && F._life.picks[k] === +i ? null : { [k]: +i }); };
+    buildEl.addEventListener('mouseover', (e) => { if (matchMedia('(hover:hover)').matches) set(pick(e.target)); });
+    buildEl.addEventListener('mouseleave', () => set(''));
+    buildEl.addEventListener('focusin', (e) => { const v = pick(e.target); if (v) set(v); }); }
   /* 11-26 前半生自己写：手机上点进那两格，键盘弹起来以后把这一格挪进还看得见的那一截（照 visualViewport 量，键盘盖住的不算） */
   function ownKeep(t) {
     const st = t && t.closest && t.closest('.bx-stage'); if (!st) return;
@@ -2914,7 +2992,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   buildEl.addEventListener('focusin', (e) => { const t = e.target; if (!isM() || !t.closest || !t.closest('.bx-lown')) return; ownKeep(t); setTimeout(() => { if (document.activeElement === t) ownKeep(t); }, 350); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { const t = document.activeElement; if (!buildEl.hidden && isM() && t && t.closest && t.closest('.bx-lown')) ownKeep(t); });
   /* 走查用（act_build.mjs 这几支）：看走到哪一步、填了什么，直接跳步 */
-  window.__bd = { go: (n) => BS && go(n), next: () => BS && next(), get F() { return F; }, get step() { return BS ? BS.step : 0; }, get mode() { return BS ? BS.mode : ''; }, get free() { return BS ? BS.free : null; }, get busy() { return BX.busy; }, get BS() { return BS; },
+  window.__bd = { lp: (o) => (BS ? lpCalc(o || null) : null), go: (n) => BS && go(n), next: () => BS && next(), get F() { return F; }, get step() { return BS ? BS.step : 0; }, get mode() { return BS ? BS.mode : ''; }, get free() { return BS ? BS.free : null; }, get busy() { return BX.busy; }, get BS() { return BS; },
     cred: () => (BS ? credential() : ''), drawn: (k) => (BS ? drawn(k) : []), gifts: () => (BS ? giftsDrawn() : []), giftPool: () => (BS ? giftPool() : []), gods: () => (BS ? godsNow() : []), pool: (k) => (BS ? starPool(k) : []),
     // 命星几处的账（第二轮/建档/tools/starpile.mjs 测逻辑用）：zones 这一池各处有哪几颗，draw 抽一手（回抽到几张），keep、hold、drop、reset 同页面上那几枚钮
     star: { zones: (k) => { if (!BS) return null; const D = starZ(k); return { kept: F['star' + k] || '', hand: D.ids.slice(), hold: D.hold.slice(), gone: D.gone.slice(), deck: starDeck(k).map((t) => t.id), pool: starPool(k).map((t) => t.id), n: D.n }; },
