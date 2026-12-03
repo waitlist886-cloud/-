@@ -16,8 +16,10 @@ NLG = '@R@ .p-panel:not(:has(.sz-sl%s))' % _OLD
 
 CSS3 = r'''
 /* ---- 主角面板：装备三层（外层、饰品、内层） ---- */
-@R@ .sz-sk[data-s="手套"],@R@ .sz-sl[data-s^="手套"]{--ix:4;--iy:1}
-@R@ .sz-sk[data-s="披挂"],@R@ .sz-sl[data-s^="披挂"]{--ix:6;--iy:1}
+@R@ .sz-sk[data-s="手套"]{--ix:4;--iy:1}
+.sz-sl:where([data-s^="手套"]){--ix:4;--iy:1}
+@R@ .sz-sk[data-s="披挂"]{--ix:6;--iy:1}
+.sz-sl:where([data-s^="披挂"]){--ix:6;--iy:1}
 @NL@ [data-s^="手套"]{--x:1;--y:2}
 @NL@ [data-s^="披挂"]{--x:1;--y:3}
 @LG@ .sz-sk:is([data-s="手套"],[data-s="披挂"],.sz-ak),@LG@ .ly-acc{display:none!important}

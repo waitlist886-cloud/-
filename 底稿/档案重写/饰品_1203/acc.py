@@ -171,7 +171,7 @@ def cmd_recv():
 
 
 def line(label, items):
-    return label + '：' + '｜'.join('%s %s〔%s〕%s' % (i['部位'], i['名'], i['品阶'], '，' + i['效果'] if i.get('效果') else '') for i in items)
+    return label + '：' + '｜'.join('%s %s〔%s〕%s' % (i['部位'], i['名'], i['品阶'], '，' + i['效果'].rstrip('。') if i.get('效果') else '') for i in items)
 
 
 def cmd_apply():
@@ -184,7 +184,7 @@ def cmd_apply():
         old = [l for l in blk.split(NL) if l.startswith(('饰品：', '内层：'))]
         for l in old:           # 重跑先拿掉上一回插的
             blk = blk.replace(l + NL, '')
-        m = re.search(r'(?m)^专武：[^\n]*$', blk)
+        m = re.search(r'(?m)^专武：[^\n]*$', blk) or re.search(r'(?m)^体态数据[^\n]*$', blk)      # 没有专武那一行的（双子）插在体态数据后头
         assert m, name
         add = line('饰品', x['饰品']) + NL + (line('内层', x['内层']) + NL if x.get('内层') else '')
         blk2 = blk[:m.end()] + NL + add.rstrip(NL) + blk[m.end():]

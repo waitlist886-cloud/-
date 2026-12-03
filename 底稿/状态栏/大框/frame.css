@@ -4732,7 +4732,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 @media (prefers-reduced-motion:reduce){.rili-markdown-renderer:has(.sz-hud) :is(.sz-es,.sz-pet,.es-lad>i>b::before,.es-trk::after){animation:none!important;transition:none!important}}
 
 /* ==== 背包格子（第三轮）：品阶的渐变底、图标居中、底下一条数量、角上的小记号；专属器物的小卡顶上是原画 ==== */
-:root:has(#conversation):has(.sz-hud){--sz-sprite:url("__ART__/bagi.webp");--bagr-m:url("__ART__/bagr_moon.webp");--bagr-s:url("__ART__/bagr_strife.webp");--bagr-b:url("__ART__/bagr_bronze.webp");--bagr-z:url("__ART__/bagr_maze.webp");--bagr-k:url("__ART__/bagr_base.webp");--bag-life:url("__ART__/life.webp");--bag-mr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M1 1h19L1 20z' fill='%23f6d27a' stroke='%234a3208' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M3.4 3.4h10.2L3.4 13.6z' fill='%23fff3c8' fill-opacity='.55'/%3E%3Cpath d='M7.2 3.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z' fill='%236a3d06'/%3E%3C/svg%3E");--bag-ml:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='9.5' cy='9.5' r='7.6' fill='%2317142a' fill-opacity='.88' stroke='%23efe6cf' stroke-opacity='.75' stroke-width='.9'/%3E%3Cpath d='M7 8.8V7.4a2.5 2.5 0 015 0v1.4' fill='none' stroke='%23efe6cf' stroke-width='1.3'/%3E%3Crect x='5.8' y='8.8' width='7.4' height='5.2' rx='1.1' fill='%23efe6cf'/%3E%3C/svg%3E")}
+:root:has(#conversation):has(.sz-hud){--sz-sprite:url("__ART__/bagi.webp");--bagr-m:url("__ART__/bagr_moon.webp");--bagr-s:url("__ART__/bagr_strife.webp");--bagr-b:url("__ART__/bagr_bronze.webp");--bagr-z:url("__ART__/bagr_maze.webp");--bagr-k:url("__ART__/bagr_base.webp");--bag-life:url("__ART__/life.webp");--bag-gear:url("__ART__/gear.webp");--bag-mr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M1 1h19L1 20z' fill='%23f6d27a' stroke='%234a3208' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M3.4 3.4h10.2L3.4 13.6z' fill='%23fff3c8' fill-opacity='.55'/%3E%3Cpath d='M7.2 3.6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z' fill='%236a3d06'/%3E%3C/svg%3E");--bag-ml:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='9.5' cy='9.5' r='7.6' fill='%2317142a' fill-opacity='.88' stroke='%23efe6cf' stroke-opacity='.75' stroke-width='.9'/%3E%3Cpath d='M7 8.8V7.4a2.5 2.5 0 015 0v1.4' fill='none' stroke='%23efe6cf' stroke-width='1.3'/%3E%3Crect x='5.8' y='8.8' width='7.4' height='5.2' rx='1.1' fill='%23efe6cf'/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud){--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg fill='%23fff' fill-opacity='.13'%3E%3Cpath d='M17 4l1.6 6.4L25 12l-6.4 1.6L17 20l-1.6-6.4L9 12l6.4-1.6z'/%3E%3Ccircle cx='0' cy='29' r='1.2'/%3E%3Ccircle cx='34' cy='29' r='1.2'/%3E%3Cpath d='M0 0l.8 3 3 .8-3 .8-.8 3-.8-3-3-.8 3-.8zM34 0l.8 3 3 .8-3 .8-.8 3-.8-3-3-.8 3-.8z' fill-opacity='.08'/%3E%3C/g%3E%3C/svg%3E");--bs:linear-gradient(180deg, #f5eede, #dfd5be);--br:7px;--bag-ubg:radial-gradient(62% 50% at 50% 42%, rgb(255 232 184 / .96) 0%, rgb(244 124 92 / .7) 34%, transparent 74%), var(--bp) 50% 0/34px 34px, linear-gradient(170deg, #2b0f2c, #71152f 52%, #170918);--bag-utb:radial-gradient(60% 52% at 50% 46%, rgb(255 232 184 / .95) 0%, rgb(244 124 92 / .6) 36%, transparent 76%), repeating-radial-gradient(circle at 50% 46%, transparent 0 23px, rgb(255 255 255 / .055) 23px 24px), linear-gradient(180deg, #2b0f2c, #5c1230 55%, #120713);--bag-su:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 .8l1.9 5.3 5.3 1.9-5.3 1.9L8 15.2 6.1 9.9.8 8l5.3-1.9z' fill='%23fff1f0' stroke='%237a1024' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cpath d='M8 4.6l.9 2.5 2.5.9-2.5.9L8 11.4l-.9-2.5L4.6 8l2.5-.9z' fill='%23ff8f7a'/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud):has(.era-moon){--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.14'%3E%3Ccircle cx='17' cy='17' r='10.5' stroke-width='.9'/%3E%3Ccircle cx='17' cy='17' r='6' stroke-width='.6' stroke-dasharray='1.4 2.4'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.2'%3E%3Ccircle cx='17' cy='6.5' r='1.1'/%3E%3Ccircle cx='0' cy='0' r='1.2'/%3E%3Ccircle cx='34' cy='0' r='1.2'/%3E%3Ccircle cx='0' cy='34' r='1.2'/%3E%3Ccircle cx='34' cy='34' r='1.2'/%3E%3C/g%3E%3C/svg%3E");--bs:linear-gradient(180deg, #f2f5fa, #d0d8e6);--br:10px}
 .rili-markdown-renderer:has(.sz-hud):has(.era-strife){--bp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cg stroke='%23fff' stroke-opacity='.1' stroke-width='1.2'%3E%3Cpath d='M-4 12L12 -4M-4 30L30 -4M4 38L38 4M22 38L38 22'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.2'%3E%3Ccircle cx='17' cy='17' r='1.5'/%3E%3Ccircle cx='0' cy='0' r='1.5'/%3E%3Ccircle cx='34' cy='0' r='1.5'/%3E%3Ccircle cx='0' cy='34' r='1.5'/%3E%3Ccircle cx='34' cy='34' r='1.5'/%3E%3C/g%3E%3C/svg%3E");--bs:linear-gradient(180deg, #f2e4cd, #d5bd9c);--br:3px}
@@ -4993,6 +4993,54 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it[data-n*="烙铁"]{--ix:1;--iy:0;--isp:initial;--iny:initial}
 .sz-it:is([data-n*="层带"],[data-n*="迷宫苔"],[data-n*="井壁"]){--ix:10;--iy:17;--isp:initial;--iny:initial}
 .sz-it[data-n*="委托单"]{--ix:11;--iy:17;--isp:initial;--iny:initial}
+.sz-it:is([data-n*="发带"],[data-n*="头带"],[data-n*="束发带"],[data-n*="缎带"]){--isp:var(--bag-gear);--iny:3;--ix:0;--iy:0}
+.sz-it:is([data-n*="兜帽"],[data-n*="风帽"],[data-n*="头巾"]){--isp:var(--bag-gear);--iny:3;--ix:1;--iy:0}
+.sz-it:is([data-n*="尖顶帽"],[data-n*="尖帽"],[data-n*="巫师帽"],[data-n*="法师帽"]){--isp:var(--bag-gear);--iny:3;--ix:2;--iy:0}
+.sz-it:is([data-n*="头环"],[data-n*="额冠"],[data-n*="发箍"],[data-n*="头冠"]){--isp:var(--bag-gear);--iny:3;--ix:3;--iy:0}
+.sz-it:is([data-n*="羽饰帽"],[data-n*="羽帽"],[data-n*="猎帽"],[data-n*="软帽"]){--isp:var(--bag-gear);--iny:3;--ix:4;--iy:0}
+.sz-it:is([data-n*="面罩"],[data-n*="面具"],[data-n*="面纱"],[data-n*="半面具"]){--isp:var(--bag-gear);--iny:3;--ix:5;--iy:0}
+.sz-it:is([data-n*="披肩"],[data-n*="坎肩"],[data-n*="肩披"],[data-n*="短披肩"]){--isp:var(--bag-gear);--iny:3;--ix:6;--iy:0}
+.sz-it:is([data-n*="围巾"],[data-n*="领巾"],[data-n*="颈巾"]){--isp:var(--bag-gear);--iny:3;--ix:7;--iy:0}
+.sz-it:is([data-n*="长外套"],[data-n*="大衣"],[data-n*="风衣"],[data-n*="外衣"]){--isp:var(--bag-gear);--iny:3;--ix:8;--iy:0}
+.sz-it:is([data-n*="短斗篷"],[data-n*="半披风"],[data-n*="短披风"]){--isp:var(--bag-gear);--iny:3;--ix:9;--iy:0}
+.sz-it:is([data-n*="肩甲"],[data-n*="护肩"],[data-n*="肩铠"]){--isp:var(--bag-gear);--iny:3;--ix:10;--iy:0}
+.sz-it:is([data-n*="抗以太披风"],[data-n*="以太披风"],[data-n*="抗以太"],[data-n*="避风披风"]){--isp:var(--bag-gear);--iny:3;--ix:11;--iy:0}
+.sz-it:is([data-n*="短裙"],[data-n*="裙子"],[data-n*="百褶裙"],[data-n*="裙"]){--isp:var(--bag-gear);--iny:3;--ix:0;--iy:1}
+.sz-it:is([data-n*="长裙"],[data-n*="连衣裙"],[data-n*="礼裙"],[data-n*="长袍裙"]){--isp:var(--bag-gear);--iny:3;--ix:1;--iy:1}
+.sz-it:is([data-n*="长裤"],[data-n*="马裤"],[data-n*="旅行裤"]){--isp:var(--bag-gear);--iny:3;--ix:2;--iy:1}
+.sz-it:is([data-n*="短裤"],[data-n*="束脚短裤"]){--isp:var(--bag-gear);--iny:3;--ix:3;--iy:1}
+.sz-it:is([data-n*="裙甲"],[data-n*="腰甲"],[data-n*="战裙"]){--isp:var(--bag-gear);--iny:3;--ix:4;--iy:1}
+.sz-it:is([data-n*="腿甲"],[data-n*="胫甲"],[data-n*="护腿"],[data-n*="护膝"]){--isp:var(--bag-gear);--iny:3;--ix:5;--iy:1}
+.sz-it:is([data-n*="指套"],[data-n*="露指手套"],[data-n*="半指手套"]){--isp:var(--bag-gear);--iny:3;--ix:6;--iy:1}
+.sz-it:is([data-n*="护腕"],[data-n*="护臂"],[data-n*="臂甲"]){--isp:var(--bag-gear);--iny:3;--ix:7;--iy:1}
+.sz-it:is([data-n*="手甲"],[data-n*="铁手套"],[data-n*="拳套"]){--isp:var(--bag-gear);--iny:3;--ix:8;--iy:1}
+.sz-it:is([data-n*="便鞋"],[data-n*="布鞋"],[data-n*="软鞋"],[data-n*="平底鞋"]){--isp:var(--bag-gear);--iny:3;--ix:9;--iy:1}
+.sz-it:is([data-n*="凉鞋"],[data-n*="绑带鞋"],[data-n*="草鞋"]){--isp:var(--bag-gear);--iny:3;--ix:10;--iy:1}
+.sz-it:is([data-n*="绑腿"],[data-n*="裹腿"],[data-n*="护胫"]){--isp:var(--bag-gear);--iny:3;--ix:11;--iy:1}
+.sz-it:is([data-n*="印章戒"],[data-n*="印戒"],[data-n*="徽戒"],[data-n*="学徒戒"]){--isp:var(--bag-gear);--iny:3;--ix:0;--iy:2}
+.sz-it:is([data-n*="耳钉"],[data-n*="耳针"]){--isp:var(--bag-gear);--iny:3;--ix:1;--iy:2}
+.sz-it:is([data-n*="胸针"],[data-n*="领针"],[data-n*="别针"]){--isp:var(--bag-gear);--iny:3;--ix:2;--iy:2}
+.sz-it:is([data-n*="发夹"],[data-n*="发卡"],[data-n*="发饰"],[data-n*="发梳"]){--isp:var(--bag-gear);--iny:3;--ix:3;--iy:2}
+.sz-it:is([data-n*="额饰"],[data-n*="额链"],[data-n*="眉心坠"]){--isp:var(--bag-gear);--iny:3;--ix:4;--iy:2}
+.sz-it:is([data-n*="脚环"],[data-n*="脚链"],[data-n*="踝环"]){--isp:var(--bag-gear);--iny:3;--ix:5;--iy:2}
+.sz-it:is([data-n*="纹章"],[data-n*="勋章"],[data-n*="家徽"]){--isp:var(--bag-gear);--iny:3;--ix:6;--iy:2}
+.sz-it[data-n*="怀表"]{--isp:var(--bag-gear);--iny:3;--ix:7;--iy:2}
+.sz-it:is([data-n*="护符"],[data-n*="符牌"],[data-n*="圣徽"],[data-n*="辟邪符"]){--isp:var(--bag-gear);--iny:3;--ix:8;--iy:2}
+.sz-it:is([data-n*="念珠"],[data-n*="祷珠"],[data-n*="数珠"]){--isp:var(--bag-gear);--iny:3;--ix:9;--iy:2}
+.sz-it:is([data-n*="手绳"],[data-n*="红绳"],[data-n*="编绳"],[data-n*="腕绳"]){--isp:var(--bag-gear);--iny:3;--ix:10;--iy:2}
+.sz-it:is([data-n*="单片镜"],[data-n*="眼镜"],[data-n*="镜片"],[data-n*="目镜"]){--isp:var(--bag-gear);--iny:3;--ix:11;--iy:2}
+.sz-it:is([data-n*="内衫"],[data-n*="衬衣"],[data-n*="底衫"],[data-n*="内衬"]){--isp:var(--bag-gear);--iny:3;--ix:0;--iy:3}
+.sz-it:is([data-n*="衬裙"],[data-n*="内裙"]){--isp:var(--bag-gear);--iny:3;--ix:1;--iy:3}
+.sz-it:is([data-n*="束腰"],[data-n*="胸衣"],[data-n*="紧身衣"]){--isp:var(--bag-gear);--iny:3;--ix:2;--iy:3}
+.sz-it:is([data-n*="衬裤"],[data-n*="内裤"],[data-n*="短衬裤"]){--isp:var(--bag-gear);--iny:3;--ix:3;--iy:3}
+.sz-it:is([data-n*="长袜"],[data-n*="过膝袜"],[data-n*="长筒袜"]){--isp:var(--bag-gear);--iny:3;--ix:4;--iy:3}
+.sz-it:is([data-n*="短袜"],[data-n*="羊毛袜"],[data-n*="袜子"]){--isp:var(--bag-gear);--iny:3;--ix:5;--iy:3}
+.sz-it:is([data-n*="魔纹内衫"],[data-n*="蓄能内衫"],[data-n*="月银内衬"],[data-n*="魔纹内衬"],[data-n*="附魔内衫"]){--isp:var(--bag-gear);--iny:3;--ix:6;--iy:3}
+.sz-it:is([data-n*="符文绷带"],[data-n*="缠手带"],[data-n*="缠带"]){--isp:var(--bag-gear);--iny:3;--ix:7;--iy:3}
+.sz-it:is([data-n*="魔纹束腰"],[data-n*="蓄魔束腰"],[data-n*="附魔束腰"]){--isp:var(--bag-gear);--iny:3;--ix:8;--iy:3}
+.sz-it:is([data-n*="圣纹衬衣"],[data-n*="祝福内衬"],[data-n*="圣纹内衫"]){--isp:var(--bag-gear);--iny:3;--ix:9;--iy:3}
+.sz-it:is([data-n*="锁子衫"],[data-n*="贴身锁子甲"],[data-n*="内甲"],[data-n*="鳞内甲"]){--isp:var(--bag-gear);--iny:3;--ix:10;--iy:3}
+.sz-it:is([data-n*="星纱长袜"],[data-n*="魔纹长袜"],[data-n*="附魔长袜"]){--isp:var(--bag-gear);--iny:3;--ix:11;--iy:3}
 .sz-it:is([data-n*="雪花肉"],[data-n*="霜降"],[data-n*="上肉"]){--isp:var(--bag-life);--iny:15;--ix:0;--iy:4}
 .sz-it:is([data-n*="兽肝"],[data-n*="肝"]){--isp:var(--bag-life);--iny:15;--ix:1;--iy:4}
 .sz-it:is([data-n*="骨髓"],[data-n*="髓骨"]){--isp:var(--bag-life);--iny:15;--ix:2;--iy:4}
@@ -5899,8 +5947,10 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 
 
 /* ---- 主角面板：装备三层（外层、饰品、内层） ---- */
-.rili-markdown-renderer:has(.sz-hud) .sz-sk[data-s="手套"],.rili-markdown-renderer:has(.sz-hud) .sz-sl[data-s^="手套"]{--ix:4;--iy:1}
-.rili-markdown-renderer:has(.sz-hud) .sz-sk[data-s="披挂"],.rili-markdown-renderer:has(.sz-hud) .sz-sl[data-s^="披挂"]{--ix:6;--iy:1}
+.rili-markdown-renderer:has(.sz-hud) .sz-sk[data-s="手套"]{--ix:4;--iy:1}
+.sz-sl:where([data-s^="手套"]){--ix:4;--iy:1}
+.rili-markdown-renderer:has(.sz-hud) .sz-sk[data-s="披挂"]{--ix:6;--iy:1}
+.sz-sl:where([data-s^="披挂"]){--ix:6;--iy:1}
 .rili-markdown-renderer:has(.sz-hud) .p-panel:not(:has(.sz-sl:is([data-s="甲"],[data-s="外层"],[data-s="足"]))) [data-s^="手套"]{--x:1;--y:2}
 .rili-markdown-renderer:has(.sz-hud) .p-panel:not(:has(.sz-sl:is([data-s="甲"],[data-s="外层"],[data-s="足"]))) [data-s^="披挂"]{--x:1;--y:3}
 .rili-markdown-renderer:has(.sz-hud) .p-panel:has(.sz-sl:is([data-s="甲"],[data-s="外层"],[data-s="足"])) .sz-sk:is([data-s="手套"],[data-s="披挂"],.sz-ak),.rili-markdown-renderer:has(.sz-hud) .p-panel:has(.sz-sl:is([data-s="甲"],[data-s="外层"],[data-s="足"])) .ly-acc{display:none!important}
