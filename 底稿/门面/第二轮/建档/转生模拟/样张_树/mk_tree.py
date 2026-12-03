@@ -94,7 +94,7 @@ N('bl_x', 'blood', '老姓底下的血', '家里有个说不清来路的老姓�
 N('bl_d', 'blood', '掺着龙的', '龙隐没以前跟龙走得近的那几支人家，偶尔还会有孩子生下来血里掺着龙。你怕冷不怕火。', need={'race': ['human', 'dwarf', 'dragonborn']}, fl=['dragonblood'], st={'STR': 2, 'VGR': 2}, mk={'极光': 1}, hook='天脊迟早会来看一眼', w=1)
 N('bl_p', 'blood', '带着祷文出生的', '身上生下来就留着一段祷文。圣堂各殿都有记载，白烛那边最多。', need={'anyplace': ['xingguan'], 'anysub2': ['圣堂']}, fl=['prayer'], st={'FTH': 4}, mk={'悲悯': 1}, hook='圣堂的人每隔几年来抄一回我身上的字', w=1)
 N('bl_r', 'blood', '根须认下的', '原初之森的旁系根须认下谁，谁一生下来就是自然之子。', need={'race': ['elf']}, fl=['rootchild'], st={'FTH': 2, 'MIND': 2}, mk={'枯荣': 1}, hook='林子有事，我走不掉', w=1)
-N('bl_h', 'blood', '烧手的', '魔力多得没处使，一攥紧手，指缝里就漏光。月银纪起各族都有，旁人管这叫“烧手的”。', need={'notrace': ['truedragon']}, st={'MANA': 4}, mk={'极光': 2}, hook='细活做不了，摔坏的东西赔不完', w=1)
+N('bl_h', 'blood', '烧手的', '魔力多得没处使，一攥紧手，指缝里就漏光。月银纪起各族都有，旁人管这叫“烧手的”。', need={'notrace': ['truedragon']}, st={'MANA': 4}, mk={'极光': 2}, fl=['m_light'], hook='细活做不了，摔坏的东西赔不完', w=1)
 GODS = ['伊兹帕鲁特', '艾赫卡托尔', '伊兹帕鲁特', '耶万', '璐璐薇', '艾赫卡托尔', '库米罗妮', '欧巴德斯', '欧巴德斯', '朱亚', '朱亚', '璐璐薇']
 MONTHS = [('萌芽', '岁首开印', 'MANA'), ('花信', '契约商路', 'MIND'), ('清露', '学院考绩', 'MIND'), ('长曦', '远征启程', 'STR'), ('炎潮', '潮汐高峰', 'VGR'),
           ('蝉鸣', '庆典狂欢', 'DEX'), ('金穗', '丰收守粮', 'VGR'), ('坠叶', '清算评级', 'MIND'), ('霜降', '备冬藏锋', 'STR'), ('初雪', '闭关传授', 'FTH'), ('寒星', '追思祭仪', 'FTH'), ('归寂', '岁末机变', 'DEX')]
@@ -177,8 +177,11 @@ OM = [
     ('灵犬之鼻', '闭着眼也知道是谁进了门。说“下午要起雾”，比老渔夫还准。', {'行猎': 1}, ['beastcamp', 'yinfan']),
     ('存在稀薄', '分点心时总排在最后，躲猫猫永远找不着你。', {'无形': 1}, []),
 ]
+MIAO = {'亲火体质': 'fire', '星火随行': 'light', '奥术火花': 'light', '风向感知': 'wind', '不晕高': 'wind', '夜视': 'dark', '猫骨': 'dark', '屋瓦轻身': 'dark', '存在稀薄': 'dark', '窄肩': 'dark',
+        '警觉': 'dark', '灰巷嗅觉': 'nose', '绝对音感': 'ear', '过耳不忘': 'ear', '灵犬之鼻': 'nose', '苦血体质': 'nose', '麦香体质': 'nose', '千秤之手': 'hand', '入神': 'hand', '暖手体质': 'hand',
+        '霜手体质': 'hand', '地底感知': 'earth', '来时路': 'earth', '动物亲和': 'beast', '狮鹫亲和': 'beast', '闭眼见页': 'mind', '铁墨': 'mind', '杂技演员': 'body', '无害之相': 'heart', '讨价还价': 'heart'}
 for j, (t, d, mk, pl) in enumerate(OM):
-    N('om_%d' % j, 'omen', '【%s】' % t, d, mk=mk, boost=pl, passive=t)
+    N('om_%d' % j, 'omen', '【%s】' % t, d, mk=mk, boost=pl, passive=t, fl=['m_' + MIAO[t]], miao=MIAO[t])
 
 # ---------------- 十二年：牌 ----------------
 # at：第几格起排得上（0 到 5：六到八、八到十、十到十二、十二到十四、十四到十六、十六到十八岁）
@@ -227,7 +230,7 @@ for i, t, d, mk, sk in [('xz_survive', '生存庭', '“打不过可以跑，跑
                         ('xz_med', '圣堂医务所', '学院里的圣堂医务所，伤员从模拟层抬上来。', {'悲悯': 1}, ['炼药']),
                         ('xz_sim', '地下模拟层', '森林、雪原、洞窟、遗迹，一层一层考。', {'行猎': 1, '阵剑': 1}, ['发现隐藏']),
                         ('xz_market', '旧装备市集', '学长留下的旧甲，便宜，量足，有一块凹痕。', {'千锤': 1, '天平': 1}, ['鉴定'])]:
-    card(i, '星坠·' + t, d, [3, 5], need={'fl': ['xz']}, st={'MIND': 2, 'DEX': 2}, sk=sk, mk=mk, mem=t, xz=1)
+    card(i, '星坠·' + t, d, [3, 5], need={'fl': ['xz']}, st={'MIND': 2, 'DEX': 2}, sk=sk, mk=mk, mem=t, xz=1, xp=2)
 # 地方长出来的
 LOC = [
     ('reed_flood', '涨水那一夜搬家', '芦苇席卷起来，铜锣敲了三遍。', ['jy_reed', 'hedeng'], [0, 2], {'VGR': 4}, {'渊垒': 1}, None),
@@ -311,6 +314,168 @@ for i, t, d, pl, at, st, mk in [
     need = {'anyplace': pl} if pl[0] != '__xz' else {'fl': ['xz']}
     card(i, t, d, at, need=need, st=st, mk=mk, mem=t.split('：')[1], year=1)
 
+# ---------------- 接着长的叶子：fr 写它从哪一片长出来（上一格挑的那一片、出身、出生地，或者身上的苗） ----------------
+# 页面先摆从上一片长出来的，再摆一两片别的；玩家不合意就重掷别的那几片。字是草稿，上线前交 Gemini 洗。
+GROW = [
+    # id, 名, 一句, 第几格, 从哪长, 属性, 本事, 痕, 另外
+    ('letters_read', '替街坊念信', '隔壁的老太太看不清字，信都是你念的。念到一半，她让你停一停。', [1, 3], ['letters'], {'MIND': 2, 'FTH': 2}, ['识字'], {'天平': 1}, {'ox': 'G'}),
+    ('bookstall', '在书摊上蹭书看', '老板赶了你三回，第四回给你搬了张凳子。', [1, 3], ['letters', 'm_mind2'], {'MIND': 4}, ['记忆'], {'真理': 1}, {}),
+    ('scriptorium', '抄写坊的学徒', '一天抄四页，错一个字整页重来。', [3, 5], ['bookstall', 'letters_read'], {'MIND': 4}, ['识字'], {'铁律': 1, '真理': 1}, {'xp': 2}),
+    ('street_king', '当上了孩子王', '那一帮在街上野的孩子，后来都听你的。', [1, 3], ['street'], {'DEX': 2, 'FTH': 2}, ['交涉'], {'天平': 1}, {}),
+    ('patrol_tag', '带着一帮孩子跟巡卫捉迷藏', '巡卫追了三条街，最后笑着放了你们。', [2, 4], ['street_king'], {'DEX': 4}, [], {'诡刃': 1}, {'ox': 'C'}),
+    ('first_called', '第一次有人来请你帮忙', '街口出了事，大人们先想到的是你。', [3, 5], ['street_king', 'patrol_tag', 'referee_judge'], {'FTH': 2, 'MIND': 2}, [], {'天平': 1}, {'ox': 'G', 'xp': 2}),
+    ('sick_learn', '跟守你的那个人学了几样', '她守了你七夜。你好了以后，天天跟在她后头。', [1, 3], ['sick'], {'FTH': 2, 'MIND': 2}, ['炼药'], {'悲悯': 1}, {'who': '病里守了你七夜的那个人'}),
+    ('clinic_run', '在医馆跑腿', '抬担架，烧水，按住人。', [2, 4], ['sick_learn', 'herbs', 'herb_all'], {'VGR': 2, 'FTH': 2}, [], {'悲悯': 1}, {'ox': 'G'}),
+    ('tally', '货栈的工头让你记数', '你记的数从没错过，工头把账本交给了你。', [2, 4], ['odd'], {'MIND': 4}, ['识字'], {'铁律': 1}, {}),
+    ('caravan_once', '跟商队跑了一趟', '十二天的路，你记下了每一站的名字。', [3, 5], ['odd', 'tally', 'errand', 'doors'], {'DEX': 2, 'VGR': 2}, ['旅行'], {'天平': 1}, {'xp': 2}),
+    ('doors', '认得了全城的门', '哪家的门要敲三下，哪家的门不能敲，你都知道。', [2, 4], ['errand'], {'DEX': 2, 'MIND': 2}, [], {'绝影': 1}, {}),
+    ('messenger_adv', '给一位冒险者当传话的', '他每回下井前塞给你一枚便士，让你在名单墙下等他。', [3, 5], ['errand', 'doors'], {'FTH': 2, 'DEX': 2}, [], {'行猎': 1}, {'who': '一位常下井的冒险者'}),
+    ('steal_fire', '偷学点火术', '你躲在窗外学了一个月，第一回点着的是自己的袖子。', [1, 3], ['firstmagic', 'm_light2'], {'MANA': 4}, ['施法'], {'洪流': 1}, {'b': {'t': '烧了半间屋', 'st': {'MANA': 4}, 'hook': '邻居到现在还叫我小纵火犯'}}),
+    ('first_cook', '第一次自己掌勺', '厨子病了，那一晚的十二桌是你做的。', [2, 4], ['kitchen', 'm_nose1'], {'VGR': 2, 'DEX': 2}, ['料理'], {'鼎镬': 1}, {}),
+    ('provisions', '给出远门的队伍备干粮', '他们回来的时候说，那几块干粮救了一个人。', [3, 5], ['first_cook', 'kitchen'], {'FTH': 2, 'VGR': 2}, ['料理'], {'鼎镬': 1}, {'ox': 'G'}),
+    ('first_knife', '打出了第一把小刀', '刀刃上有一道只有你自己看得见的裂纹。', [2, 4], ['bellows', 'forge_spark'], {'STR': 2, 'DEX': 2}, ['锻造'], {'千锤': 1}, {'b': {'t': '当众把它砸了', 'st': {'STR': 2, 'FTH': 2}, 'mk': {'千锤': 2}}}),
+    ('herb_all', '认得了全山的草', '哪一棵能吃，哪一棵能救命，哪一棵碰了要洗手。', [2, 4], ['herbs'], {'MIND': 2, 'FTH': 2}, ['采集'], {'枯荣': 1}, {}),
+    ('herb_mix', '帮药师配了一剂', '她让你先尝一口。', [3, 5], ['herb_all', 'sick_learn'], {'MIND': 2, 'FTH': 2}, ['炼药'], {'枯荣': 1, '悲悯': 1}, {'xp': 2}),
+    ('missing', '找出了少的那一笔', '三个月的账，一页一页翻回去。', [2, 4], ['ledger', 'tally'], {'MIND': 4}, [], {'铁律': 1}, {'ox': 'L'}),
+    ('counter_boy', '去钱商行当跑柜', '柜上的银币，你一掂就知道成色。', [3, 5], ['missing', 'm_hand1'], {'MIND': 2, 'DEX': 2}, ['鉴定'], {'天平': 1}, {}),
+    ('musicbox', '修好了邻居的八音盒', '它多唱了一句。原来那一句是被人拆掉的。', [1, 3], ['clock', 'm_hand2'], {'DEX': 2, 'MIND': 2}, ['细工'], {'解构': 1}, {}),
+    ('workshop_hand', '在工坊当小帮手', '递扳手，擦齿轮，记零件放在哪。', [2, 5], ['musicbox', 'first_knife'], {'DEX': 2, 'STR': 2}, ['细工'], {'千锤': 1, '解构': 1}, {}),
+    ('right_stroke', '头一回刻对了一笔', '那一笔刻下去，刀尖底下亮了一下。', [3, 5], ['runes'], {'MANA': 2, 'DEX': 2}, [], {'阵剑': 1}, {'xp': 2}),
+    ('grudge', '被巷口的大孩子记恨上了', '他们堵了你三回，第三回你没让开。', [1, 3], ['shield'], {'VGR': 2, 'STR': 2}, [], {'渊垒': 1}, {'b': {'t': '让开了一回', 'st': {'MIND': 2, 'DEX': 2}, 'mk': {'诡刃': 1}, 'hook': '让开的那一回，我一直记着'}}),
+    ('stand_learn', '跟城防老兵学怎么站', '“重心压在前脚。”他说了一个夏天。', [2, 4], ['grudge', 'shield'], {'VGR': 4}, ['武器熟练度'], {'渊垒': 1}, {'who': '一位城防老兵'}),
+    ('referee_judge', '孩子们有事都来找你评理', '你先听两边说完，再定谁对。', [1, 3], ['referee'], {'FTH': 2, 'MIND': 2}, [], {'断罪': 1}, {'ox': 'L'}),
+    ('night_woods', '一个人在林子里过了一夜', '火没生起来，你把自己埋进了落叶里。', [2, 4], ['hunter'], {'VGR': 2, 'DEX': 2}, ['采集'], {'行猎': 1}, {}),
+    ('search_party', '跟搜救队进山找人', '你第一个看见了那一截断枝。', [3, 5], ['night_woods', 'hunter', 'm_nose2'], {'DEX': 2, 'MIND': 2}, ['发现隐藏'], {'行猎': 1}, {'ox': 'G', 'xp': 2}),
+    ('pet_guard', '它第一次替你挡了一回', '那条野狗退回去的时候，它还在发抖。', [1, 3], ['pet', 'm_beast2'], {'FTH': 2, 'VGR': 2}, [], {'魔梭': 1}, {}),
+    ('pet_grow', '它长大了', '你得仰着头才看得见它的眼睛了。', [3, 5], ['pet_guard', 'pet'], {'VGR': 2, 'FTH': 2}, ['畜牧'], {'魔梭': 1}, {'fl': ['petbig']}),
+    ('fight_ring', '被人带去斗技场外头', '“有劲就往这儿使。”', [2, 4], ['fight', 'rage'], {'STR': 2, 'VGR': 2}, [], {'沸血': 1, '摧锋': 1}, {}),
+    ('cool_down', '学收火', '点火容易收火难。你练了一年，只学会了数到十。', [3, 5], ['fight_ring'], {'MIND': 2, 'VGR': 2}, [], {'沸血': 1}, {'ox': 'L'}),
+    ('sidestep', '学那一步侧身', '学了一个夏天，有一回在雨里滑倒以前用上了。', [2, 4], ['dance', 'm_body1'], {'DEX': 4}, [], {'死舞': 1}, {}),
+    ('window_out', '晚上从窗口溜出去', '回来的时候，母亲坐在你床边。', [1, 3], ['steps', 'm_dark1'], {'DEX': 2, 'MIND': 2}, [], {'无形': 1}, {'ox': 'C', 'b': {'t': '被巡卫抓了个正着', 'st': {'FTH': 2, 'DEX': 2}, 'hook': '巡卫的册子上有我的名字'}}),
+    ('war_game', '玩打仗总是你赢', '他们换了三回规矩，你还是赢。', [1, 3], ['bluff'], {'MIND': 4}, [], {'诡刃': 1}, {}),
+    ('guard_tricks', '商队护卫教了你几手', '“第一下故意挨，第二下才是你的。”', [3, 5], ['war_game', 'caravan_once'], {'DEX': 2, 'STR': 2}, ['武器熟练度'], {'诡刃': 1}, {'who': '一位商队护卫', 'xp': 2}),
+    ('forge_spark', '炉子炸火星的那一回', '大人都躲，你伸手扶住了那根火钳。', [1, 3], ['hearth', 'bellows', 'm_fire1'], {'VGR': 2, 'STR': 2}, [], {'熔心': 1}, {}),
+    # 地方长出来的接着长
+    ('ban_sword', '班教你握木剑', '“木剑也是剑，握稳了。”', [1, 3], ['ban_soup'], {'STR': 2, 'VGR': 2}, ['武器熟练度'], {'渊垒': 1}, {'who': '班（河岸施汤棚的老骑士）'}),
+    ('ban_patrol', '跟班去河岸巡了一夜', '涨水的夜里，他走在前头，你提着灯。', [3, 5], ['ban_sword'], {'VGR': 4}, [], {'渊垒': 1}, {'ox': 'G', 'xp': 2}),
+    ('plough_west', '跟着犁伯在黄昏面朝西站了一刻钟', '你问它在看什么，它没回答。', [1, 3], ['plough_ride'], {'MIND': 2, 'FTH': 2}, [], {'千锤': 1}, {}),
+    ('plough_key', '弦钥交到了你手上', '三天上一回弦。曾祖父的手，祖父的手，父亲的手，现在是你的。', [3, 5], ['plough_west'], {'FTH': 4}, ['细工'], {'枯荣': 1}, {'hook': '犁伯的弦钥在我手上'}),
+    ('choir_lead', '领唱的人老了，换你领', '钟声从山顶滚下来，你的声音跟着往下走。', [2, 4], ['choir', 'm_ear2'], {'FTH': 4}, ['音乐'], {'悲悯': 1}, {}),
+    ('geryl_fly', '嗝龙第一次载你飞', '它打了一个嗝，你们一起掉进了湖里。', [2, 4], ['geryl'], {'DEX': 4}, ['骑术'], {'魔梭': 1}, {'xp': 2}),
+    ('lamp_out', '灭灯的那一夜', '你守的那一盏灭了。档里画了一个圈。', [2, 5], ['night_watch'], {'FTH': 4}, [], {'悲悯': 1}, {'hook': '档里我那一页画着一个圈', 'b': {'t': '守到了天亮', 'st': {'FTH': 2, 'VGR': 2}, 'mk': {'铁律': 1}, 'hook': ''}}),
+    ('snow_step', '下雪阶的那一天', '背完了自家那一段誓，你头一回往山下走。', [3, 5], ['vow_recite'], {'VGR': 2, 'MIND': 2}, [], {'渊垒': 1}, {'xp': 2}),
+]
+for i, t, d, at, fr, st, sk, mk, ex in GROW:
+    card(i, t, d, at, fr=fr, st=st, sk=sk, mk=mk, mem=t, **ex)
+# 苗长出来的叶子：身上的兆头、天赋往后长成的事
+MIAO_CARDS = [
+    ('fire', 'm_fire1', '冬天全家围着你烤火', '一哭一闹，炉火就往你那边倒。', [0, 1], {'VGR': 2, 'FTH': 2}, {'熔心': 1}, {}),
+    ('fire', 'm_fire2', '差一点把屋子烧了', '火苗跟着你的脾气长。', [1, 3], {'MANA': 2, 'VGR': 2}, {'熔心': 1, '极光': 1}, {'b': {'t': '真烧了半间屋', 'st': {'MANA': 4}, 'hook': '邻居到现在还记着那一回'}}),
+    ('light', 'm_light1', '夜里身边的光引来了巡夜的人', '他以为是贼，提着灯来，看见的是一个发光的孩子。', [0, 2], {'FTH': 2, 'MANA': 2}, {'极光': 1}, {}),
+    ('light', 'm_light2', '头一回点着了一张符', '没人教你。符纸在手心里自己亮了。', [1, 3], {'MANA': 4}, {'洪流': 1}, {}),
+    ('wind', 'm_wind1', '爬上钟楼看了一下午的风', '你说明天风会转向，第二天它真的转了。', [0, 2], {'DEX': 2, 'MIND': 2}, {'惊弦': 1}, {}),
+    ('wind', 'm_wind2', '替船家看天', '你说别出海，那一船人没出海。', [1, 4], {'MIND': 4}, {'惊弦': 1}, {'ox': 'G'}),
+    ('dark', 'm_dark1', '钻进了一个大人进不去的地方', '篱笆缝、狗洞、矿车底下。', [0, 2], {'DEX': 4}, {'无形': 1}, {}),
+    ('dark', 'm_dark2', '在里头看见了一样不该看见的东西', '你没跟任何人说。', [1, 3], {'MIND': 2, 'FTH': 2}, {'无形': 1}, {'fr': ['m_dark1'], 'hook': '我在那里看见过一样东西，到现在没跟人说'}),
+    ('ear', 'm_ear1', '趴在井口听底下有几个人', '你说三个，后来上来的是三个。', [0, 2], {'MIND': 2, 'FTH': 2}, {'行猎': 1}, {}),
+    ('ear', 'm_ear2', '唱诗班的领唱挑中了你', '你一开口，她就停下来看你。', [1, 3], {'FTH': 4}, {'悲悯': 1}, {'sk': ['音乐']}),
+    ('nose', 'm_nose1', '替厨子尝汤', '坏了的那一锅，你一口就吐了出来。', [0, 2], {'VGR': 2, 'FTH': 2}, {'鼎镬': 1}, {'sk': ['料理']}),
+    ('nose', 'm_nose2', '闻出了要起雾', '那一船人没出海。', [1, 4], {'MIND': 4}, {'行猎': 1}, {'ox': 'G'}),
+    ('hand', 'm_hand1', '替钱商行门口的人验银币', '一掂就说出哪一枚掺了铅。', [0, 3], {'MIND': 2, 'DEX': 2}, {'天平': 1}, {'sk': ['鉴定']}),
+    ('hand', 'm_hand2', '拆开了一把谁也打不开的锁', '你只是想看看里头是什么样子。', [1, 4], {'DEX': 4}, {'解构': 1}, {'sk': ['开锁'], 'b': {'t': '那是别人家的门', 'st': {'DEX': 4}, 'hook': '那一家到现在不知道是谁开的门', 'ox': 'C'}}),
+    ('earth', 'm_earth1', '说这底下是空的，后来那里真塌了', '大人们这才想起来问你还看出了什么。', [0, 2], {'MIND': 2, 'VGR': 2}, {'千锤': 1}, {}),
+    ('earth', 'm_earth2', '带迷路的大人回了家', '他走岔了三回，你一回也没有。', [1, 3], {'MIND': 2, 'FTH': 2}, {'行猎': 1}, {'ox': 'G'}),
+    ('beast', 'm_beast1', '野猫跟了你一路', '到家门口它坐下来，像是在等你开门。', [0, 1], {'FTH': 4}, {'魔梭': 1}, {}),
+    ('beast', 'm_beast2', '一头受伤的幼兽只肯让你靠近', '你给它包好了腿。', [1, 3], {'FTH': 2, 'VGR': 2}, {'魔梭': 1}, {'sk': ['畜牧'], 'ox': 'G'}),
+    ('mind', 'm_mind1', '背下了一整本法典小本', '先生考到第七条，你接着背到了第七十条。', [1, 3], {'MIND': 4}, {'铁律': 1}, {}),
+    ('mind', 'm_mind2', '先生的话你一字一句复述了出来', '连他咳嗽的那一下都没漏。', [0, 2], {'MIND': 2, 'FTH': 2}, {'真理': 1}, {}),
+    ('body', 'm_body1', '从屋顶上掉下来，一点事也没有', '你翻了个身就站住了。', [0, 2], {'DEX': 2, 'VGR': 2}, {'死舞': 1}, {}),
+    ('body', 'm_body2', '被杂耍班子看中了', '他们想带你走。', [1, 3], {'DEX': 4}, {'死舞': 1, '诡刃': 1}, {'b': {'t': '跟他们走了一季', 'st': {'DEX': 4}, 'hook': '杂耍班子里有人还在等我回去'}}),
+    ('heart', 'm_heart1', '迷路了，有陌生大人领你回家', '守城门的兵不拦你，卖糖的给你多一块。', [0, 1], {'FTH': 4}, {'天平': 1}, {}),
+    ('heart', 'm_heart2', '集上的人都爱跟你做买卖', '你开的价，他们不还。', [1, 4], {'MIND': 2, 'DEX': 2}, {'天平': 1}, {'sk': ['交涉']}),
+]
+for tag, i, t, d, at, st, mk, ex in MIAO_CARDS:
+    ex = dict(ex)
+    fr = ex.pop('fr', None) or (['m_' + tag, 'm_%s1' % tag] if i.endswith('2') else ['m_' + tag])
+    card(i, t, d, at, need={'fl': ['m_' + tag]}, fr=fr, st=st, mk=mk, mem=t, miao=tag, **ex)
+# 原有的牌补上“从哪长”和阅历、誓心的偏向
+FR = {'starfall': ['letters', 'firstmagic', 'letters_read', 'bookstall', 'steal_fire'], 'audit': ['steal_fire', 'firstmagic', 'bookstall'], 'court': ['referee_judge', 'referee'],
+      'duel': ['sidestep', 'dance', 'fight_ring'], 'sneak': ['window_out', 'watch', 'm_dark2'], 'runes': ['carve', 'musicbox'], 'porter': ['messenger_adv', 'caravan_once', 'lizard', 'barda'],
+      'squire': ['stand_learn', 'ban_sword', 'marta'], 'ban_soup': ['reed_flood'], 'queue': ['choir', 'choir_lead', 'o_candle'], 'lamp_fix': ['lawbook'], 'trial_day': ['lamp_fix', 'lawbook', 'court'],
+      'barda': ['lizard', 'names'], 'kodd': ['watch'], 'teelis': ['watch'], 'batu': ['geryl', 'pet', 'm_beast2'], 'bell_run': ['bees_split', 'errand'], 'ring_once': ['fight_ring', 'fight', 'rage'],
+      'bow_haggle': ['moondeer'], 'thousand': ['bellows', 'first_knife', 'forge_spark'], 'mast': ['caravan_once'], 'wall_night': ['stand_learn', 'grudge', 'shield'], 'apprentice': ['first_knife', 'musicbox', 'clock'],
+      'wall_names': ['names'], 'lizard': ['names', 'm_earth2'], 'night_watch': ['m_light1'], 'choir': ['m_ear1'],
+      'nest_fish': ['nest_ear'], 'nest_she1': ['nest_fish', 'nest_ear'], 'nest_wing': ['nest_she1'], 'nest_fold': ['nest_she1', 'nest_fish'], 'nest_peek': ['nest_wing', 'nest_fold'], 'nest_bell': ['nest_wing', 'nest_fold'],
+      'nest_she2': ['nest_peek', 'nest_bell'], 'nest_form': ['nest_she2', 'nest_peek', 'nest_bell'], 'saint_seal': ['saint_taken'], 'legend_name': ['legend_first'], 'earth_soap': ['earth_read'], 'earth_magic': ['earth_read'],
+      'earth_song': ['earth_soap', 'earth_magic'], 'earth_slip': ['earth_song'], 'earth_how': ['earth_slip'], 'lp_friend': ['lp_name'], 'crew_teach': [], 'xz_survive': ['starfall']}
+for i, t, d, at, fr, st, sk, mk, ex in [
+    ('duel_ask', '求那个剑士教你一手', '他让你先接住他十下。', [2, 5], ['duel'], {'DEX': 2, 'STR': 2}, ['武器熟练度'], {'死舞': 1}, {'who': '一位斗技场的剑士'}),
+    ('sneak_job', '替那个人跑了一回不该问的差事', '你没问里头装的是什么。', [3, 5], ['sneak'], {'DEX': 4}, [], {'无形': 1}, {'ox': 'C', 'hook': '那一回送的东西，我到现在不知道是什么'}),
+    ('squire_trial', '跟着那位骑士出了一回征', '你替他递枪，他回来的时候盾上多了三道口子。', [4, 5], ['squire'], {'STR': 2, 'VGR': 2}, ['骑术'], {'渊垒': 1, '摧锋': 1}, {'xp': 2}),
+    ('master_test', '出师活', '成品交给一位不认识的冒险者带下井，活着带回来才算。', [4, 5], ['apprentice', 'workshop_hand', 'thousand'], {'STR': 2, 'DEX': 2}, ['细工'], {'千锤': 1}, {'xp': 2}),
+    ('archery', '射箭比赛拿了头名', '奖品是一张旧弓。弦要养半个月才换得了。', [3, 5], ['bow_haggle', 'hunter', 'night_woods', 'm_wind1'], {'DEX': 4}, [], {'惊弦': 1}, {'xp': 2}),
+    ('lamp_follow', '跟着河灯走到了迷宫入口', '你在井口站了一夜，看着灯一盏一盏沉下去。', [1, 3], ['river_lamp'], {'FTH': 2, 'MIND': 2}, [], {'悲悯': 1}, {'hook': '那一夜在井口看见的东西，我没跟人说'}),
+]:
+    card(i, t, d, at, fr=fr, st=st, sk=sk, mk=mk, mem=t, **ex)
+EXTRA_FR = {'first_cook': ['teelis'], 'provisions': ['teelis'], 'counter_boy': ['sella', 'm_heart2'], 'workshop_hand': ['sella', 'thousand'], 'court': ['kodd'], 'first_called': ['kodd'],
+            'pet_grow': ['batu', 'geryl_fly'], 'messenger_adv': ['wall_names'], 'porter': ['wall_names', 'crew_teach'], 'guard_tricks': ['crew_teach', 'm_body2'], 'caravan_once': ['crew_teach', 'm_wind2', 'm_heart2'],
+            'herb_mix': ['clinic_run'], 'forge_spark': ['m_fire2'], 'thousand': ['m_fire2'], 'mast': ['m_wind2'], 'duel': ['m_body2']}
+XP = {'porter': 2, 'wall_night': 2, 'y994': 2, 'ring_once': 2, 'thousand': 2, 'squire': 2, 'starfall': 2, 'mast': 2, 'night_watch': 2}
+OX = {'shield': 'G', 'referee': 'L', 'watch': 'C', 'sneak': 'C', 'night_watch': 'G', 'queue': 'G', 'ledger': 'L', 'fight': 'C', 'rage': 'C', 'river_lamp': 'G', 'teelis': 'G', 'kodd': 'L', 'trial_day': 'L', 'court': 'L', 'bluff': 'C'}
+for o in NODES:
+    k = o['id'][2:] if o['id'].startswith('c_') else None
+    if not k:
+        continue
+    if k in FR and FR[k]:
+        o['fr'] = FR[k]
+    if k in XP:
+        o['xp'] = XP[k]
+    if k in OX:
+        o['ox'] = OX[k]
+for o in NODES:
+    k = o['id'][2:] if o['id'].startswith('c_') else None
+    if k in EXTRA_FR:
+        o['fr'] = list(o.get('fr') or []) + EXTRA_FR[k]
+for o in NODES:          # fr 里写的是牌的短名，页面认 c_ 开头的全名；苗（m_）照原样
+    if o.get('fr'):
+        o['fr'] = ['c_' + f if re.match(r'^m_[a-z]+\d$', f) else f if f.startswith(('m_', 'o_', 'p_', 'c_')) else 'c_' + f for f in o['fr']]
+
+# ---------------- 天赋（Special）、兆头的全池（Passive）、技艺（Art），照建档命星池 ----------------
+STARS = json.load(io.open(os.path.join(SHELL, 'data', 'stars.json'), encoding='utf-8'))
+KW = [('火|炎|炉|焰|熔|灼', 'fire', '熔心'), ('雷|电', 'light', '洪流'), ('光|辉|星|圣|曜', 'light', '极光'), ('水|潮|海|浪|雨', 'wind', '洪流'), ('风|翼|飞|天|云', 'wind', '惊弦'), ('箭|弓|射', 'wind', '惊弦'),
+      ('影|暗|夜|潜|隐|雾', 'dark', '无形'), ('歌|声|音|唱|听|耳', 'ear', '天平'), ('嗅|闻|味|香', 'nose', '行猎'), ('治|愈|疗|医|止血|护', 'heart', '悲悯'), ('盾|守|挡|墙', 'earth', '渊垒'),
+      ('锤|锻|铁|铸', 'hand', '千锤'), ('手|锁|巧|指|拆', 'hand', '解构'), ('地|石|岩|土|山', 'earth', '渊垒'), ('兽|鹰|狼|龙|马|鸟|蛇', 'beast', '魔梭'), ('林|木|草|花|根|种', 'nose', '枯荣'),
+      ('契|约|律|法|誓', 'mind', '铁律'), ('记|书|算|字|识|智', 'mind', '真理'), ('剑|刀|斩|刃|舞', 'body', '死舞'), ('血|狂|怒|燃', 'body', '沸血'), ('拳|力|冲|撞|破', 'body', '摧锋'), ('心|人|笑|言|谈|交|运', 'heart', '天平')]
+
+
+def miao_of(st):
+    txt = st['name'] + st.get('brief', '')
+    for pat, tag, path in KW:
+        if re.search(pat, txt):
+            return tag, path
+    return 'heart', '天平'
+
+
+def maze_ok(st):
+    e = st.get('eras') or {}
+    return not e or e.get('maze') is not None
+
+
+SPECIALS, PASSIVES = [], []
+for st in STARS['stars']:
+    if st['type'] not in ('Special', 'Passive') or not maze_ok(st):
+        continue
+    m = (st.get('eras') or {}).get('maze') or {}
+    tag, path = miao_of(st)
+    o = {'id': st['id'], 'n': (m.get('name') if isinstance(m, dict) else None) or st['name'], 't': st['tier'], 'd': (m.get('note') if isinstance(m, dict) else None) or st.get('brief', ''), 'miao': tag, 'path': path}
+    if st.get('need'):
+        o['need'] = st['need']
+    (SPECIALS if st['type'] == 'Special' else PASSIVES).append(o)
+ARTS = [{'id': st['id'], 'n': st['name'], 't': st['tier'], 'ty': st['type'], 'd': st.get('brief', '')} for st in STARS['stars'] if st['type'] in ('Art', 'Active') and maze_ok(st)]
+PATH_ARTS = {'渊垒': [158, 151], '悲悯': [6, 153], '摧锋': [4, 12], '沸血': [4], '熔心': [15, 7], '洪流': [159, 13], '真理': [13], '断罪': [6, 158], '无形': [3, 155], '绝影': [152, 3],
+             '诡刃': [14, 157], '惊弦': [8, 154], '行猎': [9, 11], '魔梭': [156, 9], '死舞': [1, 152], '阵剑': [15], '极光': [159, 13], '天平': [10], '鼎镬': [11, 5], '千锤': [7], '枯荣': [2, 5], '铁律': [], '解构': [5, 13]}
+RATES = STARS['rates']
+
 # ---------------- 命路：二十三条（显露、引路人、学处、立道） ----------------
 PATHS = [
     # 名, key, 显露, 老话（原话）, 引路人, 学处, 我自己的一句（例）
@@ -345,7 +510,8 @@ paths = [dict(n=n, k=k, xian=x, hua=h, who=w, xue=xu, mine=m) for n, k, x, h, w,
 guide_by = {a + '|' + b: v for (a, b), v in GUIDE_BY.items()}
 
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-data = 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;' % (js(NODES), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY))
+data = 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
+    js(NODES), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
 assert src.count('/*DATA*/') == 1
 page = src.replace('/*DATA*/', data)
@@ -367,4 +533,7 @@ for p in sorted(pics):
 cnt = {}
 for o in NODES:
     cnt[o['L']] = cnt.get(o['L'], 0) + 1
-print('节点', len(NODES), cnt, '命路', len(paths), '｜图', len(pics), '张', tot // 1024, 'KB')
+print('节点', len(NODES), cnt, '命路', len(paths), '｜天赋', len(SPECIALS), '兆头全池', len(PASSIVES), '技艺', len(ARTS), '｜图', len(pics), '张', tot // 1024, 'KB')
+dangling = sorted({f for o in NODES for f in (o.get('fr') or []) if f.startswith('c_') and f not in {x['id'] for x in NODES}})
+if dangling:
+    print('fr 指到不存在的牌：', dangling)
