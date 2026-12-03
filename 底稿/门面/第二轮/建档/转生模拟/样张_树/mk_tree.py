@@ -440,6 +440,38 @@ EXTRA_FR = {'first_cook': ['teelis'], 'provisions': ['teelis'], 'counter_boy': [
             'herb_mix': ['clinic_run'], 'forge_spark': ['m_fire2'], 'thousand': ['m_fire2'], 'mast': ['m_wind2'], 'duel': ['m_body2']}
 XP = {'porter': 2, 'wall_night': 2, 'y994': 2, 'ring_once': 2, 'thousand': 2, 'squire': 2, 'starfall': 2, 'mast': 2, 'night_watch': 2}
 OX = {'shield': 'G', 'referee': 'L', 'watch': 'C', 'sneak': 'C', 'night_watch': 'G', 'queue': 'G', 'ledger': 'L', 'fight': 'C', 'rage': 'C', 'river_lamp': 'G', 'teelis': 'G', 'kodd': 'L', 'trial_day': 'L', 'court': 'L', 'bluff': 'C'}
+# ---------------- 一族一份：races/<族>.py（12-04 起，从每一个种族的根长出自己的树；格式见 races/派活说明.md） ----------------
+RACE_DIR = os.path.join(HERE, 'races')
+RACE_MOD = {}
+for fn in sorted(os.listdir(RACE_DIR)) if os.path.isdir(RACE_DIR) else []:
+    if not fn.endswith('.py') or fn.startswith('_'):
+        continue
+    key = fn[:-3]
+    ns = {}
+    exec(compile(io.open(os.path.join(RACE_DIR, fn), encoding='utf-8').read(), fn, 'exec'), ns)
+    RACE_MOD[key] = ns
+    for row in ns.get('PLACES', []):
+        i, t, d, need, mk = row[:5]
+        N('p_' + i, 'place', t, d, need=need, mk=mk, img=(row[5] if len(row) > 5 else None), place=i, src=key)
+    for row in ns.get('ORGS', []):
+        i, t, d, need, give, hook, star = row
+        N('o_' + i, 'org', t, d, need=need, hook=hook, star=star, src=key, **give)
+    for row in ns.get('OMENS', []):
+        t, d, mk, miao, need = row
+        N('om_%s_%s' % (key, t), 'omen', '【%s】' % t, d, need=need, mk=mk, passive=t, fl=['m_' + miao], miao=miao, src=key)
+    for row in ns.get('LEAVES', []):
+        i, t, d, at, need, fr, st, sk, mk, ex = row
+        ex = dict(ex or {})
+        mem = ex.pop('mem', t)
+        tag = {}
+        if (need or {}).get('anyplace'):
+            tag['loc'] = 1
+        elif (need or {}).get('anyorg'):
+            tag['orgc'] = 1
+        elif (need or {}).get('race') or (need or {}).get('anysub') or (need or {}).get('sub'):
+            tag['rc'] = 1
+        card(i, t, d, at, need=need, fr=fr, st=st, sk=sk, mk=mk, mem=mem, src=key, **tag, **ex)
+
 for o in NODES:
     k = o['id'][2:] if o['id'].startswith('c_') else None
     if not k:
@@ -533,10 +565,14 @@ data = 'const ADOPT = %s;%s' % (js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
 assert src.count('/*DATA*/') == 1
 page = src.replace('/*DATA*/', data)
-io.open(os.path.join(HERE, 'tree.html'), 'w', encoding='utf-8', newline=NL).write(page)
+import sys as _sys0
+WRITE = '--check' not in _sys0.argv          # 检查模式不写页面文件（几路同时跑检查不抢文件）
+if WRITE:
+    io.open(os.path.join(HERE, 'tree.html'), 'w', encoding='utf-8', newline=NL).write(page)
 style = re.search(r'<style>.*?</style>', page, re.S).group(0)
 body = re.search(r'<body>(.*)</body>', page, re.S).group(1)
-io.open(os.path.join(HERE, 'artifact.html'), 'w', encoding='utf-8', newline=NL).write('<title>前半生·一棵树（样张）</title>' + NL + '<meta name="claude:viewport-fit-sides" content="cover">' + NL + style + NL + body.strip() + NL)
+if WRITE:
+    io.open(os.path.join(HERE, 'artifact.html'), 'w', encoding='utf-8', newline=NL).write('<title>前半生·一棵树（样张）</title>' + NL + '<meta name="claude:viewport-fit-sides" content="cover">' + NL + style + NL + body.strip() + NL)
 # 图
 os.makedirs(os.path.join(HERE, 'img'), exist_ok=True)
 pics = {o['img'] for o in NODES if o.get('img')} | {'path_' + p['k'] for p in paths}
@@ -546,7 +582,8 @@ for p in sorted(pics):
     if not os.path.exists(a):
         print('缺图', p)
         continue
-    shutil.copyfile(a, os.path.join(HERE, 'img', p + '.webp'))
+    if WRITE:
+        shutil.copyfile(a, os.path.join(HERE, 'img', p + '.webp'))
     tot += os.path.getsize(a)
 cnt = {}
 for o in NODES:
@@ -555,3 +592,102 @@ print('节点', len(NODES), cnt, '命路', len(paths), '｜天赋', len(SPECIALS
 dangling = sorted({f for o in NODES for f in (o.get('fr') or []) if f.startswith('c_') and f not in {x['id'] for x in NODES}})
 if dangling:
     print('fr 指到不存在的牌：', dangling)
+
+
+# ---------------- 检查：python -I -X utf8 mk_tree.py --check [族 …]（不写族就查 races/ 下全部） ----------------
+# mk_tree.py 里现成的出生地归哪一族那一份管（好几个族共用的，指定一路补，别的路不用补）
+OWN = {'jy_baishi': 'human_east', 'jy_reed': 'human_east', 'cx_farm': 'human_east', 'baiyuan': 'human_east', 'yuejing': 'human_east', 'gaolan': 'human_well', 'lumei': 'human_east', 'xingguan': 'human_east',
+       'ak_ring': 'human_well', 'ak_alley': 'human_well', 'ak_shed': 'human_well', 'wall': 'human_well', 'jinmie': 'demon', 'cangmai': 'halforc', 'yinfan': 'merfolk', 'hedeng': 'halfling',
+       'lingwei': 'beastkin', 'beastcamp': 'beastkin', 'shiyuan': 'beastkin', 'rockfold': 'beastkin', 'horn': 'demon', 'rose': 'demon', 'bone': 'demon', 'dream': 'demon',
+       'wingtower': 'demon', 'thunder': 'demon', 'tide': 'demon', 'biqiong': 'elf', 'linshi': 'elf', 'forge': 'dwarf', 'spine': 'dragonborn', 'barge': 'merfolk', 'lake': 'truedragon'}
+
+
+def check(keys):
+    import collections
+    import sys as _s
+    ids = collections.Counter(o['id'] for o in NODES)
+    dup = [i for i, n in ids.items() if n > 1]
+    SK = {x['s'] for p_ in B['eras']['maze']['periods'] for x in (p_.get('skills') or []) if isinstance(x, dict) and x.get('g')}
+    PN = {p_['n'] for p_ in paths}
+    STK = {'STR', 'DEX', 'MANA', 'MIND', 'VGR', 'FTH'}
+    bw_src = io.open(os.path.join(HERE, '..', '..', '..', '..', '..', '..', 'tools', 'check_people_v7.py'), encoding='utf-8').read()
+    m = re.search(r'BAN_W = \[(.*?)\]', bw_src, re.S)
+    BANW = re.findall(r"'([^']+)'", m.group(1)) if m else []
+    BANP = ['——', '—', '；', '…', '！', '...', '：']
+    kids = collections.defaultdict(list)
+    for o in NODES:
+        for f in o.get('fr') or []:
+            kids[f].append(o['id'])
+    issues = collections.defaultdict(list)
+    if dup:
+        issues['全卷'].append('编号重了：' + '、'.join(dup))
+    for o in NODES:
+        key = o.get('src')
+        if not key or (keys and key not in keys):
+            continue
+        where = key + ' ' + o['id']
+        for k in (o.get('st') or {}):
+            if k not in STK:
+                issues[key].append(where + ' 六维写错：' + k)
+        for x in o.get('sk') or []:
+            if x not in SK:
+                issues[key].append(where + ' 本事不在 1001 名册里：' + x)
+        for x in (o.get('mk') or {}):
+            if x not in PN:
+                issues[key].append(where + ' 命路名写错：' + x)
+        for f in o.get('fr') or []:
+            if f.startswith('c_') and f not in ids:
+                issues[key].append(where + ' fr 指到不存在的牌：' + f)
+        txt = (o.get('t') or '') + (o.get('d') or '') + json.dumps(o.get('b') or {}, ensure_ascii=False) + (o.get('hook') or '') + (o.get('who') or '')
+        for w in BANP:
+            if w in txt:
+                issues[key].append(where + ' 用了禁用的标点：' + w)
+        for w in BANW:
+            if w in txt:
+                issues[key].append(where + ' 用了禁词：' + w)
+        if o['L'] == 'slot' and o['at'][1] < 5 and not kids.get(o['id']) and not o.get('year'):
+            issues[key].append(where + ' 底下没有接着长的叶子（at 到 %d）' % o['at'][1])
+    # 覆盖：每一族每一支有几处出生地；每一处每个年龄段长得出几片这一族的叶子
+    for key, ns in RACE_MOD.items():
+        if keys and key not in keys:
+            continue
+        rk = ns.get('RACE') or key
+        rks = rk if isinstance(rk, list) else [rk]
+        for r_ in rks:
+            subs = ns.get('SUBS') or [x['name'] for x in (RACES.get(r_, {}).get('subs') or [])] or [None]          # 一个族拆成几份写的，文件里写 SUBS 只查那几支
+            for sb in subs:
+                pl = [o for o in NODES if o['L'] == 'place' and (r_ in (o.get('need') or {}).get('race', []) or sb in (o.get('need') or {}).get('sub', []) or r_ in (o.get('need') or {}).get('orrace', []))]
+                mine = [o for o in pl if o['place'] != 'elsewhere']
+                if len(mine) < 2:
+                    issues[key].append('%s·%s 长得出的出生地只有 %d 处（连现有的一起算，要两处往上）：%s' % (r_, sb or '无支系', len(mine), '、'.join(o['t'] for o in mine)))
+        mypl = {o['place'] for o in NODES if o['L'] == 'place' and (o.get('src') == key or OWN.get(o['place']) == key)}
+        for o in NODES:
+            if o['L'] != 'place' or o['place'] not in mypl:
+                continue
+            per = [0] * 6
+            for c_ in NODES:
+                if c_['L'] == 'slot' and o['place'] in ((c_.get('need') or {}).get('anyplace') or []):
+                    for k_ in range(c_['at'][0], c_['at'][1] + 1):
+                        per[k_] += 1
+            if min(per) < 2:
+                issues[key].append('%s（%s）每个年龄段长得出的这一处的叶子：%s（每一格至少两片，连现有的一起算）' % (o['place'], o['t'], per))
+        for o in NODES:
+            if o['L'] != 'org' or o.get('src') != key:
+                continue
+            n_ = sum(1 for c_ in NODES if c_['L'] == 'slot' and o['id'][2:] in ((c_.get('need') or {}).get('anyorg') or []))
+            if n_ < 2:
+                issues[key].append('%s 这一种养大的人家只长出 %d 片自己的叶子（要两片往上）' % (o['id'], n_))
+    tot = 0
+    for k, v in issues.items():
+        print('== %s：%d 条' % (k, len(v)))
+        for x in v[:80]:
+            print('  ' + x)
+        tot += len(v)
+    cnt = collections.Counter(o.get('src') for o in NODES if o.get('src'))
+    print('各族的料：' + '，'.join('%s %d' % kv for kv in sorted(cnt.items())))
+    print('问题合计 %d' % tot)
+
+
+import sys as _sys
+if '--check' in _sys.argv:
+    check([a for a in _sys.argv[_sys.argv.index('--check') + 1:]])
