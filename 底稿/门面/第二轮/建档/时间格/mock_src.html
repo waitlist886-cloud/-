@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>前半生时间格 · 样张</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;color:#ece5d6;background:#0b0d16;-webkit-text-size-adjust:100%}
+:root{color-scheme:dark;--gold:#d9c08c;--amber:232,168,72;--dim:rgba(236,229,214,.58);--pale:#ece5d6;--line:rgba(217,192,140,.28)}
+button{font:inherit;color:inherit}
+.pg{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;padding-block:22px 28px;padding-left:max(26px,env(safe-area-inset-left,0px));padding-right:max(26px,env(safe-area-inset-right,0px));background:radial-gradient(1200px 700px at 30% -10%,#23294a 0,#10142a 45%,#0b0d16 100%)}
+.hd small{display:block;font-size:11px;letter-spacing:.5em;color:var(--gold);opacity:.8}
+.hd h1{margin:4px 0 2px;font-size:24px;letter-spacing:.3em;font-weight:600}
+.hd p{margin:0;font-size:13px;color:var(--dim);line-height:1.7}
+.fix{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0}
+.fix span{font-size:12.5px;padding:2px 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(9,10,15,.5)}
+.fix span i{font-style:normal;color:var(--gold);margin-right:6px;letter-spacing:.2em;font-size:11px}
+.fix span em{font-style:normal;color:#ffe2a6;margin-left:6px;font-size:11.5px}
+
+/* 时间轴 */
+.rail{margin-top:14px;padding:12px 12px 10px;border-radius:14px;background:rgba(9,10,15,.6);box-shadow:inset 0 0 0 1px var(--line)}
+.rail .seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.rail .lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.rail .lab b{font-size:12.5px;font-weight:600;letter-spacing:.24em;color:var(--gold);padding-left:2px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.slot{position:relative;min-height:104px;border-radius:10px;border:1px dashed rgba(217,192,140,.35);background:rgba(255,255,255,.03);display:flex;flex-direction:column;justify-content:flex-end;padding:6px 8px;transition:box-shadow .2s,background .2s}
+.slot .age{position:absolute;left:8px;top:6px;font-size:11px;letter-spacing:.08em;color:var(--dim)}
+.slot .emp{font-size:12px;color:rgba(236,229,214,.34);text-align:center;padding-bottom:28px}
+.slot.ok{border-color:rgba(var(--amber),.9);background:rgba(var(--amber),.1);box-shadow:0 0 14px rgba(var(--amber),.25)}
+.slot.hover{background:rgba(var(--amber),.22)}
+.put{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:104px;border-radius:10px;overflow:hidden;padding:6px 8px;background:#1a1f38 center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(var(--amber),.7),0 6px 14px rgba(0,0,0,.4)}
+.put::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,20,.15) 0,rgba(8,10,20,.55) 45%,rgba(8,10,20,.94) 100%)}
+.put>*{position:relative}
+.put .age{position:absolute;left:8px;top:6px;font-size:11px;letter-spacing:.08em;color:#fff3d8;text-shadow:0 1px 3px #000}
+.put b{font-size:13.5px;font-weight:600;letter-spacing:.08em;color:#fff3d8;line-height:1.35}
+.put .cs{display:flex;flex-wrap:wrap;gap:3px 4px;margin-top:4px}
+.put .x{position:absolute;right:6px;top:5px;width:18px;height:18px;border-radius:50%;background:rgba(8,10,20,.7);box-shadow:inset 0 0 0 1px var(--line);font-size:11px;line-height:18px;text-align:center;color:var(--dim)}
+.put:hover .x{color:#fff;box-shadow:inset 0 0 0 1px rgba(var(--amber),.9)}
+.chip{display:inline-flex;align-items:baseline;gap:3px;padding:0 6px;border-radius:8px;font-size:11.5px;line-height:18px;white-space:nowrap}
+.chip i{font-style:normal;font-size:9.5px;opacity:.75;letter-spacing:.04em}
+.put .chip{background:rgba(217,192,140,.16);box-shadow:inset 0 0 0 1px rgba(217,192,140,.4);color:#ffe9b8}
+.put .chip.sk{background:rgba(120,170,200,.18);box-shadow:inset 0 0 0 1px rgba(120,170,200,.5);color:#cfe6f3}
+
+/* 邂逅 */
+.meet,.pre{margin-top:12px}
+.h3{display:flex;align-items:baseline;gap:10px;margin:0 0 7px;font-size:14px;font-weight:600;letter-spacing:.24em;color:var(--gold)}
+.h3 small{font-size:12px;font-weight:400;letter-spacing:.04em;color:var(--dim)}
+.mrow{display:flex;flex-wrap:wrap;gap:8px}
+.mt{all:unset;box-sizing:border-box;cursor:pointer;max-width:360px;padding:7px 12px;border-radius:10px;background:rgba(60,44,84,.4);box-shadow:inset 0 0 0 1px rgba(170,140,220,.4);font-size:13px;line-height:1.6}
+.mt b{font-weight:600;color:#e9defa;letter-spacing:.06em}
+.mt small{display:none;margin-top:3px;font-size:12px;color:rgba(236,229,214,.82)}
+.mt em{display:none;font-style:normal;color:#ffe2a6;margin-left:8px;font-size:12px}
+.mt[aria-pressed=true]{background:rgba(110,80,160,.5);box-shadow:inset 0 0 0 1px rgba(200,170,255,.85),0 0 14px rgba(170,140,220,.3)}
+.mt[aria-pressed=true] small{display:block}.mt[aria-pressed=true] em{display:inline}
+.mnone{font-size:12.5px;color:var(--dim)}
+.prow{display:flex;flex-wrap:wrap;gap:8px}
+.pb{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 14px;border-radius:10px;background:rgba(9,10,15,.5);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.5}
+.pb b{font-weight:600;color:var(--pale);letter-spacing:.1em}.pb small{display:block;font-size:11.5px;color:var(--dim)}
+.pb:hover{box-shadow:inset 0 0 0 1px rgba(var(--amber),.8)}
+.pb.clr b{color:var(--dim)}
+
+/* 牌池 */
+.pool{margin-top:14px}
+.tabs{display:inline-flex;margin-left:6px;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:2px 12px;font-size:12px;letter-spacing:.14em;color:var(--dim)}
+.tabs button[aria-pressed=true]{background:rgba(var(--amber),.22);color:#fff3d8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.cd{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:10px;overflow:hidden;background:#eef0f7;color:#2a2c3a;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.cd .pic{background:#2a3052 center/cover no-repeat;min-height:118px}
+.cd .tx{padding:9px 11px 9px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cd b{font-size:14.5px;font-weight:700;letter-spacing:.06em;color:#23243a}
+.cd .dd{font-size:12px;line-height:1.6;color:#4a4c5e}
+.cd .cs{display:flex;flex-wrap:wrap;gap:3px 4px;padding-top:5px;border-top:1px dashed rgba(90,60,25,.3);margin-top:auto}
+.cd .chip{color:#5a3c10;background:rgba(110,75,18,.1);box-shadow:inset 0 0 0 1px rgba(110,75,18,.32)}
+.cd .chip.st{font-weight:700;color:#5a3209;background:rgba(214,150,40,.2);box-shadow:inset 0 0 0 1px rgba(160,100,20,.5)}
+.cd .chip.sk{color:#24414f;background:rgba(61,88,102,.12);box-shadow:inset 0 0 0 1px rgba(61,88,102,.42)}
+.cd .chip.co{color:#2c2c40;background:rgba(40,44,80,.1);box-shadow:inset 0 0 0 1px rgba(40,44,80,.4);font-weight:700}
+.cd .chip.fl{color:#4a3a66;background:rgba(90,70,130,.1);box-shadow:inset 0 0 0 1px rgba(90,70,130,.34)}
+.cd .chip.x{color:#6b1f18;background:rgba(138,42,34,.1);box-shadow:inset 0 0 0 1px rgba(138,42,34,.4)}
+.cd:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.45),0 0 0 2px rgba(var(--amber),.8)}
+.cd.used,.cd.full{opacity:.42;filter:saturate(.5)}
+.cd.full:hover{transform:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.cd.used:hover{transform:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.cd.lock{cursor:default;background:#c9ccd8;color:#555869}
+.cd.lock .pic{filter:grayscale(1) brightness(.6)}
+.cd.lock b{color:#4b4d5e}.cd.lock .dd{color:#666979}
+.cd.lock:hover{transform:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.cd .why{font-size:12px;font-weight:700;color:#7a2a20;letter-spacing:.04em}
+.cd.back{background:#191d33;color:var(--dim);cursor:default}
+.cd.back .pic{background:repeating-linear-gradient(45deg,#20264a 0 10px,#1a1f3d 10px 20px)}
+.cd.back b{color:var(--gold)}.cd.back .dd{color:var(--dim)}.cd.back .why{color:#e9b0a6}
+.cd.back:hover{transform:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+
+/* 右边 */
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:18px;align-self:start}
+.box{padding:11px 13px 10px;border-radius:12px;background:rgba(9,10,15,.66);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;line-height:1.5}
+.box .bh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px}
+.box .bh b{font-size:13px;font-weight:600;letter-spacing:.3em;color:var(--gold)}.box .bh small{font-size:11px;color:var(--dim)}
+.rw{display:grid;grid-template-columns:36px 30px 1fr 24px 24px 34px;align-items:center;gap:0 4px;height:21px}
+.rw i{font-style:normal;font-size:10.5px;color:var(--dim)}.rw em{font-style:normal;font-size:12.5px}
+.bar{display:flex;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar s{display:block;height:100%;transition:width .3s}.bar .b{background:rgba(217,192,140,.5)}.bar .a{background:rgb(var(--amber));box-shadow:0 0 8px rgba(var(--amber),.8)}
+.rw b{text-align:right;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}.rw.g b{color:#ffe2a6}
+.rw small{font-size:10.5px;color:var(--dim)}
+.rw u{text-decoration:none;font-size:11.5px;font-weight:700;color:#8fe0a0}.rw.dn u{color:#f0a090}
+.fr{margin-top:5px;padding-top:6px;border-top:1px dashed var(--line);color:var(--dim)}.fr b{color:#ffe2a6;font-size:13px;margin:0 3px}
+.ex{display:flex;flex-wrap:wrap;gap:3px 5px;margin-top:5px;align-items:baseline}
+.ex em{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.ex span{padding:0 7px;border-radius:8px;font-size:11.5px;line-height:19px;background:rgba(217,192,140,.12);box-shadow:inset 0 0 0 1px rgba(217,192,140,.3)}
+.ex span.up{background:rgba(var(--amber),.25);box-shadow:inset 0 0 0 1px rgba(var(--amber),.8);color:#fff3d8}
+.ex span.e{padding:0;background:none;box-shadow:none;color:var(--dim)}
+.cred{white-space:pre-wrap;font-family:inherit;font-size:11.5px;line-height:1.75;color:rgba(236,229,214,.86);margin:0}
+.note{font-size:11.5px;color:var(--dim);line-height:1.7}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);padding:8px 16px;border-radius:10px;background:rgba(20,10,10,.94);box-shadow:inset 0 0 0 1px rgba(240,160,144,.6);font-size:13px;color:#ffd9d0;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw}
+.toast.on{opacity:1}
+.strip{display:none}
+
+@media (max-width:1100px){
+  .pg{grid-template-columns:minmax(0,1fr);padding-block:12px 20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));gap:12px}
+  .hd h1{font-size:19px}.hd p{font-size:12px}
+  .side{position:static}
+  .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:8px -16px 0;padding:8px 16px 6px;background:rgba(11,13,22,.96);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+  .rail{margin-top:0;padding:7px 7px 6px}
+  .rail .seg{gap:4px}.rail .lab{gap:4px;margin-bottom:4px}.rail .lab b{font-size:11.5px;letter-spacing:.1em}
+  .slot,.put{min-height:62px;padding:3px 4px;border-radius:7px}
+  .slot .age,.put .age{left:4px;top:2px;font-size:9.5px;letter-spacing:0}
+  .slot .emp{display:none}
+  .put b{font-size:10.5px;letter-spacing:0;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .put .cs,.put .x{display:none}
+  .strip{display:flex;flex-wrap:wrap;gap:1px 9px;margin-top:5px;font-size:12px;font-variant-numeric:tabular-nums}
+  .strip span i{font-style:normal;font-size:9.5px;color:var(--dim);margin-right:3px}.strip span.g{color:#ffe2a6}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .cd{grid-template-columns:84px minmax(0,1fr)}
+  .mt{max-width:none;width:100%}
+  .h3{flex-wrap:wrap;gap:2px 10px;font-size:13.5px;letter-spacing:.16em}.h3 small{flex:0 0 100%;letter-spacing:.02em}
+  .tabs{margin-left:0}
+}
+</style></head><body>
+<div class="pg"><main>
+<div class="hd"><small>前半生 · 样张</small><h1>孩童与少年</h1><p id="hdp"></p></div>
+<div class="fix" id="fix"></div>
+<div class="top"><div class="rail"><div class="lab" id="lab"></div><div class="seg" id="seg"></div></div><div class="strip" id="strip"></div></div>
+<section class="meet"><h3 class="h3" id="meetH"></h3><div class="mrow" id="meet"></div></section>
+<section class="pre"><h3 class="h3" id="preH"></h3><div class="prow" id="pre"></div></section>
+<section class="pool"><h3 class="h3" id="poolH"></h3><div class="grid" id="pool"></div></section>
+</main>
+<aside class="side"><div class="box" id="six"></div><div class="box"><div class="bh"><b>存档里记下的</b><small>进卡的那几行</small></div><pre class="cred" id="cred"></pre></div>
+<p class="note">这是样张，只为看排法和口气：出生地和家先固定成阿卡迪亚、修魔导器的人家，照启源档的人类算（单项上限 30，六维共 90 点）。牌和数都还能调。</p></aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/*DATA*/
+const STAT = [['STR', '力量'], ['DEX', '敏捷'], ['MANA', '魔力'], ['MIND', '精神'], ['VGR', '体魄'], ['FTH', '感应']];
+const AGES = [[6, 8], [8, 10], [10, 12], [12, 14], [14, 16], [16, 18]], CN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八'];
+const CAP = 30, BASE = 9, PER = 4, FIX = { DEX: 3, VGR: 3, MANA: 3, MIND: 3 };
+const $ = (s) => document.querySelector(s), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const C = Object.fromEntries(CARDS.map((c) => [c.id, c]));
+let put = [null, null, null, null, null, null];          // 每格放的是哪张牌的 id（两格的牌两格都写它）
+let met = [], tab = 'all', hov = null, dragId = null;
+const startOf = (id) => put.indexOf(id), placed = (id) => put.includes(id);
+function flagsBefore(slot, arr) { const f = new Set(); const a = arr || put; for (let i = 0; i < slot; i++) if (a[i]) { const c = C[a[i]]; if (a.indexOf(a[i]) + c.cost - 1 < slot) for (const g of c.give || []) f.add(g); } return f; }
+function okAt(c, s, arr) {
+  const a = arr || put; if (s < (c.from || 0) || s > (c.to == null ? 5 : c.to) || s + c.cost > 6) return false;
+  for (let i = s; i < s + c.cost; i++) if (a[i]) return false;
+  const f = flagsBefore(s, a); return (c.need || []).every((n) => f.has(n));
+}
+const slotsFor = (c) => [0, 1, 2, 3, 4, 5].filter((s) => okAt(c, s));
+function whyNot(c) {          // 排不上的缘故（给玩家看的一句）
+  if (placed(c.id) || slotsFor(c).length) return '';
+  const all = new Set(); for (const id of put) if (id) for (const g of C[id].give || []) all.add(g);
+  const need = c.need || [], miss = need.filter((n) => !all.has(n));
+  if (miss.length) return miss.map((n) => UI.lockNeed.replace('{事}', NEED[n])).join('，');
+  const win = [0, 1, 2, 3, 4, 5].filter((s) => s >= (c.from || 0) && s <= (c.to == null ? 5 : c.to) && s + c.cost <= 6);
+  if (need.length && !win.some((s) => need.every((n) => flagsBefore(s).has(n)))) return '要排在“' + need.map((n) => NEED[n]).join('、') + '”后头的格子里';
+  return '';
+}
+const isFull = (c) => !placed(c.id) && !slotsFor(c).length && !whyNot(c);          // 条件都够，只是排得上的那几格已经排了别的
+function place(id, s) { const c = C[id]; if (s == null) s = slotsFor(c)[0]; if (s == null || !okAt(c, s)) { toast(whyNot(c) || '排得上的那几格已经排了别的，先在时间轴上收回一张。'); return; } for (let i = s; i < s + c.cost; i++) put[i] = id; render(); }
+function removeCard(id) {
+  put = put.map((x) => (x === id ? null : x));
+  let drop = [];
+  for (let g = 0; g < 6; g++) { let ch = false; for (const x of [...new Set(put.filter(Boolean))]) { const c = C[x], s = startOf(x), tmp = put.map((y) => (y === x ? null : y)); if (!okAt(c, s, tmp)) { put = tmp; drop.push(c.t); ch = true; } } if (!ch) break; }
+  if (drop.length) toast('跟着收回来了：' + drop.join('、'));
+  render();
+}
+function calc(arr) {
+  const a = arr || put, gain = {}, sk = {}; for (const [k] of STAT) gain[k] = FIX[k] || 0;
+  let free = 0; const seen = new Set();
+  for (let i = 0; i < 6; i++) { const id = a[i]; if (!id) { free += PER; continue; } if (seen.has(id)) continue; seen.add(id); const c = C[id]; for (const k in c.st) gain[k] += c.st[k]; for (const n of c.sk || []) sk[n] = (sk[n] || 0) + 1; }
+  const s = {}; for (const [k] of STAT) { const v = Math.min(CAP, BASE + gain[k]); free += BASE + gain[k] - v; s[k] = v; }
+  for (const n in sk) if (sk[n] > 2) { sk[n] = 2; }
+  return { s, gain, free, sk };
+}
+const chipsOf = (c, small) => {
+  const o = [];
+  if (!small) o.push(`<span class="chip co">${UI.costN.replace('{n}', CN[c.cost])}</span>`);
+  for (const [k, n] of STAT) if (c.st && c.st[k]) o.push(`<span class="chip st"><i>${k}</i>${small ? '' : n + ' '}+${c.st[k]}</span>`);
+  for (const n of c.sk || []) o.push(`<span class="chip sk"><i>会</i>${esc(n)}</span>`);
+  if (!small) { for (const g of c.tag || []) o.push(`<span class="chip fl">${esc(g)}</span>`); if (c.hook) o.push(`<span class="chip x">背着一桩事</span>`); if (c.contact) o.push(`<span class="chip fl">认得一个人</span>`); }
+  return o.join('');
+};
+const ageTx = (s, n) => `${AGES[s][0]}–${AGES[s + (n || 1) - 1][1]} 岁`;
+function render() {
+  $('#hdp').textContent = HEAD;
+  $('#fix').innerHTML = `<span><i>降生</i>迷宫都市阿卡迪亚<em>敏捷 +3 体魄 +3</em></span><span><i>家</i>修魔导器的人家<em>魔力 +3 精神 +3</em></span>`;
+  $('#lab').innerHTML = `<b>${esc(UI.railChild)}</b><b>${esc(UI.railYouth)}</b>`;
+  const drag = dragId ? C[dragId] : null, okS = drag ? slotsFor(drag) : hov && !placed(hov) ? slotsFor(C[hov]).slice(0, 1) : [];
+  let h = ''; for (let i = 0; i < 6; i++) {
+    const id = put[i];
+    if (id) { if (put.indexOf(id) !== i) continue; const c = C[id]; h += `<button class="put" data-put="${id}" style="grid-column:span ${c.cost};background-image:url('img/${c.pic}.webp')" title="点一下收回去"><span class="age">${ageTx(i, c.cost)}</span><span class="x">×</span><b>${esc(c.t)}</b><span class="cs">${chipsOf(c, true)}</span></button>`; }
+    else h += `<div class="slot${okS.includes(i) ? ' ok' : ''}" data-slot="${i}"><span class="age">${ageTx(i)}</span><span class="emp">${esc(UI.slotEmpty)}</span></div>`;
+  }
+  $('#seg').innerHTML = h;
+  // 邂逅
+  const av = MEETS.filter((m) => placed(m.on)); met = met.filter((k) => av.some((m) => m.k === k));
+  $('#meetH').innerHTML = `${esc(UI.meetHd)}<small>${esc(UI.meetTip)}</small>`;
+  $('#meet').innerHTML = av.length ? av.map((m) => `<button class="mt" data-meet="${m.k}" aria-pressed="${met.includes(m.k)}"><b>${esc(m.t)}</b><em>${esc(m.name)}</em><small>${esc(m.d)}</small></button>`).join('') : `<span class="mnone">排了有人的地方，这里才有名字。眼下还没有。</span>`;
+  $('#preH').innerHTML = esc(UI.presetHd);
+  $('#pre').innerHTML = PRESETS.map((p, i) => `<button class="pb" data-pre="${i}"><b>${esc(p.t)}</b><small>${esc(p.d)}</small></button>`).join('') + `<button class="pb clr" data-pre="-1"><b>全部收回</b><small>六格清空，从头排</small></button>`;
+  // 牌池
+  $('#poolH').innerHTML = `${esc(UI.poolHd)}<small>${esc(UI.poolTip)}</small><span class="tabs">${[['all', '全部'], ['child', '孩童'], ['youth', '少年']].map(([k, n]) => `<button data-tab="${k}" aria-pressed="${tab === k}">${n}</button>`).join('')}</span>`;
+  const list = CARDS.filter((c) => tab === 'all' || c.stage === tab || c.stage === 'both');
+  const rank = (c) => (placed(c.id) ? 2 : whyNot(c) ? 3 : isFull(c) ? 1 : 0);
+  $('#pool').innerHTML = list.slice().sort((a, b) => rank(a) - rank(b)).map((c) => {
+    const why = whyNot(c), used = placed(c.id);
+    if (c.hidden && !used) { const all = new Set(); for (const id of put) if (id) for (const g of C[id].give || []) all.add(g); if (!all.has(c.hidden)) return `<div class="cd back"><i class="pic"></i><span class="tx"><b>？？？</b><span class="dd">${esc(UI.hiddenCard)}</span><span class="why">${esc(c.hint)}</span></span></div>`; }
+    const s0 = c.stage === 'youth' ? 3 : 0, s1 = c.stage === 'child' ? 2 : 5, wt = c.from === c.to ? (c.from + c.cost === 6 ? UI.lockAge.replace('{n}', AGES[c.from][0]) : ageTx(c.from, c.cost) + '才排得上') : [c.from > s0 ? AGES[c.from][0] + ' 岁起' : '', c.to + c.cost - 1 < s1 ? AGES[c.to][1] + ' 岁前入门' : ''].filter(Boolean).join('，');
+    const win = wt ? `<span class="chip fl">${esc(wt)}</span>` : '';
+    return `<button class="cd${used ? ' used' : ''}${why && !used ? ' lock' : ''}${isFull(c) ? ' full' : ''}" data-card="${c.id}" draggable="${!used && !why}"><i class="pic" style="background-image:url('img/${c.pic}.webp')"></i><span class="tx"><b>${esc(c.t)}</b><span class="dd">${esc(c.d)}</span>${why && !used ? `<span class="why">${esc(why)}</span>` : ''}<span class="cs">${chipsOf(c)}${win}</span></span></button>`;
+  }).join('');
+  side();
+}
+function side() {
+  const now = calc(), pv = hov && !placed(hov) && slotsFor(C[hov]).length ? (() => { const a = put.slice(), c = C[hov], s = slotsFor(c)[0]; for (let i = s; i < s + c.cost; i++) a[i] = hov; return calc(a); })() : null, v = pv || now;
+  $('#six').innerHTML = `<div class="bh"><b>六维</b><small>启源·初识，一格 ${PER} 点</small></div>` + STAT.map(([k, n]) => { const d = pv ? pv.s[k] - now.s[k] : 0, g = v.s[k] - BASE; return `<div class="rw${g ? ' g' : ''}"><i>${k}</i><em>${n}</em><span class="bar"><s class="b" style="width:${100 * BASE / CAP}%"></s><s class="a" style="width:${100 * g / CAP}%"></s></span><b>${v.s[k]}</b><small>/${CAP}</small>${d ? `<u>+${d}</u>` : ''}</div>`; }).join('') +
+    `<div class="fr">未定<b>${v.free}</b>点　空着的格子留下的，到六维那一步平摊</div><div class="ex"><em>本事</em>${Object.keys(v.sk).length ? Object.entries(v.sk).map(([n, l]) => `<span${l > 1 ? ' class="up"' : ''}>${esc(n)}${l > 1 ? ' · 熟手' : ''}</span>`).join('') : '<span class="e">还没有</span>'}</div>`;
+  $('#strip').innerHTML = STAT.map(([k]) => `<span${now.s[k] > BASE ? ' class="g"' : ''}><i>${k}</i>${now.s[k]}</span>`).join('') + `<span><i>未定</i>${now.free}</span>`;
+  // 存档里的几行
+  const seg = (a, b) => { const o = []; for (let i = a; i < b; i++) { const id = put[i]; if (!id) { o.push(`${CN[AGES[i][0]]}到${CN[AGES[i][1]]}岁 留白`); continue; } if (put.indexOf(id) !== i) continue; const c = C[id]; o.push(`${CN[AGES[i][0]]}到${CN[AGES[i + c.cost - 1][1]]}岁 ${c.t}`); } return o.join('｜'); };
+  const L = ['前半生·孩童：' + seg(0, 3), '前半生·少年：' + seg(3, 6)];
+  const sk = Object.entries(now.sk).map(([n, l]) => n + (l > 1 ? '（熟手）' : '')); L.push('这一段的本事：' + (sk.join('、') || '未选择'));
+  const ct = [...new Set(put.filter(Boolean))].map((id) => C[id].contact).filter(Boolean), hk = [...new Set(put.filter(Boolean))].map((id) => C[id].hook).filter(Boolean);
+  if (ct.length) L.push('人脉：' + ct.join('｜')); if (hk.length) L.push('前半生留下的事：' + hk.join('｜'));
+  for (const k of met) { const m = MEETS.find((x) => x.k === k); L.push('旧识：' + m.name + '｜' + m.line); }
+  $('#cred').textContent = L.join('\n');
+}
+let tt = 0; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+document.addEventListener('click', (e) => {
+  const q = (a) => e.target.closest(`[data-${a}]`);
+  let b;
+  if ((b = q('put'))) return removeCard(b.dataset.put);
+  if ((b = q('card'))) { const id = b.dataset.card; if (placed(id)) return removeCard(id); return place(id); }
+  if ((b = q('meet'))) { const k = b.dataset.meet, i = met.indexOf(k); if (i >= 0) met.splice(i, 1); else { if (met.length >= 2) return toast('旧识至多记两位，先放下一位。'); met.push(k); } return render(); }
+  if ((b = q('pre'))) { const i = +b.dataset.pre; put = [null, null, null, null, null, null]; met = []; if (i >= 0) { for (const [id, s] of PRESETS[i].put) { const c = C[id]; for (let j = s; j < s + c.cost; j++) put[j] = id; } met = (PRESETS[i].met || []).slice(); } return render(); }
+  if ((b = q('tab'))) { tab = b.dataset.tab; return render(); }
+});
+document.addEventListener('mouseover', (e) => { if (!matchMedia('(hover:hover)').matches) return; const b = e.target.closest('[data-card]'), id = b ? b.dataset.card : null; if (id !== hov) { hov = id; side(); document.querySelectorAll('.slot').forEach((s) => s.classList.toggle('ok', !!id && !placed(id) && slotsFor(C[id])[0] === +s.dataset.slot)); } });
+document.addEventListener('dragstart', (e) => { const b = e.target.closest && e.target.closest('[data-card]'); if (!b) return; dragId = b.dataset.card; e.dataTransfer.setData('text/plain', dragId); e.dataTransfer.effectAllowed = 'move'; setTimeout(() => document.querySelectorAll('.slot').forEach((s) => s.classList.toggle('ok', slotsFor(C[dragId]).includes(+s.dataset.slot))), 0); });
+document.addEventListener('dragover', (e) => { const s = e.target.closest && e.target.closest('.slot'); if (s && dragId && okAt(C[dragId], +s.dataset.slot)) { e.preventDefault(); s.classList.add('hover'); } });
+document.addEventListener('dragleave', (e) => { const s = e.target.closest && e.target.closest('.slot'); if (s) s.classList.remove('hover'); });
+document.addEventListener('drop', (e) => { const s = e.target.closest && e.target.closest('.slot'); if (s && dragId) { e.preventDefault(); const id = dragId; dragId = null; place(id, +s.dataset.slot); } });
+document.addEventListener('dragend', () => { dragId = null; render(); });
+render();
+window.__mk = { put: () => put, preset: (i) => document.querySelector(`[data-pre="${i}"]`).click(), calc };
+</script></body></html>
