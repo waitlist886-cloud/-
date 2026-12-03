@@ -13,7 +13,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 NL = chr(10)
-SCOPE = '.custom-styles .rili-markdown-renderer:has(.sz-hud)'
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+SCOPE ='.custom-styles .rili-markdown-renderer:has(.sz-hud)'
 
 CSS = r'''
 /* ---- 同行页丰富化（样张） ---- */
@@ -33,6 +35,21 @@ CSS = r'''
 @R@ .sz-own{flex-direction:column;gap:5px;padding:8px 4px 7px;border-radius:10px;text-align:center}
 @R@ .sz-own .sz-ic{width:38px;height:38px}
 @R@ .sz-own b{font-size:11px!important;line-height:1.35}
+/* 负担条的样子（电脑上钉在立绘底下，手机上跟在饰品那一块后头） */
+@R@ .sz-load{display:block;margin-top:10px}
+@R@ .sz-load .sz-bar{--c:#c9a6e9;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 6px;align-items:center;column-gap:8px;row-gap:4px;font-size:12px;color:var(--fm-ink2)}
+@R@ .sz-load .sz-bar>b{font-size:11.5px!important;font-weight:600!important;letter-spacing:.06em;white-space:nowrap;color:var(--fm-ink)!important}
+@R@ .sz-load .sz-bar>em{justify-self:end;font-style:normal;font-variant-numeric:tabular-nums}
+@R@ .sz-load .sz-bar .sz-trk{grid-column:1 / -1;height:6px}
+@R@ .sz-load[data-o="吃力"] .sz-bar{--c:#e5b45e}
+@R@ .sz-load:is([data-o="过载"],[data-o="撑裂"]) .sz-bar{--c:#e0755a}
+@R@ .sz-load[data-o="吃力"]::after{content:"吃力：耐力和魔力回得慢"}
+@R@ .sz-load[data-o="过载"]::after{content:"过载：每轮掉耐力，检定吃亏，污染在涨"}
+@R@ .sz-load[data-o="撑裂"]::after{content:"撑裂：身体在受伤，随时有一件要迸开"}
+@R@ .sz-load::after{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:var(--c, var(--fm-ink2))}
+@R@ .sz-load[data-o="吃力"]::after{color:#e5b45e}
+@R@ .sz-load:is([data-o="过载"],[data-o="撑裂"])::after{color:#e0755a}
+@R@ .sz-lay{display:none}
 @media (min-width:901px){
   /* 装备：立绘两侧各四格，跟主角的人偶一个排法。装备、饰品两块叠在立绘那一格上，靠切换钮换层 */
   @R@ .sz-npc:not([data-walkon]) .sz-npc-b:has(.sz-nc[data-k="装备"]){grid-template-columns:304px minmax(0,1fr);column-gap:20px}
@@ -59,24 +76,13 @@ CSS = r'''
   @R@ .sz-npc-b:has(.sz-lay label:not([data-l="外层"]) input:checked)>.sz-nc[data-k="装备"]>.sz-gears{visibility:hidden}
   /* 负担：饰品层底下一条 */
   @R@ .sz-load{position:absolute;left:0;right:0;top:330px;display:block;pointer-events:auto}
-  @R@ .sz-load .sz-bar{--c:#c9a6e9;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 6px;align-items:center;column-gap:8px;row-gap:4px;font-size:12px;color:var(--fm-ink2)}
-  @R@ .sz-load .sz-bar>b{font-size:11.5px!important;font-weight:600!important;letter-spacing:.06em;white-space:nowrap;color:var(--fm-ink)!important}
-  @R@ .sz-load .sz-bar>em{justify-self:end;font-style:normal;font-variant-numeric:tabular-nums}
-  @R@ .sz-load .sz-bar .sz-trk{grid-column:1 / -1;height:6px}
-  @R@ .sz-load[data-o="吃力"] .sz-bar{--c:#e5b45e}
-  @R@ .sz-load:is([data-o="过载"],[data-o="撑裂"]) .sz-bar{--c:#e0755a}
-  @R@ .sz-load[data-o="吃力"]::after{content:"吃力：耐力和魔力回得慢"}
-  @R@ .sz-load[data-o="过载"]::after{content:"过载：每轮掉耐力，检定吃亏，污染在涨"}
-  @R@ .sz-load[data-o="撑裂"]::after{content:"撑裂：身体在受伤，随时有一件要迸开"}
-  @R@ .sz-load::after{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:var(--c, var(--fm-ink2))}
-  @R@ .sz-load[data-o="吃力"]::after{color:#e5b45e}
-  @R@ .sz-load:is([data-o="过载"],[data-o="撑裂"])::after{color:#e0755a}
 }
 '''
 
 
 def css():
-    return CSS.replace('@R@', SCOPE)
+    import gear3
+    return (CSS + gear3.css3()).replace('@R@', SCOPE)
 
 
 def patch_rules(R):
@@ -86,12 +92,12 @@ def patch_rules(R):
         assert len(hit) == 1, hit
         return hit[0]
 
-    def mk(rx, rep):
-        return {'regex': rx, 'replaceString': rep, 'enabled': True, 'messageRole': 'assistant', 'applyMode': 'front-end'}
+    def mk(rx, rep, name='同行·新'):
+        return {'name': name, 'regex': rx, 'replaceString': rep, 'enabled': True, 'messageRole': 'assistant', 'applyMode': 'front-end'}
     for r in R:           # 认得的名目里添上 角色念（不然会被当成玩家自己加的模组，挪去扩展页）
         r['regex'] = r['regex'].replace('角色签|角色话', '角色签|角色念|角色话')
     i = find(lambda r: r['regex'].startswith('/§角色话｜'))
-    R.insert(i, mk(r'/§角色念｜([^｜\n]{0,16})｜([^\n]+)/g', '<p class="sz-npc-say sz-think"><em>$1</em>$2</p>ⓔ'))
+    R.insert(i, mk(r'/§角色念｜([^｜\n]{0,16})｜([^\n]+)/g', '<p class="sz-npc-say sz-think"><em>$1</em>$2</p>ⓔ', '角色念'))
     i = find(lambda r: r['regex'].startswith('/^§况 (伤|污染|异常|饮食|精神|环境)'))
     R[i]['regex'] = R[i]['regex'].replace('(伤|污染|异常|饮食|精神|环境)', '(伤|污染|异常|饮食|精神|环境|身体)')
     for r in R:           # 装备小件带上槽名
@@ -101,8 +107,13 @@ def patch_rules(R):
     R[i]['replaceString'] = R[i]['replaceString'].replace('<b class="sz-ht">装备</b>', '<b class="sz-ht">装备</b><span class="sz-lay"><label data-l="外层"><input type="radio" name="sz-ly"></label><label data-l="饰品"><input type="radio" name="sz-ly"></label><label data-l="内层"><input type="radio" name="sz-ly"></label></span>')
     BAR = '<span class="sz-bar ld" style="--v:$1;--m:$2"><b>负担</b><em>$1 / $2</em><span class="sz-trk"></span></span>'
     R.insert(i, mk(r'/§角色细｜饰品｜负担 (\d{1,4})\/(\d{1,4})(?:·(吃力|过载|撑裂))?｜([^\n]*)/g',
-                   '<div class="sz-nc" data-t="行装" data-k="饰品"><b class="sz-ht">饰品</b><div class="sz-gears">ⓔ\n§装 $4ⓚ装\n</div><span class="sz-load" data-o="$3">' + BAR + '</span></div>ⓔ'))
-    R.insert(i, mk(r'/§角色细｜内层｜([^\n]*)/g', '<div class="sz-nc" data-t="行装" data-k="内层"><b class="sz-ht">内层</b><div class="sz-gears">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ'))
+                   '<div class="sz-nc" data-t="行装" data-k="饰品"><b class="sz-ht">饰品</b><div class="sz-gears">ⓔ\n§装 $4ⓚ装\n</div><span class="sz-load" data-o="$3">' + BAR + '</span></div>ⓔ', '角色·饰品'))
+    R.insert(i, mk(r'/§角色细｜内层｜([^\n]*)/g', '<div class="sz-nc" data-t="行装" data-k="内层"><b class="sz-ht">内层</b><div class="sz-gears">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ', '角色·内层'))
+    import gear3            # 主角面板的三层
+    dolls = [r for r in R if 'class="sz-doll"' in r['replaceString']]
+    assert dolls
+    for r in dolls:
+        r['replaceString'] = gear3.patch_doll(r['replaceString'])
     return R
 
 
@@ -141,7 +152,8 @@ def cmd_mock(out):
     t = io.open(os.path.join(HERE, '样本_队友浮栏_战斗.txt'), encoding='utf-8').read().replace(chr(13), '')
     i = t.index('§角色｜艾莉娅·罗森塔尔')
     j = t.index('§角色｜洛恩·维斯特')
-    io.open(os.path.join(out, '样本.txt'), 'w', encoding='utf-8', newline=NL).write(t[:i] + SAMPLE_NEW + NL + t[j:])
+    import gear3
+    io.open(os.path.join(out, '样本.txt'), 'w', encoding='utf-8', newline=NL).write(gear3.patch_sample(t[:i] + SAMPLE_NEW + NL + t[j:]))
     print('规则', len(card['assistantRegexReplace']), '条；样式', name)
     print('node tools/dryrun/render.mjs %s/样本.txt %s/图 card=%s/卡.json css=%s/样式.css tabs=party' % (out, out, out, out))
 

@@ -1218,7 +1218,7 @@
  {
   "name": "panel开页",
   "regex": "/^§(面板)｜/m",
-  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-panel\"><div class=\"sz-pane-head\"><i></i><b><span class=\"lw\"><span class=\"w0\">冒险者面板</span><span class=\"wm\">旅人，你自哪一堆火而来</span><span class=\"ws\">哪一部的，战报上要写</span><span class=\"wb\">碑匠问你，背面怎么刻</span></span></b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\"><div class=\"sz-doll\"><i class=\"sz-doll-ring\"></i><i class=\"sz-doll-fig\"><details class=\"sz-zoom\"><summary></summary></details></i><span class=\"sz-sk\" data-s=\"头\"><i class=\"sz-ic\"></i><small>头</small></span><span class=\"sz-sk\" data-s=\"上衣\"><i class=\"sz-ic\"></i><small>上衣</small></span><span class=\"sz-sk\" data-s=\"下装\"><i class=\"sz-ic\"></i><small>下装</small></span><span class=\"sz-sk\" data-s=\"鞋\"><i class=\"sz-ic\"></i><small>鞋</small></span><span class=\"sz-sk\" data-s=\"主手\"><i class=\"sz-ic\"></i><small>主手</small></span><span class=\"sz-sk\" data-s=\"副手\"><i class=\"sz-ic\"></i><small>副手</small></span><span class=\"sz-sk\" data-s=\"饰品\"><i class=\"sz-ic\"></i><small>饰品</small></span><span class=\"sz-sk\" data-s=\"配饰\"><i class=\"sz-ic\"></i><small>配饰</small></span><span class=\"sz-sk\" data-s=\"内衣\"><i class=\"sz-ic\"></i><small>内衣</small></span><span class=\"sz-sk\" data-s=\"内裤\"><i class=\"sz-ic\"></i><small>内裤</small></span><span class=\"sz-sk\" data-s=\"袜\"><i class=\"sz-ic\"></i><small>袜</small></span><span class=\"sz-sk\" data-s=\"内层\"><i class=\"sz-ic\"></i><small>内层</small></span><span class=\"sz-sk\" data-s=\"甲\"><i class=\"sz-ic\"></i><small>甲</small></span><span class=\"sz-sk\" data-s=\"外层\"><i class=\"sz-ic\"></i><small>外层</small></span><span class=\"sz-sk\" data-s=\"足\"><i class=\"sz-ic\"></i><small>足</small></span><span class=\"sz-ly\"><label class=\"ly-out\"><input type=\"radio\" name=\"sz-ly\"><b>外层</b></label><label class=\"ly-in\"><input type=\"radio\" name=\"sz-ly\"><b>内层</b></label></span><label class=\"sz-arch-t\"><input type=\"checkbox\"><span></span></label></div><div class=\"sz-arch\">ⓐ</div>§$1｜",
+  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-panel\"><div class=\"sz-pane-head\"><i></i><b><span class=\"lw\"><span class=\"w0\">冒险者面板</span><span class=\"wm\">旅人，你自哪一堆火而来</span><span class=\"ws\">哪一部的，战报上要写</span><span class=\"wb\">碑匠问你，背面怎么刻</span></span></b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\"><div class=\"sz-doll\"><i class=\"sz-doll-ring\"></i><i class=\"sz-doll-fig\"><details class=\"sz-zoom\"><summary></summary></details></i><span class=\"sz-sk\" data-s=\"头\"><i class=\"sz-ic\"></i><small>头</small></span><span class=\"sz-sk\" data-s=\"上衣\"><i class=\"sz-ic\"></i><small>上衣</small></span><span class=\"sz-sk\" data-s=\"下装\"><i class=\"sz-ic\"></i><small>下装</small></span><span class=\"sz-sk\" data-s=\"鞋\"><i class=\"sz-ic\"></i><small>鞋</small></span><span class=\"sz-sk\" data-s=\"主手\"><i class=\"sz-ic\"></i><small>主手</small></span><span class=\"sz-sk\" data-s=\"副手\"><i class=\"sz-ic\"></i><small>副手</small></span><span class=\"sz-sk\" data-s=\"饰品\"><i class=\"sz-ic\"></i><small>饰品</small></span><span class=\"sz-sk\" data-s=\"配饰\"><i class=\"sz-ic\"></i><small>配饰</small></span><span class=\"sz-sk\" data-s=\"内衣\"><i class=\"sz-ic\"></i><small>内衣</small></span><span class=\"sz-sk\" data-s=\"内裤\"><i class=\"sz-ic\"></i><small>内裤</small></span><span class=\"sz-sk\" data-s=\"袜\"><i class=\"sz-ic\"></i><small>袜</small></span><span class=\"sz-sk\" data-s=\"内层\"><i class=\"sz-ic\"></i><small>内层</small></span><span class=\"sz-sk\" data-s=\"甲\"><i class=\"sz-ic\"></i><small>甲</small></span><span class=\"sz-sk\" data-s=\"外层\"><i class=\"sz-ic\"></i><small>外层</small></span><span class=\"sz-sk\" data-s=\"足\"><i class=\"sz-ic\"></i><small>足</small></span><span class=\"sz-sk\" data-s=\"手套\"><i class=\"sz-ic\"></i><small>手套</small></span><span class=\"sz-sk\" data-s=\"披挂\"><i class=\"sz-ic\"></i><small>披挂</small></span><span class=\"sz-sk sz-ak\" data-s=\"格1\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-sk sz-ak\" data-s=\"格2\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-sk sz-ak\" data-s=\"格3\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-sk sz-ak\" data-s=\"格4\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-sk sz-ak\" data-s=\"格5\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-sk sz-ak\" data-s=\"格6\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-sk sz-ak\" data-s=\"格7\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-sk sz-ak\" data-s=\"格8\"><i class=\"sz-ic\"></i><small></small></span><span class=\"sz-ly\"><label class=\"ly-out\"><input type=\"radio\" name=\"sz-ly\"><b>外层</b></label><label class=\"ly-acc\"><input type=\"radio\" name=\"sz-ly\"><b>饰品</b></label><label class=\"ly-in\"><input type=\"radio\" name=\"sz-ly\"><b>内层</b></label></span><label class=\"sz-arch-t\"><input type=\"checkbox\"><span></span></label></div><div class=\"sz-arch\">ⓐ</div>§$1｜",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2264,6 +2264,14 @@
   "applyMode": "front-end"
  },
  {
+  "name": "角色念",
+  "regex": "/§角色念｜([^｜\\n]{0,16})｜([^\\n]+)/g",
+  "replaceString": "<p class=\"sz-npc-say sz-think\"><em>$1</em>$2</p>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "角色话",
   "regex": "/§角色话｜([^\\n]+)/g",
   "replaceString": "<p class=\"sz-npc-say\">$1</p>ⓔ",
@@ -2448,9 +2456,25 @@
   "applyMode": "front-end"
  },
  {
+  "name": "角色·内层",
+  "regex": "/§角色细｜内层｜([^\\n]*)/g",
+  "replaceString": "<div class=\"sz-nc\" data-t=\"行装\" data-k=\"内层\"><b class=\"sz-ht\">内层</b><div class=\"sz-gears\">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "角色·饰品",
+  "regex": "/§角色细｜饰品｜负担 (\\d{1,4})\\/(\\d{1,4})(?:·(吃力|过载|撑裂))?｜([^\\n]*)/g",
+  "replaceString": "<div class=\"sz-nc\" data-t=\"行装\" data-k=\"饰品\"><b class=\"sz-ht\">饰品</b><div class=\"sz-gears\">ⓔ\n§装 $4ⓚ装\n</div><span class=\"sz-load\" data-o=\"$3\"><span class=\"sz-bar ld\" style=\"--v:$1;--m:$2\"><b>负担</b><em>$1 / $2</em><span class=\"sz-trk\"></span></span></span></div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "角色·装备",
   "regex": "/§角色细｜装备｜([^\\n]*)/g",
-  "replaceString": "<div class=\"sz-nc\" data-t=\"行装\" data-k=\"装备\"><b class=\"sz-ht\">装备</b><div class=\"sz-gears\">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ",
+  "replaceString": "<div class=\"sz-nc\" data-t=\"行装\" data-k=\"装备\"><b class=\"sz-ht\">装备</b><span class=\"sz-lay\"><label data-l=\"外层\"><input type=\"radio\" name=\"sz-ly\"></label><label data-l=\"饰品\"><input type=\"radio\" name=\"sz-ly\"></label><label data-l=\"内层\"><input type=\"radio\" name=\"sz-ly\"></label></span><div class=\"sz-gears\">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3089,7 +3113,7 @@
  },
  {
   "name": "况",
-  "regex": "/^§况 (伤|污染|异常|饮食|精神|环境) ([^\\n]*)$/gm",
+  "regex": "/^§况 (伤|污染|异常|饮食|精神|环境|身体) ([^\\n]*)$/gm",
   "replaceString": "<i data-k=\"$1\" data-v=\"$2\"><small>$1</small>$2</i>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -3194,7 +3218,7 @@
  {
   "name": "装·全",
   "regex": "/^§装 ([^\\s\\n]{1,6}) ([^〔\\n\"]{1,30})〔([^〕\\n\"]{0,40})〕[：:]([^\\n]*)$/gm",
-  "replaceString": "<span class=\"sz-it sz-gr\" data-q=\"$3\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1 · $3</small><em>$4</em></span></span>ⓔ",
+  "replaceString": "<span class=\"sz-it sz-gr\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1 · $3</small><em>$4</em></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3202,7 +3226,7 @@
  {
   "name": "装",
   "regex": "/^§装 ([^\\s\\n]{1,6}) ([^〔\\n\"]{1,30})〔([^〕\\n\"]{0,40})〕 *$/gm",
-  "replaceString": "<span class=\"sz-it sz-gr\" data-q=\"$3\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1 · $3</small></span></span>ⓔ",
+  "replaceString": "<span class=\"sz-it sz-gr\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1 · $3</small></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3210,7 +3234,7 @@
  {
   "name": "装·简",
   "regex": "/^§装 ([^\\s\\n]{1,6}) ([^\\n\"]{1,40})$/gm",
-  "replaceString": "<span class=\"sz-it sz-gr\" data-q=\"$2\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1</small></span></span>ⓔ",
+  "replaceString": "<span class=\"sz-it sz-gr\" data-s=\"$1\" data-q=\"$2\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1</small></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

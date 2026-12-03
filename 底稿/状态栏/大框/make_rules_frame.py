@@ -784,5 +784,10 @@ for _n, _rx, _rep in _BG.RULES:
 import entry_page as _EP
 _j = next(i for i, r in enumerate(R) if r['name'] == '功能轮')
 R[_j:_j] = [{"name": _n, "regex": _rx, "replaceString": _rep, "enabled": True, "messageRole": "assistant", "applyMode": "front-end"} for _n, _rx, _rep in _EP.RULES]
+# ---- 12-03 同行页丰富化和装备三层（npc_rich.py、gear3.py，方向稿 根目录 饰品负担与同行栏_方向稿.md）：在整张表上添四条、改几条 ----
+import npc_rich as _NR
+_n0 = len(R)
+_NR.patch_rules(R)
+print('同行页丰富化、装备三层：添 %d 条' % (len(R) - _n0))
 json.dump(R, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(R))
