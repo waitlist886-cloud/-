@@ -159,7 +159,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pe span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font-size:9.5px;white-space:nowrap;color:var(--dim)}
 .paths{row-gap:18px}
 .oaths{display:flex;flex-wrap:wrap;gap:6px}
-@media (max-width:980px){ .sxs{grid-template-columns:minmax(0,1fr)} .sk6{grid-template-columns:repeat(3,minmax(0,1fr))} .edrow{grid-template-columns:minmax(0,1fr)} }
+.dk{display:grid;gap:8px}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap}
+.dtabs button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:.1em;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+.dtabs button b{margin-left:6px;color:var(--pale);font-weight:600}.dtabs button i{font-style:normal;margin-left:6px;font-size:10.5px;color:rgb(var(--leaf))}
+.dtabs button[aria-pressed=true]{background:rgba(var(--amber),.22);color:#fff3d8;box-shadow:inset 0 0 0 1px rgba(var(--amber),.8)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sc{all:unset;box-sizing:border-box;cursor:pointer;perspective:700px;min-height:132px}
+.sc .in{position:relative;display:block;width:100%;height:100%;min-height:132px;transition:transform .45s;transform-style:preserve-3d}
+.sc.o .in{transform:rotateY(180deg)}
+.sc .bk,.sc .fc{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sc .bk{background:repeating-linear-gradient(45deg,#20264a 0 9px,#1a1f3d 9px 18px);box-shadow:inset 0 0 0 1px rgba(var(--amber),.55),inset 0 0 0 4px rgba(8,10,20,.8),inset 0 0 0 5px rgba(var(--amber),.25)}
+.sc .fc{transform:rotateY(180deg);display:flex;flex-direction:column;gap:3px;padding:8px 8px 7px;background:#eef0f7;color:#24263a;overflow:hidden}
+.sc .fc em{font-style:normal;align-self:flex-start;font-size:10.5px;padding:0 6px;border-radius:6px;background:rgba(110,75,18,.15);color:#5a3c10}
+.sc .fc b{font-size:13px;line-height:1.35}.sc .fc small{font-size:11px;line-height:1.5;color:#55576a;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.sc .fc i{margin-top:auto;font-style:normal;font-size:10.5px;color:#7a4a00}
+.sc.o[data-t=Epic] .fc{box-shadow:inset 0 0 0 2px #8a6cd6}.sc.o[data-t=Legend] .fc{box-shadow:inset 0 0 0 2px #e0a83a,0 0 14px rgba(224,168,58,.6)}.sc.o[data-t=Unique] .fc{background:linear-gradient(135deg,#fff4d8,#f4d6ff);box-shadow:inset 0 0 0 2px #d0407a,0 0 18px rgba(208,64,122,.6)}
+.sc.kept .fc{box-shadow:inset 0 0 0 3px rgb(var(--leaf)),0 0 14px rgba(var(--leaf),.6)}
+@media (max-width:980px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} .sxs{grid-template-columns:minmax(0,1fr)} .sk6{grid-template-columns:repeat(3,minmax(0,1fr))} .edrow{grid-template-columns:minmax(0,1fr)} }
 </style></head><body>
 <div class="pg"><main>
 <div class="hd"><div><small>前半生 · 样张</small><h1>一棵树</h1></div>
@@ -199,7 +216,15 @@ const BY = Object.fromEntries(NODES.map((n) => [n.id, n]));
 const PBY = Object.fromEntries(PATHS.map((p) => [p.n, p]));
 const SBY = Object.fromEntries(SPECIALS.map((x) => [String(x.id), x])), PSBY = Object.fromEntries(PASSIVES.map((x) => [String(x.id), x])), ABY = Object.fromEntries(ARTS.map((x) => [String(x.id), x]));          // 旅伴那一批命星的编号是字串，一律照字串认
 const PS_BY_NAME = Object.fromEntries(PASSIVES.map((x) => [x.n, x]));
+let deck = { S: null, P: null, A: null }, dtab = 'S';
 let picks = {}, cur = 0, more = false, writing = false, faceOf = null, rr = {}, edit = false, ov = {};
+const ADBY = Object.fromEntries(ADOPT.map((a) => [a.k, a]));
+/* 两种传奇出身：血亲挑父亲还是母亲（那一位交给 AI 生成），养父母挑是哪一位 */
+function dyn(n, c) {
+  if (n.id === 'o_legend') return Object.assign({}, n, { two: [{ t: '父亲是那一位', s: '母亲是寻常人，或者早就不在了', face: 'fa' }, { t: '母亲是那一位', s: '父亲是寻常人，或者早就不在了', face: 'mo' }] });
+  if (n.id === 'o_legend_pupil') return Object.assign({}, n, { two: ADOPT.filter((a) => !a.need || a.need.includes(c.race)).map((a) => ({ t: a.n + '·' + a.title, s: a.d, face: 'ad_' + a.k })) });
+  return n;
+}
 
 /* ---------- 走过的那一条攒出来的东西 ---------- */
 function blank() { return { fl: new Set(), mk: {}, st: {}, skn: {}, who: [], hook: [], mem: [], used: new Set(), src: {}, xp: 0, ox: { L: 0, C: 0, G: 0 }, arts: [] }; }
@@ -215,6 +240,8 @@ function add(c, n, face, L) {
   if (o.ox) c.ox[o.ox] = (c.ox[o.ox] || 0) + 1;
   if (L && L.slot != null) c.xp += o.xp || 1;
   if (face && /^art/.test(face)) c.arts.push(face.slice(3));
+  if (face === 'fa' || face === 'mo') c.legendParent = face;
+  if (face && face.startsWith('ad_')) { const a = ADBY[face.slice(3)]; if (a) { c.adopter = a; c.who.push(a.n + '（' + a.title + '，把你捡回去养大的传奇）'); } }
 }
 function ctx(upto) {
   const c = blank();
@@ -224,7 +251,7 @@ function ctx(upto) {
     if (L.k === 'race') c.race = n.race || 'custom';
     if (L.k === 'sub') c.sub = n.sub;
     if (L.k === 'place') c.place = n.place || 'custom';
-    if (L.k === 'org') { c.org = n.id.replace(/^o_/, ''); if (c.org === 'legend') c.who.push((LEGEND_BY[c.race] || '一位传奇').replace('（', '（你的父亲或母亲。')); }
+    if (L.k === 'org') { c.org = n.id.replace(/^o_/, ''); if (c.org === 'legend') c.who.push('一位不上名录的传奇（你的' + (p.face === 'mo' ? '母亲' : '父亲') + '，是谁交给 AI 生成）'); }
     if (L.k === 'omen') c.omen = n;
     if (L.k === 'gift') c.gift = n;
     if (L.slot != null) c.used.add(n.id);
@@ -320,7 +347,7 @@ function options(i) {
     if (on && !out.some((x) => x.id === on.id)) out.unshift(on);
     return { c, list: out.map(giftNode) };
   }
-  let list = NODES.filter((n) => n.L === L.k && grows(n, c, L));
+  let list = NODES.filter((n) => n.L === L.k && grows(n, c, L)).map((n) => dyn(n, c));
   if (L.k === 'omen') {
     const r = rnd(seedOf(i) + '#' + (rr.omen || 0)), w = (n) => r() + (has(n.boost, c.place) ? 0.9 : 0);
     const on = picks.omen && BY[picks.omen.id];
@@ -391,7 +418,6 @@ const chips = (n) => {
 function optHTML(n, c, on, tag) {
   const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (n.img ? '' : ' noimg') + (tag ? ' ' + tag : ''), img = n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
   let d = n.d || '';
-  if (n.id === 'o_legend') d += ' 这一枝上，那一位是' + (LEGEND_BY[c.race] || '一位传奇') + '。';
   const faces = n.two || (n.b ? [{ t: n.t, s: '这一面', face: 'a' }, { t: n.b.t, s: '那一面', face: 'b' }] : null);
   const two = faceOf === n.id && faces ? `<span class="two${faces.length > 2 ? ' col' : ''}">${faces.map((x) => `<button type="button" data-face="${x.face}" data-id="${esc(n.id)}">${esc(x.t)}<small>${esc(x.s)}</small></button>`).join('')}</span>` : '';
   const badge = n.kind === 'xian' ? '露出来' : n.kind === 'yin' ? '有人认出来' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '接着长' : '';
@@ -402,7 +428,7 @@ function render() {
   LAYERS.forEach((L, i) => {
     const p = picks[L.k]; if (p && p.id === '-') return;
     const n = p ? (L.k === 'dao' ? { t: p.path || '还没认路' } : nodeOf(p, ctx(i))) : null;
-    t += `<button type="button" class="knot${i === cur ? ' now' : ''}${!p && i !== cur ? ' todo' : ''}" data-go="${i}"><i>${L.g}·${L.h}</i><b>${n ? esc(p.face === 'b' && n.b ? n.b.t : n.t) : '…'}</b></button>`;
+    t += `<button type="button" class="knot${i === cur ? ' now' : ''}${!p && i !== cur ? ' todo' : ''}" data-go="${i}"><i>${L.g}·${L.h}</i><b>${n ? esc(faceName(n, p)) : '…'}</b></button>`;
   });
   $('#trail').innerHTML = t;
   const kn = $('#trail .knot.now'), tr = $('#trail'); if (kn) tr.scrollLeft = kn.offsetLeft - tr.clientWidth / 2 + kn.clientWidth / 2;
@@ -432,6 +458,12 @@ function render() {
 <div><label for="w-v">给的是</label><select id="w-v"></select><input id="w-v2" maxlength="20" placeholder="写名字或者那件事" style="display:none"></div></div>
 <button class="btn hot" data-a="wok">就这一枝</button></div>`;
   fillWrite();
+}
+function faceName(n, p) {
+  if (p.face === 'b' && n.b) return n.b.t;
+  if (p.face && p.face.startsWith('ad_')) { const a = ADBY[p.face.slice(3)]; return a ? '被' + a.n + '捡回去的孩子' : n.t; }
+  if (p.face === 'fa' || p.face === 'mo') return (p.face === 'mo' ? '母亲' : '父亲') + '是不上名录的传奇';
+  return n.t;
 }
 function fillWrite() {
   const g = $('#w-g'); if (!g) return;
@@ -470,12 +502,32 @@ function oathOf(c) {
   return (OATH.find((o) => o[1] === a && o[2] === b) || OATH[4])[0];
 }
 function short(t) { return String(t || '').split(/[·（(]/)[0]; }
+/* 命星三叠：Special、Passive、Art·Active，一手十张，点一张翻开，再点留下；保底照建档：五手以内一颗 Legend，十二手以内一颗 Unique */
+const KIND = { S: ['Special', '天赋', () => SPECIALS, 'spec'], P: ['Passive', '小毛病', () => PASSIVES, 'pas'], A: ['Art·Active', '技艺', () => ARTS.map((a) => Object.assign({}, a, { d: a.d })), 'art'] };
+function hand(k, c) {
+  const D = deck[k] || (deck[k] = { ids: [], open: new Set(), n: 0, lp: 0, up: 0 }), pool = KIND[k][2](), r = Math.random, ids = [];
+  for (let j = 0; j < 10; j++) { const x = rollStar(pool, c, r, ids); if (x) ids.push(String(x.id)); }
+  const by = Object.fromEntries(pool.map((x) => [String(x.id), x])), tiers = ids.map((id) => by[id].t);
+  D.n++; D.lp++; D.up++;
+  const force = (tier) => { const L = pool.filter((x) => x.t === tier && starOk(x, c) && !ids.includes(String(x.id))); if (L.length) ids[Math.floor(r() * ids.length)] = String(L[Math.floor(r() * L.length)].id); };
+  if (!tiers.some((t) => t === 'Unique') && D.up >= RATES.pity_unique) force('Unique');
+  else if (!tiers.some((t) => t === 'Legend' || t === 'Unique') && D.lp >= RATES.pity_legend) force('Legend');
+  const after = ids.map((id) => (by[id] || {}).t);
+  if (after.includes('Unique')) { D.up = 0; D.lp = 0; } else if (after.includes('Legend')) D.lp = 0;
+  D.ids = ids; D.open = new Set(); return D;
+}
+function deckHTML(c) {
+  const k = dtab, D = deck[k] && deck[k].ids.length ? deck[k] : hand(k, c), pool = KIND[k][2](), by = Object.fromEntries(pool.map((x) => [String(x.id), x])), keep = ov[KIND[k][3]] != null ? String(ov[KIND[k][3]]) : null;
+  return `<div class="dk"><div class="dtabs">${Object.keys(KIND).map((q) => `<button type="button" data-dtab="${q}" aria-pressed="${q === k}">${KIND[q][0]}<b>${KIND[q][1]}</b>${ov[KIND[q][3]] != null ? '<i>已留</i>' : ''}</button>`).join('')}</div>
+<div class="cards">${D.ids.map((id) => { const x = by[id], o = D.open.has(id); return `<button type="button" class="sc${o ? ' o' : ''}${keep === id ? ' kept' : ''}" data-t="${x.t}" data-card="${id}"><span class="in"><span class="bk"></span><span class="fc"><em>${x.t}</em><b>${esc(x.n)}</b><small>${esc(x.d)}</small>${o ? `<i>${keep === id ? '留下了' : '再点一下留下'}</i>` : ''}</span></span></button>`; }).join('')}</div>
+<div class="more"><button class="btn" data-a="redeal">再抽一手（第 ${D.n + 1} 手）</button><span class="note">点一张翻开，再点一下留下。Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RATES.pity_legend}　Unique 保底 ${Math.min(D.up, RATES.pity_unique)}/${RATES.pity_unique}</span></div></div>`;
+}
 /* 果：照前半生长出来的，和玩家自己改过的 */
 function fruit(c) {
   const d = picks.dao || {};
-  const spec = ov.spec ? SBY[ov.spec] : c.gift ? SBY[c.gift.spec] : null;
-  const pas = ov.pas ? PSBY[ov.pas] : c.omen ? PS_BY_NAME[c.omen.passive] || { n: c.omen.passive, t: 'Rare', d: c.omen.d } : null;
-  const art = ov.art ? ABY[ov.art] : c.arts.length ? ABY[c.arts[c.arts.length - 1]] : null;
+  const spec = ov.spec != null ? SBY[ov.spec] : c.gift ? SBY[c.gift.spec] : null;
+  const pas = ov.pas != null ? PSBY[ov.pas] : c.omen ? PS_BY_NAME[c.omen.passive] || { n: c.omen.passive, t: 'Rare', d: c.omen.d } : null;
+  const art = ov.art != null ? ABY[ov.art] : c.arts.length ? ABY[c.arts[c.arts.length - 1]] : null;
   const path = 'path' in ov ? ov.path : d.path || '', turned = 'path' in ov && ov.path !== (d.path || '');
   const base = {}; for (const [k] of STAT) base[k] = Math.min(30, 9 + (c.st[k] || 0));
   const st = ov.st || base;
@@ -491,7 +543,8 @@ function endPage() {
   if (c.fl.has('localpast')) book = `《上一世死在墙上的我，三十年后又在${place}睁开了眼》`;
   if (c.org === 'nothing') book = `《觉醒前什么都没亮的我，在${place}攒了十八年人情》`;
   if (c.org === 'saint') book = `《被圣堂放出来的圣子候补，在井口领到了一张见习旅印》`;
-  if (c.org === 'legend') book = `《${short(LEGEND_BY[c.race] || '传奇')}的孩子，不想顶着这个姓出门》`;
+  if (c.org === 'legend') book = `《${c.legendParent === 'mo' ? '母亲' : '父亲'}是不上名录的传奇，我只想换个名字去按印》`;
+  if (c.adopter) book = `《被${short(c.adopter.n)}捡回去的孩子，十八岁那天走到了${P ? P.n + '的' : '自己的'}门口》`;
   if (c.race === 'truedragon') book = '《破壳十八年的幼龙，今天头一回化成了人形》';
   const lit = PATHS.filter((p) => (c.mk[p.n] || 0) >= 3).length, mx = Math.max(0, ...PATHS.map((p) => c.mk[p.n] || 0));
   const T = [];
@@ -501,7 +554,7 @@ function endPage() {
   if (!F.path) T.push('还没认路的'); if (P && ov.path && ov.path !== (picks.dao || {}).path) T.push('转了路的');
   if (T.length < 2) T.push((place === '一处寻常的城镇' ? '小地方' : place) + '长大的孩子');
   const nextLv = F.lv < 7 ? `（再攒 ${F.lv - c.xp + 6} 点阅历到 LVL ${F.lv + 1}）` : '';
-  const star = (lab, x, kind) => `<div class="sx"><i>${lab}</i>${x ? `<b>【${esc(x.n)}】</b><span class="chip star">${esc(x.t)}</span><p>${esc(x.d)}</p>` : '<b class="e">还没有</b><p>到命星那一步自己挑。</p>'}${edit ? `<button class="btn" data-roll="${kind}">${kind === 'art' ? '换一门' : '重掷'}</button>` : ''}</div>`;
+  const star = (lab, x, kind) => `<div class="sx"><i>${lab}</i>${x ? `<b>【${esc(x.n)}】</b><span class="chip star">${esc(x.t)}</span><p>${esc(x.d)}</p>` : '<b class="e">还没有</b><p>到命星那一步自己挑。</p>'}</div>`;
   let fruitH = `<div class="fr"><div class="frp">${P ? `<i class="em" style="background-image:url('img/path_${P.k}.webp')"></i><div><b>${esc(P.n)}</b><small>${ov.path != null && ov.path !== (picks.dao || {}).path ? '十八岁那天自己定的' : '前半生立的'}</small></div>` : '<div><b>还没认路</b><small>十八岁命路那一步自己挑</small></div>'}</div>
 <div class="frm"><span>起步 <b>LVL ${F.lv}</b> 启源·初识</span><span>誓心 <b>${esc(F.oath)}</b></span><span>阅历 ${c.xp}${nextLv}</span></div>
 <div class="sxs">${star('Special · 天赋', F.spec, 'spec')}${star('Passive · 小毛病', F.pas, 'pas')}${star('技艺', F.art, 'art')}</div>
@@ -510,6 +563,7 @@ function endPage() {
   if (edit) {
     const tot = STAT.reduce((a, [k]) => a + F.base[k], 0), now = STAT.reduce((a, [k]) => a + F.st[k], 0);
     fruitH += `<div class="ed"><h4>保留经历，自己定</h4><p class="note">经历、认得的人、背着的事都留着。命路、命星、六维、誓心照旧流程自己定。六维一共 ${tot} 点，照现在的样子挪，单项 3 到 30。${now !== tot ? '（还差 ' + (tot - now) + ' 点）' : ''}</p>
+<div class="edrow"><b>命星</b>${deckHTML(c)}</div>
 <div class="edrow"><b>命路</b><div class="paths">${PATHS.map((p) => `<button class="pe${F.path === p.n ? ' on' : ''}" data-pp="${p.n}" title="${p.n}" style="background-image:url('img/path_${p.k}.webp')"><span>${p.n}</span></button>`).join('')}<button class="btn${!F.path ? ' hot' : ''}" data-pp="">先不认</button></div></div>
 <div class="edrow"><b>誓心</b><div class="oaths">${OATH.map((o) => `<button class="btn${F.oath === o[0] ? ' hot' : ''}" data-oath="${o[0]}">${o[0]}</button>`).join('')}</div></div>
 <div class="more"><button class="btn hot" data-a="edok">就这样定下</button><button class="btn" data-a="edreset">全照前半生</button></div></div>`;
@@ -520,13 +574,15 @@ function endPage() {
     const p = picks[L.k]; if (!p || p.id === '-') return;
     let me, ghosts = [];
     if (L.k === 'dao') me = F.path || '还没认路';
-    else { const n = nodeOf(p, ctx(i)); me = p.face === 'b' && n.b ? n.b.t : n.t; ghosts = options(i).list.filter((x) => x.id !== p.id).slice(0, 4).map((x) => x.t); }
+    else { const n = nodeOf(p, ctx(i)); me = faceName(n, p); ghosts = options(i).list.filter((x) => x.id !== p.id).slice(0, 4).map((x) => x.t); }
     const l = ghosts.filter((_, j) => j % 2 === 0), r = ghosts.filter((_, j) => j % 2 === 1);
     rows += `<div class="tr${L.k === 'dao' ? ' fruit' : ''}"><span class="l">${l.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span><span class="me"><i>${L.g}·${L.h}</i><b>${esc(me)}</b></span><span class="r">${r.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span></div>`;
   });
   const line = (k) => { const p = picks[k]; if (!p || p.id === '-') return '留白'; const L = LAYERS.find((x) => x.k === k), n = nodeOf(p, ctx(LAYERS.indexOf(L))); return (p.face === 'b' && n.b ? n.b.t : n.t); };
   const Lc = ['【前半生·一棵树】（样张）', `种族：${c.raceN ? c.raceN.t : '自己写的'}${c.subN ? '（' + c.subN.t + '）' : ''}｜生在：${c.placeN ? c.placeN.t : '—'}${c.soulN ? '｜魂：' + c.soulN.t : ''}${c.bloodN ? '｜血：' + c.bloodN.t : ''}｜生月：${c.monthN ? c.monthN.t : '—'}`,
-    `谁把我养大：${orgT}${c.org === 'legend' ? '（' + (LEGEND_BY[c.race] || '') + '）' : ''}`,
+    `谁把我养大：${orgT}`,
+    c.org === 'legend' ? `血亲：我的${c.legendParent === 'mo' ? '母亲' : '父亲'}是一位不上名录的传奇 ★。那一位是谁、什么名号、哪一路、为什么不上名录（多半是踏进传奇以后再没去公会照过）、此刻在哪、待我怎样，开局照这一族这一处由 AI 一并定下，往后不改。那一位不替我出头，不随叫随到。` : '',
+    c.adopter ? `养${/^(希尔妲|珀拉|卡兰缇娅|坎黛丝|托芙|朵薇|蕾娃|苏海拉|阿卡夏|米蕾卡)/.test(c.adopter.n) ? '母' : '父'}：${c.adopter.n}（${c.adopter.title}）★ 卡里没写过这一位收养孩子，这一局照这一句：${c.adopter.d}` : '',
     '十二年：' + LAYERS.filter((L) => L.slot != null).map((L) => L.h + ' ' + line(L.k)).join('｜'),
     c.who.length ? '认得的人：' + c.who.join('｜') : '', c.hook.length ? '前半生留下的事：' + c.hook.join('｜') : '', '记忆：' + c.mem.slice(-3).map((m) => '【' + m + '】').join(''),
     '', `起步：LVL ${F.lv}（启源·初识，前半生阅历 ${c.xp}）｜六维：` + STAT.map(([k, n]) => n + F.st[k]).join(' '),
@@ -557,7 +613,7 @@ function herPick(i, R) {
   const face = n.kind === 'xian' ? (r() < 0.75 ? 'a' : 'b') : faces ? faces[Math.floor(r() * faces.length)].face : 'a';
   picks[L.k] = { id: n.id, face }; cur = firstOpen();
 }
-function fate() { picks = {}; rr = {}; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
+function fate() { deck = { S: null, P: null, A: null }; picks = {}; rr = {}; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
 
 /* ---------- 点击 ---------- */
 document.addEventListener('click', (e) => {
@@ -575,6 +631,12 @@ document.addEventListener('click', (e) => {
     if (d > 0 && (now >= tot || st[k] >= 30)) return toast('点数挪完了，先从别的一项减一点'); if (d < 0 && st[k] <= 3) return toast('单项至少 3');
     st[k] += d; ov.st = st; return endPage();
   }
+  if ((b = q('dtab'))) { dtab = b.dataset.dtab; return endPage(); }
+  if ((b = q('card'))) {
+    const D = deck[dtab], id = b.dataset.card;
+    if (!D.open.has(id)) { D.open.add(id); return endPage(); }
+    ov[KIND[dtab][3]] = id; return endPage();
+  }
   if ((b = q('roll'))) {
     const c = ctx(LAYERS.length), r = Math.random, k = b.dataset.roll;
     if (k === 'spec') { const x = rollStar(SPECIALS, c, r); if (x) ov.spec = x.id; }
@@ -584,7 +646,7 @@ document.addEventListener('click', (e) => {
   }
   if ((b = q('a'))) {
     const a = b.dataset.a;
-    if (a === 'reset') { picks = {}; rr = {}; cur = 0; edit = false; ov = {}; return render(); }
+    if (a === 'reset') { picks = {}; rr = {}; cur = 0; edit = false; ov = {}; deck = { S: null, P: null, A: null }; return render(); }
     if (a === 'fate') return fate();
     if (a === 'more') { more = true; return render(); }
     if (a === 'write') { writing = !writing; return render(); }
@@ -593,9 +655,10 @@ document.addEventListener('click', (e) => {
     if (a === 'mine') { const P = PBY[$('[data-a=daook]').dataset.p]; if (P) $('#d-mine').value = P.mine; return; }
     if (a === 'daook') { picks.dao = { path: b.dataset.p, second: b.dataset.s, mine: ($('#d-mine') || {}).value || '' }; cur = LAYERS.length; edit = false; ov = {}; return render(); }
     if (a === 'edit') { edit = true; return endPage(); }
+    if (a === 'redeal') { hand(dtab, ctx(LAYERS.length)); return endPage(); }
     if (a === 'keep') { toast('就照这样。凭证在底下。'); return; }
     if (a === 'edok') { const c = ctx(LAYERS.length), F = fruit(c), tot = STAT.reduce((s, [x]) => s + F.base[x], 0), now = STAT.reduce((s, [x]) => s + F.st[x], 0); if (now !== tot) return toast('六维还差 ' + (tot - now) + ' 点没分'); edit = false; return endPage(); }
-    if (a === 'edreset') { ov = {}; return endPage(); }
+    if (a === 'edreset') { ov = {}; deck = { S: null, P: null, A: null }; return endPage(); }
     if (a === 'wok') {
       const t = $('#w-t').value.trim(); if (!t) return toast('先写一句这一枝是什么');
       const g = $('#w-g').value, v = g === 'st' || g === 'mk' ? $('#w-v').value : $('#w-v2').value.trim();

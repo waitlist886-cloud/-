@@ -105,8 +105,8 @@ for j, (m, e, a) in enumerate(MONTHS):
 O = [
     # id, 名, 一句, need, 给, 一债, 难度
     ('plain', '寻常人家', '父亲做工，母亲操持，一屋子人吃饭。没有债，多两样自由。', {}, {'st': {'DEX': 2, 'VGR': 2, 'MIND': 2, 'FTH': 2}}, '', 1),
-    ('legend', '传奇的孩子', '那一位的名字比你先到。', {'race': ['human', 'halfling', 'halforc', 'merfolk', 'tiefling', 'dwarf', 'dragonborn', 'beastkin']}, {'st': {'STR': 2, 'DEX': 2, 'MANA': 2}, 'fl': ['legendkid']}, '名字比人先到：攀附的、有旧怨的、等着看我出丑的', 2),
-    ('legend_pupil', '传奇捡回来的弟子', '没有那一份血。那一位亲手教你，留给你一件旧物。', {}, {'st': {'STR': 2, 'DEX': 2}, 'sk': ['武器熟练度'], 'fl': ['legendpupil']}, '师门的规矩，和师门的仇', 2),
+    ('legend', '传奇的孩子', '你的父亲或者母亲是一位传奇，不在公会的名录上。那一位是谁、什么名号、为什么不上名录、此刻在哪，交给 AI 照这一族、这一处生成 ★。', {'notrace': ['truedragon']}, {'st': {'STR': 2, 'DEX': 2, 'MANA': 2}, 'fl': ['legendkid']}, '名字比人先到：攀附的、有旧怨的、等着看我出丑的', 2),
+    ('legend_pupil', '老传奇捡回去的孩子', '没有那一份血。一位不上名录的老传奇，或者一位肯收留孩子的传奇，把你捡了回去 ★。点开挑是谁。', {'notrace': ['truedragon']}, {'st': {'STR': 2, 'DEX': 2}, 'sk': ['武器熟练度'], 'fl': ['legendpupil']}, '那一位的规矩，和那一位的旧事', 2),
     ('dolan', '第一百二十九个学徒', '那个四处走的老格斗家在你家过了一冬。他教过一百二十八个学徒，没有两个打得一样。', {}, {'st': {'STR': 2, 'DEX': 2}, 'mk': {'摧锋': 1}, 'who': '多兰（四处走的老格斗家）'}, '他教过的一百二十八个人，有人会来试我', 2),
     ('fallen', '没落名门的末裔', '一个还值点钱的姓，一件传家的东西。', {'anysub': ['晨曦', '蔷薇', '月镜', '高等精灵']}, {'st': {'MIND': 4}, 'sk': ['交涉'], 'fl': ['noble']}, '家里指着我撑回门楣，还有一桩没退干净的婚约', 2),
     ('knight_third', '骑士家轮不到的那一个', '家督是哥哥的。你得自己挣一份。', {'anyplace': ['baiyuan', 'jy_baishi', 'lumei']}, {'st': {'STR': 2, 'VGR': 2}, 'sk': ['骑术'], 'fl': ['knighthouse'], 'mk': {'摧锋': 1}}, '家督是哥哥的，我得自己挣一份', 2),
@@ -141,6 +141,24 @@ O = [
 LEGEND_BY = {'human': '苍风·岚野（岚野家隔一代出一个到了风口上比风还快的孩子）', 'halfling': '派派·锅莓（锅莓家菜谱最后一页记着这样的孩子）', 'halforc': '加兰·莫特（半兽人报谱先报母亲，他是父亲那一头）',
              'merfolk': '薇赛拉·洛（洛家的后人不被深海召回）', 'tiefling': '阿卡夏·暮步（她自己就是不知道父亲是谁的孩子）', 'dwarf': '麦格尼·石雷（断崖一支的孩子感得到石头）',
              'dragonborn': '赫尔曼·赤鳞（村里孩子往他尾甲上系彩绳）', 'beastkin': '烈刃·狮原（白碑草原狮原部）'}
+# 传奇养父母（★卡里没写过他们收养孩子）：此刻那一本图鉴里“不上名录的老传奇”十一位，加名录上有收留、带徒倾向的三位。字是草稿。
+ADOPTERS = [
+    ('hilda', '希尔妲', '向长夜索春者', '月银纪的老传奇，一直是十五岁的脸。你跟着她从一堆火走到下一堆火长大，她每一堆火边只待一夜。', None),
+    ('hob', '霍布', '饥馑之敌', '月银纪的老传奇，见了谁先问吃了没有。你是在他走过的一片片麦田边长大的。', None),
+    ('kain', '凯恩', '含雷者', '月银纪的老传奇，坐在曜冠山半山的门口，不下山。你在雷季里长大。', None),
+    ('pera', '珀拉', '沉城之喉', '月银纪的老传奇，住在西海沉了的珠湾底下。一年只浮上来一回。', ['merfolk']),
+    ('karan', '卡兰缇娅', '林冠的守夜人', '纷争纪的守夜人，回了林中。她看人族的时候眨眼眨得快，看你的时候也是。', None),
+    ('candace', '坎黛丝·焰沙', '队长的门', '苍焰角城玻璃街焰沙家的炉边。天不亮撞木桩，她教七步。', None),
+    ('kent', '肯特·墨鳞', '唤名之盾', '阿卡迪亚总会的地图室。你认字，是从他盾里面刻着的那二十三个名字开始的。', None),
+    ('tove', '托芙·深井', '撑焰者', '熔铁炉心王炉底下的封口外，她不离开。你在撑木和红光中间长大。', None),
+    ('dove', '朵薇·六钟', '营心之钟', '骸钟墓城的亡档库，她不下井。你认得的第一个字，是一个死人的名字。', None),
+    ('leva', '蕾娃·升井', '负岭', '黑岭岭口站，她数车，你跟着数。', None),
+    ('suhaila', '苏海拉', '下山的门', '南边的群山里，她住不长。你跟着她一座山一座山地搬。', None),
+    ('akasha', '阿卡夏·暮步', '虚空魅影', '名录上的传奇。她收留不肯被找到的孩子，你是其中一个。', None),
+    ('mireka', '米蕾卡·斯温', '残响缝星者', '名录上的传奇，残响鉴定所。她收过一个学徒，你是第二个。', None),
+    ('garan', '加兰·莫特', '螺旋拳', '名录上的传奇。他爱跟孩子讲自己输过的那几场。', None),
+]
+ADOPT = [dict(k=k, n=n, title=t, d=d, need=nd) for k, n, t, d, nd in ADOPTERS]
 for i, t, d, need, give, hook, star in O:
     N('o_' + i, 'org', t, d, need=need, hook=hook, star=star, **give)
 
@@ -510,7 +528,7 @@ paths = [dict(n=n, k=k, xian=x, hua=h, who=w, xue=xu, mine=m) for n, k, x, h, w,
 guide_by = {a + '|' + b: v for (a, b), v in GUIDE_BY.items()}
 
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-data = 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
+data = 'const ADOPT = %s;%s' % (js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
     js(NODES), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
 assert src.count('/*DATA*/') == 1
