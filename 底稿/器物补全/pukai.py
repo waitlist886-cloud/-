@@ -533,7 +533,7 @@ def check_unit(u, r):
         lv = {}
         for f, k in fs:
             lv[f] = max(lv.get(f, 0), '一二三四五六七'.index(k) + 1)
-        other = [x for x in re.findall(r'([一-鿿]{1,3})[一二三四五六七]段', ft) if not any(x.endswith(f) for f in FEATS)]
+        other = [x for x in re.findall(r'(?:^|[，。、；：])([一-鿿]{1,3})[一二三四五六七]段(?=[，。])', ft) if not any(x.endswith(f) for f in FEATS)]
         if other:
             bad.append('特性表里没有的：' + '、'.join(other))
         if not lv:
@@ -567,10 +567,13 @@ def check_unit(u, r):
             if b - a:
                 note.append('多出的数：' + '、'.join(sorted(b - a)))
             na, nb = names(core), names(st)
-            if na - nb:
-                bad.append('少了的专名：' + '、'.join(sorted(na - nb)))
-            if nb - na:
-                bad.append('多出的专名：' + '、'.join(sorted(nb - na - names(d['head'] + d['rules']))) if nb - na - names(d['head'] + d['rules']) else '')
+            lost = [x for x in na if x not in st]
+            if lost:
+                bad.append('少了的专名：' + '、'.join(sorted(lost)))
+            ctx_all = core + d['head'] + d['rules']
+            more = [x for x in nb if x not in ctx_all and not any(y in x for y in na)]
+            if more:
+                bad.append('多出的专名：' + '、'.join(sorted(more)))
             for ch in '—；…！':
                 if ch in outside_quotes(st):
                     bad.append('故事的叙述里有「%s」%d 处' % (ch, outside_quotes(st).count(ch)))
@@ -580,6 +583,8 @@ def check_unit(u, r):
             for w in BANNED:
                 if w in st and w not in core:
                     note.append('故事里有「%s」' % w)
+            if '：' in st:
+                bad.append('故事里有冒号 %d 处（卡面只许标签行用）' % st.count('：'))
             if re.search(r'(?m)^(## |【|\*\*|数值|效果·)', st):
                 bad.append('故事里带了标题、栏名或加粗')
             ratio = len(st) / max(1, len(core))

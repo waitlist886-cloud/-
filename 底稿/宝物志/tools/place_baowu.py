@@ -91,7 +91,8 @@ def main():
         print('有问题，没写盘'); return 1
     for era, (d, name, prefix) in OUT.items():
         if prefix:
-            clash = [f for f in os.listdir(d) if f.startswith(prefix) and f != name]
+            # 12-03：111、78 这两个号后来各添了一份别的补卷（生活技能、魔物与首领），文件照名字认、不照号认，放行
+            clash = [f for f in os.listdir(d) if f.startswith(prefix) and f != name and f not in ('补卷_111_生活技能.md', '补卷_78_魔物与首领.md')]
             if clash:
                 print('号叫占了，没写盘：%s 下已经有 %s' % (os.path.relpath(d, ROOT).replace('\\', '/'), clash[0])); return 1
     for era, (d, name, prefix) in OUT.items():
