@@ -559,6 +559,30 @@ GUIDE_BY = {('渊垒', 'jy_reed'): '班（河岸施汤棚的老骑士）', ('渊
 paths = [dict(n=n, k=k, xian=x, hua=h, who=w, xue=xu, mine=m) for n, k, x, h, w, xu, m in PATHS]
 guide_by = {a + '|' + b: v for (a, b), v in GUIDE_BY.items()}
 
+# ---------------- 洗稿覆盖层：洗稿/定稿.json（Gemini 洗过、主会话审过的字；源稿那一处后来改了的不套，报出来） ----------------
+#   源稿不动，牌面的字由这一层换掉；改了源稿的那几处要重洗或者手改定稿.json。NO_WASH=1 跑出原文（洗稿/wash.py cut 用）。
+WASH_FILE = os.path.join(HERE, '洗稿', '定稿.json')
+if os.path.exists(WASH_FILE) and not os.environ.get('NO_WASH'):
+    _W = json.load(io.open(WASH_FILE, encoding='utf-8'))
+    _BY = {o['id']: o for o in NODES}
+    _AD = {a['k']: a for a in ADOPT}
+    _PA = {p_['n']: p_ for p_ in paths}
+    _ok = _stale = 0
+    for _key, _v in _W.items():
+        _oid, _f = _key.split('|', 1)
+        _o = _AD.get(_oid[6:]) if _oid.startswith('adopt:') else _PA.get(_oid[5:]) if _oid.startswith('path:') else _BY.get(_oid)
+        _parts = _f.split('.')
+        for _p in _parts[:-1]:
+            if _o is None:
+                break
+            _o = (_o[int(_p)] if int(_p) < len(_o) else None) if _p.isdigit() else _o.get(_p)
+        if isinstance(_o, dict) and _o.get(_parts[-1]) == _v['from']:
+            _o[_parts[-1]] = _v['to']
+            _ok += 1
+        else:
+            _stale += 1
+    print('洗稿覆盖：套上 %d 处，源稿后来改了没套 %d 处' % (_ok, _stale))
+
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 data = 'const ADOPT = %s;%s' % (js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
     js(NODES), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
@@ -645,11 +669,25 @@ def check(keys):
         for w in BANW:
             if w in txt:
                 issues[key].append(where + ' 用了禁词：' + w)
-        if o['L'] == 'slot' and o['at'][1] < 5 and not kids.get(o['id']) and not o.get('year'):
+        if o['L'] == 'slot' and o['at'][1] < 5 and not kids.get(o['id']) and not o.get('year') and not o.get('bond'):
             issues[key].append(where + ' 底下没有接着长的叶子（at 到 %d）' % o['at'][1])
     # 覆盖：每一族每一支有几处出生地；每一处每个年龄段长得出几片这一族的叶子
+    BONDK = {'aria': '艾莉娅·罗森塔尔', 'sylphy': '希露菲·维洛恩', 'fiona': '菲奥娜·伊利亚', 'camellia': '卡麦莉加·夜绯', 'sid': '希德·霜狼', 'mia': '米娅·灰巷', 'saville': '萨薇尔·月镜', 'eleanor': '埃莉诺·布伦海姆', 'rin': '凛·科伦德', 'fern': '菲伦', 'tifa': '蒂法·坦纳', 'alice': '爱丽丝·梅多斯', 'sisne': '西斯内', 'twins': '路西艾拉、莉安娜'}
+    for o in NODES:
+        b = o.get('bond')
+        if not b or (keys and o.get('src') not in keys):
+            continue
+        where = '%s %s' % (o.get('src'), o['id'])
+        if b.get('k') not in BONDK or b.get('n') != BONDK.get(b.get('k')):
+            issues[o.get('src')].append(where + ' 旧识的 k、n 对不上名单：%s %s' % (b.get('k'), b.get('n')))
+        if not b.get('again') and not b.get('how'):
+            issues[o.get('src')].append(where + ' 头一回照面要写 how（在哪、因为什么事认得）')
+        if b.get('again') and 'bd_' + b.get('k', '') not in ((o.get('need') or {}).get('fl') or []) and not any(f.startswith('c_') for f in (o.get('fr') or [])):
+            issues[o.get('src')].append(where + ' 再见面的那一片要从照过面的那一片接着长（fr 写它）')
     for key, ns in RACE_MOD.items():
         if keys and key not in keys:
+            continue
+        if ns.get('BOND'):
             continue
         rk = ns.get('RACE') or key
         rks = rk if isinstance(rk, list) else [rk]

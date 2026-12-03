@@ -56,6 +56,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chip.st{font-weight:700;color:#5a3209;background:rgba(214,150,40,.2)}
 .chip.sk{color:#24414f;background:rgba(61,88,102,.12);box-shadow:inset 0 0 0 1px rgba(61,88,102,.4)}
 .chip.mk{color:#4a2a66;background:rgba(120,80,170,.12);box-shadow:inset 0 0 0 1px rgba(120,80,170,.4)}
+.chip.bd{background:#f3e4f1;color:#7a3470;border-color:#d9b3d3}.chip.bd i{font-style:normal;opacity:.7;margin-right:3px}
 .chip.x{color:#6b1f18;background:rgba(138,42,34,.1);box-shadow:inset 0 0 0 1px rgba(138,42,34,.4)}
 .chip.p{color:#20402a;background:rgba(60,120,70,.12);box-shadow:inset 0 0 0 1px rgba(60,120,70,.4)}
 .chip.star{color:#6b4a00}
@@ -189,6 +190,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <aside class="side">
 <div class="box" id="six"></div>
 <div class="box"><h4>命路<small>沾上的那几条一点点亮</small></h4><div class="ring" id="ring"></div></div>
+<div class="box"><h4>照过面的旅伴<small>只是旧识，至多两位</small></h4><ul class="lst" id="bond"></ul></div>
 <div class="box"><h4>认得的人</h4><ul class="lst" id="who"></ul></div>
 <div class="box"><h4>背着的事</h4><ul class="lst" id="hook"></ul></div>
 </aside></div>
@@ -227,7 +229,7 @@ function dyn(n, c) {
 }
 
 /* ---------- 走过的那一条攒出来的东西 ---------- */
-function blank() { return { fl: new Set(), mk: {}, st: {}, skn: {}, who: [], hook: [], mem: [], used: new Set(), src: {}, xp: 0, ox: { L: 0, C: 0, G: 0 }, arts: [] }; }
+function blank() { return { fl: new Set(), mk: {}, st: {}, skn: {}, who: [], hook: [], mem: [], used: new Set(), src: {}, xp: 0, ox: { L: 0, C: 0, G: 0 }, arts: [], bonds: {} }; }
 function add(c, n, face, L) {
   const o = face === 'b' && n.b ? Object.assign({}, n, n.b, { mk: n.b.mk || n.mk }) : n;
   for (const k in o.st || {}) c.st[k] = (c.st[k] || 0) + o.st[k];
@@ -236,6 +238,12 @@ function add(c, n, face, L) {
   for (const f of o.fl || []) c.fl.add(f);
   if (o.who) { const nm = o.who.split('（')[0], j = c.who.findIndex((x) => x.split('（')[0] === nm); if (j >= 0) c.who[j] = o.who.length > c.who[j].length ? o.who : c.who[j]; else c.who.push(o.who); }
   if (o.hook) c.hook.push(o.hook);
+  if (o.bond) {          // 照过面的旅伴：只给旧识，不给好感，一辈子至多两位
+    const k = o.bond.k, B = c.bonds[k] || (c.bonds[k] = { k, n: o.bond.n, ta: o.bond.ta || '她', how: [], gift: '', me: '', her: '' });
+    if (o.bond.how) B.how.push(o.bond.how);
+    for (const x of ['gift', 'me', 'her']) if (o.bond[x]) B[x] = o.bond[x];
+    c.fl.add('bd_' + k);
+  }
   if (o.mem) c.mem.push(o.mem);
   if (o.ox) c.ox[o.ox] = (c.ox[o.ox] || 0) + 1;
   if (L && L.slot != null) c.xp += o.xp || 1;
@@ -290,6 +298,7 @@ function grows(n, c, L) {
   }
   if (c.race === 'truedragon' && (L.k === 'org' || L.slot != null) && !(has(nd.race, 'truedragon') || has(nd.anyplace, 'lake'))) return false;
   if (nd.race && !has(nd.race, c.race)) return false;
+  if (n.bond) { const k = n.bond.k, met = c.fl.has('bd_' + k); if (n.bond.again ? !met : met) return false; if (!met && Object.keys(c.bonds).length >= 2) return false; }
   if (nd.notrace && has(nd.notrace, c.race)) return false;
   if (nd.notplace && has(nd.notplace, c.place)) return false;
   if (nd.fl && !nd.fl.every((f) => c.fl.has(f))) return false;
@@ -332,7 +341,7 @@ function slotParts(i) {
   const r = rnd(seedOf(i) + '#' + (rr[L.k] || 0));
   const miaoOn = (n) => n.miao && c.fl.has('m_' + n.miao);
   const lead = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]).filter((x) => x[1] > 0).slice(0, 2).map((x) => x[0]);
-  const w = (n) => r() + (n.orgc ? 0.8 : 0) + (n.loc ? 0.6 : 0) + (n.rc ? 0.6 : 0) + (n.src ? 0.8 : 0) + (miaoOn(n) ? 0.9 : 0) + (n.mk && lead.some((p) => n.mk[p]) ? 0.4 : 0) + (n.star ? 0.5 : 0) - (n.fr && n.fr.some((f) => f.startsWith('c_')) ? 0.7 : 0);
+  const w = (n) => r() + (n.orgc ? 0.8 : 0) + (n.loc ? 0.6 : 0) + (n.rc ? 0.6 : 0) + (n.src ? 0.8 : 0) + (n.bond ? 0.5 : 0) + (miaoOn(n) ? 0.9 : 0) + (n.mk && lead.some((p) => n.mk[p]) ? 0.4 : 0) + (n.star ? 0.5 : 0) - (n.fr && n.fr.some((f) => f.startsWith('c_')) ? 0.7 : 0);
   const others = list.filter((n) => !n.year && !isKid(n)).map((n) => [w(n), n]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
   return { c, head, kids, others, prev };
 }
@@ -410,6 +419,7 @@ const chips = (n) => {
   for (const p in n.mk || {}) o.push(`<span class="chip mk"><i>痕</i>${esc(p)}${n.mk[p] > 1 ? '×' + n.mk[p] : ''}</span>`);
   if (n.miao) o.push(`<span class="chip p">苗·${({ fire: '火', light: '光', wind: '风', dark: '暗', ear: '耳', nose: '鼻', hand: '手', earth: '地', beast: '兽', mind: '记', body: '身', heart: '人' })[n.miao]}</span>`);
   if (n.xp >= 2) o.push(`<span class="chip st">阅历+${n.xp}</span>`);
+  if (n.bond) o.push(`<span class="chip bd"><i>旧识</i>${esc(n.bond.n.split('·')[0])}</span>`);
   if (n.who) o.push(`<span class="chip p">认得一个人</span>`);
   if (n.hook) o.push(`<span class="chip x">背着一桩事</span>`);
   if (n.star && !n.tier) o.push(`<span class="chip star">${'★'.repeat(n.star)}</span>`);
@@ -494,6 +504,8 @@ function side() {
   $('#six').innerHTML = `<h4>六维<small>起步 LVL ${lvOf(c.xp)}（启源·初识）</small></h4>` + STAT.map(([k, n]) => { const v = Math.min(30, 9 + (c.st[k] || 0)); return `<div class="rw"><i>${n}</i><span class="bar"><s style="width:${(100 * v) / 30}%"></s></span><b>${v}</b></div>`; }).join('') +
     `<p class="note">本事：${sk.length ? sk.map(([s, v]) => esc(s) + '·' + grade(v)).join('、') : '还没有'}</p><p class="note">阅历 ${c.xp}　誓心偏 ${oathOf(c)}</p>`;
   $('#ring').innerHTML = PATHS.map((p) => { const m = c.mk[p.n] || 0; return `<span data-m="${Math.min(3, m)}" title="${p.n} ${m} 道痕" style="background-image:url('img/path_${p.k}.webp')"><b>${p.n}</b></span>`; }).join('');
+  const bd = Object.values(c.bonds);
+  $('#bond').innerHTML = bd.length ? bd.map((B) => `<li><b>${esc(B.n)}</b>　${esc(B.how.join('，'))}${B.gift ? '<br>' + B.ta + '那里有：' + esc(B.gift) : ''}</li>`).join('') : '<li class="e">还没有</li>';
   $('#who').innerHTML = c.who.length ? c.who.map((x) => `<li>${esc(x)}</li>`).join('') : '<li class="e">还没有</li>';
   $('#hook').innerHTML = c.hook.length ? c.hook.map((x) => `<li>${esc(x)}</li>`).join('') : '<li class="e">还没有</li>';
 }
@@ -584,6 +596,7 @@ function endPage() {
     c.org === 'legend' ? `血亲：我的${c.legendParent === 'mo' ? '母亲' : '父亲'}是一位不上名录的传奇 ★。那一位是谁、什么名号、哪一路、为什么不上名录（多半是踏进传奇以后再没去公会照过）、此刻在哪、待我怎样，开局照这一族这一处由 AI 一并定下，往后不改。那一位不替我出头，不随叫随到。` : '',
     c.adopter ? `养${/^(希尔妲|珀拉|卡兰缇娅|坎黛丝|托芙|朵薇|蕾娃|苏海拉|阿卡夏|米蕾卡)/.test(c.adopter.n) ? '母' : '父'}：${c.adopter.n}（${c.adopter.title}）★ 卡里没写过这一位收养孩子，这一局照这一句：${c.adopter.d}` : '',
     '十二年：' + LAYERS.filter((L) => L.slot != null).map((L) => L.h + ' ' + line(L.k)).join('｜'),
+    ...Object.values(c.bonds).map((B) => `旧识：${B.n}｜${B.how.join('，')}${B.gift ? '｜' + B.ta + '那里有我给的：' + B.gift : ''}${B.me ? '｜我对' + B.ta + '：' + B.me : ''}${B.her ? '｜' + B.ta + '对我（开局以后慢慢露出来，头一轮不说破）：' + B.her : ''}｜只是旧识，好感照旧从头走 ★`),
     c.who.length ? '认得的人：' + c.who.join('｜') : '', c.hook.length ? '前半生留下的事：' + c.hook.join('｜') : '', '记忆：' + c.mem.slice(-3).map((m) => '【' + m + '】').join(''),
     '', `起步：LVL ${F.lv}（启源·初识，前半生阅历 ${c.xp}）｜六维：` + STAT.map(([k, n]) => n + F.st[k]).join(' '),
     '本事：' + (Object.entries(c.skn).map(([s, v]) => s + '（' + grade(v) + '）').join('、') || '未选择'),

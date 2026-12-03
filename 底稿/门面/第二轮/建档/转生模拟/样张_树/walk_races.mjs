@@ -18,7 +18,7 @@ for (const R of races) {
   reset(); T.choose(0, R.id, 'a');
   const subs = T.LAYERS[T.cur] && T.LAYERS[T.cur].k === 'sub' ? T.options(T.cur).list.map((n) => ({ id: n.id, t: n.t })) : [null];
   for (const S of subs) {
-    const o = { race: R.t, sub: S ? S.t : '', n: 0, miss: 0, blank: 0, noend: 0, dao: 0, leaf: 0, own: 0, kid: 0, place: 0, org: 0, omen: 0, seen: new Set(), places: new Set() };
+    const o = { race: R.t, sub: S ? S.t : '', n: 0, miss: 0, blank: 0, noend: 0, dao: 0, leaf: 0, own: 0, kid: 0, place: 0, org: 0, omen: 0, seen: new Set(), places: new Set(), bd: 0, bds: new Set() };
     for (let k = 0; k < N; k++) {
       reset(); T.choose(0, R.id, 'a'); if (S) T.choose(T.cur, S.id, 'a'); grow();
       const p = T.picks(); o.n++;
@@ -33,15 +33,15 @@ for (const R of races) {
         if (L.slot > 0) { const prev = p[T.LAYERS[i - 1].k].id; if (n.fr && n.fr.includes(prev)) o.kid++; }
       });
       if (!document.querySelector('#end.on')) o.noend++;
-      const F = T.fruit(T.ctx(T.LAYERS.length)); if (F.path) o.dao++;
+      const CC = T.ctx(T.LAYERS.length), F = T.fruit(CC); if (F.path) o.dao++; const bk = Object.keys(CC.bonds || {}); if (bk.length) o.bd++; bk.forEach((k) => o.bds.add(k));
     }
-    out.push({ race: o.race, sub: o.sub, n: o.n, miss: o.miss, blank: o.blank, noend: o.noend, dao: o.dao, place: o.place, org: o.org, omen: o.omen, own: Math.round(100 * o.own / Math.max(1, o.leaf)) + '%', chain: Math.round(100 * o.kid / Math.max(1, o.leaf - o.n)) + '%', seen: o.seen.size, places: o.places.size });
+    out.push({ race: o.race, sub: o.sub, n: o.n, miss: o.miss, blank: o.blank, noend: o.noend, dao: o.dao, place: o.place, org: o.org, omen: o.omen, own: Math.round(100 * o.own / Math.max(1, o.leaf)) + '%', chain: Math.round(100 * o.kid / Math.max(1, o.leaf - o.n)) + '%', seen: o.seen.size, places: o.places.size, bd: o.bd, bds: [...o.bds].join(',') });
   }
 }
 return out`);
-console.log('族｜支｜棵｜漏层｜留白｜没到十八岁｜立住命路｜出生地是这一族写的｜养大的人家是这一族写的｜小毛病是这一族写的｜叶子里这一族写的｜接着上一片长的｜见过几片叶子｜见过几处出生地');
+console.log('族｜支｜棵｜漏层｜留白｜没到十八岁｜立住命路｜出生地是这一族写的｜养大的人家是这一族写的｜小毛病是这一族写的｜叶子里这一族写的｜接着上一片长的｜见过几片叶子｜见过几处出生地｜照过面旅伴的棵数｜碰上过哪几位');
 let bad = 0;
-for (const r of res) { console.log([r.race, r.sub || '-', r.n, r.miss, r.blank, r.noend, r.dao, r.place, r.org, r.omen, r.own, r.chain, r.seen, r.places].join('｜')); bad += r.miss + r.blank + r.noend; }
+for (const r of res) { console.log([r.race, r.sub || '-', r.n, r.miss, r.blank, r.noend, r.dao, r.place, r.org, r.omen, r.own, r.chain, r.seen, r.places, r.bd, r.bds].join('｜')); bad += r.miss + r.blank + r.noend; }
 console.log('漏层、留白、没走完合计', bad);
 console.log('报错', P.errs.length ? P.errs.join('\n') : 0);
 await P.close();
