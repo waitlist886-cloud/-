@@ -378,5 +378,15 @@
   "commit": "2991b3332b1379ed5dbd02878f341eebb77d99e6",
   "bytes": 55445,
   "from": "era_por"
+ },
+ "aldran_1f19ee165a11.css": {
+  "commit": "c78c57cee6402492d54f22aad23dce8ec301cbe7",
+  "bytes": 1615372,
+  "src_chars": 1349273
+ },
+ "aldran_m_7e0fd3d9b314.css": {
+  "commit": "c78c57cee6402492d54f22aad23dce8ec301cbe7",
+  "bytes": 1640119,
+  "from": "aldran_1f19ee165a11.css"
  }
 }

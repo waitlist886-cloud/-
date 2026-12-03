@@ -74,7 +74,7 @@ GEAR = [   # 器物的特性，一到五段
     ('轻', '不压手｜轻巧｜像拿着一根羽毛｜风托得住｜没有分量'), ('导魔', '通｜顺｜魔力自己流过去｜跟手指一样听话｜念头一动就到'),
     ('蓄魔', '留得住｜满溢｜一夜不散｜一季不散｜像一口井'), ('绝渊', '隔得开｜驱得走｜不沾｜净｜圣洁'), ('共鸣', '顺手｜默契｜认主｜人器合一｜器里有魂'),
     ('记忆', '留痕｜记事｜会讲故事｜会认仇｜会梦见'), ('生长', '不朽｜会自愈｜会长｜会开花｜会结果'), ('静', '闷｜轻声｜无声｜连心跳都盖住｜让周围也静下来'),
-    ('香', '淡香｜木香｜满屋生香｜安神的香｜让人梦见故乡'), ('安眠', '好睡｜睡得沉｜一觉解乏｜梦里也在恢复｜睡一夜长一岁的功力'),
+    ('香', '淡香｜木香｜满屋生香｜安神的香｜让人梦见故乡'), ('安眠', '好睡｜睡得沉｜一觉解乏｜梦里也在恢复｜睡一夜长一截功力'),
 ]
 # 右边写这几维的是器物，方块五格（耐火这几样方向稿只写了“各五段”，没给词）
 GEAR_DIMS = [d for d, _ in GEAR] + ['耐火', '耐寒', '耐雷', '耐蚀', '温', '凉']
@@ -98,9 +98,38 @@ ICON_NAME = [
 ICON_RAW = [((11, 2), ['果', '瓜']), ((6, 2), ['菜', '薯', '椒', '草', '叶', '花']), ((0, 2), ['米', '麦', '谷', '穗', '豆']), ((1, 2), ['肉', '心', '肝', '髓'])]   # 肉排在最后（雪花肉带个花字）
 
 
+# 12-04 特性照 Elin 的写法（用户：“表上对应的属性或者效果那些，比如str什么的，表现出来就是str++++……它无坚不摧，它十分锋锐，它无法被摧毁，这种感觉的描述”）。
+# 一条特性：左边一句“它……”，右边是它管的属性或者效果的代号，再跟几个加号（几段几个，负特性是减号）。
+# 句子是 Gemini 写的（底稿/生活技能/特性句_1204/，收稿核过存成本目录 trait_lines.json）：food、gear 照味道词一段一句，gear_plain、func、neg 一样一句。
+# 认不出的词照旧写出来，前头添“它带有”。模型的写法不用变（｜特性 【爆汁】力量、【吹毛断发】锐、【抗寒】三段、【腥】负）。
+CODE = {'力量': 'STR', '敏捷': 'DEX', '魔力': 'MANA', '精神': 'MIND', '体魄': 'VGR', '感应': 'FTH'}
+GEAR_CODE = {'坚': 'PV', '锐': 'ATK', '韧': '耐久', '轻': 'DV', '导魔': 'MAG', '蓄魔': 'MP', '绝渊': '抗渊', '共鸣': '共鸣', '记忆': '记忆', '生长': '生长', '静': '隐匿', '香': '安神', '安眠': '安眠',
+             '耐火': '抗火', '耐寒': '抗寒', '耐雷': '抗雷', '耐蚀': '抗蚀', '温': '保暖', '凉': '消暑'}
+FUNC = ('回血 回魔 回架势 止血 接骨 退烧 安眠 醒神 解乏 回潜力 抗寒 抗热 抗毒 抗雷 抗潮 抗渊 抗魅 抗恐 耐渴 耐饿 夜视 远视 灵鼻 听风 辨毒 识宝 '
+        '轻身 稳脚 闭气 耐久行军 快手 好口才 好人缘 壮胆 敛气 香气 净 虔 供 养颜 长个子 催熟 延寿').split()
+FUNC_CODE = {'回血': 'HP', '回魔': 'MP', '回架势': '架势'}     # 别的照名字写
+CN_N = '一二三四五六七'
+KEY_ALIAS = {'睡一夜长一截功力': '睡一夜长一岁的功力'}     # 规则层里是“一截”，方向稿和派给 Gemini 的键是“一岁的”，显示照规则层认
+TRAIT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trait_lines.json')
+
+
+def _q(t):
+    return '"%s"' % t.replace('\\', '').replace('"', '')
+
+
+def trait_lines():
+    import json
+    if os.path.exists(TRAIT_JSON):
+        return json.load(open(TRAIT_JSON, encoding='utf-8'))
+    return {}
+
+
 def _tables():
     o = []
     w = o.append
+    T = trait_lines()
+    said = lambda grp, key, word: (T.get(grp) or {}).get(key) or '它' + word
+    known = lambda sent, code: '--es:%s;--ea:"";--ek:0;--ec:%s' % (_q(sent), _q(code))
     food = {}
     for dim, f1, w1, f2, w2 in FOOD:
         for words in (w1, w2):
@@ -109,21 +138,60 @@ def _tables():
     lv = {}
     for x, n in food.items():
         lv.setdefault(n, []).append('[data-w="%s"]' % x)
+    pm = lambda n: '--ep:"%s";--em:"%s"' % ('+' * n, '−' * n)
     for n in sorted(lv):
-        w('@R@ .sz-tr:is(%s){--tl:%d;--tb:block}' % (','.join(lv[n]), n))
-    # 器物的词：五格。跟食材的词撞了的（淡香），只在右边写了那一维时算器物
+        w('@R@ .sz-tr:is(%s){--tl:%d;--tb:block;%s}' % (','.join(lv[n]), n, pm(n)))
+    # 器物的词：五段。跟食材的词、功能特性撞了的（淡香、净），只在右边写了那一维时算器物
+    clash = set(food) | set(FUNC) | set(NEG)
     glv = {}
     for dim, words in GEAR:
         for i, x in enumerate(words.split('｜')):
-            sel = '[data-w="%s"]' % x if x not in food else '[data-w="%s"][data-k^="%s"]' % (x, dim)
+            sel = '[data-w="%s"]' % x if x not in clash else '[data-w="%s"][data-k^="%s"]' % (x, dim)
             glv.setdefault(i + 1, []).append(sel)
     for n in sorted(glv):
-        w('@R@ .sz-tr:is(%s){--tl:%d;--tn:5;--tb:block}' % (','.join(glv[n]), n))
+        w('@R@ .sz-tr:is(%s){--tl:%d;--tn:5;--tb:block;%s}' % (','.join(glv[n]), n, pm(n)))
     w('@R@ .sz-sl .sz-tr,@R@ .sz-tr:is(%s){--tn:5}' % ','.join('[data-k^="%s"]' % d for d in GEAR_DIMS))
     # 右边写了几段的照段数（排在词表后头，写明了的算数）
     for t, n in DUAN:
-        w('@R@ .sz-tr:is([data-k*="%s"],[data-w$="%s"]){--tl:%d;--tb:block}' % (t, t, n))
+        w('@R@ .sz-tr:is([data-k*="%s"],[data-w$="%s"]){--tl:%d;--tb:block;%s}' % (t, t, n, pm(n)))
+        w('@R@ .sz-tr[data-k*="%s"]{--kk:0}' % t)
+    # ---- 右边那一栏：写了哪一维的换成代号（原来的字收掉）
+    for dim, code in CODE.items():
+        w('@R@ .sz-tr[data-k^="%s"]{--ec:%s;--kk:0;--es:"它";--ea:""}' % (dim, _q(code)))      # 表上没有的词写了哪一维的（【外酥里嫩】力量），也接成“它……”
+        w('@R@ .sz-tr[data-k^="%s潜力"]{--ec:%s;--kk:0}' % (dim, _q(code + '潜')))
+    for d, code in GEAR_CODE.items():
+        w('@R@ .sz-tr[data-k^="%s"]{--ec:%s;--kk:0}' % (d, _q(code)))
+        w('@R@ .sz-tr[data-k^="%s"]{--es:"它";--ea:""}' % d)      # 右边写了器物那一维、词又不在表里的（【烧不穿】耐火），多半是一句形容，前头接“它”就成句
+    w('@R@ .sz-tr[data-k^="负"]{--kk:0}')
+    # ---- 左边那一句：先照味道词（一段一句），再照“特性名加几段”的写法（【醇厚】七段、【锐】三段，两样撞了名字的照后头这一种）
+    late = []
+    for dim, f1, w1, f2, w2 in FOOD:
+        for f, words, code in ((f1, w1, CODE[dim]), (f2, w2, CODE[dim] + '潜')):
+            w('@R@ .sz-tr[data-w="%s"]{--ec:%s;--es:"它带有【";--ea:"】"}' % (f, _q(code)))     # 只写了特性名、没写几段的（【清冽】精神潜力）：名字是个名词，接不成句，照旧写 它带有【清冽】
+            for i, x in enumerate(words.split('｜')):
+                sent = said('food', x, x)
+                w('@R@ .sz-tr[data-w="%s"]{%s}' % (x, known(sent, code)))
+                late.append('@R@ .sz-tr:is([data-w="%s"][data-k*="%s段"],[data-w="%s%s段"]){%s}' % (f, CN_N[i], f, CN_N[i], known(sent, code)))
+    for d, words in GEAR:
+        code = GEAR_CODE[d]
+        w('@R@ .sz-tr[data-w="%s"]{--ec:%s}' % (d, _q(code)))
+        for i, x in enumerate(words.split('｜')):
+            key = x if x not in food else d + '·' + x
+            sent = said('gear', KEY_ALIAS.get(key, key), x)
+            sel = '[data-w="%s"]' % x if x not in clash else '[data-w="%s"][data-k^="%s"]' % (x, d)
+            w('@R@ .sz-tr%s{%s}' % (sel, known(sent, code)))
+            if d not in FUNC:       # 【安眠】三段 这种写法床和饭都会用，分不出是哪一样，照功能特性那一句（它带来安眠）；床的五句只认味道词
+                late.append('@R@ .sz-tr:is([data-w="%s"][data-k*="%s段"],[data-w="%s%s段"]){%s}' % (d, CN_N[i], d, CN_N[i], known(sent, code)))
+    for d in ('耐火', '耐寒', '耐雷', '耐蚀', '温', '凉'):
+        w('@R@ .sz-tr:is([data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (d, d, known(said('gear_plain', d, d), GEAR_CODE[d])))
+    for x in FUNC:
+        w('@R@ .sz-tr:is([data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (x, x, known(said('func', x, x), FUNC_CODE.get(x, x))))
+    for x in NEG:
+        w('@R@ .sz-tr:is([data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (x, x, known(said('neg', x, x), x)))
+    o += late
     w('@R@ .sz-tr:is(%s,[data-k*="负"]){--tc:#c8544a;--tw:#ee8a7c}' % ','.join('[data-w="%s"]' % x for x in NEG))
+    w('@R@ .sz-tr:is(%s,[data-k*="负"])>i::after{content:var(--em, "−")}' % ','.join('[data-w="%s"]' % x for x in NEG))
+    w('@R@ .sz-tr[data-k*="稀有"]{--kk:1;--ec:""}')     # 稀有的那一栏照原样写出来（带一颗星）
     return '\n'.join(o)
 
 
@@ -168,8 +236,8 @@ CSS = r'''
 @R@ .sz-tip-in:has(>.sz-tp)>*{flex-shrink:0}
 @R@ .sz-tip-in:has(>.sz-tp)>.sz-tip-b{order:1;padding-bottom:9px}
 @R@ .sz-tip-in:has(>.sz-tp)>.sz-tip-b:empty{display:none}
-@R@ .sz-tp{order:3;display:block;margin:0 15px;padding:9px 0 13px;border-top:1px solid rgb(255 255 255 / .09)}
-@R@ .sz-tp[data-p="来历"]{order:2}
+@R@ .sz-tp{order:2;display:block;margin:0 15px;padding:9px 0 13px;border-top:1px solid rgb(255 255 255 / .09)}
+@R@ .sz-tp[data-p="来历"]{order:3}     /* 12-04 特性挪到来历前头：特性是这样东西管什么用，来历长了会把它挤到要往下滚才看得见 */
 @R@ .sz-tp[data-p="饭技能"]{order:4}
 @R@ .sz-tip-in:has(>.sz-tp)>.sz-tip-x{order:9}
 @R@ .sz-tp[data-p="来历"] .sz-or{position:relative;display:block;padding-left:13px;font-size:12.5px;line-height:1.75;color:#d8cdb2}
@@ -178,16 +246,16 @@ CSS = r'''
 @R@ .sz-tp[data-p="饭技能"] .sz-or{display:inline-flex;align-items:center;gap:5px;margin:3px 6px 0 0;padding:2px 10px 2px 8px;border-radius:999px;font-size:12px;line-height:1.6;color:#fff1cf;background:rgb(240 182 78 / .14);box-shadow:inset 0 0 0 1px rgb(240 182 78 / .42)}
 @R@ .sz-tp[data-p="饭技能"] .sz-or::before{content:"";width:10px;height:10px;background:#f0c76a;-webkit-mask:@SPARK@ center/contain no-repeat;mask:@SPARK@ center/contain no-repeat}
 @R@ .sz-or:empty{display:none!important}
-/* 一条特性：【词】、管哪一维、一排小方块（食材七格、器物五格），正的金、负的暗红、稀有的带光 */
-@R@ .sz-tr{--tc:#e9bd5c;--tw:#f6d68a;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:9px;padding:2px 0;font-size:13px;line-height:1.55}
+/* 一条特性（12-04 照 Elin 的写法）：一句“它……”，右边是它管的属性或者效果，再跟几个加号（负的是减号）。认不出的词写成 它带有【词】 */
+@R@ .sz-tr{--tc:#e9bd5c;--tw:#f6d68a;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;column-gap:6px;padding:2px 0;font-size:13px;line-height:1.55}
 @R@ .sz-tr[data-w=""][data-k=""]{display:none}
-@R@ .sz-tr>b{font-weight:700!important;color:var(--tw)!important}   /* 12-01 词长的（大地本身的味道）自己折行，管哪一维那一栏不压窄 */
-@R@ .sz-tr>b:not(:empty)::before{content:"【";opacity:.6}
-@R@ .sz-tr>b:not(:empty)::after{content:"】";opacity:.6}
-@R@ .sz-tr>small{font-size:12px;color:#c4baa3;white-space:nowrap;text-align:right}
-@R@ .sz-tr>i{display:var(--tb, none);width:calc(var(--tn, 7) * 8px - 2px);height:8px;border-radius:1px;
-  background:linear-gradient(90deg, var(--tc) 0 calc(var(--tl, 0) * 8px), rgb(255 255 255 / .14) 0);
-  -webkit-mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px)}
+@R@ .sz-tr>b{font-weight:700!important;color:var(--tw)!important;font-size:calc(13px * var(--ek, 1))}
+@R@ .sz-tr>b:not(:empty)::before{content:var(--es, "它带有【");font-size:13px}
+@R@ .sz-tr>b:not(:empty)::after{content:var(--ea, "】");font-size:13px}
+@R@ .sz-tr>small{font-size:calc(12px * var(--kk, 1));color:#c4baa3;white-space:nowrap;text-align:right}
+@R@ .sz-tr>small::before{content:var(--ec, "");font-size:11.5px;letter-spacing:.05em;color:#d9cfb6}
+@R@ .sz-tr>i{font-style:normal;font-size:13px;font-weight:700;line-height:1;letter-spacing:.03em;color:var(--tc);white-space:nowrap}
+@R@ .sz-tr>i::after{content:var(--ep, "")}
 @R@ .sz-tr[data-k*="稀有"]>b{color:#fff3cf!important;text-shadow:0 0 6px rgb(255 214 120 / .9), 0 0 14px rgb(240 170 60 / .55)}
 @R@ .sz-tr[data-k*="稀有"]>small{color:#f6d68a}
 @R@ .sz-tr[data-k*="稀有"]>small::before{content:"";display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:#f6d68a;-webkit-mask:@SPARK@ center/contain no-repeat;mask:@SPARK@ center/contain no-repeat;animation:ml-tw 2.4s ease-in-out infinite}
