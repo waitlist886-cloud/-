@@ -196,7 +196,8 @@ def switch_entries():
             txt = '# 调子·%s\n这一轮的调子里有 %s 就照这一条（玩家锁定了，或者随场挑到了）。%s%s%s%s' % (name, name, TONES[name][0], TONE_TAIL, TONE_DEMO_HEAD, demos[name])
         else:
             txt = '# 调子·%s\n这一轮的调子里有 %s 就带这一段，口气照主提示词「各种调子的写法」里 %s 那一条。\n%s%s' % (name, name, name, TONE_DEMO_HEAD, demos[name])
-        out.append(_entry('调子·' + name, _tone(name), txt, rng=('user', 'assistant'), depth=2, prio=30 + k))
+        assert PRIO0 + 24 + k <= 8192, name      # 12-03：十一条从 30 起排会排到 8198，过了平台的上限 8192，卡导不进去（12-03e、12-03f 两版就是这样）
+        out.append(_entry('调子·' + name, _tone(name), txt, rng=('user', 'assistant'), depth=2, prio=24 + k))
     return out
 
 

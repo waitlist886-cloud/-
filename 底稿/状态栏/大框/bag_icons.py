@@ -279,6 +279,29 @@ def _weapon(a, col, words, el, pre='.sz-it'):
     return '%s:where(:not([data-c="材料"])){--ix:%d;--iy:calc(%d + %s);--isp:initial;--iny:initial}' % (_sel(a, words, pre=pre), col, G0, row)
 
 
+# ---------------- 装备图标（12-03，装备三层补的四张）：gear.webp，12 列 4 行，一行是 底稿/图标/generic/sheets.json 的 q1 到 q4 ----------------
+# 头与披挂、身与手足、饰品、内层与超凡款。认的字照 sheets.json 的 words。排在 LATE 后头、生活图标和专属器物之前：
+# 盖得住通用那几条宽字（衣、裤、帽、戒、链、绳），盖不住料理和有名字的器物。一张里靠后的格子盖靠前的（魔纹内衫盖内衫）。
+GEAR_KEYS = ['q1', 'q2', 'q3', 'q4']
+GEAR_DROP = {'表', '徽章'}     # 太宽的字不认；徽章让给通用那一批里的公会徽章、冒险者徽章
+
+
+def gear_cells():
+    import json as _j
+    d = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '图标', 'generic', 'sheets.json'), encoding='utf-8'))
+    out = []
+    for y, k in enumerate(GEAR_KEYS):
+        if k not in d:
+            return []
+        for x, it in enumerate(d[k]['items']):
+            out.append((x, y, [w for w in it['words'].split('、') if w and w not in GEAR_DROP]))
+    return out
+
+
+def gear_decls():
+    return ['%s{--isp:var(--bag-gear);--iny:%d;--ix:%d;--iy:%d}' % (_sel('n', ws), len(GEAR_KEYS) - 1, x, y) for x, y, ws in gear_cells()]
+
+
 def tables():
     o = []
     w = o.append
@@ -300,6 +323,8 @@ def tables():
         w(_weapon('n', col, words, el))
     for e in LATE:
         w('%s{%s}' % (_sel('n', e[1]), _pos(e[0])))
+    for d in gear_decls():
+        w(d)
     for cat in LIFE_LATE:
         for d in life_decls([cat]):
             w(d)
@@ -399,7 +424,7 @@ CSS = r'''
 
 
 def css():
-    rep = [('@TABLES@', tables()), ('@SHEETVARS@', ';'.join(['--bagr-%s:url("__ART__/%s")' % (s, f) for s, (f, _) in SHEETS.items()] + ['--bag-life:url("__ART__/life.webp")'])),
+    rep = [('@TABLES@', tables()), ('@SHEETVARS@', ';'.join(['--bagr-%s:url("__ART__/%s")' % (s, f) for s, (f, _) in SHEETS.items()] + ['--bag-life:url("__ART__/life.webp")', '--bag-gear:url("__ART__/gear.webp")'])),
            ('@MARK_R@', MARK_R), ('@MARK_L@', MARK_L), ('@STAR@', STAR), ('@STAR_U@', STAR_U), ('@BGQ@', BGQ), ('@UBG@', UBG), ('@UTB@', UTB), ('@RINGS@', RINGS),
            ('@SHOWN@', ','.join(R + ' ' + s for s in SHOWN))]
     out = CSS

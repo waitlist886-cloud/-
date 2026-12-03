@@ -35,7 +35,10 @@ rc=$?
 tail -50 "$F/dlc.log" | cut -c1-260
 [ $rc -eq 0 ] || { echo "切 DLC 退出码 $rc"; exit 1; }
 step 分批
-$PY 底稿/门面/共用/split_card.py "$O/奥尔德兰_四纪大框.json" "$O/分批导入" 2>&1 | tail -14 | cut -c1-240 || exit 1
+$PY 底稿/门面/共用/split_card.py "$O/奥尔德兰_四纪大框.json" "$O/分批导入" > "$F/split.log" 2>&1; rc=$?
+tail -14 "$F/split.log" | cut -c1-240
+# 12-03：平台校验不过的时候 split_card 只印一段话，原来接着往下打包，12-03e、12-03f 两版就这样带着超上限的优先级发出去了。这里拦住
+if [ $rc -ne 0 ] || grep -q '过不了平台的校验' "$F/split.log"; then echo "分批那一步没过（平台校验不过的卡导不进去），停"; exit 1; fi
 step 打包
 $PY 底稿/门面/共用/zip_cards.py "${VER:-11-25b}" --old --dlc 2>&1 | tail -12 | cut -c1-240
 echo "=== 完"
