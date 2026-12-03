@@ -6,6 +6,7 @@
 //   ald_log  最近三百条的记录 [下标, 编号或 rejected/busy/err, 时刻]
 // 队列在图床 aldran-img 的 mj_queue 分支（提交 ca8718ab2c），本地同一份是 地图原画补档/_队列.json。
 // 一拍 55 到 85 秒（后台标签页的定时器一分钟才醒一回，实际一分多钟到两分钟一条）。MJ 同时至多跑 30 张，别调快。
+// 暂停：clearTimeout(window.__to)；接着跑：window.__to = setTimeout(window.__loop, 3000)。
 // 看进度：JSON.stringify({i: localStorage.ald_i, pend: localStorage.ald_pend, n: (window.__Q||[]).length, loop: typeof window.__loop})
 window.__mj = (t) => { const ta = document.querySelector('#desktop_input_bar'); ta.focus(); const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; set.call(ta, t); ta.dispatchEvent(new Event('input', { bubbles: true })); ta.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); return ta.value.length; };
 window.__Q = await fetch('https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@ca8718ab2ce6103fc120df2bceffaeebc0d10054/q.json').then((r) => r.json());
@@ -21,7 +22,8 @@ window.__tick = () => {
   }
   if (i >= Q.length) return;
   if (ta.value.trim()) { window.__lg(i, 'busy'); return; }
-  window.__mj(Q[i][3]); localStorage.setItem('ald_pend', '1');
+  const t = Q[i][3]; window.__mj(/--(relax|fast|turbo)/.test(t) ? t : t + (window.__sfx || '')); localStorage.setItem('ald_pend', '1');
 };
-window.__loop = () => { try { window.__tick(); } catch (e) { window.__lg(-1, 'err ' + e.message); } window.__to = setTimeout(window.__loop, 55000 + Math.random() * 30000); };
+window.__sfx = ' --relax';   // 12-03 fast 时长用完，用户说改 relax 接着跑：每条提示词末尾添 --relax；要回 fast 把它设成空串
+window.__loop = () => { try { window.__tick(); } catch (e) { window.__lg(-1, 'err ' + e.message); } window.__to = setTimeout(window.__loop, 100000 + Math.random() * 50000); };   // relax 出得慢，一拍 100 到 150 秒（fast 时是 55 到 85 秒）
 window.__to = setTimeout(window.__loop, 20000);
