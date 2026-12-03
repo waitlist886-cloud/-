@@ -1,0 +1,469 @@
+<title>前半生·一棵树（样张）</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;color:#ece5d6;background:#0b0d16;-webkit-text-size-adjust:100%}
+:root{color-scheme:dark;--gold:#d9c08c;--amber:232,168,72;--leaf:150,200,140;--dim:rgba(236,229,214,.6);--pale:#ece5d6;--line:rgba(217,192,140,.28)}
+button,input,select,textarea{font:inherit;color:inherit}
+.pg{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:20px max(24px,env(safe-area-inset-right,0px)) 30px max(24px,env(safe-area-inset-left,0px));background:radial-gradient(1200px 700px at 30% -10%,#23294a 0,#10142a 45%,#0b0d16 100%)}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px}
+.hd h1{margin:0;font-size:23px;letter-spacing:.3em;font-weight:600}
+.hd small{display:block;font-size:11px;letter-spacing:.5em;color:var(--gold);opacity:.85}
+.hd .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.14em;box-shadow:inset 0 0 0 1px var(--line);background:rgba(9,10,15,.5)}
+.btn:hover,.btn:focus-visible{box-shadow:inset 0 0 0 1px rgba(var(--amber),.9)}
+.btn.hot{background:rgba(var(--amber),.92);color:#14110a;font-weight:600;box-shadow:none}
+.note{font-size:12px;color:var(--dim);line-height:1.7;margin:6px 0 0}
+
+/* 走过的那一条 */
+.trail{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 10px;margin-top:8px;scrollbar-width:thin}
+.knot{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;gap:1px;max-width:150px;padding:5px 10px 6px;border-radius:10px;background:rgba(var(--leaf),.1);box-shadow:inset 0 0 0 1px rgba(var(--leaf),.4)}
+.knot i{font-style:normal;font-size:10.5px;letter-spacing:.2em;color:rgba(var(--leaf),.95)}
+.knot b{font-size:13px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.knot.now{background:rgba(var(--amber),.2);box-shadow:inset 0 0 0 1px rgba(var(--amber),.95)}
+.knot.todo{background:none;box-shadow:inset 0 0 0 1px rgba(236,229,214,.15);cursor:default}
+.knot.todo b{color:rgba(236,229,214,.32)}
+.knot+.knot{position:relative}
+.knot+.knot::before{content:"";position:absolute;left:-7px;top:50%;width:7px;height:1.5px;background:rgba(var(--leaf),.5)}
+
+/* 这一层 */
+.lay{margin-top:6px;padding:16px 16px 14px;border-radius:16px;background:rgba(9,10,15,.55);box-shadow:inset 0 0 0 1px var(--line)}
+.lay h2{margin:0 0 2px;font-size:19px;letter-spacing:.2em;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lay h2 em{font-style:normal;font-size:12px;letter-spacing:.3em;color:rgba(var(--leaf),1);padding:1px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(var(--leaf),.6)}
+.lay .q{margin:0 0 12px;font-size:13px;color:var(--dim)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.op{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start;padding:11px 12px;border-radius:12px;background:#eef0f7;color:#24263a;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.op:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.45),0 0 0 2px rgba(var(--amber),.85)}
+.op .pic{grid-row:span 3;width:58px;height:58px;border-radius:9px;background:#2a3052 center/cover no-repeat}
+.op .pic.em{background-color:#1a1f38;background-size:84%}
+.op b{font-size:14.5px;font-weight:700;letter-spacing:.04em;line-height:1.4}
+.op .dd{font-size:12px;line-height:1.65;color:#4c4e60}
+.op .cs{display:flex;flex-wrap:wrap;gap:3px 4px;margin-top:5px}
+.op.noimg{grid-template-columns:minmax(0,1fr);border-left:4px solid rgba(var(--leaf),.55)}
+.op.on{box-shadow:0 0 0 3px rgba(var(--leaf),.9),0 8px 18px rgba(0,0,0,.4)}
+.op.path{background:linear-gradient(135deg,#fff5dc,#f2e1b8)}
+.op.path::after{content:attr(data-k);position:absolute;right:10px;top:-9px;padding:1px 9px;border-radius:999px;font-size:11px;letter-spacing:.2em;background:rgb(var(--amber));color:#1b1406;font-weight:700}
+.op.yr{background:#e9eef7}
+.op.yr::after{content:"那一年";position:absolute;right:10px;top:-9px;padding:1px 9px;border-radius:999px;font-size:11px;letter-spacing:.2em;background:#7d93c9;color:#fff;font-weight:700}
+.op .two{grid-column:1/-1;display:flex;gap:6px;margin-top:8px}
+.op .two button{all:unset;box-sizing:border-box;cursor:pointer;flex:1;text-align:center;padding:6px 8px;border-radius:9px;font-size:12.5px;line-height:1.4;background:rgba(40,44,80,.08);box-shadow:inset 0 0 0 1px rgba(40,44,80,.35)}
+.op .two button:hover{background:rgba(var(--amber),.25)}
+.op .two button small{display:block;font-size:11px;color:#5a5c6e}
+.chip{display:inline-flex;align-items:baseline;gap:3px;padding:0 6px;border-radius:8px;font-size:11.5px;line-height:18px;white-space:nowrap;color:#5a3c10;background:rgba(110,75,18,.1);box-shadow:inset 0 0 0 1px rgba(110,75,18,.3)}
+.chip i{font-style:normal;font-size:9.5px;opacity:.75}
+.chip.st{font-weight:700;color:#5a3209;background:rgba(214,150,40,.2)}
+.chip.sk{color:#24414f;background:rgba(61,88,102,.12);box-shadow:inset 0 0 0 1px rgba(61,88,102,.4)}
+.chip.mk{color:#4a2a66;background:rgba(120,80,170,.12);box-shadow:inset 0 0 0 1px rgba(120,80,170,.4)}
+.chip.x{color:#6b1f18;background:rgba(138,42,34,.1);box-shadow:inset 0 0 0 1px rgba(138,42,34,.4)}
+.chip.p{color:#20402a;background:rgba(60,120,70,.12);box-shadow:inset 0 0 0 1px rgba(60,120,70,.4)}
+.chip.star{color:#6b4a00}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.write{margin-top:12px;padding:12px;border-radius:12px;background:rgba(var(--leaf),.06);box-shadow:inset 0 0 0 1px rgba(var(--leaf),.35);display:none}
+.write.on{display:block}
+.write label{display:block;font-size:12px;letter-spacing:.14em;color:rgba(var(--leaf),1);margin:0 0 4px}
+.write input,.write select{width:100%;padding:7px 10px;border-radius:9px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:8px}
+.write .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px}
+.dao{display:grid;gap:12px}
+.dao .big{display:flex;gap:14px;align-items:center;padding:12px;border-radius:14px;background:rgba(var(--amber),.12);box-shadow:inset 0 0 0 1px rgba(var(--amber),.6)}
+.dao .big .em{width:76px;height:76px;flex:none;border-radius:50%;background:#1a1f38 center/80% no-repeat;box-shadow:0 0 18px rgba(var(--amber),.5)}
+.dao dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:5px 10px;font-size:13px;line-height:1.65}
+.dao dt{color:var(--gold);letter-spacing:.12em}
+.dao dd{margin:0}
+.dao input{width:100%;padding:8px 10px;border-radius:9px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line)}
+.ties{display:flex;gap:8px;flex-wrap:wrap}
+
+/* 右边 */
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:16px;align-self:start}
+.box{padding:11px 13px 10px;border-radius:12px;background:rgba(9,10,15,.66);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;line-height:1.55}
+.box h4{margin:0 0 6px;font-size:13px;letter-spacing:.3em;color:var(--gold);font-weight:600;display:flex;justify-content:space-between}
+.box h4 small{letter-spacing:.04em;color:var(--dim);font-weight:400}
+.rw{display:grid;grid-template-columns:38px 1fr 26px;align-items:center;gap:6px;height:19px}
+.rw i{font-style:normal;font-size:10.5px;color:var(--dim)}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar s{display:block;height:100%;background:rgb(var(--amber));box-shadow:0 0 8px rgba(var(--amber),.7)}
+.rw b{text-align:right;font-variant-numeric:tabular-nums}
+.ring{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.ring span{position:relative;aspect-ratio:1;border-radius:50%;background:#141932 center/86% no-repeat;opacity:.16;transition:opacity .4s,box-shadow .4s}
+.ring span[data-m="1"]{opacity:.42}.ring span[data-m="2"]{opacity:.68}.ring span[data-m="3"]{opacity:1;box-shadow:0 0 10px rgba(var(--amber),.75)}
+.ring span b{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:9.5px;font-weight:400;white-space:nowrap;color:var(--dim)}
+.ring{padding-bottom:12px}
+.lst{margin:0;padding:0;list-style:none}
+.lst li{padding:2px 0;border-bottom:1px dashed rgba(217,192,140,.15)}
+.lst .e{color:var(--dim)}
+
+/* 十八岁那天 */
+.end{display:none}
+.end.on{display:block}
+.book{margin:4px 0 14px;font-size:21px;letter-spacing:.08em;line-height:1.5;color:#fff3d8;text-align:center}
+.titles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.titles span{padding:2px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.14em;background:rgba(var(--amber),.18);box-shadow:inset 0 0 0 1px rgba(var(--amber),.7)}
+.tree{position:relative;display:flex;flex-direction:column-reverse;gap:6px;padding:10px 0}
+.tree::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:4px;margin-left:-2px;border-radius:2px;background:linear-gradient(0deg,#6b4a2a,#8fae6a)}
+.tr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.tr .l,.tr .r{display:flex;gap:5px;flex-wrap:wrap}
+.tr .l{justify-content:flex-end}
+.tr .ghost{font-size:11px;padding:2px 8px;border-radius:8px;color:rgba(236,229,214,.42);box-shadow:inset 0 0 0 1px rgba(var(--leaf),.18);background:rgba(var(--leaf),.04);max-width:9em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .me{position:relative;z-index:1;max-width:15em;padding:5px 12px;border-radius:12px;text-align:center;background:#1b2a1c;box-shadow:inset 0 0 0 1.5px rgba(var(--leaf),.9),0 0 12px rgba(var(--leaf),.25)}
+.tr .me i{display:block;font-style:normal;font-size:10px;letter-spacing:.24em;color:rgba(var(--leaf),1)}
+.tr .me b{font-size:13px;font-weight:600}
+.tr.fruit .me{background:#3a2a10;box-shadow:inset 0 0 0 1.5px rgba(var(--amber),1),0 0 18px rgba(var(--amber),.45)}
+.tr.fruit .me i{color:rgb(var(--amber))}
+.cred{white-space:pre-wrap;font-family:inherit;font-size:12px;line-height:1.8;color:rgba(236,229,214,.88);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:8px 16px;border-radius:10px;background:rgba(20,16,10,.95);box-shadow:inset 0 0 0 1px rgba(var(--amber),.6);font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:92vw}
+.toast.on{opacity:1}
+
+@media (max-width:980px){
+  .pg{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
+  .hd h1{font-size:18px}
+  .top{position:sticky;top:0;z-index:20;margin:0 -12px;padding:4px 12px 0;background:rgba(11,13,22,.96);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+  .trail{padding:8px 2px}
+  .knot{max-width:110px;padding:4px 8px 5px}
+  .knot b{font-size:12px}
+  .lay{padding:12px 10px}
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .op .pic{width:48px;height:48px}
+  .side{position:static}
+  .ring{grid-template-columns:repeat(8,1fr)}
+  .tr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px}
+  .tr .ghost{max-width:6em}
+  .tr .me{max-width:11em}
+  .write .row{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<div class="pg"><main>
+<div class="hd"><div><small>前半生 · 样张</small><h1>一棵树</h1></div>
+<div class="acts"><button class="btn hot" data-a="fate">交给命运</button><button class="btn" data-a="reset">从头来</button></div></div>
+<p class="note">根是种族，每挑一枝，下一层从这一枝上长出来。哪一层都能点上头那一行回去换一枝，接不上的会落下来。牌面的字是草稿，定稿交 Gemini；设定、人名、地名照卡。</p>
+<div class="top"><div class="trail" id="trail"></div></div>
+<section class="lay" id="lay"></section>
+<section class="lay end" id="end"></section>
+</main>
+<aside class="side">
+<div class="box" id="six"></div>
+<div class="box"><h4>命路<small>沾上的那几条一点点亮</small></h4><div class="ring" id="ring"></div></div>
+<div class="box"><h4>认得的人</h4><ul class="lst" id="who"></ul></div>
+<div class="box"><h4>背着的事</h4><ul class="lst" id="hook"></ul></div>
+</aside></div>
+<div class="toast" id="toast"></div>
+<script>
+const NODES = [{"id":"r_human","L":"race","t":"人类","d":"人什么都能学，生在哪儿决定先学什么。","race":"human"},{"id":"s_human_0","L":"sub","t":"晨曦","d":"认法典和军功","need":{"race":["human"]},"sub":"晨曦"},{"id":"s_human_1","L":"sub","t":"月镜","d":"认学问和预兆","need":{"race":["human"]},"sub":"月镜"},{"id":"s_human_2","L":"sub","t":"风铃","d":"要快，要商路通","need":{"race":["human"]},"sub":"风铃"},{"id":"s_human_3","L":"sub","t":"蔷薇","d":"讲礼法和名誉","need":{"race":["human"]},"sub":"蔷薇"},{"id":"s_human_4","L":"sub","t":"圣堂","d":"求神恩、求赎罪","need":{"race":["human"]},"sub":"圣堂"},{"id":"s_human_5","L":"sub","t":"黑耀","d":"信契约，信实干","need":{"race":["human"]},"sub":"黑耀"},{"id":"s_human_6","L":"sub","t":"井口长大的","d":"不在六个圈里，照那一处写，传承技艺给最近的一圈","need":{"race":["human"]},"sub":"井口长大的"},{"id":"s_human_7","L":"sub","t":"墙下村的","d":"不在六个圈里，照那一处写，传承技艺给最近的一圈","need":{"race":["human"]},"sub":"墙下村的"},{"id":"s_human_8","L":"sub","t":"公国岭的","d":"不在六个圈里，照那一处写，传承技艺给最近的一圈","need":{"race":["human"]},"sub":"公国岭的"},{"id":"r_elf","L":"race","t":"精灵","d":"长生的一族，林路认人。","race":"elf"},{"id":"s_elf_0","L":"sub","t":"高等精灵","d":"正午、银月、苍翠原是王庭里头的叫法","need":{"race":["elf"]},"sub":"高等精灵"},{"id":"s_elf_1","L":"sub","t":"木精灵","d":"翠冠、根誓、风枝、湖泽四支","need":{"race":["elf"]},"sub":"木精灵"},{"id":"s_elf_2","L":"sub","t":"暗精灵","d":"暗精灵不在王庭的殿里","need":{"race":["elf"]},"sub":"暗精灵"},{"id":"s_elf_3","L":"sub","t":"半精灵","d":"还是有，多在林市、井口和东边的城里","need":{"race":["elf"]},"sub":"半精灵"},{"id":"r_dwarf","L":"race","t":"矮人","d":"炉火和山石里长大的一族。","race":"dwarf"},{"id":"s_dwarf_0","L":"sub","t":"炉脉","d":"熔铁炉心里最老派的一支","need":{"race":["dwarf"]},"sub":"炉脉"},{"id":"s_dwarf_1","L":"sub","t":"断崖","d":"住在轰鸣断崖、瀑布齿轮和外围的工坊带","need":{"race":["dwarf"]},"sub":"断崖"},{"id":"s_dwarf_2","L":"sub","t":"深井","d":"常年在矿脉、熔河和古炉心一带走动，话少","need":{"race":["dwarf"]},"sub":"深井"},{"id":"s_dwarf_3","L":"sub","t":"符文","d":"专攻符文、铭刻和封印","need":{"race":["dwarf"]},"sub":"符文"},{"id":"r_halfling","L":"race","t":"半身人","d":"个子小，走得远，哪一个厨房都坐得下。","race":"halfling"},{"id":"s_halfling_0","L":"sub","t":"丘陵上的","d":"丘陵、厨巷、商旅是往后的说法，这一纪只说丘陵上的","need":{"race":["halfling"]},"sub":"丘陵上的"},{"id":"s_halfling_1","L":"sub","t":"车上的","d":"长辙家的车还是跑大道，车夫不问车上拉的是什么","need":{"race":["halfling"]},"sub":"车上的"},{"id":"s_halfling_2","L":"sub","t":"厨房里的","d":"人多半在车上、驿里和别人家的厨房里","need":{"race":["halfling"]},"sub":"厨房里的"},{"id":"r_beastkin","L":"race","t":"兽耳","d":"耳朵和尾巴，各支各有各的规矩。","race":"beastkin"},{"id":"s_beastkin_0","L":"sub","t":"猫耳","d":"耳朵立着，瞳孔随光一收一放，尾巴细长","need":{"race":["beastkin"]},"sub":"猫耳"},{"id":"s_beastkin_1","L":"sub","t":"犬耳","d":"耳朵有垂的也有立的，鼻子极灵，身子结实","need":{"race":["beastkin"]},"sub":"犬耳"},{"id":"s_beastkin_2","L":"sub","t":"狼耳","d":"耳朵大，眼睛利，牙尖，个子比犬耳高","need":{"race":["beastkin"]},"sub":"狼耳"},{"id":"s_beastkin_3","L":"sub","t":"狐耳","d":"尾巴又大又蓬，耳尖，五官偏秀气","need":{"race":["beastkin"]},"sub":"狐耳"},{"id":"s_beastkin_4","L":"sub","t":"兔耳","d":"长耳朵，耳力惊人，腿上的爆发力极强，个子偏小","need":{"race":["beastkin"]},"sub":"兔耳"},{"id":"s_beastkin_5","L":"sub","t":"鹿耳","d":"细细的角一年脱换一回，眼睛大，四肢修长","need":{"race":["beastkin"]},"sub":"鹿耳"},{"id":"s_beastkin_6","L":"sub","t":"熊耳","d":"圆耳朵，身子庞大，手掌厚","need":{"race":["beastkin"]},"sub":"熊耳"},{"id":"s_beastkin_7","L":"sub","t":"禽羽","d":"胳膊上或者背上长羽，骨头轻，眼力极好","need":{"race":["beastkin"]},"sub":"禽羽"},{"id":"s_beastkin_8","L":"sub","t":"岩羊耳","d":"角盘着、一辈子不换，跟一年一脱的鹿耳是两样，住高原背风的崖下，孩子生下来先抱到日头底下叫一遍名字，角上不许挂铃","need":{"race":["beastkin"]},"sub":"岩羊耳"},{"id":"s_beastkin_9","L":"sub","t":"少见的几支","d":"山里另有雪豹耳、狮这样少见的几支","need":{"race":["beastkin"]},"sub":"少见的几支"},{"id":"r_halforc","L":"race","t":"半兽人","d":"谱系写在鞣过的皮子上，报不出就从你这一行起。","race":"halforc"},{"id":"r_dragonborn","L":"race","t":"龙裔","d":"鳞色就是姓，背完自家那一段誓才准下山。","race":"dragonborn"},{"id":"s_dragonborn_0","L":"sub","t":"近人","d":"跟母系那一族几乎一样，多一双竖瞳、耳后几片细鳞","need":{"race":["dragonborn"]},"sub":"近人"},{"id":"s_dragonborn_1","L":"sub","t":"鳞裔","d":"鳞片长成清清楚楚的一片，竖瞳，体温偏高","need":{"race":["dragonborn"]},"sub":"鳞裔"},{"id":"s_dragonborn_2","L":"sub","t":"角翼裔","d":"有角，有尾，少数背上长着小翼","need":{"race":["dragonborn"]},"sub":"角翼裔"},{"id":"s_dragonborn_3","L":"sub","t":"返祖","d":"龙相极重，接近幼年飞龙的样子","need":{"race":["dragonborn"]},"sub":"返祖"},{"id":"r_truedragon","L":"race","t":"真龙幼体","d":"这一枝单独长：983 年，一枚没人记得的卵应声破了壳。","race":"truedragon"},{"id":"r_demon","L":"race","t":"魔族","d":"西边的八系，角、翼、骨、影，各有各的城。","race":"demon"},{"id":"s_demon_0","L":"sub","t":"炎角","d":"角就是身份，体温高，肤色偏赤，也有炭黑的","need":{"race":["demon"]},"sub":"炎角"},{"id":"s_demon_1","L":"sub","t":"绯宴","d":"多半近人形，眼睛的颜色艳，有的长小角或者细尾","need":{"race":["demon"]},"sub":"绯宴"},{"id":"s_demon_2","L":"sub","t":"白骸","d":"从近人形到骨相分明的都有","need":{"race":["demon"]},"sub":"白骸"},{"id":"s_demon_3","L":"sub","t":"梦魇","d":"近人形，影子跟身子稍稍对不上拍","need":{"race":["demon"]},"sub":"梦魇"},{"id":"s_demon_4","L":"sub","t":"夜翼","d":"有翼，是真能飞的一支，骨头轻，夜里看得清","need":{"race":["demon"]},"sub":"夜翼"},{"id":"s_demon_5","L":"sub","t":"轰狱","d":"身子庞大，牛魔长角，巨魔皮厚","need":{"race":["demon"]},"sub":"轰狱"},{"id":"s_demon_6","L":"sub","t":"深潮","d":"蛇魔多半长着四条胳膊或一条蛇尾，海魔近鱼人","need":{"race":["demon"]},"sub":"深潮"},{"id":"s_demon_7","L":"sub","t":"长生","d":"跟精灵差不多，无鳞，无角，无尾，肤色偏白或者偏灰","need":{"race":["demon"]},"sub":"长生"},{"id":"r_tiefling","L":"race","t":"提夫林","d":"两族生下来的孩子，十五岁自己挑一个词当姓。","race":"tiefling"},{"id":"r_merfolk","L":"race","t":"海族","d":"海里和水边的三支。","race":"merfolk"},{"id":"s_merfolk_0","L":"sub","t":"赛壬","d":"近人形，皮肤上带着珠光，耳后有细细的鳃裂","need":{"race":["merfolk"]},"sub":"赛壬"},{"id":"s_merfolk_1","L":"sub","t":"鳞民","d":"半鱼半人，指缝间有蹼，颈侧的鳃裂很显眼","need":{"race":["merfolk"]},"sub":"鳞民"},{"id":"s_merfolk_2","L":"sub","t":"深潮裔","d":"肤色深，眼睛大，很少眨，身上带一层微弱的磷光","need":{"race":["merfolk"]},"sub":"深潮裔"},{"id":"r_custom","L":"race","t":"自定义","d":"这一族你自己写：样子、寿命、血里的本事、在世上的处境。","race":"custom"},{"id":"p_jy_baishi","L":"place","t":"金鸢城·白石坡街","d":"晨曦的帝都，白石和坡街。孩子从小听的是“她当年从苇棚出来的时候，什么都没有”。","need":{"sub":["晨曦"]},"mk":{"极光":1,"渊垒":1},"img":"lifenow_birth_jinyuan","place":"jy_baishi"},{"id":"p_jy_reed","L":"place","t":"金鸢城·苇棚区","d":"下街河岸的芦苇席，涨水就搬，冬天最难熬。里德原本就是苇棚区的姓。","need":{"sub":["晨曦"]},"mk":{"渊垒":1,"摧锋":1},"place":"jy_reed"},{"id":"p_cx_farm","L":"place","t":"晨曦腹地的麦田村","d":"田里还走着化犁的老机，乡下人叫它犁伯。","need":{"sub":["晨曦","公国岭的"]},"mk":{"枯荣":1,"千锤":1},"place":"cx_farm"},{"id":"p_baiyuan","L":"place","t":"白鸢骑士城","d":"狮鹫栏和冲锋场，见习侍从满街走。","need":{"sub":["晨曦"]},"mk":{"摧锋":1,"渊垒":1},"place":"baiyuan"},{"id":"p_yuejing","L":"place","t":"月镜湖畔的星塔下","d":"湖上的国，拿魔力来算，引星的人没有一个炸过手。","need":{"sub":["月镜"]},"mk":{"真理":1,"极光":1},"place":"yuejing"},{"id":"p_gaolan","L":"place","t":"高岚城的风铃空港","d":"家家看风向牌，孩子从小认路标。泊架上挂着狮鹫和空艇。","need":{"sub":["风铃"],"orrace":["beastkin","dragonborn"]},"mk":{"惊弦":1,"魔梭":1},"img":"lifenow_birth_gaolan","place":"gaolan"},{"id":"p_lumei","L":"place","t":"露玫城的花冠决斗场边","d":"剑上的字是绣上去的。比武季，外乡人也能报名。","need":{"sub":["蔷薇"]},"mk":{"死舞":1,"阵剑":1},"place":"lumei"},{"id":"p_xingguan","L":"place","t":"星冠圣城的钟声下","d":"往上走的那座城，山脚是下城，排号的人从天黑排到天亮。","need":{"sub":["圣堂"],"orrace":["tiefling","elf","halfling","beastkin"]},"mk":{"悲悯":1,"断罪":1},"img":"lifenow_birth_xingguan","place":"xingguan"},{"id":"p_jinmie","L":"place","t":"烬灭之都的契约碑下","d":"棋盘一样的街和电车。契约民街区的公共学堂教修电灯、修机械。","need":{"sub":["黑耀","炎角","绯宴","白骸","梦魇","夜翼","轰狱","深潮","长生"],"orrace":["tiefling"]},"mk":{"铁律":1,"真理":1},"img":"lifenow_birth_jinmie","place":"jinmie"},{"id":"p_ak_ring","L":"place","t":"阿卡迪亚·井环","d":"大迷宫的井口边，不眠的城。升降井上上下下，名单墙上挂着没回来的名字。","need":{"race":["dwarf","tiefling","beastkin","halfling","halforc","dragonborn","merfolk"],"sub":["井口长大的","暗精灵","半精灵"]},"mk":{"解构":1,"悲悯":1},"img":"lifenow_birth_arcadia","place":"ak_ring"},{"id":"p_ak_alley","L":"place","t":"阿卡迪亚·下城灰巷","d":"找不想被人找到的人，去灰巷。残响市集就在边上。","need":{"race":["dwarf","tiefling","beastkin","halfling","halforc","dragonborn","merfolk"],"sub":["井口长大的","暗精灵","半精灵"]},"mk":{"无形":1,"天平":1},"place":"ak_alley"},{"id":"p_ak_shed","L":"place","t":"阿卡迪亚·外环棚区","d":"见习的人在这里花一个下午，听老向导讲井下的事。","need":{"race":["dwarf","tiefling","beastkin","halfling","halforc","dragonborn","merfolk"],"sub":["井口长大的","暗精灵","半精灵"]},"mk":{"行猎":1,"鼎镬":1},"place":"ak_shed"},{"id":"p_wall","L":"place","t":"长垒南段的墙下村","d":"一道墙，两个世界。钟台的钟挪进了墙里的钟房。","need":{"sub":["墙下村的"]},"mk":{"渊垒":1,"断罪":1},"place":"wall"},{"id":"p_cangmai","L":"place","t":"苍麦公国岭的风车村","d":"两头都靠不上的人，学的是活下来的路。","need":{"sub":["公国岭的"],"orrace":["halforc","halfling"]},"mk":{"枯荣":1,"鼎镬":1},"img":"lifenow_birth_cangmai","place":"cangmai"},{"id":"p_yinfan","L":"place","t":"银帆海港的外港","d":"内港安静，外港吵。船名绣在袖子里侧。","need":{"orrace":["human","merfolk","halfling"]},"mk":{"惊弦":1,"天平":1},"img":"lifenow_birth_yinfan","place":"yinfan"},{"id":"p_hedeng","L":"place","t":"河灯镇的木桥边","d":"夜里家家放河灯，漂向迷宫入口。涨水三遍铜锣，带着孩子撤高台。","need":{"orrace":["halfling","human","beastkin"]},"mk":{"鼎镬":1,"悲悯":1},"img":"lifenow_birth_hedeng","place":"hedeng"},{"id":"p_lingwei","L":"place","t":"铃尾市集（蜜酒丘陵）","d":"蜂棚、酒窖和算珠声。狐耳的孩子从小学的是怎么把话说得没有缝。","need":{"sub":["狐耳","兔耳","犬耳","鹿耳","猫耳","熊耳"]},"mk":{"天平":1,"鼎镬":1},"place":"lingwei"},{"id":"p_beastcamp","L":"place","t":"高岚城外环的兽耳聚落","d":"进门先接过盐。同族先闻，再递盐。","need":{"race":["beastkin"]},"mk":{"行猎":1,"魔梭":1},"place":"beastcamp"},{"id":"p_shiyuan","L":"place","t":"白碑草原的狮原部","d":"草原上的部族，狮耳和雪豹耳的老家。","need":{"sub":["少见的几支","熊耳"]},"mk":{"摧锋":1,"沸血":1},"place":"shiyuan"},{"id":"p_rockfold","L":"place","t":"高原背风的崖下","d":"岩羊耳的老寨。孩子生下来先抱到日头底下叫一遍名字，角上不许挂铃。","need":{"sub":["岩羊耳"]},"mk":{"渊垒":1,"行猎":1},"place":"rockfold"},{"id":"p_horn","L":"place","t":"苍焰角城·誓场边","d":"角城不收没挨过的人。上誓场，叫人顶出圈，爬起来，没往后退那半步。","need":{"sub":["炎角"]},"mk":{"摧锋":1,"沸血":1},"place":"horn"},{"id":"p_rose","L":"place","t":"血棘红园·花市","d":"花市之下是根道，侍者、信使和夜医在底下走。","need":{"sub":["绯宴"]},"mk":{"天平":1,"死舞":1},"place":"rose"},{"id":"p_bone","L":"place","t":"骸钟墓城·编号街","d":"街道按死者的编号排。活人在这座城里办事，先报编号，后报名字。","need":{"sub":["白骸"]},"mk":{"悲悯":1,"铁律":1},"place":"bone"},{"id":"p_dream","L":"place","t":"魇镜幻都","d":"梦魔正经行医的城，影子跟身子稍稍对不上拍。","need":{"sub":["梦魇"]},"mk":{"诡刃":1,"极光":1},"place":"dream"},{"id":"p_wingtower","L":"place","t":"黑翼天塔","d":"住得多高就是多高的位阶。分会里常年备着两套安全索。","need":{"sub":["夜翼"]},"mk":{"惊弦":1,"魔梭":1},"place":"wingtower"},{"id":"p_thunder","L":"place","t":"雷狱铁城","d":"能自己走进隔离层的人，就还是人。","need":{"sub":["轰狱"]},"mk":{"沸血":1,"渊垒":1},"place":"thunder"},{"id":"p_tide","L":"place","t":"深潮蓝堡","d":"潮表就是时刻表。海魔和蛇魔的孩子多半从小有一头蓝鬃。","need":{"sub":["深潮","深潮裔"]},"mk":{"洪流":1,"魔梭":1},"place":"tide"},{"id":"p_biqiong","L":"place","t":"碧穹王庭·树廊","d":"沿着树长上去的王庭。静林旬，月鹿祭。","need":{"sub":["高等精灵","木精灵"]},"mk":{"惊弦":1,"枯荣":1},"place":"biqiong"},{"id":"p_linshi","L":"place","t":"碧穹禁林外沿的林市","d":"外环林市照常开，林路不认门外生下来的孩子。","need":{"sub":["木精灵","半精灵"]},"mk":{"行猎":1,"枯荣":1},"place":"linshi"},{"id":"p_forge","L":"place","t":"熔铁炉心·齿轮长街","d":"一座还在呼吸的金属城，中层是学徒区。","need":{"race":["dwarf"]},"mk":{"千锤":1,"熔心":1},"place":"forge"},{"id":"p_spine","L":"place","t":"龙眠天脊下的龙裔崖寨","d":"背完自家那一段鳞誓，才准下雪阶。","need":{"race":["dragonborn"]},"mk":{"渊垒":1,"极光":1},"place":"spine"},{"id":"p_barge","L":"place","t":"大水道的驳船","d":"一条驳船十到十六个人照料，红印货票两岸当钱用。","need":{"sub":["鳞民","赛壬"]},"mk":{"天平":1,"诡刃":1},"place":"barge"},{"id":"p_lake","L":"place","t":"风铃天池的风眼腔道","d":"983 年青风之王叫挖疼了翻身，你在没人记得的那一枚壳里应了声。","need":{"race":["truedragon"]},"place":"lake"},{"id":"p_elsewhere","L":"place","t":"一处寻常的城镇","d":"卡里没写名字的地方，照这一族、这一支的样子写。","need":{"race":["human","elf","dwarf","halfling","beastkin","halforc","dragonborn","demon","tiefling","merfolk","custom"]},"place":"elsewhere"},{"id":"so_n","L":"soul","t":"寻常的魂","d":"睁眼的时候什么也不记得，跟世上所有的孩子一样。","w":6},{"id":"so_e","L":"soul","t":"带着上一世的记忆","d":"另一个世界的二十几年，你还记得。没有人知道，你也没法跟人说。","fl":["earth"],"st":{"MIND":3},"hook":"没有人知道，我其实已经活过一次了","w":2},{"id":"so_l","L":"soul","t":"记得这个世界的上一世 ★","d":"上一世是这个世界的人，死在 982 年以前。这一世睁眼，三十年过去了，上一世的战友已经老了。","fl":["localpast"],"st":{"MIND":2,"FTH":1},"hook":"上一世的那个人，也许还在等一句没说完的话","w":1},{"id":"bl_n","L":"blood","t":"寻常的血","d":"血是红的。凡人的本钱，是没人盯着你。","w":6},{"id":"bl_g","L":"blood","t":"金血","d":"祖上是山铜纪七神里一位的孩子，那一份血隔了几代，在你身上醒了。","need":{"notrace":["truedragon"]},"fl":["gold"],"st":{"VGR":2,"FTH":2},"hook":"金色的血谁看见了","w":1},{"id":"bl_o","L":"blood","t":"旧金 ★","d":"一位纷争纪倒下的正神，祂的血睡了一万多年，暗金色，像旧了的金器。向祂祷告，没有回应。","need":{"notrace":["truedragon"]},"fl":["oldgold"],"st":{"VGR":2,"MIND":2},"hook":"背着祂那一份神性的柱神，祂的圣堂认我是他们的人","w":1},{"id":"bl_x","L":"blood","t":"老姓底下的血","d":"家里有个说不清来路的老姓。觉醒那天，面板会照出来。","need":{"anysub":["晨曦","墙下村的","公国岭的","井口长大的","岩羊耳"]},"fl":["oldname"],"st":{"STR":2,"VGR":2},"hook":"家里瞒了几代的事，轮到我那天瞒不住","w":1},{"id":"bl_d","L":"blood","t":"掺着龙的","d":"龙隐没以前跟龙走得近的那几支人家，偶尔还会有孩子生下来血里掺着龙。你怕冷不怕火。","need":{"race":["human","dwarf","dragonborn"]},"fl":["dragonblood"],"st":{"STR":2,"VGR":2},"mk":{"极光":1},"hook":"天脊迟早会来看一眼","w":1},{"id":"bl_p","L":"blood","t":"带着祷文出生的","d":"身上生下来就留着一段祷文。圣堂各殿都有记载，白烛那边最多。","need":{"anyplace":["xingguan"],"anysub2":["圣堂"]},"fl":["prayer"],"st":{"FTH":4},"mk":{"悲悯":1},"hook":"圣堂的人每隔几年来抄一回我身上的字","w":1},{"id":"bl_r","L":"blood","t":"根须认下的","d":"原初之森的旁系根须认下谁，谁一生下来就是自然之子。","need":{"race":["elf"]},"fl":["rootchild"],"st":{"FTH":2,"MIND":2},"mk":{"枯荣":1},"hook":"林子有事，我走不掉","w":1},{"id":"bl_h","L":"blood","t":"烧手的","d":"魔力多得没处使，一攥紧手，指缝里就漏光。月银纪起各族都有，旁人管这叫“烧手的”。","need":{"notrace":["truedragon"]},"st":{"MANA":4},"mk":{"极光":2},"hook":"细活做不了，摔坏的东西赔不完","w":1},{"id":"mo_0","L":"month","t":"萌芽月","d":"岁首开印。家里小神坛供伊兹帕鲁特，小名照祂的名字起个谐音。","st":{"MANA":2},"god":"伊兹帕鲁特"},{"id":"mo_1","L":"month","t":"花信月","d":"契约商路。家里小神坛供艾赫卡托尔，小名照祂的名字起个谐音。","st":{"MIND":2},"god":"艾赫卡托尔"},{"id":"mo_2","L":"month","t":"清露月","d":"学院考绩。家里小神坛供伊兹帕鲁特，小名照祂的名字起个谐音。","st":{"MIND":2},"god":"伊兹帕鲁特"},{"id":"mo_3","L":"month","t":"长曦月","d":"远征启程。家里小神坛供耶万，小名照祂的名字起个谐音。","st":{"STR":2},"god":"耶万"},{"id":"mo_4","L":"month","t":"炎潮月","d":"潮汐高峰。家里小神坛供璐璐薇，小名照祂的名字起个谐音。","st":{"VGR":2},"god":"璐璐薇"},{"id":"mo_5","L":"month","t":"蝉鸣月","d":"庆典狂欢。家里小神坛供艾赫卡托尔，小名照祂的名字起个谐音。","st":{"DEX":2},"god":"艾赫卡托尔"},{"id":"mo_6","L":"month","t":"金穗月","d":"丰收守粮。家里小神坛供库米罗妮，小名照祂的名字起个谐音。","st":{"VGR":2},"god":"库米罗妮"},{"id":"mo_7","L":"month","t":"坠叶月","d":"清算评级。家里小神坛供欧巴德斯，小名照祂的名字起个谐音。","st":{"MIND":2},"god":"欧巴德斯"},{"id":"mo_8","L":"month","t":"霜降月","d":"备冬藏锋。家里小神坛供欧巴德斯，小名照祂的名字起个谐音。","st":{"STR":2},"god":"欧巴德斯"},{"id":"mo_9","L":"month","t":"初雪月","d":"闭关传授。家里小神坛供朱亚，小名照祂的名字起个谐音。","st":{"FTH":2},"god":"朱亚"},{"id":"mo_10","L":"month","t":"寒星月","d":"追思祭仪。家里小神坛供朱亚，小名照祂的名字起个谐音。","st":{"FTH":2},"god":"朱亚"},{"id":"mo_11","L":"month","t":"归寂月","d":"岁末机变。家里小神坛供璐璐薇，小名照祂的名字起个谐音。","st":{"DEX":2},"god":"璐璐薇"},{"id":"o_plain","L":"org","t":"寻常人家","d":"父亲做工，母亲操持，一屋子人吃饭。没有债，多两样自由。","star":1,"st":{"DEX":2,"VGR":2,"MIND":2,"FTH":2}},{"id":"o_legend","L":"org","t":"传奇的孩子","d":"那一位的名字比你先到。","need":{"race":["human","halfling","halforc","merfolk","tiefling","dwarf","dragonborn","beastkin"]},"hook":"名字比人先到：攀附的、有旧怨的、等着看我出丑的","star":2,"st":{"STR":2,"DEX":2,"MANA":2},"fl":["legendkid"]},{"id":"o_legend_pupil","L":"org","t":"传奇捡回来的弟子","d":"没有那一份血。那一位亲手教你，留给你一件旧物。","hook":"师门的规矩，和师门的仇","star":2,"st":{"STR":2,"DEX":2},"sk":["武器熟练度"],"fl":["legendpupil"]},{"id":"o_dolan","L":"org","t":"第一百二十九个学徒","d":"那个四处走的老格斗家在你家过了一冬。他教过一百二十八个学徒，没有两个打得一样。","hook":"他教过的一百二十八个人，有人会来试我","star":2,"st":{"STR":2,"DEX":2},"mk":{"摧锋":1},"who":"多兰（四处走的老格斗家）"},{"id":"o_fallen","L":"org","t":"没落名门的末裔","d":"一个还值点钱的姓，一件传家的东西。","need":{"anysub":["晨曦","蔷薇","月镜","高等精灵"]},"hook":"家里指着我撑回门楣，还有一桩没退干净的婚约","star":2,"st":{"MIND":4},"sk":["交涉"],"fl":["noble"]},{"id":"o_knight_third","L":"org","t":"骑士家轮不到的那一个","d":"家督是哥哥的。你得自己挣一份。","need":{"anyplace":["baiyuan","jy_baishi","lumei"]},"hook":"家督是哥哥的，我得自己挣一份","star":2,"st":{"STR":2,"VGR":2},"sk":["骑术"],"fl":["knighthouse"],"mk":{"摧锋":1}},{"id":"o_merchant","L":"org","t":"商号的少东家","d":"算盘、熟人、三座城里都有人叫得出你家的字号。","need":{"notplace":["lake","horn","rockfold"]},"hook":"账上有一笔窟窿，是上一辈留的","star":2,"st":{"MIND":4},"sk":["投资"],"mk":{"天平":1}},{"id":"o_guild_counter","L":"org","t":"公会柜台底下长大的","d":"你在旅印大厅的柜台底下学会了走路。次席的矮人头一句话永远是“先把表填了”。","need":{"anyplace":["ak_ring","ak_alley","ak_shed"]},"hook":"我见过太多没回来的名字","star":1,"st":{"MIND":2,"DEX":2},"who":"哈尔文·钉锤（旅印大厅次席）"},{"id":"o_list_wall","L":"org","t":"名单墙的孩子","d":"父亲和母亲的名字还挂在墙上，写的是失踪。","need":{"anyplace":["ak_ring","ak_shed","ak_alley"]},"hook":"那两个名字还挂在墙上","star":3,"st":{"VGR":2,"FTH":2},"fl":["orphan"]},{"id":"o_well_found","L":"org","t":"从井边领回来的","d":"有人从升降井边把你领回了家，一起领回来的，还有一根别人的杖。","need":{"anyplace":["ak_ring","ak_shed"]},"hook":"那个没上来的人","star":3,"st":{"FTH":2,"MIND":2},"fl":["orphan"]},{"id":"o_orphanage","L":"org","t":"孤儿院的长饭桌","d":"名册上你那一行只有一个编号，长饭桌上有一群一起长大的兄弟姐妹。","need":{"anyplace":["ak_ring","ak_alley","jinmie","jy_reed"]},"hook":"名册上我那一行只有一个编号","star":3,"st":{"DEX":2,"VGR":2},"fl":["orphan"]},{"id":"o_crew","L":"org","t":"冒险团的团宠","d":"一团人各教你一手。团规第一条，上桌不问出身。","hook":"团里人人拿我当孩子，没人肯带我下井","star":2,"st":{"DEX":2,"STR":2},"sk":["旅行"]},{"id":"o_saint","L":"org","t":"圣子候补","d":"圣堂每一代都在找生来叫七神一起看顾着的孩子。你从小不生病。","need":{"anyplace":["xingguan"],"anyfl":["prayer"]},"hook":"圣堂记着我，我做什么都被人读成表态","star":3,"st":{"FTH":4},"fl":["saint"],"mk":{"悲悯":1,"断罪":1}},{"id":"o_candle","L":"org","t":"烛侍的孩子","d":"守号、抬担架、替代写祷文的小摊跑腿。治疗院后厨有你一碗热汤。","need":{"anyplace":["xingguan"]},"hook":"排在我守的那一段里的人，天亮以前一个也不能少","star":1,"st":{"FTH":2,"VGR":2},"mk":{"悲悯":1}},{"id":"o_contract","L":"org","t":"契约民街区的孩子","d":"名字添在家里那张约的末尾，《法碑识字》挂在脖子上。","need":{"anyplace":["jinmie"]},"hook":"十八岁那天，我得自己按第一张约","star":2,"st":{"MIND":4},"sk":["识字"],"mk":{"铁律":1}},{"id":"o_number","L":"org","t":"编号街的孩子","d":"候夜人的家。替别人看着灯芯，替他数钟拍。","need":{"anyplace":["bone"]},"hook":"灭过灯的那一夜，档里画一个圈，跟我一辈子","star":2,"st":{"FTH":2,"MIND":2},"mk":{"悲悯":1,"铁律":1}},{"id":"o_ring_edge","L":"org","t":"誓场边长大的","d":"你天天蹲在誓场的圈边上，看人被顶出去，又爬起来。","need":{"anyplace":["horn"]},"hook":"挨过一回不再上去的人，环自己会锈","star":2,"st":{"STR":2,"VGR":2},"mk":{"摧锋":1,"沸血":1}},{"id":"o_soup","L":"org","t":"施汤棚边长大的","d":"下街河岸的施汤棚，墙上挂着一身旧甲。下街的孩子都认得那个老骑士。","need":{"anyplace":["jy_reed"]},"hook":"那一碗汤，我欠着","star":1,"st":{"VGR":2,"FTH":2},"who":"班（河岸施汤棚的老骑士）","mk":{"渊垒":1}},{"id":"o_plough","L":"org","t":"犁伯肩上长大的","d":"“这一家的孩子都是在它肩上长大的。”三天上一回弦，钥匙是家传的。","need":{"anyplace":["cx_farm"]},"hook":"它黄昏面朝西站一刻钟，谁也说不出为什么","star":1,"st":{"VGR":2,"MIND":2},"mk":{"枯荣":1},"fl":["plough"]},{"id":"o_abacus","L":"org","t":"算珠铺","d":"拨算珠讲赢一枚便士，塞进幼崽的糖罐。","need":{"anyplace":["lingwei"]},"hook":"欠着铺子里一笔说不清的账","star":1,"st":{"MIND":4},"mk":{"天平":1}},{"id":"o_bees","L":"org","t":"蜂棚人家","d":"分蜂季、醉蜂节，冬天要把醉蜂揣在怀里。","need":{"anyplace":["lingwei"]},"star":1,"st":{"DEX":2,"VGR":2},"mk":{"魔梭":1}},{"id":"o_bells","L":"org","t":"带铃的信使家","d":"一条路一段接一段地跑，接手的人认得上一个人的铃。","need":{"anyplace":["lingwei","beastcamp","gaolan"]},"hook":"头一趟得走完，走不完的人，第二趟没人带","star":2,"st":{"DEX":4},"sk":["旅行"],"mk":{"行猎":1}},{"id":"o_salt","L":"org","t":"递盐的人家","d":"进门先接过盐。部族的事，就是你的事。","need":{"anyplace":["beastcamp","shiyuan","rockfold"]},"hook":"部族的事就是我的事","star":1,"st":{"VGR":2,"FTH":2},"mk":{"行猎":1}},{"id":"o_notree","L":"org","t":"林路不认的孩子","d":"你生在林门外。月鹿祭上，要是有一头月鹿朝你走过来，往后进林门就不用再问。","need":{"anyplace":["linshi"]},"hook":"林路不认门外生下来的孩子","star":2,"st":{"DEX":2,"FTH":2},"mk":{"枯荣":1}},{"id":"o_vow","L":"org","t":"背誓的龙裔孩子","d":"碑上刻的是上一代许下的话，你一生下来就在那一份誓里。有几家要背三年。","need":{"anyplace":["spine"]},"hook":"上一代许下的那句话","star":2,"st":{"VGR":2,"MIND":2},"mk":{"渊垒":1}},{"id":"o_forgekin","L":"org","t":"炉边的学徒家","d":"一千下废铁料，敲满了才准碰好料。","need":{"anyplace":["forge"]},"star":1,"st":{"STR":4},"sk":["锻造"],"mk":{"千锤":1}},{"id":"o_shipboy","L":"org","t":"船上长大的","d":"船在哪家在哪，上了岸反倒站不稳。","need":{"anyplace":["yinfan","barge","tide"]},"hook":"哪一处都不算家","star":1,"st":{"DEX":2,"VGR":2},"sk":["游泳"],"mk":{"惊弦":1}},{"id":"o_wallvet","L":"org","t":"墙下村的老兵家","d":"祖父在墙上站过二十年，炉边挂着他的盾。","need":{"anyplace":["wall"]},"star":1,"st":{"STR":2,"VGR":2},"mk":{"渊垒":1}},{"id":"o_nothing","L":"org","t":"什么也没亮的孩子","d":"你什么都没有，人人都说你不成。觉醒那天，候星多两颗。","hook":"人人都说我不成","star":3,"fl":["nothing"]},{"id":"o_sickly","L":"org","t":"药罐子","d":"治疗院里人人认得你。体魄上限低一截，精神和感应高一截。","hook":"身子","star":2,"st":{"MIND":4,"FTH":2},"mk":{"悲悯":1}},{"id":"o_hearer","L":"org","t":"听得见的孩子","d":"你听得见残响，听得见地脉。","need":{"notrace":["truedragon"]},"hook":"圣堂想给我立案，研究院的残响室想请我去坐坐","star":2,"st":{"MIND":2,"MANA":2},"mk":{"解构":1}},{"id":"o_twin","L":"org","t":"双生的另一半","d":"你有一个一起出生的兄弟姐妹。你们走的是两条路。","hook":"我们俩走的是两条路","star":2,"st":{"DEX":2,"FTH":2},"who":"双生的那一个"},{"id":"o_nest","L":"org","t":"巢里的十八年","d":"幼龙不用喂，趴在王的身上就长。隔些日子下来的是刻无风之日的龙裔，喂你鱼，教你人话。","need":{"race":["truedragon"]},"hook":"天脊、圣堂、王庭迟早有人来看我","star":3,"st":{"STR":4,"VGR":4},"fl":["dragonnest"]},{"id":"om_0","L":"omen","t":"【亲火体质】","d":"一哭一闹，屋里的炉火就往你那边倒。家里冬天让你坐炉边当暖炉。","mk":{"熔心":1},"boost":["forge","horn"],"passive":"亲火体质"},{"id":"om_1","L":"omen","t":"【窄肩】","d":"钻篱笆、钻狗洞、钻矿车底下。长大以后，那个洞再也钻不过去了。","mk":{"无形":1},"boost":["ak_alley","ak_ring"],"passive":"窄肩"},{"id":"om_2","L":"omen","t":"【地底感知】","d":"不爱穿鞋。光脚走着走着忽然说“这下面是空的”，后来那里真塌了。","mk":{"千锤":1},"boost":["forge","ak_ring"],"passive":"地底感知"},{"id":"om_3","L":"omen","t":"【千秤之手】","d":"一掂就说出哪枚银币掺了铅。钱商行门口的人拿你当宝。","mk":{"天平":1},"boost":["jinmie","lingwei","jy_baishi"],"passive":"千秤之手"},{"id":"om_4","L":"omen","t":"【灰巷嗅觉】","d":"你说某条巷子“闻着像冷灰”，大人立刻把门关上。","mk":{"无形":1},"boost":["ak_alley"],"passive":"灰巷嗅觉"},{"id":"om_5","L":"omen","t":"【狮鹫亲和】","d":"空港骑兽棚边上，狮鹫幼崽只肯让你喂。","mk":{"魔梭":1},"boost":["gaolan","baiyuan","wingtower"],"passive":"狮鹫亲和"},{"id":"om_6","L":"omen","t":"【麦香体质】","d":"身上一直有洗不掉的面包香。哪怕家里不开面包坊，你也被叫作面包坊的孩子。","mk":{"鼎镬":1},"boost":["cx_farm","cangmai","hedeng"],"passive":"麦香体质"},{"id":"om_7","L":"omen","t":"【风向感知】","d":"舔湿手指一举，就说“明天刮北风”。祖父照你的话改了收麦的日子。","mk":{"枯荣":1},"boost":["cx_farm","gaolan","cangmai"],"passive":"风向感知"},{"id":"om_8","L":"omen","t":"【绝对音感】","d":"唱诗班里一开口就被领唱挑了出来。趴在井口说得出底下有几个人。","mk":{"悲悯":1},"boost":["xingguan","ak_ring"],"passive":"绝对音感"},{"id":"om_9","L":"omen","t":"【来时路】","d":"跟大人进井环从不迷路，反过来给走岔的大人带路。","mk":{"行猎":1},"boost":["ak_ring","ak_shed"],"passive":"来时路"},{"id":"om_10","L":"omen","t":"【猫骨】","d":"墙头上来去，送信跑腿全巷最快。","mk":{"绝影":1},"boost":["ak_alley","jy_reed"],"passive":"猫骨"},{"id":"om_11","L":"omen","t":"【动物亲和】","d":"村里的狗不咬你，野猫往你怀里钻。","mk":{"魔梭":1},"boost":["beastcamp","lingwei","cx_farm"],"passive":"动物亲和"},{"id":"om_12","L":"omen","t":"【夜视】","d":"夜里不要点灯，捉迷藏专往黑处躲。","mk":{"绝影":1},"boost":["bone","dream"],"passive":"夜视"},{"id":"om_13","L":"omen","t":"【警觉】","d":"从背后吓你从来吓不着。","mk":{"绝影":1},"passive":"警觉"},{"id":"om_14","L":"omen","t":"【讨价还价】","d":"替母亲去集上买东西，回来总多一个苹果。","mk":{"天平":1},"boost":["lingwei","yinfan"],"passive":"讨价还价"},{"id":"om_15","L":"omen","t":"【杂技演员】","d":"从草垛、晾衣架、屋檐上掉下来过好几回，没摔断过骨头。","mk":{"死舞":1},"boost":["lumei"],"passive":"杂技演员"},{"id":"om_16","L":"omen","t":"【奥术火花】","d":"跟着学点火术的大孩子，头一回就把烛芯点着了，点了一晚上也不累。","mk":{"洪流":1},"boost":["yuejing","gaolan"],"passive":"奥术火花"},{"id":"om_17","L":"omen","t":"【过耳不忘】","d":"吟游诗人唱一遍的长歌，你回家能从头背到尾。","passive":"过耳不忘"},{"id":"om_18","L":"omen","t":"【闭眼见页】","d":"识字板看一遍就背得出，老师怀疑你偷看了答案。","mk":{"真理":1},"boost":["yuejing","jinmie"],"passive":"闭眼见页"},{"id":"om_19","L":"omen","t":"【不晕高】","d":"爬钟楼、爬桅杆、爬城墙垛口，大人在底下喊，你在上头不慌。","mk":{"惊弦":1},"boost":["wingtower","yinfan","gaolan"],"passive":"不晕高"},{"id":"om_20","L":"omen","t":"【苦血体质】","d":"一口吐掉的汤，后来查出确实坏了。家里拿你“试菜”。","mk":{"鼎镬":1},"passive":"苦血体质"},{"id":"om_21","L":"omen","t":"【入神】","d":"拆了家里的门锁、钟表、八音盒，叫三遍都不应。","mk":{"解构":1},"boost":["forge","jinmie"],"passive":"入神"},{"id":"om_22","L":"omen","t":"【暖手体质】","d":"冬天大人都爱让你牵手，抱着的小妹妹从不冻着。","mk":{"悲悯":1},"boost":["rockfold","wall"],"passive":"暖手体质"},{"id":"om_23","L":"omen","t":"【霜手体质】","d":"兄弟姐妹发烧都找你“摸一摸”。","mk":{"悲悯":1},"passive":"霜手体质"},{"id":"om_24","L":"omen","t":"【无害之相】","d":"迷路了总有陌生大人领你回家，守城门的兵不拦你。","mk":{"天平":1},"passive":"无害之相"},{"id":"om_25","L":"omen","t":"【屋瓦轻身】","d":"在屋顶上跑，邻居只听得见你下来时的那一声笑。","mk":{"绝影":1},"boost":["ak_alley","jy_reed"],"passive":"屋瓦轻身"},{"id":"om_26","L":"omen","t":"【铁墨】","d":"学写字的头一年，写错的字怎么刮都刮不掉，老师以为你在捣乱。","mk":{"铁律":1},"boost":["jinmie","bone"],"passive":"铁墨"},{"id":"om_27","L":"omen","t":"【星火随行】","d":"夜里起床，身边跟着几点小光，家里人起先吓了一跳。","mk":{"极光":1},"boost":["xingguan","dream"],"passive":"星火随行"},{"id":"om_28","L":"omen","t":"【灵犬之鼻】","d":"闭着眼也知道是谁进了门。说“下午要起雾”，比老渔夫还准。","mk":{"行猎":1},"boost":["beastcamp","yinfan"],"passive":"灵犬之鼻"},{"id":"om_29","L":"omen","t":"【存在稀薄】","d":"分点心时总排在最后，躲猫猫永远找不着你。","mk":{"无形":1},"passive":"存在稀薄"},{"id":"c_letters","L":"slot","t":"在学校认字","d":"两个王办的学校不收钱，孩子先认字。满十二岁发一本法典小本。","at":[0,2],"st":{"MIND":3},"sk":["识字"],"mk":{"真理":1},"mem":"识字板"},{"id":"c_street","L":"slot","t":"跟一群孩子在街上野","d":"谁家的屋顶都上过，谁家的狗都认得你。","at":[0,1],"st":{"DEX":2,"VGR":2},"mk":{"诡刃":1},"mem":"屋顶上的那一下午"},{"id":"c_sick","L":"slot","t":"生了一场大病","d":"烧了七天。醒来的时候，有人一直坐在床边。","at":[0,2],"st":{"MIND":2,"FTH":2},"mk":{"悲悯":1},"mem":"床边那盏灯","b":{"t":"落下个怕冷的毛病","st":{"MIND":4},"hook":"一到冬天就咳"}},{"id":"c_odd","L":"slot","t":"打零工","d":"替货栈点数，替酒馆洗盘子，攒下头一袋自己挣的便士。","at":[1,5],"st":{"DEX":2,"VGR":2},"mk":{"天平":1},"mem":"头一袋便士"},{"id":"c_errand","L":"slot","t":"替人跑腿送信","d":"一条街一条街地跑，哪家门朝哪边开你都知道。","at":[1,4],"st":{"DEX":4},"sk":["旅行"],"mk":{"绝影":1},"mem":"跑断的那双鞋"},{"id":"c_steps","L":"slot","t":"走路轻得吓人","d":"你进屋，屋里的人要过一会儿才发现。","at":[0,3],"st":{"DEX":4},"mk":{"绝影":1},"mem":"没人听见的那几步"},{"id":"c_bluff","L":"slot","t":"玩打仗总是先装输","d":"等他们追上来，你已经在他们背后了。","at":[0,2],"st":{"MIND":2,"DEX":2},"mk":{"诡刃":1},"mem":"装输的那一回"},{"id":"c_hearth","L":"slot","t":"在炉边烤火，从不躲火星","d":"火星溅到手背上，你只是拍一拍。","at":[0,3],"st":{"VGR":4},"mk":{"熔心":1},"mem":"手背上的火星"},{"id":"c_court","L":"slot","t":"旁听了一回审判","d":"台上的人先问经过，再定罪。你记住了这个次序。","at":[2,5],"st":{"MIND":2,"FTH":2},"mk":{"断罪":1},"mem":"先问经过"},{"id":"c_duel","L":"slot","t":"在斗技场外头看人决斗","d":"接住了对面的刀，不退，反手就到。","at":[1,4],"st":{"DEX":4},"mk":{"死舞":1,"摧锋":1},"mem":"反手的那一下"},{"id":"c_runes","L":"slot","t":"帮符文匠磨刻刀","d":"刀磨得比字亮，字刻得比刀准。","at":[2,5],"st":{"DEX":2,"MANA":2},"sk":["细工"],"mk":{"阵剑":1},"mem":"磨亮的刻刀"},{"id":"c_rage","L":"slot","t":"被欺负到忍不住","d":"那一回你没哭，你冲了上去。","at":[1,3],"st":{"STR":2,"VGR":2},"mk":{"沸血":1},"mem":"没哭的那一回"},{"id":"c_firstmagic","L":"slot","t":"头一回看见魔法","d":"一个过路的术士在广场上点了一盏不用油的灯，你看了一整夜。","at":[0,1],"st":{"MANA":4},"mk":{"洪流":1},"mem":"不用油的灯"},{"id":"c_kitchen","L":"slot","t":"在旅店后厨帮工","d":"有什么就煮什么。手上的第一道疤是烫出来的。","at":[1,5],"st":{"VGR":2,"DEX":2},"sk":["料理"],"mk":{"鼎镬":1},"mem":"第一道烫疤"},{"id":"c_bellows","L":"slot","t":"给铁匠拉风箱","d":"一拉就是一下午，胳膊粗了一圈。","at":[1,4],"st":{"STR":4},"sk":["锻造"],"mk":{"千锤":1,"摧锋":1},"mem":"风箱的那一口气"},{"id":"c_herbs","L":"slot","t":"跟药师采药","d":"摸一棵草，先摸它的根。","at":[1,4],"st":{"FTH":2,"MIND":2},"sk":["采集","炼药"],"mk":{"枯荣":1},"mem":"根上的土"},{"id":"c_ledger","L":"slot","t":"替家里记账","d":"一笔一笔，从不涂改。","at":[1,4],"st":{"MIND":4},"mk":{"铁律":1},"mem":"没涂过一笔的账本"},{"id":"c_clock","L":"slot","t":"拆了家里的钟","d":"拆开了，装回去了，还多出来一个零件。","at":[0,2],"st":{"MIND":2,"DEX":2},"sk":["细工"],"mk":{"解构":1},"mem":"多出来的那个零件"},{"id":"c_carve","L":"slot","t":"在刻工铺子里描字","d":"描一年的字，才准碰刻刀。","at":[1,3],"st":{"DEX":2,"MANA":2},"mk":{"阵剑":1},"mem":"描了一年的那张纸"},{"id":"c_shield","L":"slot","t":"挡在弟妹前头","d":"巷子里的大孩子来抢东西，你没跑。","at":[0,2],"st":{"VGR":4},"mk":{"渊垒":1},"mem":"没跑的那一回"},{"id":"c_referee","L":"slot","t":"孩子堆里拉架","d":"你站到中间，先问是谁先动的手。","at":[0,2],"st":{"FTH":2,"MIND":2},"mk":{"断罪":1},"mem":"谁先动的手"},{"id":"c_hunter","L":"slot","t":"跟猎户进山","d":"三天前的脚印也是脚印。","at":[1,4],"st":{"DEX":4},"sk":["发现隐藏"],"mk":{"行猎":1,"惊弦":1},"mem":"林子里的第一只兔子"},{"id":"c_pet","L":"slot","t":"养了一只","d":"从小跟你一起长大的那一只。它头一眼看见的是你。","at":[0,2],"st":{"FTH":2,"VGR":2},"sk":["畜牧"],"mk":{"魔梭":2},"fl":["pet"],"mem":"它头一眼看见的是我"},{"id":"c_fight","L":"slot","t":"打架打红了眼","d":"三个大人才把你按住。","at":[1,3],"st":{"STR":2,"VGR":2},"mk":{"沸血":1},"mem":"手背上那一跳一跳的筋","b":{"t":"把人打伤了","st":{"STR":4},"hook":"那家人到现在还记着"}},{"id":"c_dance","L":"slot","t":"在广场上看剑舞","d":"你学着那一步侧身，学了一个夏天。","at":[1,3],"st":{"DEX":4},"mk":{"死舞":1},"mem":"那一个夏天的侧身"},{"id":"c_sneak","L":"slot","t":"跟着一个不留名字的人学了几手","d":"“问我师承？我说了你也查不到。”","at":[2,4],"need":{"anyplace":["ak_alley","ak_ring","jy_reed","rose","dream","jinmie"]},"st":{"DEX":4},"sk":["隐匿"],"mk":{"无形":2},"mem":"没有名字的那个人"},{"id":"c_starfall","L":"slot","t":"考进星坠冒险者学院","d":"十一岁上岩台，八张床和燕麦粥。往后六年，你的少年押在这里。","at":[2,2],"st":{"MIND":2,"MANA":2},"fl":["xz"],"mem":"十一岁的岩台","star":1},{"id":"c_audit","L":"slot","t":"去星坠旁听","d":"公开旁听一次三十到八十便士。旁听不算入学。","at":[3,5],"need":{"notfl":["xz"]},"st":{"MIND":2,"MANA":2},"sk":["施法"],"mk":{"洪流":1},"mem":"旁听席最后一排"},{"id":"c_porter","L":"slot","t":"给小队当杂役","d":"背包、举灯、守行李。没记名，不算下井。","at":[5,5],"need":{"anyplace":["ak_ring","ak_shed","ak_alley","hedeng"]},"st":{"DEX":2,"VGR":2},"sk":["旅行"],"mk":{"行猎":1},"mem":"井口那一层的风","hook":"跟着下过井口那一层，没记名"},{"id":"c_squire","L":"slot","t":"给骑士当鞍前侍从","d":"灰披风，没有纹。擦他的甲，喂他的马。","at":[3,4],"need":{"anyfl":["knighthouse"],"anyplace":["baiyuan","jy_baishi","lumei"]},"st":{"STR":4,"VGR":4},"sk":["骑术"],"mk":{"渊垒":1,"摧锋":1},"mem":"他穿旧的那一身甲","who":"一位叙任过的骑士"},{"id":"c_apprentice","L":"slot","t":"钟楼区的记名学徒","d":"一块白松木的小牌挂在老师那块牌底下。头一年不领钱。","at":[2,4],"need":{"anyplace":["ak_ring","ak_alley","ak_shed"]},"st":{"DEX":2,"MIND":2},"sk":["细工"],"mk":{"千锤":1},"mem":"白松木的小牌","hook":"学徒的年头还没满"},{"id":"c_xz_survive","L":"slot","t":"星坠·生存庭","d":"“打不过可以跑，跑不掉才是死。”老多恩那一门挂科的人最多。","at":[3,5],"need":{"fl":["xz"]},"st":{"MIND":2,"DEX":2},"sk":["再生"],"mk":{"诡刃":1,"渊垒":1},"mem":"生存庭","xz":1},{"id":"c_xz_arms","L":"slot","t":"星坠·武技馆","d":"木剑、木盾，一天八个时段。","at":[3,5],"need":{"fl":["xz"]},"st":{"MIND":2,"DEX":2},"sk":["武器熟练度"],"mk":{"摧锋":1,"死舞":1},"mem":"武技馆","xz":1},{"id":"c_xz_spell","L":"slot","t":"星坠·术式楼","d":"夜里把魔导灯和晶匣拆了重装，搭到天亮。","at":[3,5],"need":{"fl":["xz"]},"st":{"MIND":2,"DEX":2},"sk":["施法"],"mk":{"洪流":1,"真理":1},"mem":"术式楼","xz":1},{"id":"c_xz_med","L":"slot","t":"星坠·圣堂医务所","d":"学院里的圣堂医务所，伤员从模拟层抬上来。","at":[3,5],"need":{"fl":["xz"]},"st":{"MIND":2,"DEX":2},"sk":["炼药"],"mk":{"悲悯":1},"mem":"圣堂医务所","xz":1},{"id":"c_xz_sim","L":"slot","t":"星坠·地下模拟层","d":"森林、雪原、洞窟、遗迹，一层一层考。","at":[3,5],"need":{"fl":["xz"]},"st":{"MIND":2,"DEX":2},"sk":["发现隐藏"],"mk":{"行猎":1,"阵剑":1},"mem":"地下模拟层","xz":1},{"id":"c_xz_market","L":"slot","t":"星坠·旧装备市集","d":"学长留下的旧甲，便宜，量足，有一块凹痕。","at":[3,5],"need":{"fl":["xz"]},"st":{"MIND":2,"DEX":2},"sk":["鉴定"],"mk":{"千锤":1,"天平":1},"mem":"旧装备市集","xz":1},{"id":"c_reed_flood","L":"slot","t":"涨水那一夜搬家","d":"芦苇席卷起来，铜锣敲了三遍。","at":[0,2],"need":{"anyplace":["jy_reed","hedeng"]},"st":{"VGR":4},"mk":{"渊垒":1},"mem":"涨水那一夜搬家","loc":1},{"id":"c_ban_soup","L":"slot","t":"施汤棚的第一碗汤","d":"老骑士班盛给你的。他那一身旧甲还挂在棚子的墙上。","at":[0,3],"need":{"anyplace":["jy_reed","jy_baishi"]},"st":{"VGR":2,"FTH":2},"mk":{"渊垒":1},"who":"班（河岸施汤棚的老骑士）","mem":"施汤棚的第一碗汤","loc":1},{"id":"c_plough_ride","L":"slot","t":"坐在犁伯的肩上看麦","d":"“我曾祖父坐过它的肩，我也坐过。”","at":[0,2],"need":{"anyplace":["cx_farm"]},"st":{"VGR":2,"MIND":2},"mk":{"枯荣":1},"mem":"坐在犁伯的肩上看麦","loc":1},{"id":"c_marta","L":"slot","t":"看玛尔塔练冲锋","d":"“会骑马和会冲锋是两回事。”","at":[1,4],"need":{"anyplace":["baiyuan"]},"st":{"STR":2,"DEX":2},"mk":{"摧锋":1,"渊垒":1},"who":"玛尔塔（白鸢骑士城的教习骑士）","mem":"看玛尔塔练冲锋","loc":1},{"id":"c_choir","L":"slot","t":"唱诗席最前一排","d":"祝圣日领唱圣歌，钟声从山顶滚下来。","at":[0,3],"need":{"anyplace":["xingguan"]},"st":{"FTH":4},"mk":{"悲悯":1},"mem":"唱诗席最前一排","loc":1},{"id":"c_queue","L":"slot","t":"替排号的人守号","d":"天亮以前，排在你守的那一段里的人，一个也不能少。","at":[2,5],"need":{"anyplace":["xingguan"]},"st":{"VGR":2,"FTH":2},"mk":{"悲悯":1,"断罪":1},"who":"卡缇娅（白烛治疗院首席）","mem":"替排号的人守号","loc":1},{"id":"c_lawbook","L":"slot","t":"挂在脖子上的《法碑识字》","d":"把字读准，有多要紧。","at":[0,2],"need":{"anyplace":["jinmie"]},"st":{"MIND":4},"mk":{"铁律":1},"mem":"挂在脖子上的《法碑识字》","loc":1},{"id":"c_lamp_fix","L":"slot","t":"在公共学堂学修电灯","d":"电车、轨道信号、一盏灯为什么亮。","at":[1,4],"need":{"anyplace":["jinmie"]},"st":{"MIND":2,"MANA":2},"mk":{"真理":1,"解构":1},"mem":"在公共学堂学修电灯","loc":1},{"id":"c_trial_day","L":"slot","t":"审判日看贵族被剥权","d":"台上的人摘了印，台下没有一个人出声。","at":[2,5],"need":{"anyplace":["jinmie"]},"st":{"MIND":2,"FTH":2},"mk":{"断罪":1,"铁律":1},"mem":"审判日看贵族被剥权","loc":1},{"id":"c_lizard","L":"slot","t":"牵蜥的孩子","d":"驮蜥停下来舔一舔空气，舔完不肯走的那道门，别进。","at":[1,4],"need":{"anyplace":["ak_ring","ak_shed"]},"st":{"DEX":2,"VGR":2},"mk":{"行猎":1,"魔梭":1},"mem":"牵蜥的孩子","loc":1},{"id":"c_names","L":"slot","t":"在名单墙下数名字","d":"一行一行数下去，数到天黑。","at":[0,3],"need":{"anyplace":["ak_ring"]},"st":{"FTH":2,"MIND":2},"mk":{"悲悯":1},"mem":"在名单墙下数名字","loc":1},{"id":"c_barda","L":"slot","t":"听芭妲讲了一个下午的井下","d":"她进过四十层，腿废了。","at":[1,5],"need":{"anyplace":["ak_shed","ak_ring"]},"st":{"MIND":4},"mk":{"行猎":1},"who":"芭妲（外环棚区的老向导）","mem":"听芭妲讲了一个下午的井下","loc":1},{"id":"c_watch","L":"slot","t":"替暗市摊贩望风","d":"巡卫来了吹一声口哨，一枚便士一回。","at":[0,3],"need":{"anyplace":["ak_alley"]},"st":{"DEX":4},"mk":{"无形":1,"天平":1},"mem":"替暗市摊贩望风","loc":1},{"id":"c_teelis","L":"slot","t":"灰巷坡口那一碗汤","d":"独眼的退役女盾卫推着车，从不欺负灰巷跑腿的孩子，往你行囊里多塞两块蜜砖。","at":[0,4],"need":{"anyplace":["ak_alley"]},"st":{"VGR":2,"FTH":2},"mk":{"鼎镬":1},"who":"缇莉丝·灰锅（灰巷坡口推汤车的）","mem":"灰巷坡口那一碗汤","loc":1},{"id":"c_sella","L":"slot","t":"在鉴定所门口看人看接缝","d":"“没有他认不出的假货，只有他懒得说的真话。”","at":[1,4],"need":{"anyplace":["ak_ring"]},"st":{"MIND":4},"mk":{"解构":1},"who":"瑟兰（公会鉴定所主鉴）","mem":"在鉴定所门口看人看接缝","loc":1},{"id":"c_kodd","L":"slot","t":"被巡卫长睁一只眼","d":"他睁一只眼，你们不越线。","at":[1,4],"need":{"anyplace":["ak_alley"]},"st":{"DEX":2,"FTH":2},"mk":{"断罪":1},"who":"科达（下城巡卫长）","mem":"被巡卫长睁一只眼","loc":1},{"id":"c_geryl","L":"slot","t":"泊架底下捡到一头嗝龙","d":"雷云甩下来的幼体。它在城里打一个嗝，你赔一条街的玻璃。","at":[0,3],"need":{"anyplace":["gaolan"]},"st":{"DEX":2,"VGR":2},"mk":{"魔梭":2},"mem":"泊架底下捡到一头嗝龙","loc":1},{"id":"c_batu","L":"slot","t":"在苜铃兽苑拌饲丸","d":"“先喂饱四条腿的伙计。”","at":[1,4],"need":{"anyplace":["gaolan","beastcamp","ak_shed"]},"st":{"FTH":2,"VGR":2},"mk":{"魔梭":1},"who":"巴图·风缰（苜铃兽苑的饲师）","mem":"在苜铃兽苑拌饲丸","loc":1},{"id":"c_bees_split","L":"slot","t":"分蜂季跟着去捉蜂","d":"醉蜂落在谁的杯子上，那一杯你就别喝了。","at":[0,3],"need":{"anyplace":["lingwei"]},"st":{"DEX":2,"FTH":2},"mk":{"魔梭":1},"mem":"分蜂季跟着去捉蜂","loc":1},{"id":"c_bell_run","L":"slot","t":"跟带铃的跑一趟车","d":"到了地方不马上坐，先站着把气匀了。","at":[2,5],"need":{"anyplace":["lingwei","beastcamp"]},"st":{"DEX":4},"mk":{"行猎":1},"mem":"跟带铃的跑一趟车","loc":1},{"id":"c_ring_once","L":"slot","t":"上誓场挨了一回","d":"叫人顶出圈，爬起来，没往后退那半步。","at":[2,5],"need":{"anyplace":["horn"]},"st":{"STR":2,"VGR":2},"mk":{"摧锋":1,"沸血":1},"who":"穆拉（苍焰誓场的裁者）","mem":"上誓场挨了一回","loc":1},{"id":"c_night_watch","L":"slot","t":"替一个不认识的人守到天亮","d":"中间不换人。编号小馆里有人肯朝你点头。","at":[1,5],"need":{"anyplace":["bone"]},"st":{"FTH":4},"mk":{"悲悯":1,"铁律":1},"mem":"替一个不认识的人守到天亮","loc":1},{"id":"c_moondeer","L":"slot","t":"等月鹿","d":"心里藏着事的人，它绕着走。","at":[0,4],"need":{"anyplace":["biqiong","linshi"]},"st":{"FTH":4},"mk":{"枯荣":1},"mem":"等月鹿","loc":1},{"id":"c_bow_haggle","L":"slot","t":"学射箭，也学跟外人讲价","d":"翠冠的孩子从小学两件事。","at":[1,4],"need":{"anyplace":["biqiong","linshi"]},"st":{"DEX":4},"mk":{"惊弦":1,"天平":1},"mem":"学射箭，也学跟外人讲价","loc":1},{"id":"c_thousand","L":"slot","t":"敲满一千下废铁料","d":"“一锤都糊弄不得。”","at":[1,4],"need":{"anyplace":["forge"]},"st":{"STR":4},"mk":{"千锤":2},"who":"葛瑞森·铁砧（三锤山铜坊的宗匠）","mem":"敲满一千下废铁料","loc":1},{"id":"c_vow_recite","L":"slot","t":"背自家那一段鳞誓","d":"背完才准下雪阶。","at":[0,3],"need":{"anyplace":["spine"]},"st":{"MIND":2,"FTH":2},"mk":{"渊垒":1},"mem":"背自家那一段鳞誓","loc":1},{"id":"c_mast","L":"slot","t":"上高帆当船童","d":"“船是一头老兽，上它的背以前得先打个招呼。”","at":[3,5],"need":{"anyplace":["yinfan","barge"]},"st":{"DEX":4},"mk":{"惊弦":1},"mem":"上高帆当船童","loc":1},{"id":"c_wall_night","L":"slot","t":"跟老兵在墙上站了一夜","d":"“你站的地方，就是墙。”","at":[2,5],"need":{"anyplace":["wall"]},"st":{"VGR":4},"mk":{"渊垒":2},"mem":"跟老兵在墙上站了一夜","loc":1},{"id":"c_river_lamp","L":"slot","t":"放河灯","d":"每一盏都漂向迷宫入口。","at":[0,2],"need":{"anyplace":["hedeng"]},"st":{"FTH":4},"mk":{"悲悯":1},"mem":"放河灯","loc":1},{"id":"c_nest_ear","L":"slot","t":"趴在王的身上听祂翻身","d":"青风之王翻一回身，天池上的风就停一回。","at":[0,1],"need":{"anyplace":["lake"]},"st":{"VGR":4},"mem":"趴在王的身上听祂翻身","loc":1},{"id":"c_nest_fish","L":"slot","t":"湖边的龙裔教你人话，喂你鱼","d":"隔些日子下来刻无风之日的那几个人。","at":[1,3],"need":{"anyplace":["lake"]},"st":{"MIND":4},"who":"刻无风之日的龙裔","mem":"湖边的龙裔教你人话，喂你鱼","loc":1},{"id":"c_nest_she1","L":"slot","t":"她来的那一回：认自己的半个名字","d":"壳里先响的两个音是你的，后两个音是她接上的。","at":[1,4],"need":{"anyplace":["lake"]},"st":{"FTH":4},"mk":{"极光":1},"who":"阿蕾缇娅","mem":"她来的那一回：认自己的半个名字","loc":1},{"id":"c_nest_wing","L":"slot","t":"第一次飞出风眼，掉进湖里","d":"","at":[2,4],"need":{"anyplace":["lake"]},"st":{"DEX":4},"mem":"第一次飞出风眼，掉进湖里","loc":1},{"id":"c_nest_peek","L":"slot","t":"偷看木栈上的人","d":"他们说话，你学着说。","at":[3,5],"need":{"anyplace":["lake"]},"st":{"MIND":2,"DEX":2},"mk":{"天平":1},"mem":"偷看木栈上的人","loc":1},{"id":"c_nest_she2","L":"slot","t":"她来的那一回：教你报一个凡人的名字","d":"十八岁的龙和十八岁的人，面板读出来同一个位阶。","at":[4,5],"need":{"anyplace":["lake"]},"st":{"FTH":2,"MIND":2},"who":"阿蕾缇娅","mem":"她来的那一回：教你报一个凡人的名字","loc":1},{"id":"c_nest_bell","L":"slot","t":"她来的那一回：教你听王的铃","d":"","at":[2,5],"need":{"anyplace":["lake"]},"st":{"FTH":2,"MANA":2},"mk":{"极光":1},"who":"阿蕾缇娅","mem":"她来的那一回：教你听王的铃","loc":1},{"id":"c_nest_fold","L":"slot","t":"她来的那一回：教你收翼","d":"收起来的翼，才是能带进人群里的翼。","at":[1,4],"need":{"anyplace":["lake"]},"st":{"DEX":2,"VGR":2},"who":"阿蕾缇娅","mem":"她来的那一回：教你收翼","loc":1},{"id":"c_nest_form","L":"slot","t":"化形那天，从湖里走上了木栈","d":"十八年里你是龙形。这一天你头一回化成了人。","at":[5,5],"need":{"anyplace":["lake"]},"st":{"MIND":2,"FTH":2},"mem":"化形那天，从湖里走上了木栈","loc":1},{"id":"c_saint_taken","L":"slot","t":"被接走的那一天","d":"圣堂的人上了门。家里人是哭着送的。","at":[0,2],"need":{"anyorg":["saint"]},"st":{"FTH":4},"mk":{"悲悯":1},"mem":"被接走的那一天","orgc":1,"who":"七位主祭里的一位"},{"id":"c_saint_seal","L":"slot","t":"七枚圣印前站到天亮","d":"两派的大人都来看过你。","at":[3,5],"need":{"anyorg":["saint"]},"st":{"FTH":2,"MIND":2},"mk":{"断罪":1},"mem":"七枚圣印前站到天亮","orgc":1},{"id":"c_legend_first","L":"slot","t":"第一次看见那一位出手","d":"天先变了颜色，然后才是声音。","at":[0,3],"need":{"anyorg":["legend","legend_pupil"]},"st":{"MANA":2,"MIND":2},"mem":"第一次看见那一位出手","orgc":1},{"id":"c_legend_name","L":"slot","t":"十五岁，顶不顶着这个姓出门","d":"有人在城门口认出了你的姓。","at":[4,5],"need":{"anyorg":["legend"]},"st":{"FTH":4},"mem":"十五岁，顶不顶着这个姓出门","orgc":1,"b":{"t":"换了一个名字出门","st":{"DEX":4},"hook":"用化名按的印，哪天被认出来是另一条线"}},{"id":"c_engaged","L":"slot","t":"那一桩婚约","d":"对方家里来人了。你可以去见，也可以不见。","at":[3,5],"need":{"anyorg":["fallen"]},"st":{"MIND":4},"mk":{"天平":1},"mem":"那一桩婚约","orgc":1,"b":{"t":"当众退了婚","st":{"FTH":4},"hook":"那一家记着这一回"}},{"id":"c_heirloom","L":"slot","t":"家里交给你一样东西","d":"当着家里的人交，把它的事讲一遍。故事跟着东西一起交下去。","at":[3,5],"need":{"anyorg":["fallen","knight_third","wallvet"]},"st":{"FTH":2,"MIND":2},"mem":"家里交给你一样东西","orgc":1},{"id":"c_wall_names","L":"slot","t":"那两个名字还挂在墙上","d":"每年停战纪念日，你站在墙下听人读名单。","at":[1,4],"need":{"anyorg":["list_wall"]},"st":{"FTH":4},"mk":{"悲悯":1},"mem":"那两个名字还挂在墙上","orgc":1},{"id":"c_crew_teach","L":"slot","t":"一团人各教你一手","d":"第一手是绑绳，第二手是看天，第三手是跑。","at":[1,4],"need":{"anyorg":["crew"]},"st":{"DEX":2,"STR":2},"mk":{"诡刃":1,"行猎":1},"mem":"一团人各教你一手","orgc":1},{"id":"c_nothing_lit","L":"slot","t":"人人都说你不成","d":"你还是天天起得最早。","at":[2,5],"need":{"anyorg":["nothing"]},"st":{"VGR":4},"mem":"人人都说你不成","orgc":1},{"id":"c_twin_split","L":"slot","t":"你们俩分开的那一年","d":"一个往东，一个往西。","at":[3,5],"need":{"anyorg":["twin"]},"st":{"FTH":2,"MIND":2},"mem":"你们俩分开的那一年","orgc":1},{"id":"c_earth_read","L":"slot","t":"三岁就认字，把家里人吓了一跳","d":"上一世的二十几年，压在一个三岁孩子的嘴里。","at":[0,0],"need":{"fl":["earth"]},"st":{"MIND":4},"mk":{"真理":1},"mem":"三岁就认字，把家里人吓了一跳","orgc":1},{"id":"c_earth_soap","L":"slot","t":"想做肥皂，方子全不对","d":"这里的油、碱、火都不一样。方向是对的，数得重算。","at":[0,2],"need":{"fl":["earth"]},"st":{"MIND":2,"DEX":2},"mk":{"解构":1},"mem":"想做肥皂，方子全不对","orgc":1,"b":{"t":"做出来了，可炸了半间屋","st":{"MIND":4},"hook":"邻居到现在还叫我小炼金"}},{"id":"c_earth_magic","L":"slot","t":"第一次看见魔法，上一世的常识丢了一半","d":"","at":[0,1],"need":{"fl":["earth"]},"st":{"MANA":4},"mk":{"洪流":1},"mem":"第一次看见魔法，上一世的常识丢了一半","orgc":1},{"id":"c_earth_song","L":"slot","t":"哼了一首这边没有的歌","d":"有人问你这是哪里的调子，你说不上来。","at":[1,4],"need":{"fl":["earth"]},"st":{"FTH":2,"MIND":2},"mem":"哼了一首这边没有的歌","orgc":1},{"id":"c_earth_slip","L":"slot","t":"差一点说漏了嘴","d":"","at":[2,5],"need":{"fl":["earth"]},"st":{"MIND":4},"mk":{"诡刃":1},"mem":"差一点说漏了嘴","orgc":1},{"id":"c_earth_how","L":"slot","t":"你打算怎么活这一世","d":"照着上一世的路子出人头地，安安稳稳过日子，还是躲开所有看起来像故事的事。","at":[4,5],"need":{"fl":["earth"]},"st":{"FTH":2,"MIND":2},"mem":"你打算怎么活这一世","orgc":1},{"id":"c_lp_name","L":"slot","t":"在名单上看见了上一世的名字","d":"刻在墙上，旁边是一个你认得的人的名字。","at":[1,4],"need":{"fl":["localpast"]},"st":{"FTH":4},"mk":{"悲悯":1},"mem":"在名单上看见了上一世的名字","orgc":1},{"id":"c_lp_friend","L":"slot","t":"上一世的战友，已经老了","d":"他在街口晒太阳。你走过去，他没认出你。","at":[3,5],"need":{"fl":["localpast"]},"st":{"MIND":2,"FTH":2},"mk":{"渊垒":1},"mem":"上一世的战友，已经老了","orgc":1,"who":"上一世的战友"},{"id":"c_y990","L":"slot","t":"990 年：台阶上的六天","d":"露玫城外城，民愿厅的书记死在染布河岸。你七岁，在台阶上坐了六天。","at":[0,0],"need":{"anyplace":["lumei"]},"st":{"MIND":2,"FTH":2},"mk":{"断罪":1},"mem":"台阶上的六天","year":1},{"id":"c_y994","L":"slot","t":"994 年：长垒南段外溢","d":"一夜之间三个村子。长夜将尽带出四百多人，折了十九个。你十一岁，是被带出来的那四百多人里的一个。","at":[2,2],"need":{"anyplace":["wall","cx_farm"]},"st":{"VGR":4},"mk":{"渊垒":1,"悲悯":1},"mem":"长垒南段外溢","year":1},{"id":"c_y995","L":"slot","t":"995 年：有人摔穿了下城旧教堂的屋顶","d":"委托厅的队名栏那一年添了九行。","at":[3,3],"need":{"anyplace":["ak_ring","ak_alley","ak_shed"]},"st":{"DEX":2,"MIND":2},"mem":"有人摔穿了下城旧教堂的屋顶","year":1},{"id":"c_y998","L":"slot","t":"998 年：灰巷大雨","d":"水漫上来，有个十五岁的女孩撬开了水闸，第七道坡口有人守着。","at":[4,4],"need":{"anyplace":["ak_alley"]},"st":{"VGR":2,"FTH":2},"mk":{"天平":1,"无形":1},"mem":"灰巷大雨","year":1},{"id":"c_y1000","L":"slot","t":"1000 年：星坠的元素炉逆流","d":"十七岁的尖子生用短杖压住了炉口。你在场。","at":[5,5],"need":{"fl":["xz"]},"st":{"MANA":4},"mk":{"洪流":1,"极光":1,"解构":1},"mem":"星坠的元素炉逆流","year":1}];
+const PATHS = [{"n":"摧锋","k":"cuifeng","xian":"巷口两个大孩子堵着你。你没退，抡起木棒照最前头那个砸下去，木棒断了，他退了半步。","hua":"别躲。你退半步，后面的人退一丈。","who":"斗技场看门的老剑斗士","xue":"斗技场外头的木剑场","mine":"我往前一步，后头的人就少退一步。"},{"n":"沸血","k":"feixue","xian":"打架打红了眼，三个大人才把你按住，手背上的筋跳了一夜才退下去。","hua":"点火容易收火难。真本事在收。","who":"公会深潜队里话最少的那个","xue":"北境狂战士的营火边","mine":"火是我的，收也得是我收。"},{"n":"熔心","k":"rongxin","xian":"炉子炸了一回火星，大人都躲，你伸手扶住那根要倒的火钳，手上一点烫疤也没有。","hua":"炉火不熄。","who":"炉城的一位炉脉师傅","xue":"炉城的炉脉坊","mine":"炉火不熄，是因为有人一直往里添。"},{"n":"洪流","k":"hongliu","xian":"你一发脾气，屋里起了风，窗纸鼓起来，桌上的灯一盏一盏灭了。","hua":"先学怎么停。","who":"高岚城老学校的一位教习","xue":"星坠施法院、高岚城老学校","mine":"放得出去不算本事，停得下来才算。"},{"n":"真理","k":"zhenli","xian":"先生出了一道谁也答不上的题。你没急着答，先把它拆成了三问。","hua":"凯尔萨斯之后无新说。","who":"白鹿书堡的一位抄写员","xue":"白鹿书堡、研究院的公开讲堂","mine":"凯尔萨斯之后，我想再添一句。"},{"n":"悲悯","k":"beimin","xian":"升降井边抬上来一个人，大人都在喊。你没跑，先按住了流血最凶的那一处。","hua":"先排队，再问是谁。","who":"白烛治疗院的一位修女","xue":"白烛治疗院、神殿医馆","mine":"排在最后的那一个，我也要看一眼。"},{"n":"断罪","k":"duanzui","xian":"孩子堆里打成一团，你站到中间，先问是谁先动的手，两边都愣住了。","hua":"先制止，再定罪。次序错了，后面全错。","who":"一位退下来的军法官","xue":"审判庭外的旁听席、公会结算科","mine":"先把刀按住，再听他说。"},{"n":"无形","k":"wuxing","xian":"捉迷藏你藏了一下午，最后是你自己出来的，谁也没找着。","hua":"问我师承？我说了你也查不到。","who":"一个不留名字的人","xue":"跟着那个不留名字的人","mine":"不是藏起来，是让事情在开打以前就结束。"},{"n":"绝影","k":"jueying","xian":"你走过晒谷场，一只鸡都没惊起来。看门的老狗抬头看了你一眼，又睡了。","hua":"我就是走路轻。","who":"一位边境的老斥候","xue":"跟着一位猎户、一位斥候","mine":"轻，是为了让该回去的人都回得去。"},{"n":"诡刃","k":"guiren","xian":"玩打仗你总是先装输，等他们追上来，你已经在他们背后了。","hua":"赢的不是更快的那一刀，是更晚的那一刀。","who":"一位商队护卫","xue":"佣兵行会、商队护卫","mine":"输一下不要紧，最后站着的是谁要紧。"},{"n":"惊弦","k":"jingxian","xian":"跟猎户射兔子。别人射兔子，你射的是兔子要跑的那一步。","hua":"射得到不等于射得穿。","who":"一位不借弓的老猎户","xue":"风铃的猎户、翠冠守望者","mine":"一箭就够，所以那一箭要等。"},{"n":"行猎","k":"xinglie","xian":"邻居家的孩子丢在林子里。三天前的脚印你也认得，天黑以前把她领了回来。","hua":"三天前的脚印也是脚印。","who":"公会搜救队里打头的那一个","xue":"边境猎队、公会搜救队","mine":"地会说话，我替它说给人听。"},{"n":"魔梭","k":"mosuo","xian":"你被野狗围住的时候，你养的那一只自己从窝里冲了出来。","hua":"我不打，我让它替我打。","who":"驯兽行的一位老师傅","xue":"驯兽行、苜铃兽苑","mine":"它替我打，我替它活着回去。"},{"n":"渊垒","k":"yuanlei","xian":"巷子里的狗扑过来，你站到了比你小的孩子前头，自己都不知道是怎么站过去的。","hua":"你站的地方，就是墙。","who":"一位长垒退下来的老守备","xue":"长垒守备、各城城防","mine":"墙是为了让后头的人回家。"},{"n":"死舞","k":"siwu","xian":"大孩子一拳挥过来，你没躲，侧了半步，他自己扑到了泥里。","hua":"你收得回来那一刀，才算你的刀。","who":"一位高岚城的剑豪","xue":"花冠决斗场、高岚城剑豪家","mine":"刀尖上那一下，我要收得回来。"},{"n":"阵剑","k":"zhenjian","xian":"你在刻工铺子里描了一年的字。有一天描完的那一张，纸自己亮了一下。","hua":"刻错一笔，剑还是剑。刻对一笔，它就不只是剑。","who":"一位符文刻工","xue":"刻工铺子、星环应用科","mine":"每一笔都刻对，剑就会替我说话。"},{"n":"极光","k":"jiguang","xian":"吵架吵急了一攥拳，指缝里漏出光，把屋里的灯烧了。","hua":"一次就得够。极光没有第二次。","who":"圣堂骑士团的一位骑士","xue":"星坠施法院、圣堂骑士团","mine":"只有一次，那就照得够亮。"},{"n":"天平","k":"tianping","xian":"两条街的孩子为一块空地要打群架。最后是你开的口，两边都散了。","hua":"谈崩了要能走出去，这才叫谈。","who":"公会交涉科的一位老交涉人","xue":"公会交涉科、商会","mine":"桌上的每一个人，都得走得出去。"},{"n":"鼎镬","k":"dinghuo","xian":"赶路的车坏在半道上，大人们干等着。你拿剩下的干粮和路边的野菜煮了一锅，够十二个人吃。","hua":"有什么就煮什么。","who":"一位半身人的随队厨子","xue":"旅店后厨、公会野外课","mine":"这锅煮得熟，就没有人饿着回去。"},{"n":"千锤","k":"qianchui","xian":"你打的第一把小刀裂了。你当着铺子里所有人的面把它砸了，师傅那天多看了你一眼。","hua":"裂了就是裂了。刻进图纸。","who":"一位当众砸过自己东西的老铁匠","xue":"炉城四支、各地锻场","mine":"砸掉的那一把，我记着。"},{"n":"枯荣","k":"kurong","xian":"母亲说那一片地种不活。你蹲在地头摸了半天土，第二年那里长出了全村最好的一垄。","hua":"让它长，也让它落。","who":"一位外环封土带的药师","xue":"碧穹的德鲁伊环、库米罗妮的神殿","mine":"落下去的，也是来年的土。"},{"n":"铁律","k":"tielv","xian":"店里的账对不上，大人们吵了一夜。你把三个月的账一页一页翻回去，找出了少的那一笔。","hua":"契约第七条。逾期十四日。执行。","who":"一位黑耀法务厅的书记","xue":"黑耀法务厅、公会结算科","mine":"写下来的，就不会被忘掉。"},{"n":"解构","k":"jiegou","xian":"铺子里来了一件谁也认不出的东西。别人看它的正面，你先看它的接缝。","hua":"看懂它是怎么做出来的，然后写下来。","who":"公会鉴定所的一位老鉴定师","xue":"公会鉴定所、星环、研究院","mine":"拆开它，是为了下一个人不用再拆。"}];
+const GUIDE_BY = {"渊垒|jy_reed":"班（河岸施汤棚的老骑士）","渊垒|jy_baishi":"班（河岸施汤棚的老骑士）","悲悯|xingguan":"卡缇娅（白烛治疗院首席）","解构|ak_ring":"瑟兰（公会鉴定所主鉴）","鼎镬|ak_alley":"缇莉丝·灰锅（灰巷坡口推汤车的）","魔梭|gaolan":"巴图·风缰（苜铃兽苑的饲师）","千锤|forge":"葛瑞森·铁砧（三锤山铜坊的宗匠）","行猎|ak_shed":"芭妲（外环棚区的老向导）","断罪|ak_alley":"科达（下城巡卫长）","摧锋|horn":"穆拉（苍焰誓场的裁者）","摧锋|baiyuan":"玛尔塔（白鸢骑士城的教习骑士）"};
+const LEGEND_BY = {"human":"苍风·岚野（岚野家隔一代出一个到了风口上比风还快的孩子）","halfling":"派派·锅莓（锅莓家菜谱最后一页记着这样的孩子）","halforc":"加兰·莫特（半兽人报谱先报母亲，他是父亲那一头）","merfolk":"薇赛拉·洛（洛家的后人不被深海召回）","tiefling":"阿卡夏·暮步（她自己就是不知道父亲是谁的孩子）","dwarf":"麦格尼·石雷（断崖一支的孩子感得到石头）","dragonborn":"赫尔曼·赤鳞（村里孩子往他尾甲上系彩绳）","beastkin":"烈刃·狮原（白碑草原狮原部）"};
+const STAT = [['STR', '力量'], ['DEX', '敏捷'], ['MANA', '魔力'], ['MIND', '精神'], ['VGR', '体魄'], ['FTH', '感应']];
+const LAYERS = [
+  { k: 'race', g: '根', h: '种族', q: '你生下来是哪一族？这是第一道岔路。' },
+  { k: 'sub', g: '干', h: '支系', q: '哪一支？' },
+  { k: 'place', g: '枝', h: '生在哪', q: '你在哪里睁开眼？' },
+  { k: 'soul', g: '结', h: '魂', q: '睁眼的那一刻，你记得什么？' },
+  { k: 'blood', g: '结', h: '血', q: '你身上流着什么样的血？' },
+  { k: 'month', g: '结', h: '生月', q: '你生在哪个月？' },
+  { k: 'org', g: '杈', h: '谁把你养大', q: '把你养大的，是什么样的人家？' },
+  { k: 'omen', g: '芽', h: '天生的兆头', q: '小时候，家里人说你有个怪毛病。掷出了三颗，挑一颗。十八岁觉醒那天，它会变成真的。' },
+  { k: 's0', g: '叶', h: '六到八岁', slot: 0 }, { k: 's1', g: '叶', h: '八到十岁', slot: 1 }, { k: 's2', g: '叶', h: '十到十二岁', slot: 2 },
+  { k: 's3', g: '叶', h: '十二到十四岁', slot: 3 }, { k: 's4', g: '叶', h: '十四到十六岁', slot: 4 }, { k: 's5', g: '叶', h: '十六到十八岁', slot: 5 },
+  { k: 'dao', g: '果', h: '立道', q: '十二年里亮得最深的那一条，立起来。' },
+];
+const $ = (s) => document.querySelector(s), esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BY = Object.fromEntries(NODES.map((n) => [n.id, n]));
+const PBY = Object.fromEntries(PATHS.map((p) => [p.n, p]));
+let picks = {}, cur = 0, more = false, writing = false, reroll = 0, faceOf = null;
+
+/* ---------- 走过的那一条攒出来的东西 ---------- */
+function blank() { return { fl: new Set(), mk: {}, st: {}, sk: [], who: [], hook: [], mem: [], used: new Set(), src: {} }; }
+function add(c, n, face, tag) {
+  const o = face === 'b' && n.b ? Object.assign({}, n, n.b, { mk: n.b.mk || n.mk }) : n;
+  for (const k in o.st || {}) c.st[k] = (c.st[k] || 0) + o.st[k];
+  for (const s of o.sk || []) if (!c.sk.includes(s)) c.sk.push(s);
+  for (const p in o.mk || {}) { c.mk[p] = (c.mk[p] || 0) + o.mk[p]; if (!o.kind) (c.src[p] = c.src[p] || []).push(o.t); }          // 缘起只记把你领到这条路上的事，命路自己那几张不算
+  for (const f of o.fl || []) c.fl.add(f);
+  if (o.who) { const nm = o.who.split('（')[0], j = c.who.findIndex((x) => x.split('（')[0] === nm); if (j >= 0) c.who[j] = o.who.length > c.who[j].length ? o.who : c.who[j]; else c.who.push(o.who); }
+  if (o.hook) c.hook.push(o.hook);
+  if (o.mem) c.mem.push(o.mem);
+}
+function ctx(upto) {
+  const c = blank();
+  for (let i = 0; i < upto; i++) {
+    const L = LAYERS[i], p = picks[L.k]; if (!p || p.id === '-' || L.k === 'dao') continue;
+    const n = nodeOf(p, c);
+    if (L.k === 'race') c.race = n.race || 'custom';
+    if (L.k === 'sub') c.sub = n.sub;
+    if (L.k === 'place') c.place = n.place || 'custom';
+    if (L.k === 'org') { c.org = n.id.replace(/^o_/, ''); if (c.org === 'legend') c.who.push((LEGEND_BY[c.race] || '一位传奇').replace('（', '（你的父亲或母亲。')); }
+    if (L.k === 'omen') c.omen = n;
+    if (L.slot != null) c.used.add(n.id);
+    c[L.k + 'N'] = n;
+    add(c, n, p.face, L.k);
+  }
+  return c;
+}
+/* 选项的本体：普通节点、命路的三种牌、自己写的那一枝 */
+function nodeOf(p, c) {
+  if (p.custom) return p.custom;
+  if (/^p[xyz]2?_/.test(p.id)) return pathCard(p.id, c);
+  return BY[p.id] || { id: p.id, t: '？' };
+}
+function pathCard(id, c) {
+  const [, kind, n] = id.match(/^p([xyz]2?)_(.+)$/), P = PBY[n];
+  const guide = (c && GUIDE_BY[n + '|' + c.place]) || P.who;
+  if (kind[0] === 'x') return { id, kind: 'xian', path: n, t: '露出来：' + n, d: P.xian, img: 'path_' + P.k, two: [{ t: '接住它', s: '这一路往前一步，后头开出新的牌', face: 'a' }, { t: '压下去', s: '怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回', face: 'b' }],
+    mk: { [n]: 1 }, fl: ['x_' + n], mem: '那一回，' + n + '露了出来', b: { t: '把它压了下去', st: { MIND: 2, FTH: 2 }, mk: {}, fl: [kind === 'x2' ? 'yy_' + n : 'y_' + n], mem: '压下去的那一回' } };
+  if (kind === 'y') return { id, kind: 'yin', path: n, t: '有人认出来：' + guide, d: '他告诉你，你会的那一手，这一路叫' + n + '。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“' + P.hua + '”', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['g_' + n], who: guide + '（引你走' + n + '的人）', mem: '他说这一路叫' + n };
+  return { id, kind: 'xue', path: n, t: '去学：' + P.xue, d: '那一路的学处。开局手里多一门 Rare 的技艺（名字照这一路的流派定，样张里不起名）。', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['s_' + n], sk: [], mem: '在' + P.xue.split('、')[0] + '的头几课' };
+}
+
+/* ---------- 长在哪：这一层能长出什么 ---------- */
+const has = (a, x) => Array.isArray(a) && a.includes(x);
+function grows(n, c, L) {
+  const nd = n.need || {};
+  if (L.k === 'sub') return has(nd.race, c.race);
+  if (L.k === 'place') {
+    if (c.race === 'truedragon') return has(nd.race, 'truedragon');
+    if (c.race === 'custom') return n.id === 'p_elsewhere';
+    return has(nd.race, c.race) || has(nd.sub, c.sub) || has(nd.orrace, c.race);
+  }
+  if (c.race === 'truedragon' && (L.k === 'org' || L.slot != null) && !(has(nd.race, 'truedragon') || has(nd.anyplace, 'lake'))) return false;
+  if (nd.race && !has(nd.race, c.race)) return false;
+  if (nd.notrace && has(nd.notrace, c.race)) return false;
+  if (nd.notplace && has(nd.notplace, c.place)) return false;
+  if (nd.fl && !nd.fl.every((f) => c.fl.has(f))) return false;
+  if (nd.notfl && nd.notfl.some((f) => c.fl.has(f))) return false;
+  const anys = ['anyplace', 'anysub', 'anysub2', 'anyfl', 'anyorg'].filter((k) => nd[k]);
+  if (anys.length && !anys.some((k) => (k === 'anyplace' ? has(nd[k], c.place) : k === 'anyfl' ? nd[k].some((f) => c.fl.has(f)) : k === 'anyorg' ? has(nd[k], c.org) : has(nd[k], c.sub)))) return false;
+  return true;
+}
+function rnd(seed) { let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
+const seedOf = (i) => LAYERS.slice(0, i).map((L) => (picks[L.k] || {}).id || '').join('|');
+function options(i) {
+  const L = LAYERS[i], c = ctx(i);
+  if (L.k === 'dao') return { c, list: [] };
+  let list;
+  if (L.slot != null) {
+    list = NODES.filter((n) => n.L === 'slot' && n.at[0] <= L.slot && L.slot <= n.at[1] && !c.used.has(n.id) && grows(n, c, L));
+    if (c.race === 'truedragon') list = list.filter((n) => has((n.need || {}).anyplace, 'lake'));
+    if (c.fl.has('xz') && L.slot >= 3) list = list.filter((n) => n.xz || n.year);
+    const pc = [];
+    for (const P of PATHS) {
+      const m = c.mk[P.n] || 0, n = P.n;
+      if (m >= 3 && !c.fl.has('x_' + n) && !c.fl.has('y_' + n)) pc.push('px_' + n);
+      else if (m >= 5 && c.fl.has('y_' + n) && !c.fl.has('x_' + n) && !c.fl.has('yy_' + n)) pc.push('px2_' + n);
+      else if (c.fl.has('x_' + n) && !c.fl.has('g_' + n)) pc.push('py_' + n);
+      else if (c.fl.has('g_' + n) && !c.fl.has('s_' + n)) pc.push('pz_' + n);
+    }
+    const r = rnd(seedOf(i)), w = (n) => (n.year ? 4 : n.orgc ? 3 : n.loc ? 2.5 : n.xz ? 2 : n.star ? 2.2 : 1) + r();
+    list = pc.map((id) => pathCard(id, c)).concat(list.sort((a, b) => w(b) - w(a)));
+  } else {
+    list = NODES.filter((n) => n.L === L.k && grows(n, c, L));
+    if (L.k === 'omen') {
+      const r = rnd(seedOf(i) + '#' + reroll), w = (n) => r() + (has(n.boost, c.place) ? 0.9 : 0);
+      list = list.map((n) => [w(n), n]).sort((a, b) => b[0] - a[0]).slice(0, 3).map((x) => x[1]);
+    } else if (L.k === 'org' || L.k === 'place') {
+      const spec = (n) => (n.need && (n.need.anyplace || n.need.sub || n.need.anysub || n.need.anyfl) ? 1 : 0);
+      list = list.slice().sort((a, b) => spec(b) - spec(a));
+    }
+  }
+  return { c, list };
+}
+/* 这一层要不要跳过 */
+function skip(i) {
+  const L = LAYERS[i], c = ctx(i);
+  if (L.k === 'sub') return !NODES.some((n) => n.L === 'sub' && has((n.need || {}).race, c.race));
+  if ((L.k === 'soul' || L.k === 'blood') && c.race === 'truedragon') return true;
+  return false;
+}
+function firstOpen() { for (let i = 0; i < LAYERS.length; i++) { if (picks[LAYERS[i].k]) continue; if (skip(i)) { picks[LAYERS[i].k] = { id: '-' }; continue; } return i; } return LAYERS.length; }
+
+/* ---------- 挑一枝、换一枝 ---------- */
+function stillGrows(i) {
+  const L = LAYERS[i], p = picks[L.k]; if (!p || p.id === '-' || p.custom) return true;
+  if (L.k === 'dao') return true;
+  const { c } = options(i);
+  if (L.slot != null) { if (/^p/.test(p.id)) return options(i).list.some((n) => n.id === p.id); const n = BY[p.id]; return n && grows(n, c, L) && !c.used.has(n.id) && !(c.fl.has('xz') && L.slot >= 3 && !(n.xz || n.year)); }
+  if (L.k === 'omen') return true;
+  const n = BY[p.id]; return !!n && grows(n, c, L);
+}
+function choose(i, id, face, custom) {
+  const L = LAYERS[i];
+  picks[L.k] = custom ? { id: 'cu', custom } : { id, face };
+  if (L.k === 'race') delete picks.sub;
+  const dropped = [];
+  for (let j = i + 1; j < LAYERS.length; j++) {
+    const K = LAYERS[j].k; if (!picks[K]) continue;
+    if (picks[K].id === '-') { delete picks[K]; continue; }
+    if (K === 'dao') { delete picks[K]; continue; }
+    if (!stillGrows(j)) { dropped.push(nodeOf(picks[K], ctx(j)).t); delete picks[K]; }
+  }
+  if (dropped.length) toast('接不上的落下来了：' + dropped.join('、'));
+  more = false; writing = false; faceOf = null;
+  cur = firstOpen();
+  render();
+}
+
+/* ---------- 画 ---------- */
+const chips = (n, c) => {
+  const o = [];
+  for (const [k, nm] of STAT) if (n.st && n.st[k]) o.push(`<span class="chip st"><i>${k}</i>${nm}+${n.st[k]}</span>`);
+  for (const s of n.sk || []) o.push(`<span class="chip sk"><i>会</i>${esc(s)}</span>`);
+  for (const p in n.mk || {}) o.push(`<span class="chip mk"><i>痕</i>${esc(p)}${n.mk[p] > 1 ? '×' + n.mk[p] : ''}</span>`);
+  if (n.who) o.push(`<span class="chip p">认得一个人</span>`);
+  if (n.hook) o.push(`<span class="chip x">背着一桩事</span>`);
+  if (n.star) o.push(`<span class="chip star">${'★'.repeat(n.star)}</span>`);
+  return o.join('');
+};
+function optHTML(n, i, c, on) {
+  const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (n.img ? '' : ' noimg'), img = n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
+  let d = n.d || '';
+  if (n.id === 'o_legend') d += ' 这一枝上，那一位是' + (LEGEND_BY[c.race] || '一位传奇') + '。';
+  const two = faceOf === n.id ? `<span class="two">${(n.two || [{ t: n.t, s: '这一面', face: 'a' }, { t: n.b.t, s: '那一面', face: 'b' }]).map((x) => `<button type="button" data-face="${x.face}" data-id="${esc(n.id)}">${esc(x.t)}<small>${esc(x.s)}</small></button>`).join('')}</span>` : '';
+  return `<div role="button" tabindex="0" class="op${kind}${on ? ' on' : ''}" data-op="${esc(n.id)}" data-k="${n.kind === 'xian' ? '露出来' : n.kind === 'yin' ? '有人认出来' : n.kind === 'xue' ? '学处' : ''}">${img}<b>${esc(n.t)}</b><span class="dd">${esc(d)}</span><span class="cs">${chips(n, c)}${n.b || n.two ? '<span class="chip x">两面，点开挑一面</span>' : ''}</span>${two}</div>`;
+}
+function render() {
+  // 走过的那一条
+  let t = '';
+  LAYERS.forEach((L, i) => {
+    const p = picks[L.k]; if (p && p.id === '-') return;
+    const n = p ? (L.k === 'dao' ? { t: p.path || '还没认路' } : nodeOf(p, ctx(i))) : null;
+    t += `<button type="button" class="knot${i === cur ? ' now' : ''}${!p && i !== cur ? ' todo' : ''}" data-go="${i}"><i>${L.g}·${L.h}</i><b>${n ? esc(p.face === 'b' && n.b ? n.b.t : n.t) : '…'}</b></button>`;
+  });
+  $('#trail').innerHTML = t;
+  const kn = $('#trail .knot.now'), tr = $('#trail'); if (kn) tr.scrollLeft = kn.offsetLeft - tr.clientWidth / 2 + kn.clientWidth / 2;
+  side();
+  if (cur >= LAYERS.length) return endPage();
+  $('#end').classList.remove('on'); $('#lay').style.display = '';
+  const L = LAYERS[cur];
+  if (L.k === 'dao') return daoPage();
+  const { c, list } = options(cur), on = (picks[L.k] || {}).id;
+  const head = list.filter((n) => n.kind), rest = list.filter((n) => !n.kind), shown = head.concat(more ? rest : rest.slice(0, L.slot != null ? 4 : ['race', 'sub', 'month'].includes(L.k) ? 12 : 6));
+  const q = L.q || (L.slot != null ? '这两年，你在做什么？' + (c.fl.has('xz') && L.slot >= 3 ? '（你的少年押在星坠了，长得出来的是学院里的事）' : '') : '');
+  $('#lay').innerHTML = `<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p><div class="opts">${shown.map((n) => optHTML(n, cur, c, n.id === on)).join('')}</div>
+<div class="more">${rest.length > shown.length - head.length ? `<button class="btn" data-a="more">更多（这一层一共长得出 ${rest.length} 枝）</button>` : ''}<button class="btn" data-a="her">交给她</button><button class="btn" data-a="write">这一枝我自己写</button>${L.k === 'omen' ? '<button class="btn" data-a="reroll">再掷三颗</button>' : ''}</div>
+<div class="write${writing ? ' on' : ''}"><label for="w-t">写一句：这一枝是什么</label><input id="w-t" maxlength="60" placeholder="${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}">
+<div class="row"><div><label for="w-g">它给什么</label><select id="w-g"><option value="st">一项属性 +4</option><option value="sk">一门本事</option><option value="mk">一道命路的痕</option><option value="who">一个人</option><option value="hook">一件背着的事</option></select></div>
+<div><label for="w-v">给的是</label><select id="w-v"></select><input id="w-v2" maxlength="20" placeholder="写名字或者那件事" style="display:none"></div></div>
+<button class="btn hot" data-a="wok">就这一枝</button></div>`;
+  fillWrite();
+}
+function fillWrite() {
+  const g = $('#w-g'); if (!g) return;
+  const sel = $('#w-v'), inp = $('#w-v2'), v = g.value;
+  if (v === 'st') sel.innerHTML = STAT.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  else if (v === 'mk') sel.innerHTML = PATHS.map((p) => `<option>${p.n}</option>`).join('');
+  sel.style.display = v === 'st' || v === 'mk' ? '' : 'none'; inp.style.display = v === 'st' || v === 'mk' ? 'none' : '';
+}
+function daoPage() {
+  const c = ctx(cur), rank = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]);
+  const top = rank[0][1], ties = rank.filter((x) => x[1] === top && top >= 3).map((x) => x[0]);
+  const pk = picks.dao || {}, sel = pk.path || (ties.length === 1 ? ties[0] : null);
+  let h = `<h2>立道<em>果</em></h2><p class="q">${top >= 3 ? '十二年里亮得最深的那一条，立起来。' : '哪一条都没亮够。十八岁命路那一步你自己挑，称号多一枚“还没认路的”。'}</p>`;
+  if (ties.length > 1) h += `<p class="q">两扇门一样亮，挑一扇。没挑的那一扇留成兼修的苗头。</p><div class="ties">${ties.map((n) => `<button class="btn${sel === n ? ' hot' : ''}" data-tie="${n}">${n}</button>`).join('')}</div>`;
+  if (sel) {
+    const P = PBY[sel], src = (c.src[sel] || []).slice(-3), guide = c.fl.has('g_' + sel) ? ((GUIDE_BY[sel + '|' + c.place]) || P.who) : '还没有人认出来';
+    const second = rank.find((x) => x[0] !== sel && x[1] >= 3);
+    h += `<div class="dao"><div class="big"><i class="em" style="background-image:url('img/path_${P.k}.webp')"></i><div><b style="font-size:20px;letter-spacing:.3em">${sel}</b><div class="q" style="margin:4px 0 0">${c.mk[sel]} 道痕</div></div></div>
+<dl><dt>缘起</dt><dd>${src.map(esc).join('｜') || '—'}</dd><dt>引路人</dt><dd>${esc(guide)}</dd><dt>老话</dt><dd>“${esc(P.hua)}”</dd><dt>兼修的苗头</dt><dd>${second ? second[0] : '—'}</dd><dt>头一道门</dt><dd>那一路共鸣那一阶的伟业（样张里不填）</dd></dl>
+<label class="q" for="d-mine" style="margin:0">我自己的一句：你怎么理解这条路。老话是前人的，这一句是你的。</label><input id="d-mine" maxlength="40" value="${esc(pk.mine || '')}" placeholder="${esc(P.mine)}">
+<div class="more"><button class="btn hot" data-a="daook" data-p="${sel}" data-s="${second ? second[0] : ''}">立住，去十八岁那天</button><button class="btn" data-a="mine">照灰字那一句</button></div></div>`;
+  } else if (top < 3) h += `<div class="more"><button class="btn hot" data-a="daook" data-p="" data-s="">先不认路，去十八岁那天</button></div>`;
+  $('#lay').innerHTML = h;
+}
+function side() {
+  const c = ctx(Math.min(cur, LAYERS.length));
+  $('#six').innerHTML = '<h4>六维<small>底子 9 加上走过的</small></h4>' + STAT.map(([k, n]) => { const v = Math.min(30, 9 + (c.st[k] || 0)); return `<div class="rw"><i>${n}</i><span class="bar"><s style="width:${(100 * v) / 30}%"></s></span><b>${v}</b></div>`; }).join('') + (c.sk.length ? `<p class="note">本事：${c.sk.map(esc).join('、')}</p>` : '');
+  $('#ring').innerHTML = PATHS.map((p) => { const m = c.mk[p.n] || 0; return `<span data-m="${Math.min(3, m)}" title="${p.n} ${m} 道痕" style="background-image:url('img/path_${p.k}.webp')"><b>${p.n}</b></span>`; }).join('');
+  $('#who').innerHTML = c.who.length ? c.who.map((x) => `<li>${esc(x)}</li>`).join('') : '<li class="e">还没有</li>';
+  $('#hook').innerHTML = c.hook.length ? c.hook.map((x) => `<li>${esc(x)}</li>`).join('') : '<li class="e">还没有</li>';
+}
+function short(t) { return String(t || '').split(/[·（(]/)[0]; }
+function endPage() {
+  $('#lay').style.display = 'none';
+  const c = ctx(LAYERS.length), d = picks.dao || {}, P = d.path ? PBY[d.path] : null;
+  const place = short(c.placeN && c.placeN.t), orgT = c.orgN ? c.orgN.t : '寻常人家';
+  const kid = /(孩子|弟子|学徒|末裔|候补|团宠|少东家|那一个|另一半|十八年|长大的|药罐子)$/.test(orgT) ? orgT : orgT + '的孩子';
+  let book = P ? `《${kid}，十八岁那天走到了${P.n}的门口》` : `《${kid}，到十八岁还没认路》`;
+  if (c.fl.has('earth')) book = `《带着上一世记忆的我，这一世在${place}当了${kid}》`;
+  if (c.fl.has('localpast')) book = `《上一世死在墙上的我，三十年后又在${place}睁开了眼》`;
+  if (c.org === 'nothing') book = `《觉醒前什么都没亮的我，在${place}攒了十八年人情》`;
+  if (c.org === 'saint') book = `《被圣堂放出来的圣子候补，在井口领到了一张见习旅印》`;
+  if (c.org === 'legend') book = `《${short(LEGEND_BY[c.race] || '传奇')}的孩子，不想顶着这个姓出门》`;
+  if (c.race === 'truedragon') book = '《破壳十八年的幼龙，今天头一回化成了人形》';
+  const lit = PATHS.filter((p) => (c.mk[p.n] || 0) >= 3).length, mx = Math.max(0, ...PATHS.map((p) => c.mk[p.n] || 0));
+  const T = [];
+  if (mx >= 6) T.push('一条路走到头的'); if (lit >= 3) T.push('三条路都亮过的'); if ([...c.fl].some((f) => f.startsWith('yy_'))) T.push('压下去两回的');
+  if (c.org === 'nothing') T.push('谁也没看好的那一个'); if (c.fl.has('earth')) T.push('活过一次的'); if (c.hook.length >= 4) T.push('欠得最多的那个孩子'); if (c.fl.has('xz')) T.push('岩台上下来的');
+  if (!d.path) T.push('还没认路的'); if (T.length < 2) T.push((place === '一处寻常的城镇' ? '小地方' : place) + '长大的孩子');
+  // 整棵树：亮着的是你，暗着的是你本来也能长成的
+  let rows = '';
+  LAYERS.forEach((L, i) => {
+    const p = picks[L.k]; if (!p || p.id === '-') return;
+    let me, ghosts = [];
+    if (L.k === 'dao') me = d.path || '还没认路';
+    else { const n = nodeOf(p, ctx(i)); me = p.face === 'b' && n.b ? n.b.t : n.t; ghosts = options(i).list.filter((x) => x.id !== p.id).slice(0, 4).map((x) => x.t); }
+    const l = ghosts.filter((_, j) => j % 2 === 0), r = ghosts.filter((_, j) => j % 2 === 1);
+    rows += `<div class="tr${L.k === 'dao' ? ' fruit' : ''}"><span class="l">${l.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span><span class="me"><i>${L.g}·${L.h}</i><b>${esc(me)}</b></span><span class="r">${r.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span></div>`;
+  });
+  // 凭证
+  const raceN = c.raceN, subN = c.subN, line = (k) => { const p = picks[k]; if (!p || p.id === '-') return '留白'; const L = LAYERS.find((x) => x.k === k), n = nodeOf(p, ctx(LAYERS.indexOf(L))); return (p.face === 'b' && n.b ? n.b.t : n.t); };
+  const Lc = ['【前半生·一棵树】（样张）', `种族：${raceN ? raceN.t : '自己写的'}${subN && picks.sub.id !== '-' ? '（' + subN.t + '）' : ''}｜生在：${c.placeN ? c.placeN.t : '—'}${c.soulN ? '｜魂：' + c.soulN.t : ''}${c.bloodN ? '｜血：' + c.bloodN.t : ''}｜生月：${c.monthN ? c.monthN.t : '—'}`,
+    `谁把我养大：${orgT}${c.org === 'legend' ? '（' + (LEGEND_BY[c.race] || '') + '）' : ''}`, c.omen ? `天生的兆头：${c.omen.t}（小时候：${c.omen.d}觉醒那天结算成 Passive）` : '',
+    '十二年：' + LAYERS.filter((L) => L.slot != null).map((L) => L.h + ' ' + line(L.k)).join('｜'),
+    c.who.length ? '认得的人：' + c.who.join('｜') : '', c.hook.length ? '前半生留下的事：' + c.hook.join('｜') : '', '记忆：' + c.mem.slice(-3).map((m) => '【' + m + '】').join(''),
+    '', '【三·命路倾向】', d.path ? `命路：${d.path}（前半生立的）\n缘起：${(c.src[d.path] || []).slice(-3).join('｜')}\n引路人：${c.fl.has('g_' + d.path) ? (GUIDE_BY[d.path + '|' + c.place] || P.who) : '还没有人认出来'}\n老话：${P.hua}\n我自己的一句：${d.mine || P.mine}${d.second ? '\n兼修的苗头：' + d.second : ''}\n职业格：未就职（觉醒以后，共鸣那年就职）` : '命路：还没认路（十八岁命路那一步自己挑）',
+    '', '称号：' + T.slice(0, 3).join('、')].filter((x) => x !== '');
+  $('#end').innerHTML = `<h2>十八岁那天<em>果</em></h2><p class="book">${esc(book)}</p><div class="titles">${T.slice(0, 3).map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+<p class="q" style="text-align:center">亮着的那一条是你，暗着的是你本来也能长成的样子。书名和称号的字交 Gemini。</p><div class="tree">${rows}</div>
+<h4 class="q" style="margin-top:14px">存档里记下的</h4><pre class="cred">${esc(Lc.join('\n'))}</pre><div class="more"><button class="btn" data-a="reset">从头再长一棵</button><button class="btn hot" data-a="fate">再交给命运一回</button></div>`;
+  $('#end').classList.add('on');
+  window.__tree.cred = Lc.join('\n'); window.__tree.book = book; window.__tree.titles = T;
+}
+let tt = 0; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* ---------- 交给她、交给命运 ---------- */
+function herPick(i, R) {
+  const L = LAYERS[i];
+  if (L.k === 'dao') { const c = ctx(i), rank = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]); const sec = rank.find((x, j) => j > 0 && x[1] >= 3); picks.dao = rank[0][1] >= 3 ? { path: rank[0][0], mine: '', second: sec ? sec[0] : '' } : { path: '' }; cur = LAYERS.length; return; }
+  const { list } = options(i); if (!list.length) { picks[L.k] = { id: '-' }; cur = firstOpen(); return; }
+  const r = R || Math.random, head = list.filter((n) => n.kind), c = ctx(i);
+  const lead = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]).filter((x) => x[1] > 0).slice(0, 2).map((x) => x[0]);
+  const sc = (n) => r() + (n.mk && lead.some((p) => n.mk[p]) ? 0.9 : 0) + (n.star ? 0.3 : 0);
+  const pool = list.filter((n) => !n.kind).slice(0, L.slot != null ? 8 : 10).map((n) => [sc(n), n]).sort((a, b) => b[0] - a[0]);
+  const n = head.length && r() < 0.85 ? head[0] : (pool[0] || [0, list[0]])[1];
+  const face = n.kind === 'xian' ? (r() < 0.75 ? 'a' : 'b') : n.b ? (r() < 0.7 ? 'a' : 'b') : 'a';
+  picks[L.k] = { id: n.id, face }; cur = firstOpen();
+}
+function fate() { picks = {}; reroll = 0; more = false; writing = false; faceOf = null; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
+
+/* ---------- 点击 ---------- */
+document.addEventListener('click', (e) => {
+  const q = (a) => e.target.closest(`[data-${a}]`);
+  let b;
+  if ((b = q('face'))) { const i = cur; return choose(i, b.dataset.id, b.dataset.face); }
+  if ((b = q('op'))) { const id = b.dataset.op, { c, list } = options(cur), n = list.find((x) => x.id === id); if (!n) return; if (n.two || n.b) { faceOf = faceOf === id ? null : id; return render(); } return choose(cur, id, 'a'); }
+  if ((b = q('go'))) { const i = +b.dataset.go; if (!picks[LAYERS[i].k] && i !== firstOpen()) return; cur = i; more = false; writing = false; faceOf = null; return render(); }
+  if ((b = q('tie'))) { picks.dao = Object.assign({}, picks.dao || {}, { path: b.dataset.tie }); return daoPage(); }
+  if ((b = q('a'))) {
+    const a = b.dataset.a;
+    if (a === 'reset') { picks = {}; reroll = 0; cur = 0; return render(); }
+    if (a === 'fate') return fate();
+    if (a === 'more') { more = true; return render(); }
+    if (a === 'write') { writing = !writing; return render(); }
+    if (a === 'reroll') { reroll++; return render(); }
+    if (a === 'her') { herPick(cur); return render(); }
+    if (a === 'mine') { const P = PBY[b.closest('.dao') && $('[data-a=daook]').dataset.p]; if (P) $('#d-mine').value = P.mine; return; }
+    if (a === 'daook') { picks.dao = { path: b.dataset.p, second: b.dataset.s, mine: ($('#d-mine') || {}).value || '' }; cur = LAYERS.length; return render(); }
+    if (a === 'wok') {
+      const t = $('#w-t').value.trim(); if (!t) return toast('先写一句这一枝是什么');
+      const g = $('#w-g').value, v = g === 'st' || g === 'mk' ? $('#w-v').value : $('#w-v2').value.trim();
+      const L = LAYERS[cur], n = { id: 'cu', t: '（自己写）' + t, d: '你自己写的一枝，照原话进凭证。', custom: 1 };
+      if (L.k === 'race') n.race = 'custom'; if (L.k === 'place') n.place = 'custom'; if (L.k === 'sub') n.sub = t;
+      if (g === 'st') n.st = { [v]: 4 }; if (g === 'sk' && v) n.sk = [v]; if (g === 'mk') n.mk = { [v]: 1 }; if (g === 'who' && v) n.who = v; if (g === 'hook' && v) n.hook = v;
+      if (L.slot != null) n.mem = t;
+      return choose(cur, 'cu', 'a', n);
+    }
+  }
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'w-g') fillWrite(); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.op')) { e.preventDefault(); e.target.click(); } });
+cur = firstOpen(); render();
+window.__tree = { picks: () => picks, ctx, options, fate, choose, LAYERS, get cur() { return cur; } };
+</script>
