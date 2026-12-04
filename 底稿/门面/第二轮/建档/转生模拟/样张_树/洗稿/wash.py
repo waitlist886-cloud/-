@@ -227,6 +227,8 @@ def apply(names_):
     NM = names(ns)
     F = json.load(io.open(FINAL, encoding='utf-8')) if os.path.exists(FINAL) else {}
     E = json.load(io.open(EDITS, encoding='utf-8')) if os.path.exists(EDITS) else {}
+    NOW = {it['k'] for it in items(ns)}          # 源稿里已经拿掉的牌，定稿里那几条一起拿掉
+    F = {k: v for k, v in F.items() if k in NOW}
     add = skip = 0
     for fn in sorted(os.listdir(JOB)):
         name = fn[:-5]
@@ -236,6 +238,8 @@ def apply(names_):
         if not Y or '__bad__' in Y:
             continue
         for it in json.load(io.open(os.path.join(JOB, fn), encoding='utf-8')):
+            if it['k'] not in NOW:
+                continue
             y = E.get(it['k'], Y.get(it['k']))
             if y is None or y == it['x']:
                 continue

@@ -552,7 +552,6 @@ function endPage() {
   const kid = /(孩子|弟子|学徒|末裔|候补|团宠|少东家|那一个|另一半|十八年|长大的|药罐子)$/.test(orgT) ? orgT : orgT + '的孩子';
   let book = P ? `《${kid}，十八岁那天走到了${P.n}的门口》` : `《${kid}，到十八岁还没认路》`;
   if (c.fl.has('earth')) book = `《带着上一世记忆的我，这一世在${place}当了${kid}》`;
-  if (c.fl.has('localpast')) book = `《上一世死在墙上的我，三十年后又在${place}睁开了眼》`;
   if (c.org === 'nothing') book = `《觉醒前什么都没亮的我，在${place}攒了十八年人情》`;
   if (c.org === 'saint') book = `《被圣堂放出来的圣子候补，在井口领到了一张见习旅印》`;
   if (c.org === 'legend') book = `《${c.legendParent === 'mo' ? '母亲' : '父亲'}是不上名录的传奇，我只想换个名字去按印》`;

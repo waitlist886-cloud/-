@@ -86,7 +86,6 @@ for i, t, d, need, mk, img in P:
 # ---------------- 结：魂、血、生在哪个月 ----------------
 N('so_n', 'soul', '寻常的魂', '睁眼的时候什么也不记得，跟世上所有的孩子一样。', w=6)
 N('so_e', 'soul', '带着上一世的记忆', '另一个世界的二十几年，你还记得。没有人知道，你也没法跟人说。', fl=['earth'], st={'MIND': 3}, hook='没有人知道，我其实已经活过一次了', w=2)
-N('so_l', 'soul', '记得这个世界的上一世 ★', '上一世是这个世界的人，死在 982 年以前。这一世睁眼，三十年过去了，上一世的战友已经老了。', fl=['localpast'], st={'MIND': 2, 'FTH': 1}, hook='上一世的那个人，也许还在等一句没说完的话', w=1)
 N('bl_n', 'blood', '寻常的血', '血是红的。凡人的本钱，是没人盯着你。', w=6)
 N('bl_g', 'blood', '金血', '祖上是山铜纪七神里一位的孩子，那一份血隔了几代，在你身上醒了。', need={'notrace': ['truedragon']}, fl=['gold'], st={'VGR': 2, 'FTH': 2}, hook='金色的血谁看见了', w=1)
 N('bl_o', 'blood', '旧金 ★', '一位纷争纪倒下的正神，祂的血睡了一万多年，暗金色，像旧了的金器。向祂祷告，没有回应。', need={'notrace': ['truedragon']}, fl=['oldgold'], st={'VGR': 2, 'MIND': 2}, hook='背着祂那一份神性的柱神，祂的圣堂认我是他们的人', w=1)
@@ -316,11 +315,6 @@ for i, t, d, at, st, mk, ex in [
     ('earth_how', '你打算怎么活这一世', '照着上一世的路子出人头地，安安稳稳过日子，还是躲开所有看起来像故事的事。', [4, 5], {'FTH': 2, 'MIND': 2}, {}, {}),
 ]:
     card(i, t, d, at, need={'fl': ['earth']}, st=st, mk=mk, mem=t, orgc=1, **ex)
-for i, t, d, at, st, mk in [
-    ('lp_name', '在名单上看见了上一世的名字', '刻在墙上，旁边是一个你认得的人的名字。', [1, 4], {'FTH': 4}, {'悲悯': 1}),
-    ('lp_friend', '上一世的战友，已经老了', '他在街口晒太阳。你走过去，他没认出你。', [3, 5], {'MIND': 2, 'FTH': 2}, {'渊垒': 1}),
-]:
-    card(i, t, d, at, need={'fl': ['localpast']}, st=st, mk=mk, mem=t, orgc=1, who='上一世的战友' if i == 'lp_friend' else None)
 # 那一年（卡里真发生过的）
 for i, t, d, pl, at, st, mk in [
     ('y990', '990 年：台阶上的六天', '露玫城外城，民愿厅的书记死在染布河岸。你七岁，在台阶上坐了六天。', ['lumei'], [0, 0], {'MIND': 2, 'FTH': 2}, {'断罪': 1}),
@@ -425,7 +419,7 @@ FR = {'starfall': ['letters', 'firstmagic', 'letters_read', 'bookstall', 'steal_
       'wall_names': ['names'], 'lizard': ['names', 'm_earth2'], 'night_watch': ['m_light1'], 'choir': ['m_ear1'],
       'nest_fish': ['nest_ear'], 'nest_she1': ['nest_fish', 'nest_ear'], 'nest_wing': ['nest_she1'], 'nest_fold': ['nest_she1', 'nest_fish'], 'nest_peek': ['nest_wing', 'nest_fold'], 'nest_bell': ['nest_wing', 'nest_fold'],
       'nest_she2': ['nest_peek', 'nest_bell'], 'nest_form': ['nest_she2', 'nest_peek', 'nest_bell'], 'saint_seal': ['saint_taken'], 'legend_name': ['legend_first'], 'earth_soap': ['earth_read'], 'earth_magic': ['earth_read'],
-      'earth_song': ['earth_soap', 'earth_magic'], 'earth_slip': ['earth_song'], 'earth_how': ['earth_slip'], 'lp_friend': ['lp_name'], 'crew_teach': [], 'xz_survive': ['starfall']}
+      'earth_song': ['earth_soap', 'earth_magic'], 'earth_slip': ['earth_song'], 'earth_how': ['earth_slip'], 'crew_teach': [], 'xz_survive': ['starfall']}
 for i, t, d, at, fr, st, sk, mk, ex in [
     ('duel_ask', '求那个剑士教你一手', '他让你先接住他十下。', [2, 5], ['duel'], {'DEX': 2, 'STR': 2}, ['武器熟练度'], {'死舞': 1}, {'who': '一位斗技场的剑士'}),
     ('sneak_job', '替那个人跑了一回不该问的差事', '你没问里头装的是什么。', [3, 5], ['sneak'], {'DEX': 4}, [], {'无形': 1}, {'ox': 'C', 'hook': '那一回送的东西，我到现在不知道是什么'}),
