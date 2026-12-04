@@ -540,6 +540,14 @@ main>.hd,main>.note,main>.top{grid-column:1/-1}
 #tsvg .canopy{fill:rgba(140,200,110,.13);filter:url(#soft)}
 #tsvg .ffly{fill:#fff3b8;filter:url(#glow);opacity:0;animation:ffly var(--ft) ease-in-out var(--fd) infinite}
 @keyframes ffly{0%{opacity:0;transform:none}30%{opacity:.9}70%{opacity:.6}100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
+
+#tsvg .ghostTree{animation:ghostIn 1.6s ease-out .25s both}
+#tsvg.replay .ghostTree{animation-delay:2.6s}
+#tsvg .ghostTree .ge path{fill:none;stroke:rgba(160,140,110,.32);stroke-linecap:round}
+#tsvg .ghostTree .gd circle{fill:rgba(170,205,150,.55);stroke:rgba(20,30,14,.6);stroke-width:.6}
+#tsvg .ghostTree .gd circle.yr{fill:rgba(160,180,230,.7)}
+#tsvg .ghostTree .gd circle.bd{fill:rgba(230,170,210,.7)}
+@keyframes ghostIn{from{opacity:0}to{opacity:1}}
 @keyframes twinkle{from{opacity:.12}to{opacity:.8}}
 @keyframes drawIn{to{stroke-dashoffset:0}}
 @keyframes popIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
@@ -1502,6 +1510,38 @@ function plate(x, y, t, cls, anchor) {
   return `<g class="plate ${cls || ''}"><rect x="${P2(x0)}" y="${P2(y - h + 6)}" width="${P2(w)}" height="${h}" rx="7"/><text x="${P2(x0 + w / 2)}" y="${P2(y)}" text-anchor="middle">${stEsc(t)}</text></g>`;
 }
 const stTxt = (x, y, t, cls, anchor) => `<text class="tl ${cls || ''}" x="${P2(x)}" y="${P2(y)}" text-anchor="${anchor || 'middle'}">${stEsc(t)}</text>`;
+/* 整棵树的其余枝节（12-05，用户：“最后的高光出来后面可以有这一整颗树的其他节点（不过不用点出内容，让玩家知道还有这么多分枝就行）”）
+   这一处出生地那一棵树上的每一片都画成一个淡淡的节、照它真正的“从哪片长出来”连成枝；已经画在树上的（走过的、每层没挑的那几枝）用原来的位置，别的一格一行摊开，靠向它上一片的位置。不写字。 */
+function ghostTree(T, c) {
+  const tp = treePl(c), nodes = NODES.filter((n) => n.tr === tp); if (!nodes.length) return '';
+  const pos = {};
+  for (const f of T.forks) if (f.L.slot != null || f.L.k === 'org') f.list.forEach((n, j) => { pos[n.id] = f.ends[j]; });
+  const orgF = T.forks.find((f) => f.L.k === 'org'), base = orgF && orgF.k >= 0 ? orgF.ends[orgF.k] : [0, TRUNK_TOP - 100];
+  const rowY = []; let py = base[1];
+  for (let s = 0; s < 6; s++) {
+    const f = T.forks.find((x) => x.L.slot === s), ys = f ? f.ends.map((e) => e[1]) : null;
+    py = ys ? ys.reduce((a, b) => a + b, 0) / ys.length : py - 104; rowY.push(py);
+  }
+  const parentsOf = (n) => (n.fr || []).filter((id) => BY[id] && BY[id].tr === tp);
+  const rootPos = (n) => { const o = (n.fr || []).find((id) => id.startsWith('o_')); return o && pos[o] ? pos[o] : base; };
+  for (let s = 0; s < 6; s++) {
+    const row = nodes.filter((n) => n.at[0] === s && !pos[n.id]);
+    const bary = (n) => { const ps = parentsOf(n).map((id) => pos[id]).filter(Boolean); if (!ps.length) return rootPos(n)[0]; return ps.reduce((a, p) => a + p[0], 0) / ps.length; };
+    row.sort((a, b) => bary(a) - bary(b));
+    const W = Math.max(520, row.length * 46), r = rnd(tp + s);
+    row.forEach((n, j) => { const even = -W / 2 + (j + .5) * W / Math.max(1, row.length); pos[n.id] = [even * .62 + bary(n) * .38 + (r() - .5) * 14, rowY[s] + (r() - .5) * 26]; });
+  }
+  let edges = '', dots = '';
+  const on = new Set(T.forks.filter((f) => f.k >= 0).map((f) => f.list[f.k].id));
+  for (const n of nodes) {
+    const e = pos[n.id]; if (!e) continue;
+    const ps = n.at[0] === 0 ? [rootPos(n)] : parentsOf(n).map((id) => pos[id]).filter(Boolean);
+    for (const p of ps) edges += `<path d="${brD(p, e, false)}" stroke-width="${P2(2.4 - n.at[0] * .28)}"/>`;
+    if (!on.has(n.id)) dots += `<circle cx="${P2(e[0])}" cy="${P2(e[1])}" r="${P2(2.2 + (n.year ? 1.2 : 0) + (n.bond ? 1 : 0))}"${n.year ? ' class="yr"' : n.bond ? ' class="bd"' : ''}/>`;
+    T.pts.push(e);
+  }
+  return `<g class="ghostTree"><g class="ge">${edges}</g><g class="gd">${dots}</g></g>`;
+}
 function stageR() {
   const svg = $('#tsvg'); if (!svg) return;
   const end = cur >= LAYERS.length, c = ctx(LAYERS.length), T = stLayout(), out = [], buds = [], flows = [];
@@ -1525,6 +1565,7 @@ ${T.fruit ? `<clipPath id="fruitC"><circle cx="${P2(T.fruit.at[0])}" cy="${P2(T.
   const gr = rnd('grass'), grass = Array.from({ length: 120 }, (_, j) => { const x = -700 + j * 11.7 + gr() * 6, h = 3 + gr() * 8; return `<path d="M${P2(x)} 0q${P2(gr() * 4 - 2)} ${P2(-h / 2)} ${P2(gr() * 6 - 3)} ${P2(-h)}"/>`; }).join('');
   const fl = rnd('flowers'), flowers = Array.from({ length: 22 }, () => `<circle cx="${P2(-600 + fl() * 1200)}" cy="${P2(-2 - fl() * 4)}" r="${P2(1.2 + fl() * 1.2)}" fill="${['#f3d9ff', '#ffe7a8', '#d8f0ff'][Math.floor(fl() * 3)]}"/>`).join('');
   out.push(`<g class="grass">${grass}</g><g class="flowers">${flowers}</g><path class="gl" d="M-1400 0H1400"/>`);
+  if (end || stWhole) out.push(ghostTree(T, c));
   if (PN) grp(T.place.i, stTxt(0, 22, stCut(PN.t, 16), 'soilt'));
   /* 种子 */
   if (T.soul && T.soul.p) {
@@ -1606,7 +1647,7 @@ function stCamera(T, end) {
   let vb;
   if (stWhole || end) {
     const xs = T.pts.map((p) => p[0]), ys = T.pts.map((p) => p[1]);
-    let x0 = Math.min(...xs, -180) - 70, x1 = Math.max(...xs, 180) + 70, y0 = Math.min(...ys) - 90, y1 = Math.max(...ys, 120) + 60;
+    let x0 = Math.min(...xs, -180) - 150, x1 = Math.max(...xs, 180) + 150, y0 = Math.min(...ys) - 90, y1 = Math.max(...ys, 120) + 60;          // 两边多留一块：名牌往外伸
     let w = x1 - x0, h = y1 - y0; if (h / w < asp) { const nh = w * asp; y0 -= (nh - h) / 2; h = nh; } else { const nw = h / asp; x0 -= (nw - w) / 2; w = nw; }
     vb = [x0, y0, w, h];
   } else {
