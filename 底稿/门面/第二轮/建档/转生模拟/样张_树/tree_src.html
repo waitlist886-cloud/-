@@ -33,8 +33,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lay h2{margin:0 0 2px;font-size:19px;letter-spacing:.2em;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .lay h2 em{font-style:normal;font-size:12px;letter-spacing:.3em;color:rgba(var(--leaf),1);padding:1px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(var(--leaf),.6)}
 .lay .q{margin:0 0 12px;font-size:13px;color:var(--dim)}
+.lay.scene{position:relative;isolation:isolate;overflow:hidden;min-height:340px}
+.lay.scene::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--scene) center 35%/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 95%);mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 95%)}
+.lay.scene::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(9,10,15,.78),rgba(9,10,15,.25) 60%,rgba(9,10,15,.5));pointer-events:none}
+.lay.scene .q{color:#d9dcea;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.lay h2 .plc{margin-left:auto;font-size:12px;letter-spacing:.25em;font-weight:500;color:rgba(255,236,200,.85);text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.op{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start;padding:11px 12px;border-radius:12px;background:#eef0f7;color:#24263a;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.op{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start;padding:11px 12px;border-radius:12px;background:linear-gradient(170deg,#f9f5ec 0%,#efe7d6 100%);color:#24263a;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 0 1px rgba(150,118,60,.38);transition:transform .15s,box-shadow .15s}
+.op.noimg::before{content:"";position:absolute;right:8px;bottom:6px;width:52px;height:52px;opacity:.09;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M32 60C32 40 14 34 10 14c18 2 30 14 22 46zm0 0c0-20 18-26 22-46-18 2-30 14-22 46z%27 fill=%27%23305a2a%27/%3E%3Cpath d=%27M32 60V22%27 stroke=%27%23305a2a%27 stroke-width=%272%27/%3E%3C/svg%3E") center/contain no-repeat}
 .op:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.45),0 0 0 2px rgba(var(--amber),.85)}
 .op .pic{grid-row:span 3;width:58px;height:58px;border-radius:9px;background:#2a3052 center/cover no-repeat}
 .op .pic.em{background-color:#1a1f38;background-size:84%}
@@ -160,24 +166,208 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pe span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font-size:9.5px;white-space:nowrap;color:var(--dim)}
 .paths{row-gap:18px}
 .oaths{display:flex;flex-wrap:wrap;gap:6px}
-.dk{display:grid;gap:8px}
-.dtabs{display:flex;gap:6px;flex-wrap:wrap}
-.dtabs button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:12px;letter-spacing:.1em;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
-.dtabs button b{margin-left:6px;color:var(--pale);font-weight:600}.dtabs button i{font-style:normal;margin-left:6px;font-size:10.5px;color:rgb(var(--leaf))}
-.dtabs button[aria-pressed=true]{background:rgba(var(--amber),.22);color:#fff3d8;box-shadow:inset 0 0 0 1px rgba(var(--amber),.8)}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.sc{all:unset;box-sizing:border-box;cursor:pointer;perspective:700px;min-height:132px}
-.sc .in{position:relative;display:block;width:100%;height:100%;min-height:132px;transition:transform .45s;transform-style:preserve-3d}
-.sc.o .in{transform:rotateY(180deg)}
-.sc .bk,.sc .fc{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.sc .bk{background:repeating-linear-gradient(45deg,#20264a 0 9px,#1a1f3d 9px 18px);box-shadow:inset 0 0 0 1px rgba(var(--amber),.55),inset 0 0 0 4px rgba(8,10,20,.8),inset 0 0 0 5px rgba(var(--amber),.25)}
-.sc .fc{transform:rotateY(180deg);display:flex;flex-direction:column;gap:3px;padding:8px 8px 7px;background:#eef0f7;color:#24263a;overflow:hidden}
-.sc .fc em{font-style:normal;align-self:flex-start;font-size:10.5px;padding:0 6px;border-radius:6px;background:rgba(110,75,18,.15);color:#5a3c10}
-.sc .fc b{font-size:13px;line-height:1.35}.sc .fc small{font-size:11px;line-height:1.5;color:#55576a;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-.sc .fc i{margin-top:auto;font-style:normal;font-size:10.5px;color:#7a4a00}
-.sc.o[data-t=Epic] .fc{box-shadow:inset 0 0 0 2px #8a6cd6}.sc.o[data-t=Legend] .fc{box-shadow:inset 0 0 0 2px #e0a83a,0 0 14px rgba(224,168,58,.6)}.sc.o[data-t=Unique] .fc{background:linear-gradient(135deg,#fff4d8,#f4d6ff);box-shadow:inset 0 0 0 2px #d0407a,0 0 18px rgba(208,64,122,.6)}
-.sc.kept .fc{box-shadow:inset 0 0 0 3px rgb(var(--leaf)),0 0 14px rgba(var(--leaf),.6)}
-@media (max-width:980px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} .sxs{grid-template-columns:minmax(0,1fr)} .sk6{grid-template-columns:repeat(3,minmax(0,1fr))} .edrow{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:980px){ .sxs{grid-template-columns:minmax(0,1fr)} .sk6{grid-template-columns:repeat(3,minmax(0,1fr))} .edrow{grid-template-columns:minmax(0,1fr)} }
+.btn:disabled{opacity:.38;cursor:default;box-shadow:inset 0 0 0 1px var(--line)}
+.btn.hot:disabled{opacity:1;background:rgba(var(--amber),.14);color:rgba(255,243,216,.5);font-weight:400;box-shadow:inset 0 0 0 1px rgba(var(--amber),.4)}
+.sx .sgn{display:flex;gap:4px;flex-wrap:wrap}
+.sx .sgn .chip.mk{color:#e9d6ff;background:rgba(120,80,170,.3);box-shadow:inset 0 0 0 1px rgba(190,150,240,.5)}
+.sx .sgn .chip.p{color:#d6f5d0;background:rgba(60,120,70,.3);box-shadow:inset 0 0 0 1px rgba(150,210,140,.5)}
+.ring span.pz{animation:rpz 1.1s ease-out}
+@keyframes rpz{0%{transform:scale(1);filter:none}30%{transform:scale(1.28);filter:drop-shadow(0 0 10px rgba(255,196,110,.95))}100%{transform:scale(1);filter:none}}
+
+/* ---------- 命星：照正式建档第八步那一套（小样_外壳 shell.css 的 bx-star、bx-tray），每张牌底下添痕（命路）和苗 ---------- */
+.sk{--rare:120,170,255;--epic:186,128,255;--legend:255,204,112;--ka:255,176,104;--pale:#ece5d6;--sback:url('img/star_back.webp');margin-top:2px}
+.sk .bx-sttab{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sk .bx-sttab button{all:unset;cursor:pointer;font-size:13px;letter-spacing:.18em;padding:7px 14px;border-radius:18px;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line);background:rgba(7,8,12,.45);-webkit-tap-highlight-color:transparent}
+.sk .bx-sttab button b{font-weight:400;color:var(--gold);margin-left:6px;letter-spacing:.06em}
+.sk .bx-sttab button i{font-style:normal;margin-left:6px;font-size:11px;color:#a6e3b6}
+.sk .bx-sttab button[aria-pressed=true]{color:var(--pale);box-shadow:inset 0 0 0 1px rgba(var(--ka),.7);background:rgba(var(--ka),.14)}
+.sk .bx-sttab button:focus-visible{outline:2px solid rgb(var(--ka));outline-offset:2px}
+/* 一排：留下、候星、落星、落星归叠、再抽 */
+.sk .bx-tray{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:7px 8px 7px 14px;border-radius:20px;background:rgba(7,8,12,.38);box-shadow:inset 0 0 0 1px rgba(217,192,140,.16)}
+.sk .bx-tray .tl{font-size:11.5px;letter-spacing:.3em;color:var(--dim)}
+.sk .bx-tray .tl.hx{margin-left:12px}
+.sk .bx-tray .hc{display:flex;gap:6px;align-items:center;border-radius:15px}
+.sk .bx-tray .tk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;font-size:12.5px;letter-spacing:.08em;color:var(--pale);background:rgba(7,8,12,.5);box-shadow:inset 0 0 0 1px var(--line);max-width:12em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.sk .bx-tray .tk b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.sk .bx-tray .tk small{display:none}
+.sk .bx-tray .tk[data-t]::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--td,#8fb3e8);box-shadow:0 0 8px var(--td,#8fb3e8)}
+.sk [data-t=Normal]{--td:#bdb6a8}.sk [data-t=Rare]{--td:#8fb3e8}.sk [data-t=Epic]{--td:#c39bf0}.sk [data-t=Legend]{--td:#f0c565}.sk [data-t=Unique]{--td:#ffffff}
+.sk .bx-tray .tk:hover,.sk .bx-tray .tk:focus-visible{box-shadow:inset 0 0 0 1px rgba(236,229,214,.6)}
+.sk .bx-tray .tk.on{box-shadow:inset 0 0 0 1.5px var(--pale)}
+.sk .bx-tray .tk.slot{width:46px;padding:0;cursor:default;background:none;box-shadow:none;border:1px dashed rgba(217,192,140,.32)}
+.sk .bx-tray .tk.kp.none{color:var(--dim);background:none;box-shadow:none;border:1px dashed rgba(217,192,140,.38)}
+.sk .bx-tray .tk.kp.has{box-shadow:inset 0 0 0 1px rgba(var(--ka),.8);background:rgba(var(--ka),.15);color:#fff3d8}
+.sk .bx-tray .tk.kp.has.on{box-shadow:inset 0 0 0 1.5px rgb(var(--ka)),0 0 12px rgba(var(--ka),.4)}
+.sk .bx-tray .sum{display:none}
+.sk .bx-tray .tn{flex:1 1 0;min-width:0;margin:0 6px 0 10px;font-size:11.5px;letter-spacing:.06em;color:var(--dim);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+@media (max-width:1500px){.sk .bx-tray .tn{visibility:hidden}}
+.sk .bx-tray .gn{margin-left:auto}
+.sk .bx-tray .gn b,.sk .bx-tray .sum b{color:var(--gold);margin-left:2px}
+.sk .bx-tray .rs{color:#cfc6b2;letter-spacing:.14em}
+.sk .bx-tray .rs:disabled{opacity:.38;cursor:default;box-shadow:inset 0 0 0 1px var(--line)}
+.sk .bx-tray .rs.call{color:#20180c;font-weight:600;background:linear-gradient(180deg,#e8cf95,#c9a764);box-shadow:0 0 16px rgba(var(--ka),.5)}
+.sk .bx-tray .dr{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;letter-spacing:.18em;padding:7px 14px;border-radius:18px;color:var(--pale);box-shadow:inset 0 0 0 1px rgba(var(--ka),.6);background:rgba(7,8,12,.45);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.sk .bx-tray .dr:hover{background:rgba(var(--ka),.14)}
+.sk .bx-tray .dr.off{opacity:.5}
+.sk .bx-tray .dr:focus-visible,.sk .bx-tray .tk:focus-visible{outline:2px solid rgb(var(--ka));outline-offset:2px}
+.sk .pop{animation:skPop .7s ease-out}
+@keyframes skPop{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* 星叠和台面 */
+.sk-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start;margin-top:14px}
+.sk-l{min-width:0;overflow-x:clip;padding-top:12px;margin-top:-12px}          /* 牌后头的光和放射线横着收在台面里，不撑宽页面（手机上会把整页撑宽） */
+.sk .bx-stars{display:flex;gap:20px;align-items:flex-start}
+.sk .bx-deck{position:relative;width:100px;aspect-ratio:2/3;flex:none;margin-top:4px}
+.sk .bx-deck span{position:absolute;inset:0;border-radius:6px;background:var(--sback) center/cover,#121624;box-shadow:0 0 0 1px rgba(217,192,140,.3),0 8px 18px rgba(0,0,0,.6)}
+.sk .bx-deck span:nth-child(1){transform:translate(4px,6px)}.sk .bx-deck span:nth-child(2){transform:translate(2px,3px)}
+.sk .bx-deck em{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-style:normal;font-size:11px;color:var(--dim)}
+.sk .bx-deck.dry span{opacity:.22}
+.sk .bx-slots{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:18px 14px}
+.sk .b2-pity{margin:16px 0 0;font-size:12px;color:var(--dim);letter-spacing:.06em}
+.sk .bx-dry{margin:12px 0 0;font-size:12.5px;color:#f3dfae}
+/* 一张牌（照 shell.css 的 bx-card、bx-star） */
+.sk .bx-card{all:unset;position:relative;display:block;width:100%;aspect-ratio:2/3;cursor:pointer;-webkit-tap-highlight-color:transparent;container-type:inline-size}
+.sk .bx-card .lift{position:absolute;inset:0;perspective:1400px;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
+.sk .bx-card:hover .lift,.sk .bx-card:focus-visible .lift{transform:translateY(-10px)}
+.sk .bx-card .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.sk .bx-card.up .flip{transform:rotateY(180deg)}
+.sk .bx-card .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:5.5cqw;overflow:hidden;background:#151821 center/cover no-repeat;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 0 1px rgba(217,192,140,.22)}
+.sk .bx-card .face.a{background-image:var(--sback)}
+.sk .bx-card .face.b{transform:rotateY(180deg)}
+.sk .bx-card:focus-visible{outline:none}
+.sk .bx-card:focus-visible .face{box-shadow:0 0 0 2px rgb(var(--ka)),0 10px 26px rgba(0,0,0,.6)}
+.sk .bx-star .txt{position:absolute;left:18.5%;right:18.5%;top:22.5%;bottom:24.5%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.4cqw}
+.sk .bx-star .ty{font-size:6cqw;letter-spacing:.1em;color:rgba(236,229,214,.66)}
+.sk .bx-star .nm{font-size:11cqw;font-weight:600;letter-spacing:.08em;line-height:1.25;color:#fff7e6}
+.sk .bx-star .ds{font-size:5.8cqw;line-height:1.5;color:rgba(236,229,214,.8);overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;text-align:left}
+.sk .bx-star[data-t=Unique] .txt{top:20%}
+.sk .bx-star[data-t=Unique] .nm{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.75)}
+.sk .bx-star[data-t=Legend] .nm{color:#ffe2a6}.sk .bx-star[data-t=Epic] .nm{color:#e8d6ff}.sk .bx-star[data-t=Rare] .nm{color:#dbe8ff}
+/* 痕：落在牌框底下那一块小匾上，命路纹章加路名；苗：匾底下的一枚小印 */
+.sk .bx-star .hm{position:absolute;left:28%;right:28%;top:79.8%;height:6.6%;display:flex;align-items:center;justify-content:center;gap:1.4cqw;font-size:8cqw;font-weight:600;letter-spacing:.06em;color:#f6e7c4;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8);white-space:nowrap}
+.sk .bx-star .hm i{flex:none;width:8.6cqw;height:8.6cqw;border-radius:50%;background:#1a1f38 center/92% no-repeat;box-shadow:0 0 0 .5cqw rgba(246,231,196,.65),0 0 2.4cqw rgba(255,200,120,.6)}
+.sk .bx-star .hm b{font-weight:600}
+.sk .bx-star .mi{position:absolute;left:50%;top:92.8%;width:11.5cqw;height:11.5cqw;margin:-5.75cqw 0 0 -5.75cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7cqw;font-weight:700;color:#1d1408;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6),rgba(var(--mc),.95) 46%,rgba(var(--mc),.7));box-shadow:0 0 0 .6cqw rgba(255,244,220,.75),0 0 3cqw rgba(var(--mc),.9)}
+.sk .bx-star .omt{position:absolute;left:-5px;top:-9px;z-index:3;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#1d1408;background:linear-gradient(180deg,#f3dba6,#c99b55);box-shadow:0 2px 8px rgba(0,0,0,.55);opacity:0;transition:opacity .3s .35s;pointer-events:none}
+.sk .bx-star.up .omt{opacity:1}
+.sk .bx-star .glow{position:absolute;left:50%;top:50%;width:210%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;opacity:0;pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.sk .bx-star.lit .glow{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.sk .bx-star[data-t=Rare] .glow{background:radial-gradient(closest-side,rgba(var(--rare),.4),rgba(var(--rare),0))}
+.sk .bx-star[data-t=Epic] .glow{background:radial-gradient(closest-side,rgba(var(--epic),.5),rgba(var(--epic),0))}
+.sk .bx-star[data-t=Legend] .glow{background:radial-gradient(closest-side,rgba(var(--legend),.65),rgba(var(--legend),0))}
+.sk .bx-star[data-t=Unique] .glow{width:330%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,236,190,.5) 30%,rgba(170,220,255,.18) 60%,rgba(255,255,255,0))}
+.sk .bx-star .rays{position:absolute;left:50%;top:50%;width:420%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);pointer-events:none;opacity:0;transition:opacity .6s,transform 1.2s cubic-bezier(.2,.8,.2,1);
+  background:repeating-conic-gradient(from 0deg,rgba(255,250,232,.5) 0 2deg,rgba(255,250,232,0) 2deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 8%,transparent 92%);mask:radial-gradient(closest-side,#000 8%,transparent 92%)}
+.sk .bx-star.lit[data-t=Unique] .rays{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(24deg)}
+.sk .bx-star.lit[data-t=Unique]{z-index:6}
+.sk .bx-star.lit[data-t=Unique] .lift{animation:skJolt .5s ease-out}
+@keyframes skJolt{0%{transform:scale(1)}30%{transform:scale(1.12)}100%{transform:scale(1.03)}}
+.sk .bx-star.cus .face{background:linear-gradient(160deg,#1b1e27,#0e0f15)}
+.sk .bx-star.cus .face.b{box-shadow:inset 0 0 0 1px rgba(217,192,140,.4),0 10px 26px rgba(0,0,0,.6)}
+.sk .bx-star.cus.picked .face.b{box-shadow:0 0 0 2px rgb(var(--ka)),0 0 34px rgba(var(--ka),.55),0 10px 26px rgba(0,0,0,.6)}
+.sk .bx-star.cus .face.b::before{content:"";position:absolute;inset:6%;border:1px dashed rgba(217,192,140,.45);border-radius:4cqw}
+.sk .bx-star.on .lift{transform:translateY(-10px)}
+.sk .bx-star.on .face{box-shadow:0 0 0 2px rgba(236,229,214,.92),0 14px 30px rgba(0,0,0,.65)}
+.sk .bx-star.picked .face{box-shadow:0 0 0 2px rgb(var(--ka)),0 0 34px rgba(var(--ka),.55),0 10px 26px rgba(0,0,0,.6)}
+.sk .bx-star.picked.on .face{box-shadow:0 0 0 2px rgb(var(--ka)),0 0 0 4px rgba(236,229,214,.55),0 0 34px rgba(var(--ka),.55),0 10px 26px rgba(0,0,0,.6)}
+.sk .bx-star.picked .lift::after{content:"留";position:absolute;right:-6px;top:-8px;z-index:3;width:24px;height:24px;border-radius:50%;font-size:12px;line-height:24px;text-align:center;font-weight:600;color:#20180c;background:linear-gradient(180deg,#f0d9a2,#c9a764);box-shadow:0 2px 8px rgba(0,0,0,.55)}
+/* 发牌、留下的光 */
+.sk .bx-star.dl{animation:skDeal .55s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes skDeal{from{opacity:0;transform:translate(-90px,26px) rotate(-9deg) scale(.7)}to{opacity:1;transform:none}}
+.sk .bx-star.kg .lift{animation:skKeep .9s ease-out}
+.sk .bx-star.kg::after{content:"";position:absolute;inset:-4%;border-radius:7cqw;pointer-events:none;box-shadow:0 0 0 2px rgba(var(--ka),.95),0 0 30px rgba(var(--ka),.8);animation:skRing .9s ease-out forwards}
+@keyframes skKeep{0%{transform:translateY(0);filter:none}35%{transform:translateY(-16px);filter:drop-shadow(0 0 22px rgba(255,190,110,.95))}100%{transform:none;filter:none}}
+@keyframes skRing{0%{opacity:1;transform:scale(.94)}100%{opacity:0;transform:scale(1.22)}}
+.sk-flash{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;background:radial-gradient(60% 60% at var(--fx,50%) var(--fy,50%),rgba(255,252,240,.85),rgba(255,236,190,.25) 45%,rgba(255,255,255,0) 75%)}
+.sk-flash.go{animation:skFlash 1.1s ease-out}
+@keyframes skFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+/* 说明：电脑上在台面右边，手机上从底下拉上来 */
+.sk-det{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding:16px 18px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(22,23,33,.96),rgba(12,13,19,.96));box-shadow:inset 0 0 0 1px rgba(217,192,140,.28),0 18px 40px rgba(0,0,0,.5);font-size:13px;line-height:1.75;color:rgba(236,229,214,.9);scrollbar-width:thin}
+.sk-det h3{margin:0 0 8px;font-size:21px;letter-spacing:.14em;font-weight:600;color:#fff3d8;padding-right:3.5em}
+.sk-det h5{margin:12px 0 2px;font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:600}
+.sk-det p{margin:6px 0}
+.sk-det .x{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;padding:2px 10px;border-radius:999px;font-size:12px;letter-spacing:.14em;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line)}
+.sk-det .tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sk-det .tag{display:inline-block;padding:1px 10px;border-radius:4px;font-size:12px;letter-spacing:.12em;color:#1d1408;background:#d6c193}
+.sk-det .tag.t-Rare{background:#8fb3e8}.sk-det .tag.t-Epic{background:#c39bf0}.sk-det .tag.t-Legend{background:#f0c565}.sk-det .tag.t-Unique{background:linear-gradient(90deg,#9fe7d9,#e6c3ff)}.sk-det .tag.t-Normal{background:#bdb6a8}
+.sk-det .tag.om{background:linear-gradient(180deg,#f3dba6,#c99b55)}
+.sk-det .sact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}
+.sk-det .sact .at{padding:3px 12px;border-radius:999px;font-size:12px;letter-spacing:.14em;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line)}
+.sk-det .bt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:6px 15px;border-radius:999px;font-size:13px;letter-spacing:.14em;color:var(--pale);background:rgba(7,8,12,.5);box-shadow:inset 0 0 0 1px rgba(236,229,214,.3);-webkit-tap-highlight-color:transparent}
+.sk-det .bt:hover{box-shadow:inset 0 0 0 1px rgba(var(--ka),.8)}
+.sk-det .bt.pri{color:#20180c;font-weight:600;background:linear-gradient(180deg,#f0d9a2,#c9a764);box-shadow:0 0 16px rgba(var(--ka),.35)}
+.sk-det .bt.dim{opacity:.5}
+.sk-det .bt:focus-visible,.sk-det .x:focus-visible{outline:2px solid rgb(var(--ka));outline-offset:2px}
+.sk-det .nt{font-size:12px;color:var(--dim)}
+.sk-det .sg{display:grid;gap:8px;margin:10px 0 8px}
+.sk-det .sg1{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(217,192,140,.16)}
+.sk-det .sg1 b{display:block;font-size:13.5px;letter-spacing:.12em;color:#fff3d8;font-weight:600}
+.sk-det .sg1 small{display:block;font-size:12px;line-height:1.65;color:rgba(236,229,214,.72)}
+.sk-det .sg1 .em{width:38px;height:38px;border-radius:50%;background:#1a1f38 center/88% no-repeat;box-shadow:0 0 0 1px rgba(246,231,196,.55),0 0 12px rgba(255,200,120,.45)}
+.sk-det .sg1.off .em{opacity:.3}
+.sk-det .sg1 .mi2{width:30px;height:30px;margin:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:15px;color:#1d1408;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6),rgba(var(--mc),.95) 46%,rgba(var(--mc),.7));box-shadow:0 0 0 2px rgba(255,244,220,.7),0 0 12px rgba(var(--mc),.85)}
+.sk-det .mis{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.sk-det .mis i{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#1d1408;background:rgba(var(--mc),.85);box-shadow:0 0 6px rgba(var(--mc),.7)}
+.sk-det .kl{margin:8px 0 0;padding:0;list-style:none}
+.sk-det .kl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(217,192,140,.18);font-size:12.5px}
+.sk-det .kl li span{color:var(--dim)}.sk-det .kl li b{color:#fff3d8;font-weight:600}.sk-det .kl li b.e{color:var(--dim);font-weight:400}
+.sk-det .trow{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(217,192,140,.16)}
+.sk-det .trow .nm{all:unset;cursor:pointer;min-width:0;flex:1}
+.sk-det .trow .nm b{display:block;font-size:13px}.sk-det .trow .nm small{display:block;font-size:11px;color:var(--dim)}
+.sk-det .trow .bt{padding:3px 10px;font-size:12px;letter-spacing:.06em}
+.sk-det .gone{display:flex;flex-wrap:wrap;gap:5px}
+.sk-det .gone button{all:unset;cursor:pointer;padding:1px 9px;border-radius:999px;font-size:12px;box-shadow:inset 0 0 0 1px rgba(236,229,214,.22);color:var(--dim)}
+.sk-det .gone button::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--td,#8fb3e8);vertical-align:1px}
+.sk-det label{display:block;font-size:12px;letter-spacing:.14em;color:var(--gold);margin:8px 0 3px}
+.sk-det input,.sk-det select{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:9px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);color:var(--pale)}
+.sk-det select option{background:#151821}
+.sk-det .crow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sk-det .crow span{font-size:12px;letter-spacing:.14em;color:var(--gold);margin-right:4px}
+.sk-det .crow .bt{padding:3px 12px;font-size:12px}
+.sk-det .crow .bt.on{box-shadow:inset 0 0 0 1.5px rgb(var(--ka));background:rgba(var(--ka),.18)}
+.sk-det .sbar{display:none}
+.sk-scrim{display:none}
+.sk-go{align-items:center;position:sticky;bottom:0;z-index:30;margin:14px -16px -14px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-radius:0 0 16px 16px;background:linear-gradient(180deg,rgba(11,12,20,0),rgba(11,12,20,.94) 34%)}          /* 带上这两颗那一排贴在屏幕底下，手机上不用往下翻找 */
+@media (max-width:980px){ .sk-go{flex-wrap:nowrap;gap:6px;margin:12px -10px -12px;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px))} .sk-go .btn{flex:none;padding:6px 12px} .sk-go .sk-st{flex:1;min-width:0;font-size:11.5px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .toast{bottom:84px} }
+.sk-go .sk-st{font-size:12.5px;color:var(--dim);letter-spacing:.06em}
+.sk-go .sk-st b{color:#fff3d8;font-weight:600}
+.sk-go .btn.hot:not(:disabled){animation:skCall 2.4s ease-in-out infinite}
+@keyframes skCall{0%,100%{box-shadow:0 0 0 rgba(var(--amber),0)}50%{box-shadow:0 0 18px rgba(var(--amber),.75)}}
+@media (max-width:1280px){ .sk-grid{grid-template-columns:minmax(0,1fr)} .sk-det{position:relative;top:0;max-height:none} }
+@media (max-width:980px){
+  .sk .bx-sttab{display:grid;grid-template-columns:repeat(var(--nk,2),minmax(0,1fr));gap:5px}
+  .sk .bx-sttab button{box-sizing:border-box;position:relative;text-align:center;padding:6px 4px;font-size:11.5px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;min-width:0}
+  .sk .bx-sttab button b{margin-left:3px}
+  .sk .bx-sttab button i{position:absolute;right:5px;top:4px;width:6px;height:6px;margin:0;border-radius:50%;font-size:0;background:#a6e3b6;box-shadow:0 0 6px rgba(166,227,182,.8)}
+  .sk .bx-tray{flex-wrap:nowrap;gap:5px;margin-top:6px;padding:0;border-radius:0;background:none;box-shadow:none}
+  .sk .bx-tray .tl,.sk .bx-tray .hc,.sk .bx-tray .tn{display:none}
+  .sk .bx-tray .tk{flex:none;height:28px;padding:0 9px;font-size:12px;letter-spacing:.04em;max-width:none}
+  .sk .bx-tray .tk small{display:inline;flex:none;font-size:10.5px;color:var(--dim)}
+  .sk .bx-tray .kp{flex:1 1 0;min-width:0}
+  .sk .bx-tray .kp.has small{color:rgba(255,243,216,.7)}
+  .sk .bx-tray .kp.none small{display:none}
+  .sk .bx-tray .sum{display:inline-flex}
+  .sk .bx-tray .gn{margin-left:0}
+  .sk .bx-tray .rs{display:none}
+  .sk .bx-tray .rs.call{display:inline-flex;letter-spacing:.06em}
+  .sk .bx-tray .rs.call+.dr{display:none}
+  .sk .bx-tray .dr{flex:none;font-size:12px;letter-spacing:.08em;padding:6px 10px}
+  .sk-grid{margin-top:10px}
+  .sk .bx-stars{gap:10px}.sk .bx-deck{width:44px}.sk .bx-deck em{bottom:-20px;font-size:10px}
+  .sk .bx-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+  .sk .bx-star .omt{font-size:9.5px;padding:0 6px;letter-spacing:.08em;left:-3px;top:-7px}
+  .sk .bx-star.picked .lift::after{width:20px;height:20px;line-height:20px;font-size:11px;right:-4px;top:-6px}
+  .sk .b2-pity{font-size:11px}
+  .sk-det{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;max-height:74vh;padding:16px 16px 0;border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 1px 0 rgba(217,192,140,.35),0 -16px 40px rgba(0,0,0,.6)}
+  .sk-det.open{transform:none}
+  .sk-det h3{font-size:19px}
+  .sk-det .sact .k{display:none}
+  .sk-det .sbar{display:flex;gap:10px;position:sticky;bottom:0;margin:12px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(12,13,19,0),rgba(12,13,19,.98) 30%)}
+  .sk-det .sbar .bt{flex:1;padding:11px 10px;font-size:14px}
+  .sk-scrim{display:block;position:fixed;inset:0;z-index:69;background:rgba(4,5,9,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+  .sk-scrim.on{opacity:1;pointer-events:auto}
+}
+@media (prefers-reduced-motion:reduce){ .sk .bx-card .lift,.sk .bx-card .flip,.sk .bx-star .glow,.sk .bx-star .rays,.sk-det{transition-duration:.01ms!important} .sk .bx-star.dl,.sk .bx-star.kg .lift,.sk .bx-star.kg::after,.sk-flash.go,.sk .pop,.sk .bx-star.lit[data-t=Unique] .lift,.sk-go .btn.hot,.ring span.pz{animation:none!important} }
 </style></head><body>
 <div class="pg"><main>
 <div class="hd"><div><small>前半生 · 样张</small><h1>一棵树</h1></div>
@@ -195,6 +385,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <div class="box"><h4>背着的事</h4><ul class="lst" id="hook"></ul></div>
 </aside></div>
 <div class="toast" id="toast"></div>
+<div class="sk-flash" id="skflash"></div>
 <script>
 /*DATA*/
 const STAT = [['STR', '力量'], ['DEX', '敏捷'], ['MANA', '魔力'], ['MIND', '精神'], ['VGR', '体魄'], ['FTH', '感应']];
@@ -206,8 +397,7 @@ const LAYERS = [
   { k: 'blood', g: '结', h: '血', q: '你身上流着什么样的血？' },
   { k: 'month', g: '结', h: '生月', q: '你生在哪个月？' },
   { k: 'org', g: '杈', h: '谁把你养大', q: '把你养大的，是什么样的人家？' },
-  { k: 'omen', g: '芽', h: '小毛病', q: '小时候，家里人说你有个怪毛病。掷了五颗，挑一颗。十八岁觉醒那天，它会变成一颗 Passive。往后的叶子会认它。' },
-  { k: 'gift', g: '芽', h: '天赋', q: '你身上还带着一样说不清的东西，家里只当是运气。掷了三颗，挑一颗。觉醒那天，它有了名字，是一颗 Special。' },
+  { k: 'star', g: '芽', h: '命星', q: '你生来就带着两样说不清的东西，家里人只当是运气好，或者是个怪毛病，要到十八岁觉醒那天才叫得出它们的名字。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路；匾下那枚小印是苗，往后十二年里，有几片叶子会顺着它长出来。' },
   { k: 's0', g: '叶', h: '六到八岁', slot: 0 }, { k: 's1', g: '叶', h: '八到十岁', slot: 1 }, { k: 's2', g: '叶', h: '十到十二岁', slot: 2 },
   { k: 's3', g: '叶', h: '十二到十四岁', slot: 3 }, { k: 's4', g: '叶', h: '十四到十六岁', slot: 4 }, { k: 's5', g: '叶', h: '十六到十八岁', slot: 5 },
   { k: 'dao', g: '果', h: '立道', q: '十二年里亮得最深的那一条，立起来。' },
@@ -218,7 +408,6 @@ const BY = Object.fromEntries(NODES.map((n) => [n.id, n]));
 const PBY = Object.fromEntries(PATHS.map((p) => [p.n, p]));
 const SBY = Object.fromEntries(SPECIALS.map((x) => [String(x.id), x])), PSBY = Object.fromEntries(PASSIVES.map((x) => [String(x.id), x])), ABY = Object.fromEntries(ARTS.map((x) => [String(x.id), x]));          // 旅伴那一批命星的编号是字串，一律照字串认
 const PS_BY_NAME = Object.fromEntries(PASSIVES.map((x) => [x.n, x]));
-let deck = { S: null, P: null, A: null }, dtab = 'S';
 let picks = {}, cur = 0, more = false, writing = false, faceOf = null, rr = {}, edit = false, ov = {};
 const ADBY = Object.fromEntries(ADOPT.map((a) => [a.k, a]));
 /* 两种传奇出身：血亲挑父亲还是母亲（那一位交给 AI 生成），养父母挑是哪一位 */
@@ -260,8 +449,11 @@ function ctx(upto) {
     if (L.k === 'sub') c.sub = n.sub;
     if (L.k === 'place') c.place = n.place || 'custom';
     if (L.k === 'org') { c.org = n.id.replace(/^o_/, ''); if (c.org === 'legend') c.who.push('一位不上名录的传奇（你的' + (p.face === 'mo' ? '母亲' : '父亲') + '，是谁交给 AI 生成）'); }
-    if (L.k === 'omen') c.omen = n;
-    if (L.k === 'gift') c.gift = n;
+    if (L.k === 'star') {          // 命星：留下的 Special、Passive 各照原来天赋、小毛病的做法进来（命路的痕 +1、苗的记号 m_<苗>）
+      const it = starItems(p, c); c.spec = it.S; c.pas = it.P; c.starN = n;
+      for (const k of ['S', 'P']) if (it[k]) add(c, itNode(it[k]), 'a', L);
+      continue;
+    }
     if (L.slot != null) c.used.add(n.id);
     c[L.k + 'N'] = n;
     add(c, n, p.face, L);
@@ -270,19 +462,20 @@ function ctx(upto) {
 }
 function nodeOf(p, c) {
   if (p.custom) return p.custom;
+  if (p.star) { const it = starItems(p, c); return { id: p.id, t: ['S', 'P'].map((k) => (it[k] ? it[k].n : '…')).join(' · ') }; }
   if (/^p[xyz]2?_/.test(p.id)) return pathCard(p.id, c);
-  if (/^g_/.test(p.id)) return giftNode(SBY[p.id.slice(2)]);
   return BY[p.id] || { id: p.id, t: '？' };
 }
-function giftNode(x) { return x ? { id: 'g_' + x.id, t: '【' + x.n + '】', d: x.d, tier: x.t, mk: { [x.path]: 1 }, fl: ['m_' + x.miao], spec: x.id, miao: x.miao } : { id: '?', t: '？' }; }
+/* 命路牌也教一门本事：引路人教头一门，学处教第二门（走了命路牌的格子就少走一片树上的叶子，本事从这里补） */
+const PSK = { 摧锋: ['武器熟练度', '骑术'], 渊垒: ['武器熟练度', '举重'], 惊弦: ['武器熟练度', '发现隐藏'], 死舞: ['武器熟练度', '音乐'], 绝影: ['隐匿', '开锁'], 无形: ['隐匿', '发现隐藏'], 诡刃: ['武器熟练度', '解除陷阱'], 沸血: ['举重', '再生'], 行猎: ['旅行', '采集'], 魔梭: ['畜牧', '骑术'], 洪流: ['施法', '控制魔法'], 极光: ['施法', '魔力极限'], 熔心: ['施法', '锻造'], 真理: ['识字', '记忆'], 阵剑: ['施法', '细工'], 悲悯: ['信仰', '炼药'], 断罪: ['信仰', '发现隐藏'], 铁律: ['识字', '交涉'], 天平: ['交涉', '投资'], 鼎镬: ['料理', '酿造'], 千锤: ['锻造', '石工'], 枯荣: ['种植', '炼药'], 解构: ['魔法装置', '鉴定'] };
 function pathCard(id, c) {
   const [, kind, n] = id.match(/^p([xyz]2?)_(.+)$/), P = PBY[n];
   const guide = (c && GUIDE_BY[n + '|' + c.place]) || P.who;
   if (kind[0] === 'x') return { id, kind: 'xian', path: n, t: '露出来：' + n, d: P.xian, img: 'path_' + P.k, two: [{ t: '接住它', s: '这一路往前一步，后头开出新的牌', face: 'a' }, { t: '压下去', s: '怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回', face: 'b' }],
     mk: { [n]: 1 }, fl: ['x_' + n], mem: '那一回，' + n + '露了出来', b: { t: '把它压了下去', st: { MIND: 2, FTH: 2 }, mk: {}, fl: [kind === 'x2' ? 'yy_' + n : 'y_' + n], mem: '压下去的那一回' } };
-  if (kind === 'y') return { id, kind: 'yin', path: n, t: '有人认出来：' + guide, d: '他告诉你，你会的那一手，这一路叫' + n + '。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“' + P.hua + '”', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['g_' + n], who: guide + '（引你走' + n + '的人）', mem: '他说这一路叫' + n, xp: 1 };
+  if (kind === 'y') return { id, kind: 'yin', path: n, t: '有人认出来：' + guide, d: '他告诉你，你会的那一手，这一路叫' + n + '。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“' + P.hua + '”', img: 'path_' + P.k, mk: { [n]: 1 }, sk: (PSK[n] || []).slice(0, 1), fl: ['g_' + n], who: guide + '（引你走' + n + '的人）', mem: '他说这一路叫' + n, xp: 1 };
   const arts = (PATH_ARTS[n] || []).map((id) => ABY[id]).filter(Boolean);
-  return { id, kind: 'xue', path: n, t: '去学：' + P.xue, d: arts.length ? '那一路的学处。挑一门技艺的头几课，开局手里就有它（Rare）。' : '那一路的学处。这一路的头几课没有现成的名字，开局手里多一门 Rare 的技艺，名字照流派定。', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['s_' + n],
+  return { id, kind: 'xue', path: n, t: '去学：' + P.xue, d: arts.length ? '那一路的学处。挑一门技艺的头几课，开局手里就有它（Rare）。' : '那一路的学处。这一路的头几课没有现成的名字，开局手里多一门 Rare 的技艺，名字照流派定。', img: 'path_' + P.k, mk: { [n]: 1 }, sk: (PSK[n] || []).slice(1, 2), fl: ['s_' + n],
     mem: '在' + P.xue.split('、')[0] + '的头几课', xp: 2, two: arts.length ? arts.map((a) => ({ t: '【' + a.n + '】', s: a.d, face: 'art' + a.id })) : null };
 }
 
@@ -303,36 +496,37 @@ function grows(n, c, L) {
   if (nd.notplace && has(nd.notplace, c.place)) return false;
   if (nd.fl && !nd.fl.every((f) => c.fl.has(f))) return false;
   if (nd.notfl && nd.notfl.some((f) => c.fl.has(f))) return false;
-  const anys = ['anyplace', 'anysub', 'anysub2', 'anyfl', 'anyorg'].filter((k) => nd[k]);
+  if (n.tr && n.tr !== treePl(c)) return false;          // 树上的叶子只长在它那一处；它自己带的 anysub、anyorg 照常拦人
+  const anys = ['anyplace', 'anysub', 'anysub2', 'anyfl', 'anyorg'].filter((k) => nd[k] && !(n.tr && k === 'anyplace'));
   if (anys.length && !anys.some((k) => (k === 'anyplace' ? has(nd[k], c.place) : k === 'anyfl' ? nd[k].some((f) => c.fl.has(f)) : k === 'anyorg' ? has(nd[k], c.org) : has(nd[k], c.sub)))) return false;
   return true;
 }
 const starOk = (x, c) => !x.need || x.need.some((r) => r === c.race || r === c.race + ':' + c.sub);
 function rnd(seed) { let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
 const seedOf = (i) => LAYERS.slice(0, i).map((L) => (picks[L.k] || {}).id || '').join('|');
-function rollTier(r) { const x = r() * 100; return x < RATES.Unique ? 'Unique' : x < RATES.Unique + RATES.Legend ? 'Legend' : x < RATES.Unique + RATES.Legend + RATES.Epic ? 'Epic' : 'Rare'; }
-function rollStar(pool, c, r, avoid) {          // 照建档命星池的抽法：先掷阶，再在那一阶里挑；那一阶没有就往下一阶
-  const order = ['Unique', 'Legend', 'Epic', 'Rare'];
-  let t = rollTier(r);
-  for (let k = order.indexOf(t); k < order.length + 4; k++) {
-    const tier = order[Math.min(k, 3)], L = pool.filter((x) => x.t === tier && starOk(x, c) && !(avoid || []).includes(x.id));
-    if (L.length) return L[Math.floor(r() * L.length)];
-  }
-  return null;
-}
 /* 这一格：接着上一片长的（kids）、命路和那一年（head）、别的枝（others） */
 /* 一处出生地一棵树（树/成稿/<出生地>.json）：从上一片长在树上的叶子往下找；中间挑过命路牌、自己写的一枝，就从那以前最后一片树叶接着往下找 */
 const TREE_PL = new Set(NODES.filter((n) => n.tr).map((n) => n.tr));
+/* 自己写的出生地没有树，借“一处寻常的城镇”那一棵长 */
+function treePl(c) { return TREE_PL.has(c.place) ? c.place : TREE_PL.has('elsewhere') ? 'elsewhere' : c.place; }
 function treeKids(i, L, c, list) {
-  if (!TREE_PL.has(c.place) || (c.fl.has('xz') && L.slot >= 3)) return null;          // 考进了星坠，少年那几格走学院那一串
+  const tp = treePl(c);
+  if (!TREE_PL.has(tp) || (c.fl.has('xz') && L.slot >= 3)) return null;          // 考进了星坠，少年那几格走学院那一串
   let last = null;
-  for (let j = i - 1; j >= 0 && LAYERS[j].slot != null; j--) { const id = (picks[LAYERS[j].k] || {}).id; if (id && BY[id] && BY[id].tr === c.place) { last = BY[id]; break; } }
-  const rootOk = (n) => (n.fr || []).some((f) => f === 'p_' + c.place || f === 'o_' + c.org || (f.startsWith('m_') && c.fl.has(f)));
-  const T = NODES.filter((n) => n.tr === c.place);
-  if (!last && L.slot === 0) return list.filter((n) => n.tr === c.place && rootOk(n));
+  for (let j = i - 1; j >= 0 && LAYERS[j].slot != null; j--) { const id = (picks[LAYERS[j].k] || {}).id; if (id && BY[id] && BY[id].tr === tp) { last = BY[id]; break; } }
+  const rootOk = (n) => (n.fr || []).some((f) => f === 'p_' + tp || f === 'o_' + c.org || (f.startsWith('m_') && c.fl.has(f)));
+  const T = NODES.filter((n) => n.tr === tp);
+  if (!last && L.slot === 0) return noFam(list.filter((n) => n.tr === tp && rootOk(n)), c);
   let fr = last ? new Set([last.id]) : new Set(T.filter((n) => n.at[0] === 0 && rootOk(n)).map((n) => n.id));
   for (let s = last ? last.at[0] + 1 : 1; s < L.slot; s++) fr = new Set(T.filter((n) => n.at[0] === s && (n.fr || []).some((f) => fr.has(f))).map((n) => n.id));
-  return list.filter((n) => n.tr === c.place && (n.fr || []).some((f) => fr.has(f)));
+  return noFam(list.filter((n) => n.tr === tp && (n.fr || []).some((f) => fr.has(f))), c);
+}
+/* 没有父母在身边的孩子（孤儿、老传奇捡回去的、冒险团和佣兵队带大的）：牌面写到父亲母亲的叶子，有别的枝就先不长 */
+const FAM = /父亲|母亲|爸爸|妈妈|父母/;
+function noFam(out, c) {
+  if (!(c.fl.has('orphan') || c.fl.has('legendpupil') || c.org === 'crew' || c.org === 'dwarf_merc')) return out;
+  const keep = out.filter((n) => !FAM.test(n.d + ((n.b || {}).d || '')));
+  return keep.length ? keep : out;
 }
 function slotParts(i) {
   const L = LAYERS[i], c = ctx(i);
@@ -364,20 +558,13 @@ function options(i) {
   const L = LAYERS[i], c = ctx(i);
   if (L.k === 'dao') return { c, list: [] };
   if (L.slot != null) { const P = slotParts(i); return { c, list: P.head.concat(P.kids, P.others), parts: P }; }
-  if (L.k === 'gift') {
-    const r = rnd(seedOf(i) + '#' + (rr.gift || 0)), out = [];
-    for (let k = 0; k < 3; k++) { const x = rollStar(SPECIALS, c, r, out.map((y) => y.id)); if (x) out.push(x); }
-    const on = picks.gift && /^g_/.test(picks.gift.id) ? SBY[picks.gift.id.slice(2)] : null;
-    if (on && !out.some((x) => x.id === on.id)) out.unshift(on);
-    return { c, list: out.map(giftNode) };
+  if (L.k === 'star') {          // 台面上没留的那几颗（十八岁那一页画树时当没走的枝）
+    const list = [];
+    for (const k of ['S', 'P']) { if (!STORE.L[k]) continue; const Z = zd('L', k, c); for (const id of Z.D.ids) if (id !== Z.D.keep && Z.by[id]) list.push(itNode(Z.by[id])); }
+    return { c, list };
   }
   let list = NODES.filter((n) => n.L === L.k && grows(n, c, L)).map((n) => dyn(n, c));
-  if (L.k === 'omen') {
-    const r = rnd(seedOf(i) + '#' + (rr.omen || 0)), w = (n) => r() + (has(n.boost, c.place) ? 0.9 : 0) + (n.src ? 1.1 : 0);          // 这一族自己的小毛病排前头
-    const on = picks.omen && BY[picks.omen.id];
-    list = list.map((n) => [w(n), n]).sort((a, b) => b[0] - a[0]).slice(0, 5).map((x) => x[1]);
-    if (on && !list.includes(on)) list.unshift(on);
-  } else if (L.k === 'org' || L.k === 'place') {
+  if (L.k === 'org' || L.k === 'place') {
     const spec = (n) => (n.src ? 2 : 0) + (n.need && (n.need.anyplace || n.need.sub || n.need.anysub || n.need.anyfl) ? 1 : 0);          // 这一族自己的排前头
     list = list.slice().sort((a, b) => spec(b) - spec(a));
   }
@@ -389,14 +576,12 @@ function skip(i) {
   if ((L.k === 'soul' || L.k === 'blood') && c.race === 'truedragon') return true;
   return false;
 }
-function firstOpen() { for (let i = 0; i < LAYERS.length; i++) { if (picks[LAYERS[i].k]) continue; if (skip(i)) { picks[LAYERS[i].k] = { id: '-' }; continue; } return i; } return LAYERS.length; }
+function firstOpen() { for (let i = 0; i < LAYERS.length; i++) { const p = picks[LAYERS[i].k]; if (p && !p.part) continue; if (!p && skip(i)) { picks[LAYERS[i].k] = { id: '-' }; continue; } return i; } return LAYERS.length; }          // 命星两叠只留了一叠（part）的，还停在这一层
 
 /* ---------- 挑一枝、换一枝 ---------- */
 function stillGrows(i) {
   const L = LAYERS[i], p = picks[L.k]; if (!p || p.id === '-' || p.custom || L.k === 'dao') return true;
   const c = ctx(i);
-  if (L.k === 'gift') { const x = SBY[p.id.slice(2)]; return !!x && starOk(x, c); }
-  if (L.k === 'omen') { const n = BY[p.id]; return !!n && grows(n, c, L); }
   if (L.slot != null) {
     const P = slotParts(i);
     if (/^p/.test(p.id)) return P.head.some((n) => n.id === p.id);
@@ -411,16 +596,21 @@ function choose(i, id, face, custom) {
   const L = LAYERS[i];
   picks[L.k] = custom ? { id: 'cu', custom } : { id, face };
   if (L.k === 'race') delete picks.sub;
+  settle(i);
+  more = false; writing = false; faceOf = null; edit = false; ov = {}; STORE.F = {}; SFOC.F = null;
+  cur = firstOpen();
+  render();
+}
+/* 第 i 层换了：往后各层接不上的落下来（命星那一层只落接不上的那一颗） */
+function settle(i) {
   const dropped = [];
   for (let j = i + 1; j < LAYERS.length; j++) {
     const K = LAYERS[j].k; if (!picks[K]) continue;
     if (picks[K].id === '-' || K === 'dao') { delete picks[K]; continue; }
+    if (K === 'star') { dropped.push(...starPrune(j)); continue; }
     if (!stillGrows(j)) { dropped.push(nodeOf(picks[K], ctx(j)).t); delete picks[K]; }
   }
   if (dropped.length) toast('接不上的落下来了：' + dropped.join('、'));
-  more = false; writing = false; faceOf = null; edit = false; ov = {};
-  cur = firstOpen();
-  render();
 }
 
 /* ---------- 画 ---------- */
@@ -448,7 +638,7 @@ function optHTML(n, c, on, tag) {
   const badge = n.kind === 'xian' ? '露出来' : n.kind === 'yin' ? '有人认出来' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '接着长' : '';
   return `<div role="button" tabindex="0" class="op${kind}${on ? ' on' : ''}" data-op="${esc(n.id)}" data-k="${badge}">${img}<b>${esc(n.t)}</b><span class="dd">${esc(d)}</span><span class="cs">${chips(n)}${faces ? `<span class="chip x">${faces.length > 2 ? faces.length + ' 门可挑' : '两面'}，点开挑</span>` : ''}</span>${two}</div>`;
 }
-function render() {
+function trailR() {
   let t = '';
   LAYERS.forEach((L, i) => {
     const p = picks[L.k]; if (p && p.id === '-') return;
@@ -457,11 +647,16 @@ function render() {
   });
   $('#trail').innerHTML = t;
   const kn = $('#trail .knot.now'), tr = $('#trail'); if (kn) tr.scrollLeft = kn.offsetLeft - tr.clientWidth / 2 + kn.clientWidth / 2;
+}
+function render() {
+  trailR();
   side();
   if (cur >= LAYERS.length) return endPage();
   $('#end').classList.remove('on'); $('#lay').style.display = '';
   const L = LAYERS[cur];
+  if (L.slot == null) $('#lay').classList.remove('scene');
   if (L.k === 'dao') return daoPage();
+  if (L.k === 'star') return starPage();
   const O = options(cur), c = O.c, on = (picks[L.k] || {}).id;
   let body = '', q = L.q || '', btns = '';
   if (L.slot != null) {
@@ -472,11 +667,15 @@ function render() {
     body = P.head.map((n) => optHTML(n, c, n.id === on)).join('') + P.kids.map((n) => optHTML(n, c, n.id === on, 'kid')).join('') + shownO.map((n) => optHTML(n, c, n.id === on, P.kids.length ? 'other' : '')).join('');
     btns = `${P.others.length > nOther && !more ? `<button class="btn" data-a="reroll">换几片别的叶子</button><button class="btn" data-a="more">都摊开（${P.others.length} 片）</button>` : ''}`;
   } else {
-    const shown = more ? O.list : O.list.slice(0, ['race', 'sub', 'month'].includes(L.k) ? 12 : L.k === 'omen' ? 6 : L.k === 'gift' ? 4 : 6);
+    const shown = more ? O.list : O.list.slice(0, ['race', 'sub', 'month'].includes(L.k) ? 12 : 6);
     body = shown.map((n) => optHTML(n, c, n.id === on)).join('');
-    btns = (O.list.length > shown.length ? `<button class="btn" data-a="more">更多（这一层一共长得出 ${O.list.length} 枝）</button>` : '') + (L.k === 'omen' || L.k === 'gift' ? `<button class="btn" data-a="reroll">再掷${L.k === 'omen' ? '五' : '三'}颗</button>` : '');
+    btns = O.list.length > shown.length ? `<button class="btn" data-a="more">更多（这一层一共长得出 ${O.list.length} 枝）</button>` : '';
   }
-  $('#lay').innerHTML = `<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p><div class="opts">${body}</div>
+  // 十二年那几格，面板背后垫这一处出生地的小画，右上角写地名
+  const PL = L.slot != null && c.place ? BY['p_' + c.place] : null, lay = $('#lay');
+  lay.classList.toggle('scene', !!(PL && PL.img));
+  if (PL && PL.img) lay.style.setProperty('--scene', `url('img/${PL.img}.webp')`);
+  lay.innerHTML = `<h2>${esc(L.h)}<em>${L.g}</em>${PL ? `<span class="plc">${esc(PL.t)}</span>` : ''}</h2><p class="q">${esc(q)}</p><div class="opts">${body}</div>
 <div class="more">${btns}<button class="btn" data-a="her">交给她</button><button class="btn" data-a="write">这一枝我自己写</button></div>
 <div class="write${writing ? ' on' : ''}"><label for="w-t">写一句：这一枝是什么</label><input id="w-t" maxlength="60" placeholder="${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}">
 <div class="row"><div><label for="w-g">它给什么</label><select id="w-g"><option value="st">一项属性 +4</option><option value="sk">一门本事</option><option value="mk">一道命路的痕</option><option value="who">一个人</option><option value="hook">一件背着的事</option></select></div>
@@ -513,12 +712,15 @@ function daoPage() {
   } else if (top < 3) h += `<div class="more"><button class="btn hot" data-a="daook" data-p="" data-s="">先不认路，去十八岁那天</button></div>`;
   $('#lay').innerHTML = h;
 }
+let ringWas = {};
 function side() {
-  const c = ctx(Math.min(cur, LAYERS.length));
-  const sk = Object.entries(c.skn);
+  const onStar = LAYERS[cur] && LAYERS[cur].k === 'star', c = ctx(Math.min(cur + (onStar ? 1 : 0), LAYERS.length));          // 命星那一层：留下一颗，侧栏马上跟着亮
+  const sk = Object.entries(c.skn), stars = [c.spec, c.pas].filter(Boolean);
   $('#six').innerHTML = `<h4>六维<small>起步 LVL ${lvOf(c.xp)}（启源·初识）</small></h4>` + STAT.map(([k, n]) => { const v = Math.min(30, 9 + (c.st[k] || 0)); return `<div class="rw"><i>${n}</i><span class="bar"><s style="width:${(100 * v) / 30}%"></s></span><b>${v}</b></div>`; }).join('') +
-    `<p class="note">本事：${sk.length ? sk.map(([s, v]) => esc(s) + '·' + grade(v)).join('、') : '还没有'}</p><p class="note">阅历 ${c.xp}　誓心偏 ${oathOf(c)}</p>`;
-  $('#ring').innerHTML = PATHS.map((p) => { const m = c.mk[p.n] || 0; return `<span data-m="${Math.min(3, m)}" title="${p.n} ${m} 道痕" style="background-image:url('img/path_${p.k}.webp')"><b>${p.n}</b></span>`; }).join('');
+    `<p class="note">本事：${sk.length ? sk.map(([s, v]) => esc(s) + '·' + grade(v)).join('、') : '还没有'}</p><p class="note">命星：${stars.length ? stars.map((x) => '【' + esc(x.n) + '】').join('') : '还没有'}</p><p class="note">阅历 ${c.xp}　誓心偏 ${oathOf(c)}</p>`;
+  const now = {};
+  $('#ring').innerHTML = PATHS.map((p) => { const m = c.mk[p.n] || 0; now[p.n] = m; return `<span data-m="${Math.min(3, m)}"${m > (ringWas[p.n] || 0) ? ' class="pz"' : ''} title="${p.n} ${m} 道痕" style="background-image:url('img/path_${p.k}.webp')"><b>${p.n}</b></span>`; }).join('');
+  ringWas = now;
   const bd = Object.values(c.bonds);
   $('#bond').innerHTML = bd.length ? bd.map((B) => `<li><b>${esc(B.n)}</b>　${esc(B.how.join('，'))}${B.gift ? '<br>' + B.ta + '那里有：' + esc(B.gift) : ''}</li>`).join('') : '<li class="e">还没有</li>';
   $('#who').innerHTML = c.who.length ? c.who.map((x) => `<li>${esc(x)}</li>`).join('') : '<li class="e">还没有</li>';
@@ -529,32 +731,326 @@ function oathOf(c) {
   return (OATH.find((o) => o[1] === a && o[2] === b) || OATH[4])[0];
 }
 function short(t) { return String(t || '').split(/[·（(]/)[0]; }
-/* 命星三叠：Special、Passive、Art·Active，一手十张，点一张翻开，再点留下；保底照建档：五手以内一颗 Legend，十二手以内一颗 Unique */
-const KIND = { S: ['Special', '天赋', () => SPECIALS, 'spec'], P: ['Passive', '小毛病', () => PASSIVES, 'pas'], A: ['Art·Active', '技艺', () => ARTS.map((a) => Object.assign({}, a, { d: a.d })), 'art'] };
-function hand(k, c) {
-  const D = deck[k] || (deck[k] = { ids: [], open: new Set(), n: 0, lp: 0, up: 0 }), pool = KIND[k][2](), r = Math.random, ids = [];
-  for (let j = 0; j < 10; j++) { const x = rollStar(pool, c, r, ids); if (x) ids.push(String(x.id)); }
-  const by = Object.fromEntries(pool.map((x) => [String(x.id), x])), tiers = ids.map((id) => by[id].t);
+/* ---------- 命星：照正式建档第八步那一套（小样_外壳 shell.js：星叠、台面、留下、候星、落星、落星归叠、再抽十张），每张牌带痕和苗 ----------
+   树里这一层只放两叠（Special 天赋、Passive 体质），Art·Active 由学处那一步给；十八岁那一页“自己定”三叠都在。
+   一叠里的牌各在一处：星叠（还抽得到的）、台面（D.ids）、留下的（D.keep，一颗）、候星（D.hold，至多三颗）、落星（D.gone）。
+   STORE.L 是树里这一层的，STORE.F 是十八岁那一页的。池子变了（换了族、换了出生地）台面和落星作废，留下的和候星还在池子里的照留。
+   Passive 那一叠混进这一处长得出的小毛病（NODES 里 L 为 omen 的），头一手先摆这一处、这一族写的，再补几颗寻常的。 */
+const MIAO_CN = { fire: '火', light: '光', wind: '风', dark: '暗', ear: '耳', nose: '鼻', hand: '手', earth: '地', beast: '兽', mind: '记', body: '身', heart: '人' };
+const MIAO_RGB = { fire: '255,128,72', light: '255,222,128', wind: '130,220,200', dark: '168,150,230', ear: '240,170,210', nose: '176,214,120', hand: '232,190,140', earth: '205,160,110', beast: '226,166,96', mind: '140,190,255', body: '255,140,140', heart: '255,176,160' };
+const MIAO_SAY = { fire: '跟火亲近', light: '身上带光', wind: '跟风走得近', dark: '藏得住，也看得清暗处', ear: '耳朵尖', nose: '鼻子灵', hand: '手巧', earth: '脚下稳，认得土石', beast: '跟野兽亲近', mind: '记性好', body: '身子骨结实', heart: '招人亲近' };
+const T_RANK = { Unique: 4, Legend: 3, Epic: 2, Rare: 1, Normal: 0 };
+const HOLD_MAX = 3, TRAY = { deck: '星叠', hold: '候星', gone: '落星', reset: '落星归叠' };
+const SKIND = { S: ['Special', '天赋'], P: ['Passive', '体质'], A: ['Art · Active', '手艺'] };
+const NUMCN = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'];
+const SAY = { hold: '先替你压在手边。候星只压得下三颗，再抽不动它。', full: '候星只压得下三颗。撤一颗下去，再来取这一颗。', drop: '撤下去了。它落进落星，叠里不再出它。', free: '那就先不留。它还在台面上，再抽就落下去了。',
+  reset: '落星都归叠了。留下的和候着的，一颗没动。', reset0: '落星是空的，没有星可以归叠。', dry: '这一叠抽空了。让落星归叠，才有牌再抽。', dry0: '这一叠的星都在手边了，就从这几颗里留。',
+  swapHold: '换这一颗。原先那一颗，压进候星了。', swapBack: '换这一颗。候星满了，原先那一颗放回台面了。', swapTable: '换这一颗。原先那一颗还在台面上。' };
+const ART_PATH = {}; for (const p in PATH_ARTS) for (const id of PATH_ARTS[p]) if (!(String(id) in ART_PATH)) ART_PATH[String(id)] = p;
+const SI = LAYERS.findIndex((L) => L.k === 'star'), OMEN_L = { k: 'omen' };
+const itS = (x) => ({ k: 'S', id: String(x.id), n: x.n, t: x.t, ty: 'Special', d: x.d, path: x.path || '', miao: x.miao || '' });
+const itP = (x) => ({ k: 'P', id: String(x.id), n: x.n, t: x.t, ty: 'Passive', d: x.d, path: x.path || '', miao: x.miao || '' });
+const itA = (x) => ({ k: 'A', id: String(x.id), n: x.n, t: x.t, ty: x.ty || 'Art', d: x.d, path: x.path || ART_PATH[String(x.id)] || '', miao: x.miao || '' });
+function itOm(n, c) { const ps = PS_BY_NAME[n.passive]; return { k: 'P', id: 'om:' + n.id, n: n.passive, t: ps ? ps.t : 'Rare', ty: 'Passive', d: n.d, path: Object.keys(n.mk || {})[0] || '', miao: n.miao || '', om: n.id, ps: ps ? String(ps.id) : '', psd: ps ? ps.d : '', local: !!(c && (n.src || has(n.boost, c.place))) }; }
+function itCus(k, cs) { return cs ? { k, id: '*', n: cs.n || '自己写的一颗', t: cs.t || 'Rare', ty: k === 'S' ? 'Special' : k === 'P' ? 'Passive' : 'Art', d: cs.d || '', path: cs.path || '', miao: cs.miao || '', cus: 1 } : null; }
+function itemById(k, id, c, cs) {
+  if (!id) return null;
+  if (id === '*') return itCus(k, cs);
+  if (k === 'S') return SBY[id] ? itS(SBY[id]) : null;
+  if (k === 'A') return ABY[id] ? itA(ABY[id]) : null;
+  if (id.startsWith('om:')) { const n = BY[id.slice(3)]; return n ? itOm(n, c) : null; }
+  return PSBY[id] ? itP(PSBY[id]) : null;
+}
+function starItems(p, c) { const o = { S: null, P: null }; if (!p || !p.star) return o; for (const k of ['S', 'P']) o[k] = itemById(k, p[k], c, (p.cs || {})[k]); return o; }
+function itNode(x) {          // 进 ctx 的样子：小毛病照它原来那一张牌，星照它的痕和苗
+  if (x.om && BY[x.om]) return Object.assign({}, BY[x.om], { id: x.id, t: '【' + x.n + '】' });
+  return { id: x.id, t: '【' + x.n + '】', d: x.d, tier: x.t, mk: x.path && PBY[x.path] ? { [x.path]: 1 } : {}, fl: x.miao ? ['m_' + x.miao] : [], miao: x.miao };
+}
+function poolOf(k, c) {
+  if (k === 'S') return SPECIALS.filter((x) => starOk(x, c)).map(itS);
+  if (k === 'A') return ARTS.map(itA);
+  const om = NODES.filter((n) => n.L === 'omen' && grows(n, c, OMEN_L)).map((n) => itOm(n, c)), taken = new Set(om.map((x) => x.ps).filter(Boolean));          // 小毛病跟某一颗 Passive 同名的，叠里只留小毛病那一张
+  return om.concat(PASSIVES.filter((x) => starOk(x, c) && !taken.has(String(x.id))).map(itP));
+}
+const poolKey = (pool) => { let h = 2166136261; for (const x of pool) for (let j = 0; j < x.id.length; j++) { h ^= x.id.charCodeAt(j); h = Math.imul(h, 16777619); } return pool.length + ':' + (h >>> 0); };
+let STORE = { L: {}, F: {} }, STAB = { L: 'S', F: 'S' }, SFOC = { L: null, F: null }, SOPEN = { L: false, F: false }, PEND = { L: null, F: null }, SBUSY = false, RV_TOKEN = 0;
+function skReset() { STORE = { L: {}, F: {} }; STAB = { L: 'S', F: 'S' }; SFOC = { L: null, F: null }; SOPEN = { L: false, F: false }; PEND = { L: null, F: null }; RV_TOKEN++; }
+function zd(st, k, c) {
+  const pool = poolOf(k, c), key = poolKey(pool), by = Object.fromEntries(pool.map((x) => [x.id, x]));
+  const D = STORE[st][k] || (STORE[st][k] = { key, ids: [], hold: [], gone: [], keep: '', n: 0, lp: 0, up: 0, rv: 0, f1: true, need: true, cus: null, cd: null });
+  if (D.key !== key) { D.key = key; D.ids = []; D.gone = []; D.f1 = true; D.need = true; }
+  const seen = new Set(), uq = (a) => a.filter((id) => by[id] && !seen.has(id) && (seen.add(id), true));
+  D.hold = uq(D.hold).slice(0, HOLD_MAX); D.ids = uq(D.ids); D.gone = uq(D.gone);
+  if (D.keep === '*' ? !D.cus : D.keep && !by[D.keep]) D.keep = '';
+  if (D.keep) { D.hold = D.hold.filter((x) => x !== D.keep); D.gone = D.gone.filter((x) => x !== D.keep); }
+  return { D, pool, by };
+}
+function ensure(st, k, c) {
+  const Z = zd(st, k, c), D = Z.D;
+  if (D.need || (!D.ids.length && !D.hold.length && !D.gone.length && !D.keep)) { D.need = false; draw(Z, k); }
+  return Z;
+}
+const deckLeft = (Z) => { const D = Z.D, out = new Set(D.ids.concat(D.hold, D.gone)); if (D.keep) out.add(D.keep); return Z.pool.filter((t) => !out.has(t.id)); };
+/* 抽一手：台面上没留的落进落星，新的一手只从星叠里出；先掷阶再挑，保底照建档（五手以内一颗 Legend，十二手以内一颗 Unique） */
+function draw(Z, k) {
+  const D = Z.D, deck = deckLeft(Z); if (!deck.length) return 0;
+  for (const id of D.ids) if (id !== D.keep) D.gone.push(id);
   D.n++; D.lp++; D.up++;
-  const force = (tier) => { const L = pool.filter((x) => x.t === tier && starOk(x, c) && !ids.includes(String(x.id))); if (L.length) ids[Math.floor(r() * ids.length)] = String(L[Math.floor(r() * L.length)].id); };
-  if (!tiers.some((t) => t === 'Unique') && D.up >= RATES.pity_unique) force('Unique');
-  else if (!tiers.some((t) => t === 'Legend' || t === 'Unique') && D.lp >= RATES.pity_legend) force('Legend');
-  const after = ids.map((id) => (by[id] || {}).t);
-  if (after.includes('Unique')) { D.up = 0; D.lp = 0; } else if (after.includes('Legend')) D.lp = 0;
-  D.ids = ids; D.open = new Set(); return D;
+  const R = RATES, used = new Set(), res = [], pick1 = (a) => a[Math.floor(Math.random() * a.length)];
+  const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  if (k === 'P' && D.f1) {          // 头一手：这一处、这一族写的小毛病先摆上来，不够五颗补寻常的小毛病
+    const om = deck.filter((t) => t.om), loc = shuf(om.filter((t) => t.local)).slice(0, 6), gen = shuf(om.filter((t) => !t.local));
+    for (const t of loc.concat(gen).slice(0, Math.max(5, loc.length))) { res.push(t); used.add(t.id); }
+  }
+  D.f1 = false;
+  const nOm = res.length;
+  while (res.length < 10) {
+    const left = deck.filter((t) => !used.has(t.id)); if (!left.length) break;
+    const x = Math.random() * 100, tg = x < R.Unique ? 'Unique' : x < R.Unique + R.Legend ? 'Legend' : x < R.Unique + R.Legend + R.Epic ? 'Epic' : 'Rare';
+    let cs = left.filter((t) => t.t === tg || (tg === 'Rare' && t.t === 'Normal'));
+    for (const alt of ['Epic', 'Rare', 'Legend', 'Unique']) { if (cs.length) break; cs = left.filter((t) => t.t === alt); }
+    if (!cs.length) cs = left;
+    const p = pick1(cs); res.push(p); used.add(p.id);
+  }
+  const force = (tier) => { const cs = deck.filter((t) => t.t === tier && !used.has(t.id)); if (!cs.length || res.length <= nOm) return; let lo = nOm; for (let i = nOm; i < res.length; i++) if ((T_RANK[res[i].t] || 0) < (T_RANK[res[lo].t] || 0)) lo = i; used.delete(res[lo].id); res[lo] = pick1(cs); used.add(res[lo].id); };
+  if (D.lp >= R.pity_legend && !res.some((t) => T_RANK[t.t] >= 3)) force('Legend');
+  if (D.up >= R.pity_unique && !res.some((t) => t.t === 'Unique')) force('Unique');
+  if (res.some((t) => T_RANK[t.t] >= 3)) D.lp = 0;
+  if (res.some((t) => t.t === 'Unique')) D.up = 0;
+  const head = res.slice(0, nOm).sort((a, b) => (b.local ? 1 : 0) - (a.local ? 1 : 0)), rest = res.slice(nOm).sort((a, b) => (T_RANK[b.t] || 0) - (T_RANK[a.t] || 0) || String(a.n).localeCompare(String(b.n), 'zh-Hans-CN'));
+  D.ids = head.concat(rest).map((t) => t.id); D.rv = 0;
+  return D.ids.length;
 }
-function deckHTML(c) {
-  const k = dtab, D = deck[k] && deck[k].ids.length ? deck[k] : hand(k, c), pool = KIND[k][2](), by = Object.fromEntries(pool.map((x) => [String(x.id), x])), keep = ov[KIND[k][3]] != null ? String(ov[KIND[k][3]]) : null;
-  return `<div class="dk"><div class="dtabs">${Object.keys(KIND).map((q) => `<button type="button" data-dtab="${q}" aria-pressed="${q === k}">${KIND[q][0]}<b>${KIND[q][1]}</b>${ov[KIND[q][3]] != null ? '<i>已留</i>' : ''}</button>`).join('')}</div>
-<div class="cards">${D.ids.map((id) => { const x = by[id], o = D.open.has(id); return `<button type="button" class="sc${o ? ' o' : ''}${keep === id ? ' kept' : ''}" data-t="${x.t}" data-card="${id}"><span class="in"><span class="bk"></span><span class="fc"><em>${x.t}</em><b>${esc(x.n)}</b><small>${esc(x.d)}</small>${o ? `<i>${keep === id ? '留下了' : '再点一下留下'}</i>` : ''}</span></span></button>`; }).join('')}</div>
-<div class="more"><button class="btn" data-a="redeal">再抽一手（第 ${D.n + 1} 手）</button><span class="note">点一张翻开，再点一下留下。Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RATES.pity_legend}　Unique 保底 ${Math.min(D.up, RATES.pity_unique)}/${RATES.pity_unique}</span></div></div>`;
+/* 一颗星眼下在哪：keep 留下的（off 是不在台面上）、hand 台面、hold 候星、gone 落星、deck 星叠 */
+function sAt(D, id) { if (D.keep === id) return id === '*' || D.ids.includes(id) ? 'keep' : 'keep-off'; return D.ids.includes(id) ? 'hand' : D.hold.includes(id) ? 'hold' : D.gone.includes(id) ? 'gone' : 'deck'; }
+function sKeep(D, id) {          // 原先那一颗：还在台面上的留在台面上，不在台面上的压进候星，候星满了放回台面
+  const old = D.keep; if (!id || old === id) return '';
+  D.hold = D.hold.filter((x) => x !== id); D.gone = D.gone.filter((x) => x !== id);
+  let went = '';
+  if (old && old !== '*') { if (D.ids.includes(old)) went = 'table'; else if (D.hold.length < HOLD_MAX) { D.hold.push(old); went = 'hold'; } else { D.ids.push(old); went = 'back'; } }
+  D.keep = id; return went;
 }
-/* 果：照前半生长出来的，和玩家自己改过的 */
+function sHold(D, id) { if (!id || id === '*') return ''; if (D.hold.includes(id)) return 'ok'; if (D.hold.length >= HOLD_MAX) return 'full'; if (D.keep === id) D.keep = ''; D.ids = D.ids.filter((x) => x !== id); D.gone = D.gone.filter((x) => x !== id); D.hold.push(id); return 'ok'; }
+function sDrop(D, id) { if (!id) return ''; if (D.keep === id) { D.keep = ''; if (id === '*' || D.ids.includes(id)) return 'table'; D.gone.push(id); return 'gone'; } if (D.hold.includes(id)) { D.hold = D.hold.filter((x) => x !== id); D.gone.push(id); return 'gone'; } return ''; }
+/* 树里这一层留下的写进 picks.star；两叠只留了一叠的是 part，还停在这一层 */
+function syncStar() {
+  const S = STORE.L.S, P = STORE.L.P, s = (S && S.keep) || '', pp = (P && P.keep) || '';
+  if (!s && !pp) { delete picks.star; return; }
+  picks.star = { id: 'st:' + s + '|' + pp, star: 1, S: s, P: pp, cs: { S: s === '*' ? Object.assign({}, S.cus) : null, P: pp === '*' ? Object.assign({}, P.cus) : null }, part: !(s && pp) };
+}
+function starPrune(j) {          // 前头换了一枝：留下的那一颗不在新池子里了，就落下来
+  const p = picks.star; if (!p || !p.star) return [];
+  const c = ctx(j), out = [];
+  for (const k of ['S', 'P']) {
+    const id = p[k]; if (!id || id === '*') continue;
+    const x = itemById(k, id, c), Z = zd('L', k, c);
+    if (!Z.by[id]) out.push(x ? '【' + x.n + '】' : id);
+  }
+  syncStar();
+  return out;
+}
+/* ---- 画 ---- */
+const LIT = (t) => t === 'Epic' || t === 'Legend' || t === 'Unique';
+const RMO = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const isM = () => !!(window.matchMedia && matchMedia('(max-width:980px)').matches);
+const sl = (ms) => new Promise((r) => setTimeout(r, ms));
+const pathImg = (p) => (PBY[p] ? `img/path_${PBY[p].k}.webp` : '');
+const boxOf = (st) => (st === 'L' ? $('#skbox') : $('#skboxF'));
+function pop(el) { if (!el) return; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function hmHTML(x) {
+  return (x.path && PBY[x.path] ? `<span class="hm" title="痕：偏${esc(x.path)}"><i style="background-image:url('${pathImg(x.path)}')"></i><b>${esc(x.path)}</b></span>` : '') + (x.miao && MIAO_CN[x.miao] ? `<span class="mi" style="--mc:${MIAO_RGB[x.miao]}" title="苗：${MIAO_CN[x.miao]}">${MIAO_CN[x.miao]}</span>` : '');
+}
+const attrs = (st, k, id) => `data-ss="${st}" data-kk="${k}" data-sid="${esc(id)}"`;
+function cardHTML(st, x, D, shown, i) {
+  const f = SFOC[st], on = f && f.k === x.k && f.id === x.id;
+  return `<button type="button" class="bx-card bx-star${D.keep === x.id ? ' picked' : ''}${on ? ' on' : ''}${shown ? ' up' + (LIT(x.t) ? ' lit' : '') : ' dl'}" style="--i:${i}" data-t="${x.t}" data-sk="card" ${attrs(st, x.k, x.id)} aria-label="${esc(x.ty + ' ' + x.t + ' ' + x.n)}"><span class="rays"></span><span class="glow"></span><span class="lift">${x.om ? '<span class="omt">小毛病</span>' : ''}<span class="flip"><span class="face a"></span><span class="face b" style="background-image:url('img/star_${x.t.toLowerCase()}.webp')"><span class="txt"><span class="ty">${esc(x.ty)} · ${esc(x.t)}</span><span class="nm">${esc(x.n)}</span><span class="ds">${esc(x.d)}</span></span>${hmHTML(x)}</span></span></span></button>`;
+}
+function cusCardHTML(st, k, D) {
+  const x = itCus(k, D.cus), f = SFOC[st], on = f && f.k === k && f.id === '*';
+  return `<button type="button" class="bx-card bx-star cus up${D.keep === '*' ? ' picked' : ''}${on ? ' on' : ''}" data-sk="card" ${attrs(st, k, '*')}><span class="lift"><span class="flip"><span class="face a"></span><span class="face b"><span class="txt"><span class="ty">自定义 ${SKIND[k][0]}</span><span class="nm">${x ? esc(x.n) : '自己写一颗'}</span><span class="ds">${x ? esc(x.d) : '写个名字和一句话，再挑它偏哪一路、带什么苗。'}</span></span>${x ? hmHTML(x) : ''}</span></span></span></button>`;
+}
+function trayHTML(st, k, Z, deckN) {
+  const D = Z.D, kept = D.keep === '*' ? itCus(k, D.cus) : Z.by[D.keep], hold = D.hold.map((id) => Z.by[id]).filter(Boolean), f = SFOC[st];
+  const chip = (t, cls, lab) => `<button type="button" class="tk ${cls}${f && f.k === k && f.id === t.id ? ' on' : ''}" data-t="${t.t}" data-sk="view" ${attrs(st, k, t.id)} title="${esc(t.ty)} · ${esc(t.t)}">${lab ? `<small>${lab}</small>` : ''}<b>${esc(t.n)}</b></button>`;
+  const kp = kept ? chip(kept, 'kp has', '留下') : `<button type="button" class="tk kp none" data-sk="tray" ${attrs(st, k, '#tray')}><small>留下</small><b>未留</b></button>`;
+  return `<div class="bx-tray"><span class="tl">留下</span>${kp}<span class="tl hx">${TRAY.hold}</span><span class="hc">${hold.map((t) => chip(t, 'hd')).join('')}${'<i class="tk slot" aria-hidden="true"></i>'.repeat(Math.max(0, HOLD_MAX - hold.length))}</span>
+<span class="tn">没留的落进${TRAY.gone}，再抽不再出。${TRAY.hold}至多三颗，再抽不动它。归叠只倒回${TRAY.gone}。</span>
+<button type="button" class="tk sum" data-sk="tray" ${attrs(st, k, '#tray')} aria-label="${TRAY.hold} ${hold.length}，至多 ${HOLD_MAX}">${TRAY.hold}<b>${hold.length}/${HOLD_MAX}</b></button><button type="button" class="tk gn" data-sk="tray" ${attrs(st, k, '#tray')} title="抽过没留的，再抽不会再出">${TRAY.gone}<b>${D.gone.length}</b></button>
+<button type="button" class="tk rs${!deckN && D.gone.length ? ' call' : ''}" data-sk="reset" ${attrs(st, k, '')} title="只把${TRAY.gone}倒回${TRAY.deck}，留下的和${TRAY.hold}不动"${D.gone.length ? '' : ' disabled'}>${TRAY.reset}</button><button type="button" class="dr${deckN ? '' : ' off'}" data-sk="draw" ${attrs(st, k, '')}>${deckN ? '再抽' + NUMCN[Math.min(10, deckN)] + '张' : '叠空了'}</button></div>`;
+}
+function signsHTML(st, x) {
+  const P = PBY[x.path], m = x.miao && MIAO_CN[x.miao];
+  const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';
+  const mia = m ? `${MIAO_SAY[x.miao]}。` + (st === 'L' ? `往后十二年，从${m}上长出来的叶子会认它，排在前头。` : `前半生已经长出来的叶子不变。`) : '';
+  return `<div class="sg">${P ? `<div class="sg1"><i class="em" style="background-image:url('${pathImg(x.path)}')"></i><div><b>痕 · ${esc(x.path)}</b><small>${hen}</small></div></div>` : x.k === 'A' ? '' : `<div class="sg1 off"><i class="em"></i><div><b>痕 · 不偏哪一路</b><small>这一颗不往哪一条命路上添痕。</small></div></div>`}${m ? `<div class="sg1"><i class="mi2" style="--mc:${MIAO_RGB[x.miao]}">${m}</i><div><b>苗 · ${m}</b><small>${mia}</small></div></div>` : ''}</div>`;
+}
+function detHTML(st, kinds, c) {
+  const f = SFOC[st], cl = `<button type="button" class="x" data-sk="close" data-ss="${st}">收起</button>`;
+  const keptName = (q) => { const D = STORE[st][q]; const x = D && D.keep ? itemById(q, D.keep, c, D.cus) : null; return x ? `<b>【${esc(x.n)}】</b>` : '<b class="e">未留</b>'; };
+  if (!f) return `<h3>两样小签</h3><p class="nt">点一张牌翻开看，再点一下留下。看中了又想接着抽的，先放进${TRAY.hold}；没留的，再抽时落进${TRAY.gone}。</p>
+<div class="sg"><div class="sg1"><i class="em" style="background-image:url('${pathImg(PATHS[0].n)}')"></i><div><b>痕</b><small>牌底下那块小匾：这颗星偏哪一条命路。${st === 'L' ? '留下以后，那一路多一道痕，侧栏的纹章跟着亮。' : '十八岁这一页换星，前半生攒下的痕不变。'}</small></div></div>
+<div class="sg1"><i class="mi2" style="--mc:${MIAO_RGB.light}">苗</i><div><b>苗</b><small>匾下那一枚小印：这颗星身上带着的东西。${st === 'L' ? '往后十二年的叶子里，从这一样上长出来的排在前头。' : ''}</small><span class="mis">${Object.keys(MIAO_CN).map((m) => `<i style="--mc:${MIAO_RGB[m]}" title="${MIAO_SAY[m]}">${MIAO_CN[m]}</i>`).join('')}</span></div></div></div>
+<ul class="kl">${kinds.map((q) => `<li><span>${SKIND[q][0]} · ${SKIND[q][1]}</span>${keptName(q)}</li>`).join('')}</ul>`;
+  const k = f.k, Z = zd(st, k, c), D = Z.D;
+  const b = (a, id, txt, cls) => `<button type="button" class="bt${cls ? ' ' + cls : ''}" data-sk="${a}" ${attrs(st, k, id)}>${txt}</button>`;
+  if (f.id === '#tray') {          // 手边的星：留下的、候星、落星摊开看
+    const kept = D.keep === '*' ? itCus(k, D.cus) : Z.by[D.keep], hold = D.hold.map((id) => Z.by[id]).filter(Boolean);
+    const gone = D.gone.map((id) => Z.by[id]).filter(Boolean).sort((a, z) => (T_RANK[z.t] || 0) - (T_RANK[a.t] || 0));
+    const row = (x, acts) => `<div class="trow" data-t="${x.t}"><button type="button" class="nm" data-sk="view" ${attrs(st, k, x.id)}><b>${esc(x.n)}</b><small>${esc(x.ty)} · ${esc(x.t)}</small></button>${acts}</div>`;
+    return `${cl}<h3>手边的星</h3><div class="tg"><span class="tag">${SKIND[k][0]} · ${SKIND[k][1]}</span></div>
+<h5>留下的</h5>${kept ? row(kept, (kept.id !== '*' && hold.length < HOLD_MAX ? b('hold', kept.id, '改放进' + TRAY.hold) : '') + b('drop', kept.id, sAt(D, kept.id) === 'keep' ? '先不留' : '撤下')) : '<p class="nt">还没有留。台面上点一张翻开看，再定留不留。</p>'}
+<h5>${TRAY.hold}　${hold.length}/${HOLD_MAX}</h5><p class="nt">看中了又想接着抽的，先压在这里，一叠至多三颗。再抽不动它，撤下的落进${TRAY.gone}。</p>${hold.map((x) => row(x, b('keep', x.id, '留下', 'pri') + b('drop', x.id, '撤下'))).join('') || '<p class="nt">空着。</p>'}
+<h5>${TRAY.gone}　${gone.length} 颗</h5><p class="nt">抽过没留的都落在这里，再抽不会再出。${TRAY.reset}只把它们倒回${TRAY.deck}，留下的和${TRAY.hold}不动。</p>${gone.length ? `<div class="gone">${gone.map((x) => `<button type="button" data-t="${x.t}" data-sk="view" ${attrs(st, k, x.id)}>${esc(x.n)}</button>`).join('')}</div>` : '<p class="nt">空着。</p>'}
+<div class="sact">${b('reset', '', TRAY.reset, D.gone.length ? '' : 'dim')}</div><h5>${TRAY.deck}　${deckLeft(Z).length} 颗</h5>
+<div class="sbar"><button type="button" class="bt" data-sk="close" data-ss="${st}">收起</button></div>`;
+  }
+  if (f.id === '*') {          // 自己写一颗：名字、一句话、阶、痕（偏哪一路）、苗
+    const cd = D.cd || D.cus || {};
+    return `${cl}<h3>自己写一颗</h3><div class="tg"><span class="tag">${SKIND[k][0]}</span>${D.keep === '*' ? '<span class="tag om">留下的</span>' : ''}</div>
+<label for="cs-n">名字</label><input id="cs-n" maxlength="16" value="${esc(cd.n || '')}" placeholder="${k === 'S' ? '比如：风前三步' : k === 'P' ? '比如：雨夜不眠' : '比如：灰巷拳'}">
+<label for="cs-d">一句话：它让你做得到什么</label><input id="cs-d" maxlength="60" value="${esc(cd.d || '')}" placeholder="写清楚它管什么，别的交给开局时的她">
+<div class="crow"><span>阶</span>${['Rare', 'Epic', 'Legend', 'Unique'].map((t) => `<button type="button" class="bt${(cd.t || 'Rare') === t ? ' on' : ''}" data-sk="ct" ${attrs(st, k, t)}>${t}</button>`).join('')}</div>
+<label for="cs-p">痕：偏哪一路</label><select id="cs-p"><option value="">不偏哪一路</option>${PATHS.map((p) => `<option${cd.path === p.n ? ' selected' : ''}>${p.n}</option>`).join('')}</select>
+<label for="cs-m">苗：带着什么</label><select id="cs-m"><option value="">不带</option>${Object.keys(MIAO_CN).map((m) => `<option value="${m}"${cd.miao === m ? ' selected' : ''}>${MIAO_CN[m]}　${MIAO_SAY[m]}</option>`).join('')}</select>
+<div class="sact" style="margin-top:12px">${b('csave', '*', D.keep === '*' ? '改成这样' : '留下这一颗', 'pri k')}${D.keep === '*' ? b('drop', '*', '先不留') : ''}</div>
+<div class="sbar"><button type="button" class="bt" data-sk="close" data-ss="${st}">再看看</button>${b('csave', '*', D.keep === '*' ? '改成这样' : '留下这一颗', 'pri')}</div>`;
+  }
+  const x = Z.by[f.id]; if (!x) { SFOC[st] = null; return detHTML(st, kinds, c); }
+  const at = sAt(D, x.id), n = D.hold.length, full = n >= HOLD_MAX;
+  const AT = { keep: '留下的', 'keep-off': '留下的', hand: '台面上', hold: TRAY.hold, gone: TRAY.gone, deck: TRAY.deck }[at];
+  const acts = at === 'hand' ? b('keep', x.id, '留下这一颗', 'pri k') + b('hold', x.id, `放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dim' : '')
+    : at === 'hold' ? b('keep', x.id, '留下这一颗', 'pri k') + b('drop', x.id, `撤下，落进${TRAY.gone}`)
+      : at === 'keep' ? b('hold', x.id, `改放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dim' : '') + b('drop', x.id, '先不留')
+        : at === 'keep-off' ? b('hold', x.id, `改放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dim' : '') + b('drop', x.id, `撤下，落进${TRAY.gone}`) : '';
+  const tip = at === 'gone' ? `<p class="nt">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class="nt">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class="nt">已经留下，不在台面上，再抽不动它。</p>` : '';
+  const body = x.om ? `<h5>小时候</h5><p>${esc(x.d)}</p><h5>觉醒那天</h5><p>它有了名字，是一颗 Passive：【${esc(x.n)}】${x.psd ? '。' + esc(x.psd) : '。'}</p>` : `<p>${esc(x.d)}</p>`;
+  const can = at === 'hand' || at === 'hold';
+  return `${cl}<h3>${esc(x.n)}</h3><div class="tg"><span class="tag">${esc(x.ty)}</span><span class="tag t-${x.t}">${esc(x.t)}</span>${x.om ? `<span class="tag om">小毛病 · ${x.local ? '这一处的' : '常见的'}</span>` : ''}</div>
+<div class="sact"><span class="at">${AT}</span>${acts}</div>${tip}${signsHTML(st, x)}${body}
+<div class="sbar"><button type="button" class="bt" data-sk="close" data-ss="${st}">${can ? '再看看' : '收起'}</button>${can ? b('keep', x.id, '留下这一颗', 'pri') : ''}</div>`;
+}
+function skHTML(st, kinds, c) {
+  const k = kinds.includes(STAB[st]) ? STAB[st] : kinds[0]; STAB[st] = k;
+  const Z = ensure(st, k, c), D = Z.D, deckN = deckLeft(Z).length, shown = D.rv === D.n, list = D.ids.map((id) => Z.by[id]).filter(Boolean), f = SFOC[st];
+  return `<div class="sk" data-ss="${st}" style="--nk:${kinds.length}"><div class="bx-sttab" role="tablist">${kinds.map((q) => `<button type="button" role="tab" data-sk="tab" ${attrs(st, q, '')} aria-pressed="${q === k}">${SKIND[q][0]}<b>${SKIND[q][1]}</b>${(STORE[st][q] || {}).keep ? '<i>已留</i>' : ''}</button>`).join('')}</div>
+${trayHTML(st, k, Z, deckN)}
+<div class="sk-grid"><div class="sk-l"><div class="bx-stars"><div class="bx-deck${deckN ? '' : ' dry'}"><span></span><span></span><span></span><em>${deckN} 颗</em></div><div class="bx-slots">${list.map((x, i) => cardHTML(st, x, D, shown, i)).join('')}${cusCardHTML(st, k, D)}</div></div>
+${deckN ? '' : `<p class="bx-dry">${D.gone.length ? `${TRAY.deck}抽空了。让${TRAY.gone}归叠，才有牌再抽，留下的和${TRAY.hold}不会动。` : '这一叠的星都在手边了，没有可抽的。就从这几颗里留。'}</p>`}<p class="b2-pity">Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RATES.pity_legend}　Unique 保底 ${Math.min(D.up, RATES.pity_unique)}/${RATES.pity_unique}　已抽 ${D.n} 回｜${TRAY.deck} ${deckN}　台面 ${list.length}　${TRAY.hold} ${D.hold.length}　${TRAY.gone} ${D.gone.length}</p></div>
+<aside class="sk-det${f && SOPEN[st] ? ' open' : ''}" aria-live="polite">${detHTML(st, kinds, c)}</aside></div><i class="sk-scrim${f && SOPEN[st] ? ' on' : ''}" data-sk="close" data-ss="${st}"></i></div>`;
+}
+function goRow() {
+  const c = ctx(SI), nm = (k) => { const D = STORE.L[k]; const x = D && D.keep ? itemById(k, D.keep, c, D.cus) : null; return x ? `<b>【${esc(x.n)}】</b>` : '未留'; };
+  const both = picks.star && !picks.star.part;
+  return `<div class="more sk-go"><button class="btn hot" data-a="starok"${both ? '' : ' disabled'}>带上这两颗</button><span class="sk-st">天赋 ${nm('S')}　体质 ${nm('P')}</span><button class="btn" data-a="her">交给她</button></div>`;
+}
+function starPage() {
+  const L = LAYERS[cur];
+  $('#lay').innerHTML = `<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p><div id="skbox"></div>`;
+  paint('L');
+}
+function paint(st, anim) {
+  const box = boxOf(st); if (!box) return;
+  box.innerHTML = st === 'L' ? skHTML('L', ['S', 'P'], ctx(SI)) + goRow() : skHTML('F', ['S', 'P', 'A'], ctx(LAYERS.length));
+  skAfter(st, anim);
+}
+function changed(st, anim) {          // 留下、撤下、放进候星：树里那一层要重算往后的叶子和侧栏；十八岁那一页要重画果实
+  if (st === 'L') { syncStar(); settle(SI); trailR(); side(); paint('L', anim); }
+  else { PEND.F = anim || null; endPage(); }
+}
+function skAfter(st, anim) {
+  anim = anim || PEND[st]; PEND[st] = null;
+  const box = boxOf(st); if (!box) return;
+  const det = box.querySelector('.sk-det'), scrim = box.querySelector('.sk-scrim'), f = SFOC[st];
+  if (det && f && !SOPEN[st]) requestAnimationFrame(() => requestAnimationFrame(() => { det.classList.add('open'); if (scrim) scrim.classList.add('on'); }));
+  SOPEN[st] = !!f;
+  if (anim && anim.keep) { const el = box.querySelector(`.bx-star[data-sid="${CSS.escape(anim.keep)}"]`); if (el) { el.classList.add('kg'); setTimeout(() => el.classList.remove('kg'), 950); } }
+  if (anim && anim.pop) pop(box.querySelector('.bx-tray .' + anim.pop));
+  if (anim && anim.nag) pop(box.querySelector(`.bx-sttab [data-kk="${anim.nag}"]`));
+  reveal(st);
+}
+/* 一张一张翻，按稀有度放光；Unique 那一张整页一闪 */
+async function reveal(st) {
+  const box = boxOf(st), D = STORE[st][STAB[st]]; if (!box || !D || D.rv === D.n) return;
+  D.rv = D.n;
+  const cards = [...box.querySelectorAll('.bx-star.dl')];
+  const up = (el) => { el.classList.add('up'); if (LIT(el.dataset.t)) el.classList.add('lit'); };
+  if (RMO()) { cards.forEach(up); return; }
+  const tk = ++RV_TOKEN;
+  await sl(260 + cards.length * 40);
+  for (const el of cards) {
+    if (tk !== RV_TOKEN || !el.isConnected) return;
+    const t = el.dataset.t; el.classList.add('up');
+    await sl(t === 'Unique' ? 340 : 90);
+    if (LIT(t)) el.classList.add('lit');
+    if (t === 'Unique') { const r = el.getBoundingClientRect(), fl = $('#skflash'); fl.style.setProperty('--fx', r.left + r.width / 2 + 'px'); fl.style.setProperty('--fy', r.top + r.height / 2 + 'px'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); await sl(560); }
+    else await sl(t === 'Legend' ? 240 : 45);
+  }
+}
+/* 再抽：台面上没留的往落星那一格落下去，留下的收到“留下”那一格，再发一手 */
+async function drawAnim(st, k) {
+  const c = st === 'L' ? ctx(SI) : ctx(LAYERS.length), Z = zd(st, k, c), D = Z.D, box = boxOf(st);
+  if (!deckLeft(Z).length) { toast(D.gone.length ? SAY.dry : SAY.dry0); pop(box && box.querySelector('.bx-tray .rs.call')); return; }
+  const cards = box ? [...box.querySelectorAll('.bx-slots .bx-star:not(.cus)')] : [];
+  const at = (sel) => { const e = box && box.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
+  const gn = at('.bx-tray .gn') || at('.bx-deck'), kp = at('.bx-tray .kp') || gn;
+  if (cards.length && gn && !RMO()) {
+    SBUSY = true;
+    cards.forEach((el) => { const to = el.dataset.sid === D.keep ? kp : gn; el.classList.remove('lit', 'on', 'dl'); const r = el.getBoundingClientRect(); el.style.transition = 'transform .45s cubic-bezier(.4,.1,.3,1),opacity .45s'; el.style.transform = `translate(${to.x - (r.left + r.width / 2)}px,${to.y - (r.top + r.height / 2)}px) scale(.3)`; el.style.opacity = '.15'; });
+    await sl(460); SBUSY = false;
+  }
+  draw(Z, k); SFOC[st] = null;
+  toast(D.n > 1 ? `没留的落进${TRAY.gone}了。再抽${NUMCN[Math.min(10, D.ids.length)]}张。` : '再抽一回。');
+  paint(st, { pop: 'gn' });
+}
+function skKeep(st, k, id, c) {
+  const kinds = st === 'L' ? ['S', 'P'] : ['S', 'P', 'A'], Z = zd(st, k, c), D = Z.D, had = D.keep, went = sKeep(D, id);
+  if (D.keep !== id) return false;
+  SFOC[st] = null;
+  const left = kinds.filter((q) => !(STORE[st][q] || {}).keep);
+  let say = !left.length ? (st === 'L' ? '两颗都留了。带上它们，往下长。' : '三颗都留了。') : '留这一颗。' + left.map((q) => SKIND[q][1]).join('和') + '那一叠还没挑。';
+  if (had && had !== '*' && went) say = went === 'hold' ? SAY.swapHold : went === 'back' ? SAY.swapBack : SAY.swapTable;
+  toast(say);
+  changed(st, { keep: id, pop: 'kp', nag: left[0] });
+  return true;
+}
+async function skClick(b) {
+  const act = b.dataset.sk, st = b.dataset.ss || 'L', k = b.dataset.kk, id = b.dataset.sid;
+  if (SBUSY) return;
+  const c = st === 'L' ? ctx(SI) : ctx(LAYERS.length);
+  if (act === 'tab') { if (STAB[st] === k) return; STAB[st] = k; SFOC[st] = null; return paint(st); }
+  if (act === 'close') {
+    const box = boxOf(st), det = box && box.querySelector('.sk-det.open');
+    if (det && isM()) { det.classList.remove('open'); const sc = box.querySelector('.sk-scrim'); if (sc) sc.classList.remove('on'); await sl(260); }
+    SFOC[st] = null; return paint(st);
+  }
+  if (act === 'view' || act === 'tray') { SFOC[st] = { k, id: act === 'tray' ? '#tray' : id }; return paint(st); }
+  const Z = zd(st, k, c), D = Z.D;
+  if (act === 'card') {          // 点一张翻开看，再点一下留下
+    const f = SFOC[st];
+    if (id !== '*' && f && f.k === k && f.id === id) { const at = sAt(D, id); if (at === 'hand' || at === 'hold') return skKeep(st, k, id, c); SFOC[st] = null; return paint(st); }
+    D.rv = D.n; SFOC[st] = { k, id }; return paint(st);
+  }
+  if (act === 'keep') return skKeep(st, k, id, c);
+  if (act === 'hold') { const r = sHold(D, id); if (r === 'full') { toast(SAY.full); const box = boxOf(st); pop(box && box.querySelector(isM() ? '.bx-tray .sum' : '.bx-tray .hc')); return; } if (r !== 'ok') return; SFOC[st] = null; toast(SAY.hold); return changed(st, { pop: isM() ? 'sum' : 'hc' }); }
+  if (act === 'drop') { const r = sDrop(D, id); if (!r) return; if (!(SFOC[st] && SFOC[st].id === '#tray')) SFOC[st] = null; toast(r === 'table' ? SAY.free : SAY.drop); return changed(st, { pop: r === 'gone' ? 'gn' : 'kp' }); }
+  if (act === 'reset') { const n = D.gone.length; D.gone = []; toast(n ? SAY.reset : SAY.reset0); return paint(st, { pop: 'gn' }); }
+  if (act === 'draw') return drawAnim(st, k);
+  const form = () => ({ n: ($('#cs-n') || {}).value || '', d: ($('#cs-d') || {}).value || '', t: (D.cd || D.cus || {}).t || 'Rare', path: ($('#cs-p') || {}).value || '', miao: ($('#cs-m') || {}).value || '' });
+  if (act === 'ct') { D.cd = Object.assign(form(), { t: id }); return paint(st); }
+  if (act === 'csave') {
+    const cd = form(); if (!cd.n.trim()) return toast('先写个名字'); if (!cd.d.trim()) return toast('写一句它让你做得到什么');
+    cd.n = cd.n.trim(); cd.d = cd.d.trim(); D.cus = cd; D.cd = null;
+    if (D.keep === '*') { SFOC[st] = null; toast('改好了。'); return changed(st, { keep: '*', pop: 'kp' }); }
+    return skKeep(st, k, '*', c);
+  }
+}
+
+/* 果：照前半生长出来的，和玩家自己改过的（十八岁那一页的三叠翻牌留下的盖掉前半生的那一颗；前半生的痕和苗不跟着改） */
 function fruit(c) {
   const d = picks.dao || {};
-  const spec = ov.spec != null ? SBY[ov.spec] : c.gift ? SBY[c.gift.spec] : null;
-  const pas = ov.pas != null ? PSBY[ov.pas] : c.omen ? PS_BY_NAME[c.omen.passive] || { n: c.omen.passive, t: 'Rare', d: c.omen.d } : null;
-  const art = ov.art != null ? ABY[ov.art] : c.arts.length ? ABY[c.arts[c.arts.length - 1]] : null;
+  const fk = (k) => { const D = STORE.F[k]; return D && D.keep ? itemById(k, D.keep, c, D.cus) : null; };
+  const spec = fk('S') || c.spec || null, pas = fk('P') || c.pas || null;
+  const art = fk('A') || (c.arts.length && ABY[c.arts[c.arts.length - 1]] ? itA(ABY[c.arts[c.arts.length - 1]]) : null);
   const path = 'path' in ov ? ov.path : d.path || '', turned = 'path' in ov && ov.path !== (d.path || '');
   const base = {}; for (const [k] of STAT) base[k] = Math.min(30, 9 + (c.st[k] || 0));
   const st = ov.st || base;
@@ -580,16 +1076,16 @@ function endPage() {
   if (!F.path) T.push('还没认路的'); if (P && ov.path && ov.path !== (picks.dao || {}).path) T.push('转了路的');
   if (T.length < 2) T.push((place === '一处寻常的城镇' ? '小地方' : place) + '长大的孩子');
   const nextLv = F.lv < 7 ? `（再攒 ${F.lv - c.xp + 6} 点阅历到 LVL ${F.lv + 1}）` : '';
-  const star = (lab, x, kind) => `<div class="sx"><i>${lab}</i>${x ? `<b>【${esc(x.n)}】</b><span class="chip star">${esc(x.t)}</span><p>${esc(x.d)}</p>` : '<b class="e">还没有</b><p>到命星那一步自己挑。</p>'}</div>`;
+  const star = (lab, x) => `<div class="sx"><i>${lab}</i>${x ? `<b>【${esc(x.n)}】</b><span class="sgn"><span class="chip star">${esc(x.t)}</span>${x.path && PBY[x.path] ? `<span class="chip mk"><i>痕</i>${esc(x.path)}</span>` : ''}${x.miao && MIAO_CN[x.miao] ? `<span class="chip p">苗·${MIAO_CN[x.miao]}</span>` : ''}</span><p>${esc(x.om ? '小时候：' + x.d : x.d)}</p>` : '<b class="e">还没有</b><p>到命星那一步自己挑。</p>'}</div>`;
   let fruitH = `<div class="fr"><div class="frp">${P ? `<i class="em" style="background-image:url('img/path_${P.k}.webp')"></i><div><b>${esc(P.n)}</b><small>${ov.path != null && ov.path !== (picks.dao || {}).path ? '十八岁那天自己定的' : '前半生立的'}</small></div>` : '<div><b>还没认路</b><small>十八岁命路那一步自己挑</small></div>'}</div>
 <div class="frm"><span>起步 <b>LVL ${F.lv}</b> 启源·初识</span><span>誓心 <b>${esc(F.oath)}</b></span><span>阅历 ${c.xp}${nextLv}</span></div>
-<div class="sxs">${star('Special · 天赋', F.spec, 'spec')}${star('Passive · 小毛病', F.pas, 'pas')}${star('技艺', F.art, 'art')}</div>
+<div class="sxs">${star('Special · 天赋', F.spec)}${star('Passive · 体质', F.pas)}${star('Art · 手艺', F.art)}</div>
 <div class="sk6">${STAT.map(([k, n]) => `<span><i>${n}</i><b>${F.st[k]}</b>${edit ? `<button data-st="${k}" data-d="-1" aria-label="${n}减一">−</button><button data-st="${k}" data-d="1" aria-label="${n}加一">＋</button>` : ''}</span>`).join('')}</div>
 <p class="note">本事：${Object.entries(c.skn).map(([s, v]) => esc(s) + '·' + grade(v)).join('、') || '还没有'}</p>`;
   if (edit) {
     const tot = STAT.reduce((a, [k]) => a + F.base[k], 0), now = STAT.reduce((a, [k]) => a + F.st[k], 0);
     fruitH += `<div class="ed"><h4>保留经历，自己定</h4><p class="note">经历、认得的人、背着的事都留着。命路、命星、六维、誓心照旧流程自己定。六维一共 ${tot} 点，照现在的样子挪，单项 3 到 30。${now !== tot ? '（还差 ' + (tot - now) + ' 点）' : ''}</p>
-<div class="edrow"><b>命星</b>${deckHTML(c)}</div>
+<div class="edrow"><b>命星</b><div id="skboxF">${skHTML('F', ['S', 'P', 'A'], c)}</div></div>
 <div class="edrow"><b>命路</b><div class="paths">${PATHS.map((p) => `<button class="pe${F.path === p.n ? ' on' : ''}" data-pp="${p.n}" title="${p.n}" style="background-image:url('img/path_${p.k}.webp')"><span>${p.n}</span></button>`).join('')}<button class="btn${!F.path ? ' hot' : ''}" data-pp="">先不认</button></div></div>
 <div class="edrow"><b>誓心</b><div class="oaths">${OATH.map((o) => `<button class="btn${F.oath === o[0] ? ' hot' : ''}" data-oath="${o[0]}">${o[0]}</button>`).join('')}</div></div>
 <div class="more"><button class="btn hot" data-a="edok">就这样定下</button><button class="btn" data-a="edreset">全照前半生</button></div></div>`;
@@ -614,14 +1110,15 @@ function endPage() {
     c.who.length ? '认得的人：' + c.who.join('｜') : '', c.hook.length ? '前半生留下的事：' + c.hook.join('｜') : '', '记忆：' + c.mem.slice(-3).map((m) => '【' + m + '】').join(''),
     '', `起步：LVL ${F.lv}（启源·初识，前半生阅历 ${c.xp}）｜六维：` + STAT.map(([k, n]) => n + F.st[k]).join(' '),
     '本事：' + (Object.entries(c.skn).map(([s, v]) => s + '（' + grade(v) + '）').join('、') || '未选择'),
-    '命星：' + [F.spec ? `Special【${F.spec.n}】(${F.spec.t})` : '', F.pas ? `Passive【${F.pas.n}】(${F.pas.t})` : '', F.art ? `技艺【${F.art.n}】(${F.art.t})` : ''].filter(Boolean).join(' ＋ ') + (c.omen && !ov.pas ? `｜小时候：${c.omen.d}` : ''),
+    '命星：' + [F.spec ? `Special【${F.spec.n}】(${F.spec.t}${F.spec.cus ? '，自己写的：' + F.spec.d : ''})` : '', F.pas ? `Passive【${F.pas.n}】(${F.pas.t}${F.pas.cus ? '，自己写的：' + F.pas.d : ''})` : '', F.art ? `技艺【${F.art.n}】(${F.art.t}${F.art.cus ? '，自己写的：' + F.art.d : ''})` : ''].filter(Boolean).join(' ＋ ') + (F.pas && F.pas.om ? `｜小时候：${F.pas.d}` : ''),
     '誓心：' + F.oath,
     '', '【三·命路倾向】', P ? `命路：${P.n}（${ov.path != null && ov.path !== (picks.dao || {}).path ? '十八岁那天自己定的，前半生走到了' + ((picks.dao || {}).path || '没认路') + '的门口' : '前半生立的'}）\n缘起：${(c.src[P.n] || []).slice(-3).join('｜') || '—'}\n引路人：${c.fl.has('g_' + P.n) ? (GUIDE_BY[P.n + '|' + c.place] || P.who) : '还没有人认出来'}\n老话：${P.hua}\n我自己的一句：${F.mine || P.mine}${F.second ? '\n兼修的苗头：' + F.second : ''}\n职业格：未就职（觉醒以后，共鸣那年就职）` : '命路：还没认路（十八岁命路那一步自己挑）',
     '', '称号：' + T.slice(0, 3).join('、')].filter((x) => x !== '');
   $('#end').innerHTML = `<h2>十八岁那天<em>果</em></h2><p class="book">${esc(book)}</p><div class="titles">${T.slice(0, 3).map((x) => `<span>${esc(x)}</span>`).join('')}</div>${fruitH}
-<p class="q" style="text-align:center;margin-top:16px">亮着的那一条是你，暗着的是你本来也能长成的样子。书名和称号的字交 Gemini。</p><div class="tree">${rows}</div>
+<p class="q" style="text-align:center;margin-top:16px">亮着的那一条是你，暗着的是你本来也能长成的样子。</p><div class="tree">${rows}</div>
 <h4 class="q" style="margin-top:14px">存档里记下的</h4><pre class="cred">${esc(Lc.join('\n'))}</pre><div class="more"><button class="btn" data-a="reset">从头再长一棵</button><button class="btn hot" data-a="fate">再交给命运一回</button></div>`;
   $('#end').classList.add('on');
+  if (edit) skAfter('F');
   window.__tree.cred = Lc.join('\n'); window.__tree.book = book; window.__tree.titles = T; window.__tree.lastFruit = F;
 }
 let tt = 0; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
@@ -629,24 +1126,37 @@ let tt = 0; function toast(s) { const t = $('#toast'); t.textContent = s; t.clas
 /* ---------- 交给她、交给命运 ---------- */
 function herPick(i, R) {
   const L = LAYERS[i], r = R || Math.random;
+  if (L.k === 'star') {          // 两叠里还没留的那一叠，从台面上挑一颗；体质那一叠六成挑这一处的小毛病
+    const c = ctx(i);
+    for (const k of ['S', 'P']) {
+      const Z = ensure('L', k, c); if (Z.D.keep) continue;
+      const hand = Z.D.ids.map((id) => Z.by[id]).filter(Boolean), om = hand.filter((x) => x.om);
+      const x = k === 'P' && om.length && r() < 0.6 ? om[Math.floor(r() * om.length)] : hand[Math.floor(r() * hand.length)];
+      if (x) Z.D.keep = x.id;
+    }
+    syncStar(i); if (!picks.star) picks.star = { id: '-' }; else picks.star.part = false;
+    SFOC.L = null; cur = firstOpen(); return;
+  }
   if (L.k === 'dao') { const c = ctx(i), rank = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]); const sec = rank.find((x, j) => j > 0 && x[1] >= 3); picks.dao = rank[0][1] >= 3 ? { path: rank[0][0], mine: '', second: sec ? sec[0] : '' } : { path: '' }; cur = LAYERS.length; return; }
   const O = options(i); if (!O.list.length) { picks[L.k] = { id: '-' }; cur = firstOpen(); return; }
   let n;
   if (O.parts) {
     const P = O.parts, xian = P.head.filter((x) => x.kind);
     const pth = P.head.filter((x) => x.kind), spc = P.head.filter((x) => !x.kind);          // 命路牌常挑；星坠入学、那一年这种特殊牌少挑
-    n = xian.length && r() < 0.85 ? xian[0] : pth.length && r() < 0.5 ? pth[0] : spc.length && r() < (P.strict ? 0.12 : 0.5) ? spc[0] : P.kids.length && r() < 0.75 ? P.kids[Math.floor(r() * P.kids.length)] : P.others[Math.floor(r() * Math.min(P.others.length, 5))] || O.list[0];
-  } else n = O.list[Math.floor(r() * Math.min(O.list.length, L.k === 'gift' ? 3 : L.k === 'omen' ? 5 : 8))];
+    // 有树的出生地，命路牌会占掉树上的两年，交给她的时候少挑一点（显露七成、引路人和学处三成），树上的事多留几格
+    n = xian.length && r() < (P.strict ? 0.7 : 0.85) ? xian[0] : pth.length && r() < (P.strict ? 0.3 : 0.5) ? pth[0] : spc.length && r() < (P.strict ? 0.12 : 0.5) ? spc[0] : P.kids.length && r() < 0.75 ? P.kids[Math.floor(r() * P.kids.length)] : P.others[Math.floor(r() * Math.min(P.others.length, 5))] || O.list[0];
+  } else n = O.list[Math.floor(r() * Math.min(O.list.length, 8))];
   const faces = n.two || (n.b ? [{ face: 'a' }, { face: 'b' }] : null);
   const face = n.kind === 'xian' ? (r() < 0.75 ? 'a' : 'b') : faces ? faces[Math.floor(r() * faces.length)].face : 'a';
   picks[L.k] = { id: n.id, face }; cur = firstOpen();
 }
-function fate() { deck = { S: null, P: null, A: null }; picks = {}; rr = {}; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
+function fate() { skReset(); picks = {}; rr = {}; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
 
 /* ---------- 点击 ---------- */
 document.addEventListener('click', (e) => {
   const q = (a) => e.target.closest(`[data-${a}]`);
   let b;
+  if ((b = q('sk'))) { skClick(b); return; }
   if ((b = q('face'))) return choose(cur, b.dataset.id, b.dataset.face);
   if ((b = q('op'))) { const id = b.dataset.op, n = options(cur).list.find((x) => x.id === id); if (!n) return; if (n.two || n.b) { faceOf = faceOf === id ? null : id; return render(); } return choose(cur, id, 'a'); }
   if ((b = q('go'))) { const i = +b.dataset.go; if (!picks[LAYERS[i].k] && i !== firstOpen()) return; cur = i; more = false; writing = false; faceOf = null; return render(); }
@@ -659,22 +1169,10 @@ document.addEventListener('click', (e) => {
     if (d > 0 && (now >= tot || st[k] >= 30)) return toast('点数挪完了，先从别的一项减一点'); if (d < 0 && st[k] <= 3) return toast('单项至少 3');
     st[k] += d; ov.st = st; return endPage();
   }
-  if ((b = q('dtab'))) { dtab = b.dataset.dtab; return endPage(); }
-  if ((b = q('card'))) {
-    const D = deck[dtab], id = b.dataset.card;
-    if (!D.open.has(id)) { D.open.add(id); return endPage(); }
-    ov[KIND[dtab][3]] = id; return endPage();
-  }
-  if ((b = q('roll'))) {
-    const c = ctx(LAYERS.length), r = Math.random, k = b.dataset.roll;
-    if (k === 'spec') { const x = rollStar(SPECIALS, c, r); if (x) ov.spec = x.id; }
-    if (k === 'pas') { const x = rollStar(PASSIVES, c, r); if (x) ov.pas = x.id; }
-    if (k === 'art') { const pool = ARTS.filter((a) => a.t === 'Rare'); const curA = fruit(c).art; let x; do { x = pool[Math.floor(r() * pool.length)]; } while (pool.length > 1 && curA && x.id === curA.id); ov.art = x.id; }
-    return endPage();
-  }
   if ((b = q('a'))) {
     const a = b.dataset.a;
-    if (a === 'reset') { picks = {}; rr = {}; cur = 0; edit = false; ov = {}; deck = { S: null, P: null, A: null }; return render(); }
+    if (a === 'reset') { picks = {}; rr = {}; cur = 0; edit = false; ov = {}; skReset(); return render(); }
+    if (a === 'starok') { if (!picks.star || picks.star.part) return toast('两叠各留一颗，才能往下长'); SFOC.L = null; cur = firstOpen(); render(); window.scrollTo(0, 0); return; }
     if (a === 'fate') return fate();
     if (a === 'more') { more = true; return render(); }
     if (a === 'write') { writing = !writing; return render(); }
@@ -683,10 +1181,9 @@ document.addEventListener('click', (e) => {
     if (a === 'mine') { const P = PBY[$('[data-a=daook]').dataset.p]; if (P) $('#d-mine').value = P.mine; return; }
     if (a === 'daook') { picks.dao = { path: b.dataset.p, second: b.dataset.s, mine: ($('#d-mine') || {}).value || '' }; cur = LAYERS.length; edit = false; ov = {}; return render(); }
     if (a === 'edit') { edit = true; return endPage(); }
-    if (a === 'redeal') { hand(dtab, ctx(LAYERS.length)); return endPage(); }
     if (a === 'keep') { toast('就照这样。凭证在底下。'); return; }
     if (a === 'edok') { const c = ctx(LAYERS.length), F = fruit(c), tot = STAT.reduce((s, [x]) => s + F.base[x], 0), now = STAT.reduce((s, [x]) => s + F.st[x], 0); if (now !== tot) return toast('六维还差 ' + (tot - now) + ' 点没分'); edit = false; return endPage(); }
-    if (a === 'edreset') { ov = {}; deck = { S: null, P: null, A: null }; return endPage(); }
+    if (a === 'edreset') { ov = {}; STORE.F = {}; SFOC.F = null; return endPage(); }
     if (a === 'wok') {
       const t = $('#w-t').value.trim(); if (!t) return toast('先写一句这一枝是什么');
       const g = $('#w-g').value, v = g === 'st' || g === 'mk' ? $('#w-v').value : $('#w-v2').value.trim();
@@ -700,6 +1197,11 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('change', (e) => { if (e.target.id === 'w-g') fillWrite(); });
 document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.op')) { e.preventDefault(); e.target.click(); } });
-window.__tree = { picks: () => picks, ctx, options, slotParts, fate, choose, fruit, LAYERS, get cur() { return cur; } };
+window.__tree = { picks: () => picks, ctx, options, slotParts, fate, choose, fruit, LAYERS, get cur() { return cur; },
+  star: {          // 走查用：st 是 'L'（树里那一层）或 'F'（十八岁那一页），k 是 S、P、A
+    hand: (st, k) => { const c = st === 'L' ? ctx(SI) : ctx(LAYERS.length), Z = ensure(st, k, c); return Z.D.ids.map((id) => Z.by[id]).filter(Boolean); },
+    keep: (st, k, id) => skKeep(st, k, id, st === 'L' ? ctx(SI) : ctx(LAYERS.length)),
+    draw: (st, k) => { const Z = zd(st, k, st === 'L' ? ctx(SI) : ctx(LAYERS.length)); const n = draw(Z, k); Z.D.rv = Z.D.n; return n; },
+    store: () => STORE, pool: (k) => poolOf(k, ctx(SI)), paint: (st) => paint(st), SI } };
 cur = firstOpen(); render();
 </script></body></html>

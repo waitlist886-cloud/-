@@ -561,6 +561,19 @@ for st in STARS['stars']:
         o['need'] = st['need']
     (SPECIALS if st['type'] == 'Special' else PASSIVES).append(o)
 ARTS = [{'id': st['id'], 'n': st['name'], 't': st['tier'], 'ty': st['type'], 'd': st.get('brief', '')} for st in STARS['stars'] if st['type'] in ('Art', 'Active') and maze_ok(st)]
+# 12-04 夜：星的痕（偏哪一条命路）和苗，另一路照每颗星的字逐颗定，写在 树/星_痕苗.json（{"星的 id": {"path": "命路名", "miao": "fire"}}）；有这一份就照它盖掉上面照关键字猜的
+HM_FILE = os.path.join(HERE, '树', '星_痕苗.json')
+if os.path.exists(HM_FILE):
+    _HM = json.load(io.open(HM_FILE, encoding='utf-8'))
+    _hm = 0
+    for _o in SPECIALS + PASSIVES + ARTS:
+        _v = _HM.get(str(_o['id']))
+        if isinstance(_v, dict) and (_v.get('path') or _v.get('miao')):
+            for _f in ('path', 'miao'):
+                if _v.get(_f):
+                    _o[_f] = _v[_f]
+            _hm += 1
+    print('星的痕苗：照 树/星_痕苗.json 盖了 %d 颗' % _hm)
 PATH_ARTS = {'渊垒': [158, 151], '悲悯': [6, 153], '摧锋': [4, 12], '沸血': [4], '熔心': [15, 7], '洪流': [159, 13], '真理': [13], '断罪': [6, 158], '无形': [3, 155], '绝影': [152, 3],
              '诡刃': [14, 157], '惊弦': [8, 154], '行猎': [9, 11], '魔梭': [156, 9], '死舞': [1, 152], '阵剑': [15], '极光': [159, 13], '天平': [10], '鼎镬': [11, 5], '千锤': [7], '枯荣': [2, 5], '铁律': [], '解构': [5, 13]}
 RATES = STARS['rates']
@@ -602,6 +615,17 @@ for (_a, _b), _g in list(GUIDE_BY.items()):          # 试写对比的变体出�
 paths = [dict(n=n, k=k, xian=x, hua=h, who=w, xue=xu, mine=m) for n, k, x, h, w, xu, m in PATHS]
 guide_by = {a + '|' + b: v for (a, b), v in GUIDE_BY.items()}
 
+# 12-04 夜：出生地、养大人家的牌面图（另一路在出），小样_外壳/assets/bx/ 下有 tplace_<出生地>.webp、torg_<人家>.webp 就挂上（下面复制图那一段照 img 带进 img/）
+_BX = os.path.join(SHELL, 'assets', 'bx')
+_tpic = 0
+for _o in NODES:
+    _nm = ('tplace_' + _o['place']) if _o['L'] == 'place' and _o.get('place') else ('torg_' + _o['id'][2:]) if _o['L'] == 'org' else None
+    if _nm and os.path.exists(os.path.join(_BX, _nm + '.webp')):
+        _o['img'] = _nm
+        _tpic += 1
+if _tpic:
+    print('出生地、人家的牌面图：挂上 %d 张' % _tpic)
+
 # ---------------- 洗稿覆盖层：洗稿/定稿.json（Gemini 洗过、主会话审过的字；源稿那一处后来改了的不套，报出来） ----------------
 #   源稿不动，牌面的字由这一层换掉；改了源稿的那几处要重洗或者手改定稿.json。NO_WASH=1 跑出原文（洗稿/wash.py cut 用）。
 WASH_FILE = os.path.join(HERE, '洗稿', '定稿.json')
@@ -627,8 +651,19 @@ if os.path.exists(WASH_FILE) and not os.environ.get('NO_WASH'):
     print('洗稿覆盖：套上 %d 处，源稿后来改了没套 %d 处' % (_ok, _stale))
 
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+# 12-04 夜：121 处出生地都有了自己的树，页面上用不着各族旧的十二年叶子（自己写的出生地借“一处寻常的城镇”那一棵）。
+#   出页面时剔掉：十二年那几格里不是树上长的、又不是星坠学院那一串（xz）、那一年（year）、入学那一张的。NODES 本身不动（检查照旧用全的）。KEEP_OLD=1 不剔。
+_have_tree = set(TREE_PLACES)
+_all_pl = {o['place'] for o in NODES if o['L'] == 'place' and o.get('place')}
+if _all_pl <= _have_tree and not os.environ.get('KEEP_OLD'):
+    NODES_OUT = [o for o in NODES if not (o['L'] == 'slot' and o.get('src') != 'tree' and not o.get('xz') and not o.get('year') and o['id'] != 'c_starfall')]
+    _fr_ok = {o['id'] for o in NODES_OUT}
+    print('旧叶子剔掉 %d 片（出生地 %d 处都有树）' % (len(NODES) - len(NODES_OUT), len(_all_pl)))
+else:
+    NODES_OUT = NODES
+    print('还有出生地没有树：', sorted(_all_pl - _have_tree)[:12])
 data = 'const ADOPT = %s;%s' % (js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
-    js(NODES), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
+    js(NODES_OUT), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
 # 界面字：洗稿/界面字.json（[{from, to}]，Gemini 写的）。页面源稿不动，出页面时整段换；源稿那一段改了的找不到就不换，报出来。
 UI_FILE = os.path.join(HERE, '洗稿', '界面字.json')
@@ -653,7 +688,8 @@ if WRITE:
     io.open(os.path.join(HERE, 'artifact.html'), 'w', encoding='utf-8', newline=NL).write('<title>前半生·一棵树（样张）</title>' + NL + '<meta name="claude:viewport-fit-sides" content="cover">' + NL + style + NL + body.strip() + NL)
 # 图
 os.makedirs(os.path.join(HERE, 'img'), exist_ok=True)
-pics = {o['img'] for o in NODES if o.get('img')} | {'path_' + p['k'] for p in paths}
+pics = {o['img'] for o in NODES_OUT if o.get('img')} | {'path_' + p['k'] for p in paths}
+pics |= {'star_' + t for t in ('back', 'normal', 'rare', 'epic', 'legend', 'unique')}          # 命星翻牌的牌背和五阶牌框（照正式建档）
 tot = 0
 for p in sorted(pics):
     a = os.path.join(SHELL, 'assets', 'bx', p + '.webp')

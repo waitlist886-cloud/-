@@ -26,7 +26,7 @@ for (const R of races) {
       const nd = (id) => NODES.find((x) => x.id === id);
       const pl = p.place && nd(p.place.id); if (pl) { o.places.add(pl.t); if (pl.src) o.place++; }
       const og = p.org && nd(p.org.id); if (og && og.src) o.org++;
-      const om = p.omen && nd(p.omen.id); if (om && om.src) o.omen++;
+      const sp = p.star && p.star.P, om = sp && sp.startsWith('om:') && nd(sp.slice(3)); if (om && om.src) o.omen++;          // 命星那一层留下的体质是这一族写的小毛病
       T.LAYERS.forEach((L, i) => {
         if (L.slot == null) return; const id = p[L.k] && p[L.k].id; if (!id || id === '-') return; const n = nd(id); if (!n) return;
         o.leaf++; o.seen.add(id); if (n.src) o.own++;
