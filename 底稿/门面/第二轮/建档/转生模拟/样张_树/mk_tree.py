@@ -673,7 +673,31 @@ _PINS = json.load(io.open(os.path.join(HERE, '树', '出生地_地图.json'), en
 _G = json.load(io.open(os.path.join(SHELL, 'data', 'gifts.json'), encoding='utf-8'))
 _gok = lambda av: not av or (av.get('maze') is not None and 1001 >= av['maze'])
 GIFTS = [dict(g, kind='gift') for g in _G.get('gifts', []) if _gok(g.get('avail'))] + [dict(g, kind='relic') for g in _G.get('relics', []) if g.get('avail') and _gok(g['avail'])]
-data = 'const PINS = %s;%sconst GIFTS = %s;%sconst ADOPT = %s;%s' % (js(_PINS), NL, js(GIFTS), NL, js(ADOPT), NL) +'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
+# 12-05 用户：“沉浸建档似乎漏了很多东西，比如誓心倾向，取名，容貌”。树里补名字、样子、誓心三层，金血挑神亲，命路那一页补兵器、初心、担保人：
+#   GOLD 是迷宫纪1001年的七位神亲（gold.json），BODIES／FOLK 是立绘预设的体格（照外壳 pcFolk 的认法），KIN 是支系底下的老家族
+_GD = json.load(io.open(os.path.join(SHELL, 'data', 'gold.json'), encoding='utf-8'))['eras']['maze']['gods']
+GOLD = [dict(n=g['n'], tag=g.get('tag', ''), star=g.get('star', ''), rule=g.get('rule', '')) for g in _GD if not g.get('off')]
+_PT = B.get('portraits', {})
+_ER = B['eras']['maze']['races']
+FOLK = {}
+for _rk, _rv in _ER.items():
+    _by = (_PT.get('by_race') or {}).get(_rv.get('base') or _rv.get('name')) or (_PT.get('by_race') or {}).get(_rv.get('name')) or []
+    FOLK[_rk] = _by[0] if _by else ''
+    for _s in _rv.get('subs') or []:
+        FOLK[_rk + '|' + _s['name']] = _s['base'] if _s.get('base') in (_PT.get('races') or []) else FOLK[_rk]
+BODIES = _PT.get('bodies') or {}
+KIN = {}
+for _rk, _rv in _ER.items():
+    for _s in _rv.get('subs') or []:
+        _k = [dict(n=k['name'], d=k.get('note', ''), blood=k.get('blood', '')) for k in (_s.get('kin') or []) if (k.get('from') or 0) <= 1001]
+        if _k:
+            KIN[_rk + '|' + _s['name']] = _k
+# 誓心九格（外壳 OATH 那一套的说明，图是建档那九张 oath_*）
+for _k, _n, _d in [('lg', '守序善良', '重视承诺、公正与他人的安危，想用可靠的秩序护住其中的人。'), ('ng', '中立善良', '先顾眼前要帮的人，再掂量规矩和立场，愿意找伤人更少的办法。'), ('cg', '混乱善良', '珍视自由，也肯替受欺压的人出头，不公的规矩叫你没法袖手。'),
+                   ('ln', '守序中立', '看重职责、程序和守约，分歧照大家认的准则办。'), ('tn', '绝对中立', '审慎衡量各方立场，看重自己的处境和局势的平衡，不急着许下阵营。'), ('cn', '混乱中立', '照自己的意思挑路，喜欢自由和新鲜事，不愿长久叫一个身份拴住。'),
+                   ('le', '守序邪恶', '熟悉秩序和权力怎么运转，借规矩替自己扩张，护着对自己有利的位置。'), ('ne', '中立邪恶', '自己的好处排在头一位，等得起，也可能为了目的把别人推下去。'), ('ce', '混乱邪恶', '放任欲望和暴力，轻视约束和别人的安危，靠人怕你撑住自己的分量。')]:
+    NODES_OUT.append(dict(id='oa_' + _k, L='heart', t=_n, d=_d, img='oath_' + _k, need={}))
+data = 'const PINS = %s;%sconst GIFTS = %s;%sconst GOLD = %s;%sconst FOLK = %s;%sconst BODIES = %s;%sconst KIN = %s;%sconst ADOPT = %s;%s' % (js(_PINS), NL, js(GIFTS), NL, js(GOLD), NL, js(FOLK), NL, js(BODIES), NL, js(KIN), NL, js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
     js(NODES_OUT), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
 # 界面字：洗稿/界面字.json（[{from, to}]，Gemini 写的）。页面源稿不动，出页面时整段换；源稿那一段改了的找不到就不换，报出来。

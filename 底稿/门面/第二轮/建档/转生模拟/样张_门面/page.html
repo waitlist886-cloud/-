@@ -3606,11 +3606,12 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
       ['起点', tierKey()], [BS.book === 'moon' ? '兵器与技艺' : '命路', pathLine() || '未定'], ['命星', STAR_KINDS.map(starLine).filter(Boolean).join(' ＋ ') || '交给她'], ['誓心', F.oath && F.oath !== '-' ? F.oath : '随便'],
       [F.soul === 'isekai' ? '赐物' : '出身', F.soul === 'isekai' ? (giftOf() ? giftOf().n : '什么也不要') : (sheetOf(P).title || '')], [BS.free ? '落在哪' : '落在', BS.free ? placeLine() : placeLine() + '（车票定的）'], ['初心', F.wish || F.wishPick || '还没想好']];
     if (lifeActive() && F._life && F._life.left) rows.splice(3, 0, ['前半生', lifeList().map((k) => LIFE_NAME[k] + (isOwn(k) && ownFilled(k) ? '（自述）' : lifeOpt(k) ? '' : '（留白）')).join('、')]);
+    if (treeOn() && F._tree) rows.splice(2, 0, ['样子', [F.sex === '自定义' ? F.sexOther : F.sex, F.age ? F.age + '岁' : '', F.look, F.build, F.height].filter(Boolean).join(' · ') || '未写'], ['前半生', (F._tree.book || '一棵树') + (F._tree.titles && F._tree.titles.length ? '　' + F._tree.titles.join('、') : '')]);          // 12-05 一棵树：样子和前半生各一栏，点前半生回到那一棵树
     return {
       h1: '铸印',
       p: `都写好了，这一步从头看一遍。点哪一栏的名字，就回那一步改。最后一样，还想让她知道的写在下面，然后盖上${esc(SEAL_NAME[BS.book] || '公会的蜡印')}。`,
       body: `<div class="bx-mint"><div class="b2-final" data-deal data-era="${BS.vis}"><div class="hd"><img src="${A('common/assets/ui/emblem_' + (BS.book === 'now' ? 'maze' : BS.book) + '.webp')}" alt=""><div><b>${esc(BS.era)}${y != null ? ' ' + esc(yText(y)) : ''}</b><small>${esc(P.name || '')}${BS.free ? ' · ' + esc((BS.FR || {}).label || '') : BS.m.site ? ' · 起点「' + esc(BS.m.site) + '」' : (BS.m.line ? ' · 主线「' + esc(BS.m.line) + '」' : '')}</small></div></div>
-<dl>${rows.map(([a, b]) => { const t = { 魂: 1, 名字: 2, 胎骨: 3, 金血: 4, 起点: 5, 兵器与技艺: 7, 命路: 7, 命星: 8, 誓心: 9, 赐物: 9, 出身: 9, 落在哪: 10, 初心: 10 }[a]; const btn = a === '前半生' ? 'data-a="lifeat" data-v="0"' : a === '落在' ? 'data-a="out" title="回到书里换一张车票"' : `data-a="step" data-v="${t}"`; return `<dt><button type="button" ${btn}>${esc(a)}</button></dt><dd>${esc(b)}${a === '落在' ? '<small class="tkc">点“落在”回到书里换车票</small>' : ''}</dd>`; }).join('')}</dl>
+<dl>${rows.map(([a, b]) => { const t = { 魂: 1, 名字: 2, 样子: 2, 胎骨: 3, 金血: 4, 起点: 5, 兵器与技艺: 7, 命路: 7, 命星: 8, 誓心: 9, 赐物: 9, 出身: 9, 落在哪: 10, 初心: 10 }[a]; const btn = a === '前半生' ? (treeOn() ? 'data-a="treeopen"' : 'data-a="lifeat" data-v="0"') : a === '落在' ? 'data-a="out" title="回到书里换一张车票"' : `data-a="step" data-v="${t}"`; return `<dt><button type="button" ${btn}>${esc(a)}</button></dt><dd>${esc(b)}${a === '落在' ? '<small class="tkc">点“落在”回到书里换车票</small>' : ''}</dd>`; }).join('')}</dl>
 <div class="b2-f"><label for="b2-extra">还想让她知道的<small>别的设定、想要的开局、不想碰的东西，英雄和传奇起步的写下你的伟业</small></label><textarea id="b2-extra" rows="4" maxlength="600" data-f="extra" placeholder="可不填">${esc(F.extra || '')}</textarea></div>
 <div class="b2-f b2-entry"><span class="lb">门扉以前<small>落进这一纪以前，殿里还剩最后一页</small></span><div class="b2-chips">${ENTRY.map(([k, t]) => `<button type="button" data-a="entry" data-v="${k}" aria-pressed="${entryOf() === k}">${esc(t)}</button>`).join('')}</div><p class="b2-note">${esc(ENTRY_NOTE[entryOf()])}</p></div>
 <div class="b2-f b2-opts"><span class="lb">开局的档位<small>凭证里多一行快捷指令，不挑就照默认</small></span>${OPTS.map(([k, lab, , cs]) => `<div class="b2-orow"><span class="ol">${esc(lab)}</span><div class="b2-chips">${cs.map(([v, t]) => `<button type="button" data-a="opt" data-v="${k}|${esc(v)}" aria-pressed="${optOf(k) === v}">${esc(t || v)}</button>`).join('')}</div></div>`).join('')}<p class="b2-note">${esc(OPT_NOTE)}</p></div></div>
@@ -4488,15 +4489,32 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
       if (p.giftHand && p.giftHand.length) { const d = p.giftDraw || {}; F.drawG = { n: d.n || 1, sl: d.sl || 0, su: d.su || 0, ns: p.giftHand.slice() }; }
     }
     // 生在这一纪的：树长到十八岁，年岁和册子上“从哪里来”那一栏照树填（自己改过的不盖）
+    const S9 = sheetOf(curP()); F.sheet = F.sheet || {};
     if (F.soul !== 'isekai') {
-      if (!String(F.age || '').trim()) F.age = '18';
-      const SB = sheetOf(curP()).blank; if (SB && SB.label && p.placeT) { F.sheet = F.sheet || {}; if (!F.sheet[SB.label]) F.sheet[SB.label] = String(p.placeT).replace(/^（自己写）/, ''); }
-    }
-    F._pre = { 5: 1, 6: 1, 8: 1, 9: 1 }; if (F.path) F._pre[7] = 1;
-    markDone(1); markDone(3);
-    F._max = Math.max(F._max || 1, 2);
-    go(2, true);
-    speak(['这一棵我收下了。', '名字和样子还空着，先写下来。后面几页我照这一棵树替你填好了，不合意就改。']);
+      F.age = '18';
+      const SB = S9.blank; if (SB && SB.label && p.placeT) F.sheet[SB.label] = String(p.placeT).replace(/^（自己写）/, '');
+    } else if (p.age) F.age = String(p.age);
+    // 12-05 补（用户：“沉浸建档似乎漏了很多东西，比如誓心倾向，取名，容貌”）：树里的名字、性别、样子、金血的神亲、兵器、初心、担保人
+    if (p.sex) { F.sex = p.sex; if (p.sex === '自定义') F.sexOther = p.sexo || ''; }
+    F._ai = F._ai || {};
+    if (p.name) { F.name = p.name; delete F._ai[2]; } else if (p.nameAi) { F.name = ''; F._ai[2] = 1; }
+    if (p.world) F.world = p.world;
+    if (p.look) F.look = p.look;
+    if (p.height) F.height = p.height;
+    if (p.build) F.build = p.build;
+    if (p.kin && rid && (subsNow(raceOf(rid)).find((x) => x.name === F.sub) || {}).kin && (subsNow(raceOf(rid)).find((x) => x.name === F.sub).kin || []).some((k) => k.name === p.kin)) F.kin = p.kin;
+    if ((S9.cols || []).includes('姓或家') && (p.fam || (p.kin && !/说不清/.test(p.kin)))) F.sheet['姓或家'] = p.fam || p.kin;
+    if (p.guar && (S9.cols || []).includes('谁担保')) F.sheet['谁担保'] = p.guar;
+    if (isGoldSoul() && p.gold && p.goldGod) { const g = godsNow().find((x) => x.n === p.goldGod && !x.off); if (g) F.goldN = g.n; }
+    if (p.weapon) F.weapon = p.weapon;
+    if (p.wish) { if ((WISH[BS.book] || []).concat(WISH_ALL).some((w) => w[0] === p.wish)) { F.wishPick = p.wish; F.wish = ''; } else { F.wish = p.wish; F.wishPick = ''; } }
+    F._pre = { 2: 1, 5: 1, 6: 1, 8: 1, 9: 1 }; if (F.path) F._pre[7] = 1; if (isGoldSoul() && p.gold) F._pre[4] = 1; if (p.wish) F._pre[10] = 1;
+    // 树里都定了：一步一步标成走过了，直接到铸印那一页对一遍（哪一步还缺东西就停在那一步）；铸印那一页点哪一栏都回得去
+    for (let n = 1; n <= 10; n++) markDone(n);
+    F._max = 11;
+    let to = 11; for (let n = 2; n <= 10; n++) { if (n === 4 && !isGoldSoul()) continue; if (check(n)) { to = n; break; } }
+    go(to, true);
+    speak(to === 11 ? ['这一棵我收下了。', '你的名字、样子、命星和命路都在这一页上。对一遍，哪一栏不合意就点回去改。'] : ['这一棵我收下了。', '这一页还缺一样，补上它，再往下走。']);
   }
   function lifeGroup() {
     const G = ((DATA.life && DATA.life.eras) || {})[BS.vis === 'now' ? 'now' : BS.book] || [], y = oyear();

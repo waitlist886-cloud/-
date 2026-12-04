@@ -16,8 +16,8 @@ await P.shot(`${OUT}_2_tree.jpg`);
 await P.ev(`${TW}.contentWindow.__tree.fateAs(${JSON.stringify(SO)}); return 1`); await sleep(4500);
 await P.shot(`${OUT}_3_end.jpg`);
 await P.ev(`${TW}.contentDocument.querySelector('[data-a="done"]').click(); return 1`);
-await P.until(`!${TW} && __bd.step === 2`, 12000); await sleep(800);
-await P.ev(`const i = document.querySelector('#b2-name'); i.value = '试长一棵'; i.dispatchEvent(new Event('input', { bubbles: true })); return 1`);
+await P.until(`!${TW} && __bd.mode === 'step'`, 12000); await sleep(800);
+await P.ev(`const i = document.querySelector('#b2-name'); if (i) { i.value = '试长一棵'; i.dispatchEvent(new Event('input', { bubbles: true })); } return 1`);
 for (let g = 0; g < 16; g++) {
   const st = await P.ev('return __bd.step'); if (st === 11) break;
   await P.ev(`document.querySelector('#sh-build .bx-ctl [data-a="next"]').click(); return 1`); await sleep(400); await P.until('!__bd.busy', 8000); await sleep(400);

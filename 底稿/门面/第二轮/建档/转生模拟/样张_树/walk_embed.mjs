@@ -28,16 +28,18 @@ const pl = await P.ev(`const T = ${TW}.contentWindow.__tree, p = T.payload(); re
 console.log('交回的', JSON.stringify(pl));
 if (SO === 'so_i') must(pl.place === land, '身穿落脚没对上起点：' + pl.place + ' / ' + land);
 await P.ev(`const b = ${TW}.contentDocument.querySelector('[data-a="done"]'); b.click(); return 1`);
-must(await P.until(`!${TW} && __bd.step === 2 && __bd.mode === 'step'`, 12000), '带回来以后没到第二步');
+must(await P.until(`!${TW} && __bd.mode === 'step'`, 12000), '带回来以后没回到建档');
+console.log('带回来停在第', await P.ev('return __bd.step'), '步');
 await idle();
-const F = await P.ev(`const F = __bd.F; return { soul: F.soul, race: F.race, sub: F.sub, goldN: F.goldN, path: F.path, sS: F.starS, sP: F.starP, sA: F.starA, scP: F.scPn, stats: F.stats, skills: F.skills, oath: F.oath, giftN: F.giftN, pre: F._pre, tree: !!F._tree }`);
+const F = await P.ev(`const F = __bd.F; return { soul: F.soul, race: F.race, sub: F.sub, kin: F.kin, name: F.name, ai2: (F._ai || {})[2], sex: F.sex, age: F.age, look: F.look, build: F.build, goldN: F.goldN, path: F.path, weapon: F.weapon, sS: F.starS, sP: F.starP, sA: F.starA, scP: F.scPn, stats: F.stats, skills: F.skills, oath: F.oath, wish: F.wish || F.wishPick, sheet: F.sheet, giftN: F.giftN, tree: !!F._tree }`);
 console.log('建档里的', JSON.stringify(F));
 must(F.tree && F.soul === pl.soul && F.race === pl.race, '魂或种族没带回来');
 must(F.stats && Object.values(F.stats).reduce((a, b) => a + b, 0) > 6, '六维没填');
+must(F.sex && F.look && F.oath && F.wish, '性别、样子、誓心、初心没带回来');
+must(F.name || F.ai2, '名字没带回来，也没交给她');
 if (pl.path) must(F.path === pl.path, '命路没带回来');
 if (SO === 'so_i') must(F.giftN === (pl.gift || ''), '赐物没带回来');
-await P.shot(`${OUT}_03_step2.jpg`);
-await P.ev(`const i = document.querySelector('#b2-name'); i.value = '试长一棵'; i.dispatchEvent(new Event('input', { bubbles: true })); return 1`);
+await P.shot(`${OUT}_03_back.jpg`);
 const seen = [];
 for (let g = 0; g < 16; g++) {
   const st = await P.ev('return __bd.step'); seen.push(st);
