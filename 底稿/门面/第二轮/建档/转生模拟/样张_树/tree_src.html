@@ -19,11 +19,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* 走过的那一条 */
 .trail{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 10px;margin-top:8px;scrollbar-width:thin}
-.knot{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;gap:1px;max-width:150px;padding:5px 10px 6px;border-radius:10px;background:rgba(var(--leaf),.1);box-shadow:inset 0 0 0 1px rgba(var(--leaf),.4)}
+.knot{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;gap:1px;max-width:150px;padding:5px 10px 6px;border-radius:10px;background:linear-gradient(rgba(var(--leaf),.1),rgba(var(--leaf),.1)),#10141c;box-shadow:inset 0 0 0 1px rgba(var(--leaf),.4)}
 .knot i{font-style:normal;font-size:10.5px;letter-spacing:.2em;color:rgba(var(--leaf),.95)}
 .knot b{font-size:13px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.knot.now{background:rgba(var(--amber),.2);box-shadow:inset 0 0 0 1px rgba(var(--amber),.95)}
-.knot.todo{background:none;box-shadow:inset 0 0 0 1px rgba(236,229,214,.15);cursor:default}
+.knot.now{background:linear-gradient(rgba(var(--amber),.2),rgba(var(--amber),.2)),#10141c;box-shadow:inset 0 0 0 1px rgba(var(--amber),.95)}
+.knot.todo{background:#10141c;box-shadow:inset 0 0 0 1px rgba(236,229,214,.15);cursor:default}
 .knot.todo b{color:rgba(236,229,214,.32)}
 .knot+.knot{position:relative}
 .knot+.knot::before{content:"";position:absolute;left:-7px;top:50%;width:7px;height:1.5px;background:rgba(var(--leaf),.5)}
@@ -118,7 +118,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:980px){
   .pg{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px))}
   .hd h1{font-size:18px}
-  .top{position:sticky;top:0;z-index:20;margin:0 -12px;padding:4px 12px 0;background:rgba(11,13,22,.96);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+  .top{position:sticky;top:0;z-index:40;margin:0 -12px;padding:4px 12px 0;background:#0b0d16;box-shadow:0 6px 14px rgba(0,0,0,.6);isolation:isolate}
   .trail{padding:8px 2px}
   .knot{max-width:110px;padding:4px 8px 5px}
   .knot b{font-size:12px}
@@ -338,7 +338,7 @@ function slotParts(i) {
   const L = LAYERS[i], c = ctx(i);
   let list = NODES.filter((n) => n.L === 'slot' && n.at[0] <= L.slot && L.slot <= n.at[1] && !c.used.has(n.id) && grows(n, c, L));
   if (c.race === 'truedragon') list = list.filter((n) => has((n.need || {}).anyplace, 'lake'));
-  if (c.fl.has('xz') && L.slot >= 3) list = list.filter((n) => n.xz || n.year);
+  if (c.fl.has('xz') && L.slot >= 3) list = list.filter((n) => (n.xz || n.year) && !n.tr);          // 学院那一串不捡树上的那一年
   const pc = [];
   for (const P of PATHS) {
     const m = c.mk[P.n] || 0, n = P.n;

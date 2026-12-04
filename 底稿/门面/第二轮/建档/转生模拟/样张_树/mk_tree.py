@@ -487,6 +487,30 @@ for fn in sorted(os.listdir(TREE_DIR)) if os.path.isdir(TREE_DIR) and not os.env
             if _o['id'] == 'p_' + _pl:
                 _o['d'] = _T['d']
 
+# 试写对比（树/三写/play.json）：同一处出生地几种写法各挂一份，克隆成几处“变体出生地”放进样张给作者比。删掉 play.json 就不挂了。
+_CLONES = []
+_PLAY = os.path.join(HERE, '树', '三写', 'play.json')
+if os.path.exists(_PLAY) and not os.environ.get('NO_TREE'):
+    for _v in json.load(io.open(_PLAY, encoding='utf-8')):
+        _T = json.loads(io.open(os.path.join(HERE, '树', '三写', _v['file']), encoding='utf-8').read())
+        _base = _T['place']
+        _src = [o for o in NODES if o['id'] == 'p_' + _base][0]
+        _cl = dict(_src)
+        _cl.update({'id': 'p_' + _v['id'], 't': _v['t'], 'place': _v['id'], 'd': _T.get('d') or _src.get('d')})
+        NODES.append(_cl)
+        for _o in NODES:          # 认原出生地的人家、小毛病也认这一处
+            _nd = _o.get('need') or {}
+            if _o['L'] != 'slot' and _base in (_nd.get('anyplace') or []):
+                _nd['anyplace'] = list(_nd['anyplace']) + [_v['id']]
+        _CLONES.append((_base, _v['id']))
+        _pre = 't_%s_' % _v['id']
+        for _n in _T.get('nodes') or []:
+            _fr = [('p_' + _v['id'] if f == 'p_' + _base else f) if f.startswith(('p_', 'o_', 'm_')) else 'c_' + _pre + f for f in (_n.get('from') or [])]
+            _need = dict(_n.get('need') or {})
+            _need['anyplace'] = [_v['id']]
+            _ex = {k: _n[k] for k in ('who', 'hook', 'xp', 'ox', 'b', 'pick', 'bond', 'year') if _n.get(k)}
+            card(_pre + _n['id'], _n['t'], _n.get('d', ''), [_n['slot'], _n['slot']], need=_need, fr=_fr, st=_n.get('st'), sk=_n.get('sk'), mk=_n.get('mk'), mem=_n.get('mem') or _n['t'], tr=_v['id'], src='tree', **_ex)
+
 for o in NODES:
     k = o['id'][2:] if o['id'].startswith('c_') else None
     if not k:
@@ -571,6 +595,10 @@ PATHS = [
 GUIDE_BY = {('渊垒', 'jy_reed'): '班（河岸施汤棚的老骑士）', ('渊垒', 'jy_baishi'): '班（河岸施汤棚的老骑士）', ('悲悯', 'xingguan'): '卡缇娅（白烛治疗院首席）', ('解构', 'ak_ring'): '瑟兰（公会鉴定所主鉴）',
             ('鼎镬', 'ak_alley'): '缇莉丝·灰锅（灰巷坡口推汤车的）', ('魔梭', 'gaolan'): '巴图·风缰（苜铃兽苑的饲师）', ('千锤', 'forge'): '葛瑞森·铁砧（三锤山铜坊的宗匠）',
             ('行猎', 'ak_shed'): '芭妲（外环棚区的老向导）', ('断罪', 'ak_alley'): '科达（下城巡卫长）', ('摧锋', 'horn'): '穆拉（苍焰誓场的裁者）', ('摧锋', 'baiyuan'): '玛尔塔（白鸢骑士城的教习骑士）'}
+for (_a, _b), _g in list(GUIDE_BY.items()):          # 试写对比的变体出生地，认出命路的人跟原出生地一样
+    for _base, _cid in _CLONES:
+        if _b == _base:
+            GUIDE_BY[(_a, _cid)] = _g
 paths = [dict(n=n, k=k, xian=x, hua=h, who=w, xue=xu, mine=m) for n, k, x, h, w, xu, m in PATHS]
 guide_by = {a + '|' + b: v for (a, b), v in GUIDE_BY.items()}
 
