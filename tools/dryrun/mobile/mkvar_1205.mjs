@@ -7,3 +7,6 @@ const out = (dir, css, por) => { fs.mkdirSync(dir, { recursive: true }); for (co
 out('css_nohas', join(R.filter((r) => r.at || !/:has\(/.test(r.sel))));
 out('css_noattr', join(R.filter((r) => r.at || !/\[data-[a-z-]+[*^$]?="/.test(r.sel))));
 console.log('规则', R.length, '带:has', R.filter((r) => /:has\(/.test(r.sel || '')).length, '带[data-x="…"]', R.filter((r) => /\[data-[a-z-]+[*^$]?="/.test(r.sel || '')).length);
+// 12-05 合成层：全关动画；只把 fill 的 forwards、both 拿掉（看层数，样子会不对）
+out('css_noanim', join(R) + '\n.custom-styles *,.custom-styles *::before,.custom-styles *::after{animation:none!important;transition:none!important}');
+out('css_nofill', join(R.map((r) => r.at ? r : { ...r, text: r.text.replace(/(animation(?:-fill-mode)?\s*:[^;}]*?)\b(forwards|both)\b/g, '$1none'), body: r.body })));
