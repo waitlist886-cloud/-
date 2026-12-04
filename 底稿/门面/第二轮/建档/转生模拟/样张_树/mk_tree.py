@@ -466,6 +466,27 @@ for fn in sorted(os.listdir(RACE_DIR)) if os.path.isdir(RACE_DIR) else []:
             tag['rc'] = 1
         card(i, t, d, at, need=need, fr=fr, st=st, sk=sk, mk=mk, mem=mem, src=key, **tag, **ex)
 
+# ---------------- 一处出生地一棵树：树/成稿/<出生地>.json（12-04 夜起，Gemini 从零搭；有树的出生地，页面上只长树上的叶子） ----------------
+TREE_DIR = os.path.join(HERE, '树', '成稿')
+TREE_PLACES = []
+for fn in sorted(os.listdir(TREE_DIR)) if os.path.isdir(TREE_DIR) and not os.environ.get('NO_TREE') else []:
+    if not fn.endswith('.json'):
+        continue
+    _pl = fn[:-5]
+    _T = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', io.open(os.path.join(TREE_DIR, fn), encoding='utf-8').read().strip()))
+    TREE_PLACES.append(_pl)
+    _pre = 't_%s_' % _pl
+    for _n in _T.get('nodes') or []:
+        _fr = [f if f.startswith(('p_', 'o_', 'm_')) else 'c_' + _pre + f for f in (_n.get('from') or [])]
+        _need = dict(_n.get('need') or {})
+        _need['anyplace'] = [_pl]
+        _ex = {k: _n[k] for k in ('who', 'hook', 'xp', 'ox', 'b', 'pick', 'bond', 'year') if _n.get(k)}
+        card(_pre + _n['id'], _n['t'], _n.get('d', ''), [_n['slot'], _n['slot']], need=_need, fr=_fr, st=_n.get('st'), sk=_n.get('sk'), mk=_n.get('mk'), mem=_n.get('mem') or _n['t'], tr=_pl, src='tree', **_ex)
+    if _T.get('d'):
+        for _o in NODES:
+            if _o['id'] == 'p_' + _pl:
+                _o['d'] = _T['d']
+
 for o in NODES:
     k = o['id'][2:] if o['id'].startswith('c_') else None
     if not k:
@@ -581,6 +602,17 @@ js = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 data = 'const ADOPT = %s;%s' % (js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
     js(NODES), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
+# 界面字：洗稿/界面字.json（[{from, to}]，Gemini 写的）。页面源稿不动，出页面时整段换；源稿那一段改了的找不到就不换，报出来。
+UI_FILE = os.path.join(HERE, '洗稿', '界面字.json')
+if os.path.exists(UI_FILE) and not os.environ.get('NO_WASH'):
+    _hit = _miss = 0
+    for _r in sorted(json.load(io.open(UI_FILE, encoding='utf-8')), key=lambda r: -len(r['from'])):
+        if _r['from'] in src:
+            src = src.replace(_r['from'], _r['to'])
+            _hit += 1
+        else:
+            _miss += 1
+    print('界面字：换了 %d 段，找不到 %d 段' % (_hit, _miss))
 assert src.count('/*DATA*/') == 1
 page = src.replace('/*DATA*/', data)
 import sys as _sys0
@@ -657,8 +689,9 @@ def check(keys):
             if f.startswith('c_') and f not in ids:
                 issues[key].append(where + ' fr 指到不存在的牌：' + f)
         txt = (o.get('t') or '') + (o.get('d') or '') + json.dumps(o.get('b') or {}, ensure_ascii=False) + (o.get('hook') or '') + (o.get('who') or '')
+        _bare = re.sub(r'“[^”]*”', '', txt)          # 引号里的台词放开感叹号省略号
         for w in BANP:
-            if w in txt:
+            if w in _bare:
                 issues[key].append(where + ' 用了禁用的标点：' + w)
         for w in BANW:
             if w in txt:

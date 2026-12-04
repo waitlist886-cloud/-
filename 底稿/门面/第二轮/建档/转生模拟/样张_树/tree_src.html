@@ -321,6 +321,19 @@ function rollStar(pool, c, r, avoid) {          // 照建档命星池的抽法�
   return null;
 }
 /* 这一格：接着上一片长的（kids）、命路和那一年（head）、别的枝（others） */
+/* 一处出生地一棵树（树/成稿/<出生地>.json）：从上一片长在树上的叶子往下找；中间挑过命路牌、自己写的一枝，就从那以前最后一片树叶接着往下找 */
+const TREE_PL = new Set(NODES.filter((n) => n.tr).map((n) => n.tr));
+function treeKids(i, L, c, list) {
+  if (!TREE_PL.has(c.place) || (c.fl.has('xz') && L.slot >= 3)) return null;          // 考进了星坠，少年那几格走学院那一串
+  let last = null;
+  for (let j = i - 1; j >= 0 && LAYERS[j].slot != null; j--) { const id = (picks[LAYERS[j].k] || {}).id; if (id && BY[id] && BY[id].tr === c.place) { last = BY[id]; break; } }
+  const rootOk = (n) => (n.fr || []).some((f) => f === 'p_' + c.place || f === 'o_' + c.org || (f.startsWith('m_') && c.fl.has(f)));
+  const T = NODES.filter((n) => n.tr === c.place);
+  if (!last && L.slot === 0) return list.filter((n) => n.tr === c.place && rootOk(n));
+  let fr = last ? new Set([last.id]) : new Set(T.filter((n) => n.at[0] === 0 && rootOk(n)).map((n) => n.id));
+  for (let s = last ? last.at[0] + 1 : 1; s < L.slot; s++) fr = new Set(T.filter((n) => n.at[0] === s && (n.fr || []).some((f) => fr.has(f))).map((n) => n.id));
+  return list.filter((n) => n.tr === c.place && (n.fr || []).some((f) => fr.has(f)));
+}
 function slotParts(i) {
   const L = LAYERS[i], c = ctx(i);
   let list = NODES.filter((n) => n.L === 'slot' && n.at[0] <= L.slot && L.slot <= n.at[1] && !c.used.has(n.id) && grows(n, c, L));
@@ -336,6 +349,8 @@ function slotParts(i) {
   }
   const prevL = LAYERS[i - 1], prev = prevL && prevL.slot != null ? (picks[prevL.k] || {}).id : null;
   const isKid = (n) => (prev ? !!n.fr && n.fr.includes(prev) : (n.loc || n.orgc || n.rc || (!!n.fr && n.fr.some((f) => f === 'o_' + c.org || f === 'p_' + c.place || (f.startsWith('m_') && c.fl.has(f))))));          // 头一格：从出身、出生地、身上的苗长出来的都算
+  const tk = treeKids(i, L, c, list);          // 这一处有树：只长上一片树叶上的枝
+  if (tk && tk.length) return { c, head: pc.map((id) => pathCard(id, c)).concat(list.filter((n) => n.id === 'c_starfall')), kids: tk, others: [], prev, strict: true };          // 星坠的入学考是哪一处的孩子都考得到的
   const head = pc.map((id) => pathCard(id, c)).concat(list.filter((n) => n.year));
   const kids = list.filter((n) => !n.year && isKid(n));
   const r = rnd(seedOf(i) + '#' + (rr[L.k] || 0));
@@ -428,7 +443,7 @@ const chips = (n) => {
 function optHTML(n, c, on, tag) {
   const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (n.img ? '' : ' noimg') + (tag ? ' ' + tag : ''), img = n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
   let d = n.d || '';
-  const faces = n.two || (n.b ? [{ t: n.t, s: '这一面', face: 'a' }, { t: n.b.t, s: '那一面', face: 'b' }] : null);
+  const faces = n.two || (n.b ? [{ t: n.pick || n.t, s: n.pick ? n.t : '', face: 'a' }, { t: n.b.pick || n.b.t, s: n.b.pick ? n.b.t : '', face: 'b' }] : null);          // 两面牌：按钮上是你怎么做（pick），底下小字是结果
   const two = faceOf === n.id && faces ? `<span class="two${faces.length > 2 ? ' col' : ''}">${faces.map((x) => `<button type="button" data-face="${x.face}" data-id="${esc(n.id)}">${esc(x.t)}<small>${esc(x.s)}</small></button>`).join('')}</span>` : '';
   const badge = n.kind === 'xian' ? '露出来' : n.kind === 'yin' ? '有人认出来' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '接着长' : '';
   return `<div role="button" tabindex="0" class="op${kind}${on ? ' on' : ''}" data-op="${esc(n.id)}" data-k="${badge}">${img}<b>${esc(n.t)}</b><span class="dd">${esc(d)}</span><span class="cs">${chips(n)}${faces ? `<span class="chip x">${faces.length > 2 ? faces.length + ' 门可挑' : '两面'}，点开挑</span>` : ''}</span>${two}</div>`;
@@ -452,7 +467,7 @@ function render() {
   if (L.slot != null) {
     const P = O.parts, prevN = P.prev ? nodeOf(picks[LAYERS[cur - 1].k], ctx(cur - 1)) : null;
     const nOther = P.kids.length ? 2 : 4, shownO = more ? P.others : P.others.slice(0, nOther);
-    q = prevN ? `上一格你挑了“${prevN.t}”。接着长的那几片在前头，不合意就换几片别的叶子。` : '这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。';
+    q = P.strict ? (prevN ? `上一格你挑了“${prevN.t}”。下面这几枝都是从它上头长出来的。` : '这两年，你在做什么？') : prevN ? `上一格你挑了“${prevN.t}”。接着长的那几片在前头，不合意就换几片别的叶子。` : '这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。';
     if (c.fl.has('xz') && L.slot >= 3) q += '（你的少年押在星坠了，长得出来的是学院里的事）';
     body = P.head.map((n) => optHTML(n, c, n.id === on)).join('') + P.kids.map((n) => optHTML(n, c, n.id === on, 'kid')).join('') + shownO.map((n) => optHTML(n, c, n.id === on, P.kids.length ? 'other' : '')).join('');
     btns = `${P.others.length > nOther && !more ? `<button class="btn" data-a="reroll">换几片别的叶子</button><button class="btn" data-a="more">都摊开（${P.others.length} 片）</button>` : ''}`;
@@ -619,7 +634,8 @@ function herPick(i, R) {
   let n;
   if (O.parts) {
     const P = O.parts, xian = P.head.filter((x) => x.kind);
-    n = xian.length && r() < 0.85 ? xian[0] : P.head.length && r() < 0.5 ? P.head[0] : P.kids.length && r() < 0.75 ? P.kids[Math.floor(r() * P.kids.length)] : P.others[Math.floor(r() * Math.min(P.others.length, 5))] || O.list[0];
+    const pth = P.head.filter((x) => x.kind), spc = P.head.filter((x) => !x.kind);          // 命路牌常挑；星坠入学、那一年这种特殊牌少挑
+    n = xian.length && r() < 0.85 ? xian[0] : pth.length && r() < 0.5 ? pth[0] : spc.length && r() < (P.strict ? 0.12 : 0.5) ? spc[0] : P.kids.length && r() < 0.75 ? P.kids[Math.floor(r() * P.kids.length)] : P.others[Math.floor(r() * Math.min(P.others.length, 5))] || O.list[0];
   } else n = O.list[Math.floor(r() * Math.min(O.list.length, L.k === 'gift' ? 3 : L.k === 'omen' ? 5 : 8))];
   const faces = n.two || (n.b ? [{ face: 'a' }, { face: 'b' }] : null);
   const face = n.kind === 'xian' ? (r() < 0.75 ? 'a' : 'b') : faces ? faces[Math.floor(r() * faces.length)].face : 'a';

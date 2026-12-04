@@ -1,0 +1,597 @@
+[
+ {
+  "k": "ui_000",
+  "x": "那一年",
+  "w": ".op.yr::after{content:\"那一年\";position:absolute;right:10px;top:-9px;padding:1px 9px;border-radius:999px;font-size:11px;letter-spacing:.2em;background:#7d93c9;color:#fff;font-weight:700}"
+ },
+ {
+  "k": "ui_001",
+  "x": "交给命运",
+  "w": "<div class=\"acts\"><button class=\"btn hot\" data-a=\"fate\">交给命运</button><button class=\"btn\" data-a=\"reset\">从头来</button></div></div>"
+ },
+ {
+  "k": "ui_002",
+  "x": "从头来",
+  "w": "<div class=\"acts\"><button class=\"btn hot\" data-a=\"fate\">交给命运</button><button class=\"btn\" data-a=\"reset\">从头来</button></div></div>"
+ },
+ {
+  "k": "ui_003",
+  "x": "根是种族，每挑一枝，下一层从这一枝上长出来；叶子先长接着上一片的那几片，不合意可以换几片别的。哪一层都能点上头那一行回去换一枝，接不上的会落下来。小时候可能跟往后的旅伴照过面，至多两位，开局时她认得你，好感照旧从头走。牌面的字 Gemini 洗过一遍；设定、人名、地名照卡。",
+  "w": "<p class=\"note\">根是种族，每挑一枝，下一层从这一枝上长出来；叶子先长接着上一片的那几片，不合意可以换几片别的。哪一层都能点上头那一行回去换一枝，接不上的会落下来。小时候可能跟往后的旅伴照过面，至多两位，开局时她认得你，好感照旧从头走。牌面的字 Gemini 洗过一遍；设定、人名、地名照卡。</p>"
+ },
+ {
+  "k": "ui_004",
+  "x": "沾上的那几条一点点亮",
+  "w": "<div class=\"box\"><h4>命路<small>沾上的那几条一点点亮</small></h4><div class=\"ring\" id=\"ring\"></div></div>"
+ },
+ {
+  "k": "ui_005",
+  "x": "照过面的旅伴",
+  "w": "<div class=\"box\"><h4>照过面的旅伴<small>只是旧识，至多两位</small></h4><ul class=\"lst\" id=\"bond\"></ul></div>"
+ },
+ {
+  "k": "ui_006",
+  "x": "只是旧识，至多两位",
+  "w": "<div class=\"box\"><h4>照过面的旅伴<small>只是旧识，至多两位</small></h4><ul class=\"lst\" id=\"bond\"></ul></div>"
+ },
+ {
+  "k": "ui_007",
+  "x": "你生下来是哪一族？这是第一道岔路。",
+  "w": "{ k: 'race', g: '根', h: '种族', q: '你生下来是哪一族？这是第一道岔路。' },"
+ },
+ {
+  "k": "ui_008",
+  "x": "你在哪里睁开眼？",
+  "w": "{ k: 'place', g: '枝', h: '生在哪', q: '你在哪里睁开眼？' },"
+ },
+ {
+  "k": "ui_009",
+  "x": "睁眼的那一刻，你记得什么？",
+  "w": "{ k: 'soul', g: '结', h: '魂', q: '睁眼的那一刻，你记得什么？' },"
+ },
+ {
+  "k": "ui_010",
+  "x": "你身上流着什么样的血？",
+  "w": "{ k: 'blood', g: '结', h: '血', q: '你身上流着什么样的血？' },"
+ },
+ {
+  "k": "ui_011",
+  "x": "你生在哪个月？",
+  "w": "{ k: 'month', g: '结', h: '生月', q: '你生在哪个月？' },"
+ },
+ {
+  "k": "ui_012",
+  "x": "谁把你养大",
+  "w": "{ k: 'org', g: '杈', h: '谁把你养大', q: '把你养大的，是什么样的人家？' },"
+ },
+ {
+  "k": "ui_013",
+  "x": "把你养大的，是什么样的人家？",
+  "w": "{ k: 'org', g: '杈', h: '谁把你养大', q: '把你养大的，是什么样的人家？' },"
+ },
+ {
+  "k": "ui_014",
+  "x": "小时候，家里人说你有个怪毛病。掷了五颗，挑一颗。十八岁觉醒那天，它会变成一颗 Passive。往后的叶子会认它。",
+  "w": "{ k: 'omen', g: '芽', h: '小毛病', q: '小时候，家里人说你有个怪毛病。掷了五颗，挑一颗。十八岁觉醒那天，它会变成一颗 Passive。往后的叶子会认它。' },"
+ },
+ {
+  "k": "ui_015",
+  "x": "你身上还带着一样说不清的东西，家里只当是运气。掷了三颗，挑一颗。觉醒那天，它有了名字，是一颗 Special。",
+  "w": "{ k: 'gift', g: '芽', h: '天赋', q: '你身上还带着一样说不清的东西，家里只当是运气。掷了三颗，挑一颗。觉醒那天，它有了名字，是一颗 Special。' },"
+ },
+ {
+  "k": "ui_016",
+  "x": "立道",
+  "w": "{ k: 'dao', g: '果', h: '立道', q: '十二年里亮得最深的那一条，立起来。' },"
+ },
+ {
+  "k": "ui_017",
+  "x": "十二年里亮得最深的那一条，立起来。",
+  "w": "{ k: 'dao', g: '果', h: '立道', q: '十二年里亮得最深的那一条，立起来。' },"
+ },
+ {
+  "k": "ui_018",
+  "x": "父亲是那一位",
+  "w": "if (n.id === 'o_legend') return Object.assign({}, n, { two: [{ t: '父亲是那一位', s: '母亲是寻常人，或者早就不在了', face: 'fa' }, { t: '母亲是那一位', s: '父亲是寻常人，或者早就不在了', face: 'mo' }] });"
+ },
+ {
+  "k": "ui_019",
+  "x": "母亲是寻常人，或者早就不在了",
+  "w": "if (n.id === 'o_legend') return Object.assign({}, n, { two: [{ t: '父亲是那一位', s: '母亲是寻常人，或者早就不在了', face: 'fa' }, { t: '母亲是那一位', s: '父亲是寻常人，或者早就不在了', face: 'mo' }] });"
+ },
+ {
+  "k": "ui_020",
+  "x": "母亲是那一位",
+  "w": "if (n.id === 'o_legend') return Object.assign({}, n, { two: [{ t: '父亲是那一位', s: '母亲是寻常人，或者早就不在了', face: 'fa' }, { t: '母亲是那一位', s: '父亲是寻常人，或者早就不在了', face: 'mo' }] });"
+ },
+ {
+  "k": "ui_021",
+  "x": "父亲是寻常人，或者早就不在了",
+  "w": "if (n.id === 'o_legend') return Object.assign({}, n, { two: [{ t: '父亲是那一位', s: '母亲是寻常人，或者早就不在了', face: 'fa' }, { t: '母亲是那一位', s: '父亲是寻常人，或者早就不在了', face: 'mo' }] });"
+ },
+ {
+  "k": "ui_022",
+  "x": "，把你捡回去养大的传奇）",
+  "w": "if (face && face.startsWith('ad_')) { const a = ADBY[face.slice(3)]; if (a) { c.adopter = a; c.who.push(a.n + '（' + a.title + '，把你捡回去养大的传奇）'); } }"
+ },
+ {
+  "k": "ui_023",
+  "x": "一位不上名录的传奇（你的",
+  "w": "if (L.k === 'org') { c.org = n.id.replace(/^o_/, ''); if (c.org === 'legend') c.who.push('一位不上名录的传奇（你的' + (p.face === 'mo' ? '母亲' : '父亲') + '，是谁交给 AI 生成）'); }"
+ },
+ {
+  "k": "ui_024",
+  "x": "，是谁交给 AI 生成）",
+  "w": "if (L.k === 'org') { c.org = n.id.replace(/^o_/, ''); if (c.org === 'legend') c.who.push('一位不上名录的传奇（你的' + (p.face === 'mo' ? '母亲' : '父亲') + '，是谁交给 AI 生成）'); }"
+ },
+ {
+  "k": "ui_025",
+  "x": "露出来：",
+  "w": "if (kind[0] === 'x') return { id, kind: 'xian', path: n, t: '露出来：' + n, d: P.xian, img: 'path_' + P.k, two: [{ t: '接住它', s: '这一路往前一步，后头开出新的牌', face: 'a' }, { t: '压下去', s: '怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回', face: 'b' }],"
+ },
+ {
+  "k": "ui_026",
+  "x": "接住它",
+  "w": "if (kind[0] === 'x') return { id, kind: 'xian', path: n, t: '露出来：' + n, d: P.xian, img: 'path_' + P.k, two: [{ t: '接住它', s: '这一路往前一步，后头开出新的牌', face: 'a' }, { t: '压下去', s: '怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回', face: 'b' }],"
+ },
+ {
+  "k": "ui_027",
+  "x": "这一路往前一步，后头开出新的牌",
+  "w": "if (kind[0] === 'x') return { id, kind: 'xian', path: n, t: '露出来：' + n, d: P.xian, img: 'path_' + P.k, two: [{ t: '接住它', s: '这一路往前一步，后头开出新的牌', face: 'a' }, { t: '压下去', s: '怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回', face: 'b' }],"
+ },
+ {
+  "k": "ui_028",
+  "x": "压下去",
+  "w": "if (kind[0] === 'x') return { id, kind: 'xian', path: n, t: '露出来：' + n, d: P.xian, img: 'path_' + P.k, two: [{ t: '接住它', s: '这一路往前一步，后头开出新的牌', face: 'a' }, { t: '压下去', s: '怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回', face: 'b' }],"
+ },
+ {
+  "k": "ui_029",
+  "x": "怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回",
+  "w": "if (kind[0] === 'x') return { id, kind: 'xian', path: n, t: '露出来：' + n, d: P.xian, img: 'path_' + P.k, two: [{ t: '接住它', s: '这一路往前一步，后头开出新的牌', face: 'a' }, { t: '压下去', s: '怕，家里不许，或者你不想要。换一样别的，往后它还会再露一回', face: 'b' }],"
+ },
+ {
+  "k": "ui_030",
+  "x": "那一回，",
+  "w": "mk: { [n]: 1 }, fl: ['x_' + n], mem: '那一回，' + n + '露了出来', b: { t: '把它压了下去', st: { MIND: 2, FTH: 2 }, mk: {}, fl: [kind === 'x2' ? 'yy_' + n : 'y_' + n], mem: '压下去的那一回' } };"
+ },
+ {
+  "k": "ui_031",
+  "x": "露了出来",
+  "w": "mk: { [n]: 1 }, fl: ['x_' + n], mem: '那一回，' + n + '露了出来', b: { t: '把它压了下去', st: { MIND: 2, FTH: 2 }, mk: {}, fl: [kind === 'x2' ? 'yy_' + n : 'y_' + n], mem: '压下去的那一回' } };"
+ },
+ {
+  "k": "ui_032",
+  "x": "把它压了下去",
+  "w": "mk: { [n]: 1 }, fl: ['x_' + n], mem: '那一回，' + n + '露了出来', b: { t: '把它压了下去', st: { MIND: 2, FTH: 2 }, mk: {}, fl: [kind === 'x2' ? 'yy_' + n : 'y_' + n], mem: '压下去的那一回' } };"
+ },
+ {
+  "k": "ui_033",
+  "x": "压下去的那一回",
+  "w": "mk: { [n]: 1 }, fl: ['x_' + n], mem: '那一回，' + n + '露了出来', b: { t: '把它压了下去', st: { MIND: 2, FTH: 2 }, mk: {}, fl: [kind === 'x2' ? 'yy_' + n : 'y_' + n], mem: '压下去的那一回' } };"
+ },
+ {
+  "k": "ui_034",
+  "x": "有人认出来：",
+  "w": "if (kind === 'y') return { id, kind: 'yin', path: n, t: '有人认出来：' + guide, d: '他告诉你，你会的那一手，这一路叫' + n + '。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“' + P.hua + '”', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['g_' + n], who: guide + "
+ },
+ {
+  "k": "ui_035",
+  "x": "他告诉你，你会的那一手，这一路叫",
+  "w": "if (kind === 'y') return { id, kind: 'yin', path: n, t: '有人认出来：' + guide, d: '他告诉你，你会的那一手，这一路叫' + n + '。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“' + P.hua + '”', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['g_' + n], who: guide + "
+ },
+ {
+  "k": "ui_036",
+  "x": "。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“",
+  "w": "if (kind === 'y') return { id, kind: 'yin', path: n, t: '有人认出来：' + guide, d: '他告诉你，你会的那一手，这一路叫' + n + '。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“' + P.hua + '”', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['g_' + n], who: guide + "
+ },
+ {
+  "k": "ui_037",
+  "x": "他说这一路叫",
+  "w": "if (kind === 'y') return { id, kind: 'yin', path: n, t: '有人认出来：' + guide, d: '他告诉你，你会的那一手，这一路叫' + n + '。一代一代的人走出来、记下来、理成了一条路。他把这一行的老话交给你：“' + P.hua + '”', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['g_' + n], who: guide + "
+ },
+ {
+  "k": "ui_038",
+  "x": "去学：",
+  "w": "return { id, kind: 'xue', path: n, t: '去学：' + P.xue, d: arts.length ? '那一路的学处。挑一门技艺的头几课，开局手里就有它（Rare）。' : '那一路的学处。这一路的头几课没有现成的名字，开局手里多一门 Rare 的技艺，名字照流派定。', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['s_' + n],"
+ },
+ {
+  "k": "ui_039",
+  "x": "那一路的学处。挑一门技艺的头几课，开局手里就有它（Rare）。",
+  "w": "return { id, kind: 'xue', path: n, t: '去学：' + P.xue, d: arts.length ? '那一路的学处。挑一门技艺的头几课，开局手里就有它（Rare）。' : '那一路的学处。这一路的头几课没有现成的名字，开局手里多一门 Rare 的技艺，名字照流派定。', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['s_' + n],"
+ },
+ {
+  "k": "ui_040",
+  "x": "那一路的学处。这一路的头几课没有现成的名字，开局手里多一门 Rare 的技艺，名字照流派定。",
+  "w": "return { id, kind: 'xue', path: n, t: '去学：' + P.xue, d: arts.length ? '那一路的学处。挑一门技艺的头几课，开局手里就有它（Rare）。' : '那一路的学处。这一路的头几课没有现成的名字，开局手里多一门 Rare 的技艺，名字照流派定。', img: 'path_' + P.k, mk: { [n]: 1 }, fl: ['s_' + n],"
+ },
+ {
+  "k": "ui_041",
+  "x": "的头几课",
+  "w": "mem: '在' + P.xue.split('、')[0] + '的头几课', xp: 2, two: arts.length ? arts.map((a) => ({ t: '【' + a.n + '】', s: a.d, face: 'art' + a.id })) : null };"
+ },
+ {
+  "k": "ui_042",
+  "x": "接不上的落下来了：",
+  "w": "if (dropped.length) toast('接不上的落下来了：' + dropped.join('、'));"
+ },
+ {
+  "k": "ui_043",
+  "x": "认得一个人",
+  "w": "if (n.who) o.push(`<span class=\"chip p\">认得一个人</span>`);"
+ },
+ {
+  "k": "ui_044",
+  "x": "背着一桩事",
+  "w": "if (n.hook) o.push(`<span class=\"chip x\">背着一桩事</span>`);"
+ },
+ {
+  "k": "ui_045",
+  "x": "露出来",
+  "w": "const badge = n.kind === 'xian' ? '露出来' : n.kind === 'yin' ? '有人认出来' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '接着长' : '';"
+ },
+ {
+  "k": "ui_046",
+  "x": "有人认出来",
+  "w": "const badge = n.kind === 'xian' ? '露出来' : n.kind === 'yin' ? '有人认出来' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '接着长' : '';"
+ },
+ {
+  "k": "ui_047",
+  "x": "接着长",
+  "w": "const badge = n.kind === 'xian' ? '露出来' : n.kind === 'yin' ? '有人认出来' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '接着长' : '';"
+ },
+ {
+  "k": "ui_048",
+  "x": "还没认路",
+  "w": "const n = p ? (L.k === 'dao' ? { t: p.path || '还没认路' } : nodeOf(p, ctx(i))) : null;"
+ },
+ {
+  "k": "ui_049",
+  "x": "上一格你挑了“",
+  "w": "q = prevN ? `上一格你挑了“${prevN.t}”。接着长的那几片在前头，不合意就换几片别的叶子。` : '这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。';"
+ },
+ {
+  "k": "ui_050",
+  "x": "”。接着长的那几片在前头，不合意就换几片别的叶子。",
+  "w": "q = prevN ? `上一格你挑了“${prevN.t}”。接着长的那几片在前头，不合意就换几片别的叶子。` : '这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。';"
+ },
+ {
+  "k": "ui_051",
+  "x": "这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。",
+  "w": "q = prevN ? `上一格你挑了“${prevN.t}”。接着长的那几片在前头，不合意就换几片别的叶子。` : '这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。';"
+ },
+ {
+  "k": "ui_052",
+  "x": "（你的少年押在星坠了，长得出来的是学院里的事）",
+  "w": "if (c.fl.has('xz') && L.slot >= 3) q += '（你的少年押在星坠了，长得出来的是学院里的事）';"
+ },
+ {
+  "k": "ui_053",
+  "x": "换几片别的叶子",
+  "w": "btns = `${P.others.length > nOther && !more ? `<button class=\"btn\" data-a=\"reroll\">换几片别的叶子</button><button class=\"btn\" data-a=\"more\">都摊开（${P.others.length} 片）</button>` : ''}`;"
+ },
+ {
+  "k": "ui_054",
+  "x": "更多（这一层一共长得出",
+  "w": "btns = (O.list.length > shown.length ? `<button class=\"btn\" data-a=\"more\">更多（这一层一共长得出 ${O.list.length} 枝）</button>` : '') + (L.k === 'omen' || L.k === 'gift' ? `<button class=\"btn\" data-a=\"reroll\">再掷${L.k === 'omen' ? '五"
+ },
+ {
+  "k": "ui_055",
+  "x": "交给她",
+  "w": "<div class=\"more\">${btns}<button class=\"btn\" data-a=\"her\">交给她</button><button class=\"btn\" data-a=\"write\">这一枝我自己写</button></div>"
+ },
+ {
+  "k": "ui_056",
+  "x": "这一枝我自己写",
+  "w": "<div class=\"more\">${btns}<button class=\"btn\" data-a=\"her\">交给她</button><button class=\"btn\" data-a=\"write\">这一枝我自己写</button></div>"
+ },
+ {
+  "k": "ui_057",
+  "x": "写一句：这一枝是什么",
+  "w": "<div class=\"write${writing ? ' on' : ''}\"><label for=\"w-t\">写一句：这一枝是什么</label><input id=\"w-t\" maxlength=\"60\" placeholder=\"${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}\">"
+ },
+ {
+  "k": "ui_058",
+  "x": "比如：雾里来的一族，眼睛是灰的，活得比精灵还长",
+  "w": "<div class=\"write${writing ? ' on' : ''}\"><label for=\"w-t\">写一句：这一枝是什么</label><input id=\"w-t\" maxlength=\"60\" placeholder=\"${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}\">"
+ },
+ {
+  "k": "ui_059",
+  "x": "比如：跟着隔壁的老钟表匠修了两年钟",
+  "w": "<div class=\"write${writing ? ' on' : ''}\"><label for=\"w-t\">写一句：这一枝是什么</label><input id=\"w-t\" maxlength=\"60\" placeholder=\"${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}\">"
+ },
+ {
+  "k": "ui_060",
+  "x": "写你自己的",
+  "w": "<div class=\"write${writing ? ' on' : ''}\"><label for=\"w-t\">写一句：这一枝是什么</label><input id=\"w-t\" maxlength=\"60\" placeholder=\"${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}\">"
+ },
+ {
+  "k": "ui_061",
+  "x": "它给什么",
+  "w": "<div class=\"row\"><div><label for=\"w-g\">它给什么</label><select id=\"w-g\"><option value=\"st\">一项属性 +4</option><option value=\"sk\">一门本事</option><option value=\"mk\">一道命路的痕</option><option value=\"who\">一个人</option><option value=\"hook"
+ },
+ {
+  "k": "ui_062",
+  "x": "一道命路的痕",
+  "w": "<div class=\"row\"><div><label for=\"w-g\">它给什么</label><select id=\"w-g\"><option value=\"st\">一项属性 +4</option><option value=\"sk\">一门本事</option><option value=\"mk\">一道命路的痕</option><option value=\"who\">一个人</option><option value=\"hook"
+ },
+ {
+  "k": "ui_063",
+  "x": "一件背着的事",
+  "w": "<div class=\"row\"><div><label for=\"w-g\">它给什么</label><select id=\"w-g\"><option value=\"st\">一项属性 +4</option><option value=\"sk\">一门本事</option><option value=\"mk\">一道命路的痕</option><option value=\"who\">一个人</option><option value=\"hook"
+ },
+ {
+  "k": "ui_064",
+  "x": "给的是",
+  "w": "<div><label for=\"w-v\">给的是</label><select id=\"w-v\"></select><input id=\"w-v2\" maxlength=\"20\" placeholder=\"写名字或者那件事\" style=\"display:none\"></div></div>"
+ },
+ {
+  "k": "ui_065",
+  "x": "写名字或者那件事",
+  "w": "<div><label for=\"w-v\">给的是</label><select id=\"w-v\"></select><input id=\"w-v2\" maxlength=\"20\" placeholder=\"写名字或者那件事\" style=\"display:none\"></div></div>"
+ },
+ {
+  "k": "ui_066",
+  "x": "就这一枝",
+  "w": "<button class=\"btn hot\" data-a=\"wok\">就这一枝</button></div>`;"
+ },
+ {
+  "k": "ui_067",
+  "x": "捡回去的孩子",
+  "w": "if (p.face && p.face.startsWith('ad_')) { const a = ADBY[p.face.slice(3)]; return a ? '被' + a.n + '捡回去的孩子' : n.t; }"
+ },
+ {
+  "k": "ui_068",
+  "x": "是不上名录的传奇",
+  "w": "if (p.face === 'fa' || p.face === 'mo') return (p.face === 'mo' ? '母亲' : '父亲') + '是不上名录的传奇';"
+ },
+ {
+  "k": "ui_069",
+  "x": "哪一条都没亮够。到十八岁那天自己挑，称号多一枚“还没认路的”。",
+  "w": "let h = `<h2>立道<em>果</em></h2><p class=\"q\">${top >= 3 ? '十二年里亮得最深的那一条，立起来。' : '哪一条都没亮够。到十八岁那天自己挑，称号多一枚“还没认路的”。'}</p>`;"
+ },
+ {
+  "k": "ui_070",
+  "x": "两扇门一样亮，挑一扇。没挑的那一扇留成兼修的苗头。",
+  "w": "if (ties.length > 1) h += `<p class=\"q\">两扇门一样亮，挑一扇。没挑的那一扇留成兼修的苗头。</p><div class=\"ties\">${ties.map((n) => `<button class=\"btn${sel === n ? ' hot' : ''}\" data-tie=\"${n}\">${n}</button>`).join('')}</div>`;"
+ },
+ {
+  "k": "ui_071",
+  "x": "还没有人认出来",
+  "w": "const P = PBY[sel], src = (c.src[sel] || []).slice(-3), guide = c.fl.has('g_' + sel) ? ((GUIDE_BY[sel + '|' + c.place]) || P.who) : '还没有人认出来';"
+ },
+ {
+  "k": "ui_072",
+  "x": "兼修的苗头",
+  "w": "<dl><dt>缘起</dt><dd>${src.map(esc).join('｜') || '—'}</dd><dt>引路人</dt><dd>${esc(guide)}</dd><dt>老话</dt><dd>“${esc(P.hua)}”</dd><dt>兼修的苗头</dt><dd>${second ? second[0] : '—'}</dd><dt>头一道门</dt><dd>那一路共鸣那一阶的伟业（样张里不填）</dd></dl>"
+ },
+ {
+  "k": "ui_073",
+  "x": "头一道门",
+  "w": "<dl><dt>缘起</dt><dd>${src.map(esc).join('｜') || '—'}</dd><dt>引路人</dt><dd>${esc(guide)}</dd><dt>老话</dt><dd>“${esc(P.hua)}”</dd><dt>兼修的苗头</dt><dd>${second ? second[0] : '—'}</dd><dt>头一道门</dt><dd>那一路共鸣那一阶的伟业（样张里不填）</dd></dl>"
+ },
+ {
+  "k": "ui_074",
+  "x": "那一路共鸣那一阶的伟业（样张里不填）",
+  "w": "<dl><dt>缘起</dt><dd>${src.map(esc).join('｜') || '—'}</dd><dt>引路人</dt><dd>${esc(guide)}</dd><dt>老话</dt><dd>“${esc(P.hua)}”</dd><dt>兼修的苗头</dt><dd>${second ? second[0] : '—'}</dd><dt>头一道门</dt><dd>那一路共鸣那一阶的伟业（样张里不填）</dd></dl>"
+ },
+ {
+  "k": "ui_075",
+  "x": "我自己的一句：你怎么理解这条路。老话是前人的，这一句是你的。",
+  "w": "<label class=\"q\" for=\"d-mine\" style=\"margin:0\">我自己的一句：你怎么理解这条路。老话是前人的，这一句是你的。</label><input id=\"d-mine\" maxlength=\"40\" value=\"${esc(pk.mine || '')}\" placeholder=\"${esc(P.mine)}\">"
+ },
+ {
+  "k": "ui_076",
+  "x": "立住，去十八岁那天",
+  "w": "<div class=\"more\"><button class=\"btn hot\" data-a=\"daook\" data-p=\"${sel}\" data-s=\"${second ? second[0] : ''}\">立住，去十八岁那天</button><button class=\"btn\" data-a=\"mine\">照灰字那一句</button></div></div>`;"
+ },
+ {
+  "k": "ui_077",
+  "x": "照灰字那一句",
+  "w": "<div class=\"more\"><button class=\"btn hot\" data-a=\"daook\" data-p=\"${sel}\" data-s=\"${second ? second[0] : ''}\">立住，去十八岁那天</button><button class=\"btn\" data-a=\"mine\">照灰字那一句</button></div></div>`;"
+ },
+ {
+  "k": "ui_078",
+  "x": "先不认路，去十八岁那天",
+  "w": "} else if (top < 3) h += `<div class=\"more\"><button class=\"btn hot\" data-a=\"daook\" data-p=\"\" data-s=\"\">先不认路，去十八岁那天</button></div>`;"
+ },
+ {
+  "k": "ui_079",
+  "x": "已留",
+  "w": "return `<div class=\"dk\"><div class=\"dtabs\">${Object.keys(KIND).map((q) => `<button type=\"button\" data-dtab=\"${q}\" aria-pressed=\"${q === k}\">${KIND[q][0]}<b>${KIND[q][1]}</b>${ov[KIND[q][3]] != null ? '<i>已留</i>' : ''}</b"
+ },
+ {
+  "k": "ui_080",
+  "x": "留下了",
+  "w": "<div class=\"cards\">${D.ids.map((id) => { const x = by[id], o = D.open.has(id); return `<button type=\"button\" class=\"sc${o ? ' o' : ''}${keep === id ? ' kept' : ''}\" data-t=\"${x.t}\" data-card=\"${id}\"><span class=\"in\"><spa"
+ },
+ {
+  "k": "ui_081",
+  "x": "再点一下留下",
+  "w": "<div class=\"cards\">${D.ids.map((id) => { const x = by[id], o = D.open.has(id); return `<button type=\"button\" class=\"sc${o ? ' o' : ''}${keep === id ? ' kept' : ''}\" data-t=\"${x.t}\" data-card=\"${id}\"><span class=\"in\"><spa"
+ },
+ {
+  "k": "ui_082",
+  "x": "再抽一手（第",
+  "w": "<div class=\"more\"><button class=\"btn\" data-a=\"redeal\">再抽一手（第 ${D.n + 1} 手）</button><span class=\"note\">点一张翻开，再点一下留下。Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RATES.pity_legend}　Unique 保底 ${Math.min(D.up, RATES.pity"
+ },
+ {
+  "k": "ui_083",
+  "x": "点一张翻开，再点一下留下。Legend 保底",
+  "w": "<div class=\"more\"><button class=\"btn\" data-a=\"redeal\">再抽一手（第 ${D.n + 1} 手）</button><span class=\"note\">点一张翻开，再点一下留下。Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RATES.pity_legend}　Unique 保底 ${Math.min(D.up, RATES.pity"
+ },
+ {
+  "k": "ui_084",
+  "x": "，十八岁那天走到了",
+  "w": "let book = P ? `《${kid}，十八岁那天走到了${P.n}的门口》` : `《${kid}，到十八岁还没认路》`;"
+ },
+ {
+  "k": "ui_085",
+  "x": "，到十八岁还没认路》",
+  "w": "let book = P ? `《${kid}，十八岁那天走到了${P.n}的门口》` : `《${kid}，到十八岁还没认路》`;"
+ },
+ {
+  "k": "ui_086",
+  "x": "《带着上一世记忆的我，这一世在",
+  "w": "if (c.fl.has('earth')) book = `《带着上一世记忆的我，这一世在${place}当了${kid}》`;"
+ },
+ {
+  "k": "ui_087",
+  "x": "《觉醒前什么都没亮的我，在",
+  "w": "if (c.org === 'nothing') book = `《觉醒前什么都没亮的我，在${place}攒了十八年人情》`;"
+ },
+ {
+  "k": "ui_088",
+  "x": "攒了十八年人情》",
+  "w": "if (c.org === 'nothing') book = `《觉醒前什么都没亮的我，在${place}攒了十八年人情》`;"
+ },
+ {
+  "k": "ui_089",
+  "x": "《被圣堂放出来的圣子候补，在井口领到了一张见习旅印》",
+  "w": "if (c.org === 'saint') book = `《被圣堂放出来的圣子候补，在井口领到了一张见习旅印》`;"
+ },
+ {
+  "k": "ui_090",
+  "x": "是不上名录的传奇，我只想换个名字去按印》",
+  "w": "if (c.org === 'legend') book = `《${c.legendParent === 'mo' ? '母亲' : '父亲'}是不上名录的传奇，我只想换个名字去按印》`;"
+ },
+ {
+  "k": "ui_091",
+  "x": "捡回去的孩子，十八岁那天走到了",
+  "w": "if (c.adopter) book = `《被${short(c.adopter.n)}捡回去的孩子，十八岁那天走到了${P ? P.n + '的' : '自己的'}门口》`;"
+ },
+ {
+  "k": "ui_092",
+  "x": "《破壳十八年的幼龙，今天头一回化成了人形》",
+  "w": "if (c.race === 'truedragon') book = '《破壳十八年的幼龙，今天头一回化成了人形》';"
+ },
+ {
+  "k": "ui_093",
+  "x": "一条路走到头的",
+  "w": "if (mx >= 6) T.push('一条路走到头的'); if (lit >= 3) T.push('三条路都亮过的'); if ([...c.fl].some((f) => f.startsWith('yy_'))) T.push('压下去两回的');"
+ },
+ {
+  "k": "ui_094",
+  "x": "三条路都亮过的",
+  "w": "if (mx >= 6) T.push('一条路走到头的'); if (lit >= 3) T.push('三条路都亮过的'); if ([...c.fl].some((f) => f.startsWith('yy_'))) T.push('压下去两回的');"
+ },
+ {
+  "k": "ui_095",
+  "x": "压下去两回的",
+  "w": "if (mx >= 6) T.push('一条路走到头的'); if (lit >= 3) T.push('三条路都亮过的'); if ([...c.fl].some((f) => f.startsWith('yy_'))) T.push('压下去两回的');"
+ },
+ {
+  "k": "ui_096",
+  "x": "谁也没看好的那一个",
+  "w": "if (c.org === 'nothing') T.push('谁也没看好的那一个'); if (c.fl.has('earth')) T.push('活过一次的'); if (c.hook.length >= 4) T.push('欠得最多的那个孩子'); if (c.fl.has('xz')) T.push('岩台上下来的');"
+ },
+ {
+  "k": "ui_097",
+  "x": "活过一次的",
+  "w": "if (c.org === 'nothing') T.push('谁也没看好的那一个'); if (c.fl.has('earth')) T.push('活过一次的'); if (c.hook.length >= 4) T.push('欠得最多的那个孩子'); if (c.fl.has('xz')) T.push('岩台上下来的');"
+ },
+ {
+  "k": "ui_098",
+  "x": "欠得最多的那个孩子",
+  "w": "if (c.org === 'nothing') T.push('谁也没看好的那一个'); if (c.fl.has('earth')) T.push('活过一次的'); if (c.hook.length >= 4) T.push('欠得最多的那个孩子'); if (c.fl.has('xz')) T.push('岩台上下来的');"
+ },
+ {
+  "k": "ui_099",
+  "x": "岩台上下来的",
+  "w": "if (c.org === 'nothing') T.push('谁也没看好的那一个'); if (c.fl.has('earth')) T.push('活过一次的'); if (c.hook.length >= 4) T.push('欠得最多的那个孩子'); if (c.fl.has('xz')) T.push('岩台上下来的');"
+ },
+ {
+  "k": "ui_100",
+  "x": "生来带着一颗",
+  "w": "if (F.spec && (F.spec.t === 'Unique' || F.spec.t === 'Legend')) T.push('生来带着一颗' + F.spec.t + '的');"
+ },
+ {
+  "k": "ui_101",
+  "x": "还没认路的",
+  "w": "if (!F.path) T.push('还没认路的'); if (P && ov.path && ov.path !== (picks.dao || {}).path) T.push('转了路的');"
+ },
+ {
+  "k": "ui_102",
+  "x": "转了路的",
+  "w": "if (!F.path) T.push('还没认路的'); if (P && ov.path && ov.path !== (picks.dao || {}).path) T.push('转了路的');"
+ },
+ {
+  "k": "ui_103",
+  "x": "长大的孩子",
+  "w": "if (T.length < 2) T.push((place === '一处寻常的城镇' ? '小地方' : place) + '长大的孩子');"
+ },
+ {
+  "k": "ui_104",
+  "x": "到命星那一步自己挑。",
+  "w": "const star = (lab, x, kind) => `<div class=\"sx\"><i>${lab}</i>${x ? `<b>【${esc(x.n)}】</b><span class=\"chip star\">${esc(x.t)}</span><p>${esc(x.d)}</p>` : '<b class=\"e\">还没有</b><p>到命星那一步自己挑。</p>'}</div>`;"
+ },
+ {
+  "k": "ui_105",
+  "x": "十八岁那天自己定的",
+  "w": "let fruitH = `<div class=\"fr\"><div class=\"frp\">${P ? `<i class=\"em\" style=\"background-image:url('img/path_${P.k}.webp')\"></i><div><b>${esc(P.n)}</b><small>${ov.path != null && ov.path !== (picks.dao || {}).path ? '十八岁那天自"
+ },
+ {
+  "k": "ui_106",
+  "x": "前半生立的",
+  "w": "let fruitH = `<div class=\"fr\"><div class=\"frp\">${P ? `<i class=\"em\" style=\"background-image:url('img/path_${P.k}.webp')\"></i><div><b>${esc(P.n)}</b><small>${ov.path != null && ov.path !== (picks.dao || {}).path ? '十八岁那天自"
+ },
+ {
+  "k": "ui_107",
+  "x": "十八岁命路那一步自己挑",
+  "w": "let fruitH = `<div class=\"fr\"><div class=\"frp\">${P ? `<i class=\"em\" style=\"background-image:url('img/path_${P.k}.webp')\"></i><div><b>${esc(P.n)}</b><small>${ov.path != null && ov.path !== (picks.dao || {}).path ? '十八岁那天自"
+ },
+ {
+  "k": "ui_108",
+  "x": "保留经历，自己定",
+  "w": "fruitH += `<div class=\"ed\"><h4>保留经历，自己定</h4><p class=\"note\">经历、认得的人、背着的事都留着。命路、命星、六维、誓心照旧流程自己定。六维一共 ${tot} 点，照现在的样子挪，单项 3 到 30。${now !== tot ? '（还差 ' + (tot - now) + ' 点）' : ''}</p>"
+ },
+ {
+  "k": "ui_109",
+  "x": "经历、认得的人、背着的事都留着。命路、命星、六维、誓心照旧流程自己定。六维一共",
+  "w": "fruitH += `<div class=\"ed\"><h4>保留经历，自己定</h4><p class=\"note\">经历、认得的人、背着的事都留着。命路、命星、六维、誓心照旧流程自己定。六维一共 ${tot} 点，照现在的样子挪，单项 3 到 30。${now !== tot ? '（还差 ' + (tot - now) + ' 点）' : ''}</p>"
+ },
+ {
+  "k": "ui_110",
+  "x": "点，照现在的样子挪，单项 3 到 30。",
+  "w": "fruitH += `<div class=\"ed\"><h4>保留经历，自己定</h4><p class=\"note\">经历、认得的人、背着的事都留着。命路、命星、六维、誓心照旧流程自己定。六维一共 ${tot} 点，照现在的样子挪，单项 3 到 30。${now !== tot ? '（还差 ' + (tot - now) + ' 点）' : ''}</p>"
+ },
+ {
+  "k": "ui_111",
+  "x": "先不认",
+  "w": "<div class=\"edrow\"><b>命路</b><div class=\"paths\">${PATHS.map((p) => `<button class=\"pe${F.path === p.n ? ' on' : ''}\" data-pp=\"${p.n}\" title=\"${p.n}\" style=\"background-image:url('img/path_${p.k}.webp')\"><span>${p.n}</span>"
+ },
+ {
+  "k": "ui_112",
+  "x": "就这样定下",
+  "w": "<div class=\"more\"><button class=\"btn hot\" data-a=\"edok\">就这样定下</button><button class=\"btn\" data-a=\"edreset\">全照前半生</button></div></div>`;"
+ },
+ {
+  "k": "ui_113",
+  "x": "全照前半生",
+  "w": "<div class=\"more\"><button class=\"btn hot\" data-a=\"edok\">就这样定下</button><button class=\"btn\" data-a=\"edreset\">全照前半生</button></div></div>`;"
+ },
+ {
+  "k": "ui_114",
+  "x": "保留经历，自己定命路、命星、六维和誓心",
+  "w": "} else fruitH += `<div class=\"more\"><button class=\"btn hot\" data-a=\"keep\">就照这样</button><button class=\"btn\" data-a=\"edit\">保留经历，自己定命路、命星、六维和誓心</button></div>`;"
+ },
+ {
+  "k": "ui_115",
+  "x": "点数挪完了，先从别的一项减一点",
+  "w": "if (d > 0 && (now >= tot || st[k] >= 30)) return toast('点数挪完了，先从别的一项减一点'); if (d < 0 && st[k] <= 3) return toast('单项至少 3');"
+ },
+ {
+  "k": "ui_116",
+  "x": "就照这样。凭证在底下。",
+  "w": "if (a === 'keep') { toast('就照这样。凭证在底下。'); return; }"
+ },
+ {
+  "k": "ui_117",
+  "x": "先写一句这一枝是什么",
+  "w": "const t = $('#w-t').value.trim(); if (!t) return toast('先写一句这一枝是什么');"
+ },
+ {
+  "k": "ui_118",
+  "x": "你自己写的一枝，照原话进凭证。",
+  "w": "const L = LAYERS[cur], n = { id: 'cu', t: '（自己写）' + t, d: '你自己写的一枝，照原话进凭证。', custom: 1 };"
+ }
+]
