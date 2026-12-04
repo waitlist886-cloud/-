@@ -472,67 +472,89 @@ main>.hd,main>.note,main>.top{grid-column:1/-1}
 .stage{grid-column:1;grid-row:4/span 2;position:sticky;top:12px;height:calc(100vh - 230px);max-height:900px;min-height:540px;margin-top:10px;border-radius:20px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,rgba(40,48,80,.35),rgba(8,9,15,.55) 70%),linear-gradient(180deg,rgba(14,16,28,.55),rgba(10,9,8,.75));box-shadow:inset 0 0 0 1px rgba(var(--brass),.42),inset 0 0 0 5px rgba(0,0,0,.22),inset 0 0 0 6px rgba(var(--brass),.16),0 20px 44px rgba(0,0,0,.45)}
 #lay{grid-column:2;grid-row:4}
 #end{grid-column:2;grid-row:5}
-#tsvg{display:block;width:100%;height:100%;font-family:var(--serif)}
-#tsvg .gl{stroke:rgba(var(--brass),.55);stroke-width:1.2}
-#tsvg .soilimg{opacity:.85;filter:saturate(.8) brightness(.8)}
-#tsvg .tl{font-size:13px;letter-spacing:.06em;fill:#f3e6c6;paint-order:stroke;stroke:rgba(8,9,15,.85);stroke-width:3.5px;stroke-linejoin:round}
+#tsky{position:absolute;inset:0;width:100%;height:100%}
+#tsky circle{fill:#fff6dc;opacity:.4;animation:twinkle var(--tw) ease-in-out var(--td) infinite alternate}
+#tsky .mist{fill:rgba(120,140,220,.07);animation:none;filter:blur(18px)}
+#tsvg{position:relative;display:block;width:100%;height:100%;font-family:var(--serif)}
+.stv{all:unset;box-sizing:border-box;position:absolute;right:12px;top:12px;z-index:2;cursor:pointer;padding:4px 12px;border-radius:999px;font-size:12px;letter-spacing:.16em;color:#f3e6c6;background:rgba(10,11,18,.7);box-shadow:inset 0 0 0 1px rgba(var(--brass),.5);backdrop-filter:blur(3px)}
+.stv:hover,.stv:focus-visible{box-shadow:inset 0 0 0 1px rgba(var(--amber),1);color:#fff}
+#tsvg .gl{stroke:rgba(var(--brass),.5);stroke-width:1.1}
+#tsvg .soilimg{opacity:.9;filter:saturate(.85) brightness(.85)}
+#tsvg .grass path{fill:none;stroke:rgba(150,196,120,.6);stroke-width:1.2;stroke-linecap:round}
+#tsvg .flowers circle{opacity:.75}
+#tsvg .tl{font-size:12.5px;letter-spacing:.06em;fill:#f3e6c6;paint-order:stroke;stroke:rgba(8,9,15,.85);stroke-width:3.5px;stroke-linejoin:round}
 #tsvg .tl.sm{font-size:11.5px}
-#tsvg .tl.soilt{font-size:11px;fill:rgba(236,229,214,.7);letter-spacing:.18em}
-#tsvg .tl.root-t{fill:#e9d6b4}
-#tsvg .tl.star-t{fill:#d9f2c4;font-size:12px}
-#tsvg .tl.br{font-size:12.5px}
-#tsvg .tl.pathb{fill:#ffd88a}
-#tsvg .tl.fruit-t{font-size:16px;letter-spacing:.3em;fill:#ffe3a8}
-#tsvg .tl.bt{font-size:11.5px;fill:#e8f2dc;letter-spacing:.04em}
-#tsvg .root{fill:none;stroke:#8a6a44;stroke-width:6;stroke-linecap:round}
-#tsvg .rootlet{fill:none;stroke:#7a5c3a;stroke-width:2;stroke-linecap:round}
-#tsvg .rootlet.thick{stroke-width:3.5}
-#tsvg .bark{fill:url(#bark);stroke:rgba(30,20,10,.6);stroke-width:1}
-#tsvg .sap{fill:none;stroke-width:1.6;opacity:.85;stroke-dasharray:4 7;animation:sapUp 2.4s linear infinite}
-#tsvg .ring{fill:none;stroke:#d8bc84;stroke-width:1.4}
-#tsvg .twig{fill:none;stroke:#6e5232;stroke-width:3;stroke-linecap:round}
-#tsvg .branch{fill:none;stroke:#6e5232;stroke-width:5;stroke-linecap:round}
-#tsvg .branch.pathb{stroke:#9a7a3a}
-#tsvg .lf{fill:#7fb35c;stroke:#2e4a1c;stroke-width:.6}
-#tsvg .knotc{fill:#cfe7a8;stroke:#2e4a1c;stroke-width:1}
-#tsvg .knotc.pathb{fill:#ffd88a;filter:url(#glow)}
+#tsvg .tl.soilt{font-size:11px;fill:rgba(236,229,214,.78);letter-spacing:.24em}
+#tsvg .tl.star-t{fill:#dcf4c8;font-size:12px}
+#tsvg .tl.bt{font-size:11.5px;fill:#eef6e4}
+#tsvg .tl-off{font-size:10.5px;fill:rgba(220,212,190,.5);letter-spacing:.04em;paint-order:stroke;stroke:rgba(8,9,15,.8);stroke-width:3px;stroke-linejoin:round}
+#tsvg .plate rect{fill:rgba(14,12,9,.86);stroke:rgba(var(--brass),.75);stroke-width:1}
+#tsvg .plate text{font-size:12.5px;letter-spacing:.06em;fill:#ffeccb}
+#tsvg .plate.rootp rect{stroke:rgba(200,160,110,.6)}
+#tsvg .plate.pathp rect{fill:rgba(60,40,10,.9);stroke:rgb(var(--amber))}
+#tsvg .plate.fruitp text{font-size:15px;letter-spacing:.3em;fill:#ffe3a8}
+#tsvg .bark{fill:url(#barkG);stroke:rgba(20,12,6,.7);stroke-width:1}
+#tsvg .barkl{fill:none;stroke:rgba(20,12,6,.45);stroke-width:1.2;stroke-linecap:round}
+#tsvg .sap{fill:none;stroke-width:1.6;opacity:.9;stroke-dasharray:4 7;animation:sapUp 2.4s linear infinite}
+#tsvg .ring{fill:none;stroke:#dcc08a;stroke-width:1.4}
+#tsvg .twig{fill:none;stroke:#6e5232;stroke-width:2.6;stroke-linecap:round}
+#tsvg .twig.off{stroke:#4c4232;stroke-width:1.4;opacity:.7}
+#tsvg .br{fill:none;stroke-linecap:round}
+#tsvg .br.on{stroke:#7a5a36}
+#tsvg .br.on.pathb{stroke:#9a7a3a}
+#tsvg .br.off{stroke:#4a4036;opacity:.72}
+#tsvg .rglow{fill:none;stroke:rgba(255,205,120,.16);stroke-linecap:round;filter:url(#soft)}
+#tsvg .flow{fill:none;stroke:#ffe2a0;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.06 .94;stroke-dashoffset:1;opacity:.95;filter:url(#glow);animation:flowUp 3.2s linear var(--fd) infinite}
+#tsvg .flow.down{stroke:#ffd9a0}
+#tsvg .lf{stroke:rgba(20,40,14,.7);stroke-width:.5}
+#tsvg .lf.on{fill:#86bd5e}
+#tsvg .lf.on:nth-of-type(2n){fill:#a3cf6a}
+#tsvg .lf.on:nth-of-type(3n){fill:#6fa64e}
+#tsvg .lf.off{fill:#5a6a48;opacity:.6}
+#tsvg .gem{fill:url(#gemG);stroke:#2a1a06;stroke-width:1;filter:url(#glow)}
+#tsvg .offend{opacity:.85}
+#tsvg .offend:hover{opacity:1}
 #tsvg .seed.float{animation:seedFloat 3.2s ease-in-out infinite}
-#tsvg .fallen .lf{fill:#8c7a4a;opacity:.5}
-#tsvg .fallen .fl:hover .lf{opacity:1;fill:#c9a86a}
 #tsvg .bud{cursor:pointer;outline:none}
-#tsvg .bud .stem{fill:none;stroke:rgba(150,200,140,.55);stroke-width:1.6;stroke-dasharray:3 3}
-#tsvg .bud .b{transform-box:fill-box;transform-origin:50% 60%;transition:transform .25s;animation:budIn .55s cubic-bezier(.3,1.6,.5,1) var(--d) backwards}
-#tsvg .bud .halo{fill:rgba(160,220,140,.12);stroke:rgba(190,240,170,.5);stroke-width:1;animation:haloPulse 2.6s ease-in-out var(--d) infinite alternate}
+#tsvg .bud .shoot{fill:none;stroke:rgba(170,220,150,.7);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn .55s ease-out var(--d) forwards}
+#tsvg .bud .b{transform-box:fill-box;transform-origin:50% 60%;transition:transform .25s;animation:budIn .55s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + .3s) backwards}
+#tsvg .bud .halo{fill:rgba(160,220,140,.12);stroke:rgba(190,240,170,.55);stroke-width:1;animation:haloPulse 2.6s ease-in-out var(--d) infinite alternate}
 #tsvg .bud:hover .b,#tsvg .bud:focus-visible .b,#tsvg .bud.hl .b{transform:scale(1.35)}
 #tsvg .bud:hover .tl,#tsvg .bud.hl .tl,#tsvg .bud:focus-visible .tl{fill:#fff;font-size:12.5px}
 #tsvg .bud.on .halo{fill:rgba(var(--amber),.25);stroke:rgb(var(--amber))}
 #tsvg .bud.pathb ellipse{fill:url(#fruitG)}
 #tsvg .bud.pick .b{animation:budPick .6s ease-out both}
-#tsvg .bud.drop{animation:budFall .9s cubic-bezier(.5,0,.8,.6) forwards;transform-box:fill-box;transform-origin:center}
+#tsvg .bud.pick .shoot{stroke:#ffe2a0;stroke-width:3.2;filter:url(#glow)}
+#tsvg .bud.wilt .b{animation:budWilt .5s ease-in forwards}
+#tsvg .bud.wilt .shoot{transition:stroke .4s,opacity .4s;stroke:#5a5040;opacity:.5}
+#tsvg .bud.wilt .tl{transition:opacity .4s;opacity:.35}
+#tsvg .petal{fill:#9fcf78;opacity:.9;transform-box:fill-box;transform-origin:center;animation:petalFall .7s cubic-bezier(.5,0,.8,.6) var(--pd) forwards}
 #tsvg .hint .arrow{stroke:rgba(var(--amber),.8);stroke-width:1.5;stroke-dasharray:4 4;animation:sapUp 1.2s linear infinite reverse}
 #tsvg .fruit{filter:url(#glow)}
 #tsvg .pop{transform-box:fill-box;transform-origin:center}
 #tsvg .grow .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn .9s ease-out .05s forwards}
-#tsvg .grow .pop,#tsvg .grow .lf,#tsvg .grow .tl{animation:popIn .6s cubic-bezier(.3,1.4,.5,1) .45s both;transform-box:fill-box;transform-origin:center}
+#tsvg .grow .pop,#tsvg .grow .lf,#tsvg .grow .plate,#tsvg .grow .tl{animation:popIn .6s cubic-bezier(.3,1.4,.5,1) .5s both;transform-box:fill-box;transform-origin:center}
 #tsvg.replay .lg .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn .8s ease-out forwards;animation-delay:calc(var(--li) * .16s)}
-#tsvg.replay .lg .pop,#tsvg.replay .lg .lf,#tsvg.replay .lg .tl{animation:popIn .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--li) * .16s + .3s);transform-box:fill-box;transform-origin:center}
+#tsvg.replay .lg .pop,#tsvg.replay .lg .lf,#tsvg.replay .lg .plate,#tsvg.replay .lg .tl{animation:popIn .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--li) * .16s + .3s);transform-box:fill-box;transform-origin:center}
 .op.hl{box-shadow:0 0 0 2px rgba(150,220,130,.9),0 10px 22px rgba(0,0,0,.45)}
 
-#tsvg .sky circle{fill:#fff6dc;opacity:.5;animation:twinkle var(--tw) ease-in-out infinite alternate}
-#tsvg .ghost path,#tsvg .ghost circle{fill:none;stroke:rgba(var(--brass),.13);stroke-width:1.4;stroke-dasharray:3 6}
-#tsvg .grass path{fill:none;stroke:rgba(150,190,120,.55);stroke-width:1.2;stroke-linecap:round}
-@keyframes twinkle{from{opacity:.15}to{opacity:.75}}
+#tsvg .canopy{fill:rgba(140,200,110,.13);filter:url(#soft)}
+#tsvg .ffly{fill:#fff3b8;filter:url(#glow);opacity:0;animation:ffly var(--ft) ease-in-out var(--fd) infinite}
+@keyframes ffly{0%{opacity:0;transform:none}30%{opacity:.9}70%{opacity:.6}100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
+@keyframes twinkle{from{opacity:.12}to{opacity:.8}}
 @keyframes drawIn{to{stroke-dashoffset:0}}
 @keyframes popIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes budIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
 @keyframes haloPulse{from{opacity:.35}to{opacity:1}}
-@keyframes budPick{40%{transform:scale(1.8)}to{transform:scale(1.2)}}
-@keyframes budFall{to{transform:translate(var(--dx,0),320px) rotate(var(--rot,90deg));opacity:0}}
+@keyframes budPick{40%{transform:scale(1.9)}to{transform:scale(1.25)}}
+@keyframes budWilt{to{transform:scale(.55);filter:grayscale(1) brightness(.6)}}
+@keyframes petalFall{to{transform:translate(var(--dx,0),150px) rotate(var(--rot,120deg));opacity:0}}
+@keyframes flowUp{from{stroke-dashoffset:1}to{stroke-dashoffset:-.06}}
 @keyframes sapUp{to{stroke-dashoffset:-22}}
-@keyframes seedFloat{50%{transform:translate(200px,-104px)}}
+@keyframes seedFloat{50%{transform:translateY(-8px)}}
 @media (max-width:1400px){.pg{grid-template-columns:minmax(0,1fr)}.side{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-items:start}main{grid-template-columns:330px minmax(0,1fr)}}
 @media (max-width:980px){.note{display:none}main{display:block}.stage{position:relative;top:auto;height:300px;min-height:0;margin:10px 0 0;border-radius:16px}}
-@media (prefers-reduced-motion:reduce){#tsvg *{animation:none!important}#tsvg .grow .draw,#tsvg.replay .lg .draw{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#tsvg *,#tsky *{animation:none!important}#tsvg .grow .draw,#tsvg.replay .lg .draw,#tsvg .bud .shoot{stroke-dashoffset:0}#tsvg .flow{display:none}}
 @media (prefers-reduced-motion:reduce){.bg i{transition:none}.end.on .tree::before,.end.on .tr,.end.on .tr.fruit .me{animation:none}}
 @media (max-width:980px){
   .top{background:rgba(10,11,18,.9);backdrop-filter:blur(6px)}
@@ -551,7 +573,7 @@ main>.hd,main>.note,main>.top{grid-column:1/-1}
 <div class="acts"><button class="btn hot" data-a="fate">让命运来选</button><button class="btn" data-a="reset">重新开始</button></div></div>
 <p class="note">从一粒种子开始：先挑魂，再把它种进奥尔德兰的一片土，长出根、树液、年轮、树干和两枚芽，往后十二年每两年长出一枝，十八岁那天结果。这一棵树跟着你长，挑中的芽长出去，没挑的落到地上。点上头那一行能回去换一枝，接不上的会跟着落下来。小时候可能跟往后的旅伴照过面，至多两位，开局时她认得你，好感照旧从头走。</p>
 <div class="top"><div class="trail" id="trail"></div></div>
-<section class="stage" id="stage" aria-label="你这一棵树"><svg id="tsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -760 400 960" preserveAspectRatio="xMidYMid meet"></svg></section>
+<section class="stage" id="stage" aria-label="你这一棵树"><svg id="tsky" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="tsvg" xmlns="http://www.w3.org/2000/svg" viewBox="-230 -500 460 800" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="stv" id="stview" data-a="stview">看整棵</button></section>
 <section class="lay" id="lay"></section>
 <section class="lay end" id="end"></section>
 </main>
@@ -1392,15 +1414,16 @@ document.addEventListener('click', (e) => {
   }
   if ((b = q('a'))) {
     const a = b.dataset.a;
+    if (a === 'stview') { stWhole = !stWhole; return stageR(); }
     if (a === 'reset') { picks = {}; rr = {}; cur = 0; edit = false; ov = {}; skReset(); return render(); }
-    if (a === 'starok') { if (!picks.star || picks.star.part) return toast('两叠各留一颗，才能往下长'); SFOC.L = null; cur = firstOpen(); render(); window.scrollTo(0, 0); return; }
+    if (a === 'starok') { if (!picks.star || picks.star.part) return toast('两叠各留一颗，才能往下长'); SFOC.L = null; justGrew = LAYERS.findIndex((L) => L.k === 'star'); cur = firstOpen(); render(); window.scrollTo(0, 0); return; }
     if (a === 'fate') return fate();
     if (a === 'more') { more = true; return render(); }
     if (a === 'write') { writing = !writing; return render(); }
     if (a === 'reroll') { const k = LAYERS[cur].k; rr[k] = (rr[k] || 0) + 1; more = false; return render(); }
-    if (a === 'her') { herPick(cur); return render(); }
+    if (a === 'her') { justGrew = cur; herPick(cur); return render(); }
     if (a === 'mine') { const P = PBY[$('[data-a=daook]').dataset.p]; if (P) $('#d-mine').value = P.mine; return; }
-    if (a === 'daook') { picks.dao = { path: b.dataset.p, second: b.dataset.s, mine: ($('#d-mine') || {}).value || '' }; cur = LAYERS.length; edit = false; ov = {}; return render(); }
+    if (a === 'daook') { justGrew = LAYERS.findIndex((L) => L.k === 'dao'); picks.dao = { path: b.dataset.p, second: b.dataset.s, mine: ($('#d-mine') || {}).value || '' }; cur = LAYERS.length; edit = false; ov = {}; return render(); }
     if (a === 'edit') { edit = true; return endPage(); }
     if (a === 'keep') { toast('已选定当前方案，往下翻即可查看完整建档履历。'); return; }
     if (a === 'edok') { const c = ctx(LAYERS.length), F = fruit(c), tot = STAT.reduce((s, [x]) => s + F.base[x], 0), now = STAT.reduce((s, [x]) => s + F.st[x], 0); if (now !== tot) return toast('六维还差 ' + (tot - now) + ' 点没分'); edit = false; return endPage(); }
@@ -1424,147 +1447,196 @@ window.__tree = { picks: () => picks, ctx, options, slotParts, fate, choose, fru
     keep: (st, k, id) => skKeep(st, k, id, st === 'L' ? ctx(SI) : ctx(LAYERS.length)),
     draw: (st, k) => { const Z = zd(st, k, st === 'L' ? ctx(SI) : ctx(LAYERS.length)); const n = draw(Z, k); Z.D.rv = Z.D.n; return n; },
     store: () => STORE, pool: (k) => poolOf(k, ctx(SI)), paint: (st) => paint(st), SI } };
-/* ===== 12-05：活着的一棵树（用户：“从挑选一棵种子（魂），种下了不同的地方（出身地），长出了自己独特的根（种族）……玩家每一次都能选择一个芽儿，然后选择后的芽儿成长，未选择的脱落，全程动态”）
-   世界坐标：宽 400，地面 y=0，往下是土和根，往上是树干、芽、六格的枝、果。每一层挑过的东西画在它的位置上；这一层能挑的画成芽，挑中的那一枚长成下一截，别的落到地上，留着当没走的那几条。 */
-const ST_W = 400, ST_TOP = -800, ST_BOT = 200;
-const SLOT_Y = (s) => -205 - 80 * s;
-const SAP = { bl_n: '#b08850', bl_g: '#f3cd63', bl_o: '#d8b25a', bl_x: '#a98bc4', bl_d: '#e2614a', bl_p: '#f1ead2', bl_r: '#86c86a', bl_h: '#f08a3a' };
-let stView = null, stAnim = 0, justGrew = -1, stFalling = false;
+/* ===== 12-05 第二版：一棵长满可能的树（用户：“树我想做成不是跟着树尖走，而是跟着枝桠走，然后选定后就是类似当前选择的这一条路线在一整颗树上高亮出来，但是玩家能知道这棵树还有很多其他分支。然后这一段我想如果可以做的再精美一些”）
+   每一层真的分出几枝：挑中的那一枝接着往上长，连成一条亮着的路，光顺着它往上流；没挑的那几枝留在树上，暗一些，枝头还冒着没开的芽，是没走的那几辈子。
+   镜头跟着这条路走（左右也跟），“看整棵”拉远看全貌，十八岁那页自动拉远。世界坐标：种子在 (0,0)，地面 y=0，往下是土和根，往上是树。 */
+let stView = null, stAnim = 0, justGrew = -1, stFalling = false, stWhole = false;
 const stEsc = (s) => esc(String(s == null ? '' : s));
 const stCut = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
-/* 这一层的芽长在哪儿、往哪边散开 */
-function budSpots(L, n) {
-  const fan = (cx, cy, r, a0, a1, k) => Array.from({ length: k }, (_, j) => { const a = (a0 + (a1 - a0) * (k === 1 ? .5 : j / (k - 1))) * Math.PI / 180, rr = r + (k > 6 && j % 2 ? 44 : 0); return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; });
-  if (L.k === 'soul') return Array.from({ length: n }, (_, j) => [200 + (j - (n - 1) / 2) * 130, -150]);
-  if (L.k === 'race') return fan(200, 18, 96, 160, 20, n);
-  if (L.k === 'sub') return fan(200, 96, 66, 165, 15, n);
-  if (L.k === 'blood') return fan(200, -40, 96, 200, 340, n);
-  if (L.k === 'month') return Array.from({ length: n }, (_, j) => { const a = (-90 + j * 360 / n) * Math.PI / 180; return [200 + 112 * Math.cos(a), -96 + 72 * Math.sin(a)]; });
-  if (L.k === 'org') return fan(200, -150, 108, 200, 340, n);
-  if (L.slot != null) return fan(200, SLOT_Y(L.slot) + 10, 108, 205, 335, n);
-  return [];
+const SAP = { bl_n: '#c09858', bl_g: '#f6d16a', bl_o: '#dcb65e', bl_x: '#b496d0', bl_d: '#ec6a4e', bl_p: '#f4eed8', bl_r: '#8fd070', bl_h: '#f4923e' };
+const TRUNK_TOP = -150;
+/* 这一层画成几枝：十二年那几格是树上真长得出的那几枝（命路牌、入学那一张算在里头），别的层照牌面摊开的那几张 */
+function forkList(i) {
+  const L = LAYERS[i], O = options(i), on = (picks[L.k] || {}).id;
+  let list = O.parts ? [...O.parts.head, ...O.parts.kids, ...O.parts.others.slice(0, 2)] : O.list.slice(0, L.k === 'org' ? 8 : 12);
+  if (on && on !== '-' && !list.some((n) => n.id === on)) { const n = nodeOf(picks[L.k], ctx(i)); if (n) list = [...list.slice(0, Math.max(0, list.length - 1)), n]; }
+  return list;
 }
-function budAnchor(L) {
-  return { soul: [200, -150], race: [200, 18], sub: [200, 96], blood: [200, -40], month: [200, -96], org: [200, -150] }[L.k] || (L.slot != null ? [200, SLOT_Y(L.slot) + 10] : [200, -100]);
+/* 排位置：从种子起，根往下分叉，树干往上，到了“跟谁长大”第一次分枝，往后每一格从挑中的那一枝的枝头再分 */
+function stLayout() {
+  const T = { forks: [], deco: {}, pts: [[0, 0], [0, TRUNK_TOP]], focus: [0, -70] };
+  const at = (i) => { const p = picks[LAYERS[i].k]; return p && p.id !== '-' ? p : null; };
+  let F = [0, TRUNK_TOP], R = [0, 0], depth = 0;
+  for (let i = 0; i < LAYERS.length; i++) {
+    const L = LAYERS[i], p = at(i), now = i === cur && cur < LAYERS.length;
+    if (!p && !now) { if (i > cur) break; continue; }
+    if (L.k === 'soul') { T.soul = { i, p, now }; if (now) T.focus = [0, -120]; continue; }
+    if (L.k === 'place') { T.place = { i, p, now }; if (now) T.focus = [0, -50]; continue; }
+    if (L.k === 'blood' || L.k === 'month') { T.deco[L.k] = { i, p, now }; if (now) T.focus = [0, -70]; continue; }
+    if (L.k === 'star') { T.deco.star = { i, p, now, at: F.slice() }; if (now) T.focus = [F[0], F[1] - 30]; continue; }
+    if (L.k === 'dao') { T.fruit = { i, p, now, at: [F[0], F[1] - 54] }; T.pts.push(T.fruit.at); if (now) T.focus = [F[0], F[1] - 40]; continue; }
+    const list = forkList(i), n = list.length; if (!n) continue;
+    const on = p ? p.id : null, root = L.k === 'race' || L.k === 'sub';
+    let from, ends;
+    if (L.k === 'race') { from = [0, 2]; const sp = Math.min(48, 300 / Math.max(1, n - 1)); ends = list.map((x, j) => { const dx = (j - (n - 1) / 2) * sp; return [dx, 80 + Math.abs(dx) * .14]; }); }
+    else if (L.k === 'sub') { from = R.slice(); const sp = Math.min(40, 260 / Math.max(1, n - 1)), cx = R[0] * .6; ends = list.map((x, j) => { const dx = cx + (j - (n - 1) / 2) * sp; return [dx, R[1] + 68 + Math.abs(dx - cx) * .12]; }); }
+    else if (L.k === 'org') { from = [0, TRUNK_TOP]; const sp = Math.min(64, 430 / Math.max(1, n - 1)); ends = list.map((x, j) => { const dx = (j - (n - 1) / 2) * sp; return [dx, TRUNK_TOP - 108 + Math.abs(dx) * .2 + (j % 2 ? -12 : 8)]; }); }
+    else { from = F.slice(); const sp = n <= 3 ? 74 : Math.min(62, 400 / Math.max(1, n - 1)), cx = F[0] * .5; ends = list.map((x, j) => { const dx = cx + (j - (n - 1) / 2) * sp; return [dx, F[1] - 104 + Math.abs(dx - cx) * .16 + (n > 3 ? (j % 2 ? -10 : 6) : 0)]; }); }
+    const k = list.findIndex((x) => x.id === on);
+    T.forks.push({ i, L, list, from, ends, k, now, root, depth: root ? 0 : depth++ });
+    ends.forEach((e) => T.pts.push(e));
+    if (now) T.focus = root ? [from[0] * .6, from[1] + 46] : [from[0] * .7 + (k >= 0 ? ends[k][0] * .3 : 0), from[1] - 62];
+    if (k >= 0) { if (L.k === 'race') R = ends[k]; else if (L.k === 'sub') R = ends[k]; else F = ends[k]; }
+  }
+  T.F = F;
+  return T;
 }
-function tipY(L) {
-  if (!L) return -560;
-  return { soul: -150, place: -70, race: 70, sub: 110, blood: -40, month: -96, org: -150, star: -178, dao: -690 }[L.k] ?? (L.slot != null ? SLOT_Y(L.slot) - 30 : -300);
+/* 画笔 */
+const P2 = (v) => v.toFixed(1);
+function brD(a, b, down) {
+  const [x0, y0] = a, [x1, y1] = b;
+  return down ? `M${P2(x0)} ${P2(y0)}C${P2(x0)} ${P2(y0 + 30)} ${P2(x1 + (x0 - x1) * .15)} ${P2(y1 - 26)} ${P2(x1)} ${P2(y1)}` : `M${P2(x0)} ${P2(y0)}C${P2(x0 + (x1 - x0) * .08)} ${P2(y0 - 42)} ${P2(x1 - (x1 - x0) * .18)} ${P2(y1 + 34)} ${P2(x1)} ${P2(y1)}`;
 }
-function leafPath(x, y, rot, s) { return `<path class="lf" d="M0 0C${4 * s} ${-6 * s} ${4 * s} ${-14 * s} 0 ${-20 * s}C${-4 * s} ${-14 * s} ${-4 * s} ${-6 * s} 0 0Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"/>`; }
+function leafD(x, y, rot, s, cls) { return `<path class="lf ${cls || ''}" d="M0 0C${4 * s} ${-6 * s} ${4.5 * s} ${-14 * s} 0 ${-21 * s}C${-4.5 * s} ${-14 * s} ${-4 * s} ${-6 * s} 0 0Z" transform="translate(${P2(x)} ${P2(y)}) rotate(${rot.toFixed(0)})"/>`; }
+function plate(x, y, t, cls, anchor) {
+  const w = t.length * 12.6 + 16, h = 22, x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
+  return `<g class="plate ${cls || ''}"><rect x="${P2(x0)}" y="${P2(y - h + 6)}" width="${P2(w)}" height="${h}" rx="7"/><text x="${P2(x0 + w / 2)}" y="${P2(y)}" text-anchor="middle">${stEsc(t)}</text></g>`;
+}
+const stTxt = (x, y, t, cls, anchor) => `<text class="tl ${cls || ''}" x="${P2(x)}" y="${P2(y)}" text-anchor="${anchor || 'middle'}">${stEsc(t)}</text>`;
 function stageR() {
   const svg = $('#tsvg'); if (!svg) return;
-  const end = cur >= LAYERS.length, c = ctx(LAYERS.length), parts = [], fallen = [];
-  const at = (i) => { const p = picks[LAYERS[i].k]; return p && p.id !== '-' ? p : null; };
-  const nm = (i) => { const p = at(i); if (!p) return ''; const n = nodeOf(p, ctx(i)); return faceName(n, p); };
-  const idx = (k) => LAYERS.findIndex((L) => L.k === k);
-  const grp = (i, body) => parts.push(`<g class="lg${i === justGrew ? ' grow' : ''}" style="--li:${i}">${body}</g>`);
-  const lab = (x, y, t, cls, anchor) => `<text class="tl ${cls || ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || 'middle'}">${stEsc(t)}</text>`;
-  /* 土：出生地的画铺在地面以下 */
-  const pi = idx('place'), pp = at(pi), PN = pp && c.place ? BY['p_' + treePl(c)] : null;
-  parts.push(`<defs><linearGradient id="soilFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0b12" stop-opacity=".15"/><stop offset=".7" stop-color="#0a0b12" stop-opacity=".75"/><stop offset="1" stop-color="#0a0b12" stop-opacity="1"/></linearGradient>
-<linearGradient id="bark" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4a321e"/><stop offset=".55" stop-color="#6e5232"/><stop offset="1" stop-color="#7e8a4e"/></linearGradient>
-<radialGradient id="budG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f6ffe0"/><stop offset=".5" stop-color="#9fd47a"/><stop offset="1" stop-color="#3f7a2a"/></radialGradient>
+  const end = cur >= LAYERS.length, c = ctx(LAYERS.length), T = stLayout(), out = [], buds = [], flows = [];
+  const grp = (i, body) => out.push(`<g class="lg${i === justGrew ? ' grow' : ''}" style="--li:${i}">${body}</g>`);
+  const nm = (i) => { const p = picks[LAYERS[i].k]; if (!p || p.id === '-') return ''; const n = nodeOf(p, ctx(i)); return faceName(n, p); };
+  const PN = T.place && T.place.p && c.place ? BY['p_' + treePl(c)] : null;
+  const bl = T.deco.blood && T.deco.blood.p, sap = bl ? (SAP[bl.id] || '#c09858') : '#c09858';
+  out.push(`<defs>
+<linearGradient id="soilV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0a10" stop-opacity=".05"/><stop offset=".55" stop-color="#0b0a10" stop-opacity=".6"/><stop offset="1" stop-color="#07070b" stop-opacity="1"/></linearGradient>
+<radialGradient id="soilR" cx=".5" cy=".1" r=".75"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="soilM"><rect x="-360" y="-10" width="720" height="460" fill="url(#soilR)"/></mask>
+<linearGradient id="barkG" x1="0" x2="1"><stop offset="0" stop-color="#3a2817"/><stop offset=".45" stop-color="#6d5032"/><stop offset=".7" stop-color="#7d6040"/><stop offset="1" stop-color="#3e2b18"/></linearGradient>
+<radialGradient id="budG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f6ffe2"/><stop offset=".5" stop-color="#a6dc7e"/><stop offset="1" stop-color="#3f7a2a"/></radialGradient>
+<radialGradient id="budD" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#c8c4b0"/><stop offset=".6" stop-color="#7d7a62"/><stop offset="1" stop-color="#3d3b2c"/></radialGradient>
+<radialGradient id="gemG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="#f3c35a"/><stop offset="1" stop-color="#8a5612"/></radialGradient>
 <radialGradient id="fruitG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff2c4"/><stop offset=".45" stop-color="#f0b445"/><stop offset="1" stop-color="#7a4a10"/></radialGradient>
-<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="soilClip"><rect x="0" y="0" width="400" height="${ST_BOT}"/></clipPath><clipPath id="fruitClip"><circle cx="200" cy="-722" r="20"/></clipPath></defs>`);
-  const sr = rnd('sky'), stars = Array.from({ length: 46 }, () => `<circle cx="${(sr() * 400).toFixed(0)}" cy="${(ST_TOP + sr() * 760).toFixed(0)}" r="${(.4 + sr() * 1.1).toFixed(1)}" style="--tw:${(2 + sr() * 4).toFixed(1)}s"/>`).join('');
-  const ghost = `<path d="M200 0V-700"/>${[0, 1, 2, 3, 4, 5].map((k) => { const y = SLOT_Y(k), sd = k % 2 ? 1 : -1; return `<path d="M200 ${y}C${200 + sd * 40} ${y - 6} ${200 + sd * 86} ${y - 18} ${200 + sd * 124} ${y - 40}"/>`; }).join('')}<circle cx="200" cy="-722" r="24"/>`;
-  const gr = rnd('grass'), grass = Array.from({ length: 34 }, (_, j) => { const x = 6 + j * 11.6 + gr() * 6, h = 4 + gr() * 7; return `<path d="M${x.toFixed(1)} 0q${(gr() * 4 - 2).toFixed(1)} ${(-h / 2).toFixed(1)} ${(gr() * 6 - 3).toFixed(1)} ${(-h).toFixed(1)}"/>`; }).join('');
-  parts.push(`<g class="sky">${stars}</g><g class="ghost">${ghost}</g><g class="grass">${grass}</g><path class="gl" d="M0 0H400"/>`);
-  grp(pi, `<g clip-path="url(#soilClip)">${PN && PN.img ? `<image class="soilimg" href="img/${PN.img}.webp" x="-40" y="-10" width="480" height="320" preserveAspectRatio="xMidYMid slice"/>` : ''}<rect x="0" y="0" width="400" height="${ST_BOT}" fill="url(#soilFade)"/></g>
-${PN ? lab(12, 22, stCut(PN.t, 14), 'soilt', 'start') : ''}`);
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+${T.fruit ? `<clipPath id="fruitC"><circle cx="${P2(T.fruit.at[0])}" cy="${P2(T.fruit.at[1])}" r="20"/></clipPath>` : ''}</defs>`);
+  /* 土和地面 */
+  out.push(`<g class="soil"><rect x="-1400" y="0" width="2800" height="700" fill="#0c0b10"/>${PN && PN.img ? `<g mask="url(#soilM)"><image class="soilimg" href="img/${PN.img}.webp" x="-340" y="-6" width="680" height="453" preserveAspectRatio="xMidYMid slice"/></g>` : ''}<rect x="-1400" y="0" width="2800" height="700" fill="url(#soilV)"/></g>`);
+  const gr = rnd('grass'), grass = Array.from({ length: 120 }, (_, j) => { const x = -700 + j * 11.7 + gr() * 6, h = 3 + gr() * 8; return `<path d="M${P2(x)} 0q${P2(gr() * 4 - 2)} ${P2(-h / 2)} ${P2(gr() * 6 - 3)} ${P2(-h)}"/>`; }).join('');
+  const fl = rnd('flowers'), flowers = Array.from({ length: 22 }, () => `<circle cx="${P2(-600 + fl() * 1200)}" cy="${P2(-2 - fl() * 4)}" r="${P2(1.2 + fl() * 1.2)}" fill="${['#f3d9ff', '#ffe7a8', '#d8f0ff'][Math.floor(fl() * 3)]}"/>`).join('');
+  out.push(`<g class="grass">${grass}</g><g class="flowers">${flowers}</g><path class="gl" d="M-1400 0H1400"/>`);
+  if (PN) grp(T.place.i, stTxt(0, 22, stCut(PN.t, 16), 'soilt'));
   /* 种子 */
-  const si = idx('soul'), sp = at(si);
-  if (sp) {
-    const planted = !!pp, sy = planted ? -4 : -96, star = sp.id === 'so_e';
-    grp(si, `<g class="seed${planted ? '' : ' float'}" transform="translate(200 ${sy})"><ellipse class="pop" rx="11" ry="8" fill="${star ? '#c9b6ff' : '#c89a5a'}" stroke="#2a1a0a" stroke-width="1.2"/>${star ? '<path class="pop" d="M0-15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" filter="url(#glow)"/>' : ''}</g>${planted ? '' : lab(200, sy - 22, nm(si), 'nm')}`);
+  if (T.soul && T.soul.p) {
+    const planted = !!(T.place && T.place.p), sy = planted ? -3 : -98, star = T.soul.p.id === 'so_e';
+    grp(T.soul.i, `<g class="seed${planted ? '' : ' float'}"><ellipse class="pop" cx="0" cy="${sy}" rx="11" ry="8" fill="${star ? '#cbb8ff' : '#c89a5a'}" stroke="#2a1a0a" stroke-width="1.2"/>${star ? `<path class="pop" d="M0 ${sy - 15}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" filter="url(#glow)"/>` : ''}</g>${planted ? '' : stTxt(0, sy - 22, nm(T.soul.i), 'nm')}`);
   }
-  /* 根和根须 */
-  const ri = idx('race');
-  if (at(ri)) grp(ri, `<path class="root draw" pathLength="1" d="M200 2C200 30 186 52 194 78S205 108 200 124"/><path class="rootlet draw" pathLength="1" d="M196 40C180 52 166 58 150 74"/><path class="rootlet draw" pathLength="1" d="M198 62C214 74 228 80 246 86"/>${lab(214, 132, nm(ri), 'nm root-t', 'start')}`);
-  const bi = idx('sub');
-  if (at(bi)) grp(bi, `<path class="rootlet thick draw" pathLength="1" d="M196 96C176 112 150 122 122 150"/><path class="rootlet draw" pathLength="1" d="M200 112C220 128 244 140 270 160"/><path class="rootlet draw" pathLength="1" d="M150 74C138 90 126 98 106 104"/>${lab(118, 168, nm(bi), 'nm root-t', 'middle')}`);
-  /* 树干：从地面一直长到这时候长到的地方 */
-  const oi = idx('org'), lastSlot = LAYERS.reduce((m, L, i) => (L.slot != null && at(i) ? Math.max(m, L.slot) : m), -1);
-  const bl = at(idx('blood')), sap = bl ? (SAP[bl.id] || '#b08850') : '#b08850';
-  const topY = at(oi) ? (lastSlot >= 0 ? SLOT_Y(lastSlot) - 18 : -172) : (bl ? -46 : (sp && pp ? -18 : 0));
-  if (sp && pp) {
-    const wBase = at(oi) ? 22 : 7;
-    parts.push(`<g class="trunk"><path class="bark" d="M${200 - wBase / 2} 2C${200 - wBase / 2} ${topY * .4} ${200 - 3} ${topY * .8} 198 ${topY}L202 ${topY}C${203} ${topY * .8} ${200 + wBase / 2} ${topY * .4} ${200 + wBase / 2} 2Z"/><path class="sap" d="M200 0V${topY + 6}" stroke="${sap}"/></g>`);
+  /* 树干：种下去就冒一根苗；挑了“跟谁长大”以后长成一截真树干 */
+  const orgF = T.forks.find((f) => f.L.k === 'org');
+  if (T.place && T.place.p) {
+    const grown = !!orgF, top = grown ? TRUNK_TOP : (T.deco.month ? -64 : T.deco.blood ? -44 : -20), w = grown ? 26 : 6;
+    out.push(`<g class="trunk"><path class="rglow" d="M0 0V${top}" stroke-width="${w + 10}"/><path class="bark" d="M${-w / 2} 2C${-w / 2} ${top * .45} ${-w * .3} ${top * .85} ${-w * .22} ${top}L${w * .22} ${top}C${w * .3} ${top * .85} ${w / 2} ${top * .45} ${w / 2} 2Z"/>${grown ? `<path class="barkl" d="M-6 -10C-8 -50 -4 -90 -5 -140M5 -20C7 -60 4 -100 6 -138"/>` : ''}<path class="sap" d="M0 -2V${top + 4}" stroke="${sap}"/></g>`);
+    flows.push(`<path class="flow" pathLength="1" d="M0 0V${top}" style="--fd:0s"/>`);
   }
-  const di = idx('blood');
-  if (bl) grp(di, `<circle class="pop" cx="216" cy="-24" r="4.5" fill="${sap}" filter="url(#glow)"/>${lab(226, -20, nm(di), 'nm', 'start')}`);
-  const mi = idx('month');
-  if (at(mi)) grp(mi, `<ellipse class="ring pop" cx="200" cy="-58" rx="${at(oi) ? 16 : 9}" ry="4"/>${lab(184, -54, nm(mi), 'nm sm', 'end')}`);
-  if (at(oi)) grp(oi, `${lab(182, -118, stCut(nm(oi), 9), 'nm', 'end')}<path class="twig draw" pathLength="1" d="M205 -96C224 -108 236 -116 250 -132"/>${leafPath(250, -132, 40, 1)}`);
-  /* 两枚芽：命星 */
-  const xi = idx('star'), xp = at(xi);
-  if (xp && (c.spec || c.pas)) grp(xi, `<g class="pop"><path class="twig" d="M198 -172C186 -180 176 -186 166 -196"/><ellipse cx="164" cy="-199" rx="7" ry="10" fill="url(#budG)" filter="url(#glow)" transform="rotate(-35 164 -199)"/></g><g class="pop"><path class="twig" d="M202 -172C214 -180 224 -186 234 -196"/><ellipse cx="236" cy="-199" rx="7" ry="10" fill="url(#budG)" filter="url(#glow)" transform="rotate(35 236 -199)"/></g>
-${c.spec ? lab(156, -210, stCut(c.spec.n, 7), 'nm star-t', 'end') : ''}${c.pas ? lab(244, -210, stCut(c.pas.n, 7), 'nm star-t', 'start') : ''}`);
-  /* 六格的枝 */
-  LAYERS.forEach((L, i) => {
-    if (L.slot == null || !at(i)) return;
-    const y = SLOT_Y(L.slot), side = L.slot % 2 ? 1 : -1, ex = 200 + side * 124, ey = y - 40, n = nodeOf(at(i), ctx(i));
-    const r = rnd(n.id || 'x'), leaves = [0, 1, 2, 3].map((k) => leafPath(ex + side * (k * 7 - 6) + (r() - .5) * 8, ey + (r() - .5) * 14, side * (30 + k * 22) + (r() - .5) * 20, .9 + r() * .3)).join('');
-    const path = n.kind ? ' pathb' : '';
-    grp(i, `<path class="branch draw${path}" pathLength="1" d="M200 ${y}C${200 + side * 40} ${y - 6} ${200 + side * 86} ${y - 18} ${ex} ${ey}"/>${leaves}<circle class="knotc pop${path}" cx="${ex}" cy="${ey}" r="4.5"/>${lab(ex + side * 4, ey - 26, stCut(nm(i), 10), 'nm br' + path, side < 0 ? 'start' : 'end')}`);
-  });
+  if (T.deco.blood && T.deco.blood.p) grp(T.deco.blood.i, `<circle class="pop" cx="20" cy="-28" r="4.5" fill="${sap}" filter="url(#glow)"/>${stTxt(30, -24, nm(T.deco.blood.i), 'nm sm', 'start')}`);
+  if (T.deco.month && T.deco.month.p) grp(T.deco.month.i, `<ellipse class="ring pop" cx="0" cy="-60" rx="${orgF ? 17 : 8}" ry="4.2"/>${stTxt(-24, -56, nm(T.deco.month.i), 'nm sm', 'end')}`);
+  /* 每一层的几枝 */
+  for (const f of T.forks) {
+    const isRoot = f.root, wOn = isRoot ? (f.L.k === 'race' ? 7 : 4.5) : Math.max(4.5, 13 - f.depth * 1.3), wOff = Math.max(2.2, wOn * .5);
+    let body = '';
+    const half = (f.list.length - 1) / 2 || 1;
+    f.list.forEach((n, j) => {
+      const e = f.ends[j], nr = Math.abs(j - (f.list.length - 1) / 2) / half, o = isRoot ? [f.from[0] + (e[0] - f.from[0]) * .04, f.from[1] - 10 * nr * (f.L.k === 'race' ? 0 : 1)] : [f.from[0] + (e[0] - f.from[0]) * .05, f.from[1] + 16 * nr];
+      const d = brD(o, e, isRoot), on = j === f.k, pathc = n.kind ? ' pathb' : '';
+      if (f.now) {          // 这一层还在挑：每一枝是一根细嫩的新枝，枝头一枚芽
+        const lo = isRoot ? 24 : (j % 2 ? -34 : -18), anchor = 'middle';
+        buds.push(`<g class="bud${on ? ' on' : ''}${pathc}" data-op="${stEsc(n.id)}" tabindex="0" role="button" aria-label="${stEsc(n.t)}" style="--d:${(j * .06).toFixed(2)}s"><path class="shoot draw" pathLength="1" d="${d}"/><g class="b"><circle cx="${P2(e[0])}" cy="${P2(e[1])}" r="15" class="halo"/><ellipse cx="${P2(e[0])}" cy="${P2(e[1])}" rx="7.5" ry="10.5" fill="url(#budG)"/></g>${stTxt(e[0], e[1] + lo, stCut(n.t, 7), 'bt', anchor)}</g>`);
+        return;
+      }
+      if (on) {          // 走过的那一枝：粗、亮，光顺着往上流
+        const mx = o[0] + (e[0] - o[0]) * .55, my = o[1] + (e[1] - o[1]) * .55, sd = e[0] >= o[0] ? 1 : -1;
+        body += `<path class="rglow" d="${d}" stroke-width="${P2(wOn + 9)}"/><path class="br on draw${pathc}" pathLength="1" d="${d}" stroke-width="${P2(wOn)}"/>${isRoot ? '' : leafD(mx - sd * 4, my, -sd * 70, .7, 'on') + leafD(mx + sd * 3, my - 8, sd * 40, .6, 'on')}`;
+        flows.push(`<path class="flow${isRoot ? ' down' : ''}" pathLength="1" d="${d}" style="--fd:${(f.depth * .32 + (isRoot ? .2 : .5)).toFixed(2)}s"/>`);
+      } else {          // 没走的那一枝：细一点、暗一点，枝头一枚没开的芽，再冒两根小枝（那一辈子还长得下去）
+        const r = rnd(n.id + 'tw'), tw = !isRoot && f.L.slot != null ? [-1, 1].map((sd) => `<path class="twig off" d="M${P2(e[0])} ${P2(e[1])}q${P2(sd * (6 + r() * 6))} ${P2(-10 - r() * 6)} ${P2(sd * (12 + r() * 8))} ${P2(-18 - r() * 10)}"/>`).join('') : '';
+        body += `<path class="br off${pathc}" d="${d}" stroke-width="${P2(wOff)}"/>${tw}<g class="offend"><title>${stEsc(n.t)}</title><ellipse cx="${P2(e[0])}" cy="${P2(e[1])}" rx="4.5" ry="6.5" fill="url(#budD)"/>${!isRoot ? leafD(e[0] - 3, e[1] + 2, -55, .55, 'off') + leafD(e[0] + 3, e[1] + 2, 55, .55, 'off') : ''}</g>${stTxt(e[0], e[1] + (isRoot ? 18 : -12), stCut(n.t, 6), 'tl-off')}`;
+      }
+    });
+    if (f.k >= 0 && !f.now) {          // 走过的那一枝枝头：一簇叶子、一颗结、一块名牌
+      const e = f.ends[f.k], n = f.list[f.k], side = e[0] >= f.from[0] ? 1 : -1, r = rnd(n.id + 'lv');
+      const leaves = isRoot ? '' : [0, 1, 2, 3, 4].map((q) => leafD(e[0] + side * (q * 6 - 10) + (r() - .5) * 8, e[1] + (r() - .5) * 10, side * (20 + q * 26) + (r() - .5) * 18, .8 + r() * .35, 'on')).join('');
+      body += `${isRoot ? '' : `<ellipse class="canopy" cx="${P2(e[0])}" cy="${P2(e[1] - 4)}" rx="30" ry="20"/>`}${leaves}<circle class="gem pop" cx="${P2(e[0])}" cy="${P2(e[1])}" r="${isRoot ? 4 : 5.5}"/>${plate(e[0] + side * (isRoot ? 10 : 12), e[1] + (isRoot ? 22 : -14), stCut(nm(f.i), 10), (isRoot ? 'rootp' : '') + (n.kind ? ' pathp' : ''), side > 0 ? 'start' : 'end')}`;
+    }
+    grp(f.i, body);
+  }
+  /* 两枚命星的芽 */
+  if (T.deco.star && T.deco.star.p && (c.spec || c.pas)) {
+    const [x, y] = T.deco.star.at;
+    grp(T.deco.star.i, `<g class="pop"><path class="twig" d="M${P2(x - 2)} ${P2(y - 4)}q-10 -8 -22 -18"/><ellipse cx="${P2(x - 25)}" cy="${P2(y - 25)}" rx="7" ry="10" fill="url(#budG)" filter="url(#glow)" transform="rotate(-35 ${P2(x - 25)} ${P2(y - 25)})"/></g><g class="pop"><path class="twig" d="M${P2(x + 2)} ${P2(y - 4)}q10 -8 22 -18"/><ellipse cx="${P2(x + 25)}" cy="${P2(y - 25)}" rx="7" ry="10" fill="url(#budG)" filter="url(#glow)" transform="rotate(35 ${P2(x + 25)} ${P2(y - 25)})"/></g>${c.spec ? stTxt(x - 36, y - 32, stCut(c.spec.n, 7), 'nm star-t', 'end') : ''}${c.pas ? stTxt(x + 36, y - 32, stCut(c.pas.n, 7), 'nm star-t', 'start') : ''}`);
+  }
   /* 果 */
-  const fi = idx('dao');
-  if (end || at(fi)) {
-    const F = fruit(c), P = F.path ? PBY[F.path] : null;
-    grp(fi, `<path class="branch draw" pathLength="1" d="M200 ${SLOT_Y(5) - 18}C200 -660 200 -685 200 -698"/><path class="twig draw" pathLength="1" d="M200 -676C180 -686 166 -700 150 -708"/><path class="twig draw" pathLength="1" d="M200 -676C220 -686 234 -700 250 -708"/>${leafPath(150, -708, -60, 1.1)}${leafPath(250, -708, 60, 1.1)}${leafPath(136, -700, -100, .9)}${leafPath(264, -700, 100, .9)}
-<g class="fruit pop"><circle cx="200" cy="-722" r="24" fill="url(#fruitG)" filter="url(#glow)"/>${P ? `<image href="img/path_${P.k}.webp" x="180" y="-742" width="40" height="40" clip-path="url(#fruitClip)" opacity=".92"/>` : ''}</g>${lab(200, -760, P ? P.n : '未定命路', 'nm fruit-t')}`);
+  if (T.fruit && (end || T.fruit.p)) {
+    const F2 = fruit(c), P = F2.path ? PBY[F2.path] : null, [x, y] = T.fruit.at, [fx, fy] = T.F;
+    grp(T.fruit.i, `<path class="rglow" d="M${P2(fx)} ${P2(fy)}L${P2(x)} ${P2(y + 22)}" stroke-width="12"/><path class="br on draw" pathLength="1" d="M${P2(fx)} ${P2(fy)}L${P2(x)} ${P2(y + 22)}" stroke-width="4"/>${leafD(x - 16, y + 18, -70, 1, 'on')}${leafD(x + 16, y + 18, 70, 1, 'on')}<g class="fruit pop"><circle cx="${P2(x)}" cy="${P2(y)}" r="24" fill="url(#fruitG)" filter="url(#glow)"/>${P ? `<image href="img/path_${P.k}.webp" x="${P2(x - 20)}" y="${P2(y - 20)}" width="40" height="40" clip-path="url(#fruitC)" opacity=".92"/>` : ''}</g>${plate(x, y - 34, P ? P.n : '未定命路', 'fruitp', 'middle')}`);
   }
-  /* 地上落着的：每一层没挑的那几枚 */
-  LAYERS.forEach((L, i) => {
-    const p = at(i); if (!p || L.k === 'star' || L.k === 'dao' || (i === cur && !end)) return;
-    const rest = options(i).list.filter((x) => x.id !== p.id).slice(0, 3);
-    rest.forEach((x, j) => { const r = rnd(x.id + j); fallen.push(`<g class="fl"><title>${stEsc(x.t)}</title>${leafPath(14 + r() * 372, 3 + r() * 10, 70 + r() * 220, .55 + r() * .25)}</g>`); });
-  });
-  /* 这一层的芽 */
-  let buds = '';
+  /* 种子、血、生月这几层还在挑的时候：芽围着种子、苗散开 */
   const L = LAYERS[cur];
-  if (!end && L && L.k !== 'star' && L.k !== 'dao' && L.k !== 'place') {
-    const O = options(cur), list = (O.parts ? [...O.parts.head, ...O.parts.kids, ...O.parts.others.slice(0, 2)] : O.list.slice(0, L.k === 'org' ? 8 : 12));
-    const spots = budSpots(L, list.length), on = (picks[L.k] || {}).id;
-    buds = list.map((n, j) => {
-      const [x, y] = spots[j] || [200, -100], under = y > 0, ax = budAnchor(L), dx = x - ax[0], dy = y - ax[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
-      const txt = stCut(n.t, 7), tw = txt.length * 11.5 + 4, vb = stView || [0, 0, 400, 0];
-      let side = Math.abs(ux) < .35 ? 'middle' : ux > 0 ? 'start' : 'end', lx = x + ux * 20, ly = y + uy * 20 + (Math.abs(uy) > .6 ? (uy > 0 ? 8 : 0) : 4);
-      const lo = Math.min(0, vb[0]) + 4, hi = Math.max(400, vb[0] + vb[2]) - 4;          // 字别出了框：贴边的改到芽底下居中
-      if ((side === 'end' && lx - tw < lo) || (side === 'start' && lx + tw > hi) || (side === 'middle' && (lx - tw / 2 < lo || lx + tw / 2 > hi))) { side = 'middle'; lx = Math.max(lo + tw / 2, Math.min(hi - tw / 2, x)); ly = y + (under ? 26 : -18); }
-      return `<g class="bud${n.id === on ? ' on' : ''}${n.kind ? ' pathb' : ''}" data-op="${stEsc(n.id)}" tabindex="0" role="button" aria-label="${stEsc(n.t)}" style="--d:${(j * .07).toFixed(2)}s"><path class="stem" d="M${(200 + (x - 200) * .35).toFixed(1)} ${(tipY(L) * .6 + y * .4).toFixed(1)}Q${x.toFixed(1)} ${(y + (under ? -18 : 18)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/><g class="b"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8" ry="11" fill="url(#budG)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" class="halo"/></g>${lab(lx, ly, txt, 'bt', side)}</g>`;
-    }).join('');
+  if (!end && L && ['soul', 'blood', 'month'].includes(L.k)) {
+    const list = options(cur).list.slice(0, 12), n = list.length, on = (picks[L.k] || {}).id;
+    list.forEach((x, j) => {
+      let bx, by;
+      if (L.k === 'soul') { bx = (j - (n - 1) / 2) * 130; by = -150; }
+      else if (L.k === 'month') { const a = (-90 + j * 360 / n) * Math.PI / 180; bx = 118 * Math.cos(a); by = -96 + 76 * Math.sin(a); }
+      else { const a = (200 + 140 * (n === 1 ? .5 : j / (n - 1))) * Math.PI / 180; bx = 104 * Math.cos(a); by = -40 + 104 * Math.sin(a); }
+      buds.push(`<g class="bud${x.id === on ? ' on' : ''}" data-op="${stEsc(x.id)}" tabindex="0" role="button" aria-label="${stEsc(x.t)}" style="--d:${(j * .05).toFixed(2)}s"><g class="b"><circle cx="${P2(bx)}" cy="${P2(by)}" r="15" class="halo"/><ellipse cx="${P2(bx)}" cy="${P2(by)}" rx="7.5" ry="10.5" fill="url(#budG)"/></g>${stTxt(bx, by - 18 - (L.k !== 'soul' && j % 2 ? 12 : 0), stCut(x.t, 6), 'bt')}</g>`);
+    });
   }
-  if (L && L.k === 'place' && !end) buds = `<g class="hint"><path d="M200 -84V-22" class="arrow"/>${lab(200, -40, '点地图，把它种下去', 'bt')}</g>`;
-  svg.innerHTML = parts.join('') + `<g class="fallen">${fallen.join('')}</g><g class="buds">${buds}</g>`;
+  if (!end && L && L.k === 'place') buds.push(`<g class="hint"><path d="M0 -76V-22" class="arrow"/>${stTxt(0, -34, '点地图，把它种下去', 'bt')}</g>`);
+  const fr = rnd('ff' + cur), [fx0, fy0] = T.focus, ff = end ? '' : Array.from({ length: 9 }, () => `<circle class="ffly" cx="${P2(fx0 + (fr() - .5) * 300)}" cy="${P2(fy0 + (fr() - .5) * 260)}" r="${P2(1.2 + fr() * 1.2)}" style="--fx:${P2((fr() - .5) * 40)}px;--fy:${P2((fr() - .5) * 40)}px;--ft:${P2(3 + fr() * 4)}s;--fd:${P2(fr() * 3)}s"/>`).join('');
+  svg.innerHTML = out.join('') + `<g class="flows">${flows.join('')}</g><g class="ffs">${ff}</g><g class="buds">${buds.join('')}</g>`;
   svg.classList.toggle('replay', end && justGrew === -2);
   justGrew = -1;
-  stCamera(end ? null : L);
+  const sv = $('#stview'); if (sv) { sv.textContent = stWhole || end ? '跟着这一枝' : '看整棵'; sv.hidden = end; }
+  stCamera(T, end);
 }
-/* 镜头：整棵放得下就整棵，放不下（手机）就跟着这时候长到的地方 */
-function stCamera(L) {
-  const svg = $('#tsvg'), box = svg.getBoundingClientRect(); if (!box.width) return;
-  const fullH = ST_BOT - ST_TOP, unitsH = ST_W * box.height / box.width;
+/* 镜头：跟着这一枝走；“看整棵”或者十八岁那页，整棵放进框里 */
+function stCamera(T, end) {
+  const svg = $('#tsvg'), box = svg.getBoundingClientRect(); if (box.width < 20 || box.height < 20) return;
+  const asp = box.height / box.width;
   let vb;
-  if (unitsH >= fullH * .9) vb = [0, ST_TOP + (fullH - unitsH) / 2, ST_W, unitsH];
-  else { const fy = L ? tipY(L) : -300, h = Math.max(unitsH, 260), w = h * box.width / box.height; let y = fy - h * .55; y = Math.max(ST_TOP, Math.min(ST_BOT - h, y)); vb = [200 - w / 2, y, w, h]; if (!L) vb = [200 - (fullH * box.width / box.height) / 2, ST_TOP, fullH * box.width / box.height, fullH]; }
-  const from = stView || vb; stView = vb;
+  if (stWhole || end) {
+    const xs = T.pts.map((p) => p[0]), ys = T.pts.map((p) => p[1]);
+    let x0 = Math.min(...xs, -180) - 70, x1 = Math.max(...xs, 180) + 70, y0 = Math.min(...ys) - 90, y1 = Math.max(...ys, 120) + 60;
+    let w = x1 - x0, h = y1 - y0; if (h / w < asp) { const nh = w * asp; y0 -= (nh - h) / 2; h = nh; } else { const nw = h / asp; x0 -= (nw - w) / 2; w = nw; }
+    vb = [x0, y0, w, h];
+  } else {
+    const w = box.width < 500 ? 380 : 460, h = w * asp, [fx, fy] = T.focus;
+    vb = [fx - w / 2, fy - h * .52, w, h];
+  }
+  if (!vb.every(Number.isFinite) || vb[2] <= 0 || vb[3] <= 0) return;
+  const from = stView && stView.every(Number.isFinite) && stView[2] > 0 && stView[3] > 0 ? stView : vb; stView = vb;
   cancelAnimationFrame(stAnim);
-  const t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 750;
-  const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = from.map((a, j) => a + (vb[j] - a) * e); svg.setAttribute('viewBox', v.map((x) => x.toFixed(1)).join(' ')); if (k < 1) stAnim = requestAnimationFrame(step); };
+  const t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 900;
+  const step = (t) => { const k = Math.max(0, Math.min(1, (performance.now() - t0) / dur)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, v = from.map((a, j) => a + (vb[j] - a) * e); if (v[2] > 0 && v[3] > 0) svg.setAttribute('viewBox', v.map((x) => x.toFixed(1)).join(' ')); if (k < 1) stAnim = requestAnimationFrame(step); };
   stAnim = requestAnimationFrame(step);
 }
-/* 挑中一枚：它亮一下长出去，别的芽落到地上，再往下一层 */
+/* 挑中一枚：它亮一下、那一枝长出去，别的芽合上、掉下两片叶子，再进下一层 */
 function growChoose(i, id, face) {
   if (stFalling) return;
   const svg = $('#tsvg'), buds = svg ? [...svg.querySelectorAll('.bud')] : [];
   if (!buds.length || matchMedia('(prefers-reduced-motion: reduce)').matches) { justGrew = i; return choose(i, id, face); }
   stFalling = true;
-  buds.forEach((b) => { if (b.dataset.op === id) b.classList.add('pick'); else { b.style.setProperty('--dx', ((Math.random() - .5) * 60).toFixed(0) + 'px'); b.style.setProperty('--rot', ((Math.random() - .5) * 160).toFixed(0) + 'deg'); b.classList.add('drop'); } });
-  setTimeout(() => { stFalling = false; justGrew = i; choose(i, id, face); }, 620);
+  const petals = [];
+  buds.forEach((b) => {
+    if (b.dataset.op === id) { b.classList.add('pick'); return; }
+    b.classList.add('wilt');
+    const el = b.querySelector('ellipse'); if (!el) return;
+    const x = +el.getAttribute('cx'), y = +el.getAttribute('cy');
+    for (let q = 0; q < 2; q++) petals.push(`<path class="petal" d="M0 0C3 -4 3 -10 0 -14C-3 -10 -3 -4 0 0Z" transform="translate(${P2(x)} ${P2(y)})" style="--dx:${((Math.random() - .5) * 70).toFixed(0)}px;--rot:${((Math.random() - .5) * 320).toFixed(0)}deg;--pd:${(q * .12).toFixed(2)}s"/>`);
+  });
+  svg.insertAdjacentHTML('beforeend', `<g class="petals">${petals.join('')}</g>`);
+  setTimeout(() => { stFalling = false; justGrew = i; choose(i, id, face); }, 650);
 }
 /* 牌和芽互相点亮 */
 document.addEventListener('mouseover', (e) => {
@@ -1573,6 +1645,11 @@ document.addEventListener('mouseover', (e) => {
   if (id) document.querySelectorAll(`[data-op="${CSS.escape(id)}"]`).forEach((x) => x.classList.add('hl'));
 });
 document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('bud')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
-addEventListener('resize', () => { stView = null; stCamera(cur >= LAYERS.length ? null : LAYERS[cur]); });
+addEventListener('resize', () => { stView = null; stageR(); });
+/* 天上的星：不跟镜头走的那一层 */
+(function sky() {
+  const s = $('#tsky'); if (!s) return; const r = rnd('sky2');
+  s.innerHTML = Array.from({ length: 70 }, () => `<circle cx="${P2(r() * 400)}" cy="${P2(r() * 700)}" r="${P2(.35 + r() * 1.05)}" style="--tw:${P2(2 + r() * 5)}s;--td:${P2(r() * 4)}s"/>`).join('') + '<circle class="mist" cx="300" cy="140" r="120"/><circle class="mist" cx="80" cy="420" r="90"/>';
+})();
 cur = firstOpen(); render();          // 开页：等一棵树那一段也定义好了再画
 </script></body></html>
