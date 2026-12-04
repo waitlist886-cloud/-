@@ -168,7 +168,7 @@ def check_one(it, y, NM):
         if n in x and n not in y:
             bad.append('丢了名字 ' + n)
     for n in re.findall(r'[一-鿿]{1,6}·[一-鿿]{1,6}', y):
-        if n not in x and n not in NM:
+        if n not in x and n not in NM and not any(k in n for k in NM if '·' in k) and not any(k in n for k in re.findall(r'[一-鿿]{1,6}·[一-鿿]{1,6}', x)):
             bad.append('新起的名字 ' + n)
     return bad
 
