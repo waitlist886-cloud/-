@@ -620,6 +620,10 @@ _BX = os.path.join(SHELL, 'assets', 'bx')
 _tpic = 0
 for _o in NODES:
     _nm = ('tplace_' + _o['place']) if _o['L'] == 'place' and _o.get('place') else ('torg_' + _o['id'][2:]) if _o['L'] == 'org' else None
+    if _o['L'] == 'race':          # 12-05：种族、魂用建档那一套立着的画
+        _nm = 'race_highelf' if _o['id'] == 'r_elf' else 'race_' + _o['id'][2:]
+    elif _o['L'] == 'soul':
+        _nm = {'so_n': 'soul_native', 'so_e': 'soul_isekai'}.get(_o['id'])
     if _nm and os.path.exists(os.path.join(_BX, _nm + '.webp')):
         _o['img'] = _nm
         _tpic += 1
@@ -689,7 +693,8 @@ if WRITE:
 # 图
 os.makedirs(os.path.join(HERE, 'img'), exist_ok=True)
 pics = {o['img'] for o in NODES_OUT if o.get('img')} | {'path_' + p['k'] for p in paths}
-pics |= {'star_' + t for t in ('back', 'normal', 'rare', 'epic', 'legend', 'unique')}          # 命星翻牌的牌背和五阶牌框（照正式建档）
+pics |= {'star_' + t for t in ('back', 'normal', 'rare', 'epic', 'legend', 'unique')}
+pics |= {'life_birth'}          # 12-05：没挑出生地以前整页背后铺的那一张          # 命星翻牌的牌背和五阶牌框（照正式建档）
 tot = 0
 for p in sorted(pics):
     a = os.path.join(SHELL, 'assets', 'bx', p + '.webp')

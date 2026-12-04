@@ -2,6 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>前半生 · 一棵树（样张）</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Cormorant+Garamond:wght@500;600&display=swap');
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;color:#ece5d6;background:#0b0d16;-webkit-text-size-adjust:100%}
@@ -33,11 +34,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lay h2{margin:0 0 2px;font-size:19px;letter-spacing:.2em;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .lay h2 em{font-style:normal;font-size:12px;letter-spacing:.3em;color:rgba(var(--leaf),1);padding:1px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(var(--leaf),.6)}
 .lay .q{margin:0 0 12px;font-size:13px;color:var(--dim)}
-.lay.scene{position:relative;isolation:isolate;overflow:hidden;min-height:340px}
-.lay.scene::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--scene) center 35%/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 95%);mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.55) 45%,transparent 95%)}
-.lay.scene::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(9,10,15,.78),rgba(9,10,15,.25) 60%,rgba(9,10,15,.5));pointer-events:none}
-.lay.scene .q{color:#d9dcea;text-shadow:0 1px 3px rgba(0,0,0,.8)}
-.lay h2 .plc{margin-left:auto;font-size:12px;letter-spacing:.25em;font-weight:500;color:rgba(255,236,200,.85);text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .op{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start;padding:11px 12px;border-radius:12px;background:linear-gradient(170deg,#f9f5ec 0%,#efe7d6 100%);color:#24263a;box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 0 1px rgba(150,118,60,.38);transition:transform .15s,box-shadow .15s}
 .op.noimg::before{content:"";position:absolute;right:8px;bottom:6px;width:52px;height:52px;opacity:.09;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M32 60C32 40 14 34 10 14c18 2 30 14 22 46zm0 0c0-20 18-26 22-46-18 2-30 14-22 46z%27 fill=%27%23305a2a%27/%3E%3Cpath d=%27M32 60V22%27 stroke=%27%23305a2a%27 stroke-width=%272%27/%3E%3C/svg%3E") center/contain no-repeat}
@@ -368,7 +364,101 @@ button,input,select,textarea{font:inherit;color:inherit}
   .sk-scrim.on{opacity:1;pointer-events:auto}
 }
 @media (prefers-reduced-motion:reduce){ .sk .bx-card .lift,.sk .bx-card .flip,.sk .bx-star .glow,.sk .bx-star .rays,.sk-det{transition-duration:.01ms!important} .sk .bx-star.dl,.sk .bx-star.kg .lift,.sk .bx-star.kg::after,.sk-flash.go,.sk .pop,.sk .bx-star.lit[data-t=Unique] .lift,.sk-go .btn.hot,.ring span.pz{animation:none!important} }
+
+/* ===== 12-05 美化：照建档“此刻”那一纪的台面（金边双线框、拉丁章名、出生地的画铺满整页） ===== */
+:root{--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;--latin:"Cormorant Garamond","EB Garamond",Georgia,"Times New Roman",serif;--brass:214,170,90}
+body{font-family:var(--serif);background:#0a0b12}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#0a0b12}
+.bg i{position:absolute;inset:-30px;background:center 32%/cover no-repeat;filter:saturate(.9) brightness(.66) blur(1px);opacity:0;transform:scale(1.03);transition:opacity 1.2s ease,transform 6s ease}
+.bg i.on{opacity:1;transform:none}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 40% 10%,rgba(10,11,18,0),rgba(10,11,18,.55) 70%),linear-gradient(180deg,rgba(10,11,18,.1),rgba(10,11,18,.7))}
+.pg{position:relative;z-index:1;background:none}
+.hd h1{font-weight:900;letter-spacing:.42em;font-size:26px;color:#f6ecd4;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hd small{font-family:var(--latin);font-size:13px;letter-spacing:.34em;color:rgba(var(--brass),.9)}
+.note{max-width:62em;color:rgba(236,229,214,.66)}
+.btn{background:rgba(12,12,18,.62);box-shadow:inset 0 0 0 1px rgba(var(--brass),.38);backdrop-filter:blur(2px)}
+.btn.hot{background:linear-gradient(180deg,#f0c777,#d39a3e);color:#1a1206;box-shadow:0 4px 14px rgba(var(--amber),.35)}
+/* 走过的那一条：一根金线，挑过的是菱形的结 */
+.trail{gap:0;padding:14px 6px 12px}
+.knot,.knot.now,.knot.todo{background:none;box-shadow:none;border-radius:0;padding:2px 12px 4px 20px;max-width:168px}
+.knot::after{content:"";position:absolute;left:5px;top:7px;width:7px;height:7px;transform:rotate(45deg);box-shadow:inset 0 0 0 1px rgba(var(--brass),.8);background:#0e0f17}
+.knot{position:relative}
+.knot.now::after{background:rgb(var(--amber));box-shadow:0 0 0 1px rgba(var(--amber),1),0 0 12px rgba(var(--amber),.9)}
+.knot.todo::after{box-shadow:inset 0 0 0 1px rgba(236,229,214,.22)}
+.knot+.knot::before{left:-8px;top:10px;width:14px;height:1px;background:linear-gradient(90deg,rgba(var(--brass),.15),rgba(var(--brass),.6))}
+.knot i{color:rgba(var(--brass),.82);letter-spacing:.18em;white-space:nowrap}
+.knot b{color:#efe6d2}
+.knot.now b{color:#ffe3a8;text-shadow:0 0 10px rgba(var(--amber),.5)}
+.knot.todo b{color:rgba(236,229,214,.3)}
+.knot:hover b,.knot:focus-visible b{color:#fff}
+.knot:focus-visible{outline:1px dashed rgba(var(--amber),.8);outline-offset:2px}
+/* 台面 */
+.lay,.end{position:relative;margin-top:10px;padding:26px 28px 22px;border-radius:20px;background:linear-gradient(170deg,rgba(26,22,18,.6),rgba(12,12,18,.8));box-shadow:inset 0 0 0 1px rgba(var(--brass),.44),inset 0 0 0 5px rgba(0,0,0,.25),inset 0 0 0 6px rgba(var(--brass),.18),0 20px 44px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+.lay::before,.end::before{content:"";position:absolute;left:50%;top:-5px;width:150px;height:11px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 11'%3E%3Cpath d='M2 5.5H62M88 5.5H148' stroke='%23d6aa5a' stroke-opacity='.65'/%3E%3Cpath d='M75 .5l5 5-5 5-5-5z' fill='%23d6aa5a'/%3E%3Ccircle cx='66' cy='5.5' r='1.6' fill='%23d6aa5a'/%3E%3Ccircle cx='84' cy='5.5' r='1.6' fill='%23d6aa5a'/%3E%3C/svg%3E") center/contain no-repeat}
+.cap{text-align:center;font-family:var(--latin);font-weight:600;font-size:13px;letter-spacing:.34em;color:rgba(var(--brass),.92);text-transform:uppercase}
+.cap span{font-family:var(--serif);font-weight:400;letter-spacing:.28em;color:rgba(236,229,214,.62);text-transform:none}
+.lay h2,.end h2{justify-content:center;margin:6px 0 6px;font-size:25px;font-weight:600;letter-spacing:.34em;color:#f6ecd4;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.lay h2 em,.end h2 em{display:none}
+.lay .q{text-align:center;max-width:46em;margin:0 auto 18px;font-size:13.5px;line-height:1.85;color:#d3cab7;text-wrap:pretty}
+.more{justify-content:center}
+/* 带画的牌：出生地、养大的人家图在上头；种族、魂是整张立着的画 */
+.op.wide{grid-template-columns:minmax(0,1fr);padding:0 0 13px;overflow:hidden}
+.op.wide .pic{grid-row:auto;width:100%;height:auto;aspect-ratio:3/2;border-radius:0;margin:0 0 10px;box-shadow:inset 0 -1px 0 rgba(150,118,60,.45);transition:transform .5s}
+.op.wide>b,.op.wide>.dd,.op.wide>.cs,.op.wide>.two{margin-left:14px;margin-right:14px}
+.op.wide:hover .pic{transform:scale(1.03)}
+.opts.tall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.op.tall{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;aspect-ratio:2/3;padding:14px 13px;overflow:hidden;background:#151827;color:#f3ead6;box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 1px rgba(var(--brass),.4)}
+.op.tall .pic{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background-size:cover;background-position:center 18%;transition:transform .6s}
+.op.tall .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,18,0) 40%,rgba(10,11,18,.94) 86%)}
+.op.tall>*:not(.pic){position:relative;z-index:1}
+.op.tall b{font-size:17px;letter-spacing:.22em;color:#fff1d2;text-shadow:0 2px 8px #000}
+.op.tall .dd{font-size:11.5px;line-height:1.6;color:#d8cfbd}
+.op.tall .chip{color:#f0e2c0;background:rgba(var(--brass),.16);box-shadow:inset 0 0 0 1px rgba(var(--brass),.45)}
+.op.tall:hover{transform:translateY(-3px)}
+.op.tall:hover .pic{transform:scale(1.05)}
+.op.tall.on{box-shadow:0 0 0 2px rgb(var(--amber)),0 0 26px rgba(var(--amber),.5)}
+.op:focus-visible{outline:2px solid rgba(var(--amber),.9);outline-offset:3px}
+/* 右边几块：同样的金边 */
+.box{background:linear-gradient(170deg,rgba(26,22,18,.66),rgba(12,12,18,.84));box-shadow:inset 0 0 0 1px rgba(var(--brass),.36),0 10px 26px rgba(0,0,0,.35);backdrop-filter:blur(3px)}
+.box h4{padding-bottom:7px;margin-bottom:8px;border-bottom:1px solid rgba(var(--brass),.2)}
+/* 十八岁那天：树从根往上长出来，果子亮着 */
+.book{position:relative;font-size:24px;font-weight:600;letter-spacing:.1em;color:#fff3d8;text-shadow:0 0 18px rgba(var(--amber),.35);text-wrap:balance}
+.tree::before{width:6px;margin-left:-3px;border-radius:3px;background:linear-gradient(0deg,#4e3520,#7a5a34 35%,#8fae6a 85%,#e8c27a);box-shadow:0 0 14px rgba(var(--leaf),.25)}
+.tr .l::after,.tr .r::before{content:"";flex:none;align-self:center;width:20px;height:1px}
+.tr .l::after{background:linear-gradient(90deg,rgba(var(--leaf),0),rgba(var(--leaf),.45))}
+.tr .r::before{background:linear-gradient(90deg,rgba(var(--leaf),.45),rgba(var(--leaf),0))}
+.tr .l:empty::after,.tr .r:empty::before{display:none}
+.tr .me{background:linear-gradient(180deg,#1f3020,#162317)}
+.tr.fruit .me{padding:8px 18px;border-radius:999px;background:radial-gradient(circle at 50% 35%,#6b4a14,#2e2008)}
+.end.on .tree::before{transform-origin:50% 100%;animation:trunkUp 1.3s cubic-bezier(.3,.7,.2,1) both}
+.end.on .tr{animation:leafIn .45s ease-out both;animation-delay:calc(.1s + var(--i,0) * 45ms)}
+.end.on .tr.fruit .me{animation:fruitGlow 2.6s ease-in-out 1.4s infinite alternate}
+@keyframes trunkUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes leafIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fruitGlow{from{box-shadow:inset 0 0 0 1.5px rgba(var(--amber),1),0 0 14px rgba(var(--amber),.35)}to{box-shadow:inset 0 0 0 1.5px rgba(var(--amber),1),0 0 34px rgba(var(--amber),.75)}}
+
+/* 牌少的时候居中排开；种族十二张一行六张，魂两张并排；出生地、人家一行四张 */
+.opts{grid-template-columns:repeat(auto-fit,minmax(250px,340px));justify-content:center}
+.opts:has(>.op.wide){grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.opts.tall{grid-template-columns:repeat(6,minmax(0,210px))}
+.opts.tall.n2{grid-template-columns:repeat(2,minmax(0,230px))}
+.op.noimg b{font-size:15.5px}
+.op.noimg .dd{font-size:13px;line-height:1.75;color:#45475a}
+@media (max-width:1400px){.opts.tall{grid-template-columns:repeat(4,minmax(0,210px))}}
+@media (max-width:980px){.opts,.opts:has(>.op.wide){grid-template-columns:minmax(0,1fr)}.opts.tall,.opts.tall.n2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.bg i{transition:none}.end.on .tree::before,.end.on .tr,.end.on .tr.fruit .me{animation:none}}
+@media (max-width:980px){
+  .top{background:rgba(10,11,18,.9);backdrop-filter:blur(6px)}
+  .lay,.end{padding:20px 12px 16px;border-radius:16px}
+  .lay h2,.end h2{font-size:21px;letter-spacing:.26em}
+  .cap{font-size:11.5px;letter-spacing:.26em}
+  .opts.tall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .op.tall b{font-size:15px}
+  .knot,.knot.now,.knot.todo{padding:2px 10px 4px 18px;max-width:120px}
+  .book{font-size:19px}
+}
 </style></head><body>
+<div class="bg" id="bg" aria-hidden="true"><i></i><i></i></div>
 <div class="pg"><main>
 <div class="hd"><div><small>前半生 · 样张</small><h1>一棵树</h1></div>
 <div class="acts"><button class="btn hot" data-a="fate">交给命运</button><button class="btn" data-a="reset">从头来</button></div></div>
@@ -631,7 +721,7 @@ const chips = (n) => {
   return o.join('');
 };
 function optHTML(n, c, on, tag) {
-  const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (n.img ? '' : ' noimg') + (tag ? ' ' + tag : ''), img = n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
+  const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (n.img ? (n.kind ? '' : n.L === 'race' || n.L === 'soul' ? ' tall' : n.L === 'place' || n.L === 'org' ? ' wide' : '') : ' noimg') + (tag ? ' ' + tag : ''), img = n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
   let d = n.d || '';
   const faces = n.two || (n.b ? [{ t: n.pick || n.t, s: n.pick ? n.t : '', face: 'a' }, { t: n.b.pick || n.b.t, s: n.b.pick ? n.b.t : '', face: 'b' }] : null);          // 两面牌：按钮上是你怎么做（pick），底下小字是结果
   const two = faceOf === n.id && faces ? `<span class="two${faces.length > 2 ? ' col' : ''}">${faces.map((x) => `<button type="button" data-face="${x.face}" data-id="${esc(n.id)}">${esc(x.t)}<small>${esc(x.s)}</small></button>`).join('')}</span>` : '';
@@ -648,13 +738,24 @@ function trailR() {
   $('#trail').innerHTML = t;
   const kn = $('#trail .knot.now'), tr = $('#trail'); if (kn) tr.scrollLeft = kn.offsetLeft - tr.clientWidth / 2 + kn.clientWidth / 2;
 }
+/* 章名：前半生 · 拉丁的树名 · 第几层（照建档“CAPUT II · DOMUS”那样写） */
+const LAT = { 根: 'Radix', 干: 'Truncus', 枝: 'Ramus', 结: 'Nodus', 杈: 'Furca', 芽: 'Gemma', 叶: 'Folium', 果: 'Fructus' };
+const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII'];
+function capHTML(i, extra) { const L = LAYERS[i] || { g: '果' }; return `<div class="cap"><span>前半生</span> · ${LAT[L.g] || ''} · ${ROM[i + 1] || ''}${extra ? ` <span>· ${esc(extra)}</span>` : ''}</div>`; }
+/* 整页背后：生在哪一处就铺哪一处的画，没挑出生地以前铺“降生”那一张 */
+function setBg(name) {
+  const B = $('#bg'); if (!B || B.dataset.u === name) return; B.dataset.u = name;
+  const [a, b] = B.children, nx = a.classList.contains('on') ? b : a, cu = nx === a ? b : a;
+  nx.style.backgroundImage = `url('img/${name}.webp')`; nx.classList.add('on'); cu.classList.remove('on');
+}
+function bgFor() { const c = ctx(Math.min(cur, LAYERS.length)), pn = c.place ? BY['p_' + treePl(c)] : null; setBg(pn && pn.img ? pn.img : 'life_birth'); }
 function render() {
   trailR();
   side();
+  bgFor();
   if (cur >= LAYERS.length) return endPage();
   $('#end').classList.remove('on'); $('#lay').style.display = '';
   const L = LAYERS[cur];
-  if (L.slot == null) $('#lay').classList.remove('scene');
   if (L.k === 'dao') return daoPage();
   if (L.k === 'star') return starPage();
   const O = options(cur), c = O.c, on = (picks[L.k] || {}).id;
@@ -667,15 +768,13 @@ function render() {
     body = P.head.map((n) => optHTML(n, c, n.id === on)).join('') + P.kids.map((n) => optHTML(n, c, n.id === on, 'kid')).join('') + shownO.map((n) => optHTML(n, c, n.id === on, P.kids.length ? 'other' : '')).join('');
     btns = `${P.others.length > nOther && !more ? `<button class="btn" data-a="reroll">换几片别的叶子</button><button class="btn" data-a="more">都摊开（${P.others.length} 片）</button>` : ''}`;
   } else {
-    const shown = more ? O.list : O.list.slice(0, ['race', 'sub', 'month'].includes(L.k) ? 12 : 6);
+    const shown = more ? O.list : O.list.slice(0, ['race', 'sub', 'month'].includes(L.k) ? 12 : ['place', 'org'].includes(L.k) ? 8 : 6);
     body = shown.map((n) => optHTML(n, c, n.id === on)).join('');
     btns = O.list.length > shown.length ? `<button class="btn" data-a="more">更多（这一层一共长得出 ${O.list.length} 枝）</button>` : '';
   }
-  // 十二年那几格，面板背后垫这一处出生地的小画，右上角写地名
-  const PL = L.slot != null && c.place ? BY['p_' + c.place] : null, lay = $('#lay');
-  lay.classList.toggle('scene', !!(PL && PL.img));
-  if (PL && PL.img) lay.style.setProperty('--scene', `url('img/${PL.img}.webp')`);
-  lay.innerHTML = `<h2>${esc(L.h)}<em>${L.g}</em>${PL ? `<span class="plc">${esc(PL.t)}</span>` : ''}</h2><p class="q">${esc(q)}</p><div class="opts">${body}</div>
+  // 十二年那几格，章名后头写地名
+  const PL = L.slot != null && c.place ? BY['p_' + treePl(c)] : null, lay = $('#lay');
+  lay.innerHTML = `${capHTML(cur, PL ? PL.t : '')}<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p><div class="opts${['race', 'soul'].includes(L.k) ? ' tall' + (L.k === 'soul' ? ' n2' : '') : ''}">${body}</div>
 <div class="more">${btns}<button class="btn" data-a="her">交给她</button><button class="btn" data-a="write">这一枝我自己写</button></div>
 <div class="write${writing ? ' on' : ''}"><label for="w-t">写一句：这一枝是什么</label><input id="w-t" maxlength="60" placeholder="${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}">
 <div class="row"><div><label for="w-g">它给什么</label><select id="w-g"><option value="st">一项属性 +4</option><option value="sk">一门本事</option><option value="mk">一道命路的痕</option><option value="who">一个人</option><option value="hook">一件背着的事</option></select></div>
@@ -700,7 +799,7 @@ function daoPage() {
   const c = ctx(cur), rank = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]);
   const top = rank[0][1], ties = rank.filter((x) => x[1] === top && top >= 3).map((x) => x[0]);
   const pk = picks.dao || {}, sel = pk.path || (ties.length === 1 ? ties[0] : null);
-  let h = `<h2>立道<em>果</em></h2><p class="q">${top >= 3 ? '十二年里亮得最深的那一条，立起来。' : '哪一条都没亮够。到十八岁那天自己挑，称号多一枚“还没认路的”。'}</p>`;
+  let h = capHTML(cur) + `<h2>立道<em>果</em></h2><p class="q">${top >= 3 ? '十二年里亮得最深的那一条，立起来。' : '哪一条都没亮够。到十八岁那天自己挑，称号多一枚“还没认路的”。'}</p>`;
   if (ties.length > 1) h += `<p class="q">两扇门一样亮，挑一扇。没挑的那一扇留成兼修的苗头。</p><div class="ties">${ties.map((n) => `<button class="btn${sel === n ? ' hot' : ''}" data-tie="${n}">${n}</button>`).join('')}</div>`;
   if (sel) {
     const P = PBY[sel], src = (c.src[sel] || []).slice(-3), guide = c.fl.has('g_' + sel) ? ((GUIDE_BY[sel + '|' + c.place]) || P.who) : '还没有人认出来';
@@ -945,7 +1044,7 @@ function goRow() {
 }
 function starPage() {
   const L = LAYERS[cur];
-  $('#lay').innerHTML = `<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p><div id="skbox"></div>`;
+  $('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p><div id="skbox"></div>`;
   paint('L');
 }
 function paint(st, anim) {
@@ -1098,7 +1197,7 @@ function endPage() {
     if (L.k === 'dao') me = F.path || '还没认路';
     else { const n = nodeOf(p, ctx(i)); me = faceName(n, p); ghosts = options(i).list.filter((x) => x.id !== p.id).slice(0, 4).map((x) => x.t); }
     const l = ghosts.filter((_, j) => j % 2 === 0), r = ghosts.filter((_, j) => j % 2 === 1);
-    rows += `<div class="tr${L.k === 'dao' ? ' fruit' : ''}"><span class="l">${l.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span><span class="me"><i>${L.g}·${L.h}</i><b>${esc(me)}</b></span><span class="r">${r.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span></div>`;
+    rows += `<div class="tr${L.k === 'dao' ? ' fruit' : ''}" style="--i:${i}"><span class="l">${l.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span><span class="me"><i>${L.g}·${L.h}</i><b>${esc(me)}</b></span><span class="r">${r.map((x) => `<span class="ghost">${esc(x)}</span>`).join('')}</span></div>`;
   });
   const line = (k) => { const p = picks[k]; if (!p || p.id === '-') return '留白'; const L = LAYERS.find((x) => x.k === k), n = nodeOf(p, ctx(LAYERS.indexOf(L))); return (p.face === 'b' && n.b ? n.b.t : n.t); };
   const Lc = ['【前半生·一棵树】（样张）', `种族：${c.raceN ? c.raceN.t : '自己写的'}${c.subN ? '（' + c.subN.t + '）' : ''}｜生在：${c.placeN ? c.placeN.t : '—'}${c.soulN ? '｜魂：' + c.soulN.t : ''}${c.bloodN ? '｜血：' + c.bloodN.t : ''}｜生月：${c.monthN ? c.monthN.t : '—'}`,
@@ -1114,7 +1213,7 @@ function endPage() {
     '誓心：' + F.oath,
     '', '【三·命路倾向】', P ? `命路：${P.n}（${ov.path != null && ov.path !== (picks.dao || {}).path ? '十八岁那天自己定的，前半生走到了' + ((picks.dao || {}).path || '没认路') + '的门口' : '前半生立的'}）\n缘起：${(c.src[P.n] || []).slice(-3).join('｜') || '—'}\n引路人：${c.fl.has('g_' + P.n) ? (GUIDE_BY[P.n + '|' + c.place] || P.who) : '还没有人认出来'}\n老话：${P.hua}\n我自己的一句：${F.mine || P.mine}${F.second ? '\n兼修的苗头：' + F.second : ''}\n职业格：未就职（觉醒以后，共鸣那年就职）` : '命路：还没认路（十八岁命路那一步自己挑）',
     '', '称号：' + T.slice(0, 3).join('、')].filter((x) => x !== '');
-  $('#end').innerHTML = `<h2>十八岁那天<em>果</em></h2><p class="book">${esc(book)}</p><div class="titles">${T.slice(0, 3).map((x) => `<span>${esc(x)}</span>`).join('')}</div>${fruitH}
+  $('#end').innerHTML = `<div class="cap"><span>前半生</span> · Fructus</div><h2>十八岁那天<em>果</em></h2><p class="book">${esc(book)}</p><div class="titles">${T.slice(0, 3).map((x) => `<span>${esc(x)}</span>`).join('')}</div>${fruitH}
 <p class="q" style="text-align:center;margin-top:16px">亮着的那一条是你，暗着的是你本来也能长成的样子。</p><div class="tree">${rows}</div>
 <h4 class="q" style="margin-top:14px">存档里记下的</h4><pre class="cred">${esc(Lc.join('\n'))}</pre><div class="more"><button class="btn" data-a="reset">从头再长一棵</button><button class="btn hot" data-a="fate">再交给命运一回</button></div>`;
   $('#end').classList.add('on');
