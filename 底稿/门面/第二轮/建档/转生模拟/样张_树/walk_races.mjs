@@ -12,15 +12,23 @@ const res = await P.ev(`const T = window.__tree, N = ${N};
 const grow = () => { let g = 0; while (T.cur < T.LAYERS.length && g++ < 40) { if (T.LAYERS[T.cur].k === 'dao') { let b = document.querySelector('[data-a=daook]'); if (!b) { const t = document.querySelector('[data-tie]'); if (t) t.click(); b = document.querySelector('[data-a=daook]'); } if (b) b.click(); else break; } else document.querySelector('[data-a=her]').click(); } };
 const reset = () => document.querySelector('[data-a=reset]').click();
 reset();
-const races = T.options(0).list.map((n) => ({ id: n.id, t: n.t }));
+const iR = T.LAYERS.findIndex((L) => L.k === 'race'), iS = T.LAYERS.findIndex((L) => L.k === 'sub'), iP = T.LAYERS.findIndex((L) => L.k === 'place'), iSo = T.LAYERS.findIndex((L) => L.k === 'soul');
+const races = T.options(iR).list.map((n) => ({ id: n.id, t: n.t }));
+/* 12-05 起先种种子（魂）、再挑出生地、再长根：挑一处这一族这一支长得出的出生地 */
+const plant = (R, S, k) => {
+  reset(); T.choose(iSo, T.options(iSo).list[k % 2].id, 'a');
+  const pl = T.options(iP).list.slice().sort(() => Math.random() - .5);
+  for (const p of pl) { T.choose(iP, p.id, 'a'); if (!T.options(iR).list.some((n) => n.id === R.id)) continue; T.choose(iR, R.id, 'a'); if (S && !T.options(iS).list.some((n) => n.id === S.id)) continue; if (S) T.choose(iS, S.id, 'a'); return true; }
+  return false;
+};
 const out = [];
 for (const R of races) {
-  reset(); T.choose(0, R.id, 'a');
-  const subs = T.LAYERS[T.cur] && T.LAYERS[T.cur].k === 'sub' ? T.options(T.cur).list.map((n) => ({ id: n.id, t: n.t })) : [null];
+  reset(); T.choose(iR, R.id, 'a');
+  const subsL = T.options(iS).list.map((n) => ({ id: n.id, t: n.t })), subs = subsL.length ? subsL : [null];
   for (const S of subs) {
     const o = { race: R.t, sub: S ? S.t : '', n: 0, miss: 0, blank: 0, noend: 0, dao: 0, leaf: 0, own: 0, kid: 0, place: 0, org: 0, omen: 0, seen: new Set(), places: new Set(), bd: 0, bds: new Set() };
     for (let k = 0; k < N; k++) {
-      reset(); T.choose(0, R.id, 'a'); if (S) T.choose(T.cur, S.id, 'a'); grow();
+      if (!plant(R, S, k)) { o.miss++; continue; } grow();
       const p = T.picks(); o.n++;
       for (const L of T.LAYERS) { if (!p[L.k]) o.miss++; else if (L.slot != null && p[L.k].id === '-') o.blank++; }
       const nd = (id) => NODES.find((x) => x.id === id);

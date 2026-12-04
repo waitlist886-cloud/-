@@ -11,8 +11,8 @@ await sleep(600);
 const shot = async (name, sel) => { await P.ev(sel ? `document.querySelector(${JSON.stringify(sel)}).scrollIntoView(); return 1` : 'window.scrollTo(0,0); return 1'); await sleep(250); await P.shot(`${OUT}_${name}.jpg`); };
 const pick = (f, face) => P.ev(`const T=window.__tree,i=T.cur,L=T.options(i).list,n=L.find(${f})||L[0]; const fc=${face ? JSON.stringify(face) : 'null'} || (n.two&&n.two[0].face) || 'a'; T.choose(i,n.id,fc); return T.LAYERS[i].k+'='+n.t+(fc!=='a'?'('+fc+')':'')`);
 const log = [];
-log.push(await pick("n=>n.t==='人类'"), await pick("n=>n.t==='晨曦'"), await pick("n=>n.t.includes('苇棚')"));
-for (const f of ["n=>n.t==='寻常的魂'", "n=>n.t==='金血'", "n=>n.t==='长曦月'", "n=>n.t.includes('施汤棚')"]) log.push(await pick(f));
+// 12-05 起的次序：种子（魂）→ 种在哪里（出生地）→ 根（种族）→ 根须（支系）→ 树液（血）→ 年轮（生月）→ 树干（谁把你养大）
+for (const f of ["n=>n.t==='寻常的魂'", "n=>n.t.includes('苇棚')", "n=>n.t==='人类'", "n=>n.t==='晨曦'", "n=>n.t==='金血'", "n=>n.t==='长曦月'", "n=>n.t.includes('施汤棚')"]) { log.push(await pick(f)); await sleep(700); }
 // 命星（12-04 夜起照正式建档的翻牌，两叠：Special、Passive；Passive 头一手先摆这一处的小毛病）。发牌、一张一张翻完再截
 const SL = '#skbox .bx-slots .bx-star';
 await sleep(2600);

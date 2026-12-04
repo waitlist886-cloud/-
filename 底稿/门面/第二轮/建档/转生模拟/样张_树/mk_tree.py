@@ -666,7 +666,8 @@ if _all_pl <= _have_tree and not os.environ.get('KEEP_OLD'):
 else:
     NODES_OUT = NODES
     print('还有出生地没有树：', sorted(_all_pl - _have_tree)[:12])
-data = 'const ADOPT = %s;%s' % (js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
+_PINS = json.load(io.open(os.path.join(HERE, '树', '出生地_地图.json'), encoding='utf-8'))          # 12-05：出生地在全图上的钉（种在哪里那一层）
+data = 'const PINS = %s;%sconst ADOPT = %s;%s' % (js(_PINS), NL, js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
     js(NODES_OUT), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
 # 界面字：洗稿/界面字.json（[{from, to}]，Gemini 写的）。页面源稿不动，出页面时整段换；源稿那一段改了的找不到就不换，报出来。
@@ -704,6 +705,9 @@ for p in sorted(pics):
     if WRITE:
         shutil.copyfile(a, os.path.join(HERE, 'img', p + '.webp'))
     tot += os.path.getsize(a)
+_MAP = os.path.join(SHELL, '..', '小样_此刻书', 'assets', 'map.webp')          # 全图（此刻那一本的那一张，不带字）
+if WRITE and os.path.exists(_MAP):
+    shutil.copyfile(_MAP, os.path.join(HERE, 'img', 'map_now.webp'))
 cnt = {}
 for o in NODES:
     cnt[o['L']] = cnt.get(o['L'], 0) + 1

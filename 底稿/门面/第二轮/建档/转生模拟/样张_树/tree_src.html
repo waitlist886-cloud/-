@@ -446,6 +446,93 @@ body{font-family:var(--serif);background:#0a0b12}
 .op.noimg .dd{font-size:13px;line-height:1.75;color:#45475a}
 @media (max-width:1400px){.opts.tall{grid-template-columns:repeat(4,minmax(0,210px))}}
 @media (max-width:980px){.opts,.opts:has(>.op.wide){grid-template-columns:minmax(0,1fr)}.opts.tall,.opts.tall.n2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 种在哪里：全图和钉 */
+.soil{position:relative;max-width:1100px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(var(--brass),.45),0 12px 30px rgba(0,0,0,.45)}
+.soil img{display:block;width:100%;height:auto;aspect-ratio:2200/1400;object-fit:cover}
+.pins{position:absolute;inset:0}
+.pin{all:unset;box-sizing:border-box;position:absolute;transform:translate(-50%,-50%);cursor:pointer;display:flex;align-items:center;gap:5px;z-index:1}
+.pin i{flex:none;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6d8,#e2b25c 55%,#8a5a18);box-shadow:0 0 0 2px rgba(20,16,10,.7),0 0 10px rgba(var(--amber),.7)}
+.pin span{font-size:11.5px;letter-spacing:.06em;white-space:nowrap;padding:1px 7px;border-radius:7px;background:rgba(10,11,18,.72);color:#f3e6c6;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pin span b{margin-left:4px;font-weight:600;color:rgb(var(--amber))}
+.pin:hover,.pin:focus-visible,.pin.on{z-index:3}
+.pin:hover span,.pin:focus-visible span,.pin.on span,.pin.got span{opacity:1;transform:none}
+.pin.on i{width:16px;height:16px;box-shadow:0 0 0 2px #1a1206,0 0 0 4px rgb(var(--amber)),0 0 22px rgba(var(--amber),1);animation:pinBeat 1.6s ease-in-out infinite}
+.pin.got i{background:radial-gradient(circle at 40% 35%,#eaffd8,#8fcf6a 55%,#2e6a1a)}
+@keyframes pinBeat{50%{transform:scale(1.18)}}
+.soilh{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:16px 0 12px}
+.soilh b{font-size:18px;letter-spacing:.2em;color:#f6ecd4}
+.soilh small{font-size:12.5px;color:var(--dim)}
+@media (max-width:980px){.pin span{font-size:10px;padding:0 5px}.pin i{width:9px;height:9px}.pin.on i{width:12px;height:12px}}
+@media (prefers-reduced-motion:reduce){.pin.on i{animation:none}}
+
+/* ===== 活着的一棵树 ===== */
+main{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:20px;align-items:start}
+main>.hd,main>.note,main>.top{grid-column:1/-1}
+.stage{grid-column:1;grid-row:4/span 2;position:sticky;top:12px;height:calc(100vh - 230px);max-height:900px;min-height:540px;margin-top:10px;border-radius:20px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,rgba(40,48,80,.35),rgba(8,9,15,.55) 70%),linear-gradient(180deg,rgba(14,16,28,.55),rgba(10,9,8,.75));box-shadow:inset 0 0 0 1px rgba(var(--brass),.42),inset 0 0 0 5px rgba(0,0,0,.22),inset 0 0 0 6px rgba(var(--brass),.16),0 20px 44px rgba(0,0,0,.45)}
+#lay{grid-column:2;grid-row:4}
+#end{grid-column:2;grid-row:5}
+#tsvg{display:block;width:100%;height:100%;font-family:var(--serif)}
+#tsvg .gl{stroke:rgba(var(--brass),.55);stroke-width:1.2}
+#tsvg .soilimg{opacity:.85;filter:saturate(.8) brightness(.8)}
+#tsvg .tl{font-size:13px;letter-spacing:.06em;fill:#f3e6c6;paint-order:stroke;stroke:rgba(8,9,15,.85);stroke-width:3.5px;stroke-linejoin:round}
+#tsvg .tl.sm{font-size:11.5px}
+#tsvg .tl.soilt{font-size:11px;fill:rgba(236,229,214,.7);letter-spacing:.18em}
+#tsvg .tl.root-t{fill:#e9d6b4}
+#tsvg .tl.star-t{fill:#d9f2c4;font-size:12px}
+#tsvg .tl.br{font-size:12.5px}
+#tsvg .tl.pathb{fill:#ffd88a}
+#tsvg .tl.fruit-t{font-size:16px;letter-spacing:.3em;fill:#ffe3a8}
+#tsvg .tl.bt{font-size:11.5px;fill:#e8f2dc;letter-spacing:.04em}
+#tsvg .root{fill:none;stroke:#8a6a44;stroke-width:6;stroke-linecap:round}
+#tsvg .rootlet{fill:none;stroke:#7a5c3a;stroke-width:2;stroke-linecap:round}
+#tsvg .rootlet.thick{stroke-width:3.5}
+#tsvg .bark{fill:url(#bark);stroke:rgba(30,20,10,.6);stroke-width:1}
+#tsvg .sap{fill:none;stroke-width:1.6;opacity:.85;stroke-dasharray:4 7;animation:sapUp 2.4s linear infinite}
+#tsvg .ring{fill:none;stroke:#d8bc84;stroke-width:1.4}
+#tsvg .twig{fill:none;stroke:#6e5232;stroke-width:3;stroke-linecap:round}
+#tsvg .branch{fill:none;stroke:#6e5232;stroke-width:5;stroke-linecap:round}
+#tsvg .branch.pathb{stroke:#9a7a3a}
+#tsvg .lf{fill:#7fb35c;stroke:#2e4a1c;stroke-width:.6}
+#tsvg .knotc{fill:#cfe7a8;stroke:#2e4a1c;stroke-width:1}
+#tsvg .knotc.pathb{fill:#ffd88a;filter:url(#glow)}
+#tsvg .seed.float{animation:seedFloat 3.2s ease-in-out infinite}
+#tsvg .fallen .lf{fill:#8c7a4a;opacity:.5}
+#tsvg .fallen .fl:hover .lf{opacity:1;fill:#c9a86a}
+#tsvg .bud{cursor:pointer;outline:none}
+#tsvg .bud .stem{fill:none;stroke:rgba(150,200,140,.55);stroke-width:1.6;stroke-dasharray:3 3}
+#tsvg .bud .b{transform-box:fill-box;transform-origin:50% 60%;transition:transform .25s;animation:budIn .55s cubic-bezier(.3,1.6,.5,1) var(--d) backwards}
+#tsvg .bud .halo{fill:rgba(160,220,140,.12);stroke:rgba(190,240,170,.5);stroke-width:1;animation:haloPulse 2.6s ease-in-out var(--d) infinite alternate}
+#tsvg .bud:hover .b,#tsvg .bud:focus-visible .b,#tsvg .bud.hl .b{transform:scale(1.35)}
+#tsvg .bud:hover .tl,#tsvg .bud.hl .tl,#tsvg .bud:focus-visible .tl{fill:#fff;font-size:12.5px}
+#tsvg .bud.on .halo{fill:rgba(var(--amber),.25);stroke:rgb(var(--amber))}
+#tsvg .bud.pathb ellipse{fill:url(#fruitG)}
+#tsvg .bud.pick .b{animation:budPick .6s ease-out both}
+#tsvg .bud.drop{animation:budFall .9s cubic-bezier(.5,0,.8,.6) forwards;transform-box:fill-box;transform-origin:center}
+#tsvg .hint .arrow{stroke:rgba(var(--amber),.8);stroke-width:1.5;stroke-dasharray:4 4;animation:sapUp 1.2s linear infinite reverse}
+#tsvg .fruit{filter:url(#glow)}
+#tsvg .pop{transform-box:fill-box;transform-origin:center}
+#tsvg .grow .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn .9s ease-out .05s forwards}
+#tsvg .grow .pop,#tsvg .grow .lf,#tsvg .grow .tl{animation:popIn .6s cubic-bezier(.3,1.4,.5,1) .45s both;transform-box:fill-box;transform-origin:center}
+#tsvg.replay .lg .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawIn .8s ease-out forwards;animation-delay:calc(var(--li) * .16s)}
+#tsvg.replay .lg .pop,#tsvg.replay .lg .lf,#tsvg.replay .lg .tl{animation:popIn .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--li) * .16s + .3s);transform-box:fill-box;transform-origin:center}
+.op.hl{box-shadow:0 0 0 2px rgba(150,220,130,.9),0 10px 22px rgba(0,0,0,.45)}
+
+#tsvg .sky circle{fill:#fff6dc;opacity:.5;animation:twinkle var(--tw) ease-in-out infinite alternate}
+#tsvg .ghost path,#tsvg .ghost circle{fill:none;stroke:rgba(var(--brass),.13);stroke-width:1.4;stroke-dasharray:3 6}
+#tsvg .grass path{fill:none;stroke:rgba(150,190,120,.55);stroke-width:1.2;stroke-linecap:round}
+@keyframes twinkle{from{opacity:.15}to{opacity:.75}}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes popIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes budIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes haloPulse{from{opacity:.35}to{opacity:1}}
+@keyframes budPick{40%{transform:scale(1.8)}to{transform:scale(1.2)}}
+@keyframes budFall{to{transform:translate(var(--dx,0),320px) rotate(var(--rot,90deg));opacity:0}}
+@keyframes sapUp{to{stroke-dashoffset:-22}}
+@keyframes seedFloat{50%{transform:translate(200px,-104px)}}
+@media (max-width:1400px){.pg{grid-template-columns:minmax(0,1fr)}.side{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-items:start}main{grid-template-columns:330px minmax(0,1fr)}}
+@media (max-width:980px){.note{display:none}main{display:block}.stage{position:relative;top:auto;height:300px;min-height:0;margin:10px 0 0;border-radius:16px}}
+@media (prefers-reduced-motion:reduce){#tsvg *{animation:none!important}#tsvg .grow .draw,#tsvg.replay .lg .draw{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.bg i{transition:none}.end.on .tree::before,.end.on .tr,.end.on .tr.fruit .me{animation:none}}
 @media (max-width:980px){
   .top{background:rgba(10,11,18,.9);backdrop-filter:blur(6px)}
@@ -462,8 +549,9 @@ body{font-family:var(--serif);background:#0a0b12}
 <div class="pg"><main>
 <div class="hd"><div><small>前半生 · 样张</small><h1>一棵树</h1></div>
 <div class="acts"><button class="btn hot" data-a="fate">交给命运</button><button class="btn" data-a="reset">从头来</button></div></div>
-<p class="note">根是种族，每挑一枝，下一层从这一枝上长出来；叶子先长接着上一片的那几片，不合意可以换几片别的。哪一层都能点上头那一行回去换一枝，接不上的会落下来。小时候可能跟往后的旅伴照过面，至多两位，开局时她认得你，好感照旧从头走。牌面的字 Gemini 洗过一遍；设定、人名、地名照卡。</p>
+<p class="note">从一粒种子开始：先挑魂，再把它种进奥尔德兰的一片土，长出根、树液、年轮、树干和两枚芽，往后十二年每两年长出一枝，十八岁那天结果。这一棵树跟着你长，挑中的芽长出去，没挑的落到地上。点上头那一行能回去换一枝，接不上的会跟着落下来。小时候可能跟往后的旅伴照过面，至多两位，开局时她认得你，好感照旧从头走。</p>
 <div class="top"><div class="trail" id="trail"></div></div>
+<section class="stage" id="stage" aria-label="你这一棵树"><svg id="tsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -760 400 960" preserveAspectRatio="xMidYMid meet"></svg></section>
 <section class="lay" id="lay"></section>
 <section class="lay end" id="end"></section>
 </main>
@@ -479,18 +567,18 @@ body{font-family:var(--serif);background:#0a0b12}
 <script>
 /*DATA*/
 const STAT = [['STR', '力量'], ['DEX', '敏捷'], ['MANA', '魔力'], ['MIND', '精神'], ['VGR', '体魄'], ['FTH', '感应']];
-const LAYERS = [
-  { k: 'race', g: '根', h: '种族', q: '你生下来是哪一族？这是第一道岔路。' },
-  { k: 'sub', g: '干', h: '支系', q: '哪一支？' },
-  { k: 'place', g: '枝', h: '生在哪', q: '你在哪里睁开眼？' },
-  { k: 'soul', g: '结', h: '魂', q: '睁眼的那一刻，你记得什么？' },
-  { k: 'blood', g: '结', h: '血', q: '你身上流着什么样的血？' },
-  { k: 'month', g: '结', h: '生月', q: '你生在哪个月？' },
-  { k: 'org', g: '杈', h: '谁把你养大', q: '把你养大的，是什么样的人家？' },
-  { k: 'star', g: '芽', h: '命星', q: '你生来就带着两样说不清的东西，家里人只当是运气好，或者是个怪毛病，要到十八岁觉醒那天才叫得出它们的名字。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路；匾下那枚小印是苗，往后十二年里，有几片叶子会顺着它长出来。' },
-  { k: 's0', g: '叶', h: '六到八岁', slot: 0 }, { k: 's1', g: '叶', h: '八到十岁', slot: 1 }, { k: 's2', g: '叶', h: '十到十二岁', slot: 2 },
-  { k: 's3', g: '叶', h: '十二到十四岁', slot: 3 }, { k: 's4', g: '叶', h: '十四到十六岁', slot: 4 }, { k: 's5', g: '叶', h: '十六到十八岁', slot: 5 },
-  { k: 'dao', g: '果', h: '立道', q: '十二年里亮得最深的那一条，立起来。' },
+const LAYERS = [          // 12-05：照用户的说法排成一棵树长出来的次序——种子（魂）、种进哪片土（生在哪）、长出什么样的根（种族、支系），再往上是树液、年轮、树干、芽、十二年的枝，最后结果
+  { k: 'soul', g: '种', h: '魂', t: '一粒种子', q: '每一段前半生都从一粒种子开始。你的这一粒，是干干净净的新种，还是揣着另一个世界的记忆落下来的？' },
+  { k: 'place', g: '土', h: '生在哪', t: '种在哪里', q: '把种子种进奥尔德兰的哪一片土？先在地图上点一处，再挑那里的一个角落。' },
+  { k: 'race', g: '根', h: '种族', t: '长出什么样的根', q: '这片土里长得出哪几种根？你生来属于哪一族。' },
+  { k: 'sub', g: '须', h: '支系', t: '根须', q: '同一族的根也分好几支。你是哪一支？' },
+  { k: 'blood', g: '液', h: '血', t: '树液', q: '顺着根往上走的，是你身体里流淌的血脉。' },
+  { k: 'month', g: '轮', h: '生月', t: '第一道年轮', q: '你降生在一年里的哪个月份？' },
+  { k: 'org', g: '干', h: '谁把你养大', t: '树干', q: '树干长成什么样，要看扶着它的人。童年岁月里，你跟在什么人身边长大？' },
+  { k: 'star', g: '芽', h: '命星', t: '两枚芽', q: '你生来就带着两样说不清的东西，家里人只当是运气好，或者是个怪毛病，要到十八岁觉醒那天才叫得出它们的名字。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路；匾下那枚小印是苗，往后十二年里，有几片叶子会顺着它长出来。' },
+  { k: 's0', g: '枝', h: '六到八岁', slot: 0 }, { k: 's1', g: '枝', h: '八到十岁', slot: 1 }, { k: 's2', g: '枝', h: '十到十二岁', slot: 2 },
+  { k: 's3', g: '枝', h: '十二到十四岁', slot: 3 }, { k: 's4', g: '枝', h: '十四到十六岁', slot: 4 }, { k: 's5', g: '枝', h: '十六到十八岁', slot: 5 },
+  { k: 'dao', g: '果', h: '定下命路', t: '结果', q: '一路长大点得最亮的方向，就在今天结成果，定作你的命路吧。' },
 ];
 const OATH = [['守序善良', 'L', 'G'], ['中立善良', 'N', 'G'], ['混乱善良', 'C', 'G'], ['守序中立', 'L', 'N'], ['绝对中立', 'N', 'N'], ['混乱中立', 'C', 'N'], ['守序邪恶', 'L', 'E'], ['中立邪恶', 'N', 'E'], ['混乱邪恶', 'C', 'E']];
 const $ = (s) => document.querySelector(s), esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -571,10 +659,17 @@ function pathCard(id, c) {
 
 /* ---------- 长在哪 ---------- */
 const has = (a, x) => Array.isArray(a) && a.includes(x);
+/* 先种下去、再长根：这一处长得出哪几族、哪几支（照出生地的 need：race、orrace 整族都行，sub 只那几支） */
+const SUB_RACE = {}; NODES.forEach((n) => { if (n.L === 'sub') SUB_RACE[n.sub] = ((n.need || {}).race || [])[0]; });
+function placeNeed(c) { const P = c.place && c.place !== 'custom' ? BY['p_' + c.place] : null; return P ? (P.need || {}) : null; }
+function raceFits(r, c) { const nd = placeNeed(c); if (!nd) return true; return has(nd.race, r) || has(nd.orrace, r) || (nd.sub || []).some((s) => SUB_RACE[s] === r); }
+function subFits(sb, c) { const nd = placeNeed(c); if (!nd) return true; return has(nd.race, c.race) || has(nd.orrace, c.race) || has(nd.sub, sb); }
 function grows(n, c, L) {
   const nd = n.need || {};
-  if (L.k === 'sub') return has(nd.race, c.race);
+  if (L.k === 'race') return raceFits(n.race || 'custom', c);
+  if (L.k === 'sub') return has(nd.race, c.race) && subFits(n.sub, c);
   if (L.k === 'place') {
+    if (!c.race) return true;          // 12-05 起先挑出生地、后挑种族：种族那一层再照这一处挑
     if (c.race === 'truedragon') return has(nd.race, 'truedragon');
     if (c.race === 'custom') return n.id === 'p_elsewhere';
     return has(nd.race, c.race) || has(nd.sub, c.sub) || has(nd.orrace, c.race);
@@ -720,6 +815,19 @@ const chips = (n) => {
   if (n.star && !n.tier) o.push(`<span class="chip star">${'★'.repeat(n.star)}</span>`);
   return o.join('');
 };
+/* 种在哪里：一张奥尔德兰全图，一处一枚钉（同一座城的几处并成一枚），点开钉，底下摊开那里的几处 */
+let landSel = null;
+function soilHTML(list, c, on) {
+  const G = new Map(), loose = [];
+  for (const n of list) { const P = PINS[n.place]; if (!P) { loose.push(n); continue; } if (!G.has(P.land)) G.set(P.land, { land: P.land, x: P.x, y: P.y, items: [] }); G.get(P.land).items.push(n); }
+  const lands = [...G.values()], got = on && BY[on] && PINS[BY[on].place];
+  if (!landSel || !G.has(landSel)) landSel = got ? got.land : (lands.slice().sort((a, b) => b.items.length - a.items.length)[0] || {}).land;
+  const g = G.get(landSel), nm = (s) => s.split('·').pop();
+  const pins = lands.map((x) => `<button type="button" class="pin${x.land === landSel ? ' on' : ''}${x.items.some((n) => n.id === on) ? ' got' : ''}" style="left:${x.x}%;top:${x.y}%" data-land="${esc(x.land)}" aria-label="${esc(x.land)}，${x.items.length} 处"><i></i><span>${esc(nm(x.land))}${x.items.length > 1 ? `<b>${x.items.length}</b>` : ''}</span></button>`).join('');
+  return `<div class="soil"><img src="img/map_now.webp" alt="奥尔德兰全图" loading="lazy"><div class="pins">${pins}</div></div>
+<div class="soilh">${g ? `<b>${esc(g.land)}</b><small>这里有 ${g.items.length} 处可以把种子种下去</small>` : ''}</div>
+<div class="opts">${(g ? g.items : []).map((n) => optHTML(n, c, n.id === on)).join('')}${loose.map((n) => optHTML(n, c, n.id === on)).join('')}</div>`;
+}
 function optHTML(n, c, on, tag) {
   const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (n.img ? (n.kind ? '' : n.L === 'race' || n.L === 'soul' ? ' tall' : n.L === 'place' || n.L === 'org' ? ' wide' : '') : ' noimg') + (tag ? ' ' + tag : ''), img = n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
   let d = n.d || '';
@@ -739,7 +847,7 @@ function trailR() {
   const kn = $('#trail .knot.now'), tr = $('#trail'); if (kn) tr.scrollLeft = kn.offsetLeft - tr.clientWidth / 2 + kn.clientWidth / 2;
 }
 /* 章名：前半生 · 拉丁的树名 · 第几层（照建档“CAPUT II · DOMUS”那样写） */
-const LAT = { 根: 'Radix', 干: 'Truncus', 枝: 'Ramus', 结: 'Nodus', 杈: 'Furca', 芽: 'Gemma', 叶: 'Folium', 果: 'Fructus' };
+const LAT = { 种: 'Semen', 土: 'Terra', 根: 'Radix', 须: 'Radicula', 液: 'Sucus', 轮: 'Annulus', 干: 'Truncus', 芽: 'Gemma', 枝: 'Ramus', 果: 'Fructus' };
 const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII'];
 function capHTML(i, extra) { const L = LAYERS[i] || { g: '果' }; return `<div class="cap"><span>前半生</span> · ${LAT[L.g] || ''} · ${ROM[i + 1] || ''}${extra ? ` <span>· ${esc(extra)}</span>` : ''}</div>`; }
 /* 整页背后：生在哪一处就铺哪一处的画，没挑出生地以前铺“降生”那一张 */
@@ -753,6 +861,7 @@ function render() {
   trailR();
   side();
   bgFor();
+  stageR();
   if (cur >= LAYERS.length) return endPage();
   $('#end').classList.remove('on'); $('#lay').style.display = '';
   const L = LAYERS[cur];
@@ -767,6 +876,8 @@ function render() {
     if (c.fl.has('xz') && L.slot >= 3) q += '（你的少年押在星坠了，长得出来的是学院里的事）';
     body = P.head.map((n) => optHTML(n, c, n.id === on)).join('') + P.kids.map((n) => optHTML(n, c, n.id === on, 'kid')).join('') + shownO.map((n) => optHTML(n, c, n.id === on, P.kids.length ? 'other' : '')).join('');
     btns = `${P.others.length > nOther && !more ? `<button class="btn" data-a="reroll">换几片别的叶子</button><button class="btn" data-a="more">都摊开（${P.others.length} 片）</button>` : ''}`;
+  } else if (L.k === 'place') {
+    body = soilHTML(O.list, c, on);
   } else {
     const shown = more ? O.list : O.list.slice(0, ['race', 'sub', 'month'].includes(L.k) ? 12 : ['place', 'org'].includes(L.k) ? 8 : 6);
     body = shown.map((n) => optHTML(n, c, n.id === on)).join('');
@@ -774,7 +885,7 @@ function render() {
   }
   // 十二年那几格，章名后头写地名
   const PL = L.slot != null && c.place ? BY['p_' + treePl(c)] : null, lay = $('#lay');
-  lay.innerHTML = `${capHTML(cur, PL ? PL.t : '')}<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p><div class="opts${['race', 'soul'].includes(L.k) ? ' tall' + (L.k === 'soul' ? ' n2' : '') : ''}">${body}</div>
+  lay.innerHTML = `${capHTML(cur, PL ? PL.t : '')}<h2>${esc(L.t || L.h)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p>${L.k === 'place' ? body : `<div class="opts${['race', 'soul'].includes(L.k) ? ' tall' + (L.k === 'soul' ? ' n2' : '') : ''}">${body}</div>`}
 <div class="more">${btns}<button class="btn" data-a="her">交给她</button><button class="btn" data-a="write">这一枝我自己写</button></div>
 <div class="write${writing ? ' on' : ''}"><label for="w-t">写一句：这一枝是什么</label><input id="w-t" maxlength="60" placeholder="${L.k === 'race' ? '比如：雾里来的一族，眼睛是灰的，活得比精灵还长' : L.slot != null ? '比如：跟着隔壁的老钟表匠修了两年钟' : '写你自己的'}">
 <div class="row"><div><label for="w-g">它给什么</label><select id="w-g"><option value="st">一项属性 +4</option><option value="sk">一门本事</option><option value="mk">一道命路的痕</option><option value="who">一个人</option><option value="hook">一件背着的事</option></select></div>
@@ -799,7 +910,7 @@ function daoPage() {
   const c = ctx(cur), rank = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]);
   const top = rank[0][1], ties = rank.filter((x) => x[1] === top && top >= 3).map((x) => x[0]);
   const pk = picks.dao || {}, sel = pk.path || (ties.length === 1 ? ties[0] : null);
-  let h = capHTML(cur) + `<h2>立道<em>果</em></h2><p class="q">${top >= 3 ? '十二年里亮得最深的那一条，立起来。' : '哪一条都没亮够。到十八岁那天自己挑，称号多一枚“还没认路的”。'}</p>`;
+  let h = capHTML(cur) + `<h2>定下命路<em>果</em></h2><p class="q">${top >= 3 ? '十二年里亮得最深的那一条，立起来。' : '哪一条都没亮够。到十八岁那天自己挑，称号多一枚“还没认路的”。'}</p>`;
   if (ties.length > 1) h += `<p class="q">两扇门一样亮，挑一扇。没挑的那一扇留成兼修的苗头。</p><div class="ties">${ties.map((n) => `<button class="btn${sel === n ? ' hot' : ''}" data-tie="${n}">${n}</button>`).join('')}</div>`;
   if (sel) {
     const P = PBY[sel], src = (c.src[sel] || []).slice(-3), guide = c.fl.has('g_' + sel) ? ((GUIDE_BY[sel + '|' + c.place]) || P.who) : '还没有人认出来';
@@ -1044,7 +1155,7 @@ function goRow() {
 }
 function starPage() {
   const L = LAYERS[cur];
-  $('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.h)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p><div id="skbox"></div>`;
+  $('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t || L.h)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p><div id="skbox"></div>`;
   paint('L');
 }
 function paint(st, anim) {
@@ -1249,15 +1360,16 @@ function herPick(i, R) {
   const face = n.kind === 'xian' ? (r() < 0.75 ? 'a' : 'b') : faces ? faces[Math.floor(r() * faces.length)].face : 'a';
   picks[L.k] = { id: n.id, face }; cur = firstOpen();
 }
-function fate() { skReset(); picks = {}; rr = {}; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
+function fate() { justGrew = -2; skReset(); picks = {}; rr = {}; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
 
 /* ---------- 点击 ---------- */
 document.addEventListener('click', (e) => {
   const q = (a) => e.target.closest(`[data-${a}]`);
   let b;
   if ((b = q('sk'))) { skClick(b); return; }
-  if ((b = q('face'))) return choose(cur, b.dataset.id, b.dataset.face);
-  if ((b = q('op'))) { const id = b.dataset.op, n = options(cur).list.find((x) => x.id === id); if (!n) return; if (n.two || n.b) { faceOf = faceOf === id ? null : id; return render(); } return choose(cur, id, 'a'); }
+  if ((b = q('face'))) return growChoose(cur, b.dataset.id, b.dataset.face);
+  if ((b = q('land'))) { landSel = b.dataset.land; render(); const o = $('#lay .soilh'); if (o) o.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  if ((b = q('op'))) { const id = b.dataset.op, n = options(cur).list.find((x) => x.id === id); if (!n) return; if (n.two || n.b) { faceOf = faceOf === id ? null : id; render(); if (b.closest('svg')) { const cd = $(`#lay .op[data-op="${CSS.escape(id)}"]`); if (cd) cd.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; } return growChoose(cur, id, 'a'); }
   if ((b = q('go'))) { const i = +b.dataset.go; if (!picks[LAYERS[i].k] && i !== firstOpen()) return; cur = i; more = false; writing = false; faceOf = null; return render(); }
   if ((b = q('tie'))) { picks.dao = Object.assign({}, picks.dao || {}, { path: b.dataset.tie }); return daoPage(); }
   if ((b = q('pp'))) { ov.path = b.dataset.pp; return endPage(); }
@@ -1302,5 +1414,155 @@ window.__tree = { picks: () => picks, ctx, options, slotParts, fate, choose, fru
     keep: (st, k, id) => skKeep(st, k, id, st === 'L' ? ctx(SI) : ctx(LAYERS.length)),
     draw: (st, k) => { const Z = zd(st, k, st === 'L' ? ctx(SI) : ctx(LAYERS.length)); const n = draw(Z, k); Z.D.rv = Z.D.n; return n; },
     store: () => STORE, pool: (k) => poolOf(k, ctx(SI)), paint: (st) => paint(st), SI } };
-cur = firstOpen(); render();
+/* ===== 12-05：活着的一棵树（用户：“从挑选一棵种子（魂），种下了不同的地方（出身地），长出了自己独特的根（种族）……玩家每一次都能选择一个芽儿，然后选择后的芽儿成长，未选择的脱落，全程动态”）
+   世界坐标：宽 400，地面 y=0，往下是土和根，往上是树干、芽、六格的枝、果。每一层挑过的东西画在它的位置上；这一层能挑的画成芽，挑中的那一枚长成下一截，别的落到地上，留着当没走的那几条。 */
+const ST_W = 400, ST_TOP = -800, ST_BOT = 200;
+const SLOT_Y = (s) => -205 - 80 * s;
+const SAP = { bl_n: '#b08850', bl_g: '#f3cd63', bl_o: '#d8b25a', bl_x: '#a98bc4', bl_d: '#e2614a', bl_p: '#f1ead2', bl_r: '#86c86a', bl_h: '#f08a3a' };
+let stView = null, stAnim = 0, justGrew = -1, stFalling = false;
+const stEsc = (s) => esc(String(s == null ? '' : s));
+const stCut = (s, n) => { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+/* 这一层的芽长在哪儿、往哪边散开 */
+function budSpots(L, n) {
+  const fan = (cx, cy, r, a0, a1, k) => Array.from({ length: k }, (_, j) => { const a = (a0 + (a1 - a0) * (k === 1 ? .5 : j / (k - 1))) * Math.PI / 180, rr = r + (k > 6 && j % 2 ? 44 : 0); return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; });
+  if (L.k === 'soul') return Array.from({ length: n }, (_, j) => [200 + (j - (n - 1) / 2) * 130, -150]);
+  if (L.k === 'race') return fan(200, 18, 96, 160, 20, n);
+  if (L.k === 'sub') return fan(200, 96, 66, 165, 15, n);
+  if (L.k === 'blood') return fan(200, -40, 96, 200, 340, n);
+  if (L.k === 'month') return Array.from({ length: n }, (_, j) => { const a = (-90 + j * 360 / n) * Math.PI / 180; return [200 + 112 * Math.cos(a), -96 + 72 * Math.sin(a)]; });
+  if (L.k === 'org') return fan(200, -150, 108, 200, 340, n);
+  if (L.slot != null) return fan(200, SLOT_Y(L.slot) + 10, 108, 205, 335, n);
+  return [];
+}
+function budAnchor(L) {
+  return { soul: [200, -150], race: [200, 18], sub: [200, 96], blood: [200, -40], month: [200, -96], org: [200, -150] }[L.k] || (L.slot != null ? [200, SLOT_Y(L.slot) + 10] : [200, -100]);
+}
+function tipY(L) {
+  if (!L) return -560;
+  return { soul: -150, place: -70, race: 70, sub: 110, blood: -40, month: -96, org: -150, star: -178, dao: -690 }[L.k] ?? (L.slot != null ? SLOT_Y(L.slot) - 30 : -300);
+}
+function leafPath(x, y, rot, s) { return `<path class="lf" d="M0 0C${4 * s} ${-6 * s} ${4 * s} ${-14 * s} 0 ${-20 * s}C${-4 * s} ${-14 * s} ${-4 * s} ${-6 * s} 0 0Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"/>`; }
+function stageR() {
+  const svg = $('#tsvg'); if (!svg) return;
+  const end = cur >= LAYERS.length, c = ctx(LAYERS.length), parts = [], fallen = [];
+  const at = (i) => { const p = picks[LAYERS[i].k]; return p && p.id !== '-' ? p : null; };
+  const nm = (i) => { const p = at(i); if (!p) return ''; const n = nodeOf(p, ctx(i)); return faceName(n, p); };
+  const idx = (k) => LAYERS.findIndex((L) => L.k === k);
+  const grp = (i, body) => parts.push(`<g class="lg${i === justGrew ? ' grow' : ''}" style="--li:${i}">${body}</g>`);
+  const lab = (x, y, t, cls, anchor) => `<text class="tl ${cls || ''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || 'middle'}">${stEsc(t)}</text>`;
+  /* 土：出生地的画铺在地面以下 */
+  const pi = idx('place'), pp = at(pi), PN = pp && c.place ? BY['p_' + treePl(c)] : null;
+  parts.push(`<defs><linearGradient id="soilFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0b12" stop-opacity=".15"/><stop offset=".7" stop-color="#0a0b12" stop-opacity=".75"/><stop offset="1" stop-color="#0a0b12" stop-opacity="1"/></linearGradient>
+<linearGradient id="bark" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4a321e"/><stop offset=".55" stop-color="#6e5232"/><stop offset="1" stop-color="#7e8a4e"/></linearGradient>
+<radialGradient id="budG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f6ffe0"/><stop offset=".5" stop-color="#9fd47a"/><stop offset="1" stop-color="#3f7a2a"/></radialGradient>
+<radialGradient id="fruitG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff2c4"/><stop offset=".45" stop-color="#f0b445"/><stop offset="1" stop-color="#7a4a10"/></radialGradient>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="soilClip"><rect x="0" y="0" width="400" height="${ST_BOT}"/></clipPath><clipPath id="fruitClip"><circle cx="200" cy="-722" r="20"/></clipPath></defs>`);
+  const sr = rnd('sky'), stars = Array.from({ length: 46 }, () => `<circle cx="${(sr() * 400).toFixed(0)}" cy="${(ST_TOP + sr() * 760).toFixed(0)}" r="${(.4 + sr() * 1.1).toFixed(1)}" style="--tw:${(2 + sr() * 4).toFixed(1)}s"/>`).join('');
+  const ghost = `<path d="M200 0V-700"/>${[0, 1, 2, 3, 4, 5].map((k) => { const y = SLOT_Y(k), sd = k % 2 ? 1 : -1; return `<path d="M200 ${y}C${200 + sd * 40} ${y - 6} ${200 + sd * 86} ${y - 18} ${200 + sd * 124} ${y - 40}"/>`; }).join('')}<circle cx="200" cy="-722" r="24"/>`;
+  const gr = rnd('grass'), grass = Array.from({ length: 34 }, (_, j) => { const x = 6 + j * 11.6 + gr() * 6, h = 4 + gr() * 7; return `<path d="M${x.toFixed(1)} 0q${(gr() * 4 - 2).toFixed(1)} ${(-h / 2).toFixed(1)} ${(gr() * 6 - 3).toFixed(1)} ${(-h).toFixed(1)}"/>`; }).join('');
+  parts.push(`<g class="sky">${stars}</g><g class="ghost">${ghost}</g><g class="grass">${grass}</g><path class="gl" d="M0 0H400"/>`);
+  grp(pi, `<g clip-path="url(#soilClip)">${PN && PN.img ? `<image class="soilimg" href="img/${PN.img}.webp" x="-40" y="-10" width="480" height="320" preserveAspectRatio="xMidYMid slice"/>` : ''}<rect x="0" y="0" width="400" height="${ST_BOT}" fill="url(#soilFade)"/></g>
+${PN ? lab(12, 22, stCut(PN.t, 14), 'soilt', 'start') : ''}`);
+  /* 种子 */
+  const si = idx('soul'), sp = at(si);
+  if (sp) {
+    const planted = !!pp, sy = planted ? -4 : -96, star = sp.id === 'so_e';
+    grp(si, `<g class="seed${planted ? '' : ' float'}" transform="translate(200 ${sy})"><ellipse class="pop" rx="11" ry="8" fill="${star ? '#c9b6ff' : '#c89a5a'}" stroke="#2a1a0a" stroke-width="1.2"/>${star ? '<path class="pop" d="M0-15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" filter="url(#glow)"/>' : ''}</g>${planted ? '' : lab(200, sy - 22, nm(si), 'nm')}`);
+  }
+  /* 根和根须 */
+  const ri = idx('race');
+  if (at(ri)) grp(ri, `<path class="root draw" pathLength="1" d="M200 2C200 30 186 52 194 78S205 108 200 124"/><path class="rootlet draw" pathLength="1" d="M196 40C180 52 166 58 150 74"/><path class="rootlet draw" pathLength="1" d="M198 62C214 74 228 80 246 86"/>${lab(214, 132, nm(ri), 'nm root-t', 'start')}`);
+  const bi = idx('sub');
+  if (at(bi)) grp(bi, `<path class="rootlet thick draw" pathLength="1" d="M196 96C176 112 150 122 122 150"/><path class="rootlet draw" pathLength="1" d="M200 112C220 128 244 140 270 160"/><path class="rootlet draw" pathLength="1" d="M150 74C138 90 126 98 106 104"/>${lab(118, 168, nm(bi), 'nm root-t', 'middle')}`);
+  /* 树干：从地面一直长到这时候长到的地方 */
+  const oi = idx('org'), lastSlot = LAYERS.reduce((m, L, i) => (L.slot != null && at(i) ? Math.max(m, L.slot) : m), -1);
+  const bl = at(idx('blood')), sap = bl ? (SAP[bl.id] || '#b08850') : '#b08850';
+  const topY = at(oi) ? (lastSlot >= 0 ? SLOT_Y(lastSlot) - 18 : -172) : (bl ? -46 : (sp && pp ? -18 : 0));
+  if (sp && pp) {
+    const wBase = at(oi) ? 22 : 7;
+    parts.push(`<g class="trunk"><path class="bark" d="M${200 - wBase / 2} 2C${200 - wBase / 2} ${topY * .4} ${200 - 3} ${topY * .8} 198 ${topY}L202 ${topY}C${203} ${topY * .8} ${200 + wBase / 2} ${topY * .4} ${200 + wBase / 2} 2Z"/><path class="sap" d="M200 0V${topY + 6}" stroke="${sap}"/></g>`);
+  }
+  const di = idx('blood');
+  if (bl) grp(di, `<circle class="pop" cx="216" cy="-24" r="4.5" fill="${sap}" filter="url(#glow)"/>${lab(226, -20, nm(di), 'nm', 'start')}`);
+  const mi = idx('month');
+  if (at(mi)) grp(mi, `<ellipse class="ring pop" cx="200" cy="-58" rx="${at(oi) ? 16 : 9}" ry="4"/>${lab(184, -54, nm(mi), 'nm sm', 'end')}`);
+  if (at(oi)) grp(oi, `${lab(182, -118, stCut(nm(oi), 9), 'nm', 'end')}<path class="twig draw" pathLength="1" d="M205 -96C224 -108 236 -116 250 -132"/>${leafPath(250, -132, 40, 1)}`);
+  /* 两枚芽：命星 */
+  const xi = idx('star'), xp = at(xi);
+  if (xp && (c.spec || c.pas)) grp(xi, `<g class="pop"><path class="twig" d="M198 -172C186 -180 176 -186 166 -196"/><ellipse cx="164" cy="-199" rx="7" ry="10" fill="url(#budG)" filter="url(#glow)" transform="rotate(-35 164 -199)"/></g><g class="pop"><path class="twig" d="M202 -172C214 -180 224 -186 234 -196"/><ellipse cx="236" cy="-199" rx="7" ry="10" fill="url(#budG)" filter="url(#glow)" transform="rotate(35 236 -199)"/></g>
+${c.spec ? lab(156, -210, stCut(c.spec.n, 7), 'nm star-t', 'end') : ''}${c.pas ? lab(244, -210, stCut(c.pas.n, 7), 'nm star-t', 'start') : ''}`);
+  /* 六格的枝 */
+  LAYERS.forEach((L, i) => {
+    if (L.slot == null || !at(i)) return;
+    const y = SLOT_Y(L.slot), side = L.slot % 2 ? 1 : -1, ex = 200 + side * 124, ey = y - 40, n = nodeOf(at(i), ctx(i));
+    const r = rnd(n.id || 'x'), leaves = [0, 1, 2, 3].map((k) => leafPath(ex + side * (k * 7 - 6) + (r() - .5) * 8, ey + (r() - .5) * 14, side * (30 + k * 22) + (r() - .5) * 20, .9 + r() * .3)).join('');
+    const path = n.kind ? ' pathb' : '';
+    grp(i, `<path class="branch draw${path}" pathLength="1" d="M200 ${y}C${200 + side * 40} ${y - 6} ${200 + side * 86} ${y - 18} ${ex} ${ey}"/>${leaves}<circle class="knotc pop${path}" cx="${ex}" cy="${ey}" r="4.5"/>${lab(ex + side * 4, ey - 26, stCut(nm(i), 10), 'nm br' + path, side < 0 ? 'start' : 'end')}`);
+  });
+  /* 果 */
+  const fi = idx('dao');
+  if (end || at(fi)) {
+    const F = fruit(c), P = F.path ? PBY[F.path] : null;
+    grp(fi, `<path class="branch draw" pathLength="1" d="M200 ${SLOT_Y(5) - 18}C200 -660 200 -685 200 -698"/><path class="twig draw" pathLength="1" d="M200 -676C180 -686 166 -700 150 -708"/><path class="twig draw" pathLength="1" d="M200 -676C220 -686 234 -700 250 -708"/>${leafPath(150, -708, -60, 1.1)}${leafPath(250, -708, 60, 1.1)}${leafPath(136, -700, -100, .9)}${leafPath(264, -700, 100, .9)}
+<g class="fruit pop"><circle cx="200" cy="-722" r="24" fill="url(#fruitG)" filter="url(#glow)"/>${P ? `<image href="img/path_${P.k}.webp" x="180" y="-742" width="40" height="40" clip-path="url(#fruitClip)" opacity=".92"/>` : ''}</g>${lab(200, -760, P ? P.n : '还没认路', 'nm fruit-t')}`);
+  }
+  /* 地上落着的：每一层没挑的那几枚 */
+  LAYERS.forEach((L, i) => {
+    const p = at(i); if (!p || L.k === 'star' || L.k === 'dao' || (i === cur && !end)) return;
+    const rest = options(i).list.filter((x) => x.id !== p.id).slice(0, 3);
+    rest.forEach((x, j) => { const r = rnd(x.id + j); fallen.push(`<g class="fl"><title>${stEsc(x.t)}</title>${leafPath(14 + r() * 372, 3 + r() * 10, 70 + r() * 220, .55 + r() * .25)}</g>`); });
+  });
+  /* 这一层的芽 */
+  let buds = '';
+  const L = LAYERS[cur];
+  if (!end && L && L.k !== 'star' && L.k !== 'dao' && L.k !== 'place') {
+    const O = options(cur), list = (O.parts ? [...O.parts.head, ...O.parts.kids, ...O.parts.others.slice(0, 2)] : O.list.slice(0, L.k === 'org' ? 8 : 12));
+    const spots = budSpots(L, list.length), on = (picks[L.k] || {}).id;
+    buds = list.map((n, j) => {
+      const [x, y] = spots[j] || [200, -100], under = y > 0, ax = budAnchor(L), dx = x - ax[0], dy = y - ax[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+      const txt = stCut(n.t, 7), tw = txt.length * 11.5 + 4, vb = stView || [0, 0, 400, 0];
+      let side = Math.abs(ux) < .35 ? 'middle' : ux > 0 ? 'start' : 'end', lx = x + ux * 20, ly = y + uy * 20 + (Math.abs(uy) > .6 ? (uy > 0 ? 8 : 0) : 4);
+      const lo = Math.min(0, vb[0]) + 4, hi = Math.max(400, vb[0] + vb[2]) - 4;          // 字别出了框：贴边的改到芽底下居中
+      if ((side === 'end' && lx - tw < lo) || (side === 'start' && lx + tw > hi) || (side === 'middle' && (lx - tw / 2 < lo || lx + tw / 2 > hi))) { side = 'middle'; lx = Math.max(lo + tw / 2, Math.min(hi - tw / 2, x)); ly = y + (under ? 26 : -18); }
+      return `<g class="bud${n.id === on ? ' on' : ''}${n.kind ? ' pathb' : ''}" data-op="${stEsc(n.id)}" tabindex="0" role="button" aria-label="${stEsc(n.t)}" style="--d:${(j * .07).toFixed(2)}s"><path class="stem" d="M${(200 + (x - 200) * .35).toFixed(1)} ${(tipY(L) * .6 + y * .4).toFixed(1)}Q${x.toFixed(1)} ${(y + (under ? -18 : 18)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}"/><g class="b"><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8" ry="11" fill="url(#budG)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" class="halo"/></g>${lab(lx, ly, txt, 'bt', side)}</g>`;
+    }).join('');
+  }
+  if (L && L.k === 'place' && !end) buds = `<g class="hint"><path d="M200 -84V-22" class="arrow"/>${lab(200, -40, '点地图，把它种下去', 'bt')}</g>`;
+  svg.innerHTML = parts.join('') + `<g class="fallen">${fallen.join('')}</g><g class="buds">${buds}</g>`;
+  svg.classList.toggle('replay', end && justGrew === -2);
+  justGrew = -1;
+  stCamera(end ? null : L);
+}
+/* 镜头：整棵放得下就整棵，放不下（手机）就跟着这时候长到的地方 */
+function stCamera(L) {
+  const svg = $('#tsvg'), box = svg.getBoundingClientRect(); if (!box.width) return;
+  const fullH = ST_BOT - ST_TOP, unitsH = ST_W * box.height / box.width;
+  let vb;
+  if (unitsH >= fullH * .9) vb = [0, ST_TOP + (fullH - unitsH) / 2, ST_W, unitsH];
+  else { const fy = L ? tipY(L) : -300, h = Math.max(unitsH, 260), w = h * box.width / box.height; let y = fy - h * .55; y = Math.max(ST_TOP, Math.min(ST_BOT - h, y)); vb = [200 - w / 2, y, w, h]; if (!L) vb = [200 - (fullH * box.width / box.height) / 2, ST_TOP, fullH * box.width / box.height, fullH]; }
+  const from = stView || vb; stView = vb;
+  cancelAnimationFrame(stAnim);
+  const t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 750;
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = from.map((a, j) => a + (vb[j] - a) * e); svg.setAttribute('viewBox', v.map((x) => x.toFixed(1)).join(' ')); if (k < 1) stAnim = requestAnimationFrame(step); };
+  stAnim = requestAnimationFrame(step);
+}
+/* 挑中一枚：它亮一下长出去，别的芽落到地上，再往下一层 */
+function growChoose(i, id, face) {
+  if (stFalling) return;
+  const svg = $('#tsvg'), buds = svg ? [...svg.querySelectorAll('.bud')] : [];
+  if (!buds.length || matchMedia('(prefers-reduced-motion: reduce)').matches) { justGrew = i; return choose(i, id, face); }
+  stFalling = true;
+  buds.forEach((b) => { if (b.dataset.op === id) b.classList.add('pick'); else { b.style.setProperty('--dx', ((Math.random() - .5) * 60).toFixed(0) + 'px'); b.style.setProperty('--rot', ((Math.random() - .5) * 160).toFixed(0) + 'deg'); b.classList.add('drop'); } });
+  setTimeout(() => { stFalling = false; justGrew = i; choose(i, id, face); }, 620);
+}
+/* 牌和芽互相点亮 */
+document.addEventListener('mouseover', (e) => {
+  const t = e.target.closest && e.target.closest('[data-op]'), id = t ? t.dataset.op : null;
+  document.querySelectorAll('.hl').forEach((x) => { if (x.dataset.op !== id) x.classList.remove('hl'); });
+  if (id) document.querySelectorAll(`[data-op="${CSS.escape(id)}"]`).forEach((x) => x.classList.add('hl'));
+});
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('bud')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+addEventListener('resize', () => { stView = null; stCamera(cur >= LAYERS.length ? null : LAYERS[cur]); });
+cur = firstOpen(); render();          // 开页：等一棵树那一段也定义好了再画
 </script></body></html>
