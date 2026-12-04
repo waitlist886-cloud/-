@@ -11,9 +11,9 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="holy"]{--c:#85E6A8}
 .sz-map.sz-map.sz-map[data-e="moon"] .ml [data-z="geo"]{--c:#9AA0C0}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="神渡城"]{--x:50.0%;--y:48.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="神渡城"] input:checked){--fx:0.5;--fy:0.48;--n:"神渡城";--r:"巨城 · 主要";--lv:"1020 年起";--d:"星坑盆地正中，北来的凛河、西来的烬河、东来的吟河在城底下汇成一条往南流";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="神渡城"] input:checked){--fx:0.5;--fy:0.48;--n:"神渡城";--r:"巨城 · 主要";--lv:"1020 年起";--d:"星坑盆地正中，北来的凛河、西来的烬河、东来的吟河在城底下汇成一条往南流";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m001.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星坑盆地"]{--x:50.0%;--y:48.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星坑盆地"] input:checked){--fx:0.5;--fy:0.48;--n:"星坑盆地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两陆当中，坑沿一圈缓坡，坑底是河，神骨埋在河床下，兽不爱往里走";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星坑盆地"] input:checked){--fx:0.5;--fy:0.48;--n:"星坑盆地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两陆当中，坑沿一圈缓坡，坑底是河，神骨埋在河床下，兽不爱往里走";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m002.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="坛心岛与七十二坛"]{--x:50.0%;--y:48.0%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="坛心岛与七十二坛"] input:checked){--fx:0.5;--fy:0.48;--n:"坛心岛与七十二坛";--r:"圣地 · 次要";--lv:"3000 年起";--d:"神渡城底下三河汇流处的河心岛，七十二座坛围着当中的万神坛（也叫盟坛），坐渡船过去";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="客星城"]{--x:50.0%;--y:48.0%;--c:#5CD6D2;--t:3}
@@ -21,11 +21,11 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="凛河"]{--x:50.0%;--y:43.57%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="凛河"] input:checked){--fx:0.5;--fy:0.4357;--n:"凛河";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"从北边来，在神渡城底下跟烬河、吟河汇成一条";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="烬河"]{--x:38.0%;--y:57.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="烬河"] input:checked){--fx:0.38;--fy:0.57;--n:"烬河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"从西边来，在神渡城底下汇入";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="烬河"] input:checked){--fx:0.38;--fy:0.57;--n:"烬河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"从西边来，在神渡城底下汇入";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m006.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="吟河"]{--x:52.27%;--y:46.79%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="吟河"] input:checked){--fx:0.5227;--fy:0.4679;--n:"吟河";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"从东边来，从盆地东边的坑沿上流进来，在神渡城底下汇入，上游十几天船程的山脚下有一串深潭";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="凛烬吟三河合流"]{--x:55.55%;--y:72.4%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="凛烬吟三河合流"] input:checked){--fx:0.5555;--fy:0.724;--n:"凛烬吟三河合流";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"凛河、烬河、吟河在神渡城底下汇成一条，往南流";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="凛烬吟三河合流"] input:checked){--fx:0.5555;--fy:0.724;--n:"凛烬吟三河合流";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"凛河、烬河、吟河在神渡城底下汇成一条，往南流";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m008.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="吟河上游的深潭"]{--x:60.36%;--y:38.0%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="吟河上游的深潭"] input:checked){--fx:0.6036;--fy:0.38;--n:"吟河上游的深潭";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"神渡往吟河上游撑十几天船，吟河从浮岩峡谷南头的山脚底下出来的地方，一串深潭一口接一口往下落，船家叫它盐潭";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白石台地"]{--x:52.73%;--y:50.86%;--c:#C96A6A;--t:3}
@@ -33,9 +33,9 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白石平原"]{--x:61.36%;--y:52.86%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白石平原"] input:checked){--fx:0.6136;--fy:0.5286;--n:"白石平原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"东陆当中一大片平原，西头是神渡东边的坡（白石台地），东头是金冕城，北边是星冠丘陵，南边是牧野和南方粮原";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金冕城"]{--x:69.0%;--y:53.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金冕城"] input:checked){--fx:0.69;--fy:0.53;--n:"金冕城";--r:"巨城 · 主要";--lv:"1020 年至 8040 年";--d:"东陆白石平原的东头，王道的东端";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金冕城"] input:checked){--fx:0.69;--fy:0.53;--n:"金冕城";--r:"巨城 · 主要";--lv:"1020 年至 8040 年";--d:"东陆白石平原的东头，王道的东端";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m012.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白冠城"]{--x:53.91%;--y:54.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白冠城"] input:checked){--fx:0.5391;--fy:0.54;--n:"白冠城";--r:"城 · 主要";--lv:"8060 年起";--d:"东陆白石平原的西头，神渡城往东走十来天，王道从它的圣荫底下穿过去";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白冠城"] input:checked){--fx:0.5391;--fy:0.54;--n:"白冠城";--r:"城 · 主要";--lv:"8060 年起";--d:"东陆白石平原的西头，神渡城往东走十来天，王道从它的圣荫底下穿过去";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m013.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="王道"]{--x:60.45%;--y:52.86%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="王道"] input:checked){--fx:0.6045;--fy:0.5286;--n:"王道";--r:"路 · 次要";--lv:"3040 年起";--d:"从金冕城的西门出去，横过白石平原，上白石台地，下坡到神渡城东边的坡上，宽得并排走四辆车，一天的路一座驿站（4100年以后是祭火院）";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="王道第八座祭火院"]{--x:55.23%;--y:52.86%;--c:#85E6A8;--t:3}
@@ -57,15 +57,15 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南方粮原"]{--x:63.64%;--y:66.07%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南方粮原"] input:checked){--fx:0.6364;--fy:0.6607;--n:"南方粮原";--r:"自然 · 次要";--lv:"3000 年起";--d:"白石平原再往南、牧野的南边";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星冠丘陵"]{--x:68.99%;--y:47.96%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星冠丘陵"] input:checked){--fx:0.6899;--fy:0.4796;--n:"星冠丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆当中，白石平原北边的一片丘陵，坡缓，泉多，圣印湖在它东边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星冠丘陵"] input:checked){--fx:0.6899;--fy:0.4796;--n:"星冠丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆当中，白石平原北边的一片丘陵，坡缓，泉多，圣印湖在它东边";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m024.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星冠圣城"]{--x:63.0%;--y:40.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星冠圣城"] input:checked){--fx:0.63;--fy:0.4;--n:"星冠圣城";--r:"城 · 主要";--lv:"5600 年起";--d:"星冠丘陵当中，七十二位神一位一座殿，殿是给人进的";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星冠圣城"] input:checked){--fx:0.63;--fy:0.4;--n:"星冠圣城";--r:"城 · 主要";--lv:"5600 年起";--d:"星冠丘陵当中，七十二位神一位一座殿，殿是给人进的";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m025.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="三橡院"]{--x:63.0%;--y:43.0%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="三橡院"] input:checked){--fx:0.63;--fy:0.43;--n:"三橡院";--r:"圣地 · 次要";--lv:"4100 年起";--d:"星冠丘陵往南那条路上的第三座祭火院，门口三棵老橡树";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="圣印湖"]{--x:70.0%;--y:42.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="圣印湖"] input:checked){--fx:0.7;--fy:0.42;--n:"圣印湖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星冠丘陵东边，原初之森林界的白石从这里一直排到风啸高原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="圣印湖"] input:checked){--fx:0.7;--fy:0.42;--n:"圣印湖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星冠丘陵东边，原初之森林界的白石从这里一直排到风啸高原";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m027.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="曜冠山脉"]{--x:60.0%;--y:25.39%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="曜冠山脉"] input:checked){--fx:0.6;--fy:0.2539;--n:"曜冠山脉";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆北边横着的一道大山脉，隔开北边的雪原和当中的平原，南麓是五国和贾曼尼，北边下去是化圣雪原";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="曜冠山脉"] input:checked){--fx:0.6;--fy:0.2539;--n:"曜冠山脉";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆北边横着的一道大山脉，隔开北边的雪原和当中的平原，南麓是五国和贾曼尼，北边下去是化圣雪原";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m028.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="贾曼尼"]{--x:53.86%;--y:30.36%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="贾曼尼"] input:checked){--fx:0.5386;--fy:0.3036;--n:"贾曼尼";--r:"城 · 次要";--lv:"3001 年起";--d:"曜冠山脉南麓路口的山坳里，从北边雪原下到平原只有这一条路，城门开在路上，城门底下的路当中有一块浮着的石头";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="曜冠山的悬桥"]{--x:55.23%;--y:28.93%;--c:#C96A6A;--t:3}
@@ -89,15 +89,15 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="银泉"]{--x:61.14%;--y:34.14%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="银泉"] input:checked){--fx:0.6114;--fy:0.3414;--n:"银泉";--r:"圣地 · 次要";--lv:"1020 年起";--d:"浮岩峡谷最高那一块浮岩上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="化圣雪原"]{--x:45.0%;--y:19.41%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="化圣雪原"] input:checked){--fx:0.45;--fy:0.1941;--n:"化圣雪原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两块大陆北边、曜冠山脉以北的一大片雪原，北边正中，挨着接缝的北头，再往北是终北的断谷";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="化圣雪原"] input:checked){--fx:0.45;--fy:0.1941;--n:"化圣雪原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两块大陆北边、曜冠山脉以北的一大片雪原，北边正中，挨着接缝的北头，再往北是终北的断谷";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m040.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="霜线"]{--x:31.82%;--y:15.36%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="霜线"] input:checked){--fx:0.3182;--fy:0.1536;--n:"霜线";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"横在北边雪原上的一条线，线以北祭火点不着、没有人住，镜湖学城北边也有，守北的军团驻在那里";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="寒天之钉"]{--x:56.0%;--y:8.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="寒天之钉"] input:checked){--fx:0.56;--fy:0.08;--n:"寒天之钉";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"北边天际线上几根湛蓝的晶柱，捅进云里，柱底下时间走得慢";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="寒天之钉"] input:checked){--fx:0.56;--fy:0.08;--n:"寒天之钉";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"北边天际线上几根湛蓝的晶柱，捅进云里，柱底下时间走得慢";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m042.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="终北的断谷"]{--x:45.0%;--y:10.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="终北的断谷"] input:checked){--fx:0.45;--fy:0.1;--n:"终北的断谷";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"化圣雪原再往北";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="终北的断谷"] input:checked){--fx:0.45;--fy:0.1;--n:"终北的断谷";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"化圣雪原再往北";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m043.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="赤金纪的黄金城"]{--x:50.0%;--y:6.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="赤金纪的黄金城"] input:checked){--fx:0.5;--fy:0.06;--n:"赤金纪的黄金城";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"终北的断谷再往北";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="赤金纪的黄金城"] input:checked){--fx:0.5;--fy:0.06;--n:"赤金纪的黄金城";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"终北的断谷再往北";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m044.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雪原北缘的冰川"]{--x:47.27%;--y:13.93%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雪原北缘的冰川"] input:checked){--fx:0.4727;--fy:0.1393;--n:"雪原北缘的冰川";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"化圣雪原北缘的冰川，冰川上长着成片的冰晶林，风一过满山都响，冰川底下坐着橙冰的元素君王";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="月银原"]{--x:41.14%;--y:12.0%;--c:#9AA0C0;--t:3}
@@ -117,7 +117,7 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北海的大气旋"]{--x:18.18%;--y:6.43%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北海的大气旋"] input:checked){--fx:0.1818;--fy:0.0643;--n:"北海的大气旋";--r:"自然 · 次要";--lv:"到 7000 年为止";--d:"西陆北边海上，长船绕它半圈要走一个夏天，从峡湾的山上望出去从这一头的天边压到那一头";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="北辰塔"]{--x:17.0%;--y:14.0%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北辰塔"] input:checked){--fx:0.17;--fy:0.14;--n:"北辰塔";--r:"塔 · 主要";--lv:"7150 年起";--d:"西陆西北角的峭壁上，镜湖学城往北走十几天，塔锚在峭壁上，塔身悬在海面上头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="北辰塔"] input:checked){--fx:0.17;--fy:0.14;--n:"北辰塔";--r:"塔 · 主要";--lv:"7150 年起";--d:"西陆西北角的峭壁上，镜湖学城往北走十几天，塔锚在峭壁上，塔身悬在海面上头";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m054.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="镜湖"]{--x:22.59%;--y:21.57%;--c:#5CD6D2;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="镜湖"] input:checked){--fx:0.2259;--fy:0.2157;--n:"镜湖";--r:"城 · 主要";--lv:"1020 年起";--d:"西陆西北，一面不起浪的圆湖，湖边一圈白石的院子";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白丘王城"]{--x:24.77%;--y:26.43%;--c:#5CD6D2;--t:3}
@@ -131,11 +131,11 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="九扇门的木屋"]{--x:26.59%;--y:21.29%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="九扇门的木屋"] input:checked){--fx:0.2659;--fy:0.2129;--n:"九扇门的木屋";--r:"村 · 次要";--lv:"1020 年起";--d:"西陆北边那片林海里，住着女祭司和退隐的猎手";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="琉璃庭"]{--x:31.0%;--y:31.1%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="琉璃庭"] input:checked){--fx:0.31;--fy:0.311;--n:"琉璃庭";--r:"镇 · 主要";--lv:"8081 年起";--d:"西陆北边，镜湖和环山之间的一片贵族庄园乡，一座连一座的玻璃园子，最大的一座叫琉璃庭";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="琉璃庭"] input:checked){--fx:0.31;--fy:0.311;--n:"琉璃庭";--r:"镇 · 主要";--lv:"8081 年起";--d:"西陆北边，镜湖和环山之间的一片贵族庄园乡，一座连一座的玻璃园子，最大的一座叫琉璃庭";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m061.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="黑石高地"]{--x:27.73%;--y:40.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑石高地"] input:checked){--fx:0.2773;--fy:0.4;--n:"黑石高地";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆当中偏北的一大片高地，石头多，土薄，风硬，南边一圈环山，北边是雪线，东边下去是青麦原和赤原";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="黑石王都"]{--x:27.82%;--y:38.57%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑石王都"] input:checked){--fx:0.2782;--fy:0.3857;--n:"黑石王都";--r:"巨城 · 次要";--lv:"3001 年至 5990 年";--d:"西陆黑石高地的南半，环山北口往北走十来天，七圈墙一圈套一圈";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="黑石王都"] input:checked){--fx:0.2782;--fy:0.3857;--n:"黑石王都";--r:"巨城 · 次要";--lv:"3001 年至 5990 年";--d:"西陆黑石高地的南半，环山北口往北走十来天，七圈墙一圈套一圈";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m063.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="坑沿镇"]{--x:27.82%;--y:38.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="坑沿镇"] input:checked){--fx:0.2782;--fy:0.38;--n:"坑沿镇";--r:"镇 · 次要";--lv:"6007 年起";--d:"王都坑的北沿，一半盖在坑沿的石头上，一半盖在往后填起来的那一半坑上，坑边立着帝国的碑";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="裂石城"]{--x:32.73%;--y:28.57%;--c:#5CD6D2;--t:3}
@@ -167,9 +167,9 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穗河"]{--x:37.27%;--y:60.71%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穗河"] input:checked){--fx:0.3727;--fy:0.6071;--n:"穗河";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"从千穗原东边的断崖下来，穿过鸣轮城、双虹城、穗塔城，往西南流进火山带的谷里";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="环山"]{--x:30.0%;--y:58.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="环山"] input:checked){--fx:0.3;--fy:0.58;--n:"环山";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆黑石高地南边一整圈山，圈里一块盆地，盆地底下压着整块恒月碎片（学院叫它天骸）";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="环山"] input:checked){--fx:0.3;--fy:0.58;--n:"环山";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆黑石高地南边一整圈山，圈里一块盆地，盆地底下压着整块恒月碎片（学院叫它天骸）";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m079.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穹都"]{--x:28.0%;--y:51.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穹都"] input:checked){--fx:0.28;--fy:0.51;--n:"穹都";--r:"巨城 · 主要";--lv:"3001 年起";--d:"环山圈里的盆地，地上是下城，环山上头浮着上城，地底是环山深矿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穹都"] input:checked){--fx:0.28;--fy:0.51;--n:"穹都";--r:"巨城 · 主要";--lv:"3001 年起";--d:"环山圈里的盆地，地上是下城，环山上头浮着上城，地底是环山深矿";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m080.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="环山深矿"]{--x:28.0%;--y:50.43%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="环山深矿"] input:checked){--fx:0.28;--fy:0.5043;--n:"环山深矿";--r:"险地 · 次要";--lv:"5900 年起";--d:"环山盆地底下，穹都下城的脚底下，矿口在盆地北边的山脚，矿道一圈一圈往下像螺壳";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="环山北口"]{--x:27.91%;--y:49.29%;--c:#9AA0C0;--t:3}
@@ -189,7 +189,7 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="西迁的路"]{--x:36.05%;--y:52.71%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="西迁的路"] input:checked){--fx:0.3605;--fy:0.5271;--n:"西迁的路";--r:"路 · 次要";--lv:"9095 年起";--d:"从白冠城的西门出去一路往西，东陆来的走一年多，路上死七成，驱逐队走到谷沿为止";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="长眠陵城"]{--x:17.0%;--y:47.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="长眠陵城"] input:checked){--fx:0.17;--fy:0.47;--n:"长眠陵城";--r:"城 · 主要";--lv:"8081 年起";--d:"西陆，环山往西北走二十多天的一片缓坡，坡南下去就是裂影之地的裂谷，没有塔";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="长眠陵城"] input:checked){--fx:0.17;--fy:0.47;--n:"长眠陵城";--r:"城 · 主要";--lv:"8081 年起";--d:"西陆，环山往西北走二十多天的一片缓坡，坡南下去就是裂影之地的裂谷，没有塔";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m090.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="裂影之地"]{--x:17.95%;--y:52.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="裂影之地"] input:checked){--fx:0.1795;--fy:0.52;--n:"裂影之地";--r:"自然 · 次要";--lv:"8081 年起";--d:"西陆西边，黑石高地往西下去的一片裂谷地，北边隔着一道坡是长眠陵城，塔影到不了";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="灰角谷"]{--x:17.73%;--y:52.14%;--c:#A78BFA;--t:3}
@@ -199,23 +199,23 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="折翼谷"]{--x:18.45%;--y:52.43%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="折翼谷"] input:checked){--fx:0.1845;--fy:0.5243;--n:"折翼谷";--r:"村 · 次要";--lv:"9100 年起";--d:"裂影之地里翼的人住的那一道谷，几道谷里最窄的一道，翅膀张不满";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="盐原"]{--x:17.05%;--y:69.64%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="盐原"] input:checked){--fx:0.1705;--fy:0.6964;--n:"盐原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西南，碧湾往北的内陆，环山往西南走二十多天，一片白得发亮的平地，核心只有盐，外圈一年结两回盐壳";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="盐原"] input:checked){--fx:0.1705;--fy:0.6964;--n:"盐原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西南，碧湾往北的内陆，环山往西南走二十多天，一片白得发亮的平地，核心只有盐，外圈一年结两回盐壳";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m095.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="盐井城"]{--x:18.64%;--y:67.86%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="盐井城"] input:checked){--fx:0.1864;--fy:0.6786;--n:"盐井城";--r:"城 · 次要";--lv:"这一纪一直都在";--d:"盐原外圈，围着一口最大的盐井起的城，盐池、砖窑和驮队，盐船从碧湾出海";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="火山带西头的旱原"]{--x:20.91%;--y:68.93%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="火山带西头的旱原"] input:checked){--fx:0.2091;--fy:0.6893;--n:"火山带西头的旱原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"南部火山带西头的旱原，赤火的兽多，往西是盐原";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="碧湾"]{--x:15.0%;--y:80.75%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="碧湾"] input:checked){--fx:0.15;--fy:0.8075;--n:"碧湾";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西南角的一道海湾，环山往西南走一个多月到海，湾心几根终年不落的水柱，蓝水的元素君王座在湾底最深处";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="碧湾"] input:checked){--fx:0.15;--fy:0.8075;--n:"碧湾";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西南角的一道海湾，环山往西南走一个多月到海，湾心几根终年不落的水柱，蓝水的元素君王座在湾底最深处";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m098.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="潮宫"]{--x:16.24%;--y:76.78%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="潮宫"] input:checked){--fx:0.1624;--fy:0.7678;--n:"潮宫";--r:"城 · 主要";--lv:"8142 年起";--d:"碧湾湾心的水面上，四面是水柱，想沉就沉到海底一座石厅里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="潮宫"] input:checked){--fx:0.1624;--fy:0.7678;--n:"潮宫";--r:"城 · 主要";--lv:"8142 年起";--d:"碧湾湾心的水面上，四面是水柱，想沉就沉到海底一座石厅里";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m099.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="西海"]{--x:4.55%;--y:50.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="西海"] input:checked){--fx:0.0455;--fy:0.5;--n:"西海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西边的海，北到长船诸部的冰海，南到碧湾，岸上从北往南是镜湖的峭壁、珠湾、潮门、盐原的海口和碧湾";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="西海"] input:checked){--fx:0.0455;--fy:0.5;--n:"西海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西边的海，北到长船诸部的冰海，南到碧湾，岸上从北往南是镜湖的峭壁、珠湾、潮门、盐原的海口和碧湾";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m100.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="珠湾"]{--x:8.64%;--y:60.71%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="珠湾"] input:checked){--fx:0.0864;--fy:0.6071;--n:"珠湾";--r:"城 · 次要";--lv:"这一纪一直都在";--d:"西陆西海岸一道深湾，湾口两道礁像两只手合着，旧王都在湾北岸的水底，潮门港在湾南岸";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="沉珠城"]{--x:8.82%;--y:61.29%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="沉珠城"] input:checked){--fx:0.0882;--fy:0.6129;--n:"沉珠城";--r:"城 · 主要";--lv:"8081 年起";--d:"潮门港外头的湾里，出港一顿饭工夫的船程，扣在珠湾沉城上头的海底城";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="沉珠城"] input:checked){--fx:0.0882;--fy:0.6129;--n:"沉珠城";--r:"城 · 主要";--lv:"8081 年起";--d:"潮门港外头的湾里，出港一顿饭工夫的船程，扣在珠湾沉城上头的海底城";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m102.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="潮门港"]{--x:9.0%;--y:62.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="潮门港"] input:checked){--fx:0.09;--fy:0.62;--n:"潮门港";--r:"港 · 主要";--lv:"2800 年起";--d:"西陆西海岸，珠湾的南岸一片高出水面的石头地，旧王都沉的地方就在港外几里的水底";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="潮门港"] input:checked){--fx:0.09;--fy:0.62;--n:"潮门港";--r:"港 · 主要";--lv:"2800 年起";--d:"西陆西海岸，珠湾的南岸一片高出水面的石头地，旧王都沉的地方就在港外几里的水底";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m103.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="望潮塔"]{--x:8.64%;--y:60.57%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="望潮塔"] input:checked){--fx:0.0864;--fy:0.6057;--n:"望潮塔";--r:"塔 · 次要";--lv:"这一纪一直都在";--d:"珠湾一带";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="扛岛"]{--x:5.0%;--y:38.57%;--c:#9AA0C0;--t:3}
@@ -223,15 +223,15 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南部火山带"]{--x:26.36%;--y:66.79%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南部火山带"] input:checked){--fx:0.2636;--fy:0.6679;--n:"南部火山带";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆南边，环山往南七八天开始一直到海，几十座火山连成一带，西头是旱原";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="火山带最大那座火山的火山心"]{--x:24.0%;--y:70.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="火山带最大那座火山的火山心"] input:checked){--fx:0.24;--fy:0.7;--n:"火山带最大那座火山的火山心";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"南部火山带最大的一座火山，火山心里坐着赤火的元素君王";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="火山带最大那座火山的火山心"] input:checked){--fx:0.24;--fy:0.7;--n:"火山带最大那座火山的火山心";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"南部火山带最大的一座火山，火山心里坐着赤火的元素君王";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m107.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="蓝焰铸城"]{--x:24.0%;--y:70.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蓝焰铸城"] input:checked){--fx:0.24;--fy:0.7;--n:"蓝焰铸城";--r:"城 · 主要";--lv:"8081 年起";--d:"西陆南部火山带，铜谷旧地的西头，环山往南走二十天，城修在火山的肩膀上，一边是熔岩河一边是铸场";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蓝焰铸城"] input:checked){--fx:0.24;--fy:0.7;--n:"蓝焰铸城";--r:"城 · 主要";--lv:"8081 年起";--d:"西陆南部火山带，铜谷旧地的西头，环山往南走二十天，城修在火山的肩膀上，一边是熔岩河一边是铸场";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m108.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="铜谷"]{--x:26.59%;--y:74.64%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="铜谷"] input:checked){--fx:0.2659;--fy:0.7464;--n:"铜谷";--r:"自然 · 次要";--lv:"3001 年起";--d:"南部火山带东头的一条谷地，两边山是铜色的，九座城沿谷排开，一座一个矿口，谷口外头是雷暴荒地";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="谷底城"]{--x:24.77%;--y:71.07%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="谷底城"] input:checked){--fx:0.2477;--fy:0.7107;--n:"谷底城";--r:"城 · 次要";--lv:"3001 年至 4300 年";--d:"铜谷最里头最大的一座城，谷口往里第九座";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雷暴荒地"]{--x:29.09%;--y:81.43%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雷暴荒地"] input:checked){--fx:0.2909;--fy:0.8143;--n:"雷暴荒地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆南边，火山带的东南，铜谷的谷口外头，一年到头打雷，荒地正中坐着紫雷的元素君王";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="雷暴荒地"] input:checked){--fx:0.2909;--fy:0.8143;--n:"雷暴荒地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆南边，火山带的东南，铜谷的谷口外头，一年到头打雷，荒地正中坐着紫雷的元素君王";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m111.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="引雷台"]{--x:29.09%;--y:82.14%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="引雷台"] input:checked){--fx:0.2909;--fy:0.8214;--n:"引雷台";--r:"塔 · 次要";--lv:"8185 年起";--d:"雷暴荒地正中，紫雷的君王座上头，一圈石柱围着一座台，守台的人住在柱子底下，引雷的军团驻在台下";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="眠山"]{--x:31.59%;--y:65.71%;--c:#9AA0C0;--t:3}
@@ -239,13 +239,13 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="眠山村"]{--x:31.68%;--y:66.43%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="眠山村"] input:checked){--fx:0.3168;--fy:0.6643;--n:"眠山村";--r:"村 · 次要";--lv:"1020 年至 1690 年";--d:"眠山脚下的黑石坡上，屋顶压着火山石，坡下有一处盐滩";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南原"]{--x:45.91%;--y:71.43%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南原"] input:checked){--fx:0.4591;--fy:0.7143;--n:"南原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两块大陆当中偏南的一大片草原，北边是神渡城的星坑盆地，东边是金沙河谷，南边草尽了是沙地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南原"] input:checked){--fx:0.4591;--fy:0.7143;--n:"南原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"两块大陆当中偏南的一大片草原，北边是神渡城的星坑盆地，东边是金沙河谷，南边草尽了是沙地";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m115.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金沙河谷"]{--x:58.64%;--y:70.71%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金沙河谷"] input:checked){--fx:0.5864;--fy:0.7071;--n:"金沙河谷";--r:"自然 · 次要";--lv:"3800 年起";--d:"南原东边的一条河谷，河从东边的山里下来，流进南原的草里就不见了，谷里的沙是黄的";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金沙王城"]{--x:58.73%;--y:70.86%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金沙王城"] input:checked){--fx:0.5873;--fy:0.7086;--n:"金沙王城";--r:"城 · 次要";--lv:"3800 年起";--d:"金沙河谷当中，沿着河两岸排开，一段河一条街，街口一根木桩刻着这一段归哪一家";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="金沙边郡"]{--x:49.09%;--y:79.29%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金沙边郡"] input:checked){--fx:0.4909;--fy:0.7929;--n:"金沙边郡";--r:"城 · 主要";--lv:"8081 年起";--d:"南原腹地草原当中一片隆起的高地，金沙河谷在它东边，神渡城往南走一个多月，一半挖在地下避热";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="金沙边郡"] input:checked){--fx:0.4909;--fy:0.7929;--n:"金沙边郡";--r:"城 · 主要";--lv:"8081 年起";--d:"南原腹地草原当中一片隆起的高地，金沙河谷在它东边，神渡城往南走一个多月，一半挖在地下避热";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m118.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="南岸的岔口"]{--x:26.82%;--y:82.14%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="南岸的岔口"] input:checked){--fx:0.2682;--fy:0.8214;--n:"南岸的岔口";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"西陆南岸，南部火山带南头那一道岭往东、雷野南缘往西，夹在当中的一段海岸，往后是雷狱铁城西南的赤盐滩";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="雾湾"]{--x:27.73%;--y:82.0%;--c:#A78BFA;--t:3}
@@ -253,19 +253,19 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="青坡猎场"]{--x:75.0%;--y:47.5%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="青坡猎场"] input:checked){--fx:0.75;--fy:0.475;--n:"青坡猎场";--r:"战场 · 次要";--lv:"这一纪一直都在";--d:"草原之争那一片草上，再往北是风铃高原";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风铃高原"]{--x:75.5%;--y:41.93%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风铃高原"] input:checked){--fx:0.755;--fy:0.4193;--n:"风铃高原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆当中偏东的两片高原，原初之森的西缘压着它的北边，风铃天池在高原上，高原南边的草原上是南原的牧人和兽耳的猎场";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风铃高原"] input:checked){--fx:0.755;--fy:0.4193;--n:"风铃高原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆当中偏东的两片高原，原初之森的西缘压着它的北边，风铃天池在高原上，高原南边的草原上是南原的牧人和兽耳的猎场";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m122.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风墙"]{--x:72.5%;--y:41.79%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风墙"] input:checked){--fx:0.725;--fy:0.4179;--n:"风墙";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"风铃高原西头的一道风墙";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风铃天池"]{--x:79.0%;--y:35.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风铃天池"] input:checked){--fx:0.79;--fy:0.35;--n:"风铃天池";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"风铃高原高处一面高山湖，湖心一只风眼（青风龙王的腔道），青风的元素君王坐在风眼底下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风铃天池"] input:checked){--fx:0.79;--fy:0.35;--n:"风铃天池";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"风铃高原高处一面高山湖，湖心一只风眼（青风龙王的腔道），青风的元素君王坐在风眼底下";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m124.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风塔"]{--x:79.0%;--y:35.0%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风塔"] input:checked){--fx:0.79;--fy:0.35;--n:"风塔";--r:"塔 · 次要";--lv:"8262 年起";--d:"风铃天池湖心，风眼的正上头，一圈石墩上，塔底下一圈石台是浮舟上下的塔台";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="风塔托起的空路"]{--x:83.86%;--y:33.36%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="风塔托起的空路"] input:checked){--fx:0.8386;--fy:0.3336;--n:"风塔托起的空路";--r:"路 · 次要";--lv:"8262 年起";--d:"风眼的风从塔顶散开一路往东北吹，浮舟进了这一股风飞得飞快，从东方行省到东北行省";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="原初之森"]{--x:88.0%;--y:25.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="原初之森"] input:checked){--fx:0.88;--fy:0.25;--n:"原初之森";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北的大森林，西缘伸到圣印湖和风啸高原，外环叫翠冠林海，王庭在林子深处，绿草的元素君王座在更深处";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="原初之森"] input:checked){--fx:0.88;--fy:0.25;--n:"原初之森";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北的大森林，西缘伸到圣印湖和风啸高原，外环叫翠冠林海，王庭在林子深处，绿草的元素君王座在更深处";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m127.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="精灵王庭"]{--x:94.0%;--y:22.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="精灵王庭"] input:checked){--fx:0.94;--fy:0.22;--n:"精灵王庭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"原初之森深处，根脉旁边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="精灵王庭"] input:checked){--fx:0.94;--fy:0.22;--n:"精灵王庭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"原初之森深处，根脉旁边";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m128.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="林界的白石"]{--x:72.27%;--y:39.14%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="林界的白石"] input:checked){--fx:0.7227;--fy:0.3914;--n:"林界的白石";--r:"圣地 · 次要";--lv:"1020 年起";--d:"原初之森的西缘，守望者立的一排白石，从圣印湖一直排到风啸高原";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="林边诸城"]{--x:71.59%;--y:39.86%;--c:#5CD6D2;--t:3}
@@ -281,45 +281,45 @@
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="树山村"]{--x:75.0%;--y:33.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="树山村"] input:checked){--fx:0.75;--fy:0.33;--n:"树山村";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"原初之森外环翠冠林海的西缘，星镜大湖北岸往西走二十来天，一座长满老树的山，树洞拿藤桥连着";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖"]{--x:87.0%;--y:35.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖"] input:checked){--fx:0.87;--fy:0.35;--n:"星湖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北，湖北岸就是精灵的翠冠林海（禁地）";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖"] input:checked){--fx:0.87;--fy:0.35;--n:"星湖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北，湖北岸就是精灵的翠冠林海（禁地）";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m136.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖城"]{--x:88.73%;--y:31.68%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖城"] input:checked){--fx:0.8873;--fy:0.3168;--n:"星湖城";--r:"巨城 · 主要";--lv:"3001 年起";--d:"星镜大湖上，几十座石岛拿桥连起来，王宫在最大那座岛上，最北那座岛有长桥通到北岸的精灵禁地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖城"] input:checked){--fx:0.8873;--fy:0.3168;--n:"星湖城";--r:"巨城 · 主要";--lv:"3001 年起";--d:"星镜大湖上，几十座石岛拿桥连起来，王宫在最大那座岛上，最北那座岛有长桥通到北岸的精灵禁地";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m137.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖四周的盆地"]{--x:85.0%;--y:34.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖四周的盆地"] input:checked){--fx:0.85;--fy:0.34;--n:"星湖四周的盆地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星镜大湖四周那一片盆地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖四周的盆地"] input:checked){--fx:0.85;--fy:0.34;--n:"星湖四周的盆地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星镜大湖四周那一片盆地";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m138.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖往东南出海的河"]{--x:87.08%;--y:52.04%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖往东南出海的河"] input:checked){--fx:0.8708;--fy:0.5204;--n:"星湖往东南出海的河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星湖的湖水往东南出海的那一条河";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖往东南出海的河"] input:checked){--fx:0.8708;--fy:0.5204;--n:"星湖往东南出海的河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星湖的湖水往东南出海的那一条河";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m139.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖的河流进的那一片海"]{--x:87.0%;--y:57.47%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖的河流进的那一片海"] input:checked){--fx:0.87;--fy:0.5747;--n:"星湖的河流进的那一片海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星湖往东南出海的那条河流进的海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖的河流进的那一片海"] input:checked){--fx:0.87;--fy:0.5747;--n:"星湖的河流进的那一片海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星湖往东南出海的那条河流进的海";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m140.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="星湖湖底的石环"]{--x:87.0%;--y:35.0%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="星湖湖底的石环"] input:checked){--fx:0.87;--fy:0.35;--n:"星湖湖底的石环";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"星湖湖底";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="白鹿书塔"]{--x:89.99%;--y:39.93%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白鹿书塔"] input:checked){--fx:0.8999;--fy:0.3993;--n:"白鹿书塔";--r:"塔 · 主要";--lv:"3001 年起";--d:"东陆东边，原初之森南缘外头的一片丘陵里，星湖往南走十来天，一座埋了一半的塔，塔里是比月银纪老的书";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="白鹿书塔"] input:checked){--fx:0.8999;--fy:0.3993;--n:"白鹿书塔";--r:"塔 · 主要";--lv:"3001 年起";--d:"东陆东边，原初之森南缘外头的一片丘陵里，星湖往南走十来天，一座埋了一半的塔，塔里是比月银纪老的书";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m142.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="千湖"]{--x:81.0%;--y:54.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="千湖"] input:checked){--fx:0.81;--fy:0.54;--n:"千湖";--r:"自然 · 主要";--lv:"3001 年起";--d:"东陆东南，几条小河散成一千个湖，湖连着湖，长堤当路，金冕城往南走十几二十天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="千湖"] input:checked){--fx:0.81;--fy:0.54;--n:"千湖";--r:"自然 · 主要";--lv:"3001 年起";--d:"东陆东南，几条小河散成一千个湖，湖连着湖，长堤当路，金冕城往南走十几二十天";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m143.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="塘心岛"]{--x:80.91%;--y:53.57%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="塘心岛"] input:checked){--fx:0.8091;--fy:0.5357;--n:"塘心岛";--r:"城 · 次要";--lv:"3001 年起";--d:"千湖最大那个湖当中的岛，四周一圈岛是王城，街是水道，一半人家住在船上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="鹭湖"]{--x:81.14%;--y:56.07%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="鹭湖"] input:checked){--fx:0.8114;--fy:0.5607;--n:"鹭湖";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"千湖南头";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="蜜酒丘陵"]{--x:85.45%;--y:73.2%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蜜酒丘陵"] input:checked){--fx:0.8545;--fy:0.732;--n:"蜜酒丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东南的一片缓坡丘陵，坡上是果园和蜂房，坡下是商路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蜜酒丘陵"] input:checked){--fx:0.8545;--fy:0.732;--n:"蜜酒丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东南的一片缓坡丘陵，坡上是果园和蜂房，坡下是商路";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m146.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="穴镇"]{--x:86.02%;--y:68.12%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穴镇"] input:checked){--fx:0.8602;--fy:0.6812;--n:"穴镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"蜜酒丘陵的南边一面朝阳的缓坡上，一半挖在坡里，镇上一口挖进土里的大酒窖";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="穴镇"] input:checked){--fx:0.8602;--fy:0.6812;--n:"穴镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"蜜酒丘陵的南边一面朝阳的缓坡上，一半挖在坡里，镇上一口挖进土里的大酒窖";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m147.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="铃尾商路"]{--x:85.45%;--y:73.14%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="铃尾商路"] input:checked){--fx:0.8545;--fy:0.7314;--n:"铃尾商路";--r:"路 · 次要";--lv:"4630 年起";--d:"从蜜酒丘陵出去，往北到星湖，往西北到神渡城，往西南到炉城，路上的车都挂着铃";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="蜜酒丘陵后头塌了顶的山谷"]{--x:86.36%;--y:74.86%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="蜜酒丘陵后头塌了顶的山谷"] input:checked){--fx:0.8636;--fy:0.7486;--n:"蜜酒丘陵后头塌了顶的山谷";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"蜜酒丘陵后头一道塌了顶的山谷，丘陵外的商路边上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="熔铁炉心"]{--x:71.0%;--y:79.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="熔铁炉心"] input:checked){--fx:0.71;--fy:0.79;--n:"熔铁炉心";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"东陆南部山脉的一座死火山里，一层一层往下，上面住家和市，中间是炉，底下是矿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="熔铁炉心"] input:checked){--fx:0.71;--fy:0.79;--n:"熔铁炉心";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"东陆南部山脉的一座死火山里，一层一层往下，上面住家和市，中间是炉，底下是矿";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m150.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="轰鸣断崖"]{--x:66.0%;--y:84.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="轰鸣断崖"] input:checked){--fx:0.66;--fy:0.84;--n:"轰鸣断崖";--r:"镇 · 主要";--lv:"1500 年起";--d:"东陆南部山脉的南坡，熔铁炉心往南走十来天，一道断崖，崖下一条河，一座石桥跨在崖口，崖里头七个村子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="轰鸣断崖"] input:checked){--fx:0.66;--fy:0.84;--n:"轰鸣断崖";--r:"镇 · 主要";--lv:"1500 年起";--d:"东陆南部山脉的南坡，熔铁炉心往南走十来天，一道断崖，崖下一条河，一座石桥跨在崖口，崖里头七个村子";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m151.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="轰鸣断崖崖下的河"]{--x:70.63%;--y:80.34%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="轰鸣断崖崖下的河"] input:checked){--fx:0.7063;--fy:0.8034;--n:"轰鸣断崖崖下的河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"轰鸣断崖崖下那一条河，断崖桥跨在崖口上，下游上来的人要过桥进山";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="轰鸣断崖崖下的河"] input:checked){--fx:0.7063;--fy:0.8034;--n:"轰鸣断崖崖下的河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"轰鸣断崖崖下那一条河，断崖桥跨在崖口上，下游上来的人要过桥进山";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m152.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="东陆南部山脉"]{--x:68.64%;--y:81.43%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="东陆南部山脉"] input:checked){--fx:0.6864;--fy:0.8143;--n:"东陆南部山脉";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"东陆南部的山脉，熔铁炉心在一座死火山里，轰鸣断崖在南坡";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="龙眠天脊"]{--x:80.0%;--y:11.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="龙眠天脊"] input:checked){--fx:0.8;--fy:0.11;--n:"龙眠天脊";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北的尽头一道大山脊，山脊弯得像肋骨（本来就是龙骨），北边下去是冰海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="龙眠天脊"] input:checked){--fx:0.8;--fy:0.11;--n:"龙眠天脊";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆东北的尽头一道大山脊，山脊弯得像肋骨（本来就是龙骨），北边下去是冰海";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m154.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="霜眠群峰"]{--x:78.0%;--y:17.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="霜眠群峰"] input:checked){--fx:0.78;--fy:0.17;--n:"霜眠群峰";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"龙眠天脊的外围，北麓有苍银的群龙守着旧龙道";--ad:none}
+.sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="霜眠群峰"] input:checked){--fx:0.78;--fy:0.17;--n:"霜眠群峰";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"龙眠天脊的外围，北麓有苍银的群龙守着旧龙道";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@d0abe637d031faba281958ed9c2f50ade202ae0d/art/m155.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="插鳞石"]{--x:78.86%;--y:15.36%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="moon"]:has(.m[data-l="插鳞石"] input:checked){--fx:0.7886;--fy:0.1536;--n:"插鳞石";--r:"圣地 · 次要";--lv:"这一纪一直都在";--d:"龙眠天脊的山口，龙裔进山先在石上插一片自己的鳞，外人到山口为止";--ad:none}
 .sz-map.sz-map.sz-map[data-e="moon"] .m[data-l="逆鳞谷"]{--x:79.45%;--y:14.29%;--c:#85E6A8;--t:3}

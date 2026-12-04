@@ -1143,6 +1143,8 @@ MODULES = r'''
 @R@ .sz-disp em{padding:0 8px;border-radius:9px;line-height:20px;color:var(--fm-acc2);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc2) 40%, transparent)}
 /* 蓄势还没有的时候，EXP 底下一行小字 */
 @R@ .sz-lvn{display:block;margin-top:5px;font-size:11.5px;letter-spacing:.06em;color:var(--fm-ink2)}
+@R@ .sz-yl i{font-style:normal;margin-right:12px}
+@R@ .sz-yl i[data-v=""]{display:none}
 /* 角色签写「无」的不出 */
 @R@ .sz-npc-tags span:is([data-v="无"],[data-v="暂无"],[data-v=" 无"],[data-v="无 "]){display:none}
 /* ---- 地图：--z 倍数，--fx --fy 对准哪儿（0 到 1），--hx --hy 玩家在哪。没点过就对准玩家；地名没认出来就看全图、不插旗 ---- */

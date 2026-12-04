@@ -585,7 +585,7 @@
  },
  {
   "name": "底座加环境",
-  "regex": "/^§底座｜(?:纪元：)?((([^\\s·\\n]{3,20})(·[^\\s\\n]{1,40}|)) · (\\d{1,2}[:：]\\d{2})\\s?([^\\n·]{0,20})· ((?:[^\\s]| (?!· )){1,90}) · ((?:[^\\s]| (?!· )){1,90}) · 防抢话[ ：:]*(开|关|—)[^\\s·]{0,2}((?: · 难度[ ：:]*[^\\s·\\n]{1,4}|)(?: · 节奏[ ：:]*[^\\s·\\n]{1,4}|)(?: · 调子[ ：:]*[^\\s·\\n]{1,4}|)(?: · 路人[ ：:]*[^\\s·\\n]{1,4}|)) · 档位[ ：:]*([^\\s\\n]{1,6}))\\s*\\n§环境｜([^｜\\n]{1,60})｜?([^\\n]*)$/m",
+  "regex": "/^§底座｜(?:纪元：)?((([^\\s·\\n]{3,20})(·[^\\s\\n]{1,40}|)) · (\\d{1,2}[:：]\\d{2})\\s?([^\\n·]{0,20})· ((?:[^\\s]| (?!· )){1,90}) · ((?:[^\\s]| (?!· )){1,90}) · 防抢话[ ：:]*(开|关|—)[^\\s·]{0,2}((?: · 难度[ ：:]*[^\\s·\\n]{1,4}|)(?: · 节奏[ ：:]*[^\\s·\\n]{1,4}|)(?: · 调子[ ：:]*[^\\s·\\n]{1,4}|)(?: · 路人[ ：:]*[^\\s·\\n]{1,4}|)(?: · 成长[ ：:]*[^\\s·\\n]{1,4}|)) · 档位[ ：:]*([^\\s\\n]{1,6}))\\s*\\n§环境｜([^｜\\n]{1,60})｜?([^\\n]*)$/m",
   "replaceString": "<details class=\"sz-hud\"><summary class=\"sz-head\"><i class=\"sz-dial\"><i></i><span class=\"sz-time\">$5</span></i><span class=\"sz-sub\"><span class=\"sz-place\"><b>$7</b></span><span class=\"sz-dl1\"><span class=\"sz-year\">$3</span><span class=\"sz-date\">$4</span><span class=\"sz-tod\">$6</span></span>ⓠ</span>ⓨⓑ<span class=\"sz-more\">推演</span></summary><div class=\"sz-hud-body\"><div class=\"sz-grid\"><div><b>日期</b>$2</div><div><b>时辰</b>$5 $6 · $13</div><div><b>天气</b>$12</div><div><b>地点</b>$7</div><div><b>潮汐</b>$8</div><div><b>档位</b>$11 · 防抢话 $9$10</div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1649,8 +1649,8 @@
  },
  {
   "name": "面板·位阶",
-  "regex": "/§面板｜位阶｜LVL (\\d{1,3}) ([^｜\\n]{1,20})｜EXP (?:EXP )?(\\d{1,9})\\/(\\d{1,9})｜蓄势 (\\d{1,6})\\/(\\d{1,6})[^\\n]{0,20}/",
-  "replaceString": "<div class=\"sz-f sz-lv\" data-k=\"位阶\"><span class=\"sz-lvl\"><small>LVL</small><b>$1</b></span><span class=\"sz-lvm\"><b class=\"sz-tier\">$2</b><span class=\"sz-bar ex\" style=\"--v:$3;--m:$4\"><b>EXP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar xu\" style=\"--v:$5;--m:$6\"><b>蓄势</b><em>$5 / $6</em><span class=\"sz-trk\"></span></span></span></div>ⓔ",
+  "regex": "/§面板｜位阶｜LVL (\\d{1,3}) ([^｜\\n]{1,20})｜EXP (?:EXP )?(\\d{1,9})\\/(\\d{1,9})｜蓄势 (\\d{1,6})\\/(\\d{1,6})(?:｜阅历 ?(\\d{1,9})|)(?:｜历练 ?(\\d{1,3})|)[^\\n]{0,20}/",
+  "replaceString": "<div class=\"sz-f sz-lv\" data-k=\"位阶\"><span class=\"sz-lvl\"><small>LVL</small><b>$1</b></span><span class=\"sz-lvm\"><b class=\"sz-tier\">$2</b><span class=\"sz-bar ex\" style=\"--v:$3;--m:$4\"><b>EXP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar xu\" style=\"--v:$5;--m:$6\"><b>蓄势</b><em>$5 / $6</em><span class=\"sz-trk\"></span></span><small class=\"sz-lvn sz-yl\"><i data-v=\"$7\">阅历 $7</i><i data-v=\"$8\">历练 $8</i></small></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1665,8 +1665,8 @@
  },
  {
   "name": "面板·位阶·别的",
-  "regex": "/§面板｜位阶｜LVL (\\d{1,3}) ([^｜\\n]{1,20})｜EXP (?:EXP )?(\\d{1,9})\\/(\\d{1,9})｜([^\\n]{0,40})/",
-  "replaceString": "<div class=\"sz-f sz-lv\" data-k=\"位阶\"><span class=\"sz-lvl\"><small>LVL</small><b>$1</b></span><span class=\"sz-lvm\"><b class=\"sz-tier\">$2</b><span class=\"sz-bar ex\" style=\"--v:$3;--m:$4\"><b>EXP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><small class=\"sz-lvn\">$5</small></span></div>ⓔ",
+  "regex": "/§面板｜位阶｜LVL (\\d{1,3}) ([^｜\\n]{1,20})｜EXP (?:EXP )?(\\d{1,9})\\/(\\d{1,9})｜([^｜\\n]{0,40})(?:｜阅历 ?(\\d{1,9})|)(?:｜历练 ?(\\d{1,3})|)([^\\n]{0,40})/",
+  "replaceString": "<div class=\"sz-f sz-lv\" data-k=\"位阶\"><span class=\"sz-lvl\"><small>LVL</small><b>$1</b></span><span class=\"sz-lvm\"><b class=\"sz-tier\">$2</b><span class=\"sz-bar ex\" style=\"--v:$3;--m:$4\"><b>EXP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><small class=\"sz-lvn\">$5$8</small><small class=\"sz-lvn sz-yl\"><i data-v=\"$6\">阅历 $6</i><i data-v=\"$7\">历练 $7</i></small></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

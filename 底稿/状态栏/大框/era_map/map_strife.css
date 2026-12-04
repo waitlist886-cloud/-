@@ -39,7 +39,7 @@
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="白石平原"]{--x:61.36%;--y:53.57%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="白石平原"] input:checked){--fx:0.6136;--fy:0.5357;--n:"白石平原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西头是白冠城，离接缝最近，东缘是金鸢城，王道从东到西穿过去";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="白石平原东头再往外的那一片平地"]{--x:72.0%;--y:50.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="白石平原东头再往外的那一片平地"] input:checked){--fx:0.72;--fy:0.5;--n:"白石平原东头再往外的那一片平地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东南、往北的平地，粮镇和北田都在这一片";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="白石平原东头再往外的那一片平地"] input:checked){--fx:0.72;--fy:0.5;--n:"白石平原东头再往外的那一片平地";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东南、往北的平地，粮镇和北田都在这一片";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s015.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="王道"]{--x:61.36%;--y:53.21%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="王道"] input:checked){--fx:0.6136;--fy:0.5321;--n:"王道";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"从金鸢城西门往西穿过白石平原，白石顺着它往西拉到墙上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="金鸢城往北的大路"]{--x:63.64%;--y:40.0%;--c:#9AA0C0;--t:3}
@@ -47,9 +47,9 @@
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="誓桥"]{--x:67.0%;--y:42.0%;--c:#A78BFA;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="誓桥"] input:checked){--fx:0.67;--fy:0.42;--n:"誓桥";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往北的大路上，一条往南流进金鸢河的大支流上，桥两头各一个镇子";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="往星湖的大道"]{--x:78.0%;--y:44.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="往星湖的大道"] input:checked){--fx:0.78;--fy:0.44;--n:"往星湖的大道";--r:"路 · 主要";--lv:"这一纪一直都在";--d:"从白石平原往东北去星湖，路在一道缓坡底下拐弯的地方是白鹿驿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="往星湖的大道"] input:checked){--fx:0.78;--fy:0.44;--n:"往星湖的大道";--r:"路 · 主要";--lv:"这一纪一直都在";--d:"从白石平原往东北去星湖，路在一道缓坡底下拐弯的地方是白鹿驿";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s019.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="白鹿驿"]{--x:79.0%;--y:43.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="白鹿驿"] input:checked){--fx:0.79;--fy:0.43;--n:"白鹿驿";--r:"村 · 主要";--lv:"1020 年起";--d:"往东北去星湖的路上，一道缓坡底下拐弯的弯口，弯口往东的岔路进白鹿森林通白鹿书堡";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="白鹿驿"] input:checked){--fx:0.79;--fy:0.43;--n:"白鹿驿";--r:"村 · 主要";--lv:"1020 年起";--d:"往东北去星湖的路上，一道缓坡底下拐弯的弯口，弯口往东的岔路进白鹿森林通白鹿书堡";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s020.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="粮镇"]{--x:75.0%;--y:62.0%;--c:#A78BFA;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="粮镇"] input:checked){--fx:0.75;--fy:0.62;--n:"粮镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东南两三天，四条路交会，往西北回金鸢城，往北通星湖，往东通银帆，往南通炉城";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="粮棚镇"]{--x:70.0%;--y:56.0%;--c:#A78BFA;--t:1.5}
@@ -61,7 +61,7 @@
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="灰岩坡上的大驿"]{--x:51.0%;--y:62.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="灰岩坡上的大驿"] input:checked){--fx:0.51;--fy:0.62;--n:"灰岩坡上的大驿";--r:"镇 · 主要";--lv:"1051 年起";--d:"长垒东边一片灰岩坡上，坡上的炮隔着墙往外打";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="金鸢河"]{--x:72.93%;--y:56.33%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="金鸢河"] input:checked){--fx:0.7293;--fy:0.5633;--n:"金鸢河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"穿过金鸢城往东，在白银海湾入海，河口是银帆";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="金鸢河"] input:checked){--fx:0.7293;--fy:0.5633;--n:"金鸢河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"穿过金鸢城往东，在白银海湾入海，河口是银帆";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s026.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="银帆"]{--x:94.08%;--y:53.38%;--c:#5CD6D2;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="银帆"] input:checked){--fx:0.9408;--fy:0.5338;--n:"银帆";--r:"港 · 主要";--lv:"60 年起";--d:"金鸢河在白银海湾入海的河口，沙嘴上一道石堤把港分成里外两半，从金鸢城顺水七天船程";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="银帆外海"]{--x:97.27%;--y:54.29%;--c:#9AA0C0;--t:3}
@@ -81,17 +81,17 @@
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="晨星岭"]{--x:58.0%;--y:67.0%;--c:#85E6A8;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="晨星岭"] input:checked){--fx:0.58;--fy:0.67;--n:"晨星岭";--r:"塔 · 主要";--lv:"这一纪一直都在";--d:"长垒东边的一道高岭，岭顶一座往墙后传火的烽塔";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="花谷"]{--x:82.86%;--y:70.11%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="花谷"] input:checked){--fx:0.8286;--fy:0.7011;--n:"花谷";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东边的南方，长垒南段墙后往东，夹在两道山梁中间，谷口往南十几天是南线";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="花谷"] input:checked){--fx:0.8286;--fy:0.7011;--n:"花谷";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东边的南方，长垒南段墙后往东，夹在两道山梁中间，谷口往南十几天是南线";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s036.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="谷口外的蔷薇篱"]{--x:80.0%;--y:79.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="谷口外的蔷薇篱"] input:checked){--fx:0.8;--fy:0.79;--n:"谷口外的蔷薇篱";--r:"村 · 主要";--lv:"6010 年起";--d:"花谷谷口往南出去的几座村子外头，一圈带刺的蔷薇篱，篱前是集";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="蜜酒丘陵"]{--x:85.45%;--y:73.2%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="蜜酒丘陵"] input:checked){--fx:0.8545;--fy:0.732;--n:"蜜酒丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"半身人的丘陵，往南段、南线跑的车队从这里走花谷谷口那一条路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="蜜酒丘陵"] input:checked){--fx:0.8545;--fy:0.732;--n:"蜜酒丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"半身人的丘陵，往南段、南线跑的车队从这里走花谷谷口那一条路";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s038.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="穴镇"]{--x:86.02%;--y:68.12%;--c:#A78BFA;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="穴镇"] input:checked){--fx:0.8602;--fy:0.6812;--n:"穴镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"蜜酒丘陵上，半身人厨子那口锅还在镇上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="赤原"]{--x:36.36%;--y:62.86%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="赤原"] input:checked){--fx:0.3636;--fy:0.6286;--n:"赤原";--r:"战场 · 次要";--lv:"这一纪一直都在";--d:"白冠城往东南走十天，东面横着一道山脊，山脊背后是熔铁炉心，山脊脚下是对炉街";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="轰鸣断崖"]{--x:66.0%;--y:84.0%;--c:#9AA0C0;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="轰鸣断崖"] input:checked){--fx:0.66;--fy:0.84;--n:"轰鸣断崖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"炉城外头一圈断崖，崖上崖下千百道瀑布";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="轰鸣断崖"] input:checked){--fx:0.66;--fy:0.84;--n:"轰鸣断崖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"炉城外头一圈断崖，崖上崖下千百道瀑布";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s041.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="断崖北头的水轮矿"]{--x:68.06%;--y:74.08%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="断崖北头的水轮矿"] input:checked){--fx:0.6806;--fy:0.7408;--n:"断崖北头的水轮矿";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"轰鸣断崖北头挨着平原的那一道瀑布底下，往北翻过一道岭是金穗南边的梯田坡，往西南出山一两天是对炉街";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="轰鸣断崖崖下那一条河"]{--x:70.63%;--y:80.34%;--c:#9AA0C0;--t:3}
@@ -341,21 +341,21 @@
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="北辰塔"]{--x:17.0%;--y:14.0%;--c:#85E6A8;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="北辰塔"] input:checked){--fx:0.17;--fy:0.14;--n:"北辰塔";--r:"塔 · 主要";--lv:"这一纪一直都在";--d:"西陆西北角的峭壁上，塔身探到海面上头，歪着的光斜斜落在镰刀湾的湾口";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="镰刀湾"]{--x:10.95%;--y:19.9%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="镰刀湾"] input:checked){--fx:0.1095;--fy:0.199;--n:"镰刀湾";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"西陆西北角的峭壁群往西，崖脚下一道弯得像镰刀的深水湾，刃口朝着外海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="镰刀湾"] input:checked){--fx:0.1095;--fy:0.199;--n:"镰刀湾";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"西陆西北角的峭壁群往西，崖脚下一道弯得像镰刀的深水湾，刃口朝着外海";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s166.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="锻营"]{--x:28.0%;--y:81.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="锻营"] input:checked){--fx:0.28;--fy:0.81;--n:"锻营";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"西境雷暴荒地的边上，牛魔和巨魔的营，轰狱唯一站得住的一圈营墙";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="锻营"] input:checked){--fx:0.28;--fy:0.81;--n:"锻营";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"西境雷暴荒地的边上，牛魔和巨魔的营，轰狱唯一站得住的一圈营墙";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s167.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="雷暴荒地"]{--x:29.09%;--y:84.64%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="雷暴荒地"] input:checked){--fx:0.2909;--fy:0.8464;--n:"雷暴荒地";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"锻营在它边上，雷落在桩上，雷暴的夜里铁砧招雷";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="雷暴荒地"] input:checked){--fx:0.2909;--fy:0.8464;--n:"雷暴荒地";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"锻营在它边上，雷落在桩上，雷暴的夜里铁砧招雷";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s168.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="熔原"]{--x:24.0%;--y:70.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="熔原"] input:checked){--fx:0.24;--fy:0.7;--n:"熔原";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"穹都西南那一片火山带，地缝里的火终年不灭，夜里是蓝的";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="熔原"] input:checked){--fx:0.24;--fy:0.7;--n:"熔原";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"穹都西南那一片火山带，地缝里的火终年不灭，夜里是蓝的";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s169.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="熔原东北的荒丘"]{--x:28.0%;--y:64.0%;--c:#A78BFA;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="熔原东北的荒丘"] input:checked){--fx:0.28;--fy:0.64;--n:"熔原东北的荒丘";--r:"村 · 主要";--lv:"400 年起";--d:"熔原往东北几天的路，往长垒去的那一条路边，一片低矮的丘，丘上一根一根像角的黑石柱";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="熔原东北的荒丘"] input:checked){--fx:0.28;--fy:0.64;--n:"熔原东北的荒丘";--r:"村 · 主要";--lv:"400 年起";--d:"熔原往东北几天的路，往长垒去的那一条路边，一片低矮的丘，丘上一根一根像角的黑石柱";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s170.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="潮门港"]{--x:9.0%;--y:62.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="潮门港"] input:checked){--fx:0.09;--fy:0.62;--n:"潮门港";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"西陆西海岸，珠湾的南岸，一道弯进陆地的深水湾";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="潮门港"] input:checked){--fx:0.09;--fy:0.62;--n:"潮门港";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"西陆西海岸，珠湾的南岸，一道弯进陆地的深水湾";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s171.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="珠湾的沉城与沉珠城"]{--x:8.55%;--y:62.71%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="珠湾的沉城与沉珠城"] input:checked){--fx:0.0855;--fy:0.6271;--n:"珠湾的沉城与沉珠城";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"潮门港湾外一顿饭工夫的船程，海底下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="珠湾的沉城与沉珠城"] input:checked){--fx:0.0855;--fy:0.6271;--n:"珠湾的沉城与沉珠城";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"潮门港湾外一顿饭工夫的船程，海底下";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s172.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="黑石湾"]{--x:7.0%;--y:52.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="黑石湾"] input:checked){--fx:0.07;--fy:0.52;--n:"黑石湾";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"潮门往北一道黑石头的海湾，湾壁上全是海窟";--ad:none}
+.sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="黑石湾"] input:checked){--fx:0.07;--fy:0.52;--n:"黑石湾";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"潮门往北一道黑石头的海湾，湾壁上全是海窟";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@221b5a89e34c7958fc068de86f6f417bbb8ec882/art/s173.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="西海"]{--x:4.55%;--y:57.14%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="strife"]:has(.m[data-l="西海"] input:checked){--fx:0.0455;--fy:0.5714;--n:"西海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"西陆西海岸外头的海，潮门、黑石湾、镰刀湾都在这一边";--ad:none}
 .sz-map.sz-map.sz-map[data-e="strife"] .m[data-l="鸦岭"]{--x:33.18%;--y:41.43%;--c:#5CD6D2;--t:3}

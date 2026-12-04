@@ -84,8 +84,8 @@
         ['英雄', '121–200', '一个人改得了一场会战'], ['传奇', '201–300', '交手一回，山平河断'], ['凡极', '300', '凡人走到头了，再往上是神的领域']];
       var stair = '<div class="qr-blk"><h3>位阶<small>七级，从下往上</small></h3><ol class="qr-stair" reversed>' + RANK.map(function (r, i) {
         return '<li style="--i:' + i + '"><b>' + r[0] + '</b><span>' + r[1] + '</span><em>' + r[2] + '</em></li>';
-      }).reverse().join('') + '</ol><p class="qr-note">等级靠做事攒经验涨。跨一个位阶要过一道坎，不是攒够了数就自己过去。</p></div>';
-      var six = '<div class="qr-blk"><h3>六维</h3><ul class="qr-six">' + [['STR', '力气'], ['DEX', '手脚'], ['MANA', '魔力'], ['MIND', '心智'], ['VGR', '体魄'], ['FTH', '信念']].map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>'; }).join('') + '</ul><p>用哪一样，哪一样涨。</p></div>';
+      }).reverse().join('') + '</ol><p class="qr-note">经验靠做事涨，升一级身子骨跟着长，委托和赶路的阅历得回歇脚处睡一觉才算进去。跨位阶不是光攒够数就行，迈过那道坎是生命层次的跃升。</p></div>';
+      var six = '<div class="qr-blk"><h3>六维</h3><ul class="qr-six">' + [['STR', '力气'], ['DEX', '手脚'], ['MANA', '魔力'], ['MIND', '心智'], ['VGR', '体魄'], ['FTH', '信念']].map(function (s) { return '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>'; }).join('') + '</ul><p>练哪一样就涨哪一样，吃得好长得快，位阶越高每一点分量越重。</p></div>';
       var stars = '<div class="qr-blk"><h3>命星<small>生下来就带着的天赋</small></h3><ul class="qr-stars">'
         + '<li><b>Special</b><span>一颗与众不同的天赋。</span></li>'
         + '<li><b>Passive</b><span>身子骨上的本钱，一直生效。</span></li>'

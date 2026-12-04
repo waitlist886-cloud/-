@@ -10,13 +10,13 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .ml [data-z="holy"]{--c:#85E6A8}
 .sz-map.sz-map.sz-map[data-e="maze"] .ml [data-z="geo"]{--c:#9AA0C0}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="阿卡迪亚"]{--x:50.0%;--y:48.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="阿卡迪亚"] input:checked){--fx:0.5;--fy:0.48;--n:"阿卡迪亚";--r:"巨城 · 次要";--lv:"2 年起";--d:"长垒中段正中，星坑盆地盆底，三条河在墙底下汇成一条的地方，口子在水门段城往西一箭之地，井口最高，三道墙一圈比一圈低";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="阿卡迪亚"] input:checked){--fx:0.5;--fy:0.48;--n:"阿卡迪亚";--r:"巨城 · 次要";--lv:"2 年起";--d:"长垒中段正中，星坑盆地盆底，三条河在墙底下汇成一条的地方，口子在水门段城往西一箭之地，井口最高，三道墙一圈比一圈低";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q001.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="阿卡迪亚的井"]{--x:50.0%;--y:48.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="阿卡迪亚的井"] input:checked){--fx:0.5;--fy:0.48;--n:"阿卡迪亚的井";--r:"迷宫 · 主要";--lv:"2 年起";--d:"射界里，墙在它东边，界碑那一排在它西边，北沿立着界碑（420年旅印大厅在碑旁），南沿冲出一道长坡";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="阿卡迪亚的井"] input:checked){--fx:0.5;--fy:0.48;--n:"阿卡迪亚的井";--r:"迷宫 · 主要";--lv:"2 年起";--d:"射界里，墙在它东边，界碑那一排在它西边，北沿立着界碑（420年旅印大厅在碑旁），南沿冲出一道长坡";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q002.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="水门段城"]{--x:46.41%;--y:53.79%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="水门段城"] input:checked){--fx:0.4641;--fy:0.5379;--n:"水门段城";--r:"段城 · 主要";--lv:"2 年起";--d:"长垒中段，段城骑在长垒的水门上，三条河在它底下汇成一条，口子在它往西一箭之地，往北三里是断门，三万来口";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="水门段城"] input:checked){--fx:0.4641;--fy:0.5379;--n:"水门段城";--r:"段城 · 主要";--lv:"2 年起";--d:"长垒中段，段城骑在长垒的水门上，三条河在它底下汇成一条，口子在它往西一箭之地，往北三里是断门，三万来口";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q003.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="断门"]{--x:46.41%;--y:53.64%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="断门"] input:checked){--fx:0.4641;--fy:0.5364;--n:"断门";--r:"段城 · 主要";--lv:"3 年起";--d:"长垒中段，水门段城往北三里，阿卡迪亚往北三里，门洞从东口走到西口四十来步，两头各一道闸";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="断门"] input:checked){--fx:0.4641;--fy:0.5364;--n:"断门";--r:"段城 · 主要";--lv:"3 年起";--d:"长垒中段，水门段城往北三里，阿卡迪亚往北三里，门洞从东口走到西口四十来步，两头各一道闸";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q004.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白碑东坡和号台院"]{--x:46.36%;--y:53.57%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白碑东坡和号台院"] input:checked){--fx:0.4636;--fy:0.5357;--n:"白碑东坡和号台院";--r:"段城 · 次要";--lv:"这一纪一直都在";--d:"长垒中段，断门东口往北那三段墙朝东的一面，号台在断门东口外头墙脚下，号台院朝东开东门";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="西坡炮位"]{--x:46.27%;--y:55.0%;--c:#C96A6A;--t:3}
@@ -24,7 +24,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰雨城残响之门"]{--x:46.32%;--y:53.64%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰雨城残响之门"] input:checked){--fx:0.4632;--fy:0.5364;--n:"灰雨城残响之门";--r:"险地 · 次要";--lv:"866 年至 970 年";--d:"断门西口往西半里来地，射界外沿，阿卡迪亚撤空了的上环往墙根低下去那一片";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰雨城遗址"]{--x:46.45%;--y:53.64%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰雨城遗址"] input:checked){--fx:0.4645;--fy:0.5364;--n:"灰雨城遗址";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"1001参考写白碑长垒西侧边境";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰雨城遗址"] input:checked){--fx:0.4645;--fy:0.5364;--n:"灰雨城遗址";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"1001参考写白碑长垒西侧边境";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q008.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="哑井"]{--x:46.5%;--y:53.5%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="哑井"] input:checked){--fx:0.465;--fy:0.535;--n:"哑井";--r:"险地 · 次要";--lv:"318 年起";--d:"墙东一里，断门往北一里多的麦地当中，几十步宽、往下转几圈的坑，底是实的";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="甜井村"]{--x:46.55%;--y:53.5%;--c:#A78BFA;--t:3}
@@ -38,7 +38,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="炮台堡"]{--x:50.09%;--y:48.0%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="炮台堡"] input:checked){--fx:0.5009;--fy:0.48;--n:"炮台堡";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"口子东沿";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星坠冒险者学院"]{--x:53.91%;--y:54.0%;--c:#5CD6D2;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星坠冒险者学院"] input:checked){--fx:0.5391;--fy:0.54;--n:"星坠冒险者学院";--r:"城 · 主要";--lv:"450 年起";--d:"阿卡迪亚东南外环，公会总城和白石大道之间那一块旅印岩台";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星坠冒险者学院"] input:checked){--fx:0.5391;--fy:0.54;--n:"星坠冒险者学院";--r:"城 · 主要";--lv:"450 年起";--d:"阿卡迪亚东南外环，公会总城和白石大道之间那一块旅印岩台";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q015.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="以太钟楼"]{--x:52.27%;--y:43.57%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="以太钟楼"] input:checked){--fx:0.5227;--fy:0.4357;--n:"以太钟楼";--r:"塔 · 次要";--lv:"440 年起";--d:"阿卡迪亚第二道墙上，光环在井口正上方慢慢地转";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="永昼灯塔"]{--x:49.91%;--y:48.0%;--c:#85E6A8;--t:3}
@@ -46,7 +46,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="城东车站"]{--x:50.68%;--y:48.21%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="城东车站"] input:checked){--fx:0.5068;--fy:0.4821;--n:"城东车站";--r:"城 · 次要";--lv:"600 年起";--d:"阿卡迪亚城东第三道墙外头";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="中央旧战原"]{--x:45.0%;--y:51.43%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="中央旧战原"] input:checked){--fx:0.45;--fy:0.5143;--n:"中央旧战原";--r:"战场 · 主要";--lv:"这一纪一直都在";--d:"长垒中段墙外往西到灰营那一大片红褐荒原，坑底埋的人数不清，攻城的巨像停在雾里，夜里战魂贴着地走";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="中央旧战原"] input:checked){--fx:0.45;--fy:0.5143;--n:"中央旧战原";--r:"战场 · 主要";--lv:"这一纪一直都在";--d:"长垒中段墙外往西到灰营那一大片红褐荒原，坑底埋的人数不清，攻城的巨像停在雾里，夜里战魂贴着地走";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q019.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星坑盆地"]{--x:48.18%;--y:50.86%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星坑盆地"] input:checked){--fx:0.4818;--fy:0.5086;--n:"星坑盆地";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"长垒中段正中，阿卡迪亚在盆底，盆地从东边的山脚到西边的山脚骑马走五六天，烬河下到盆地的西半";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰营前的破城巨像"]{--x:41.59%;--y:49.14%;--c:#C96A6A;--t:3}
@@ -54,7 +54,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="刀桥段城"]{--x:46.23%;--y:54.57%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="刀桥段城"] input:checked){--fx:0.4623;--fy:0.5457;--n:"刀桥段城";--r:"段城 · 次要";--lv:"这一纪一直都在";--d:"长垒中段，塌门往南";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="归林箭塔"]{--x:46.0%;--y:48.93%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="归林箭塔"] input:checked){--fx:0.46;--fy:0.4893;--n:"归林箭塔";--r:"塔 · 主要";--lv:"这一纪一直都在";--d:"斯滕家那个口子北边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="归林箭塔"] input:checked){--fx:0.46;--fy:0.4893;--n:"归林箭塔";--r:"塔 · 主要";--lv:"这一纪一直都在";--d:"斯滕家那个口子北边";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q023.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="断门往东一天路的驿站"]{--x:47.05%;--y:53.64%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="断门往东一天路的驿站"] input:checked){--fx:0.4705;--fy:0.5364;--n:"断门往东一天路的驿站";--r:"镇 · 次要";--lv:"这一纪一直都在";--d:"断门往东一天的路，熔铁炉心到白碑那一条路上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白碑长垒"]{--x:45.27%;--y:59.0%;--c:#9AA0C0;--t:3}
@@ -112,23 +112,23 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="井下第五十五层到第五十七层"]{--x:50.0%;--y:48.0%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="井下第五十五层到第五十七层"] input:checked){--fx:0.5;--fy:0.48;--n:"井下第五十五层到第五十七层";--r:"迷宫 · 次要";--lv:"636 年起";--d:"阿卡迪亚井下第五十五到五十七层，第五十五层雾门左手墙上七道竖纹、右手倒着一根黑柱，第五十六层是每三分钟换一回样子、一半白石一半黑曜石的街，第五十七层只有一道门";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="金鸢城"]{--x:69.0%;--y:53.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="金鸢城"] input:checked){--fx:0.69;--fy:0.53;--n:"金鸢城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东陆，金鸢河从城当中穿过去，北岸最高处冠台，台底下上城，过桥是南岸，南岸往南的低处下街，下游河滩上苇棚区，王道从西门进城";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="金鸢城"] input:checked){--fx:0.69;--fy:0.53;--n:"金鸢城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东陆，金鸢河从城当中穿过去，北岸最高处冠台，台底下上城，过桥是南岸，南岸往南的低处下街，下游河滩上苇棚区，王道从西门进城";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q052.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="曜石审判庭"]{--x:71.08%;--y:46.03%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="曜石审判庭"] input:checked){--fx:0.7108;--fy:0.4603;--n:"曜石审判庭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城东北一片黑石的台地，西边挨着上城贵族的街，东边是圣堂的地，台地底下贵族密案库，台地边上法务村和旅舍带";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="曜石审判庭"] input:checked){--fx:0.7108;--fy:0.4603;--n:"曜石审判庭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城东北一片黑石的台地，西边挨着上城贵族的街，东边是圣堂的地，台地底下贵族密案库，台地边上法务村和旅舍带";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q053.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="下游的工坊"]{--x:67.0%;--y:56.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="下游的工坊"] input:checked){--fx:0.67;--fy:0.56;--n:"下游的工坊";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城南岸沿河，从最老的那座石桥排到下游的旧码头，再往下游铺开";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="下游的工坊"] input:checked){--fx:0.67;--fy:0.56;--n:"下游的工坊";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城南岸沿河，从最老的那座石桥排到下游的旧码头，再往下游铺开";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q054.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星冠圣城"]{--x:63.0%;--y:40.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星冠圣城"] input:checked){--fx:0.63;--fy:0.4;--n:"星冠圣城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边腹地，金鸢城往北，白石平原北边一片坡缓泉多的丘陵，最高那座坡上七十二座殿（亮着的七座），山脚烛镇和朝圣者下城，半坡圣堂和白烛治疗院、教皇厅，坡顶审判庭";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星冠圣城"] input:checked){--fx:0.63;--fy:0.4;--n:"星冠圣城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边腹地，金鸢城往北，白石平原北边一片坡缓泉多的丘陵，最高那座坡上七十二座殿（亮着的七座），山脚烛镇和朝圣者下城，半坡圣堂和白烛治疗院、教皇厅，坡顶审判庭";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q055.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="七条朝圣路"]{--x:63.0%;--y:40.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="七条朝圣路"] input:checked){--fx:0.63;--fy:0.4;--n:"七条朝圣路";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"朝圣的人从七个方向上星冠丘陵，七条路在丘陵汇合";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="净化封印院"]{--x:64.0%;--y:43.0%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="净化封印院"] input:checked){--fx:0.64;--fy:0.43;--n:"净化封印院";--r:"圣地 · 主要";--lv:"560 年起";--d:"星冠丘陵北麓，从北麓往山里七重白门，净化用的水从圣印湖北岸白石墙后头引过来";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="净化封印院"] input:checked){--fx:0.64;--fy:0.43;--n:"净化封印院";--r:"圣地 · 主要";--lv:"560 年起";--d:"星冠丘陵北麓，从北麓往山里七重白门，净化用的水从圣印湖北岸白石墙后头引过来";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q057.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星冠丘陵"]{--x:68.99%;--y:47.96%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星冠丘陵"] input:checked){--fx:0.6899;--fy:0.4796;--n:"星冠丘陵";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往北、白石平原北边一片坡缓泉多的丘陵，坡上露着白石，早上起雾";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="圣印湖"]{--x:70.0%;--y:42.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="圣印湖"] input:checked){--fx:0.7;--fy:0.42;--n:"圣印湖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"星冠丘陵北麓，湖岸白烛的码头、净水的石阶和不许说话的祷告亭";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="银湖城"]{--x:88.73%;--y:31.68%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银湖城"] input:checked){--fx:0.8873;--fy:0.3168;--n:"银湖城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东陆北边星湖上，城从湖心岛长出来，北岸王宫和潮汐法庭，南岸渔民街，北岸挨着翠冠林海，东岸丘陵林子里是白鹿书堡，东南丘陵住月镜家，金鸢城往东北坐车一个月上下，约600年星纱列车七八天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银湖城"] input:checked){--fx:0.8873;--fy:0.3168;--n:"银湖城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东陆北边星湖上，城从湖心岛长出来，北岸王宫和潮汐法庭，南岸渔民街，北岸挨着翠冠林海，东岸丘陵林子里是白鹿书堡，东南丘陵住月镜家，金鸢城往东北坐车一个月上下，约600年星纱列车七八天";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q060.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星湖城的沉城"]{--x:87.73%;--y:33.57%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星湖城的沉城"] input:checked){--fx:0.8773;--fy:0.3357;--n:"星湖城的沉城";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"星湖湖底，银湖城底下那一半";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星湖"]{--x:87.0%;--y:35.0%;--c:#9AA0C0;--t:3}
@@ -138,21 +138,21 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="镜湖未竟城"]{--x:90.34%;--y:38.9%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="镜湖未竟城"] input:checked){--fx:0.9034;--fy:0.389;--n:"镜湖未竟城";--r:"迷宫 · 次要";--lv:"538 年起";--d:"星镜大湖湖心底下倒悬一座城，水面在它头顶上，入口只在雾夜露出来";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="银镜湖占星塔群"]{--x:85.97%;--y:40.56%;--c:#85E6A8;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银镜湖占星塔群"] input:checked){--fx:0.8597;--fy:0.4056;--n:"银镜湖占星塔群";--r:"塔 · 主要";--lv:"这一纪一直都在";--d:"湖心岛一座老塔，东边那座在白鹿书堡那面坡上（观星塔），西边修在湖水最平那片岸上（折月塔），南边专管看潮（潮汐塔）";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银镜湖占星塔群"] input:checked){--fx:0.8597;--fy:0.4056;--n:"银镜湖占星塔群";--r:"塔 · 主要";--lv:"这一纪一直都在";--d:"湖心岛一座老塔，东边那座在白鹿书堡那面坡上（观星塔），西边修在湖水最平那片岸上（折月塔），南边专管看潮（潮汐塔）";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q065.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白鹿书堡"]{--x:89.99%;--y:39.93%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白鹿书堡"] input:checked){--fx:0.8999;--fy:0.3993;--n:"白鹿书堡";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"星湖东岸丘陵上白鹿森林深处，坡脚一处湖港，从湖心岛坐船到湖港一天多，上岸顺林道再走半天，送书走往白鹿驿去的那条路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白鹿书堡"] input:checked){--fx:0.8999;--fy:0.3993;--n:"白鹿书堡";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"星湖东岸丘陵上白鹿森林深处，坡脚一处湖港，从湖心岛坐船到湖港一天多，上岸顺林道再走半天，送书走往白鹿驿去的那条路";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q066.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白鹿森林"]{--x:90.23%;--y:39.5%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白鹿森林"] input:checked){--fx:0.9023;--fy:0.395;--n:"白鹿森林";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"星湖东岸丘陵上一片林子，林子里常有引路的白鹿";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="露玫城"]{--x:82.86%;--y:70.11%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="露玫城"] input:checked){--fx:0.8286;--fy:0.7011;--n:"露玫城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边的南方，长垒南段墙后往东，花谷夹在两道山梁中间、谷口朝南，城在谷心最宽的一片坡上，出谷往南是南线，往东南是蜜酒丘陵";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="露玫城"] input:checked){--fx:0.8286;--fy:0.7011;--n:"露玫城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边的南方，长垒南段墙后往东，花谷夹在两道山梁中间、谷口朝南，城在谷心最宽的一片坡上，出谷往南是南线，往东南是蜜酒丘陵";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q068.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="蔷薇铁卫城"]{--x:80.0%;--y:79.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蔷薇铁卫城"] input:checked){--fx:0.8;--fy:0.79;--n:"蔷薇铁卫城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"花谷谷口往南出去两道山梁分开的那一片山脚，几座村子连成一片，路往南十几天到南线，往东南拐去蜜酒丘陵，再往南是兽耳的商路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蔷薇铁卫城"] input:checked){--fx:0.8;--fy:0.79;--n:"蔷薇铁卫城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"花谷谷口往南出去两道山梁分开的那一片山脚，几座村子连成一片，路往南十几天到南线，往东南拐去蜜酒丘陵，再往南是兽耳的商路";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q069.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="高岚城"]{--x:77.14%;--y:37.05%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="高岚城"] input:checked){--fx:0.7714;--fy:0.3705;--n:"高岚城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边当中偏东，风啸、风鸣两片高原中间那道深峡（风鸣峡）上，城骑在峡上，往北晴天看得见龙眠天脊的雪线，往北半日路是天池，往东北是原初之森";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="高岚城"] input:checked){--fx:0.7714;--fy:0.3705;--n:"高岚城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边当中偏东，风啸、风鸣两片高原中间那道深峡（风鸣峡）上，城骑在峡上，往北晴天看得见龙眠天脊的雪线，往北半日路是天池，往东北是原初之森";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q070.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="风鸣峡"]{--x:77.14%;--y:37.07%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风鸣峡"] input:checked){--fx:0.7714;--fy:0.3707;--n:"风鸣峡";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"风啸、风鸣两片高原中间裂开的深峡，峡底一年到头往上冒雾";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="雾铃驿城"]{--x:80.0%;--y:49.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雾铃驿城"] input:checked){--fx:0.8;--fy:0.49;--n:"雾铃驿城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"风铃高原南沿断崖的崖脚";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雾铃驿城"] input:checked){--fx:0.8;--fy:0.49;--n:"雾铃驿城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"风铃高原南沿断崖的崖脚";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q072.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="风铃断崖"]{--x:79.77%;--y:48.29%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风铃断崖"] input:checked){--fx:0.7977;--fy:0.4829;--n:"风铃断崖";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"风铃高原朝联邦那一边的山脊上，两片高原都从天脊南麓铺到这道崖，崖口有守崖口的人，崖脚是雾铃驿城";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="风啸高原"]{--x:74.0%;--y:41.92%;--c:#9AA0C0;--t:3}
@@ -162,7 +162,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="风铃天池"]{--x:79.0%;--y:35.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风铃天池"] input:checked){--fx:0.79;--fy:0.35;--n:"风铃天池";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"风啸高原北头，离高岚城半日路，湖心一处风眼往上冒风，背风面石滩上一座小水神坛";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="雪歌城"]{--x:82.0%;--y:39.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雪歌城"] input:checked){--fx:0.82;--fy:0.39;--n:"雪歌城";--r:"城 · 主要";--lv:"350 年起";--d:"风铃高原风啸那一片朝北的长坡上，风铃天池往南半日路，坡顶滑，坡腰泡，坡底听";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雪歌城"] input:checked){--fx:0.82;--fy:0.39;--n:"雪歌城";--r:"城 · 主要";--lv:"350 年起";--d:"风铃高原风啸那一片朝北的长坡上，风铃天池往南半日路，坡顶滑，坡腰泡，坡底听";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q077.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="羽筝崖"]{--x:75.0%;--y:44.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="羽筝崖"] input:checked){--fx:0.75;--fy:0.44;--n:"羽筝崖";--r:"镇 · 次要";--lv:"620 年起";--d:"风鸣高原南缘一道朝南的断崖，镇挂在崖腰的台地上，崖下软草坡和深潭，往南望得见曙辉平原东缘";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="长坐台"]{--x:77.45%;--y:41.64%;--c:#85E6A8;--t:3}
@@ -182,9 +182,9 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="翠冠林海"]{--x:88.0%;--y:25.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="翠冠林海"] input:checked){--fx:0.88;--fy:0.25;--n:"翠冠林海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"原初之森的外层，林海往西南挨着风铃高原，外林十二座巡林铃（比王庭的古约还老），到970年都响";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="碧穹王庭"]{--x:94.0%;--y:22.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="碧穹王庭"] input:checked){--fx:0.94;--fy:0.22;--n:"碧穹王庭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"原初之森深处，银白古树的根脉旁边，月露议庭、银枝档案馆、妖精盟约厅";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="碧穹王庭"] input:checked){--fx:0.94;--fy:0.22;--n:"碧穹王庭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"原初之森深处，银白古树的根脉旁边，月露议庭、银枝档案馆、妖精盟约厅";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q087.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="根下圣域"]{--x:80.0%;--y:18.0%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="根下圣域"] input:checked){--fx:0.8;--fy:0.18;--n:"根下圣域";--r:"圣地 · 主要";--lv:"这一纪一直都在";--d:"古树的根底下，大祭司住在那里，泉眼（外头叫精灵的灵泉）也在这里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="根下圣域"] input:checked){--fx:0.8;--fy:0.18;--n:"根下圣域";--r:"圣地 · 主要";--lv:"这一纪一直都在";--d:"古树的根底下，大祭司住在那里，泉眼（外头叫精灵的灵泉）也在这里";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q088.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="地脉森林和净化圣所"]{--x:91.14%;--y:23.21%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="地脉森林和净化圣所"] input:checked){--fx:0.9114;--fy:0.2321;--n:"地脉森林和净化圣所";--r:"圣地 · 次要";--lv:"这一纪一直都在";--d:"地脉森林是古树的根离地最近那一带，在王庭和林海里那些村子中间，往里一条根道通长眠树庭和根下圣域";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="翠冠大湖"]{--x:91.0%;--y:26.08%;--c:#9AA0C0;--t:3}
@@ -198,9 +198,9 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="外环那一道缝"]{--x:82.27%;--y:39.29%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="外环那一道缝"] input:checked){--fx:0.8227;--fy:0.3929;--n:"外环那一道缝";--r:"险地 · 次要";--lv:"587 年起";--d:"原初之森外环北边，林市往北两天路的一条老根上，顺着根往南裂";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="森隙村"]{--x:84.16%;--y:41.84%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="森隙村"] input:checked){--fx:0.8416;--fy:0.4184;--n:"森隙村";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"林界里头小半天路的一片林隙，隙边九只木铃，路口一条路一种叶子的叶牌";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="森隙村"] input:checked){--fx:0.8416;--fy:0.4184;--n:"森隙村";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"林界里头小半天路的一片林隙，隙边九只木铃，路口一条路一种叶子的叶牌";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q095.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="月露集"]{--x:86.1%;--y:48.8%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="月露集"] input:checked){--fx:0.861;--fy:0.488;--n:"月露集";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"星湖北岸往北半夜的路，林界白石外头一片空地，天黑才开集";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="月露集"] input:checked){--fx:0.861;--fy:0.488;--n:"月露集";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"星湖北岸往北半夜的路，林界白石外头一片空地，天黑才开集";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q096.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="绿枝哨站"]{--x:83.41%;--y:41.79%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="绿枝哨站"] input:checked){--fx:0.8341;--fy:0.4179;--n:"绿枝哨站";--r:"营城 · 次要";--lv:"587 年起";--d:"外环商路靠林界的一段，往森隙村岔口去的那一截";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="深根林"]{--x:80.23%;--y:42.71%;--c:#9AA0C0;--t:3}
@@ -210,69 +210,69 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="影界边境"]{--x:80.23%;--y:42.71%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="影界边境"] input:checked){--fx:0.8023;--fy:0.4271;--n:"影界边境";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"幽暗阶梯最后一阶再往下，王庭后头一道窄得只容一个人侧身过的影缝";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="林铃营镇"]{--x:81.83%;--y:32.67%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="林铃营镇"] input:checked){--fx:0.8183;--fy:0.3267;--n:"林铃营镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"原初之森南缘，林界那一排白石外头月镜那一边的一片缓坡，过了星湖往北";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="林铃营镇"] input:checked){--fx:0.8183;--fy:0.3267;--n:"林铃营镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"原初之森南缘，林界那一排白石外头月镜那一边的一片缓坡，过了星湖往北";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q101.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="外环商路"]{--x:77.0%;--y:51.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="外环商路"] input:checked){--fx:0.77;--fy:0.51;--n:"外环商路";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"绕着林子走的车路，银鹿岭那一头→深根林外头→外环林市→森隙村岔口→月露集→林铃营坡下";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="曙辉平原"]{--x:72.0%;--y:50.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="曙辉平原"] input:checked){--fx:0.72;--fy:0.5;--n:"曙辉平原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东陆腹地，金鸢城四周的平地，往北铺到星冠丘陵脚下，西南是白鸢的白石丘陵，东北铺到原初之森的林边，东南起坡是金穗平原和苍麦的梯田，长垒在西边一个多月的路外";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="曙禾镇"]{--x:70.0%;--y:56.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="曙禾镇"] input:checked){--fx:0.7;--fy:0.56;--n:"曙禾镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"四路庄路口往金鸢城那一头，镇心谷仓广场和一条引水推磨的渠";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="曙禾镇"] input:checked){--fx:0.7;--fy:0.56;--n:"曙禾镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"四路庄路口往金鸢城那一头，镇心谷仓广场和一条引水推磨的渠";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q104.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="四路庄"]{--x:75.0%;--y:62.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="四路庄"] input:checked){--fx:0.75;--fy:0.62;--n:"四路庄";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东南两三天的路，四条路在一块齐腰高的石标前交会（西北回金鸢城，北通星湖，东通银帆，南通炉城），石标四面各挂一盏灯";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="四路庄"] input:checked){--fx:0.75;--fy:0.62;--n:"四路庄";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东南两三天的路，四条路在一块齐腰高的石标前交会（西北回金鸢城，北通星湖，东通银帆，南通炉城），石标四面各挂一盏灯";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q105.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="誓桥镇"]{--x:67.0%;--y:42.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="誓桥镇"] input:checked){--fx:0.67;--fy:0.42;--n:"誓桥镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往北的大路过金鸢河一条大支流的那座桥，南岸一座神坛，北岸一座立契的亭子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="誓桥镇"] input:checked){--fx:0.67;--fy:0.42;--n:"誓桥镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往北的大路过金鸢河一条大支流的那座桥，南岸一座神坛，北岸一座立契的亭子";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q106.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白鹿驿"]{--x:79.0%;--y:43.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白鹿驿"] input:checked){--fx:0.79;--fy:0.43;--n:"白鹿驿";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"平原往东北去星湖的路上，缓坡底下路拐弯的弯口，背风，弯口往东一条岔路进白鹿森林通白鹿书堡，入夜落锁";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白鹿驿"] input:checked){--fx:0.79;--fy:0.43;--n:"白鹿驿";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"平原往东北去星湖的路上，缓坡底下路拐弯的弯口，背风，弯口往东一条岔路进白鹿森林通白鹿书堡，入夜落锁";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q107.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="鸢歌村"]{--x:74.0%;--y:35.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="鸢歌村"] input:checked){--fx:0.74;--fy:0.35;--n:"鸢歌村";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往北，平原顺着风铃高原的西脚铺到最北那一片（北田），村当中一座长长的织布棚";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="鸢歌村"] input:checked){--fx:0.74;--fy:0.35;--n:"鸢歌村";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往北，平原顺着风铃高原的西脚铺到最北那一片（北田），村当中一座长长的织布棚";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q108.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="平原东路的岔站"]{--x:76.0%;--y:53.0%;--c:#5CD6D2;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="平原东路的岔站"] input:checked){--fx:0.76;--fy:0.53;--n:"平原东路的岔站";--r:"城 · 主要";--lv:"600 年起";--d:"曙辉平原东路，白鹿驿往西半天路，往东一条到金鸢城，往北一条到星冠圣城，往东北一条到星环，往西一条直到阿卡迪亚";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="平原东路的岔站"] input:checked){--fx:0.76;--fy:0.53;--n:"平原东路的岔站";--r:"城 · 主要";--lv:"600 年起";--d:"曙辉平原东路，白鹿驿往西半天路，往东一条到金鸢城，往北一条到星冠圣城，往东北一条到星环，往西一条直到阿卡迪亚";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q109.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="擂环城"]{--x:76.0%;--y:46.0%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="擂环城"] input:checked){--fx:0.76;--fy:0.46;--n:"擂环城";--r:"城 · 次要";--lv:"800 年起";--d:"曙辉平原东缘，城围着那一块打谷场长出来";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="元素晶匣工坊镇"]{--x:66.0%;--y:34.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="元素晶匣工坊镇"] input:checked){--fx:0.66;--fy:0.34;--n:"元素晶匣工坊镇";--r:"镇 · 次要";--lv:"520 年起";--d:"星环往西下山，曙辉平原东北边上一片缓坡，离星纱轨的支线半天路，火塔街、水塔街、风塔街、土塔街";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白鸢骑士城"]{--x:64.0%;--y:62.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白鸢骑士城"] input:checked){--fx:0.64;--fy:0.62;--n:"白鸢骑士城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往西南一片白石的丘陵上，丘陵南头一道崖是狮鹫的窝（雪翎坡、灰翎坡），往长垒中段去的王道在丘陵东边分出支路从城下过";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白鸢骑士城"] input:checked){--fx:0.64;--fy:0.62;--n:"白鸢骑士城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往西南一片白石的丘陵上，丘陵南头一道崖是狮鹫的窝（雪翎坡、灰翎坡），往长垒中段去的王道在丘陵东边分出支路从城下过";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q112.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="金穗王仓城"]{--x:73.0%;--y:61.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="金穗王仓城"] input:checked){--fx:0.73;--fy:0.61;--n:"金穗王仓城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东南，金穗平原正中，三条运粮的河在城下会成一条往北流进金鸢河，坐车七八天，水路先顺金鸢河到中游木桥再往西南两三天";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="金穗王仓城"] input:checked){--fx:0.73;--fy:0.61;--n:"金穗王仓城";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东南，金穗平原正中，三条运粮的河在城下会成一条往北流进金鸢河，坐车七八天，水路先顺金鸢河到中游木桥再往西南两三天";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q113.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="金穗平原"]{--x:73.0%;--y:61.43%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="金穗平原"] input:checked){--fx:0.73;--fy:0.6143;--n:"金穗平原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"金鸢城往东南，三条运粮的河，往南平原起坡是苍麦家的梯田坡";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="银鹿公国岭"]{--x:77.0%;--y:51.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银鹿公国岭"] input:checked){--fx:0.77;--fy:0.51;--n:"银鹿公国岭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东北的丘陵和河谷里，岭东挨原初之森的林界，岭顶银鹿家的老堡";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银鹿公国岭"] input:checked){--fx:0.77;--fy:0.51;--n:"银鹿公国岭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往东北的丘陵和河谷里，岭东挨原初之森的林界，岭顶银鹿家的老堡";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q115.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="苍麦坡"]{--x:68.0%;--y:72.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="苍麦坡"] input:checked){--fx:0.68;--fy:0.72;--n:"苍麦坡";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"金穗往南、平原起坡的那一片梯田，坡上的麦比平原早熟半个月，坡脊一排风车";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="蓝湾公国岭"]{--x:91.81%;--y:61.81%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蓝湾公国岭"] input:checked){--fx:0.9181;--fy:0.6181;--n:"蓝湾公国岭";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"银帆往南的海岸，几道岬角伸进海里，岬角上一座一座立着灯，退潮露出一条石路通湾心小岛";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蓝湾公国岭"] input:checked){--fx:0.9181;--fy:0.6181;--n:"蓝湾公国岭";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"银帆往南的海岸，几道岬角伸进海里，岬角上一座一座立着灯，退潮露出一条石路通湾心小岛";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q117.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="晨星岭"]{--x:58.0%;--y:67.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="晨星岭"] input:checked){--fx:0.58;--fy:0.67;--n:"晨星岭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"长垒中段墙后往东的一道高岭，墙东";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="晨星岭"] input:checked){--fx:0.58;--fy:0.67;--n:"晨星岭";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"长垒中段墙后往东的一道高岭，墙东";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q118.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="烽井城"]{--x:58.0%;--y:67.0%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="烽井城"] input:checked){--fx:0.58;--fy:0.67;--n:"烽井城";--r:"城 · 次要";--lv:"330 年起";--d:"晨星岭顶，货栈从岭顶一直盖到岭脚，东坡的葡萄架拔了盖仓";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="铸铃村"]{--x:57.73%;--y:67.57%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="铸铃村"] input:checked){--fx:0.5773;--fy:0.6757;--n:"铸铃村";--r:"村 · 次要";--lv:"650 年起";--d:"晨星岭山脚";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰岩驿镇"]{--x:51.0%;--y:62.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰岩驿镇"] input:checked){--fx:0.51;--fy:0.62;--n:"灰岩驿镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"白碑长垒东边一片灰岩坡，墙后的大道从坡脚过，夜里墙上的灯照得到驿站的屋顶";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰岩驿镇"] input:checked){--fx:0.51;--fy:0.62;--n:"灰岩驿镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"白碑长垒东边一片灰岩坡，墙后的大道从坡脚过，夜里墙上的灯照得到驿站的屋顶";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q121.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白碑草原"]{--x:48.18%;--y:66.43%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白碑草原"] input:checked){--fx:0.4818;--fy:0.6643;--n:"白碑草原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"长垒墙东的草原，草原上的人往断门去从东门进，南头往南是死域";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="熔铁炉心"]{--x:71.0%;--y:79.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="熔铁炉心"] input:checked){--fx:0.71;--fy:0.79;--n:"熔铁炉心";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东陆南部山脉里一座死火山的肚子，山外一圈断崖（轰鸣断崖），山门往西翻过一道山脊是对炉街，再往西骑一夜的马是长垒南段红炉段城那一段墙，城底下的暖河从断崖底下往西流";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="熔铁炉心"] input:checked){--fx:0.71;--fy:0.79;--n:"熔铁炉心";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东陆南部山脉里一座死火山的肚子，山外一圈断崖（轰鸣断崖），山门往西翻过一道山脊是对炉街，再往西骑一夜的马是长垒南段红炉段城那一段墙，城底下的暖河从断崖底下往西流";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q123.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="对炉街"]{--x:70.23%;--y:78.79%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="对炉街"] input:checked){--fx:0.7023;--fy:0.7879;--n:"对炉街";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"熔铁炉心山门往西翻过山脊，山脊脚下一条街，街西人族的工场，街东矮人的工场";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="对炉街"] input:checked){--fx:0.7023;--fy:0.7879;--n:"对炉街";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"熔铁炉心山门往西翻过山脊，山脊脚下一条街，街西人族的工场，街东矮人的工场";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q124.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="轰鸣断崖"]{--x:66.0%;--y:84.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="轰鸣断崖"] input:checked){--fx:0.66;--fy:0.84;--n:"轰鸣断崖";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"熔铁炉心山外一圈断崖，崖上崖下千百道瀑布，崖面一道之字形的山道";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="铁瀑采矿镇"]{--x:68.06%;--y:74.08%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="铁瀑采矿镇"] input:checked){--fx:0.6806;--fy:0.7408;--n:"铁瀑采矿镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"轰鸣断崖北头那一道铁锈色的瀑布底下，从铁瀑往北翻过一道岭是苍麦坡的梯田";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="铁瀑采矿镇"] input:checked){--fx:0.6806;--fy:0.7408;--n:"铁瀑采矿镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"轰鸣断崖北头那一道铁锈色的瀑布底下，从铁瀑往北翻过一道岭是苍麦坡的梯田";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q126.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="龙骨山脉"]{--x:74.55%;--y:79.29%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="龙骨山脉"] input:checked){--fx:0.7455;--fy:0.7929;--n:"龙骨山脉";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"熔铁炉心王城底下的古代炉城往东一直伸进它的山根";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="风车灯镇"]{--x:70.0%;--y:66.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风车灯镇"] input:checked){--fx:0.7;--fy:0.66;--n:"风车灯镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金穗的仓往南，苍麦家梯田坡坡脊那一排风车最末那一座底下，坡那一边翻一道岭是铁瀑";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风车灯镇"] input:checked){--fx:0.7;--fy:0.66;--n:"风车灯镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金穗的仓往南，苍麦家梯田坡坡脊那一排风车最末那一座底下，坡那一边翻一道岭是铁瀑";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q128.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="霞藤庄"]{--x:65.0%;--y:71.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="霞藤庄"] input:checked){--fx:0.65;--fy:0.71;--n:"霞藤庄";--r:"镇 · 次要";--lv:"480 年起";--d:"苍麦坡南头一整面朝西的缓坡，坡底的酒窖是旧迷宫的头一层";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="河灯镇"]{--x:79.0%;--y:57.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="河灯镇"] input:checked){--fx:0.79;--fy:0.57;--n:"河灯镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城顺水往下三天多，去银帆的半路，南岸码头一排粮仓，往西南两三天是金穗的仓，北岸修船的棚子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="河灯镇"] input:checked){--fx:0.79;--fy:0.57;--n:"河灯镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城顺水往下三天多，去银帆的半路，南岸码头一排粮仓，往西南两三天是金穗的仓，北岸修船的棚子";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q130.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="金鸢河"]{--x:72.93%;--y:56.33%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="金鸢河"] input:checked){--fx:0.7293;--fy:0.5633;--n:"金鸢河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"从龙眠天脊南麓下来，穿过金穗平原和金鸢城，往东流进银帆的海";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="银帆海港"]{--x:94.08%;--y:53.38%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银帆海港"] input:checked){--fx:0.9408;--fy:0.5338;--n:"银帆海港";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"东陆东边，金鸢河在白银海湾入海的河口，沙嘴上一道石堤把港分成里外两半，金鸢城顺水下来七天的船程，港往南的岬角上是蓝湾家";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银帆海港"] input:checked){--fx:0.9408;--fy:0.5338;--n:"银帆海港";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"东陆东边，金鸢河在白银海湾入海的河口，沙嘴上一道石堤把港分成里外两半，金鸢城顺水下来七天的船程，港往南的岬角上是蓝湾家";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q132.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="银帆外海"]{--x:95.91%;--y:53.21%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="银帆外海"] input:checked){--fx:0.9591;--fy:0.5321;--n:"银帆外海";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"银帆港外往东的海";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白银海湾外的口子"]{--x:94.77%;--y:54.43%;--c:#C96A6A;--t:3}
@@ -286,15 +286,15 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="鹭影泊"]{--x:82.44%;--y:58.24%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="鹭影泊"] input:checked){--fx:0.8244;--fy:0.5824;--n:"鹭影泊";--r:"镇 · 次要";--lv:"425 年起";--d:"雾镜湿地南缘，湖心岛上公会的小厅后来改成小馆";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="蜜酒丘陵与铃尾市集"]{--x:85.45%;--y:73.2%;--c:#A78BFA;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蜜酒丘陵与铃尾市集"] input:checked){--fx:0.8545;--fy:0.732;--n:"蜜酒丘陵与铃尾市集";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往南，南境的丘陵和风车田之间，丘陵南头一口有蜜味的老井（蜂蜜井）边上是市集，往西北是花谷谷口外拐过来的车路，往南是兽耳走的商路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蜜酒丘陵与铃尾市集"] input:checked){--fx:0.8545;--fy:0.732;--n:"蜜酒丘陵与铃尾市集";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"金鸢城往南，南境的丘陵和风车田之间，丘陵南头一口有蜜味的老井（蜂蜜井）边上是市集，往西北是花谷谷口外拐过来的车路，往南是兽耳走的商路";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q139.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="蜜酒穴镇"]{--x:86.02%;--y:68.12%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蜜酒穴镇"] input:checked){--fx:0.8602;--fy:0.6812;--n:"蜜酒穴镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"蜜酒丘陵上那一座镇，坡上草皮顶的圆顶屋，底下一家一家的地窖";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="蜜酒穴镇"] input:checked){--fx:0.8602;--fy:0.6812;--n:"蜜酒穴镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"蜜酒丘陵上那一座镇，坡上草皮顶的圆顶屋，底下一家一家的地窖";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q140.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="九岔驿"]{--x:85.45%;--y:73.36%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="九岔驿"] input:checked){--fx:0.8545;--fy:0.7336;--n:"九岔驿";--r:"镇 · 次要";--lv:"600 年起";--d:"铃尾市集往南两个钟头，一条路在一片缓坡底下分成九条";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="南境九条商路"]{--x:85.45%;--y:73.36%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="南境九条商路"] input:checked){--fx:0.8545;--fy:0.7336;--n:"南境九条商路";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"从九岔驿往南散开的九条路，驿口一处一处接着摇铃，一夜传得到最南头";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星环魔导都市"]{--x:62.0%;--y:29.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星环魔导都市"] input:checked){--fx:0.62;--fy:0.29;--n:"星环魔导都市";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边北部，曜冠山南麓一片高地，往北几天路是浮石峡谷的谷口，往南下到平原，高地南边是星泪湖";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星环魔导都市"] input:checked){--fx:0.62;--fy:0.29;--n:"星环魔导都市";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"东边北部，曜冠山南麓一片高地，往北几天路是浮石峡谷的谷口，往南下到平原，高地南边是星泪湖";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q143.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星环奥法总塔"]{--x:61.97%;--y:23.18%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星环奥法总塔"] input:checked){--fx:0.6197;--fy:0.2318;--n:"星环奥法总塔";--r:"塔 · 次要";--lv:"500 年起";--d:"星环天上那一圈环的环心底下，七座浮塔绕着它走";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星泪湖"]{--x:64.0%;--y:36.0%;--c:#9AA0C0;--t:3}
@@ -326,7 +326,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="干井村"]{--x:46.5%;--y:53.68%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="干井村"] input:checked){--fx:0.465;--fy:0.5368;--n:"干井村";--r:"村 · 次要";--lv:"这一纪一直都在";--d:"吟河上游一天的路";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白碑河净化水闸"]{--x:55.23%;--y:71.43%;--c:#85E6A8;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白碑河净化水闸"] input:checked){--fx:0.5523;--fy:0.7143;--n:"白碑河净化水闸";--r:"圣地 · 主要";--lv:"600 年起";--d:"白碑河下游";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白碑河净化水闸"] input:checked){--fx:0.5523;--fy:0.7143;--n:"白碑河净化水闸";--r:"圣地 · 主要";--lv:"600 年起";--d:"白碑河下游";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q159.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="龙眠天脊"]{--x:80.0%;--y:11.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="龙眠天脊"] input:checked){--fx:0.8;--fy:0.11;--n:"龙眠天脊";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东边东北的尽头一道大山脊，北边下去是冰海，雪线以上雷云不散，天脊的门在云端，门边挂着纷争纪230年那一把刀脊朝外的铁刀";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="插鳞石"]{--x:79.77%;--y:12.71%;--c:#85E6A8;--t:3}
@@ -344,43 +344,43 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="风铃测绘营"]{--x:77.27%;--y:17.5%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风铃测绘营"] input:checked){--fx:0.7727;--fy:0.175;--n:"风铃测绘营";--r:"营城 · 次要";--lv:"600 年起";--d:"霜眠群峰一处视野开阔的山肩，营边几块平顶的大石头叫极光观测石";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="汤鳞城"]{--x:75.14%;--y:22.13%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="汤鳞城"] input:checked){--fx:0.7514;--fy:0.2213;--n:"汤鳞城";--r:"城 · 主要";--lv:"481 年起";--d:"霜眠群峰南麓雪线底下一道窄谷，天脊的背风面，谷底几眼烫的石潭，一条一冬不结冰的溪";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="汤鳞城"] input:checked){--fx:0.7514;--fy:0.2213;--n:"汤鳞城";--r:"城 · 主要";--lv:"481 年起";--d:"霜眠群峰南麓雪线底下一道窄谷，天脊的背风面，谷底几眼烫的石潭，一条一冬不结冰的溪";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q168.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="天脊北麓和坠龙航线"]{--x:80.0%;--y:8.57%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="天脊北麓和坠龙航线"] input:checked){--fx:0.8;--fy:0.0857;--n:"天脊北麓和坠龙航线";--r:"路 · 次要";--lv:"730 年起";--d:"龙眠天脊朝冰海那一面的北麓，空艇沿着它绕过去，不从脊上翻";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="化圣雪原"]{--x:45.0%;--y:19.41%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="化圣雪原"] input:checked){--fx:0.45;--fy:0.1941;--n:"化圣雪原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"东边的北头，北境往北过了雪线是冰原，冰原往北接着化圣雪原，再往北冰海，东边龙眠天脊，西边终北断谷，霜线以北火点不着";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="雪祷村"]{--x:44.0%;--y:28.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雪祷村"] input:checked){--fx:0.44;--fy:0.28;--n:"雪祷村";--r:"村 · 主要";--lv:"120 年起";--d:"冰原南缘一圈黑石垒的石屋，门都朝南，屋和屋之间拿绳子连着";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雪祷村"] input:checked){--fx:0.44;--fy:0.28;--n:"雪祷村";--r:"村 · 主要";--lv:"120 年起";--d:"冰原南缘一圈黑石垒的石屋，门都朝南，屋和屋之间拿绳子连着";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q171.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="白熄修院"]{--x:50.0%;--y:25.0%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白熄修院"] input:checked){--fx:0.5;--fy:0.25;--n:"白熄修院";--r:"圣地 · 主要";--lv:"200 年起";--d:"雪祷村往北走一天过了霜线，一座矮长的石屋半截埋在雪里";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="白熄修院"] input:checked){--fx:0.5;--fy:0.25;--n:"白熄修院";--r:"圣地 · 主要";--lv:"200 年起";--d:"雪祷村往北走一天过了霜线，一座矮长的石屋半截埋在雪里";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q172.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="霜灯堡"]{--x:41.0%;--y:18.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="霜灯堡"] input:checked){--fx:0.41;--fy:0.18;--n:"霜灯堡";--r:"营城 · 主要";--lv:"250 年起";--d:"雪原北边两道冰岭当中一道山口，哨门外铁架子上一盏霜线以北也亮着的白火";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="霜灯堡"] input:checked){--fx:0.41;--fy:0.18;--n:"霜灯堡";--r:"营城 · 主要";--lv:"250 年起";--d:"雪原北边两道冰岭当中一道山口，哨门外铁架子上一盏霜线以北也亮着的白火";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q173.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="冰脊前哨"]{--x:63.0%;--y:16.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="冰脊前哨"] input:checked){--fx:0.63;--fy:0.16;--n:"冰脊前哨";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"冰原东头往东北走，霜眠群峰从雪里立起来，路在这里分岔，往东北上天脊的山口，往北下冰海，三间石屋拿绳子连着";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="冰脊前哨"] input:checked){--fx:0.63;--fy:0.16;--n:"冰脊前哨";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"冰原东头往东北走，霜眠群峰从雪里立起来，路在这里分岔，往东北上天脊的山口，往北下冰海，三间石屋拿绳子连着";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q174.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="静霜北岭"]{--x:67.42%;--y:12.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="静霜北岭"] input:checked){--fx:0.6742;--fy:0.12;--n:"静霜北岭";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"霜眠群峰往北下去，冰海边上一道长长的冻土岭，隔一段一块刻着往回走方向的黑石碑，岭上的猎户石屋是唯一生得起火的地方";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="霜龙旧道"]{--x:67.42%;--y:12.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="霜龙旧道"] input:checked){--fx:0.6742;--fy:0.12;--n:"霜龙旧道";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"静霜北岭上，南头在霜眠群峰北麓（苍银的龙裔守着），往北到冰冠的前头";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="终北断谷"]{--x:45.0%;--y:10.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="终北断谷"] input:checked){--fx:0.45;--fy:0.1;--n:"终北断谷";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"静霜北岭往北，断谷里常年逆风，塔的碎块悬在冰壁之间不往下掉";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="终北断谷"] input:checked){--fx:0.45;--fy:0.1;--n:"终北断谷";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"静霜北岭往北，断谷里常年逆风，塔的碎块悬在冰壁之间不往下掉";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q177.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="亥珀波瑞亚遗址"]{--x:50.0%;--y:6.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="亥珀波瑞亚遗址"] input:checked){--fx:0.5;--fy:0.06;--n:"亥珀波瑞亚遗址";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"终北断谷北边";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="亥珀波瑞亚遗址"] input:checked){--fx:0.5;--fy:0.06;--n:"亥珀波瑞亚遗址";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"终北断谷北边";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q178.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="寒天之钉群"]{--x:56.0%;--y:8.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="寒天之钉群"] input:checked){--fx:0.56;--fy:0.08;--n:"寒天之钉群";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"终北断谷和冰冠之间一根一根斜插出来的幽蓝晶柱";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="寒天之钉群"] input:checked){--fx:0.56;--fy:0.08;--n:"寒天之钉群";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"终北断谷和冰冠之间一根一根斜插出来的幽蓝晶柱";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q179.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="极光冰冠"]{--x:55.0%;--y:5.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="极光冰冠"] input:checked){--fx:0.55;--fy:0.05;--n:"极光冰冠";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"奥尔德兰最北，终北断谷往北一圈浮冰围出的一片冰海";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="南冰海和南极冰原"]{--x:54.55%;--y:96.07%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="南冰海和南极冰原"] input:checked){--fx:0.5455;--fy:0.9607;--n:"南冰海和南极冰原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"神陨沙海的南头往南是南冰海，冰海那头是终年风雪的冰原";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="南冠寂塔"]{--x:57.0%;--y:94.0%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="南冠寂塔"] input:checked){--fx:0.57;--fy:0.94;--n:"南冠寂塔";--r:"塔 · 主要";--lv:"820 年起";--d:"南极冰原边上一座黑石的孤塔，塔底一圈叫海浪蚀过的基座";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="南冠寂塔"] input:checked){--fx:0.57;--fy:0.94;--n:"南冠寂塔";--r:"塔 · 主要";--lv:"820 年起";--d:"南极冰原边上一座黑石的孤塔，塔底一圈叫海浪蚀过的基座";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q182.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="北海那一条路"]{--x:94.08%;--y:53.38%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="北海那一条路"] input:checked){--fx:0.9408;--fy:0.5338;--n:"北海那一条路";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"从银帆出海往北，绕过冰原，顺着西陆的海岸往南，三个来月到镰刀湾";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="烬灭之都"]{--x:28.0%;--y:51.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="烬灭之都"] input:checked){--fx:0.28;--fy:0.51;--n:"烬灭之都";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆黑石高地南边，一整圈黑玻璃的山围着一块盆地（黑曜平原），城在平原当中、灰原的边上";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="烬灭之都"] input:checked){--fx:0.28;--fy:0.51;--n:"烬灭之都";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆黑石高地南边，一整圈黑玻璃的山围着一块盆地（黑曜平原），城在平原当中、灰原的边上";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q184.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="帝国电械义肢医院"]{--x:26.0%;--y:55.0%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="帝国电械义肢医院"] input:checked){--fx:0.26;--fy:0.55;--n:"帝国电械义肢医院";--r:"城 · 次要";--lv:"650 年起";--d:"烬灭之都城南的炉房和作坊那一大片，挨着契约民街区，一条冷却渠穿过去，医院离渊月列车东门外的站近";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="渊月列车总枢纽"]{--x:36.0%;--y:48.0%;--c:#5CD6D2;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="渊月列车总枢纽"] input:checked){--fx:0.36;--fy:0.48;--n:"渊月列车总枢纽";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"烬灭之都东门外";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="渊月列车总枢纽"] input:checked){--fx:0.36;--fy:0.48;--n:"渊月列车总枢纽";--r:"城 · 主要";--lv:"这一纪一直都在";--d:"烬灭之都东门外";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q186.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="渊月电网主塔群"]{--x:32.0%;--y:43.0%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="渊月电网主塔群"] input:checked){--fx:0.32;--fy:0.43;--n:"渊月电网主塔群";--r:"塔 · 次要";--lv:"470 年起";--d:"烬灭之都城外圈到研究院门口那一路，几座主塔、一间分压厅、一片绝缘柱林";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="黑曜电报总站"]{--x:27.0%;--y:46.0%;--c:#5CD6D2;--t:3}
@@ -402,7 +402,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="红契渡口"]{--x:40.0%;--y:55.0%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="红契渡口"] input:checked){--fx:0.4;--fy:0.55;--n:"红契渡口";--r:"港 · 次要";--lv:"300 年起";--d:"烬河进中央水门以前最后那一道河湾，岸上一块红石的红契碑";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰炉镇"]{--x:34.0%;--y:60.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰炉镇"] input:checked){--fx:0.34;--fy:0.6;--n:"灰炉镇";--r:"镇 · 主要";--lv:"130 年起";--d:"灰营往西两天，旧军路在烬河边拐弯的地方，码炉顺着烬河的码头一字排开";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰炉镇"] input:checked){--fx:0.34;--fy:0.6;--n:"灰炉镇";--r:"镇 · 主要";--lv:"130 年起";--d:"灰营往西两天，旧军路在烬河边拐弯的地方，码炉顺着烬河的码头一字排开";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q197.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="烬北炭口"]{--x:34.0%;--y:59.29%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="烬北炭口"] input:checked){--fx:0.34;--fy:0.5929;--n:"烬北炭口";--r:"险地 · 次要";--lv:"560 年起";--d:"灰炉镇北边，烬河北岸的山脚下，底下穿过一条纷争纪的旧坑道";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="旧军路"]{--x:35.0%;--y:64.29%;--c:#9AA0C0;--t:3}
@@ -412,15 +412,15 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="三百零八号"]{--x:40.68%;--y:49.0%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="三百零八号"] input:checked){--fx:0.4068;--fy:0.49;--n:"三百零八号";--r:"镇 · 次要";--lv:"470 年起";--d:"墙那边，灰营往西半天路，一个契约民村子的打麦场底下，井口在场心";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="暮角屯"]{--x:28.0%;--y:64.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="暮角屯"] input:checked){--fx:0.28;--fy:0.64;--n:"暮角屯";--r:"营城 · 主要";--lv:"40 年起";--d:"熔原往东北几天的路，往长垒去的那一条路边一片矮丘，丘上一根一根顶上收尖的黑石柱，丘下一口黑石井";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="暮角屯"] input:checked){--fx:0.28;--fy:0.64;--n:"暮角屯";--r:"营城 · 主要";--lv:"40 年起";--d:"熔原往东北几天的路，往长垒去的那一条路边一片矮丘，丘上一根一根顶上收尖的黑石柱，丘下一口黑石井";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q202.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="渡鸦监塞"]{--x:39.0%;--y:33.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="渡鸦监塞"] input:checked){--fx:0.39;--fy:0.33;--n:"渡鸦监塞";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"长垒北段对面西北的一道山口，往西北通黑翼天塔的峭壁，往东南对着北段的墙";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="渡鸦监塞"] input:checked){--fx:0.39;--fy:0.33;--n:"渡鸦监塞";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"长垒北段对面西北的一道山口，往西北通黑翼天塔的峭壁，往东南对着北段的墙";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q203.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰营"]{--x:41.0%;--y:49.0%;--c:#5CD6D2;--t:1.5}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰营"] input:checked){--fx:0.41;--fy:0.49;--n:"灰营";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"长垒中段对面旧战原的西头，主关门朝东，门里契约检查厅";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="断锋黑垒"]{--x:37.0%;--y:61.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="断锋黑垒"] input:checked){--fx:0.37;--fy:0.61;--n:"断锋黑垒";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"长垒南段墙外往西、盐海北边，一片丘陵一道一道断开，丘顶那一座，地下的出击廊";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="断锋黑垒"] input:checked){--fx:0.37;--fy:0.61;--n:"断锋黑垒";--r:"营城 · 主要";--lv:"这一纪一直都在";--d:"长垒南段墙外往西、盐海北边，一片丘陵一道一道断开，丘顶那一座，地下的出击廊";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q205.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="赤棘烽垒"]{--x:40.0%;--y:74.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤棘烽垒"] input:checked){--fx:0.4;--fy:0.74;--n:"赤棘烽垒";--r:"营城 · 主要";--lv:"200 年起";--d:"盐海西岸一道长满红刺灌木的岩坡，隔着水对着长垒的南头，主塔、赤棘弩台和边营顺着一道窄岩脊排开";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤棘烽垒"] input:checked){--fx:0.4;--fy:0.74;--n:"赤棘烽垒";--r:"营城 · 主要";--lv:"200 年起";--d:"盐海西岸一道长满红刺灌木的岩坡，隔着水对着长垒的南头，主塔、赤棘弩台和边营顺着一道窄岩脊排开";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q206.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰烬高原"]{--x:35.0%;--y:66.03%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰烬高原"] input:checked){--fx:0.35;--fy:0.6603;--n:"灰烬高原";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"环山往南、长垒往西那一大片高地，风从西南的火山带吹过来带着灰，高原当中一口泉，两个部族隔着泉扎营";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰牧村"]{--x:34.55%;--y:65.36%;--c:#A78BFA;--t:3}
@@ -432,7 +432,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="断崖下的河"]{--x:68.18%;--y:81.86%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="断崖下的河"] input:checked){--fx:0.6818;--fy:0.8186;--n:"断崖下的河";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"炉城底下的热泉汇成的暖河，过了轰鸣断崖往西流进落星洼，不过墙，跟墙西的灰河不连着";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="苍焰角城"]{--x:24.0%;--y:70.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="苍焰角城"] input:checked){--fx:0.24;--fy:0.7;--n:"苍焰角城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆南边，蓝焰火山带东脚下，熔原上一座顶上平得像桌面的黑石台地，背后往东翻过黑岭是碎碑矿坑和旧矿带，都城在北边，坐渊月列车往南就到";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="苍焰角城"] input:checked){--fx:0.24;--fy:0.7;--n:"苍焰角城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆南边，蓝焰火山带东脚下，熔原上一座顶上平得像桌面的黑石台地，背后往东翻过黑岭是碎碑矿坑和旧矿带，都城在北边，坐渊月列车往南就到";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q212.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="熔原"]{--x:24.32%;--y:70.71%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="熔原"] input:checked){--fx:0.2432;--fy:0.7071;--n:"熔原";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"蓝焰火山带东脚下一片黑地，裂缝里流着火，炎角一氏一圈营火，苍焰角城在熔原的黑石台地上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="蓝焰火山带"]{--x:21.82%;--y:70.36%;--c:#9AA0C0;--t:3}
@@ -444,7 +444,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="旧矿带"]{--x:27.05%;--y:74.64%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="旧矿带"] input:checked){--fx:0.2705;--fy:0.7464;--n:"旧矿带";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"黑岭往东一字排开七座坑，北头最深的第七坑是碎碑矿坑，南头最浅的第一坑往南两天的路是雷狱铁城";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="碎碑矿坑"]{--x:26.0%;--y:70.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="碎碑矿坑"] input:checked){--fx:0.26;--fy:0.7;--n:"碎碑矿坑";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"旧矿带北头最深的第七坑，坑底一块母碑、上头六块子碑，坑底一口钟";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="碎碑矿坑"] input:checked){--fx:0.26;--fy:0.7;--n:"碎碑矿坑";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"旧矿带北头最深的第七坑，坑底一块母碑、上头六块子碑，坑底一口钟";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q218.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="第一坑"]{--x:27.91%;--y:79.0%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="第一坑"] input:checked){--fx:0.2791;--fy:0.79;--n:"第一坑";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"旧矿带南头最浅的一座坑，往南两天的路是雷狱铁城";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="断岭"]{--x:31.0%;--y:80.0%;--c:#9AA0C0;--t:3}
@@ -452,13 +452,13 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="断岭南头的试炮坑"]{--x:31.18%;--y:82.14%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="断岭南头的试炮坑"] input:checked){--fx:0.3118;--fy:0.8214;--n:"断岭南头的试炮坑";--r:"险地 · 次要";--lv:"620 年起";--d:"赤熔断岭南头，熔渠矿坑边上，底下是冷熔道";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="雷狱铁城"]{--x:28.0%;--y:81.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雷狱铁城"] input:checked){--fx:0.28;--fy:0.81;--n:"雷狱铁城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆旧矿带往南走到头，雷暴荒地的北沿，第一坑往南两天的路";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雷狱铁城"] input:checked){--fx:0.28;--fy:0.81;--n:"雷狱铁城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆旧矿带往南走到头，雷暴荒地的北沿，第一坑往南两天的路";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q222.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="雷暴荒地"]{--x:28.18%;--y:85.71%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雷暴荒地"] input:checked){--fx:0.2818;--fy:0.8571;--n:"雷暴荒地";--r:"险地 · 次要";--lv:"这一纪一直都在";--d:"雷狱铁城往南，天白天也是紫黑的，雷不带雨，荒地正中一根雷柱，十天的路以外看得见它亮";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="雷暴荒地的头一座塔"]{--x:28.09%;--y:82.0%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雷暴荒地的头一座塔"] input:checked){--fx:0.2809;--fy:0.82;--n:"雷暴荒地的头一座塔";--r:"塔 · 次要";--lv:"402 年起";--d:"雷暴荒地北沿，雷狱铁城往南出了桩线走一天，一片高起来的焦板上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="雷狱城外的试炮场"]{--x:29.67%;--y:82.39%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雷狱城外的试炮场"] input:checked){--fx:0.2967;--fy:0.8239;--n:"雷狱城外的试炮场";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"雷暴荒地北沿上，雷狱铁城城外";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="雷狱城外的试炮场"] input:checked){--fx:0.2967;--fy:0.8239;--n:"雷狱城外的试炮场";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"雷暴荒地北沿上，雷狱铁城城外";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q225.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="赤棘荒坡"]{--x:38.64%;--y:72.14%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤棘荒坡"] input:checked){--fx:0.3864;--fy:0.7214;--n:"赤棘荒坡";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"盐海西岸那一道红刺坡往南，绕过盐海的南头，一路往东南铺到双月内海的北岸，东边挨着雷暴荒地的西沿";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="掷月城"]{--x:37.0%;--y:70.0%;--c:#5CD6D2;--t:3}
@@ -468,47 +468,47 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="南边的群山"]{--x:15.0%;--y:87.71%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="南边的群山"] input:checked){--fx:0.15;--fy:0.8771;--n:"南边的群山";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"蓝焰火山带往西，一道山连一道山，一直排到西海边上，一道谷住一氏，骑马走一个月看不见一块法碑";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="石辙谷和辙口城"]{--x:24.77%;--y:80.57%;--c:#A78BFA;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="石辙谷和辙口城"] input:checked){--fx:0.2477;--fy:0.8057;--n:"石辙谷和辙口城";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"南边群山里的一道谷，谷底岩床上压着两道车辙（两条沟），谷口辙口城营口立着约碑，城门是灰岗上拆下来的，格拉德·灰拳照旧住在谷口";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="石辙谷和辙口城"] input:checked){--fx:0.2477;--fy:0.8057;--n:"石辙谷和辙口城";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"南边群山里的一道谷，谷底岩床上压着两道车辙（两条沟），谷口辙口城营口立着约碑，城门是灰岗上拆下来的，格拉德·灰拳照旧住在谷口";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q230.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="灰岗"]{--x:23.64%;--y:78.57%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="灰岗"] input:checked){--fx:0.2364;--fy:0.7857;--n:"灰岗";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"石辙谷顶上";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="无名碑林"]{--x:21.0%;--y:53.0%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="无名碑林"] input:checked){--fx:0.21;--fy:0.53;--n:"无名碑林";--r:"圣地 · 主要";--lv:"这一纪一直都在";--d:"黑石高地往西下来，地一路往低处走就是沉碑泽，往西是裂影的谷沿，泽口住着守碑的遗民后人";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="无名碑林"] input:checked){--fx:0.21;--fy:0.53;--n:"无名碑林";--r:"圣地 · 主要";--lv:"这一纪一直都在";--d:"黑石高地往西下来，地一路往低处走就是沉碑泽，往西是裂影的谷沿，泽口住着守碑的遗民后人";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q232.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="黑石高地"]{--x:26.59%;--y:45.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="黑石高地"] input:checked){--fx:0.2659;--fy:0.45;--n:"黑石高地";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"烬灭之都那一圈环山北边的高地，往西下来是沉碑泽";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="裂影的谷沿和老谷"]{--x:18.64%;--y:56.43%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="裂影的谷沿和老谷"] input:checked){--fx:0.1864;--fy:0.5643;--n:"裂影的谷沿和老谷";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"沉碑泽往西，骸钟墓城往南半个月车程是裂影旧地";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="枯祭原"]{--x:16.0%;--y:34.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="枯祭原"] input:checked){--fx:0.16;--fy:0.34;--n:"枯祭原";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"西陆西北那一大片原，原心座脚（空腹巨口）没有人进去，粮道两边一路石碗、饥荒纪念桩，渠上四千一百一十二口竖井口的石板";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="枯祭原"] input:checked){--fx:0.16;--fy:0.34;--n:"枯祭原";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"西陆西北那一大片原，原心座脚（空腹巨口）没有人进去，粮道两边一路石碗、饥荒纪念桩，渠上四千一百一十二口竖井口的石板";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q235.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="骸钟墓城"]{--x:17.0%;--y:47.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="骸钟墓城"] input:checked){--fx:0.17;--fy:0.47;--n:"骸钟墓城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆西境的荒原，荒原上挖下去一个大坑，七座钟楼从坑底立起来，往东是都城，往南半个月车程是裂影旧地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="骸钟墓城"] input:checked){--fx:0.17;--fy:0.47;--n:"骸钟墓城";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆西境的荒原，荒原上挖下去一个大坑，七座钟楼从坑底立起来，往东是都城，往南半个月车程是裂影旧地";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q236.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="血棘红园"]{--x:31.0%;--y:31.1%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="血棘红园"] input:checked){--fx:0.31;--fy:0.311;--n:"血棘红园";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆北边一道暖谷（血棘谷地），谷口到谷底骑马走半个月，谷口两根缠满血棘的黑玻璃柱，宴城在谷当中，红园在谷的南头";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="血棘红园"] input:checked){--fx:0.31;--fy:0.311;--n:"血棘红园";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆北边一道暖谷（血棘谷地），谷口到谷底骑马走半个月，谷口两根缠满血棘的黑玻璃柱，宴城在谷当中，红园在谷的南头";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q237.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="魇镜幻都"]{--x:22.59%;--y:21.57%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="魇镜幻都"] input:checked){--fx:0.2259;--fy:0.2157;--n:"魇镜幻都";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆北边，从都城往北过三条宽得一箭射不到对岸的河，路往下一拐进深谷（雾谷），谷底一片黑湖，湖心岛上是镜殿";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="魇镜幻都"] input:checked){--fx:0.2259;--fy:0.2157;--n:"魇镜幻都";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆北边，从都城往北过三条宽得一箭射不到对岸的河，路往下一拐进深谷（雾谷），谷底一片黑湖，湖心岛上是镜殿";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q238.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="黑翼天塔"]{--x:17.0%;--y:14.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="黑翼天塔"] input:checked){--fx:0.17;--fy:0.14;--n:"黑翼天塔";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆西北角的峭壁群，都城往西北，西边是外海，崖脚下镰刀湾";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="黑翼天塔"] input:checked){--fx:0.17;--fy:0.14;--n:"黑翼天塔";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆西北角的峭壁群，都城往西北，西边是外海，崖脚下镰刀湾";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q239.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="镰月商港"]{--x:10.95%;--y:19.9%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="镰月商港"] input:checked){--fx:0.1095;--fy:0.199;--n:"镰月商港";--r:"港 · 主要";--lv:"300 年起";--d:"黑翼天塔那一片峭壁的脚下，一道弯得像镰刀的深水湾，刃口朝着外海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="镰月商港"] input:checked){--fx:0.1095;--fy:0.199;--n:"镰月商港";--r:"港 · 主要";--lv:"300 年起";--d:"黑翼天塔那一片峭壁的脚下，一道弯得像镰刀的深水湾，刃口朝着外海";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q240.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="外海塔区"]{--x:10.23%;--y:19.71%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="外海塔区"] input:checked){--fx:0.1023;--fy:0.1971;--n:"外海塔区";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"镰刀湾湾口外头的海底";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="外海塔区"] input:checked){--fx:0.1023;--fy:0.1971;--n:"外海塔区";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"镰刀湾湾口外头的海底";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q241.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="黯潮军港"]{--x:7.0%;--y:52.0%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="黯潮军港"] input:checked){--fx:0.07;--fy:0.52;--n:"黯潮军港";--r:"港 · 主要";--lv:"300 年起";--d:"深潮蓝堡往北几天船程的黑石海湾，黯月河从环山里流出来在湾里入海";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="黯潮军港"] input:checked){--fx:0.07;--fy:0.52;--n:"黯潮军港";--r:"港 · 主要";--lv:"300 年起";--d:"深潮蓝堡往北几天船程的黑石海湾，黯月河从环山里流出来在湾里入海";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q242.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="黑潮螺旋城"]{--x:6.63%;--y:58.51%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="黑潮螺旋城"] input:checked){--fx:0.0663;--fy:0.5851;--n:"黑潮螺旋城";--r:"迷宫 · 主要";--lv:"626 年起";--d:"西海黑石海湾外头的深海底，一整圈贝壳壁螺旋着往下收，最底下一点青白的光";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="黑潮螺旋城"] input:checked){--fx:0.0663;--fy:0.5851;--n:"黑潮螺旋城";--r:"迷宫 · 主要";--lv:"626 年起";--d:"西海黑石海湾外头的深海底，一整圈贝壳壁螺旋着往下收，最底下一点青白的光";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q243.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="深潮蓝堡"]{--x:9.0%;--y:62.0%;--c:#E1B85C;--t:0}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="深潮蓝堡"] input:checked){--fx:0.09;--fy:0.62;--n:"深潮蓝堡";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆西岸，从都城往西路走到海边就断了，底下一道弯进陆地的深湾（深蓝海湾），湾口两道礁像两只手合着";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="深潮蓝堡"] input:checked){--fx:0.09;--fy:0.62;--n:"深潮蓝堡";--r:"巨城 · 主要";--lv:"这一纪一直都在";--d:"西陆西岸，从都城往西路走到海边就断了，底下一道弯进陆地的深湾（深蓝海湾），湾口两道礁像两只手合着";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q244.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="西海"]{--x:4.09%;--y:50.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="西海"] input:checked){--fx:0.0409;--fy:0.5;--n:"西海";--r:"自然 · 次要";--lv:"这一纪一直都在";--d:"西陆西边的外海，东边的商船只有北海那一条路进得来";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="赤盐海门"]{--x:10.65%;--y:84.9%;--c:#5CD6D2;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤盐海门"] input:checked){--fx:0.1065;--fy:0.849;--n:"赤盐海门";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"盐海西南岸一道口子通着外海，口子两边礁上立着纷争纪联军的盐垒，门外大退潮才露出一条红石路，在雷狱铁城的西南";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤盐海门"] input:checked){--fx:0.1065;--fy:0.849;--n:"赤盐海门";--r:"港 · 主要";--lv:"这一纪一直都在";--d:"盐海西南岸一道口子通着外海，口子两边礁上立着纷争纪联军的盐垒，门外大退潮才露出一条红石路，在雷狱铁城的西南";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q246.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="赤盐内海"]{--x:15.0%;--y:80.75%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤盐内海"] input:checked){--fx:0.15;--fy:0.8075;--n:"赤盐内海";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"盐晶礁把水道切得像迷宫，当中一大片盐壳，北岸红晶滩（老滩），南岸鳞民的盐滩，西南的口子通外海";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="赤盐沉宫"]{--x:16.24%;--y:76.78%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤盐沉宫"] input:checked){--fx:0.1624;--fy:0.7678;--n:"赤盐沉宫";--r:"迷宫 · 主要";--lv:"452 年起";--d:"赤盐内海当中那一大片盐壳底下，一半泡在咸水里，一半叫红盐结晶封死";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="赤盐沉宫"] input:checked){--fx:0.1624;--fy:0.7678;--n:"赤盐沉宫";--r:"迷宫 · 主要";--lv:"452 年起";--d:"赤盐内海当中那一大片盐壳底下，一半泡在咸水里，一半叫红盐结晶封死";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q248.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="盐沼灯镇"]{--x:13.01%;--y:76.84%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="盐沼灯镇"] input:checked){--fx:0.1301;--fy:0.7684;--n:"盐沼灯镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"盐海北岸红晶滩上那一串旧营垒靠东的那一座";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="盐沼灯镇"] input:checked){--fx:0.1301;--fy:0.7684;--n:"盐沼灯镇";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"盐海北岸红晶滩上那一串旧营垒靠东的那一座";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q249.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="北岸红晶滩和旧营垒"]{--x:9.77%;--y:78.14%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="北岸红晶滩和旧营垒"] input:checked){--fx:0.0977;--fy:0.7814;--n:"北岸红晶滩和旧营垒";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"赤盐内海北岸红晶滩，深潮的人家叫它老滩，盐田涨潮下种、退潮收";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="北岸红晶滩和旧营垒"] input:checked){--fx:0.0977;--fy:0.7814;--n:"北岸红晶滩和旧营垒";--r:"遗迹 · 主要";--lv:"这一纪一直都在";--d:"赤盐内海北岸红晶滩，深潮的人家叫它老滩，盐田涨潮下种、退潮收";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q250.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="南岸的盐滩"]{--x:15.0%;--y:86.29%;--c:#A78BFA;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="南岸的盐滩"] input:checked){--fx:0.15;--fy:0.8629;--n:"南岸的盐滩";--r:"村 · 次要";--lv:"120 年起";--d:"赤盐内海南岸";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="南沼"]{--x:43.0%;--y:70.36%;--c:#9AA0C0;--t:3}
@@ -518,25 +518,25 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星落群岛"]{--x:63.0%;--y:82.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星落群岛"] input:checked){--fx:0.63;--fy:0.82;--n:"星落群岛";--r:"自然 · 主要";--lv:"这一纪一直都在";--d:"双月内海当中偏东一串小岛，夜里岛上的石头发淡蓝的光，当中一道灰白的长脊（骨脊）退潮露出来";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="星屑桥镇"]{--x:61.06%;--y:83.71%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星屑桥镇"] input:checked){--fx:0.6106;--fy:0.8371;--n:"星屑桥镇";--r:"镇 · 主要";--lv:"510 年起";--d:"星落群岛那一道星屑桥的桥头，季节的镇，潮窗大的那几个月人多";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="星屑桥镇"] input:checked){--fx:0.6106;--fy:0.8371;--n:"星屑桥镇";--r:"镇 · 主要";--lv:"510 年起";--d:"星落群岛那一道星屑桥的桥头，季节的镇，潮窗大的那几个月人多";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q255.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="内海航道边的裂口和沉船场"]{--x:62.36%;--y:81.29%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="内海航道边的裂口和沉船场"] input:checked){--fx:0.6236;--fy:0.8129;--n:"内海航道边的裂口和沉船场";--r:"险地 · 次要";--lv:"600 年起";--d:"双月内海深水航道边，离星落群岛最近";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="双月内海东岸联邦的港"]{--x:64.55%;--y:77.86%;--c:#5CD6D2;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="双月内海东岸联邦的港"] input:checked){--fx:0.6455;--fy:0.7786;--n:"双月内海东岸联邦的港";--r:"港 · 次要";--lv:"520 年起";--d:"双月内海东岸";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="神陨沙海"]{--x:46.0%;--y:78.9%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="神陨沙海"] input:checked){--fx:0.46;--fy:0.789;--n:"神陨沙海";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"长垒南段的墙外往南，南界以南一直烂到南冰海边上，烂得最深的几片化成了沙，北边长垒南段，东北白碑草原南头，西北盐海南岸，里头偏东落星洼";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="神陨沙海"] input:checked){--fx:0.46;--fy:0.789;--n:"神陨沙海";--r:"险地 · 主要";--lv:"这一纪一直都在";--d:"长垒南段的墙外往南，南界以南一直烂到南冰海边上，烂得最深的几片化成了沙，北边长垒南段，东北白碑草原南头，西北盐海南岸，里头偏东落星洼";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q258.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="砂祷镇"]{--x:42.0%;--y:72.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="砂祷镇"] input:checked){--fx:0.42;--fy:0.72;--n:"砂祷镇";--r:"镇 · 主要";--lv:"280 年起";--d:"神陨沙海北沿，镇心三口井、祷风塔、商队会所，镇外一道沙门通往几处小遗迹";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="砂祷镇"] input:checked){--fx:0.42;--fy:0.72;--n:"砂祷镇";--r:"镇 · 主要";--lv:"280 年起";--d:"神陨沙海北沿，镇心三口井、祷风塔、商队会所，镇外一道沙门通往几处小遗迹";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q259.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="风蚀驿"]{--x:37.0%;--y:77.0%;--c:#A78BFA;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风蚀驿"] input:checked){--fx:0.37;--fy:0.77;--n:"风蚀驿";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"沙海西边，三面叫风削得一层一层的岩墙围出一块背风的地";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="风蚀驿"] input:checked){--fx:0.37;--fy:0.77;--n:"风蚀驿";--r:"镇 · 主要";--lv:"这一纪一直都在";--d:"沙海西边，三面叫风削得一层一层的岩墙围出一块背风的地";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q260.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="沙海西路"]{--x:37.0%;--y:77.0%;--c:#9AA0C0;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="沙海西路"] input:checked){--fx:0.37;--fy:0.77;--n:"沙海西路";--r:"路 · 次要";--lv:"这一纪一直都在";--d:"风蚀驿→砂祷镇，走七天，路边一截半埋在沙里的纷争纪驿墙";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="炽镜坡和炽镜村"]{--x:52.0%;--y:82.0%;--c:#A78BFA;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="炽镜坡和炽镜村"] input:checked){--fx:0.52;--fy:0.82;--n:"炽镜坡和炽镜村";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"神陨沙海东沿，坡脚几块磨玻璃的石头边上，村舍围着一口反光的岩池和一座公共的炭炉";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="炽镜坡和炽镜村"] input:checked){--fx:0.52;--fy:0.82;--n:"炽镜坡和炽镜村";--r:"村 · 主要";--lv:"这一纪一直都在";--d:"神陨沙海东沿，坡脚几块磨玻璃的石头边上，村舍围着一口反光的岩池和一座公共的炭炉";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q262.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="圣骸井"]{--x:44.0%;--y:84.0%;--c:#85E6A8;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="圣骸井"] input:checked){--fx:0.44;--fy:0.84;--n:"圣骸井";--r:"圣地 · 次要";--lv:"650 年起";--d:"神陨沙海腹地一口大竖井，井壁一层一层像风化了的肋骨";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="琉火坠坛"]{--x:49.0%;--y:90.0%;--c:#85E6A8;--t:1.5}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="琉火坠坛"] input:checked){--fx:0.49;--fy:0.9;--n:"琉火坠坛";--r:"圣地 · 主要";--lv:"这一纪一直都在";--d:"神陨沙海的南头，再往南是南冰海，沙里半埋着一圈环，环上流着一层凝住的火，四周没有影子";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="琉火坠坛"] input:checked){--fx:0.49;--fy:0.9;--n:"琉火坠坛";--r:"圣地 · 主要";--lv:"这一纪一直都在";--d:"神陨沙海的南头，再往南是南冰海，沙里半埋着一圈环，环上流着一层凝住的火，四周没有影子";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q264.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="塔骸"]{--x:43.18%;--y:74.29%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="塔骸"] input:checked){--fx:0.4318;--fy:0.7429;--n:"塔骸";--r:"遗迹 · 次要";--lv:"这一纪一直都在";--d:"砂祷镇往东南，顺着铜祷牌那一条路走三夜，塔骸底下压着浮岩";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="渊月长廊"]{--x:37.0%;--y:50.0%;--c:#9AA0C0;--t:3}
@@ -592,7 +592,7 @@
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="烽井"]{--x:58.0%;--y:67.0%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="烽井"] input:checked){--fx:0.58;--fy:0.67;--n:"烽井";--r:"迷宫 · 次要";--lv:"330 年起";--d:"晨星岭顶那一座不点的烽塔底下";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="炉城底下那一道裂缝"]{--x:71.0%;--y:79.0%;--c:#C96A6A;--t:3}
-.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="炉城底下那一道裂缝"] input:checked){--fx:0.71;--fy:0.79;--n:"炉城底下那一道裂缝";--r:"迷宫 · 主要";--lv:"503 年起";--d:"熔铁炉心古代炉城底下，入口在符文钉的钉尖旁边，最底下那一层在龙骨山脉底下";--ad:none}
+.sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="炉城底下那一道裂缝"] input:checked){--fx:0.71;--fy:0.79;--n:"炉城底下那一道裂缝";--r:"迷宫 · 主要";--lv:"503 年起";--d:"熔铁炉心古代炉城底下，入口在符文钉的钉尖旁边，最底下那一层在龙骨山脉底下";--art:url("https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@7ee09a594f298ee5859d85ad5ec022b8591f5924/art/q292.webp");--ad:block}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="铃潭"]{--x:74.55%;--y:40.0%;--c:#C96A6A;--t:3}
 .sz-map.sz-map.sz-map[data-e="maze"]:has(.m[data-l="铃潭"] input:checked){--fx:0.7455;--fy:0.4;--n:"铃潭";--r:"迷宫 · 次要";--lv:"372 年至 395 年";--d:"风啸高原牧道上那一道几十丈高的冰瀑底下的深潭";--ad:none}
 .sz-map.sz-map.sz-map[data-e="maze"] .m[data-l="四十七骑坡"]{--x:46.82%;--y:31.93%;--c:#C96A6A;--t:3}
