@@ -2514,7 +2514,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   async function openTree() {
     if (!BS || TREE.el) return;
     let html;
-    try { html = await fetch(A('tree/index.html')).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+    try { html = await preGet(absA('tree/index.html')); }          // 12-05 载入页一开就把它取进内存（build_gate 第二层头一个）
     catch (e) { flashErr('那一棵树没能加载出来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
     html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
     const box = document.createElement('div'); box.className = 'bx-tree';

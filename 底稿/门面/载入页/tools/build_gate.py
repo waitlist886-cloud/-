@@ -26,7 +26,8 @@ BOOT = {'moon': ('小样_月银纪书', ['moon', 'cards', 'cg', 'have', 'pa', 't
         'maze': ('小样_迷宫纪书', ['maze', 'cards', 'have', 'mural', 'pa', 'atlas']),
         'now': ('小样_此刻书', ['now', 'atlas'])}
 # 第二层（第二版添的）：门后头一眼、外壳这一页自己会用到的。书是沙箱里另一格，跟外壳不共用浏览器缓存，书里的图在这里载了也省不下，不放
-L2_JSON = ['data/build.json', 'data/stars.json', 'data/gold.json', 'data/gifts.json', 'data/life.json', 'data/land.json', 'data/bx_art.json',
+L2_JSON = ['tree/index.html',          # 12-05 前半生那一棵树（三兆多），玩家一开卡就先取进内存，用户：“打开这张卡后直接开始预载，4m不算多”
+           'data/build.json', 'data/stars.json', 'data/gold.json', 'data/gifts.json', 'data/life.json', 'data/land.json', 'data/bx_art.json',
            'common/data/lib/index.json', 'common/data/plates_cdn.json', 'common/data/wb.json',
            'common/data/map_moon.json', 'common/data/map_strife.json', 'common/data/map_bronze.json', 'common/data/map_maze.json']
 L2_IMG_GLOB = ['assets/ronova.webp', 'common/assets/ui/*.webp', 'common/assets/lib/hall_*.webp', 'common/assets/lib/card.webp', 'common/assets/lib/plate.webp',
@@ -48,6 +49,8 @@ def l2():
     out = [{'k': k, 'w': max(1, round(os.path.getsize(os.path.join(SHELL, k)) / 1024)), 'j': 1} for k in L2_JSON if os.path.exists(os.path.join(SHELL, k))]
     for g in L2_IMG_GLOB:
         for p in sorted(glob.glob(os.path.join(SHELL, g))):
+            if os.path.basename(p).startswith('leaf_'):          # 前半生树的叶子画五千多张，只在树那一页里用，不预载
+                continue
             out.append({'k': os.path.relpath(p, SHELL).replace(os.sep, '/'), 'w': max(1, round(os.path.getsize(p) / 1024))})
     return out
 

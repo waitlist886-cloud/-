@@ -43,7 +43,7 @@ for sg in PLATE_SEGS:
     UNITS['front_plates_' + sg] = {'src': '小样_外壳', 'take': ['common/assets/lib/plates/%s/*' % sg], 'skip': ['*/_*']}
 # 背景音乐（11-27）：八首 mp3 二十几 MB，另放一段 front_bgm，外壳那一段不带。推完把它的提交号写进 小样_外壳/data/bgm_cdn.json（跟着外壳走，播放器照它换地址）。
 UNITS['front_bgm'] = {'src': '小样_外壳', 'take': ['assets/bgm/*'], 'skip': ['*/_*']}
-UNITS['front_shell'] = {'src': '小样_外壳', 'take': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/*', 'data/*', 'assets/*'], 'skip': ['local.html', '*/_*', 'common/assets/lib/plates/*', 'assets/bgm/*']}
+UNITS['front_shell'] = {'src': '小样_外壳', 'take': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/*', 'data/*', 'assets/*', 'tree/*'], 'skip': ['local.html', '*/_*', 'common/assets/lib/plates/*', 'assets/bgm/*']}
 for b, d in BOOKS.items():
     UNITS['front_' + b] = {'src': d, 'take': ['index.html', 'data/*', 'assets/*'], 'skip': SKIP + [p + '*' for p in SPLIT[b]]}
     for p in SPLIT[b]:
