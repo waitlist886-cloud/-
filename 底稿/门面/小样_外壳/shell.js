@@ -998,7 +998,7 @@
         const cls = cur ? 'cur' : (done.includes(n) ? 'done' : (n <= (F._max || 1) ? 'seen' : ''));
         return `<li><button type="button" class="bx-st ${cls}${skip ? ' skip' : ''}${(F._ai || {})[n] ? ' her' : ''}" data-a="step" data-v="${n}"${n > (F._max || 1) ? ' disabled' : ''} title="${skip ? '' : '第' + NUM[stepIdx(n)] + '步 '}${esc(stepName(n))}：${esc(stepNote(n))}${skip ? '，身穿的人没有这一步' : ''}"${cur ? ' aria-current="step"' : ''}><i></i><span>${esc(stepName(n))}</span></button></li>`;
       }).join('');
-      if (treeOn()) { rt.hidden = false; rt.textContent = F._tree ? '回到那一棵树' : '换成沉浸人生'; rt.title = F._tree ? '回到前半生那一棵树，换一枝再交回来' : '从一粒种子长到十八岁，后面几步她照着先替你填上'; }
+      if (treeOn()) { rt.hidden = false; rt.textContent = F._tree ? '回到那一棵树' : '换成沉浸人生'; rt.title = F._tree ? '回到前半生那棵树，换一枝再带回来' : '从一粒种子长到十八岁，后面几步她会照着先替你填好'; }
       else { rt.hidden = F.soul === 'isekai'; rt.textContent = lifeActive() ? '换回常规建档' : '换成沉浸人生';
         rt.title = lifeActive() ? '不翻前半生，照常规建档一步一步走' : '胎骨以后再翻五章前半生，后面几步她照着先替你填上'; }
     }
@@ -1140,7 +1140,7 @@ ${OPTS.map(([k, lab, , cs]) => `<div class="b2-orow"><span class="ol">${esc(lab)
     const isk = F.soul === 'isekai', tk = !BS.free && BS.FR && !BS.m.site;          // 拿车票进来的：车票定了纪、主线和落在哪；这一纪有自己报年份的，另给一条从头建的路
     const body = bodyEl(); body.className = 'bx-body gate';
     body.innerHTML = `<div class="bx-gate">
-<button type="button" class="bx-card bx-way life" data-deal data-a="way" data-v="life"${isk && !treeOn() ? ' disabled' : ''}><span class="face"${hasArt('life_end') ? ` style="--img:url('${artUrl('life_end')}')"` : ''}><span class="pic"></span><b>沉浸人生</b><small>${treeOn() ? '一棵树，长到十八岁' : '十一步，再翻五章前半生'}</small><em>${treeOn() ? (F._tree ? '那一棵树还在。回去看看，换一枝再交回来。' : '挑魂，种进一片土，长出根、树干和两枚芽，六岁到十八岁每两年一枝，十八岁那天结果。长出来的替后面几步先填上，还能改。身穿的接到落脚那一处的老树上。') : isk ? '你是整个人掉进来的，这一纪没有你的前半生。' : '胎骨定了以后，降生、家、孩童、少年、离家，一章一张牌，或者自己写。她照你翻的替后面几步先填上，到了那一步还能改。'}</em></span></button>
+<button type="button" class="bx-card bx-way life" data-deal data-a="way" data-v="life"${isk && !treeOn() ? ' disabled' : ''}><span class="face"${hasArt('life_end') ? ` style="--img:url('${artUrl('life_end')}')"` : ''}><span class="pic"></span><b>沉浸人生</b><small>${treeOn() ? '一棵树，长到十八岁' : '十一步，再翻五章前半生'}</small><em>${treeOn() ? (F._tree ? '你种的那棵树还在。随时能回去看看，换一枝再带回来。' : '挑魂、种进水土，长出根、树干和两枚芽，从六岁到十八岁每两年抽出一枝，十八岁那天结出果实。长成的结果会先替你填好后面几步，随时都能再改。选身穿的话，则会嫁接到落脚处的老树上。') : isk ? '你是整个人掉进来的，这一纪没有你的前半生。' : '胎骨定了以后，降生、家、孩童、少年、离家，一章一张牌，或者自己写。她照你翻的替后面几步先填上，到了那一步还能改。'}</em></span></button>
 <button type="button" class="bx-card bx-way quick" data-deal data-a="way" data-v="quick"><span class="face"><span class="qk-art"><i></i><i></i><i></i><i></i><i></i></span><b>快速建档</b><small>一张表，填完就进</small><em>名字、种族、命路、命星和世界设置一屏填完，留空的地方她替你补全。默认跳过殿里那一轮序幕，第一条回复直接进入第一幕。</em></span></button>
 <button type="button" class="bx-card bx-way direct" data-deal data-a="way" data-v="direct"><span class="face"><span class="sheet-art"><i></i><i></i><i></i><i></i><i></i></span><b>常规建档</b><small>${isk ? '十步' : '十一步'}，一步一样自己定</small><em>魂、胎骨、金血、起点、六维、命路、命星、誓心，一步一样自己挑，不想定的就交给她。</em></span></button>
 </div>
@@ -1685,7 +1685,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     const ai = F._ai || {};
     const rows = [['魂', F.soul ? SOUL[F.soul].n : '未定'], ['名字', F.name || (ai[2] ? '交给她起' : '未写')], ['胎骨', raceText() || (ai[3] ? '交给她定' : '未定')], ['金血', isGoldSoul() ? (g ? godName(g) + '　【' + g.star + '】' : F.goldN === '*' ? '醒着，神亲不挑' : '没有') : '身穿没有'],
       ['起点', tierKey()], [BS.book === 'moon' ? '兵器与技艺' : '命路', pathLine() || '未定'], ['命星', STAR_KINDS.map(starLine).filter(Boolean).join(' ＋ ') || '交给她'], ['誓心', F.oath && F.oath !== '-' ? F.oath : '随便'],
-      [F.soul === 'isekai' ? '赐物' : '出身', F.soul === 'isekai' ? (giftOf() ? giftOf().n : '什么也不要') : (sheetOf(P).title || '')], [BS.free ? '落在哪' : '落在', BS.free ? placeLine() : placeLine() + '（车票定的）'], ['初心', F.wish || F.wishPick || '还没想好']];
+      [F.soul === 'isekai' ? '赐物' : '出身', F.soul === 'isekai' ? (giftOf() ? giftOf().n : F.giftCus && F.giftCus.n ? F.giftCus.n + '（自己写的）' : '什么也不要') : (sheetOf(P).title || '')], [BS.free ? '落在哪' : '落在', BS.free ? placeLine() : placeLine() + '（车票定的）'], ['初心', F.wish || F.wishPick || '还没想好']];
     if (lifeActive() && F._life && F._life.left) rows.splice(3, 0, ['前半生', lifeList().map((k) => LIFE_NAME[k] + (isOwn(k) && ownFilled(k) ? '（自述）' : lifeOpt(k) ? '' : '（留白）')).join('、')]);
     if (treeOn() && F._tree) rows.splice(2, 0, ['样子', [F.sex === '自定义' ? F.sexOther : F.sex, F.age ? F.age + '岁' : '', F.look, F.build, F.height].filter(Boolean).join(' · ') || '未写'], ['前半生', (F._tree.book || '一棵树') + (F._tree.titles && F._tree.titles.length ? '　' + F._tree.titles.join('、') : '')]);          // 12-05 一棵树：样子和前半生各一栏，点前半生回到那一棵树
     return {
@@ -1925,14 +1925,15 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     if (treeOn() && F._tree && F._tree.soul === soul) L.push(...(F._tree.lines || []).map(clean));          // 12-05 此刻那一本：前半生那一棵树长出来的几行（树那一页出的，玩家的口气）；魂后来改了的不带
     if (isk) {
       const gf = giftOf();
-      L.push('神殿赐物：' + (gf ? gf.n + '（' + gf.r + (gf.kind === 'relic' ? '，遗物，原主已经不在了' : '') + '）：' + clean(gf.d) + '　效果：' + clean(gf.e) + (gf.note ? '　' + clean(gf.note) : '') + (gf.kind === 'relic' ? '　（所印数值为启源档，随持有者位阶折算，武具入装备格写 名〔品阶·类型·×修正〕）' : '') : (df['神殿赐物'] || '未选择（拒绝了她的馈赠）')));
+      if (!gf && F.giftCus && F.giftCus.n) L.push('神殿赐物：' + clean(F.giftCus.n) + '（自己写的，品阶和数值交给 AI 照这一纪的规矩定，不额外加强）' + (F.giftCus.d ? '：' + clean(F.giftCus.d) : ''));
+      else L.push('神殿赐物：' + (gf ? gf.n + '（' + gf.r + (gf.kind === 'relic' ? '，遗物，原主已经不在了' : '') + '）：' + clean(gf.d) + '　效果：' + clean(gf.e) + (gf.note ? '　' + clean(gf.note) : '') + (gf.kind === 'relic' ? '　（所印数值为启源档，随持有者位阶折算，武具入装备格写 名〔品阶·类型·×修正〕）' : '') : (df['神殿赐物'] || '未选择（拒绝了她的馈赠）')));
     }
     if (F.statMode === 'later' || !F.stats) L.push('六维：未分配（由 AI 按胎骨、起点与出身补全，开场一句话说明）');
     else {
       const c = caps(), B = budget(), tot = statTotal();
       L.push('六维（起点给的底子＋自由分配）：' + STAT.map(([k]) => `${k} ${F.stats[k]}（上限${c[k]}）`).join(' / '), `当前分配：${tot}/${B}｜六维总上限：${capSum(c)}${F.statMode === 'cap' ? '｜同阶满溢开局' : ''}`, '属性经验：各项从0起，阈值＝属性×100｜潜力：各项100%（建档起点，下限10%，上不封顶）', `单项上限依据：${tg}位阶（单项基础上限${tt[2]}）`);
     }
-    L.push('攻防与装备：建档未写定，首轮照骨架的算法结算 ATK、PV、DV，主手、副手写 名〔品阶·类型·×修正〕，甲写 名〔品阶·轻/中/重·耐久%〕，没有就写无｜' + (isk ? '开局只有穿越时身上那一套' + (giftOf() ? '和神殿赐物' : '') + '，没有别的兵器' : '照起点与' + (BS.book === 'moon' ? '兵器' : '命路') + '配一套跟这一纪相称的装备，开场一句话说明'));
+    L.push('攻防与装备：建档未写定，首轮照骨架的算法结算 ATK、PV、DV，主手、副手写 名〔品阶·类型·×修正〕，甲写 名〔品阶·轻/中/重·耐久%〕，没有就写无｜' + (isk ? '开局只有穿越时身上那一套' + (giftOf() || (F.giftCus && F.giftCus.n) ? '和神殿赐物' : '') + '，没有别的兵器' : '照起点与' + (BS.book === 'moon' ? '兵器' : '命路') + '配一套跟这一纪相称的装备，开场一句话说明'));
     L.push('【面板状态】' + (BS.book === 'maze' && panelOn() ? (isk ? (iskLine ? '尚未觉醒，开局照主线一幕的地方起头，等到了有公会书记的地方再领旅印、觉醒面板。' : '尚未觉醒，开局先去公会登记、觉醒面板。') : (tk === '启源·初识' ? '尚未觉醒，开局先去公会完成成年登记与面板觉醒。' : '已觉醒，以上为已生效的面板。')) : '这一年没有面板，位阶、六维和命星照旧在底座里记，这一纪的人看不见。'), '');
     // 七
     let where;
@@ -2320,8 +2321,8 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
         case 'scr': { const [k, x] = v.split('|'); F['sc' + k + 'r'] = x; focusOn('star', k + '|*', false); return; }
         case 'oath': F.oath = F.oath === v ? '' : v; keep('oath', v); tapAfter(a, v); popId(); return;
         case 'skill': { const s = F.skills = F.skills || []; const i = s.indexOf(v); if (i >= 0) s.splice(i, 1); else { if (s.length >= skLim()) { flashErr(`本事至多挑${skLim() === 6 ? '六' : '两'}样，先取消一样再选。`); return; } s.push(v); } t.setAttribute('aria-pressed', String(i < 0)); return; }
-        case 'regift': drawGifts(); F.giftN = ''; keep(null); return;
-        case 'gift': F.giftN = v; keep('gift', v); tapAfter(a, v); return;
+        case 'regift': drawGifts(); F.giftN = ''; F.giftCus = null; keep(null); return;
+        case 'gift': F.giftN = v; F.giftCus = null; keep('gift', v); tapAfter(a, v); return;
         case 'pin': if (BS.free) { F.placeI = +v; F.place = ''; } keep('pin', v); if (BS.free) { const s = $b('.bx-pinseal'); if (s && !RMo()) s.classList.add('drop'); } return;
         case 'wish': F.wishPick = F.wishPick === v ? '' : v; keep('wish', v); return;
         case 'grade': F.grade = v; refresh(); return;
@@ -2512,7 +2513,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     if (!BS || TREE.el) return;
     let html;
     try { html = await fetch(A('tree/index.html')).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }); }
-    catch (e) { flashErr('那一棵树没有载下来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
+    catch (e) { flashErr('那一棵树没能加载出来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
     html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
     const box = document.createElement('div'); box.className = 'bx-tree';
     box.innerHTML = '<div class="bx-tree-veil"><i></i><span>一粒种子</span></div>';
@@ -2557,6 +2558,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     F.skills = (p.skills || []).map((x) => x[0]).filter((s) => ok.includes(s)).slice(0, skLim());
     // 命路（兵器到第七步再挑）
     F.path = p.path && ((BS.D.paths || []).some((x) => x.name === p.path)) ? p.path : '';
+    if (p.path === '*') { F.path = '*'; F.pathCustom = String(p.pathCustom || ''); }          // 12-05 树里自己写的命路
     // 命星三颗：池子里有的照编号；小毛病、自己写的、池子里没有的写成自定义的那一颗
     for (const k of ['S', 'P', 'A']) {
       const x = (p.stars || {})[k]; if (!x) continue;
@@ -2566,7 +2568,8 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     if (p.oath && OATH.some((o) => o[0] === p.oath)) F.oath = p.oath;
     // 身穿：接口上系的赐物
     if (F.soul === 'isekai') {
-      F.giftN = p.gift === '-' ? '-' : (p.gift || '');
+      F.giftN = p.gift === '-' ? '-' : (p.gift || ''); F.giftCus = null;
+      if (p.giftCus != null && p.gift && p.gift !== '-') { F.giftN = ''; F.giftCus = { n: String(p.gift), d: String(p.giftCus || '') }; }          // 12-05 树里自己写的赐物
       if (p.giftHand && p.giftHand.length) { const d = p.giftDraw || {}; F.drawG = { n: d.n || 1, sl: d.sl || 0, su: d.su || 0, ns: p.giftHand.slice() }; }
     }
     // 生在这一纪的：树长到十八岁，年岁和册子上“从哪里来”那一栏照树填（自己改过的不盖）
@@ -2595,7 +2598,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     F._max = 11;
     let to = 11; for (let n = 2; n <= 10; n++) { if (n === 4 && !isGoldSoul()) continue; if (check(n)) { to = n; break; } }
     go(to, true);
-    speak(to === 11 ? ['这一棵我收下了。', '你的名字、样子、命星和命路都在这一页上。对一遍，哪一栏不合意就点回去改。'] : ['这一棵我收下了。', '这一页还缺一样，补上它，再往下走。']);
+    speak(to === 11 ? ['这一棵我收下了。', '你的名字、样貌、命星和命路都在这一页了。核对一遍吧，哪一栏不合心意都能点回去改。'] : ['这一棵我收下了。', '这一页还缺一项没定，补上它再往下走吧。']);
   }
   function lifeGroup() {
     const G = ((DATA.life && DATA.life.eras) || {})[BS.vis === 'now' ? 'now' : BS.book] || [], y = oyear();

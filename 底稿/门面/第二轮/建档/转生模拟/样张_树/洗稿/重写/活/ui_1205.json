@@ -1,0 +1,1118 @@
+[
+ {
+  "k": "u5_000",
+  "x": "十二年偏这一格",
+  "w": ".op[data-k=\"十二年偏这一格\"]::after{background:linear-gradient(#f6d58a,#d8a94e);color:#1a1206}"
+ },
+ {
+  "k": "u5_001",
+  "x": "回到她面前",
+  "w": "<div class=\"acts\"><button class=\"btn hot\" data-a=\"fate\">交给命运</button><button class=\"btn\" data-a=\"reset\">从头来</button><button class=\"btn\" data-a=\"exit\" id=\"emx\" hidden>回到她面前</button></div></div>"
+ },
+ {
+  "k": "u5_002",
+  "x": "衔枝纪，原初在大地上种下一棵银白古树，它的根穿过大地，化成了地脉。地脉记着每一个生灵从哪里来，那时候死去的人会被引回它的根系，再长成新的生命。她照那时候的样子，把你的这一粒放回地脉：先挑魂，再种进奥尔德兰的一片土，长出根、树液、年轮、树干和两枚芽，往后十二年每两年长出一枝，十八岁那天结果。挑中的芽长出去，没挑的落回地脉里。点上头那一行能回去换一枝，接不上的会跟着落下来。小时候可能跟往后的旅伴照过面，至多两位，开局时她认得你，好感照旧从头走。",
+  "w": "<p class=\"note\">衔枝纪，原初在大地上种下一棵银白古树，它的根穿过大地，化成了地脉。地脉记着每一个生灵从哪里来，那时候死去的人会被引回它的根系，再长成新的生命。她照那时候的样子，把你的这一粒放回地脉：先挑魂，再种进奥尔德兰的一片土，长出根、树液、年轮、树干和两枚芽，往后十二年每两年长出一枝，十八岁那天结果。挑中的芽长出去，没挑的落回地脉里。点上头那一行能回去换一枝，接不上的会跟着落下来。小时候可能跟往后的旅伴照过面，至多两"
+ },
+ {
+  "k": "u5_003",
+  "x": "你这一棵树",
+  "w": "<section class=\"stage\" id=\"stage\" aria-label=\"你这一棵树\"><svg id=\"tsky\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 700\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"></svg><svg id=\"tsvg\" xmlns=\"http://www."
+ },
+ {
+  "k": "u5_004",
+  "x": "地脉里流着数不清的种子，每一粒是一个魂。你的这一粒，是干干净净的新种，还是揣着另一个世界的记忆落下来的？",
+  "w": "{ k: 'soul', g: '种', h: '魂', t: '一粒种子', q: '地脉里流着数不清的种子，每一粒是一个魂。你的这一粒，是干干净净的新种，还是揣着另一个世界的记忆落下来的？' },"
+ },
+ {
+  "k": "u5_005",
+  "x": "地脉流过奥尔德兰的每一片土。把种子放进哪一处的脉里？先在地图上点一处，再挑那里的一个角落。",
+  "w": "{ k: 'place', g: '土', h: '生在哪', t: '种在哪里', q: '地脉流过奥尔德兰的每一片土。把种子放进哪一处的脉里？先在地图上点一处，再挑那里的一个角落。' },"
+ },
+ {
+  "k": "u5_006",
+  "x": "长出什么样的根",
+  "w": "{ k: 'race', g: '根', h: '种族', t: '长出什么样的根', q: '根扎进地脉，喝着这一片土里的魔力往下长。这里长得出哪几种根？你生来属于哪一族。' },"
+ },
+ {
+  "k": "u5_007",
+  "x": "根扎进地脉，喝着这一片土里的魔力往下长。这里长得出哪几种根？你生来属于哪一族。",
+  "w": "{ k: 'race', g: '根', h: '种族', t: '长出什么样的根', q: '根扎进地脉，喝着这一片土里的魔力往下长。这里长得出哪几种根？你生来属于哪一族。' },"
+ },
+ {
+  "k": "u5_008",
+  "x": "同一族的根也分好几支。你是哪一支？",
+  "w": "{ k: 'sub', g: '须', h: '支系', t: '根须', q: '同一族的根也分好几支。你是哪一支？' },"
+ },
+ {
+  "k": "u5_009",
+  "x": "接口上的那一道",
+  "w": "{ k: 'gift', g: '接', h: '赐物', t: '接口上的那一道', q: '你不是从地脉里长出来的。你是一截从别的世界剪下来的枝，要接到这片土上一棵扎进地脉的老树上，才喝得到地脉，长得活。她在接口上系一道东西：五件里挑一件，或者什么也不要。' },"
+ },
+ {
+  "k": "u5_010",
+  "x": "你不是从地脉里长出来的。你是一截从别的世界剪下来的枝，要接到这片土上一棵扎进地脉的老树上，才喝得到地脉，长得活。她在接口上系一道东西：五件里挑一件，或者什么也不要。",
+  "w": "{ k: 'gift', g: '接', h: '赐物', t: '接口上的那一道', q: '你不是从地脉里长出来的。你是一截从别的世界剪下来的枝，要接到这片土上一棵扎进地脉的老树上，才喝得到地脉，长得活。她在接口上系一道东西：五件里挑一件，或者什么也不要。' },"
+ },
+ {
+  "k": "u5_011",
+  "x": "顺着根从地脉里往上走的，是你身体里流淌的血脉。",
+  "w": "{ k: 'blood', g: '液', h: '血', t: '树液', q: '顺着根从地脉里往上走的，是你身体里流淌的血脉。' },"
+ },
+ {
+  "k": "u5_012",
+  "x": "第一道年轮",
+  "w": "{ k: 'month', g: '轮', h: '生月', t: '第一道年轮', q: '你降生在一年里的哪个月份？' },"
+ },
+ {
+  "k": "u5_013",
+  "x": "树干长成什么样，要看扶着它的人。童年岁月里，你跟在什么人身边长大？",
+  "w": "{ k: 'org', g: '干', h: '谁把你养大', t: '树干', q: '树干长成什么样，要看扶着它的人。童年岁月里，你跟在什么人身边长大？' },"
+ },
+ {
+  "k": "u5_014",
+  "x": "他们怎么叫你",
+  "w": "{ k: 'name', g: '名', h: '名字', t: '他们怎么叫你', q: '扶着你长大的人，给你起了名字，挂在这一截树干上。你是男孩还是女孩，叫什么，家里人怎么喊你？' },"
+ },
+ {
+  "k": "u5_015",
+  "x": "扶着你长大的人，给你起了名字，挂在这一截树干上。你是男孩还是女孩，叫什么，家里人怎么喊你？",
+  "w": "{ k: 'name', g: '名', h: '名字', t: '他们怎么叫你', q: '扶着你长大的人，给你起了名字，挂在这一截树干上。你是男孩还是女孩，叫什么，家里人怎么喊你？' },"
+ },
+ {
+  "k": "u5_016",
+  "x": "你生来就带着两样说不清的东西，家里人只当是运气好，或者是个怪毛病，要到十八岁觉醒那天才叫得出它们的名字。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路；匾下那枚小印是苗，往后十二年里，有几片叶子会顺着它长出来。",
+  "w": "{ k: 'star', g: '芽', h: '命星', t: '两枚芽', q: '你生来就带着两样说不清的东西，家里人只当是运气好，或者是个怪毛病，要到十八岁觉醒那天才叫得出它们的名字。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路；匾下那枚小印是苗，往后十二年里，有几片叶子会顺着它长出来。' },"
+ },
+ {
+  "k": "u5_017",
+  "x": "十八岁的样子",
+  "w": "{ k: 'look', g: '貌', h: '样子', t: '十八岁的样子', q: '十二年过去，你长成了什么样？一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。' },"
+ },
+ {
+  "k": "u5_018",
+  "x": "十二年过去，你长成了什么样？一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。",
+  "w": "{ k: 'look', g: '貌', h: '样子', t: '十八岁的样子', q: '十二年过去，你长成了什么样？一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。' },"
+ },
+ {
+  "k": "u5_019",
+  "x": "长成了什么样的人",
+  "w": "{ k: 'heart', g: '心', h: '誓心', t: '长成了什么样的人', q: '' },"
+ },
+ {
+  "k": "u5_020",
+  "x": "一路长大点得最亮的方向，就在今天结成果，定作你的命路吧。",
+  "w": "{ k: 'dao', g: '果', h: '定下命路', t: '结果', q: '一路长大点得最亮的方向，就在今天结成果，定作你的命路吧。' },"
+ },
+ {
+  "k": "u5_021",
+  "x": "你连人带身跌进了奥尔德兰。在地图上点一处，再挑你落地的那个角落。剪下来的这一截，要接到那里一棵扎进地脉的老树上。",
+  "w": "place: { h: '落在哪', t: '落在哪里', q: '你连人带身跌进了奥尔德兰。在地图上点一处，再挑你落地的那个角落。剪下来的这一截，要接到那里一棵扎进地脉的老树上。' },"
+ },
+ {
+  "k": "u5_022",
+  "x": "你原来是什么样子，落进来还是什么样子。",
+  "w": "race: { q: '你原来是什么样子，落进来还是什么样子。' },"
+ },
+ {
+  "k": "u5_023",
+  "x": "落地那一刻，你身上多了两样只有这个世界叫得出名字的东西。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路。",
+  "w": "star: { q: '落地那一刻，你身上多了两样只有这个世界叫得出名字的东西。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路。' },"
+ },
+ {
+  "k": "u5_024",
+  "x": "你原来的名字",
+  "w": "name: { t: '你原来的名字', q: '你连名字一起带了过来。这里没有人认得它，从今天起它就是你在这片土上的名字。' },"
+ },
+ {
+  "k": "u5_025",
+  "x": "你连名字一起带了过来。这里没有人认得它，从今天起它就是你在这片土上的名字。",
+  "w": "name: { t: '你原来的名字', q: '你连名字一起带了过来。这里没有人认得它，从今天起它就是你在这片土上的名字。' },"
+ },
+ {
+  "k": "u5_026",
+  "x": "落地时的样子",
+  "w": "look: { t: '落地时的样子', q: '你原来什么样，落进来还是什么样。一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。' },"
+ },
+ {
+  "k": "u5_027",
+  "x": "你原来什么样，落进来还是什么样。一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。",
+  "w": "look: { t: '落地时的样子', q: '你原来什么样，落进来还是什么样。一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。' },"
+ },
+ {
+  "k": "u5_028",
+  "x": "带蓝光的黑",
+  "w": "const HAIR = ['银白', '灰银', '浅金', '蜂蜜金', '金棕', '栗红', '赤铜', '亚麻', '绯红', '雪青', '薄荷绿', '天蓝', '带蓝光的黑'];"
+ },
+ {
+  "k": "u5_029",
+  "x": "左眼角一颗泪痣",
+  "w": "const MARKS = ['左眼角一颗泪痣', '鼻梁上一层雀斑', '一缕挑染', '常戴的发饰', '一只耳坠', '眉尾一道旧疤', '一颗虎牙', '手背上一块旧烫痕'];"
+ },
+ {
+  "k": "u5_030",
+  "x": "鼻梁上一层雀斑",
+  "w": "const MARKS = ['左眼角一颗泪痣', '鼻梁上一层雀斑', '一缕挑染', '常戴的发饰', '一只耳坠', '眉尾一道旧疤', '一颗虎牙', '手背上一块旧烫痕'];"
+ },
+ {
+  "k": "u5_031",
+  "x": "常戴的发饰",
+  "w": "const MARKS = ['左眼角一颗泪痣', '鼻梁上一层雀斑', '一缕挑染', '常戴的发饰', '一只耳坠', '眉尾一道旧疤', '一颗虎牙', '手背上一块旧烫痕'];"
+ },
+ {
+  "k": "u5_032",
+  "x": "眉尾一道旧疤",
+  "w": "const MARKS = ['左眼角一颗泪痣', '鼻梁上一层雀斑', '一缕挑染', '常戴的发饰', '一只耳坠', '眉尾一道旧疤', '一颗虎牙', '手背上一块旧烫痕'];"
+ },
+ {
+  "k": "u5_033",
+  "x": "手背上一块旧烫痕",
+  "w": "const MARKS = ['左眼角一颗泪痣', '鼻梁上一层雀斑', '一缕挑染', '常戴的发饰', '一只耳坠', '眉尾一道旧疤', '一颗虎牙', '手背上一块旧烫痕'];"
+ },
+ {
+  "k": "u5_034",
+  "x": "兽耳和尾巴",
+  "w": "const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角，和这一系的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形时还藏不住的鳞', human: ''"
+ },
+ {
+  "k": "u5_035",
+  "x": "角，和这一系的肤色",
+  "w": "const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角，和这一系的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形时还藏不住的鳞', human: ''"
+ },
+ {
+  "k": "u5_036",
+  "x": "颈侧的鳞和耳鳍",
+  "w": "const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角，和这一系的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形时还藏不住的鳞', human: ''"
+ },
+ {
+  "k": "u5_037",
+  "x": "下唇外露的獠牙",
+  "w": "const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角，和这一系的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形时还藏不住的鳞', human: ''"
+ },
+ {
+  "k": "u5_038",
+  "x": "矮人的胡子或者辫子",
+  "w": "const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角，和这一系的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形时还藏不住的鳞', human: ''"
+ },
+ {
+  "k": "u5_039",
+  "x": "化成人形时还藏不住的鳞",
+  "w": "const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角，和这一系的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形时还藏不住的鳞', human: ''"
+ },
+ {
+  "k": "u5_040",
+  "x": "名字照这一族的习惯，名在前、家在后，中间一个点。不写也行，点“名字让她来起”，开局照这一族给你起。",
+  "w": "const NAME_HINT = '名字照这一族的习惯，名在前、家在后，中间一个点。不写也行，点“名字让她来起”，开局照这一族给你起。';"
+ },
+ {
+  "k": "u5_041",
+  "x": "她给的东西一样没要",
+  "w": "if (p.gift) return { id: p.id, t: p.gift === '-' ? '她给的东西一样没要' : p.gift };"
+ },
+ {
+  "k": "u5_042",
+  "x": "名字让她来起",
+  "w": "if (p.form === 'name') return { id: p.id, t: p.ai ? '名字让她来起' : fullName(p) || '没写名字' };"
+ },
+ {
+  "k": "u5_043",
+  "x": "奥尔德兰全图",
+  "w": "return `<div class=\"soil\"><img src=\"img/map_now.webp\" alt=\"奥尔德兰全图\" loading=\"lazy\"><div class=\"pins\">${pins}</div></div>"
+ },
+ {
+  "k": "u5_044",
+  "x": "处可以把种子种下去",
+  "w": "<div class=\"soilh\">${g ? `<b>${esc(g.land)}</b><small>这里有 ${g.items.length} 处可以把种子种下去</small>` : ''}</div>"
+ },
+ {
+  "k": "u5_045",
+  "x": "这片土上还没有你的十二年。你是什么样的人，自己立住。",
+  "w": "q = isIsk(c) ? '这片土上还没有你的十二年。你是什么样的人，自己立住。' : `十二年里你挑的那些事，${pr ? '攒下了' + pr + '，' : '没往哪边偏，'}偏向「${lean}」。照这个立住，或者挑你觉得更像自己的那一格。`;"
+ },
+ {
+  "k": "u5_046",
+  "x": "十二年里你挑的那些事，",
+  "w": "q = isIsk(c) ? '这片土上还没有你的十二年。你是什么样的人，自己立住。' : `十二年里你挑的那些事，${pr ? '攒下了' + pr + '，' : '没往哪边偏，'}偏向「${lean}」。照这个立住，或者挑你觉得更像自己的那一格。`;"
+ },
+ {
+  "k": "u5_047",
+  "x": "没往哪边偏，",
+  "w": "q = isIsk(c) ? '这片土上还没有你的十二年。你是什么样的人，自己立住。' : `十二年里你挑的那些事，${pr ? '攒下了' + pr + '，' : '没往哪边偏，'}偏向「${lean}」。照这个立住，或者挑你觉得更像自己的那一格。`;"
+ },
+ {
+  "k": "u5_048",
+  "x": "」。照这个立住，或者挑你觉得更像自己的那一格。",
+  "w": "q = isIsk(c) ? '这片土上还没有你的十二年。你是什么样的人，自己立住。' : `十二年里你挑的那些事，${pr ? '攒下了' + pr + '，' : '没往哪边偏，'}偏向「${lean}」。照这个立住，或者挑你觉得更像自己的那一格。`;"
+ },
+ {
+  "k": "u5_049",
+  "x": "九格都不像你",
+  "w": "$('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class=\"q\">${esc(q)}</p><div class=\"opts tall n3\">${body}</div><div class=\"form\"><div><label for=\"h-cu\">九格都不像你<small>自己写一句，照原话进凭证</small></label>"
+ },
+ {
+  "k": "u5_050",
+  "x": "自己写一句，照原话进凭证",
+  "w": "$('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class=\"q\">${esc(q)}</p><div class=\"opts tall n3\">${body}</div><div class=\"form\"><div><label for=\"h-cu\">九格都不像你<small>自己写一句，照原话进凭证</small></label>"
+ },
+ {
+  "k": "u5_051",
+  "x": "比如 守着自己认的那几个人，别的规矩看心情",
+  "w": "$('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class=\"q\">${esc(q)}</p><div class=\"opts tall n3\">${body}</div><div class=\"form\"><div><label for=\"h-cu\">九格都不像你<small>自己写一句，照原话进凭证</small></label>"
+ },
+ {
+  "k": "u5_052",
+  "x": "就照我写的",
+  "w": "$('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class=\"q\">${esc(q)}</p><div class=\"opts tall n3\">${body}</div><div class=\"form\"><div><label for=\"h-cu\">九格都不像你<small>自己写一句，照原话进凭证</small></label>"
+ },
+ {
+  "k": "u5_053",
+  "x": "”。下面这几枝都是从它上头长出来的。",
+  "w": "q = P.strict ? (prevN ? `上一格你挑了“${prevN.t}”。下面这几枝都是从它上头长出来的。` : '这两年，你在做什么？') : prevN ? `上一格你挑了“${prevN.t}”。接着长的那几片在前头，不合意就换几片别的叶子。` : '这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。';"
+ },
+ {
+  "k": "u5_054",
+  "x": "这两年，你在做什么？",
+  "w": "q = P.strict ? (prevN ? `上一格你挑了“${prevN.t}”。下面这几枝都是从它上头长出来的。` : '这两年，你在做什么？') : prevN ? `上一格你挑了“${prevN.t}”。接着长的那几片在前头，不合意就换几片别的叶子。` : '这两年，你在做什么？从你的出身和身上的苗长出来的那几片在前头。';"
+ },
+ {
+  "k": "u5_055",
+  "x": "可不填，照原话进凭证",
+  "w": "<button class=\"btn hot\" data-a=\"wok\">就这一枝</button></div>${NOTE_AT[L.slot] ? `<div class=\"form\"><div><label for=\"nt\">${NOTE_AT[L.slot]}<small>可不填，照原话进凭证</small></label><input type=\"text\" id=\"nt\" data-note=\"${L.k}\" maxleng"
+ },
+ {
+  "k": "u5_056",
+  "x": "比如：那年我第一回觉得，自己能替别人做点什么",
+  "w": "<button class=\"btn hot\" data-a=\"wok\">就这一枝</button></div>${NOTE_AT[L.slot] ? `<div class=\"form\"><div><label for=\"nt\">${NOTE_AT[L.slot]}<small>可不填，照原话进凭证</small></label><input type=\"text\" id=\"nt\" data-note=\"${L.k}\" maxleng"
+ },
+ {
+  "k": "u5_057",
+  "x": "这两年里，还冒出一件事",
+  "w": "return `<div class=\"xtra\"><h4>这两年里，还冒出一件事<small>命路的事不占这一格，挑不挑都行，叶子照样挑</small></h4>${cards ? `<div class=\"opts\">${cards}</div>` : ''}${xs ? `<p class=\"xs\">记下了：${esc(xtraName(xs, c))}<button class=\"btn\" data-a=\"xundo\">不要这一"
+ },
+ {
+  "k": "u5_058",
+  "x": "命路的事不占这一格，挑不挑都行，叶子照样挑",
+  "w": "return `<div class=\"xtra\"><h4>这两年里，还冒出一件事<small>命路的事不占这一格，挑不挑都行，叶子照样挑</small></h4>${cards ? `<div class=\"opts\">${cards}</div>` : ''}${xs ? `<p class=\"xs\">记下了：${esc(xtraName(xs, c))}<button class=\"btn\" data-a=\"xundo\">不要这一"
+ },
+ {
+  "k": "u5_059",
+  "x": "不要这一件",
+  "w": "return `<div class=\"xtra\"><h4>这两年里，还冒出一件事<small>命路的事不占这一格，挑不挑都行，叶子照样挑</small></h4>${cards ? `<div class=\"opts\">${cards}</div>` : ''}${xs ? `<p class=\"xs\">记下了：${esc(xtraName(xs, c))}<button class=\"btn\" data-a=\"xundo\">不要这一"
+ },
+ {
+  "k": "u5_060",
+  "x": "停一下：十岁那年的你，写一句",
+  "w": "const NOTE_AT = { 2: '停一下：十岁那年的你，写一句', 4: '十五岁那年的你，再写一句' };"
+ },
+ {
+  "k": "u5_061",
+  "x": "十五岁那年的你，再写一句",
+  "w": "const NOTE_AT = { 2: '停一下：十岁那年的你，写一句', 4: '十五岁那年的你，再写一句' };"
+ },
+ {
+  "k": "u5_062",
+  "x": "，还是另起一个",
+  "w": "const famPh = c.adopter ? '跟着' + short(c.adopter.n) + '，还是另起一个' : c.fl.has('orphan') ? '没有姓也行，或者写院里给的那个' : c.org === 'legend' ? '那一位的家名不上名录，写你自己用的' : '比如 罗森塔尔、铁砧、风缰';"
+ },
+ {
+  "k": "u5_063",
+  "x": "没有姓也行，或者写院里给的那个",
+  "w": "const famPh = c.adopter ? '跟着' + short(c.adopter.n) + '，还是另起一个' : c.fl.has('orphan') ? '没有姓也行，或者写院里给的那个' : c.org === 'legend' ? '那一位的家名不上名录，写你自己用的' : '比如 罗森塔尔、铁砧、风缰';"
+ },
+ {
+  "k": "u5_064",
+  "x": "那一位的家名不上名录，写你自己用的",
+  "w": "const famPh = c.adopter ? '跟着' + short(c.adopter.n) + '，还是另起一个' : c.fl.has('orphan') ? '没有姓也行，或者写院里给的那个' : c.org === 'legend' ? '那一位的家名不上名录，写你自己用的' : '比如 罗森塔尔、铁砧、风缰';"
+ },
+ {
+  "k": "u5_065",
+  "x": "比如 罗森塔尔、铁砧、风缰",
+  "w": "const famPh = c.adopter ? '跟着' + short(c.adopter.n) + '，还是另起一个' : c.fl.has('orphan') ? '没有姓也行，或者写院里给的那个' : c.org === 'legend' ? '那一位的家名不上名录，写你自己用的' : '比如 罗森塔尔、铁砧、风缰';"
+ },
+ {
+  "k": "u5_066",
+  "x": "生下来是个",
+  "w": "<div><label>${isk ? '你是' : '生下来是个'}</label><div class=\"chips\">${SEXES.map(([v, n]) => `<button type=\"button\" data-nsex=\"${v}\" aria-pressed=\"${d.sex === v}\">${n}</button>`).join('')}</div>${d.sex === '自定义' ? `<input type="
+ },
+ {
+  "k": "u5_067",
+  "x": "照你说的写",
+  "w": "<div><label>${isk ? '你是' : '生下来是个'}</label><div class=\"chips\">${SEXES.map(([v, n]) => `<button type=\"button\" data-nsex=\"${v}\" aria-pressed=\"${d.sex === v}\">${n}</button>`).join('')}</div>${d.sex === '自定义' ? `<input type="
+ },
+ {
+  "k": "u5_068",
+  "x": "比如 米拉、卡缇娅、巴图",
+  "w": "<div class=\"row2\"><div><label for=\"n-given\">名字<small>名在前</small></label><input type=\"text\" id=\"n-given\" maxlength=\"16\" value=\"${esc(d.given)}\" placeholder=\"比如 米拉、卡缇娅、巴图\"></div>"
+ },
+ {
+  "k": "u5_069",
+  "x": "家在后，可不填",
+  "w": "<div><label for=\"n-fam\">姓或家<small>家在后，可不填</small></label><input type=\"text\" id=\"n-fam\" maxlength=\"16\" value=\"${esc(d.fam)}\" placeholder=\"${esc(famPh)}\"></div></div>"
+ },
+ {
+  "k": "u5_070",
+  "x": "这一支的老家族",
+  "w": "${kins.length ? `<div><label>这一支的老家族<small>挑一家，或者不挑</small></label><div class=\"chips\">${kins.map((k) => `<button type=\"button\" data-nkin=\"${esc(k.n)}\" aria-pressed=\"${d.kin === k.n}\" title=\"${esc(k.d)}\">${esc(k.n)}</butt"
+ },
+ {
+  "k": "u5_071",
+  "x": "挑一家，或者不挑",
+  "w": "${kins.length ? `<div><label>这一支的老家族<small>挑一家，或者不挑</small></label><div class=\"chips\">${kins.map((k) => `<button type=\"button\" data-nkin=\"${esc(k.n)}\" aria-pressed=\"${d.kin === k.n}\" title=\"${esc(k.d)}\">${esc(k.n)}</butt"
+ },
+ {
+  "k": "u5_072",
+  "x": "你从哪个世界来",
+  "w": "${isk ? `<div class=\"row2\"><div><label for=\"n-world\">你从哪个世界来<small>一两句，可不填</small></label><input type=\"text\" id=\"n-world\" maxlength=\"100\" value=\"${esc(d.world)}\" placeholder=\"比如 原来是城里的护士，一场车祸以后就到了这里\"></div><div><label fo"
+ },
+ {
+  "k": "u5_073",
+  "x": "一两句，可不填",
+  "w": "${isk ? `<div class=\"row2\"><div><label for=\"n-world\">你从哪个世界来<small>一两句，可不填</small></label><input type=\"text\" id=\"n-world\" maxlength=\"100\" value=\"${esc(d.world)}\" placeholder=\"比如 原来是城里的护士，一场车祸以后就到了这里\"></div><div><label fo"
+ },
+ {
+  "k": "u5_074",
+  "x": "比如 原来是城里的护士，一场车祸以后就到了这里",
+  "w": "${isk ? `<div class=\"row2\"><div><label for=\"n-world\">你从哪个世界来<small>一两句，可不填</small></label><input type=\"text\" id=\"n-world\" maxlength=\"100\" value=\"${esc(d.world)}\" placeholder=\"比如 原来是城里的护士，一场车祸以后就到了这里\"></div><div><label fo"
+ },
+ {
+  "k": "u5_075",
+  "x": "落地时多大",
+  "w": "${isk ? `<div class=\"row2\"><div><label for=\"n-world\">你从哪个世界来<small>一两句，可不填</small></label><input type=\"text\" id=\"n-world\" maxlength=\"100\" value=\"${esc(d.world)}\" placeholder=\"比如 原来是城里的护士，一场车祸以后就到了这里\"></div><div><label fo"
+ },
+ {
+  "k": "u5_076",
+  "x": "家里人怎么喊你",
+  "w": ": `<div><label for=\"n-nick\">家里人怎么喊你<small>小名，可不填</small></label><input type=\"text\" id=\"n-nick\" maxlength=\"10\" value=\"${esc(d.nick)}\" placeholder=\"${esc(god ? '家里小神坛供' + god + '，小名照祂的谐音，比如 ' + god.slice(0, 2) : '比如 小米、阿蒂'"
+ },
+ {
+  "k": "u5_077",
+  "x": "小名，可不填",
+  "w": ": `<div><label for=\"n-nick\">家里人怎么喊你<small>小名，可不填</small></label><input type=\"text\" id=\"n-nick\" maxlength=\"10\" value=\"${esc(d.nick)}\" placeholder=\"${esc(god ? '家里小神坛供' + god + '，小名照祂的谐音，比如 ' + god.slice(0, 2) : '比如 小米、阿蒂'"
+ },
+ {
+  "k": "u5_078",
+  "x": "家里小神坛供",
+  "w": ": `<div><label for=\"n-nick\">家里人怎么喊你<small>小名，可不填</small></label><input type=\"text\" id=\"n-nick\" maxlength=\"10\" value=\"${esc(d.nick)}\" placeholder=\"${esc(god ? '家里小神坛供' + god + '，小名照祂的谐音，比如 ' + god.slice(0, 2) : '比如 小米、阿蒂'"
+ },
+ {
+  "k": "u5_079",
+  "x": "，小名照祂的谐音，比如",
+  "w": ": `<div><label for=\"n-nick\">家里人怎么喊你<small>小名，可不填</small></label><input type=\"text\" id=\"n-nick\" maxlength=\"10\" value=\"${esc(d.nick)}\" placeholder=\"${esc(god ? '家里小神坛供' + god + '，小名照祂的谐音，比如 ' + god.slice(0, 2) : '比如 小米、阿蒂'"
+ },
+ {
+  "k": "u5_080",
+  "x": "比如 小米、阿蒂",
+  "w": ": `<div><label for=\"n-nick\">家里人怎么喊你<small>小名，可不填</small></label><input type=\"text\" id=\"n-nick\" maxlength=\"10\" value=\"${esc(d.nick)}\" placeholder=\"${esc(god ? '家里小神坛供' + god + '，小名照祂的谐音，比如 ' + god.slice(0, 2) : '比如 小米、阿蒂'"
+ },
+ {
+  "k": "u5_081",
+  "x": "前一世是什么样的人",
+  "w": "${so === 'so_e' ? `<div><label for=\"n-world\">前一世是什么样的人<small>一两句，可不填，只有你自己记得</small></label><input type=\"text\" id=\"n-world\" maxlength=\"100\" value=\"${esc(d.world)}\" placeholder=\"比如 另一个世界里加班到半夜的程序员\"></div>` : ''}"
+ },
+ {
+  "k": "u5_082",
+  "x": "一两句，可不填，只有你自己记得",
+  "w": "${so === 'so_e' ? `<div><label for=\"n-world\">前一世是什么样的人<small>一两句，可不填，只有你自己记得</small></label><input type=\"text\" id=\"n-world\" maxlength=\"100\" value=\"${esc(d.world)}\" placeholder=\"比如 另一个世界里加班到半夜的程序员\"></div>` : ''}"
+ },
+ {
+  "k": "u5_083",
+  "x": "比如 另一个世界里加班到半夜的程序员",
+  "w": "${so === 'so_e' ? `<div><label for=\"n-world\">前一世是什么样的人<small>一两句，可不填，只有你自己记得</small></label><input type=\"text\" id=\"n-world\" maxlength=\"100\" value=\"${esc(d.world)}\" placeholder=\"比如 另一个世界里加班到半夜的程序员\"></div>` : ''}"
+ },
+ {
+  "k": "u5_084",
+  "x": "就叫这个名字",
+  "w": "<div class=\"more\"><button class=\"btn hot\" data-a=\"nmok\">就叫这个名字</button><button class=\"btn\" data-a=\"nmai\">名字让她来起</button><button class=\"btn\" data-a=\"her\">交给她</button></div>`;"
+ },
+ {
+  "k": "u5_085",
+  "x": "或者自己写",
+  "w": "const ch = (key, list) => `<div class=\"chips\">${list.map((v) => `<button type=\"button\" data-lk=\"${key}\" data-v=\"${esc(v)}\" aria-pressed=\"${d[key] === v}\">${esc(v)}</button>`).join('')}</div><input type=\"text\" class=\"cu\" "
+ },
+ {
+  "k": "u5_086",
+  "x": "这一族自带的：",
+  "w": "<div class=\"form\">${rl ? `<p class=\"hint\">这一族自带的：${esc(rl)}。下面挑的是你自己的。</p>` : ''}"
+ },
+ {
+  "k": "u5_087",
+  "x": "。下面挑的是你自己的。",
+  "w": "<div class=\"form\">${rl ? `<p class=\"hint\">这一族自带的：${esc(rl)}。下面挑的是你自己的。</p>` : ''}"
+ },
+ {
+  "k": "u5_088",
+  "x": "一样认得出你的记号",
+  "w": "<div><label>一样认得出你的记号</label>${ch('mark', MARKS)}</div>"
+ },
+ {
+  "k": "u5_089",
+  "x": "对话框和面板上的立绘照这个挑",
+  "w": "<div class=\"row2\"><div><label>身形<small>对话框和面板上的立绘照这个挑</small></label>${ch('build', bodies)}</div><div><label for=\"l-h\">身高<small>可不填</small></label><input type=\"text\" id=\"l-h\" maxlength=\"12\" value=\"${esc(d.height)}\" place"
+ },
+ {
+  "k": "u5_090",
+  "x": "再说一句你的样子",
+  "w": "<div><label for=\"l-t\">再说一句你的样子<small>可不填</small></label><input type=\"text\" id=\"l-t\" maxlength=\"80\" value=\"${esc(d.text)}\" placeholder=\"比如 笑起来眼睛弯成一道缝，冬天总围一条旧围巾\"></div>"
+ },
+ {
+  "k": "u5_091",
+  "x": "比如 笑起来眼睛弯成一道缝，冬天总围一条旧围巾",
+  "w": "<div><label for=\"l-t\">再说一句你的样子<small>可不填</small></label><input type=\"text\" id=\"l-t\" maxlength=\"80\" value=\"${esc(d.text)}\" placeholder=\"比如 笑起来眼睛弯成一道缝，冬天总围一条旧围巾\"></div>"
+ },
+ {
+  "k": "u5_092",
+  "x": "这片土上没有你的十二年，哪一条路都还没沾上。二十三条里挑一条想走的，或者先不认路，等觉醒以后再说。",
+  "w": "let h = capHTML(cur) + `<h2>定下命路<em>果</em></h2><p class=\"q\">${isk ? '这片土上没有你的十二年，哪一条路都还没沾上。二十三条里挑一条想走的，或者先不认路，等觉醒以后再说。' : top >= 3 ? '十二年里亮得最深的那一条，立起来。' : '哪一条都没亮够。到十八岁那天自己挑，称号多一枚“还没认路的”。'}</p>`;"
+ },
+ {
+  "k": "u5_093",
+  "x": "落地以后自己挑的",
+  "w": "h += `<div class=\"dao\"><div class=\"big\"><i class=\"em\" style=\"background-image:url('img/path_${P.k}.webp')\"></i><div><b style=\"font-size:20px;letter-spacing:.3em\">${sel}</b><div class=\"q\" style=\"margin:4px 0 0\">${isk ? '落"
+ },
+ {
+  "k": "u5_094",
+  "x": "从另一个世界带来的底子",
+  "w": "<dl><dt>缘起</dt><dd>${isk ? '从另一个世界带来的底子' : src.map(esc).join('｜') || '—'}</dd><dt>引路人</dt><dd>${esc(guide)}</dd><dt>老话</dt><dd>“${esc(P.hua)}”</dd><dt>兼修的苗头</dt><dd>${second ? second[0] : '—'}</dd><dt>头一道门</dt><dd>踏入共鸣位阶"
+ },
+ {
+  "k": "u5_095",
+  "x": "踏入共鸣位阶所需的伟业",
+  "w": "<dl><dt>缘起</dt><dd>${isk ? '从另一个世界带来的底子' : src.map(esc).join('｜') || '—'}</dd><dt>引路人</dt><dd>${esc(guide)}</dd><dt>老话</dt><dd>“${esc(P.hua)}”</dd><dt>兼修的苗头</dt><dd>${second ? second[0] : '—'}</dd><dt>头一道门</dt><dd>踏入共鸣位阶"
+ },
+ {
+  "k": "u5_096",
+  "x": "定下命路，迎接",
+  "w": "<div class=\"more\"><button class=\"btn hot\" data-a=\"daook\" data-p=\"${sel}\" data-s=\"${second ? second[0] : ''}\">定下命路，迎接${isk ? '落地那天' : '十八岁'}</button><button class=\"btn\" data-a=\"mine\">照灰字那一句</button>${isk ? `<button class="
+ },
+ {
+  "k": "u5_097",
+  "x": "暂不定路，迎接",
+  "w": "} else if (isk || top < 3) h += `<div class=\"more\"><button class=\"btn hot\" data-a=\"daook\" data-p=\"\" data-s=\"\">暂不定路，迎接${isk ? '落地那天' : '十八岁'}</button></div>`;"
+ },
+ {
+  "k": "u5_098",
+  "x": "自己写的路",
+  "w": "function pathOf(n) { if (n !== '*') return PBY[n]; const d = picks.dao || {}; return { n: d.pcu || '自己写的路', k: 'custom', hua: '', mine: '', who: '', xue: '', cus: d.pcd || '' }; }"
+ },
+ {
+  "k": "u5_099",
+  "x": "手里的兵器",
+  "w": "<div class=\"row2\"><div><label for=\"d-wpn\">手里的兵器<small>${sel ? '这一路常用的' : '可不填'}</small></label>${ws.length ? ch('weapon', ws) : ''}<input type=\"text\" id=\"d-wpn\" maxlength=\"16\" value=\"${esc(ws.includes(d.weapon) ? '' : d."
+ },
+ {
+  "k": "u5_100",
+  "x": "这一路常用的",
+  "w": "<div class=\"row2\"><div><label for=\"d-wpn\">手里的兵器<small>${sel ? '这一路常用的' : '可不填'}</small></label>${ws.length ? ch('weapon', ws) : ''}<input type=\"text\" id=\"d-wpn\" maxlength=\"16\" value=\"${esc(ws.includes(d.weapon) ? '' : d."
+ },
+ {
+  "k": "u5_101",
+  "x": "或者自己写，比如 长戟、塔盾",
+  "w": "<div class=\"row2\"><div><label for=\"d-wpn\">手里的兵器<small>${sel ? '这一路常用的' : '可不填'}</small></label>${ws.length ? ch('weapon', ws) : ''}<input type=\"text\" id=\"d-wpn\" maxlength=\"16\" value=\"${esc(ws.includes(d.weapon) ? '' : d."
+ },
+ {
+  "k": "u5_102",
+  "x": "按印那天谁替你担保",
+  "w": "<div><label>按印那天谁替你担保<small>公会的挂号册上有这一栏</small></label>${ch('guar', who.concat(['公会的书记']))}<input type=\"text\" id=\"d-guar\" maxlength=\"20\" value=\"${esc(d.guar && !who.concat(['公会的书记']).includes(d.guar) ? d.guar : '')}\" pla"
+ },
+ {
+  "k": "u5_103",
+  "x": "公会的挂号册上有这一栏",
+  "w": "<div><label>按印那天谁替你担保<small>公会的挂号册上有这一栏</small></label>${ch('guar', who.concat(['公会的书记']))}<input type=\"text\" id=\"d-guar\" maxlength=\"20\" value=\"${esc(d.guar && !who.concat(['公会的书记']).includes(d.guar) ? d.guar : '')}\" pla"
+ },
+ {
+  "k": "u5_104",
+  "x": "公会的书记",
+  "w": "<div><label>按印那天谁替你担保<small>公会的挂号册上有这一栏</small></label>${ch('guar', who.concat(['公会的书记']))}<input type=\"text\" id=\"d-guar\" maxlength=\"20\" value=\"${esc(d.guar && !who.concat(['公会的书记']).includes(d.guar) ? d.guar : '')}\" pla"
+ },
+ {
+  "k": "u5_105",
+  "x": "二十三条都不像你",
+  "w": "<div class=\"row2\"><div><label for=\"d-pcu\">二十三条都不像你<small>自己写一条路，可不填；写了就照这一条记</small></label><input type=\"text\" id=\"d-pcu\" maxlength=\"12\" value=\"${esc(d.pcu || '')}\" placeholder=\"路的名字，比如 唤潮\"></div><div><label for=\"d-pcd\">"
+ },
+ {
+  "k": "u5_106",
+  "x": "自己写一条路，可不填；写了就照这一条记",
+  "w": "<div class=\"row2\"><div><label for=\"d-pcu\">二十三条都不像你<small>自己写一条路，可不填；写了就照这一条记</small></label><input type=\"text\" id=\"d-pcu\" maxlength=\"12\" value=\"${esc(d.pcu || '')}\" placeholder=\"路的名字，比如 唤潮\"></div><div><label for=\"d-pcd\">"
+ },
+ {
+  "k": "u5_107",
+  "x": "路的名字，比如 唤潮",
+  "w": "<div class=\"row2\"><div><label for=\"d-pcu\">二十三条都不像你<small>自己写一条路，可不填；写了就照这一条记</small></label><input type=\"text\" id=\"d-pcu\" maxlength=\"12\" value=\"${esc(d.pcu || '')}\" placeholder=\"路的名字，比如 唤潮\"></div><div><label for=\"d-pcd\">"
+ },
+ {
+  "k": "u5_108",
+  "x": "这一路做什么",
+  "w": "<div class=\"row2\"><div><label for=\"d-pcu\">二十三条都不像你<small>自己写一条路，可不填；写了就照这一条记</small></label><input type=\"text\" id=\"d-pcu\" maxlength=\"12\" value=\"${esc(d.pcu || '')}\" placeholder=\"路的名字，比如 唤潮\"></div><div><label for=\"d-pcd\">"
+ },
+ {
+  "k": "u5_109",
+  "x": "比如 跟着潮水的节律借力，在水边打仗的人",
+  "w": "<div class=\"row2\"><div><label for=\"d-pcu\">二十三条都不像你<small>自己写一条路，可不填；写了就照这一条记</small></label><input type=\"text\" id=\"d-pcu\" maxlength=\"12\" value=\"${esc(d.pcu || '')}\" placeholder=\"路的名字，比如 唤潮\"></div><div><label for=\"d-pcd\">"
+ },
+ {
+  "k": "u5_110",
+  "x": "回。三回以内出一件 Legend，八回以内出一件 Unique。遗物的原主已经不在了，数值照启源档，往后照位阶折算。",
+  "w": "<p class=\"gnote\">这是第 ${GD.n} 回。三回以内出一件 Legend，八回以内出一件 Unique。遗物的原主已经不在了，数值照启源档，往后照位阶折算。</p>"
+ },
+ {
+  "k": "u5_111",
+  "x": "五件都不要，自己写一件",
+  "w": "<div class=\"form\"><div class=\"row2\"><div><label for=\"g-n\">五件都不要，自己写一件<small>它叫什么</small></label><input type=\"text\" id=\"g-n\" maxlength=\"16\" value=\"${esc((picks.gift || {}).cus != null ? picks.gift.gift : '')}\" placeholder"
+ },
+ {
+  "k": "u5_112",
+  "x": "比如 一把不会生锈的旧伞",
+  "w": "<div class=\"form\"><div class=\"row2\"><div><label for=\"g-n\">五件都不要，自己写一件<small>它叫什么</small></label><input type=\"text\" id=\"g-n\" maxlength=\"16\" value=\"${esc((picks.gift || {}).cus != null ? picks.gift.gift : '')}\" placeholder"
+ },
+ {
+  "k": "u5_113",
+  "x": "它做得到什么",
+  "w": "<div class=\"form\"><div class=\"row2\"><div><label for=\"g-n\">五件都不要，自己写一件<small>它叫什么</small></label><input type=\"text\" id=\"g-n\" maxlength=\"16\" value=\"${esc((picks.gift || {}).cus != null ? picks.gift.gift : '')}\" placeholder"
+ },
+ {
+  "k": "u5_114",
+  "x": "品阶和数值交给她照这一纪的规矩定",
+  "w": "<div class=\"form\"><div class=\"row2\"><div><label for=\"g-n\">五件都不要，自己写一件<small>它叫什么</small></label><input type=\"text\" id=\"g-n\" maxlength=\"16\" value=\"${esc((picks.gift || {}).cus != null ? picks.gift.gift : '')}\" placeholder"
+ },
+ {
+  "k": "u5_115",
+  "x": "比如 撑开以后，雨和箭都绕着走",
+  "w": "<div class=\"form\"><div class=\"row2\"><div><label for=\"g-n\">五件都不要，自己写一件<small>它叫什么</small></label><input type=\"text\" id=\"g-n\" maxlength=\"16\" value=\"${esc((picks.gift || {}).cus != null ? picks.gift.gift : '')}\" placeholder"
+ },
+ {
+  "k": "u5_116",
+  "x": "就要我写的这件",
+  "w": "<div class=\"more\"><button class=\"btn\" data-a=\"gcu\">就要我写的这件</button><button class=\"btn\" data-a=\"gdraw\">再抽一回</button><button class=\"btn${on === '-' ? ' hot' : ''}\" data-a=\"gnone\">什么也不要</button><button class=\"btn\" data-a=\"h"
+ },
+ {
+  "k": "u5_117",
+  "x": "什么也不要",
+  "w": "<div class=\"more\"><button class=\"btn\" data-a=\"gcu\">就要我写的这件</button><button class=\"btn\" data-a=\"gdraw\">再抽一回</button><button class=\"btn${on === '-' ? ' hot' : ''}\" data-a=\"gnone\">什么也不要</button><button class=\"btn\" data-a=\"h"
+ },
+ {
+  "k": "u5_118",
+  "x": "跟风走得近",
+  "w": "const MIAO_SAY = { fire: '跟火亲近', light: '身上带光', wind: '跟风走得近', dark: '藏得住，也看得清暗处', ear: '耳朵尖', nose: '鼻子灵', hand: '手巧', earth: '脚下稳，认得土石', beast: '跟野兽亲近', mind: '记性好', body: '身子骨结实', heart: '招人亲近' };"
+ },
+ {
+  "k": "u5_119",
+  "x": "藏得住，也看得清暗处",
+  "w": "const MIAO_SAY = { fire: '跟火亲近', light: '身上带光', wind: '跟风走得近', dark: '藏得住，也看得清暗处', ear: '耳朵尖', nose: '鼻子灵', hand: '手巧', earth: '脚下稳，认得土石', beast: '跟野兽亲近', mind: '记性好', body: '身子骨结实', heart: '招人亲近' };"
+ },
+ {
+  "k": "u5_120",
+  "x": "脚下稳，认得土石",
+  "w": "const MIAO_SAY = { fire: '跟火亲近', light: '身上带光', wind: '跟风走得近', dark: '藏得住，也看得清暗处', ear: '耳朵尖', nose: '鼻子灵', hand: '手巧', earth: '脚下稳，认得土石', beast: '跟野兽亲近', mind: '记性好', body: '身子骨结实', heart: '招人亲近' };"
+ },
+ {
+  "k": "u5_121",
+  "x": "跟野兽亲近",
+  "w": "const MIAO_SAY = { fire: '跟火亲近', light: '身上带光', wind: '跟风走得近', dark: '藏得住，也看得清暗处', ear: '耳朵尖', nose: '鼻子灵', hand: '手巧', earth: '脚下稳，认得土石', beast: '跟野兽亲近', mind: '记性好', body: '身子骨结实', heart: '招人亲近' };"
+ },
+ {
+  "k": "u5_122",
+  "x": "身子骨结实",
+  "w": "const MIAO_SAY = { fire: '跟火亲近', light: '身上带光', wind: '跟风走得近', dark: '藏得住，也看得清暗处', ear: '耳朵尖', nose: '鼻子灵', hand: '手巧', earth: '脚下稳，认得土石', beast: '跟野兽亲近', mind: '记性好', body: '身子骨结实', heart: '招人亲近' };"
+ },
+ {
+  "k": "u5_123",
+  "x": "先替你压在手边。候星只压得下三颗，再抽不动它。",
+  "w": "const SAY = { hold: '先替你压在手边。候星只压得下三颗，再抽不动它。', full: '候星只压得下三颗。撤一颗下去，再来取这一颗。', drop: '撤下去了。它落进落星，叠里不再出它。', free: '那就先不留。它还在台面上，再抽就落下去了。',"
+ },
+ {
+  "k": "u5_124",
+  "x": "候星只压得下三颗。撤一颗下去，再来取这一颗。",
+  "w": "const SAY = { hold: '先替你压在手边。候星只压得下三颗，再抽不动它。', full: '候星只压得下三颗。撤一颗下去，再来取这一颗。', drop: '撤下去了。它落进落星，叠里不再出它。', free: '那就先不留。它还在台面上，再抽就落下去了。',"
+ },
+ {
+  "k": "u5_125",
+  "x": "撤下去了。它落进落星，叠里不再出它。",
+  "w": "const SAY = { hold: '先替你压在手边。候星只压得下三颗，再抽不动它。', full: '候星只压得下三颗。撤一颗下去，再来取这一颗。', drop: '撤下去了。它落进落星，叠里不再出它。', free: '那就先不留。它还在台面上，再抽就落下去了。',"
+ },
+ {
+  "k": "u5_126",
+  "x": "那就先不留。它还在台面上，再抽就落下去了。",
+  "w": "const SAY = { hold: '先替你压在手边。候星只压得下三颗，再抽不动它。', full: '候星只压得下三颗。撤一颗下去，再来取这一颗。', drop: '撤下去了。它落进落星，叠里不再出它。', free: '那就先不留。它还在台面上，再抽就落下去了。',"
+ },
+ {
+  "k": "u5_127",
+  "x": "落星都归叠了。留下的和候着的，一颗没动。",
+  "w": "reset: '落星都归叠了。留下的和候着的，一颗没动。', reset0: '落星是空的，没有星可以归叠。', dry: '这一叠抽空了。让落星归叠，才有牌再抽。', dry0: '这一叠的星都在手边了，就从这几颗里留。',"
+ },
+ {
+  "k": "u5_128",
+  "x": "落星是空的，没有星可以归叠。",
+  "w": "reset: '落星都归叠了。留下的和候着的，一颗没动。', reset0: '落星是空的，没有星可以归叠。', dry: '这一叠抽空了。让落星归叠，才有牌再抽。', dry0: '这一叠的星都在手边了，就从这几颗里留。',"
+ },
+ {
+  "k": "u5_129",
+  "x": "这一叠抽空了。让落星归叠，才有牌再抽。",
+  "w": "reset: '落星都归叠了。留下的和候着的，一颗没动。', reset0: '落星是空的，没有星可以归叠。', dry: '这一叠抽空了。让落星归叠，才有牌再抽。', dry0: '这一叠的星都在手边了，就从这几颗里留。',"
+ },
+ {
+  "k": "u5_130",
+  "x": "这一叠的星都在手边了，就从这几颗里留。",
+  "w": "reset: '落星都归叠了。留下的和候着的，一颗没动。', reset0: '落星是空的，没有星可以归叠。', dry: '这一叠抽空了。让落星归叠，才有牌再抽。', dry0: '这一叠的星都在手边了，就从这几颗里留。',"
+ },
+ {
+  "k": "u5_131",
+  "x": "换这一颗。原先那一颗，压进候星了。",
+  "w": "swapHold: '换这一颗。原先那一颗，压进候星了。', swapBack: '换这一颗。候星满了，原先那一颗放回台面了。', swapTable: '换这一颗。原先那一颗还在台面上。' };"
+ },
+ {
+  "k": "u5_132",
+  "x": "换这一颗。候星满了，原先那一颗放回台面了。",
+  "w": "swapHold: '换这一颗。原先那一颗，压进候星了。', swapBack: '换这一颗。候星满了，原先那一颗放回台面了。', swapTable: '换这一颗。原先那一颗还在台面上。' };"
+ },
+ {
+  "k": "u5_133",
+  "x": "换这一颗。原先那一颗还在台面上。",
+  "w": "swapHold: '换这一颗。原先那一颗，压进候星了。', swapBack: '换这一颗。候星满了，原先那一颗放回台面了。', swapTable: '换这一颗。原先那一颗还在台面上。' };"
+ },
+ {
+  "k": "u5_134",
+  "x": "自己写的一颗",
+  "w": "function itCus(k, cs) { return cs ? { k, id: '*', n: cs.n || '自己写的一颗', t: cs.t || 'Rare', ty: k === 'S' ? 'Special' : k === 'P' ? 'Passive' : 'Art', d: cs.d || '', path: cs.path || '', miao: cs.miao || '', cus: 1 } : nul"
+ },
+ {
+  "k": "u5_135",
+  "x": "自己写一颗",
+  "w": "return `<button type=\"button\" class=\"bx-card bx-star cus up${D.keep === '*' ? ' picked' : ''}${on ? ' on' : ''}\" data-sk=\"card\" ${attrs(st, k, '*')}><span class=\"lift\"><span class=\"flip\"><span class=\"face a\"></span><span"
+ },
+ {
+  "k": "u5_136",
+  "x": "写个名字和一句话，再挑它偏哪一路、带什么苗。",
+  "w": "return `<button type=\"button\" class=\"bx-card bx-star cus up${D.keep === '*' ? ' picked' : ''}${on ? ' on' : ''}\" data-sk=\"card\" ${attrs(st, k, '*')}><span class=\"lift\"><span class=\"flip\"><span class=\"face a\"></span><span"
+ },
+ {
+  "k": "u5_137",
+  "x": "没留的落进",
+  "w": "<span class=\"tn\">没留的落进${TRAY.gone}，再抽不再出。${TRAY.hold}至多三颗，再抽不动它。归叠只倒回${TRAY.gone}。</span>"
+ },
+ {
+  "k": "u5_138",
+  "x": "，再抽不再出。",
+  "w": "<span class=\"tn\">没留的落进${TRAY.gone}，再抽不再出。${TRAY.hold}至多三颗，再抽不动它。归叠只倒回${TRAY.gone}。</span>"
+ },
+ {
+  "k": "u5_139",
+  "x": "至多三颗，再抽不动它。归叠只倒回",
+  "w": "<span class=\"tn\">没留的落进${TRAY.gone}，再抽不再出。${TRAY.hold}至多三颗，再抽不动它。归叠只倒回${TRAY.gone}。</span>"
+ },
+ {
+  "k": "u5_140",
+  "x": "抽过没留的，再抽不会再出",
+  "w": "<button type=\"button\" class=\"tk sum\" data-sk=\"tray\" ${attrs(st, k, '#tray')} aria-label=\"${TRAY.hold} ${hold.length}，至多 ${HOLD_MAX}\">${TRAY.hold}<b>${hold.length}/${HOLD_MAX}</b></button><button type=\"button\" class=\"tk g"
+ },
+ {
+  "k": "u5_141",
+  "x": "这一门出自",
+  "w": "const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';"
+ },
+ {
+  "k": "u5_142",
+  "x": "那一路的学处。",
+  "w": "const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';"
+ },
+ {
+  "k": "u5_143",
+  "x": "那一路。留下以后，",
+  "w": "const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';"
+ },
+ {
+  "k": "u5_144",
+  "x": "多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。",
+  "w": "const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';"
+ },
+ {
+  "k": "u5_145",
+  "x": "那一路。十八岁这一页换星，前半生攒下的痕不变。",
+  "w": "const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';"
+ },
+ {
+  "k": "u5_146",
+  "x": "往后十二年，从",
+  "w": "const mia = m ? `${MIAO_SAY[x.miao]}。` + (st === 'L' ? `往后十二年，从${m}上长出来的叶子会认它，排在前头。` : `前半生已经长出来的叶子不变。`) : '';"
+ },
+ {
+  "k": "u5_147",
+  "x": "上长出来的叶子会认它，排在前头。",
+  "w": "const mia = m ? `${MIAO_SAY[x.miao]}。` + (st === 'L' ? `往后十二年，从${m}上长出来的叶子会认它，排在前头。` : `前半生已经长出来的叶子不变。`) : '';"
+ },
+ {
+  "k": "u5_148",
+  "x": "前半生已经长出来的叶子不变。",
+  "w": "const mia = m ? `${MIAO_SAY[x.miao]}。` + (st === 'L' ? `往后十二年，从${m}上长出来的叶子会认它，排在前头。` : `前半生已经长出来的叶子不变。`) : '';"
+ },
+ {
+  "k": "u5_149",
+  "x": "痕 · 不偏哪一路",
+  "w": "return `<div class=\"sg\">${P ? `<div class=\"sg1\"><i class=\"em\" style=\"background-image:url('${pathImg(x.path)}')\"></i><div><b>痕 · ${esc(x.path)}</b><small>${hen}</small></div></div>` : x.k === 'A' ? '' : `<div class=\"sg1 "
+ },
+ {
+  "k": "u5_150",
+  "x": "这一颗不往哪一条命路上添痕。",
+  "w": "return `<div class=\"sg\">${P ? `<div class=\"sg1\"><i class=\"em\" style=\"background-image:url('${pathImg(x.path)}')\"></i><div><b>痕 · ${esc(x.path)}</b><small>${hen}</small></div></div>` : x.k === 'A' ? '' : `<div class=\"sg1 "
+ },
+ {
+  "k": "u5_151",
+  "x": "点一张牌翻开看，再点一下留下。看中了又想接着抽的，先放进",
+  "w": "if (!f) return `<h3>两样小签</h3><p class=\"nt\">点一张牌翻开看，再点一下留下。看中了又想接着抽的，先放进${TRAY.hold}；没留的，再抽时落进${TRAY.gone}。</p>"
+ },
+ {
+  "k": "u5_152",
+  "x": "；没留的，再抽时落进",
+  "w": "if (!f) return `<h3>两样小签</h3><p class=\"nt\">点一张牌翻开看，再点一下留下。看中了又想接着抽的，先放进${TRAY.hold}；没留的，再抽时落进${TRAY.gone}。</p>"
+ },
+ {
+  "k": "u5_153",
+  "x": "牌底下那块小匾：这颗星偏哪一条命路。",
+  "w": "<div class=\"sg\"><div class=\"sg1\"><i class=\"em\" style=\"background-image:url('${pathImg(PATHS[0].n)}')\"></i><div><b>痕</b><small>牌底下那块小匾：这颗星偏哪一条命路。${st === 'L' ? '留下以后，那一路多一道痕，侧栏的纹章跟着亮。' : '十八岁这一页换星，前半生攒下的痕不变。'}</small></di"
+ },
+ {
+  "k": "u5_154",
+  "x": "留下以后，那一路多一道痕，侧栏的纹章跟着亮。",
+  "w": "<div class=\"sg\"><div class=\"sg1\"><i class=\"em\" style=\"background-image:url('${pathImg(PATHS[0].n)}')\"></i><div><b>痕</b><small>牌底下那块小匾：这颗星偏哪一条命路。${st === 'L' ? '留下以后，那一路多一道痕，侧栏的纹章跟着亮。' : '十八岁这一页换星，前半生攒下的痕不变。'}</small></di"
+ },
+ {
+  "k": "u5_155",
+  "x": "十八岁这一页换星，前半生攒下的痕不变。",
+  "w": "<div class=\"sg\"><div class=\"sg1\"><i class=\"em\" style=\"background-image:url('${pathImg(PATHS[0].n)}')\"></i><div><b>痕</b><small>牌底下那块小匾：这颗星偏哪一条命路。${st === 'L' ? '留下以后，那一路多一道痕，侧栏的纹章跟着亮。' : '十八岁这一页换星，前半生攒下的痕不变。'}</small></di"
+ },
+ {
+  "k": "u5_156",
+  "x": "匾下那一枚小印：这颗星身上带着的东西。",
+  "w": "<div class=\"sg1\"><i class=\"mi2\" style=\"--mc:${MIAO_RGB.light}\">苗</i><div><b>苗</b><small>匾下那一枚小印：这颗星身上带着的东西。${st === 'L' ? '往后十二年的叶子里，从这一样上长出来的排在前头。' : ''}</small><span class=\"mis\">${Object.keys(MIAO_CN).map((m) => `<i st"
+ },
+ {
+  "k": "u5_157",
+  "x": "往后十二年的叶子里，从这一样上长出来的排在前头。",
+  "w": "<div class=\"sg1\"><i class=\"mi2\" style=\"--mc:${MIAO_RGB.light}\">苗</i><div><b>苗</b><small>匾下那一枚小印：这颗星身上带着的东西。${st === 'L' ? '往后十二年的叶子里，从这一样上长出来的排在前头。' : ''}</small><span class=\"mis\">${Object.keys(MIAO_CN).map((m) => `<i st"
+ },
+ {
+  "k": "u5_158",
+  "x": "还没有留。台面上点一张翻开看，再定留不留。",
+  "w": "<h5>留下的</h5>${kept ? row(kept, (kept.id !== '*' && hold.length < HOLD_MAX ? b('hold', kept.id, '改放进' + TRAY.hold) : '') + b('drop', kept.id, sAt(D, kept.id) === 'keep' ? '先不留' : '撤下')) : '<p class=\"nt\">还没有留。台面上点一张翻开看，再定留"
+ },
+ {
+  "k": "u5_159",
+  "x": "看中了又想接着抽的，先压在这里，一叠至多三颗。再抽不动它，撤下的落进",
+  "w": "<h5>${TRAY.hold}　${hold.length}/${HOLD_MAX}</h5><p class=\"nt\">看中了又想接着抽的，先压在这里，一叠至多三颗。再抽不动它，撤下的落进${TRAY.gone}。</p>${hold.map((x) => row(x, b('keep', x.id, '留下', 'pri') + b('drop', x.id, '撤下'))).join('') || '<p class=\"nt\">"
+ },
+ {
+  "k": "u5_160",
+  "x": "抽过没留的都落在这里，再抽不会再出。",
+  "w": "<h5>${TRAY.gone}　${gone.length} 颗</h5><p class=\"nt\">抽过没留的都落在这里，再抽不会再出。${TRAY.reset}只把它们倒回${TRAY.deck}，留下的和${TRAY.hold}不动。</p>${gone.length ? `<div class=\"gone\">${gone.map((x) => `<button type=\"button\" data-t=\"${x.t}\" dat"
+ },
+ {
+  "k": "u5_161",
+  "x": "只把它们倒回",
+  "w": "<h5>${TRAY.gone}　${gone.length} 颗</h5><p class=\"nt\">抽过没留的都落在这里，再抽不会再出。${TRAY.reset}只把它们倒回${TRAY.deck}，留下的和${TRAY.hold}不动。</p>${gone.length ? `<div class=\"gone\">${gone.map((x) => `<button type=\"button\" data-t=\"${x.t}\" dat"
+ },
+ {
+  "k": "u5_162",
+  "x": "比如：风前三步",
+  "w": "<label for=\"cs-n\">名字</label><input id=\"cs-n\" maxlength=\"16\" value=\"${esc(cd.n || '')}\" placeholder=\"${k === 'S' ? '比如：风前三步' : k === 'P' ? '比如：雨夜不眠' : '比如：灰巷拳'}\">"
+ },
+ {
+  "k": "u5_163",
+  "x": "比如：雨夜不眠",
+  "w": "<label for=\"cs-n\">名字</label><input id=\"cs-n\" maxlength=\"16\" value=\"${esc(cd.n || '')}\" placeholder=\"${k === 'S' ? '比如：风前三步' : k === 'P' ? '比如：雨夜不眠' : '比如：灰巷拳'}\">"
+ },
+ {
+  "k": "u5_164",
+  "x": "比如：灰巷拳",
+  "w": "<label for=\"cs-n\">名字</label><input id=\"cs-n\" maxlength=\"16\" value=\"${esc(cd.n || '')}\" placeholder=\"${k === 'S' ? '比如：风前三步' : k === 'P' ? '比如：雨夜不眠' : '比如：灰巷拳'}\">"
+ },
+ {
+  "k": "u5_165",
+  "x": "一句话：它让你做得到什么",
+  "w": "<label for=\"cs-d\">一句话：它让你做得到什么</label><input id=\"cs-d\" maxlength=\"60\" value=\"${esc(cd.d || '')}\" placeholder=\"写清楚它管什么，别的交给开局时的她\">"
+ },
+ {
+  "k": "u5_166",
+  "x": "写清楚它管什么，别的交给开局时的她",
+  "w": "<label for=\"cs-d\">一句话：它让你做得到什么</label><input id=\"cs-d\" maxlength=\"60\" value=\"${esc(cd.d || '')}\" placeholder=\"写清楚它管什么，别的交给开局时的她\">"
+ },
+ {
+  "k": "u5_167",
+  "x": "痕：偏哪一路",
+  "w": "<label for=\"cs-p\">痕：偏哪一路</label><select id=\"cs-p\"><option value=\"\">不偏哪一路</option>${PATHS.map((p) => `<option${cd.path === p.n ? ' selected' : ''}>${p.n}</option>`).join('')}</select>"
+ },
+ {
+  "k": "u5_168",
+  "x": "不偏哪一路",
+  "w": "<label for=\"cs-p\">痕：偏哪一路</label><select id=\"cs-p\"><option value=\"\">不偏哪一路</option>${PATHS.map((p) => `<option${cd.path === p.n ? ' selected' : ''}>${p.n}</option>`).join('')}</select>"
+ },
+ {
+  "k": "u5_169",
+  "x": "苗：带着什么",
+  "w": "<label for=\"cs-m\">苗：带着什么</label><select id=\"cs-m\"><option value=\"\">不带</option>${Object.keys(MIAO_CN).map((m) => `<option value=\"${m}\"${cd.miao === m ? ' selected' : ''}>${MIAO_CN[m]}　${MIAO_SAY[m]}</option>`).join('')}</"
+ },
+ {
+  "k": "u5_170",
+  "x": "留下这一颗",
+  "w": "<div class=\"sact\" style=\"margin-top:12px\">${b('csave', '*', D.keep === '*' ? '改成这样' : '留下这一颗', 'pri k')}${D.keep === '*' ? b('drop', '*', '先不留') : ''}</div>"
+ },
+ {
+  "k": "u5_171",
+  "x": "这一颗落在",
+  "w": "const tip = at === 'gone' ? `<p class=\"nt\">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class=\"nt\">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class=\"nt\">已经留下，不在台"
+ },
+ {
+  "k": "u5_172",
+  "x": "里，再抽不会再出。",
+  "w": "const tip = at === 'gone' ? `<p class=\"nt\">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class=\"nt\">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class=\"nt\">已经留下，不在台"
+ },
+ {
+  "k": "u5_173",
+  "x": "以后它回到",
+  "w": "const tip = at === 'gone' ? `<p class=\"nt\">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class=\"nt\">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class=\"nt\">已经留下，不在台"
+ },
+ {
+  "k": "u5_174",
+  "x": "，再抽才可能遇见。",
+  "w": "const tip = at === 'gone' ? `<p class=\"nt\">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class=\"nt\">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class=\"nt\">已经留下，不在台"
+ },
+ {
+  "k": "u5_175",
+  "x": "里，再抽不动它。",
+  "w": "const tip = at === 'gone' ? `<p class=\"nt\">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class=\"nt\">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class=\"nt\">已经留下，不在台"
+ },
+ {
+  "k": "u5_176",
+  "x": "已经留下，不在台面上，再抽不动它。",
+  "w": "const tip = at === 'gone' ? `<p class=\"nt\">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class=\"nt\">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class=\"nt\">已经留下，不在台"
+ },
+ {
+  "k": "u5_177",
+  "x": "它有了名字，是一颗 Passive：【",
+  "w": "const body = x.om ? `<h5>小时候</h5><p>${esc(x.d)}</p><h5>觉醒那天</h5><p>它有了名字，是一颗 Passive：【${esc(x.n)}】${x.psd ? '。' + esc(x.psd) : '。'}</p>` : `<p>${esc(x.d)}</p>`;"
+ },
+ {
+  "k": "u5_178",
+  "x": "归叠，才有牌再抽，留下的和",
+  "w": "${deckN ? '' : `<p class=\"bx-dry\">${D.gone.length ? `${TRAY.deck}抽空了。让${TRAY.gone}归叠，才有牌再抽，留下的和${TRAY.hold}不会动。` : '这一叠的星都在手边了，没有可抽的。就从这几颗里留。'}</p>`}<p class=\"b2-pity\">Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RAT"
+ },
+ {
+  "k": "u5_179",
+  "x": "这一叠的星都在手边了，没有可抽的。就从这几颗里留。",
+  "w": "${deckN ? '' : `<p class=\"bx-dry\">${D.gone.length ? `${TRAY.deck}抽空了。让${TRAY.gone}归叠，才有牌再抽，留下的和${TRAY.hold}不会动。` : '这一叠的星都在手边了，没有可抽的。就从这几颗里留。'}</p>`}<p class=\"b2-pity\">Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RAT"
+ },
+ {
+  "k": "u5_180",
+  "x": "带上这两颗",
+  "w": "return `<div class=\"more sk-go\"><button class=\"btn hot\" data-a=\"starok\"${both ? '' : ' disabled'}>带上这两颗</button><span class=\"sk-st\">天赋 ${nm('S')}　体质 ${nm('P')}</span><button class=\"btn\" data-a=\"her\">交给她</button></div>`;"
+ },
+ {
+  "k": "u5_181",
+  "x": "两颗都留了。带上它们，往下长。",
+  "w": "let say = !left.length ? (st === 'L' ? '两颗都留了。带上它们，往下长。' : '三颗都留了。') : '留这一颗。' + left.map((q) => SKIND[q][1]).join('和') + '那一叠还没挑。';"
+ },
+ {
+  "k": "u5_182",
+  "x": "三颗都留了。",
+  "w": "let say = !left.length ? (st === 'L' ? '两颗都留了。带上它们，往下长。' : '三颗都留了。') : '留这一颗。' + left.map((q) => SKIND[q][1]).join('和') + '那一叠还没挑。';"
+ },
+ {
+  "k": "u5_183",
+  "x": "那一叠还没挑。",
+  "w": "let say = !left.length ? (st === 'L' ? '两颗都留了。带上它们，往下长。' : '三颗都留了。') : '留这一颗。' + left.map((q) => SKIND[q][1]).join('和') + '那一叠还没挑。';"
+ },
+ {
+  "k": "u5_184",
+  "x": "先写个名字",
+  "w": "const cd = form(); if (!cd.n.trim()) return toast('先写个名字'); if (!cd.d.trim()) return toast('写一句它让你做得到什么');"
+ },
+ {
+  "k": "u5_185",
+  "x": "写一句它让你做得到什么",
+  "w": "const cd = form(); if (!cd.n.trim()) return toast('先写个名字'); if (!cd.d.trim()) return toast('写一句它让你做得到什么');"
+ },
+ {
+  "k": "u5_186",
+  "x": "《连人带身跌进奥尔德兰的我，在",
+  "w": "if (isk) book = `《连人带身跌进奥尔德兰的我，在${place || '这片土上'}落了地》`;"
+ },
+ {
+  "k": "u5_187",
+  "x": "从别的世界来的",
+  "w": "if (isk) { T.push('从别的世界来的'); if (c.gift && c.gift !== '-') T.push('接口系着' + c.gift + '的'); else T.push('她的东西一样没要的'); }"
+ },
+ {
+  "k": "u5_188",
+  "x": "她的东西一样没要的",
+  "w": "if (isk) { T.push('从别的世界来的'); if (c.gift && c.gift !== '-') T.push('接口系着' + c.gift + '的'); else T.push('她的东西一样没要的'); }"
+ },
+ {
+  "k": "u5_189",
+  "x": "原来那个世界带来的本事，回到建档里再挑",
+  "w": "<p class=\"note\">本事：${Object.entries(c.skn).map(([s, v]) => esc(s) + '·' + grade(v)).join('、') || (isk ? '原来那个世界带来的本事，回到建档里再挑' : '还没有')}</p>${c.items.length ? `<p class=\"note\">随身物：${c.items.map(esc).join('、')}</p>` : ''}$"
+ },
+ {
+  "k": "u5_190",
+  "x": "手里的兵器：",
+  "w": "<p class=\"note\">本事：${Object.entries(c.skn).map(([s, v]) => esc(s) + '·' + grade(v)).join('、') || (isk ? '原来那个世界带来的本事，回到建档里再挑' : '还没有')}</p>${c.items.length ? `<p class=\"note\">随身物：${c.items.map(esc).join('、')}</p>` : ''}$"
+ },
+ {
+  "k": "u5_191",
+  "x": "就照这样，带回她面前",
+  "w": "} else fruitH += `<div class=\"more\">${EMBED ? '<button class=\"btn hot\" data-a=\"done\">就照这样，带回她面前</button>' : '<button class=\"btn hot\" data-a=\"keep\">就照这样</button>'}<button class=\"btn\" data-a=\"edit\">${isk ? '自己定命路、命星、六维和誓心'"
+ },
+ {
+  "k": "u5_192",
+  "x": "自己定命路、命星、六维和誓心",
+  "w": "} else fruitH += `<div class=\"more\">${EMBED ? '<button class=\"btn hot\" data-a=\"done\">就照这样，带回她面前</button>' : '<button class=\"btn hot\" data-a=\"keep\">就照这样</button>'}<button class=\"btn\" data-a=\"edit\">${isk ? '自己定命路、命星、六维和誓心'"
+ },
+ {
+  "k": "u5_193",
+  "x": "带回去以后，她直接翻到铸印那一页：名字、样子、命星、命路都在上面，哪一栏不合意就点回去改。",
+  "w": "} else fruitH += `<div class=\"more\">${EMBED ? '<button class=\"btn hot\" data-a=\"done\">就照这样，带回她面前</button>' : '<button class=\"btn hot\" data-a=\"keep\">就照这样</button>'}<button class=\"btn\" data-a=\"edit\">${isk ? '自己定命路、命星、六维和誓心'"
+ },
+ {
+  "k": "u5_194",
+  "x": "你是接上去的那一截。四周那一整棵，是这片土上本来长着的。",
+  "w": "<p class=\"q\" style=\"text-align:center;margin-top:16px\">${isk ? '你是接上去的那一截。四周那一整棵，是这片土上本来长着的。' :'亮着的那一条是你，暗着的是你本来也能长成的样子。地脉把它们都记下了。'}</p><div class=\"tree\">${rows}</div>"
+ },
+ {
+  "k": "u5_195",
+  "x": "亮着的那一条是你，暗着的是你本来也能长成的样子。地脉把它们都记下了。",
+  "w": "<p class=\"q\" style=\"text-align:center;margin-top:16px\">${isk ? '你是接上去的那一截。四周那一整棵，是这片土上本来长着的。' :'亮着的那一条是你，暗着的是你本来也能长成的样子。地脉把它们都记下了。'}</p><div class=\"tree\">${rows}</div>"
+ },
+ {
+  "k": "u5_196",
+  "x": "带回建档、写进凭证的",
+  "w": "<h4 class=\"q\" style=\"margin-top:14px\">${EMBED ? '带回建档、写进凭证的' : '存档里记下的'}</h4><pre class=\"cred\">${esc(Lc.join('\\n'))}</pre><div class=\"more\"><button class=\"btn\" data-a=\"reset\">从头再长一棵</button><button class=\"btn hot\" data-a"
+ },
+ {
+  "k": "u5_197",
+  "x": "存档里记下的",
+  "w": "<h4 class=\"q\" style=\"margin-top:14px\">${EMBED ? '带回建档、写进凭证的' : '存档里记下的'}</h4><pre class=\"cred\">${esc(Lc.join('\\n'))}</pre><div class=\"more\"><button class=\"btn\" data-a=\"reset\">从头再长一棵</button><button class=\"btn hot\" data-a"
+ },
+ {
+  "k": "u5_198",
+  "x": "从头再长一棵",
+  "w": "<h4 class=\"q\" style=\"margin-top:14px\">${EMBED ? '带回建档、写进凭证的' : '存档里记下的'}</h4><pre class=\"cred\">${esc(Lc.join('\\n'))}</pre><div class=\"more\"><button class=\"btn\" data-a=\"reset\">从头再长一棵</button><button class=\"btn hot\" data-a"
+ },
+ {
+  "k": "u5_199",
+  "x": "再交给命运一回",
+  "w": "<h4 class=\"q\" style=\"margin-top:14px\">${EMBED ? '带回建档、写进凭证的' : '存档里记下的'}</h4><pre class=\"cred\">${esc(Lc.join('\\n'))}</pre><div class=\"more\"><button class=\"btn\" data-a=\"reset\">从头再长一棵</button><button class=\"btn hot\" data-a"
+ },
+ {
+  "k": "u5_200",
+  "x": "带回她面前",
+  "w": "<h4 class=\"q\" style=\"margin-top:14px\">${EMBED ? '带回建档、写进凭证的' : '存档里记下的'}</h4><pre class=\"cred\">${esc(Lc.join('\\n'))}</pre><div class=\"more\"><button class=\"btn\" data-a=\"reset\">从头再长一棵</button><button class=\"btn hot\" data-a"
+ },
+ {
+  "k": "u5_201",
+  "x": "她把手边那几件收回去，又摆了五件。",
+  "w": "if (a === 'gdraw') { drawGifts(); const k = LAYERS[cur].k; if (picks.gift && picks.gift.gift !== '-' && !GD.ns.includes(picks.gift.gift)) delete picks.gift; toast('她把手边那几件收回去，又摆了五件。'); return render(); }"
+ },
+ {
+  "k": "u5_202",
+  "x": "先写它叫什么",
+  "w": "if (a === 'gcu') { const n = ($('#g-n') || {}).value || '', d = ($('#g-d') || {}).value || ''; if (!n.trim()) return toast('先写它叫什么'); picks.gift = { id: 'g:*', gift: n.trim(), cus: d.trim() }; justGrew = cur; cur = first"
+ },
+ {
+  "k": "u5_203",
+  "x": "先说你是男是女，或者自己写",
+  "w": "nmRead(); if (!NMD.sex) return toast(isIsk(ctx(cur)) ? '先说你是男是女，或者自己写' : '先挑生下来是男孩还是女孩，或者自己写');"
+ },
+ {
+  "k": "u5_204",
+  "x": "先挑生下来是男孩还是女孩，或者自己写",
+  "w": "nmRead(); if (!NMD.sex) return toast(isIsk(ctx(cur)) ? '先说你是男是女，或者自己写' : '先挑生下来是男孩还是女孩，或者自己写');"
+ },
+ {
+  "k": "u5_205",
+  "x": "两叠各留一颗，才能往下长",
+  "w": "if (a === 'starok') { if (!picks.star || picks.star.part) return toast('两叠各留一颗，才能往下长'); SFOC.L = null; justGrew = LAYERS.findIndex((L) => L.k === 'star'); cur = firstOpen(); render(); window.scrollTo(0, 0); return; }"
+ },
+ {
+  "k": "u5_206",
+  "x": "什么也没系",
+  "w": "grp(T.deco.gift.i, `<path class=\"rglow\" d=\"${d}\" stroke-width=\"18\"/><path class=\"br on draw\" pathLength=\"1\" d=\"${d}\" stroke-width=\"9\" style=\"stroke:#9fd8a0\"/>${leafD(b[0] - 6, b[1] + 26, -70, .7, 'on')}${leafD(b[0] + 5, "
+ },
+ {
+  "k": "u5_207",
+  "x": "点地图，把它种下去",
+  "w": "if (!end && L && L.k === 'place') buds.push(`<g class=\"hint\"><path d=\"M0 -76V-22\" class=\"arrow\"/>${stTxt(0, -34, '点地图，把它种下去', 'bt')}</g>`);"
+ },
+ {
+  "k": "u5_208",
+  "x": "跟着这一枝",
+  "w": "const sv = $('#stview'); if (sv) { sv.textContent = stWhole || end ? '跟着这一枝' : '看整棵'; sv.hidden = end; }"
+ },
+ {
+  "k": "u5_209",
+  "x": "前半生 · 沉浸人生",
+  "w": "const hs = document.getElementById('hdsm'); if (hs) hs.textContent = '前半生 · 沉浸人生';"
+ },
+ {
+  "k": "u5_210",
+  "x": "一棵树，长到十八岁",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_211",
+  "x": "那一棵树还在。回去看看，换一枝再交回来。",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_212",
+  "x": "挑魂，种进一片土，长出根、树干和两枚芽，六岁到十八岁每两年一枝，十八岁那天结果。长出来的替后面几步先填上，还能改。身穿的接到落脚那一处的老树上。",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_213",
+  "x": "这一棵我收下了。",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_214",
+  "x": "你的名字、样子、命星和命路都在这一页上。对一遍，哪一栏不合意就点回去改。",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_215",
+  "x": "这一页还缺一样，补上它，再往下走。",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_216",
+  "x": "回到那一棵树",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_217",
+  "x": "回到前半生那一棵树，换一枝再交回来",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_218",
+  "x": "从一粒种子长到十八岁，后面几步她照着先替你填上",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_219",
+  "x": "前半生 · 一棵树：回去换一枝",
+  "w": "外壳 shell.js",
+  "shell": 1
+ },
+ {
+  "k": "u5_220",
+  "x": "那一棵树没有载下来（",
+  "w": "外壳 shell.js",
+  "shell": 1
+ }
+]

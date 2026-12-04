@@ -27,7 +27,9 @@ await P.shot(`${OUT}_02_tree_end.jpg`);
 const pl = await P.ev(`const T = ${TW}.contentWindow.__tree, p = T.payload(); return { soul: p.soul, race: p.race, sub: p.sub, place: p.place, gift: p.gift, path: p.path, stars: Object.fromEntries(Object.entries(p.stars).map(([k, x]) => [k, x && x.n + '|' + x.id + '|' + x.cus])), stats: p.stats, skills: p.skills, oath: p.oath, items: p.items, lines: p.lines.length }`);
 console.log('交回的', JSON.stringify(pl));
 if (SO === 'so_i') must(pl.place === land, '身穿落脚没对上起点：' + pl.place + ' / ' + land);
-await P.ev(`const b = ${TW}.contentDocument.querySelector('[data-a="done"]'); b.click(); return 1`);
+// CUS=1：交回去以前把命路、赐物换成自己写的（核外壳接不接得住）
+if (process.env.CUS) await P.ev(`${TW}.contentWindow.eval("(function(){ var p = window.__tree.payload(); p.path = '*'; p.pathCustom = '灯下补网：补渔网的手艺，夜里看得清线'; if (p.soul === 'isekai') { p.gift = '走慢三分的怀表'; p.giftCus = '从原来的世界一起掉下来的表，背面刻着一个名字'; } parent.postMessage({ aldran: 1, t: 'tree-done', p: p }, '*'); })()"); return 1`);
+else await P.ev(`const b = ${TW}.contentDocument.querySelector('[data-a="done"]'); b.click(); return 1`);
 must(await P.until(`!${TW} && __bd.mode === 'step'`, 12000), '带回来以后没回到建档');
 console.log('带回来停在第', await P.ev('return __bd.step'), '步');
 await idle();
@@ -37,8 +39,9 @@ must(F.tree && F.soul === pl.soul && F.race === pl.race, '魂或种族没带回�
 must(F.stats && Object.values(F.stats).reduce((a, b) => a + b, 0) > 6, '六维没填');
 must(F.sex && F.look && F.oath && F.wish, '性别、样子、誓心、初心没带回来');
 must(F.name || F.ai2, '名字没带回来，也没交给她');
-if (pl.path) must(F.path === pl.path, '命路没带回来');
-if (SO === 'so_i') must(F.giftN === (pl.gift || ''), '赐物没带回来');
+if (process.env.CUS) must(F.path === '*', '自己写的命路没带回来');
+else if (pl.path) must(F.path === pl.path, '命路没带回来');
+if (SO === 'so_i' && !process.env.CUS) must(F.giftN === (pl.gift || ''), '赐物没带回来');
 await P.shot(`${OUT}_03_back.jpg`);
 const seen = [];
 for (let g = 0; g < 16; g++) {
@@ -53,6 +56,7 @@ console.log('走过的步', seen.join(' '));
 const cred = await P.ev('return __bd.cred()');
 fs.writeFileSync(`${OUT}_凭证.txt`, cred || '');
 must(/前半生·根|嫁接：/.test(cred || ''), '凭证里没有树的几行');
+if (process.env.CUS) { must(/自定义命路：灯下补网/.test(cred || ''), '凭证里没有自己写的命路'); if (SO === 'so_i') must(/神殿赐物：走慢三分的怀表（自己写的/.test(cred || ''), '凭证里没有自己写的赐物'); }
 await P.shot(`${OUT}_05_step11.jpg`);
 console.log('报错', P.errs.length ? P.errs.join('\n') : 0);
 console.log(bad.length ? '不对：' + bad.join('；') : '都对');

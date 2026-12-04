@@ -631,6 +631,22 @@ for _o in NODES:
         _tpic += 1
 if _tpic:
     print('出生地、人家的牌面图：挂上 %d 张' % _tpic)
+# 12-05 用户：“每片叶子我觉得都可以有一张自己的画，可以先预留出位置回头跑图补上”。
+#   叶子的画放 小样_外壳/assets/bx/leaf_<编号>.webp（编号是 c_t_<出生地>_<片>），有就挂上；页面上没画的先垫出生地那一张压暗。
+#   画单 树/叶子画单.tsv：编号、出生地、第几格、牌名、牌面（两面牌另起一行写 b 面），出图照它跑
+SEP = chr(9)
+_leaf = 0
+_rows = [SEP.join(['编号', '出生地', '格', '牌名', '牌面', '文件名'])]
+for _o in NODES:
+    if _o['L'] != 'slot' or _o.get('src') != 'tree':
+        continue
+    _fn = 'leaf_' + _o['id']
+    if os.path.exists(os.path.join(_BX, _fn + '.webp')):
+        _o['img'] = _fn
+        _leaf += 1
+    _rows.append(SEP.join([_o['id'], _o.get('tr', ''), str(_o['at'][0]), _o['t'], (_o.get('d') or '').replace(SEP, ' '), _fn + '.webp']))
+io.open(os.path.join(HERE, '树', '叶子画单.tsv'), 'w', encoding='utf-8', newline=NL).write(NL.join(_rows) + NL)
+print('叶子的画：挂上 %d 张，画单 %d 片' % (_leaf, len(_rows) - 1))
 
 # ---------------- 洗稿覆盖层：洗稿/定稿.json（Gemini 洗过、主会话审过的字；源稿那一处后来改了的不套，报出来） ----------------
 #   源稿不动，牌面的字由这一层换掉；改了源稿的那几处要重洗或者手改定稿.json。NO_WASH=1 跑出原文（洗稿/wash.py cut 用）。
@@ -723,7 +739,7 @@ if WRITE:
     io.open(os.path.join(HERE, 'artifact.html'), 'w', encoding='utf-8', newline=NL).write('<title>前半生·一棵树（样张）</title>' + NL + '<meta name="claude:viewport-fit-sides" content="cover">' + NL + style + NL + body.strip() + NL)
 # 图
 os.makedirs(os.path.join(HERE, 'img'), exist_ok=True)
-pics = {o['img'] for o in NODES_OUT if o.get('img')} | {'path_' + p['k'] for p in paths}
+pics = {o['img'] for o in NODES_OUT if o.get('img')} | {'path_' + p['k'] for p in paths} | {'path_custom'}
 pics |= {'star_' + t for t in ('back', 'normal', 'rare', 'epic', 'legend', 'unique')}
 pics |= {'life_birth'}          # 12-05：没挑出生地以前整页背后铺的那一张          # 命星翻牌的牌背和五阶牌框（照正式建档）
 tot = 0

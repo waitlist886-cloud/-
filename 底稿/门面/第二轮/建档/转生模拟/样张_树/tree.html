@@ -79,7 +79,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .form .hint{font-size:12.5px;color:var(--dim);margin:0}
 .lean{font-size:13px;color:#e9d7a8;margin:4px 0 0}
 .lean b{color:#ffd98a}
-.op[data-k="十二年偏这一格"]::after{background:linear-gradient(#f6d58a,#d8a94e);color:#1a1206}
+.op[data-k="十二年偏向这一格"]::after{background:linear-gradient(#f6d58a,#d8a94e);color:#1a1206}
 .chip.p{color:#20402a;background:rgba(60,120,70,.12);box-shadow:inset 0 0 0 1px rgba(60,120,70,.4)}
 .chip.star{color:#6b4a00}
 .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -426,6 +426,9 @@ body{font-family:var(--serif);background:#0a0b12}
 .op.wide .pic{grid-row:auto;width:100%;height:auto;aspect-ratio:3/2;border-radius:0;margin:0 0 10px;box-shadow:inset 0 -1px 0 rgba(150,118,60,.45);transition:transform .5s}
 .op.wide>b,.op.wide>.dd,.op.wide>.cs,.op.wide>.two{margin-left:14px;margin-right:14px}
 .op.wide:hover .pic{transform:scale(1.03)}
+.op.wide .pic.ph{position:relative;filter:saturate(.35) brightness(.5)}
+.op.wide .pic.ph::after{content:"";position:absolute;inset:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M32 60C32 40 14 34 10 14c18 2 30 14 22 46zm0 0c0-20 18-26 22-46-18 2-30 14-22 46z%27 fill=%27%23f3e6c4%27/%3E%3Cpath d=%27M32 60V22%27 stroke=%27%23f3e6c4%27 stroke-width=%272%27/%3E%3C/svg%3E") center/26% no-repeat}
+.op.wide.leaf .pic{aspect-ratio:16/9}
 .opts.tall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .op.tall{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;aspect-ratio:2/3;padding:14px 13px;overflow:hidden;background:#151827;color:#f3ead6;box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 1px rgba(var(--brass),.4)}
 .op.tall .pic{position:absolute;inset:0;width:auto;height:auto;border-radius:0;background-size:cover;background-position:center 18%;transition:transform .6s}
@@ -471,6 +474,13 @@ body{font-family:var(--serif);background:#0a0b12}
 .op.gf[data-r="Legend"]{box-shadow:inset 0 0 0 1.5px rgba(255,206,120,.8),0 0 18px rgba(255,190,90,.22)}
 .op.gf.on{box-shadow:inset 0 0 0 2px rgba(var(--amber),1),0 0 26px rgba(var(--amber),.45)}
 .gnote{font-size:12px;color:var(--dim);margin:6px 0 0}
+/* 12-05 这两年里多出来的那一件（命路）：一格里单独一块，不占格 */
+.xtra{margin:6px 0 16px;padding:12px 14px 10px;border-radius:14px;background:rgba(120,90,200,.1);box-shadow:inset 0 0 0 1px rgba(190,160,255,.35)}
+.xtra h4{margin:0 0 8px;font-size:14px;letter-spacing:.14em;color:#e2d4ff;font-weight:600}
+.xtra h4 small{margin-left:8px;font-size:12px;letter-spacing:0;color:var(--dim);font-weight:400}
+.xtra .opts{margin:0}
+.xtra .xs{margin:8px 0 0;font-size:13px;color:#e9dfc8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.knot b small.kx{display:block;font-size:10.5px;color:#cdb8ff;letter-spacing:.06em}
 .paths.isk{gap:14px 12px;margin:14px 0 18px}
 .paths.isk .pe{width:52px;height:52px;opacity:.6}
 .paths.isk .pe.on,.paths.isk .pe:hover{opacity:1}
@@ -578,6 +588,9 @@ main>.hd,main>.note,main>.top{grid-column:1/-1}
 @keyframes ffly{0%{opacity:0;transform:none}30%{opacity:.9}70%{opacity:.6}100%{opacity:0;transform:translate(var(--fx),var(--fy))}}
 
 #tsvg .ghostTree{animation:ghostIn 1.6s ease-out .25s both}
+#tsvg .leys .ley{fill:none;stroke:rgba(214,226,255,.32);stroke-width:2.2;stroke-dasharray:22 34;animation:leyFlow 9s linear infinite;animation-delay:var(--ld);filter:drop-shadow(0 0 4px rgba(200,215,255,.6))}
+@keyframes leyFlow{to{stroke-dashoffset:-560}}
+#tsky .yggd{fill:rgba(225,232,255,.06);stroke:rgba(225,232,255,.09);stroke-width:1}
 #tsvg.replay .ghostTree{animation-delay:2.6s}
 #tsvg .ghostTree .ge path{fill:none;stroke:rgba(160,140,110,.32);stroke-linecap:round}
 #tsvg .ghostTree .gd circle{fill:rgba(170,205,150,.55);stroke:rgba(20,30,14,.6);stroke-width:.6}
@@ -614,7 +627,7 @@ main>.hd,main>.note,main>.top{grid-column:1/-1}
 <div class="pg"><main>
 <div class="hd"><div><small id="hdsm">前半生 · 样张</small><h1>一棵树</h1></div>
 <div class="acts"><button class="btn hot" data-a="fate">让命运来选</button><button class="btn" data-a="reset">重新开始</button><button class="btn" data-a="exit" id="emx" hidden>回到她面前</button></div></div>
-<p class="note">从一粒种子开始：先挑魂，再把它种进奥尔德兰的一片土，长出根、树液、年轮、树干和两枚芽，往后十二年每两年长出一枝，十八岁那天结果。这一棵树跟着你长，挑中的芽长出去，没挑的落到地上。点上头那一行能回去换一枝，接不上的会跟着落下来。小时候可能跟往后的旅伴照过面，至多两位，开局时她认得你，好感照旧从头走。</p>
+<p class="note">衔枝纪，原初在大地上种下一棵银白古树，树根穿过大地化作地脉。地脉记着每个生灵的来处，那时逝去的人都会回到根系，再长成新的生命。如今她照着当年的做法，把你这粒种子放回地脉：先挑魂，再种进奥尔德兰的一片土，长出根、树液、年轮、树干和两枚芽，往后十二年每两年抽出一枝，十八岁那天结出果实。选中的芽继续生长，没选的落回地脉。点上方那一行随时能回去换一枝，后面接不上的枝叶也会跟着落掉。小时候最多能遇上两位日后的旅伴，开局时她会认得你，不过好感还是从头培养。</p>
 <div class="top"><div class="trail" id="trail"></div></div>
 <section class="stage" id="stage" aria-label="你这一棵树"><svg id="tsky" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="tsvg" xmlns="http://www.w3.org/2000/svg" viewBox="-230 -500 460 800" preserveAspectRatio="xMidYMid meet"></svg><button type="button" class="stv" id="stview" data-a="stview">看整棵</button></section>
 <section class="lay" id="lay"></section>
@@ -648,38 +661,38 @@ const PATH_ARTS = {"渊垒":[158,151],"悲悯":[6,153],"摧锋":[4,12],"沸血":
 const RATES = {"Unique":2,"Legend":8,"Epic":25,"pity_legend":5,"pity_unique":12,"note":"其余是 Rare，五抽以内保一颗 Legend，十二抽以内保一颗 Unique"};
 const STAT = [['STR', '力量'], ['DEX', '敏捷'], ['MANA', '魔力'], ['MIND', '精神'], ['VGR', '体魄'], ['FTH', '感应']];
 const LAYERS = [          // 12-05：照用户的说法排成一棵树长出来的次序——种子（魂）、种进哪片土（生在哪）、长出什么样的根（种族、支系），再往上是树液、年轮、树干、芽、十二年的枝，最后结果
-  { k: 'soul', g: '种', h: '魂', t: '一粒种子', q: '每一段前半生都从一粒种子开始。你的这一粒，是干干净净的新种，还是揣着另一个世界的记忆落下来的？' },
-  { k: 'place', g: '土', h: '生在哪', t: '种在哪里', q: '把种子种进奥尔德兰的哪一片土？先在地图上点一处，再挑那里的一个角落。' },
-  { k: 'race', g: '根', h: '种族', t: '长出什么样的根', q: '这片土里长得出哪几种根？你生来属于哪一族。' },
-  { k: 'sub', g: '须', h: '支系', t: '根须', q: '同一族的根也分好几支。你是哪一支？' },
-  { k: 'gift', g: '接', h: '赐物', t: '接口上的那一道', q: '你是一截从别的世界剪下来的枝，要接到这片土上的一棵老树上才长得活。她在接口上系一道东西：五件里挑一件，或者什么也不要。' },          // 12-05 只给身穿的人（嫁接）
-  { k: 'blood', g: '液', h: '血', t: '树液', q: '顺着根往上走的，是你身体里流淌的血脉。' },
+  { k: 'soul', g: '种', h: '魂', t: '一粒种子', q: '地脉里流淌着数不清的种子，每一粒都是一个魂。你这一粒，是干干净净的新种，还是揣着另一个世界的记忆落下来的？' },
+  { k: 'place', g: '土', h: '生在哪', t: '种在哪里', q: '地脉流过奥尔德兰的每一片水土。要把种子种进哪一处？先在地图上点选地方，再挑那里的一个角落吧。' },
+  { k: 'race', g: '根', h: '种族', t: '长出什么样的根', q: '新根扎进地脉，喝着这片土地的魔力生长。看看这里能长出哪几种根，挑一挑你生来属于哪一族吧。' },
+  { k: 'sub', g: '须', h: '支系', t: '根须', q: '同一族的根系也分好几支，你属于哪一支？' },
+  { k: 'gift', g: '接', h: '赐物', t: '系在接口上的赐物', q: '你并非从地脉里长出，就像一截从别的世界剪来的枝条，得接到这里扎进地脉的老树上，才能汲取养分活下来。她会在接口处系一件赐物：五件里挑一件，或者什么也不要。' },          // 12-05 只给身穿的人（嫁接）
+  { k: 'blood', g: '液', h: '血', t: '树液', q: '顺着树根从地脉往上涌的，就是你身体里流淌的血脉。' },
   { k: 'month', g: '轮', h: '生月', t: '第一道年轮', q: '你降生在一年里的哪个月份？' },
   { k: 'org', g: '干', h: '跟谁长大', t: '树干', q: '树干长成什么样，要看扶着它的人。童年岁月里，你跟在什么人身边长大？' },
-  { k: 'name', g: '名', h: '名字', t: '他们怎么叫你', q: '扶着你长大的人，给你起了名字，挂在这一截树干上。你是男孩还是女孩，叫什么，家里人怎么喊你？' },          // 12-05 补：取名
-  { k: 'star', g: '芽', h: '命星', t: '两枚芽', q: '你生来就带着两样说不清的东西，家里人只当是运气好，或者是个怪毛病，要到十八岁觉醒那天才叫得出它们的名字。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路；匾下那枚小印是苗，往后十二年里，有几片叶子会顺着它长出来。' },
+  { k: 'name', g: '名', h: '名字', t: '他们怎么叫你', q: '扶着你长大的人给你起了名字，挂在这一截树干上。你是男孩还是女孩，叫什么名字，家里人平时怎么喊你？' },          // 12-05 补：取名
+  { k: 'star', g: '芽', h: '命星', t: '两枚芽', q: '你生来就带着两样说不清的特质，家里人只当是运气好或是怪毛病，要到十八岁觉醒那天，才叫得出它们的名字。天赋一叠、体质一叠，各翻十张牌，各留一颗命星。牌底的小匾是痕，代表这颗星偏向哪条命路。匾下的小印是苗，往后十二年里，会有几片叶子顺着它长出来。' },
   { k: 's0', g: '枝', h: '六到八岁', slot: 0 }, { k: 's1', g: '枝', h: '八到十岁', slot: 1 }, { k: 's2', g: '枝', h: '十到十二岁', slot: 2 },
   { k: 's3', g: '枝', h: '十二到十四岁', slot: 3 }, { k: 's4', g: '枝', h: '十四到十六岁', slot: 4 }, { k: 's5', g: '枝', h: '十六到十八岁', slot: 5 },
-  { k: 'look', g: '貌', h: '样子', t: '十八岁的样子', q: '十二年过去，你长成了什么样？一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。' },          // 12-05 补：容貌
+  { k: 'look', g: '貌', h: '样子', t: '十八岁的样子', q: '十二年过去，你长成了什么模样？挑一挑发色、眼睛的颜色和让人一眼认出你的特征，再定下个子与身形吧。' },          // 12-05 补：容貌
   { k: 'heart', g: '心', h: '誓心', t: '长成了什么样的人', q: '' },          // 12-05 补：誓心照一路牌上的偏向算，这一层立住（q 照偏向现写）
-  { k: 'dao', g: '果', h: '定下命路', t: '结果', q: '一路长大点得最亮的方向，就在今天结成果，定作你的命路吧。' },
+  { k: 'dao', g: '果', h: '定下命路', t: '结果', q: '一路长大点得最亮的方向，就在今天结成果实，定作你的命路吧。' },
 ];
 /* 12-05 身穿（嫁接）：连人带身落进来的人没有这一世的前半生。树液、年轮、树干、十二年那几层不长，落脚那一处的老树当砧木，
    剪下来的这一截（魂、身子）接上去，接口系她给的一件赐物，再冒两枚芽、结果。几层的字换成身穿的说法（LX） */
 const ISK_TX = {
-  place: { h: '落在哪', t: '落在哪里', q: '你连人带身跌进了奥尔德兰。在地图上点一处，再挑你落地的那个角落。剪下来的这一截，要接到那里的一棵老树上。' },
+  place: { h: '落在哪', t: '落在哪里', q: '你连人带身跌进了奥尔德兰。先在地图上点一处地方，再挑你落脚的角落吧。你这截外来的枝条，得接到当地扎进地脉的老树上。' },
   race: { q: '你原来是什么样子，落进来还是什么样子。' },
-  star: { q: '落地那一刻，你身上多了两样只有这个世界叫得出名字的东西。天赋一叠，体质一叠，各翻十张，各留一颗。牌底下的小匾是痕，这颗星偏向哪一条命路。' },
-  name: { t: '你原来的名字', q: '你连名字一起带了过来。这里没有人认得它，从今天起它就是你在这片土上的名字。' },
-  look: { t: '落地时的样子', q: '你原来什么样，落进来还是什么样。一种发色、一种眼睛的颜色、一样认得出你的记号，再加个子和身形。' },
+  star: { q: '落地那一刻，你身上多了两样只有这个世界才叫得出名字的特质。天赋一叠、体质一叠，各翻十张牌，各留一颗命星。牌底的小匾是痕，代表这颗星偏向哪条命路。' },
+  name: { t: '你原来的名字', q: '你连名字也一起带了过来。这里还没有人认得它，从今天起，它就是你在这片土地上的名字了。' },
+  look: { t: '落地时的样子', q: '你原本是什么模样，落进来还是什么模样。挑一挑发色、眼睛的颜色和让人一眼认出你的特征，再定下个子与身形吧。' },
 };
 /* 12-05 补的几样：名字（性别、名、家、小名、老家族、前一世）、样子（发色、瞳色、记号、身高、体格）、誓心九格、金血的神亲、兵器、初心、担保人 */
 const SEXES = [['男', '男孩'], ['女', '女孩'], ['无性', '无性'], ['自定义', '自己写']];
-const HAIR = ['银白', '灰银', '浅金', '蜂蜜金', '金棕', '栗红', '赤铜', '亚麻', '绯红', '雪青', '薄荷绿', '天蓝', '带蓝光的黑'];
+const HAIR = ['银白', '灰银', '浅金', '蜂蜜金', '金棕', '栗红', '赤铜', '亚麻', '绯红', '雪青', '薄荷绿', '天蓝', '泛蓝光的黑'];
 const EYES = ['琥珀', '金', '翡翠绿', '湖蓝', '冰蓝', '紫', '绯红', '黑曜', '银'];
 const MARKS = ['左眼角一颗泪痣', '鼻梁上一层雀斑', '一缕挑染', '常戴的发饰', '一只耳坠', '眉尾一道旧疤', '一颗虎牙', '手背上一块旧烫痕'];
-const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角，和这一系的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形时还藏不住的鳞', human: '' };
-const NAME_HINT = '名字照这一族的习惯，名在前、家在后，中间一个点。不写也行，点“名字让她来起”，开局照这一族给你起。';
+const RACE_LOOK = { elf: '尖耳', beastkin: '兽耳和尾巴', demon: '角与这一系特有的肤色', tiefling: '角和细尾', dragonborn: '鳞和角', merfolk: '颈侧的鳞片和耳鳍', halforc: '下唇外露的獠牙', dwarf: '矮人的胡子或者辫子', halfling: '小个子', truedragon: '化成人形也藏不住的鳞片', human: '' };
+const NAME_HINT = '按这一族的习惯，名在前、家名在后，中间隔个圆点。暂时不写也行，点“请她起名字”，开局时她会照这一族的习惯替你起。';
 const WISHES = [['成为人人都叫得出名字的冒险者', '从公会大厅到城外的小酒馆，想让人一提起冒险者，第一个想到的就是这个名字。'], ['抵达大迷宫的最深处', '深度板最上面那一行是前人到过的最深处，想亲手在它底下再添一行，一直添到井底。'],
   ['组一支名震大陆的冒险团', '团名已经想好了，说出口有点脸红，想让它有一天挂上公会大厅最高的那一面墙。'], ['成为被世界记住名字的传奇', '名字凝住的那一刻是世界在点名，想有一天亲耳听见它点到自己。'],
   ['看遍井外的整片大陆', '列车、空艇、海船去得了的地方，想一处一处走到，再写进自己的旅记。'], ['替一个人把路走完', '那个人走到半路停下了，想替他把剩下的路走完，走到他想看的那个地方。'], ['找到回去的路', '故乡还在另一个世界，想找到回去的路，也想先把这一边好好看个够。']];
@@ -723,6 +736,9 @@ const PBY = Object.fromEntries(PATHS.map((p) => [p.n, p]));
 const SBY = Object.fromEntries(SPECIALS.map((x) => [String(x.id), x])), PSBY = Object.fromEntries(PASSIVES.map((x) => [String(x.id), x])), ABY = Object.fromEntries(ARTS.map((x) => [String(x.id), x]));          // 旅伴那一批命星的编号是字串，一律照字串认
 const PS_BY_NAME = Object.fromEntries(PASSIVES.map((x) => [x.n, x]));
 let picks = {}, cur = 0, more = false, writing = false, faceOf = null, rr = {}, edit = false, ov = {};
+/* 12-05 用户：“命路觉醒和留下这里我觉得可以不占一次行动，选择时会否花不了一年。可以作为一次额外行动。”
+   命路的几张牌（命路萌芽、引路人、去学）不再占那两年的一格：每一格另有一次额外的机会，XTRA[格] = { id, face }，不加阅历 */
+let XTRA = {};
 const ADBY = Object.fromEntries(ADOPT.map((a) => [a.k, a]));
 /* 两种传奇出身：血亲挑父亲还是母亲（那一位交给 AI 生成），养父母挑是哪一位 */
 function dyn(n, c) {
@@ -763,7 +779,7 @@ function ctx(upto) {
     const L = LAYERS[i], p = picks[L.k]; if (!p || p.id === '-' || L.k === 'dao') continue;
     if (L.k === 'gift') { c.gift = p.gift || ''; continue; }
     if (p.form) { c[L.k + 'P'] = p; continue; }          // 名字、样子：一张表，不进六维和痕
-    if (L.k === 'heart') { c.heart = (BY[p.id] || {}).t || ''; continue; }
+    if (L.k === 'heart') { c.heart = p.custom ? p.custom.t : (BY[p.id] || {}).t || ''; continue; }
     const n = nodeOf(p, c);
     if (L.k === 'race') c.race = n.race || 'custom';
     if (L.k === 'sub') c.sub = n.sub;
@@ -774,6 +790,7 @@ function ctx(upto) {
       for (const k of ['S', 'P']) if (it[k]) add(c, itNode(it[k]), 'a', L);
       continue;
     }
+    if (L.slot != null && XTRA[L.k] && /^p[xyz]/.test(XTRA[L.k].id)) add(c, pathCard(XTRA[L.k].id, c), XTRA[L.k].face, null);          // 这两年里多出来的那一件（命路），不占格、不加阅历
     if (L.slot != null) c.used.add(n.id);
     c[L.k + 'N'] = n;
     add(c, n, p.face, L);
@@ -782,8 +799,8 @@ function ctx(upto) {
 }
 function nodeOf(p, c) {
   if (p.custom) return p.custom;
-  if (p.gift) return { id: p.id, t: p.gift === '-' ? '她给的东西一样没要' : p.gift };
-  if (p.form === 'name') return { id: p.id, t: p.ai ? '名字让她来起' : fullName(p) || '没写名字' };
+  if (p.gift) return { id: p.id, t: p.gift === '-' ? '她给的赐物一样没要' : p.gift };
+  if (p.form === 'name') return { id: p.id, t: p.ai ? '请她起名字' : fullName(p) || '没写名字' };
   if (p.form === 'look') return { id: p.id, t: lookText(p, true) || '让她定' };
   if (p.star) { const it = starItems(p, c); return { id: p.id, t: ['S', 'P'].map((k) => (it[k] ? it[k].n : '…')).join(' · ') }; }
   if (/^p[xyz]2?_/.test(p.id)) return pathCard(p.id, c);
@@ -875,15 +892,16 @@ function slotParts(i) {
   const prevL = LAYERS[i - 1], prev = prevL && prevL.slot != null ? (picks[prevL.k] || {}).id : null;
   const isKid = (n) => (prev ? !!n.fr && n.fr.includes(prev) : (n.loc || n.orgc || n.rc || (!!n.fr && n.fr.some((f) => f === 'o_' + c.org || f === 'p_' + c.place || (f.startsWith('m_') && c.fl.has(f))))));          // 头一格：从出身、出生地、身上的苗长出来的都算
   const tk = treeKids(i, L, c, list);          // 这一处有树：只长上一片树叶上的枝
-  if (tk && tk.length) return { c, head: pc.map((id) => pathCard(id, c)).concat(list.filter((n) => n.id === 'c_starfall')), kids: tk, others: [], prev, strict: true };          // 星坠的入学考是哪一处的孩子都考得到的
-  const head = pc.map((id) => pathCard(id, c)).concat(list.filter((n) => n.year));
+  const extra = pc.map((id) => pathCard(id, c));          // 命路的牌：额外的一次，不占这一格
+  if (tk && tk.length) return { c, head: list.filter((n) => n.id === 'c_starfall'), extra, kids: tk, others: [], prev, strict: true };          // 星坠的入学考是哪一处的孩子都考得到的
+  const head = list.filter((n) => n.year);
   const kids = list.filter((n) => !n.year && isKid(n));
   const r = rnd(seedOf(i) + '#' + (rr[L.k] || 0));
   const miaoOn = (n) => n.miao && c.fl.has('m_' + n.miao);
   const lead = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]).filter((x) => x[1] > 0).slice(0, 2).map((x) => x[0]);
   const w = (n) => r() + (n.orgc ? 0.8 : 0) + (n.loc ? 0.6 : 0) + (n.rc ? 0.6 : 0) + (n.src ? 0.8 : 0) + (n.bond ? 0.5 : 0) + (miaoOn(n) ? 0.9 : 0) + (n.mk && lead.some((p) => n.mk[p]) ? 0.4 : 0) + (n.star ? 0.5 : 0) - (n.fr && n.fr.some((f) => f.startsWith('c_')) ? 0.7 : 0);
   const others = list.filter((n) => !n.year && !isKid(n)).map((n) => [w(n), n]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
-  return { c, head, kids, others, prev };
+  return { c, head, extra, kids, others, prev };
 }
 function options(i) {
   const L = LAYERS[i], c = ctx(i);
@@ -945,7 +963,9 @@ function choose(i, id, face, custom) {
 function settle(i) {
   const dropped = [];
   for (let j = i + 1; j < LAYERS.length; j++) {
-    const K = LAYERS[j].k; if (!picks[K]) continue;
+    const K = LAYERS[j].k;
+    if (XTRA[K] && (LAYERS[j].slot == null || skip(j) || !slotParts(j).extra.some((n) => n.id === XTRA[K].id))) { dropped.push(pathCard(XTRA[K].id, ctx(j)).t); delete XTRA[K]; }          // 前头换了，这一格那件额外的事接不上了
+    if (!picks[K]) continue;
     if (picks[K].id === '-' || K === 'dao') { delete picks[K]; continue; }
     if (K === 'star') { dropped.push(...starPrune(j)); continue; }
     if (!stillGrows(j)) { dropped.push(nodeOf(picks[K], ctx(j)).t); delete picks[K]; }
@@ -985,11 +1005,13 @@ function soilHTML(list, c, on) {
 <div class="opts">${(g ? g.items : []).map((n) => optHTML(n, c, n.id === on)).join('')}${loose.map((n) => optHTML(n, c, n.id === on)).join('')}</div>`;
 }
 function optHTML(n, c, on, tag) {
-  const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (n.img ? (n.kind ? '' : n.L === 'race' || n.L === 'soul' || n.L === 'heart' ? ' tall' : n.L === 'place' || n.L === 'org' ? ' wide' : '') : ' noimg') + (tag ? ' ' + tag : ''), img = n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
+  // 12-05 用户：“每片叶子我觉得都可以有一张自己的画，可以先预留出位置回头跑图补上”。叶子一律是带画的宽牌；还没画的先垫这一处出生地的画（压暗，盖一枚叶子）
+  const leaf = n.L === 'slot' && !n.kind, lpic = leaf ? (n.img || (BY['p_' + (n.tr || (c ? treePl(c) : ''))] || {}).img || 'life_birth') : '';
+  const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (leaf ? ' wide leaf' : n.img ? (n.kind ? '' : n.L === 'race' || n.L === 'soul' || n.L === 'heart' ? ' tall' : n.L === 'place' || n.L === 'org' ? ' wide' : '') : ' noimg') + (tag ? ' ' + tag : ''), img = leaf ? `<i class="pic${n.img ? '' : ' ph'}" style="background-image:url('img/${lpic}.webp')"></i>` : n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
   let d = n.d || '';
   const faces = n.two || (n.b ? [{ t: n.pick || n.t, s: n.pick ? n.t : '', face: 'a', ox: n.ox }, { t: n.b.pick || n.b.t, s: n.b.pick ? n.b.t : '', face: 'b', ox: 'ox' in n.b ? n.b.ox : n.ox }] : null);          // 两面牌：按钮上是你怎么做（pick），底下小字是结果和偏向
   const two = faceOf === n.id && faces ? `<span class="two${faces.length > 2 ? ' col' : ''}">${faces.map((x) => `<button type="button" data-face="${x.face}" data-id="${esc(n.id)}">${esc(x.t)}<small>${esc(x.s)}</small>${x.ox ? `<em class="fox">${[...String(x.ox)].map((q) => OX_CN[q]).filter(Boolean).join('、')}</em>` : ''}</button>`).join('')}</span>` : '';
-  const badge = n.kind === 'xian' ? '命路萌芽' : n.kind === 'yin' ? '引路人' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '顺着前事' : tag === 'lean' ? '十二年偏这一格' : '';
+  const badge = n.kind === 'xian' ? '命路萌芽' : n.kind === 'yin' ? '引路人' : n.kind === 'xue' ? '学处' : tag === 'kid' ? '顺着前事' : tag === 'lean' ? '十二年偏向这一格' : '';
   return `<div role="button" tabindex="0" class="op${kind}${on ? ' on' : ''}" data-op="${esc(n.id)}" data-k="${badge}">${img}<b>${esc(n.t)}</b><span class="dd">${esc(d)}</span><span class="cs">${chips(n)}${faces ? `<span class="chip x">${faces.length > 2 ? faces.length + ' 门可挑' : '两面'}，点开挑</span>` : ''}</span>${two}</div>`;
 }
 function trailR() {
@@ -998,7 +1020,7 @@ function trailR() {
     const p = picks[L0.k]; if (p && p.id === '-') return;
     if (!p && i > cur && skip(i)) return;          // 往后不长的层（身穿的树液、年轮这些）不摆空结
     const L = LX(L0, cA), n = p ? (L.k === 'dao' ? { t: p.path || '未定命路' } : nodeOf(p, ctx(i))) : null;
-    t += `<button type="button" class="knot${i === cur ? ' now' : ''}${!p && i !== cur ? ' todo' : ''}" data-go="${i}"><i>${L.g}·${L.h}</i><b>${n ? esc(faceName(n, p)) : '…'}</b></button>`;
+    t += `<button type="button" class="knot${i === cur ? ' now' : ''}${!p && i !== cur ? ' todo' : ''}" data-go="${i}"><i>${L.g}·${L.h}</i><b>${n ? esc(faceName(n, p)) : '…'}${L.slot != null && XTRA[L.k] ? `<small class="kx">＋${esc(pathCard(XTRA[L.k].id, cA).path)}</small>` : ''}</b></button>`;
   });
   $('#trail').innerHTML = t;
   const kn = $('#trail .knot.now'), tr = $('#trail'); if (kn) tr.scrollLeft = kn.offsetLeft - tr.clientWidth / 2 + kn.clientWidth / 2;
@@ -1028,22 +1050,24 @@ function render() {
   if (L.k === 'name') return namePage();
   if (L.k === 'look') return lookPage();
   const O = options(cur), c = O.c, on = (picks[L.k] || {}).id;
-  let body = '', q = L.q || '', btns = '';
+  let body = '', q = L.q || '', btns = '', xtraH = '';
   if (L.k === 'heart') {          // 誓心：九格，十二年攒下的偏向那一格带一枚小签
     const lean = leanOf(c), ox = c.ox, pr = [['L', '守序'], ['C', '混乱'], ['G', '善良'], ['E', '邪恶']].filter(([k]) => ox[k]).map(([k, n]) => n + ' ' + ox[k]).join('、');
-    q = isIsk(c) ? '这片土上还没有你的十二年。你是什么样的人，自己立住。' : `十二年里你挑的那些事，${pr ? '攒下了' + pr + '，' : '没往哪边偏，'}偏向「${lean}」。照这个立住，或者挑你觉得更像自己的那一格。`;
+    q = isIsk(c) ? '这片土地还没有你长大的十二年。你是什么样的人，由你自己选定吧。' : `十二年里你选过的那些事，${pr ? '攒下了' + pr + '，' : '没往哪边偏，'}偏向「${lean}」。就选这一格，或者另挑更像你自己的那一格吧。`;
     const L9 = O.list.slice().sort((a, b) => (b.t === lean) - (a.t === lean));
     body = L9.map((n) => optHTML(n, c, n.id === on, !isIsk(c) && n.t === lean ? 'lean' : '')).join('');
-    $('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p><div class="opts tall n3">${body}</div><div class="more"><button class="btn" data-a="her">替我挑一个</button></div>`;
+    const hc = (picks.heart || {}).custom;
+    $('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p><div class="opts tall n3">${body}</div><div class="form"><div><label for="h-cu">九格都不像你<small>自己写一句，会原样写进凭证</small></label><input type="text" id="h-cu" maxlength="40" value="${esc(hc ? hc.t : '')}" placeholder="比如 守着自己认的那几个人，别的规矩看心情"></div></div><div class="more"><button class="btn" data-a="hcu">用我写的这句</button><button class="btn" data-a="her">替我挑一个</button></div>`;
     return;
   }
   if (L.slot != null) {
     const P = O.parts, prevN = P.prev ? nodeOf(picks[LAYERS[cur - 1].k], ctx(cur - 1)) : null;
     const nOther = P.kids.length ? 2 : 4, shownO = more ? P.others : P.others.slice(0, nOther);
-    q = P.strict ? (prevN ? `上一步你选了“${prevN.t}”。下面这几枝都是从它上头长出来的。` : '这两年，你在做什么？') : prevN ? `上一步你选了“${prevN.t}”。顺着往下长的叶子排在最前面，不合心意也能换一批别的看。` : '这两年你在忙些什么？顺着你的家世、出生地与天生特质长出来的叶子排在最前面。';
+    q = P.strict ? (prevN ? `上一步你选了“${prevN.t}”。下面这几枝都是顺着它长出来的。` : '这两年，你在做什么？') : prevN ? `上一步你选了“${prevN.t}”。顺着往下长的叶子排在最前面，不合心意也能换一批别的看。` : '这两年你在忙些什么？顺着你的家世、出生地与天生特质长出来的叶子排在最前面。';
     if (c.fl.has('xz') && L.slot >= 3) q += '（如今你已入读星坠学院，少年时光自然都是校园里的日常与奇遇）';
     body = P.head.map((n) => optHTML(n, c, n.id === on)).join('') + P.kids.map((n) => optHTML(n, c, n.id === on, 'kid')).join('') + shownO.map((n) => optHTML(n, c, n.id === on, P.kids.length ? 'other' : '')).join('');
     btns = `${P.others.length > nOther && !more ? `<button class="btn" data-a="reroll">换一批叶子</button><button class="btn" data-a="more">都摊开（${P.others.length} 片）</button>` : ''}`;
+    xtraH = xtraBox(L, c, P);
   } else if (L.k === 'place') {
     body = soilHTML(O.list, c, on);
   } else {
@@ -1053,22 +1077,33 @@ function render() {
   }
   // 十二年那几格，章名后头写地名
   const PL = L.slot != null && c.place ? BY['p_' + treePl(c)] : null, lay = $('#lay');
-  lay.innerHTML = `${capHTML(cur, PL ? PL.t : '')}<h2>${esc(L.t || L.h)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p>${L.k === 'place' ? body : `<div class="opts${['race', 'soul'].includes(L.k) ? ' tall' + (L.k === 'soul' ? ' n3' : '') : ''}">${body}</div>`}
+  lay.innerHTML = `${capHTML(cur, PL ? PL.t : '')}<h2>${esc(L.t || L.h)}<em>${L.g}</em></h2><p class="q">${esc(q)}</p>${xtraH}${L.k === 'place' ? body : `<div class="opts${['race', 'soul'].includes(L.k) ? ' tall' + (L.k === 'soul' ? ' n3' : '') : ''}">${body}</div>`}
 <div class="more">${btns}<button class="btn" data-a="her">替我挑一个</button><button class="btn" data-a="write">自己写一项</button></div>
 <div class="write${writing ? ' on' : ''}"><label for="w-t">用一句话写下你的经历或出身</label><input id="w-t" maxlength="60" placeholder="${L.k === 'race' ? '例如常年住在浓雾峡谷的一族，天生灰瞳，比精灵更长寿' : L.slot != null ? '例如溜进隔壁老钟表匠的铺子，跟着学拆装齿轮' : '写下你自己的设定'}">
 <div class="row"><div><label for="w-g">带来的收获</label><select id="w-g"><option value="st">一项属性 +4</option><option value="sk">一门本事</option><option value="mk">一条命路方向</option><option value="who">一个人</option><option value="hook">一桩未了的事</option></select></div>
 <div><label for="w-v">具体内容</label><select id="w-v"></select><input id="w-v2" maxlength="20" placeholder="填本事名、人名或未了的心事" style="display:none"></div></div>
-<button class="btn hot" data-a="wok">写进前半生</button></div>${NOTE_AT[L.slot] ? `<div class="form"><div><label for="nt">${NOTE_AT[L.slot]}<small>可不填，照原话进凭证</small></label><input type="text" id="nt" data-note="${L.k}" maxlength="60" value="${esc(NOTES[L.k] || '')}" placeholder="比如：那年我第一回觉得，自己能替别人做点什么"></div></div>` : ''}`;
+<button class="btn hot" data-a="wok">写进前半生</button></div>${NOTE_AT[L.slot] ? `<div class="form"><div><label for="nt">${NOTE_AT[L.slot]}<small>可不填，会原样写进凭证</small></label><input type="text" id="nt" data-note="${L.k}" maxlength="60" value="${esc(NOTES[L.k] || '')}" placeholder="比如：那年我第一回觉得，自己能替别人做点什么"></div></div>` : ''}`;
   fillWrite();
 }
-const NOTE_AT = { 2: '停一下：十岁那年的你，写一句', 4: '十五岁那年的你，再写一句' };          // 方向稿第三版：十岁停一下写一句、十五岁再写一句
+/* 额外那一件（命路）：命路萌芽、引路人、去学。挑了不占这一格，叶子照样挑 */
+function xtraName(xs, c) {
+  const n = pathCard(xs.id, c); if (xs.face === 'b' && n.b) return n.b.t + '（' + n.path + '）';
+  if (xs.face && /^art/.test(xs.face)) { const a = ABY[xs.face.slice(3)]; return n.t + (a ? '·【' + a.n + '】' : ''); }
+  return n.t;
+}
+function xtraBox(L, c, P) {
+  const xs = XTRA[L.k], ex = P.extra; if (!ex.length && !xs) return '';
+  const cards = ex.map((n) => optHTML(n, c, !!xs && xs.id === n.id, 'xtra').replace(/data-op=/g, 'data-xop=').replace(/data-face=/g, 'data-xface=')).join('');
+  return `<div class="xtra"><h4>这两年里，还冒出一件事<small>命路上的事不占这一格，选不选都行，叶子照常挑</small></h4>${cards ? `<div class="opts">${cards}</div>` : ''}${xs ? `<p class="xs">记下了：${esc(xtraName(xs, c))}<button class="btn" data-a="xundo">撤掉这一件</button></p>` : ''}</div>`;
+}
+const NOTE_AT = { 2: '停一停：给十岁那年的你写句话吧', 4: '给十五岁那年的你，再写一句吧' };          // 方向稿第三版：十岁停一下写一句、十五岁再写一句
 /* 12-05 名字：性别、名、家、小名、老家族；胎穿写前一世，身穿写从哪个世界来、落地时多大 */
 let NMD = null;
 function namePage() {
   const L = LX(LAYERS[cur], ctx(cur)), c = ctx(cur), isk = isIsk(c), so = (picks.soul || {}).id;
   const p = picks.name || {}; NMD = NMD || Object.assign({ sex: '', given: '', fam: '', nick: '', sexo: '', kin: '', world: '', age: '' }, p.form ? p : {});
   const d = NMD, god = c.monthN && c.monthN.god, kins = isk ? [] : kinOf(c), PN = c.place ? BY['p_' + c.place] : null;
-  const famPh = c.adopter ? '跟着' + short(c.adopter.n) + '，还是另起一个' : c.fl.has('orphan') ? '没有姓也行，或者写院里给的那个' : c.org === 'legend' ? '那一位的家名不上名录，写你自己用的' : '比如 罗森塔尔、铁砧、风缰';
+  const famPh = c.adopter ? '跟着' + short(c.adopter.n) + '，还是另起一个' : c.fl.has('orphan') ? '没有姓也行，或者写院里给的那个' : c.org === 'legend' ? '那一位的家名不上名录，填你自己常用的吧' : '比如 罗森塔尔、铁砧、风缰';
   $('#lay').innerHTML = `${capHTML(cur, PN ? short(PN.t) : '')}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p>
 <div class="form">
 <div><label>${isk ? '你是' : '生下来是个'}</label><div class="chips">${SEXES.map(([v, n]) => `<button type="button" data-nsex="${v}" aria-pressed="${d.sex === v}">${n}</button>`).join('')}</div>${d.sex === '自定义' ? `<input type="text" id="n-sexo" maxlength="12" value="${esc(d.sexo)}" placeholder="照你说的写" style="margin-top:8px">` : ''}</div>
@@ -1076,10 +1111,10 @@ function namePage() {
 <div><label for="n-fam">姓或家<small>家在后，可不填</small></label><input type="text" id="n-fam" maxlength="16" value="${esc(d.fam)}" placeholder="${esc(famPh)}"></div></div>
 ${kins.length ? `<div><label>这一支的老家族<small>挑一家，或者不挑</small></label><div class="chips">${kins.map((k) => `<button type="button" data-nkin="${esc(k.n)}" aria-pressed="${d.kin === k.n}" title="${esc(k.d)}">${esc(k.n)}</button>`).join('')}</div></div>` : ''}
 ${isk ? `<div class="row2"><div><label for="n-world">你从哪个世界来<small>一两句，可不填</small></label><input type="text" id="n-world" maxlength="100" value="${esc(d.world)}" placeholder="比如 原来是城里的护士，一场车祸以后就到了这里"></div><div><label for="n-age">落地时多大<small>可不填</small></label><input type="text" id="n-age" maxlength="8" value="${esc(d.age)}" placeholder="比如 19"></div></div>`
-    : `<div><label for="n-nick">家里人怎么喊你<small>小名，可不填</small></label><input type="text" id="n-nick" maxlength="10" value="${esc(d.nick)}" placeholder="${esc(god ? '家里小神坛供' + god + '，小名照祂的谐音，比如 ' + god.slice(0, 2) : '比如 小米、阿蒂')}"></div>`}
+    : `<div><label for="n-nick">家里人怎么喊你<small>小名，可不填</small></label><input type="text" id="n-nick" maxlength="10" value="${esc(d.nick)}" placeholder="${esc(god ? '家里小神坛供' + god + '，小名可取祂的谐音，比如 ' + god.slice(0, 2) : '比如 小米、阿蒂')}"></div>`}
 ${so === 'so_e' ? `<div><label for="n-world">前一世是什么样的人<small>一两句，可不填，只有你自己记得</small></label><input type="text" id="n-world" maxlength="100" value="${esc(d.world)}" placeholder="比如 另一个世界里加班到半夜的程序员"></div>` : ''}
 <p class="hint">${esc(NAME_HINT)}</p></div>
-<div class="more"><button class="btn hot" data-a="nmok">就叫这个名字</button><button class="btn" data-a="nmai">名字让她来起</button><button class="btn" data-a="her">替我挑一个</button></div>`;
+<div class="more"><button class="btn hot" data-a="nmok">就叫这个名字</button><button class="btn" data-a="nmai">请她起名字</button><button class="btn" data-a="her">替我挑一个</button></div>`;
 }
 function nmRead() {          // 输入框的字读回草稿（换性别、点老家族重画以前先存住）
   if (!NMD) return;
@@ -1092,18 +1127,18 @@ function lookPage() {
   const L = LX(LAYERS[cur], ctx(cur)), c = ctx(cur), sex = (picks.name || {}).sex || '';
   const p = picks.look || {}; LKD = LKD || Object.assign({ hair: '', eye: '', mark: '', height: '', build: '', text: '' }, p.form ? p : {});
   const d = LKD, rl = RACE_LOOK[c.race] || '', bodies = bodiesOf(c, sex);
-  const ch = (key, list) => `<div class="chips">${list.map((v) => `<button type="button" data-lk="${key}" data-v="${esc(v)}" aria-pressed="${d[key] === v}">${esc(v)}</button>`).join('')}</div>`;
+  const ch = (key, list) => `<div class="chips">${list.map((v) => `<button type="button" data-lk="${key}" data-v="${esc(v)}" aria-pressed="${d[key] === v}">${esc(v)}</button>`).join('')}</div><input type="text" class="cu" id="l-c-${key}" maxlength="16" value="${esc(d[key] && !list.includes(d[key]) ? d[key] : '')}" placeholder="或者自己写">`;
   $('#lay').innerHTML = `${capHTML(cur)}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p>
-<div class="form">${rl ? `<p class="hint">这一族自带的：${esc(rl)}。下面挑的是你自己的。</p>` : ''}
+<div class="form">${rl ? `<p class="hint">这一族生来带有：${esc(rl)}。下面再挑你独有的模样。</p>` : ''}
 <div><label>头发</label>${ch('hair', HAIR)}</div>
 <div><label>眼睛</label>${ch('eye', EYES)}</div>
-<div><label>一样认得出你的记号</label>${ch('mark', MARKS)}</div>
-<div class="row2"><div><label>身形<small>对话框和面板上的立绘照这个挑</small></label>${ch('build', bodies)}</div><div><label for="l-h">身高<small>可不填</small></label><input type="text" id="l-h" maxlength="12" value="${esc(d.height)}" placeholder="比如 165cm"></div></div>
-<div><label for="l-t">再说一句你的样子<small>可不填</small></label><input type="text" id="l-t" maxlength="80" value="${esc(d.text)}" placeholder="比如 笑起来眼睛弯成一道缝，冬天总围一条旧围巾"></div>
+<div><label>让人一眼认出你的特征</label>${ch('mark', MARKS)}</div>
+<div class="row2"><div><label>身形<small>对话框与面板的立绘会按这项来配</small></label>${ch('build', bodies)}</div><div><label for="l-h">身高<small>可不填</small></label><input type="text" id="l-h" maxlength="12" value="${esc(d.height)}" placeholder="比如 165cm"></div></div>
+<div><label for="l-t">再添一句你的模样<small>可不填</small></label><input type="text" id="l-t" maxlength="80" value="${esc(d.text)}" placeholder="比如 笑起来眼睛弯成一道缝，冬天总围一条旧围巾"></div>
 </div>
 <div class="more"><button class="btn hot" data-a="lkok">就长这样</button><button class="btn" data-a="her">替我挑一个</button></div>`;
 }
-function lkRead() { if (!LKD) return; const h = document.getElementById('l-h'), t = document.getElementById('l-t'); if (h) LKD.height = h.value.trim(); if (t) LKD.text = t.value.trim(); }
+function lkRead() { if (!LKD) return; const h = document.getElementById('l-h'), t = document.getElementById('l-t'); if (h) LKD.height = h.value.trim(); if (t) LKD.text = t.value.trim(); for (const k of ['hair', 'eye', 'mark', 'build']) { const e = document.getElementById('l-c-' + k); if (e && e.value.trim()) LKD[k] = e.value.trim(); } }
 function lookText(p, brief) {
   const a = [p.hair ? p.hair + '的头发' : '', p.eye ? p.eye + '的眼睛' : '', p.mark || ''].filter(Boolean);
   if (brief) return a.slice(0, 2).join('，');
@@ -1127,7 +1162,7 @@ function daoPage() {
   const c = ctx(cur), isk = isIsk(c), rank = PATHS.map((p) => [p.n, c.mk[p.n] || 0]).sort((a, b) => b[1] - a[1]);
   const top = rank[0][1], ties = isk ? [] : rank.filter((x) => x[1] === top && top >= 3).map((x) => x[0]);
   const pk = picks.dao || {}, sel = pk.path || (ties.length === 1 ? ties[0] : null), day = isk ? '落地那天' : '十八岁那天';
-  let h = capHTML(cur) + `<h2>定下命路<em>果</em></h2><p class="q">${isk ? '这片土上没有你的十二年，哪一条路都还没沾上。二十三条里挑一条想走的，或者暂不定路路，等觉醒以后再说。' : top >= 3 ? '一路长大点得最亮的方向，就在今天定作你的命路吧。' : '还没有哪条命路攒够火候。等到了十八岁页面再亲自挑选吧，还会多拿一枚“岔路口的旅人”称号。'}</p>`;
+  let h = capHTML(cur) + `<h2>定下命路<em>果</em></h2><p class="q">${isk ? '这片土地没有你长大的十二年，哪条命路都还没沾上。可以从二十三条里挑一条想走的，或者先不定下，等觉醒后再说。' : top >= 3 ? '一路长大点得最亮的方向，就在今天定作你的命路吧。' : '还没有哪条命路攒够火候。等到了十八岁页面再亲自挑选吧，还会多拿一枚“岔路口的旅人”称号。'}</p>`;
   if (isk) h += `<div class="paths isk">${PATHS.map((p) => `<button class="pe${sel === p.n ? ' on' : ''}" data-tie="${p.n}" title="${p.n}" style="background-image:url('img/path_${p.k}.webp')"><span>${p.n}</span></button>`).join('')}</div>`;
   else if (ties.length > 1) h += `<p class="q">两条命路同样明亮，请从中选定主修的一条，另一条会留作你的兼修方向。</p><div class="ties">${ties.map((n) => `<button class="btn${sel === n ? ' hot' : ''}" data-tie="${n}">${n}</button>`).join('')}</div>`;
   if (sel) {
@@ -1141,6 +1176,8 @@ function daoPage() {
   $('#lay').innerHTML = h;
   const dv = $('#lay .dao .more') || $('#lay > .more:last-child'); if (dv) dv.insertAdjacentHTML('beforebegin', daoExtra(c, sel));          // 兵器、初心、担保接在命路那一张底下
 }
+/* 自己定的命路（*）：照命路的样子凑一个，图用 path_custom */
+function pathOf(n) { if (n !== '*') return PBY[n]; const d = picks.dao || {}; return { n: d.pcu || '自己定的命路', k: 'custom', hua: '', mine: '', who: '', xue: '', cus: d.pcd || '' }; }
 /* 12-05 补：命路那一页再定三样——手里的兵器、十八岁那天想去做的事（初心）、按印那天谁替你担保 */
 let DD = { weapon: '', wish: '', wishT: '', guar: '' };
 function daoExtra(c, sel) {
@@ -1148,11 +1185,12 @@ function daoExtra(c, sel) {
   const ch = (key, list) => `<div class="chips">${list.map((v) => `<button type="button" data-dd="${key}" data-v="${esc(v)}" aria-pressed="${d[key] === v}">${esc(v)}</button>`).join('')}</div>`;
   return `<div class="form">
 <div class="row2"><div><label for="d-wpn">手里的兵器<small>${sel ? '这一路常用的' : '可不填'}</small></label>${ws.length ? ch('weapon', ws) : ''}<input type="text" id="d-wpn" maxlength="16" value="${esc(ws.includes(d.weapon) ? '' : d.weapon)}" placeholder="或者自己写，比如 长戟、塔盾" style="margin-top:8px"></div>
-<div><label>按印那天谁替你担保<small>公会的挂号册上有这一栏</small></label>${ch('guar', who.concat(['公会的书记']))}</div></div>
+<div><label>按印那天谁替你担保<small>公会的挂号册上有这一栏</small></label>${ch('guar', who.concat(['公会的书记']))}<input type="text" id="d-guar" maxlength="20" value="${esc(d.guar && !who.concat(['公会的书记']).includes(d.guar) ? d.guar : '')}" placeholder="或者自己写" style="margin-top:8px"></div></div>
+<div class="row2"><div><label for="d-pcu">二十三条都不像你<small>自己写一条路，可不填，写了就按这一条记</small></label><input type="text" id="d-pcu" maxlength="12" value="${esc(d.pcu || '')}" placeholder="命路名字，比如 唤潮"></div><div><label for="d-pcd">这一路做什么<small>一句话</small></label><input type="text" id="d-pcd" maxlength="60" value="${esc(d.pcd || '')}" placeholder="比如 顺着潮水的涨落借力，擅长在水边作战的人"></div></div>
 <div><label>初心<small>十八岁那天，你想去做的事</small></label>${ch('wish', WISHES.filter((w) => isk || w[0] !== '找到回去的路').map((w) => w[0]))}<input type="text" id="d-wish" maxlength="60" value="${esc(d.wishT)}" placeholder="或者自己写一句，说出口有点脸红也没关系" style="margin-top:8px"></div>
 </div>`;
 }
-function ddRead() { const w = $('#d-wpn'), s = $('#d-wish'); if (w && w.value.trim()) DD.weapon = w.value.trim(); if (s) DD.wishT = s.value.trim(); }
+function ddRead() { const w = $('#d-wpn'), s = $('#d-wish'), g = $('#d-guar'), pc = $('#d-pcu'), pd = $('#d-pcd'); if (w && w.value.trim()) DD.weapon = w.value.trim(); if (s) DD.wishT = s.value.trim(); if (g && g.value.trim()) DD.guar = g.value.trim(); if (pc) DD.pcu = pc.value.trim(); if (pd) DD.pcd = pd.value.trim(); }
 /* 12-05 身穿：接口上那一道（她给的赐物）。一回五件，能再抽，也能什么都不要 */
 function giftPage() {
   const L = LAYERS[cur], c = ctx(cur); if (!GD.ns.length) drawGifts();
@@ -1160,8 +1198,9 @@ function giftPage() {
   const card = (g) => `<div role="button" tabindex="0" class="op gf noimg${on === g.n ? ' on' : ''}" data-op="g:${esc(g.n)}" data-r="${esc(g.r)}"><b>${esc(g.n)}</b><span class="cs"><span class="chip star">${esc(g.r)}</span>${g.kind === 'relic' ? `<span class="chip x">遗物${g.relic ? '·' + esc(clean(g.relic).split('｜')[0].replace(/^遗物·/, '')) : ''}</span>` : ''}</span><span class="dd">${esc(clean(g.d))}</span><span class="dd ge">${esc(clean(g.e))}</span></div>`;
   const PN = c.place ? BY['p_' + c.place] : null;
   $('#lay').innerHTML = `${capHTML(cur, PN ? short(PN.t) : '')}<h2>${esc(L.t)}<em>${L.g}</em></h2><p class="q">${esc(L.q)}</p><div class="gifts">${hand.map(card).join('')}</div>
-<p class="gnote">这是第 ${GD.n} 回。三回以内出一件 Legend，八回以内出一件 Unique。遗物的原主已经不在了，数值照启源档，往后照位阶折算。</p>
-<div class="more"><button class="btn" data-a="gdraw">再抽一回</button><button class="btn${on === '-' ? ' hot' : ''}" data-a="gnone">什么也不要</button><button class="btn" data-a="her">替我挑一个</button></div>`;
+<p class="gnote">这是第 ${GD.n} 回。三回内必出一件 Legend，八回内必出一件 Unique。遗物的原主都已不在，开局数值按启源档算，往后随你的位阶折算。</p>
+<div class="form"><div class="row2"><div><label for="g-n">五件都不要，自己写一件<small>它叫什么</small></label><input type="text" id="g-n" maxlength="16" value="${esc((picks.gift || {}).cus != null ? picks.gift.gift : '')}" placeholder="比如 一把不会生锈的旧伞"></div><div><label for="g-d">它能做到什么<small>品阶与数值请她照这一纪的规矩来定</small></label><input type="text" id="g-d" maxlength="80" value="${esc((picks.gift || {}).cus || '')}" placeholder="比如 撑开以后，雨和箭都绕着走"></div></div></div>
+<div class="more"><button class="btn" data-a="gcu">用我写的这件</button><button class="btn" data-a="gdraw">再抽一回</button><button class="btn${on === '-' ? ' hot' : ''}" data-a="gnone">什么也不要</button><button class="btn" data-a="her">替我挑一个</button></div>`;
 }
 let ringWas = {};
 function side() {
@@ -1197,9 +1236,9 @@ const T_RANK = { Unique: 4, Legend: 3, Epic: 2, Rare: 1, Normal: 0 };
 const HOLD_MAX = 3, TRAY = { deck: '星叠', hold: '候星', gone: '落星', reset: '落星归叠' };
 const SKIND = { S: ['Special', '天赋'], P: ['Passive', '体质'], A: ['Art · Active', '手艺'] };
 const NUMCN = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'];
-const SAY = { hold: '先替你压在手边。候星只压得下三颗，再抽不动它。', full: '候星只压得下三颗。撤一颗下去，再来取这一颗。', drop: '撤下去了。它落进落星，叠里不再出它。', free: '那就先不留。它还在台面上，再抽就落下去了。',
-  reset: '落星都归叠了。留下的和候着的，一颗没动。', reset0: '落星是空的，没有星可以归叠。', dry: '这一叠抽空了。让落星归叠，才有牌再抽。', dry0: '这一叠的星都在手边了，就从这几颗里留。',
-  swapHold: '换这一颗。原先那一颗，压进候星了。', swapBack: '换这一颗。候星满了，原先那一颗放回台面了。', swapTable: '换这一颗。原先那一颗还在台面上。' };
+const SAY = { hold: '先替你留在手边。候星最多放三颗，再抽时不会收走它。', full: '候星最多放三颗。先撤掉一颗，再来放这一颗吧。', drop: '已经撤下。它进了落星，往后再抽不会出了。', free: '那就先不留。它还在台面上，下次再抽就会落下去。',
+  reset: '落星都归叠了。留下的和候星里的，一颗也没动。', reset0: '落星是空的，没有星可以归叠。', dry: '这一叠抽空了。先让落星归叠，才能继续抽牌。', dry0: '这一叠的星都在手边了，就从这几颗里挑吧。',
+  swapHold: '换成这一颗了。原先那一颗已收进候星。', swapBack: '换成这一颗了。候星已满，原先那一颗放回台面了。', swapTable: '换成这一颗了。原先那一颗还在台面上。' };
 const ART_PATH = {}; for (const p in PATH_ARTS) for (const id of PATH_ARTS[p]) if (!(String(id) in ART_PATH)) ART_PATH[String(id)] = p;
 const SI = LAYERS.findIndex((L) => L.k === 'star'), OMEN_L = { k: 'omen' };
 const itS = (x) => ({ k: 'S', id: String(x.id), n: x.n, t: x.t, ty: 'Special', d: x.d, path: x.path || '', miao: x.miao || '' });
@@ -1321,29 +1360,29 @@ function cardHTML(st, x, D, shown, i) {
 }
 function cusCardHTML(st, k, D) {
   const x = itCus(k, D.cus), f = SFOC[st], on = f && f.k === k && f.id === '*';
-  return `<button type="button" class="bx-card bx-star cus up${D.keep === '*' ? ' picked' : ''}${on ? ' on' : ''}" data-sk="card" ${attrs(st, k, '*')}><span class="lift"><span class="flip"><span class="face a"></span><span class="face b"><span class="txt"><span class="ty">自定义 ${SKIND[k][0]}</span><span class="nm">${x ? esc(x.n) : '自己写一颗'}</span><span class="ds">${x ? esc(x.d) : '写个名字和一句话，再挑它偏哪一路、带什么苗。'}</span></span>${x ? hmHTML(x) : ''}</span></span></span></button>`;
+  return `<button type="button" class="bx-card bx-star cus up${D.keep === '*' ? ' picked' : ''}${on ? ' on' : ''}" data-sk="card" ${attrs(st, k, '*')}><span class="lift"><span class="flip"><span class="face a"></span><span class="face b"><span class="txt"><span class="ty">自定义 ${SKIND[k][0]}</span><span class="nm">${x ? esc(x.n) : '自己写一颗'}</span><span class="ds">${x ? esc(x.d) : '起个名字、写句效果，再选它偏哪条命路、带什么苗。'}</span></span>${x ? hmHTML(x) : ''}</span></span></span></button>`;
 }
 function trayHTML(st, k, Z, deckN) {
   const D = Z.D, kept = D.keep === '*' ? itCus(k, D.cus) : Z.by[D.keep], hold = D.hold.map((id) => Z.by[id]).filter(Boolean), f = SFOC[st];
   const chip = (t, cls, lab) => `<button type="button" class="tk ${cls}${f && f.k === k && f.id === t.id ? ' on' : ''}" data-t="${t.t}" data-sk="view" ${attrs(st, k, t.id)} title="${esc(t.ty)} · ${esc(t.t)}">${lab ? `<small>${lab}</small>` : ''}<b>${esc(t.n)}</b></button>`;
   const kp = kept ? chip(kept, 'kp has', '留下') : `<button type="button" class="tk kp none" data-sk="tray" ${attrs(st, k, '#tray')}><small>留下</small><b>未留</b></button>`;
   return `<div class="bx-tray"><span class="tl">留下</span>${kp}<span class="tl hx">${TRAY.hold}</span><span class="hc">${hold.map((t) => chip(t, 'hd')).join('')}${'<i class="tk slot" aria-hidden="true"></i>'.repeat(Math.max(0, HOLD_MAX - hold.length))}</span>
-<span class="tn">没留的落进${TRAY.gone}，再抽不再出。${TRAY.hold}至多三颗，再抽不动它。归叠只倒回${TRAY.gone}。</span>
-<button type="button" class="tk sum" data-sk="tray" ${attrs(st, k, '#tray')} aria-label="${TRAY.hold} ${hold.length}，至多 ${HOLD_MAX}">${TRAY.hold}<b>${hold.length}/${HOLD_MAX}</b></button><button type="button" class="tk gn" data-sk="tray" ${attrs(st, k, '#tray')} title="抽过没留的，再抽不会再出">${TRAY.gone}<b>${D.gone.length}</b></button>
+<span class="tn">没留的落进${TRAY.gone}，再抽不会重出。${TRAY.hold}最多放三颗，重抽不会收走。归叠只收回${TRAY.gone}。</span>
+<button type="button" class="tk sum" data-sk="tray" ${attrs(st, k, '#tray')} aria-label="${TRAY.hold} ${hold.length}，至多 ${HOLD_MAX}">${TRAY.hold}<b>${hold.length}/${HOLD_MAX}</b></button><button type="button" class="tk gn" data-sk="tray" ${attrs(st, k, '#tray')} title="抽过没留的牌，再抽不会重出">${TRAY.gone}<b>${D.gone.length}</b></button>
 <button type="button" class="tk rs${!deckN && D.gone.length ? ' call' : ''}" data-sk="reset" ${attrs(st, k, '')} title="只把${TRAY.gone}倒回${TRAY.deck}，留下的和${TRAY.hold}不动"${D.gone.length ? '' : ' disabled'}>${TRAY.reset}</button><button type="button" class="dr${deckN ? '' : ' off'}" data-sk="draw" ${attrs(st, k, '')}>${deckN ? '再抽' + NUMCN[Math.min(10, deckN)] + '张' : '叠空了'}</button></div>`;
 }
 function signsHTML(st, x) {
   const P = PBY[x.path], m = x.miao && MIAO_CN[x.miao];
-  const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';
-  const mia = m ? `${MIAO_SAY[x.miao]}。` + (st === 'L' ? `往后十二年，从${m}上长出来的叶子会认它，排在前头。` : `前半生已经长出来的叶子不变。`) : '';
-  return `<div class="sg">${P ? `<div class="sg1"><i class="em" style="background-image:url('${pathImg(x.path)}')"></i><div><b>痕 · ${esc(x.path)}</b><small>${hen}</small></div></div>` : x.k === 'A' ? '' : `<div class="sg1 off"><i class="em"></i><div><b>痕 · 不偏哪一路</b><small>这一颗不往哪一条命路上添痕。</small></div></div>`}${m ? `<div class="sg1"><i class="mi2" style="--mc:${MIAO_RGB[x.miao]}">${m}</i><div><b>苗 · ${m}</b><small>${mia}</small></div></div>` : ''}</div>`;
+  const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}会多一道痕，侧栏纹章也会点亮。攒够三道，这条命路就会在十二年里冒出头来。` : `这颗星偏${esc(x.path)}那一路。在十八岁这页换星，前半生攒下的痕不会变。`) : '';
+  const mia = m ? `${MIAO_SAY[x.miao]}。` + (st === 'L' ? `往后十二年，从${m}上长出来的叶子会认得它，优先排在前头。` : `前半生已经长出来的叶子不会变。`) : '';
+  return `<div class="sg">${P ? `<div class="sg1"><i class="em" style="background-image:url('${pathImg(x.path)}')"></i><div><b>痕 · ${esc(x.path)}</b><small>${hen}</small></div></div>` : x.k === 'A' ? '' : `<div class="sg1 off"><i class="em"></i><div><b>痕 · 不偏哪一路</b><small>这一颗不会往任何命路上添痕。</small></div></div>`}${m ? `<div class="sg1"><i class="mi2" style="--mc:${MIAO_RGB[x.miao]}">${m}</i><div><b>苗 · ${m}</b><small>${mia}</small></div></div>` : ''}</div>`;
 }
 function detHTML(st, kinds, c) {
   const f = SFOC[st], cl = `<button type="button" class="x" data-sk="close" data-ss="${st}">收起</button>`;
   const keptName = (q) => { const D = STORE[st][q]; const x = D && D.keep ? itemById(q, D.keep, c, D.cus) : null; return x ? `<b>【${esc(x.n)}】</b>` : '<b class="e">未留</b>'; };
-  if (!f) return `<h3>两样小签</h3><p class="nt">点一张牌翻开看，再点一次选定。看中了又想接着抽的，先放进${TRAY.hold}；没留的，再抽时落进${TRAY.gone}。</p>
-<div class="sg"><div class="sg1"><i class="em" style="background-image:url('${pathImg(PATHS[0].n)}')"></i><div><b>痕</b><small>牌底下那块小匾：这颗星偏哪一条命路。${st === 'L' ? '留下以后，那一路多一道痕，侧栏的纹章跟着亮。' : '十八岁这一页换星，前半生攒下的痕不变。'}</small></div></div>
-<div class="sg1"><i class="mi2" style="--mc:${MIAO_RGB.light}">苗</i><div><b>苗</b><small>匾下那一枚小印：这颗星身上带着的东西。${st === 'L' ? '往后十二年的叶子里，从这一样上长出来的排在前头。' : ''}</small><span class="mis">${Object.keys(MIAO_CN).map((m) => `<i style="--mc:${MIAO_RGB[m]}" title="${MIAO_SAY[m]}">${MIAO_CN[m]}</i>`).join('')}</span></div></div></div>
+  if (!f) return `<h3>两样小签</h3><p class="nt">点选牌面翻开查看，再点一次就能留下。看中了还想继续抽，可以先放进${TRAY.hold}。没留的牌，再抽时会落进${TRAY.gone}。</p>
+<div class="sg"><div class="sg1"><i class="em" style="background-image:url('${pathImg(PATHS[0].n)}')"></i><div><b>痕</b><small>牌底的小匾，代表这颗星偏向哪条命路。${st === 'L' ? '留下以后，那条命路会多一道痕，侧栏纹章也会跟着点亮。' : '在十八岁这页换星，前半生攒下的痕不会变。'}</small></div></div>
+<div class="sg1"><i class="mi2" style="--mc:${MIAO_RGB.light}">苗</i><div><b>苗</b><small>匾下的小印，代表这颗星天生带着的特质。${st === 'L' ? '往后十二年的叶子里，顺着它长出来的都会优先排在前面。' : ''}</small><span class="mis">${Object.keys(MIAO_CN).map((m) => `<i style="--mc:${MIAO_RGB[m]}" title="${MIAO_SAY[m]}">${MIAO_CN[m]}</i>`).join('')}</span></div></div></div>
 <ul class="kl">${kinds.map((q) => `<li><span>${SKIND[q][0]} · ${SKIND[q][1]}</span>${keptName(q)}</li>`).join('')}</ul>`;
   const k = f.k, Z = zd(st, k, c), D = Z.D;
   const b = (a, id, txt, cls) => `<button type="button" class="bt${cls ? ' ' + cls : ''}" data-sk="${a}" ${attrs(st, k, id)}>${txt}</button>`;
@@ -1352,9 +1391,9 @@ function detHTML(st, kinds, c) {
     const gone = D.gone.map((id) => Z.by[id]).filter(Boolean).sort((a, z) => (T_RANK[z.t] || 0) - (T_RANK[a.t] || 0));
     const row = (x, acts) => `<div class="trow" data-t="${x.t}"><button type="button" class="nm" data-sk="view" ${attrs(st, k, x.id)}><b>${esc(x.n)}</b><small>${esc(x.ty)} · ${esc(x.t)}</small></button>${acts}</div>`;
     return `${cl}<h3>手边的星</h3><div class="tg"><span class="tag">${SKIND[k][0]} · ${SKIND[k][1]}</span></div>
-<h5>留下的</h5>${kept ? row(kept, (kept.id !== '*' && hold.length < HOLD_MAX ? b('hold', kept.id, '改放进' + TRAY.hold) : '') + b('drop', kept.id, sAt(D, kept.id) === 'keep' ? '先不留' : '撤下')) : '<p class="nt">还没有留。台面上点一张翻开看，再定留不留。</p>'}
-<h5>${TRAY.hold}　${hold.length}/${HOLD_MAX}</h5><p class="nt">看中了又想接着抽的，先压在这里，一叠至多三颗。再抽不动它，撤下的落进${TRAY.gone}。</p>${hold.map((x) => row(x, b('keep', x.id, '留下', 'pri') + b('drop', x.id, '撤下'))).join('') || '<p class="nt">空着。</p>'}
-<h5>${TRAY.gone}　${gone.length} 颗</h5><p class="nt">抽过没留的都落在这里，再抽不会再出。${TRAY.reset}只把它们倒回${TRAY.deck}，留下的和${TRAY.hold}不动。</p>${gone.length ? `<div class="gone">${gone.map((x) => `<button type="button" data-t="${x.t}" data-sk="view" ${attrs(st, k, x.id)}>${esc(x.n)}</button>`).join('')}</div>` : '<p class="nt">空着。</p>'}
+<h5>留下的</h5>${kept ? row(kept, (kept.id !== '*' && hold.length < HOLD_MAX ? b('hold', kept.id, '改放进' + TRAY.hold) : '') + b('drop', kept.id, sAt(D, kept.id) === 'keep' ? '先不留' : '撤下')) : '<p class="nt">还没选定。先在台面上点一张翻开看看，再定留哪颗吧。</p>'}
+<h5>${TRAY.hold}　${hold.length}/${HOLD_MAX}</h5><p class="nt">看中了还想继续抽的牌，可以先收在这里，每叠最多三颗。重抽不会动它，撤下会进${TRAY.gone}。</p>${hold.map((x) => row(x, b('keep', x.id, '留下', 'pri') + b('drop', x.id, '撤下'))).join('') || '<p class="nt">空着。</p>'}
+<h5>${TRAY.gone}　${gone.length} 颗</h5><p class="nt">抽过没留的牌都在这里，再抽不会重出。${TRAY.reset}只会把它们收回${TRAY.deck}，留下的和${TRAY.hold}不动。</p>${gone.length ? `<div class="gone">${gone.map((x) => `<button type="button" data-t="${x.t}" data-sk="view" ${attrs(st, k, x.id)}>${esc(x.n)}</button>`).join('')}</div>` : '<p class="nt">空着。</p>'}
 <div class="sact">${b('reset', '', TRAY.reset, D.gone.length ? '' : 'dim')}</div><h5>${TRAY.deck}　${deckLeft(Z).length} 颗</h5>
 <div class="sbar"><button type="button" class="bt" data-sk="close" data-ss="${st}">收起</button></div>`;
   }
@@ -1362,7 +1401,7 @@ function detHTML(st, kinds, c) {
     const cd = D.cd || D.cus || {};
     return `${cl}<h3>自己写一颗</h3><div class="tg"><span class="tag">${SKIND[k][0]}</span>${D.keep === '*' ? '<span class="tag om">留下的</span>' : ''}</div>
 <label for="cs-n">名字</label><input id="cs-n" maxlength="16" value="${esc(cd.n || '')}" placeholder="${k === 'S' ? '比如：风前三步' : k === 'P' ? '比如：雨夜不眠' : '比如：灰巷拳'}">
-<label for="cs-d">一句话：它让你做得到什么</label><input id="cs-d" maxlength="60" value="${esc(cd.d || '')}" placeholder="写清楚它管什么，别的交给开局时的她">
+<label for="cs-d">一句话：它能让你做到什么</label><input id="cs-d" maxlength="60" value="${esc(cd.d || '')}" placeholder="写清它的作用就好，细节由开局时的她来定">
 <div class="crow"><span>阶</span>${['Rare', 'Epic', 'Legend', 'Unique'].map((t) => `<button type="button" class="bt${(cd.t || 'Rare') === t ? ' on' : ''}" data-sk="ct" ${attrs(st, k, t)}>${t}</button>`).join('')}</div>
 <label for="cs-p">痕：偏哪一路</label><select id="cs-p"><option value="">不偏哪一路</option>${PATHS.map((p) => `<option${cd.path === p.n ? ' selected' : ''}>${p.n}</option>`).join('')}</select>
 <label for="cs-m">苗：带着什么</label><select id="cs-m"><option value="">不带</option>${Object.keys(MIAO_CN).map((m) => `<option value="${m}"${cd.miao === m ? ' selected' : ''}>${MIAO_CN[m]}　${MIAO_SAY[m]}</option>`).join('')}</select>
@@ -1376,8 +1415,8 @@ function detHTML(st, kinds, c) {
     : at === 'hold' ? b('keep', x.id, '留下这一颗', 'pri k') + b('drop', x.id, `撤下，落进${TRAY.gone}`)
       : at === 'keep' ? b('hold', x.id, `改放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dim' : '') + b('drop', x.id, '先不留')
         : at === 'keep-off' ? b('hold', x.id, `改放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dim' : '') + b('drop', x.id, `撤下，落进${TRAY.gone}`) : '';
-  const tip = at === 'gone' ? `<p class="nt">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class="nt">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class="nt">已经留下，不在台面上，再抽不动它。</p>` : '';
-  const body = x.om ? `<h5>小时候</h5><p>${esc(x.d)}</p><h5>觉醒那天</h5><p>它有了名字，是一颗 Passive：【${esc(x.n)}】${x.psd ? '。' + esc(x.psd) : '。'}</p>` : `<p>${esc(x.d)}</p>`;
+  const tip = at === 'gone' ? `<p class="nt">这一颗落在${TRAY.gone}里，再抽不会重出。${TRAY.reset}后它会回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class="nt">压在${TRAY.hold}里，重抽不会收走它。</p>` : at === 'keep-off' ? `<p class="nt">已经留下，不在台面上，重抽不会收走它。</p>` : '';
+  const body = x.om ? `<h5>小时候</h5><p>${esc(x.d)}</p><h5>觉醒那天</h5><p>它终于有了名字，是一颗 Passive：【${esc(x.n)}】${x.psd ? '。' + esc(x.psd) : '。'}</p>` : `<p>${esc(x.d)}</p>`;
   const can = at === 'hand' || at === 'hold';
   return `${cl}<h3>${esc(x.n)}</h3><div class="tg"><span class="tag">${esc(x.ty)}</span><span class="tag t-${x.t}">${esc(x.t)}</span>${x.om ? `<span class="tag om">小毛病 · ${x.local ? '这一处的' : '常见的'}</span>` : ''}</div>
 <div class="sact"><span class="at">${AT}</span>${acts}</div>${tip}${signsHTML(st, x)}${body}
@@ -1389,7 +1428,7 @@ function skHTML(st, kinds, c) {
   return `<div class="sk" data-ss="${st}" style="--nk:${kinds.length}"><div class="bx-sttab" role="tablist">${kinds.map((q) => `<button type="button" role="tab" data-sk="tab" ${attrs(st, q, '')} aria-pressed="${q === k}">${SKIND[q][0]}<b>${SKIND[q][1]}</b>${(STORE[st][q] || {}).keep ? '<i>已选</i>' : ''}</button>`).join('')}</div>
 ${trayHTML(st, k, Z, deckN)}
 <div class="sk-grid"><div class="sk-l"><div class="bx-stars"><div class="bx-deck${deckN ? '' : ' dry'}"><span></span><span></span><span></span><em>${deckN} 颗</em></div><div class="bx-slots">${list.map((x, i) => cardHTML(st, x, D, shown, i)).join('')}${cusCardHTML(st, k, D)}</div></div>
-${deckN ? '' : `<p class="bx-dry">${D.gone.length ? `${TRAY.deck}抽空了。让${TRAY.gone}归叠，才有牌再抽，留下的和${TRAY.hold}不会动。` : '这一叠的星都在手边了，没有可抽的。就从这几颗里留。'}</p>`}<p class="b2-pity">Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RATES.pity_legend}　Unique 保底 ${Math.min(D.up, RATES.pity_unique)}/${RATES.pity_unique}　已抽 ${D.n} 回｜${TRAY.deck} ${deckN}　台面 ${list.length}　${TRAY.hold} ${D.hold.length}　${TRAY.gone} ${D.gone.length}</p></div>
+${deckN ? '' : `<p class="bx-dry">${D.gone.length ? `${TRAY.deck}抽空了。让${TRAY.gone}归叠才能继续抽，留下的和${TRAY.hold}不会动。` : '这一叠的星都在手边了，没有牌可抽啦，就从这几颗里挑吧。'}</p>`}<p class="b2-pity">Legend 保底 ${Math.min(D.lp, RATES.pity_legend)}/${RATES.pity_legend}　Unique 保底 ${Math.min(D.up, RATES.pity_unique)}/${RATES.pity_unique}　已抽 ${D.n} 回｜${TRAY.deck} ${deckN}　台面 ${list.length}　${TRAY.hold} ${D.hold.length}　${TRAY.gone} ${D.gone.length}</p></div>
 <aside class="sk-det${f && SOPEN[st] ? ' open' : ''}" aria-live="polite">${detHTML(st, kinds, c)}</aside></div><i class="sk-scrim${f && SOPEN[st] ? ' on' : ''}" data-sk="close" data-ss="${st}"></i></div>`;
 }
 function goRow() {
@@ -1461,7 +1500,7 @@ function skKeep(st, k, id, c) {
   if (D.keep !== id) return false;
   SFOC[st] = null;
   const left = kinds.filter((q) => !(STORE[st][q] || {}).keep);
-  let say = !left.length ? (st === 'L' ? '两颗都留了。带上它们，往下长。' : '三颗都留了。') : '留这一颗。' + left.map((q) => SKIND[q][1]).join('和') + '那一叠还没挑。';
+  let say = !left.length ? (st === 'L' ? '两颗都留好了。带上它们，继续长吧。' : '三颗都留好了。') : '留这一颗。' + left.map((q) => SKIND[q][1]).join('和') + '那一叠还没选呢。';
   if (had && had !== '*' && went) say = went === 'hold' ? SAY.swapHold : went === 'back' ? SAY.swapBack : SAY.swapTable;
   toast(say);
   changed(st, { keep: id, pop: 'kp', nag: left[0] });
@@ -1492,7 +1531,7 @@ async function skClick(b) {
   const form = () => ({ n: ($('#cs-n') || {}).value || '', d: ($('#cs-d') || {}).value || '', t: (D.cd || D.cus || {}).t || 'Rare', path: ($('#cs-p') || {}).value || '', miao: ($('#cs-m') || {}).value || '' });
   if (act === 'ct') { D.cd = Object.assign(form(), { t: id }); return paint(st); }
   if (act === 'csave') {
-    const cd = form(); if (!cd.n.trim()) return toast('先写个名字'); if (!cd.d.trim()) return toast('写一句它让你做得到什么');
+    const cd = form(); if (!cd.n.trim()) return toast('先写个名字'); if (!cd.d.trim()) return toast('先写一句它能让你做到什么');
     cd.n = cd.n.trim(); cd.d = cd.d.trim(); D.cus = cd; D.cd = null;
     if (D.keep === '*') { SFOC[st] = null; toast('改好了。'); return changed(st, { keep: '*', pop: 'kp' }); }
     return skKeep(st, k, '*', c);
@@ -1512,7 +1551,7 @@ function fruit(c) {
 }
 function endPage() {
   $('#lay').style.display = 'none';
-  const c = ctx(LAYERS.length), F = fruit(c), P = F.path ? PBY[F.path] : null;
+  const c = ctx(LAYERS.length), F = fruit(c), P = F.path ? pathOf(F.path) : null;
   const place = short(c.placeN && c.placeN.t), orgT = c.orgN ? c.orgN.t : '寻常人家';
   const kid = /(孩子|弟子|学徒|末裔|候补|团宠|少东家|那一个|另一半|十八年|长大的|药罐子)$/.test(orgT) ? orgT : orgT + '的孩子';
   let book = P ? `《${kid}，在十八岁这天站在了${P.n}的门口》` : `《${kid}，满十八岁才开始挑自己的命路》`;
@@ -1526,7 +1565,7 @@ function endPage() {
   if (isk) book = `《连人带身跌进奥尔德兰的我，在${place || '这片土上'}落了地》`;
   const lit = PATHS.filter((p) => (c.mk[p.n] || 0) >= 3).length, mx = Math.max(0, ...PATHS.map((p) => c.mk[p.n] || 0));
   const T = [];
-  if (isk) { T.push('从别的世界来的'); if (c.gift && c.gift !== '-') T.push('接口系着' + c.gift + '的'); else T.push('她的东西一样没要的'); }
+  if (isk) { T.push('从别的世界来的'); if (c.gift && c.gift !== '-') T.push('接口系着' + c.gift + '的'); else T.push('她的赐物一样没要的'); }
   if (mx >= 6) T.push('心无旁骛的求道者'); if (lit >= 3) T.push('百艺傍身的奇才'); if ([...c.fl].some((f) => f.startsWith('yy_'))) T.push('两度藏锋的拗脾气');
   if (c.org === 'nothing') T.push('无人看好的黑马'); if (c.fl.has('earth')) T.push('怀揣前尘的转生者'); if (c.hook.length >= 4) T.push('满身牵挂的远行人'); if (c.fl.has('xz')) T.push('走出星坠岩台的学子');
   if (F.spec && (F.spec.t === 'Unique' || F.spec.t === 'Legend')) T.push('天生握着一颗' + F.spec.t + '的');
@@ -1538,7 +1577,7 @@ function endPage() {
 <div class="frm"><span>起步 <b>LVL ${F.lv}</b> 启源·初识</span><span>誓心 <b>${esc(F.oath)}</b></span><span>阅历 ${c.xp}${nextLv}</span></div>
 <div class="sxs">${star('Special · 天赋', F.spec)}${star('Passive · 体质', F.pas)}${star('Art · 手艺', F.art)}</div>
 <div class="sk6">${STAT.map(([k, n]) => `<span><i>${n}</i><b>${F.st[k]}</b>${edit ? `<button data-st="${k}" data-d="-1" aria-label="${n}减一">−</button><button data-st="${k}" data-d="1" aria-label="${n}加一">＋</button>` : ''}</span>`).join('')}</div>
-<p class="note">本事：${Object.entries(c.skn).map(([s, v]) => esc(s) + '·' + grade(v)).join('、') || (isk ? '原来那个世界带来的本事，回到建档里再挑' : '还没有')}</p>${c.items.length ? `<p class="note">随身物：${c.items.map(esc).join('、')}</p>` : ''}${(picks.dao || {}).weapon ? `<p class="note">手里的兵器：${esc(picks.dao.weapon)}</p>` : ''}${(picks.dao || {}).wish ? `<p class="note">初心：${esc(picks.dao.wish)}</p>` : ''}${isk && c.gift ? `<p class="note">接口上：${c.gift === '-' ? '她给的东西一样没要' : esc(c.gift)}</p>` : ''}`;
+<p class="note">本事：${Object.entries(c.skn).map(([s, v]) => esc(s) + '·' + grade(v)).join('、') || (isk ? '从原世界带来的本事，回建档页面再挑吧' : '还没有')}</p>${c.items.length ? `<p class="note">随身物：${c.items.map(esc).join('、')}</p>` : ''}${(picks.dao || {}).weapon ? `<p class="note">手里的兵器：${esc(picks.dao.weapon)}</p>` : ''}${(picks.dao || {}).wish ? `<p class="note">初心：${esc(picks.dao.wish)}</p>` : ''}${isk && c.gift ? `<p class="note">接口上：${c.gift === '-' ? '她给的赐物一样没要' : esc(c.gift)}</p>` : ''}`;
   if (edit) {
     const tot = STAT.reduce((a, [k]) => a + F.base[k], 0), now = STAT.reduce((a, [k]) => a + F.st[k], 0);
     fruitH += `<div class="ed"><h4>保留前半生经历，自由调整</h4><p class="note">前半生的经历、人脉与心事悉数保留，命路、命星、六维和誓心皆可自由改定。六维共计 ${tot} 点，可在现有基础上自由加减，单项范围 3 到 30。${now !== tot ? '（还差 ' + (tot - now) + ' 点）' : ''}</p>
@@ -1546,7 +1585,7 @@ function endPage() {
 <div class="edrow"><b>命路</b><div class="paths">${PATHS.map((p) => `<button class="pe${F.path === p.n ? ' on' : ''}" data-pp="${p.n}" title="${p.n}" style="background-image:url('img/path_${p.k}.webp')"><span>${p.n}</span></button>`).join('')}<button class="btn${!F.path ? ' hot' : ''}" data-pp="">暂不定路</button></div></div>
 <div class="edrow"><b>誓心</b><div class="oaths">${OATH.map((o) => `<button class="btn${F.oath === o[0] ? ' hot' : ''}" data-oath="${o[0]}">${o[0]}</button>`).join('')}</div></div>
 <div class="more"><button class="btn hot" data-a="edok">保存这版调整</button><button class="btn" data-a="edreset">恢复前半生原样</button></div></div>`;
-  } else fruitH += `<div class="more">${EMBED ? '<button class="btn hot" data-a="done">就照这样，带回她面前</button>' : '<button class="btn hot" data-a="keep">就照这样</button>'}<button class="btn" data-a="edit">${isk ? '自己定命路、命星、六维和誓心' : '保留经历，手动调整命路、命星、六维与誓心'}</button></div>${EMBED ? '<p class="note">带回去以后，名字、样子、金血、命路的兵器、出身那几栏照建档一步一步走，这里长出来的先替你填上，到了那一步还能改。</p>' : ''}`;
+  } else fruitH += `<div class="more">${EMBED ? '<button class="btn hot" data-a="done">就照这样，带回她面前</button>' : '<button class="btn hot" data-a="keep">就照这样</button>'}<button class="btn" data-a="edit">${isk ? '自己定命路、命星、六维和誓心' : '保留经历，手动调整命路、命星、六维与誓心'}</button></div>${EMBED ? '<p class="note">带回去以后，她会直接翻到铸印那一页：名字、样貌、命星和命路都在上面，哪一栏不合心意都能点回去改。</p>' : ''}`;
   fruitH += '</div>';
   let rows = '';
   LAYERS.forEach((L0, i) => {
@@ -1563,10 +1602,10 @@ function endPage() {
     '本事：' + (Object.entries(c.skn).map(([s, v]) => s + '（' + grade(v) + '）').join('、') || '未选择'),
     '命星：' + [F.spec ? `Special【${F.spec.n}】(${F.spec.t}${F.spec.cus ? '，自己写的：' + F.spec.d : ''})` : '', F.pas ? `Passive【${F.pas.n}】(${F.pas.t}${F.pas.cus ? '，自己写的：' + F.pas.d : ''})` : '', F.art ? `技艺【${F.art.n}】(${F.art.t}${F.art.cus ? '，自己写的：' + F.art.d : ''})` : ''].filter(Boolean).join(' ＋ ') + (F.pas && F.pas.om ? `｜小时候：${F.pas.d}` : ''),
     '誓心：' + F.oath, P ? '命路：' + P.n : '命路：未定命路'];
-  const nmP = picks.name || {}, lkP = picks.look || {}, whoL = [nmP.ai ? '名字让她来起' : fullName(nmP), nmP.sex === '自定义' ? nmP.sexo : nmP.sex, lookText(lkP), lkP.build, lkP.height].filter(Boolean).join(' · ');
+  const nmP = picks.name || {}, lkP = picks.look || {}, whoL = [nmP.ai ? '请她起名字' : fullName(nmP), nmP.sex === '自定义' ? nmP.sexo : nmP.sex, lookText(lkP), lkP.build, lkP.height].filter(Boolean).join(' · ');
   $('#end').innerHTML = `<div class="cap"><span>前半生</span> · Fructus</div><h2>${day}<em>果</em></h2><p class="book">${esc(book)}</p>${whoL ? `<p class="q" style="text-align:center;margin:-4px 0 10px">${esc(whoL)}</p>` : ''}<div class="titles">${T.slice(0, 3).map((x) => `<span>${esc(x)}</span>`).join('')}</div>${fruitH}
-<p class="q" style="text-align:center;margin-top:16px">${isk ? '你是接上去的那一截。四周那一整棵，是这片土上本来长着的。' :'亮着的那一条是你，暗着的是你本来也能长成的样子。'}</p><div class="tree">${rows}</div>
-<h4 class="q" style="margin-top:14px">${EMBED ? '带回建档、写进凭证的' : '存档里记下的'}</h4><pre class="cred">${esc(Lc.join('\n'))}</pre><div class="more"><button class="btn" data-a="reset">从头再长一棵</button><button class="btn hot" data-a="fate">再让命运来选一回</button>${EMBED ? '<button class="btn hot" data-a="done">带回她面前</button>' : ''}</div>`;
+<p class="q" style="text-align:center;margin-top:16px">${isk ? '你是嫁接上去的那一截新枝。四周整棵大树，都是这片土地原本生长的。' :'亮着的那一条是你，暗着的是你本来也能长成的样子。地脉把它们都记下了。'}</p><div class="tree">${rows}</div>
+<h4 class="q" style="margin-top:14px">${EMBED ? '带回建档、写进凭证的内容' : '存档记下的内容'}</h4><pre class="cred">${esc(Lc.join('\n'))}</pre><div class="more"><button class="btn" data-a="reset">从头再长一棵</button><button class="btn hot" data-a="fate">再让命运来选一回</button>${EMBED ? '<button class="btn hot" data-a="done">带回她面前</button>' : ''}</div>`;
   $('#end').classList.add('on');
   if (edit) skAfter('F');
   window.__tree.cred = Lc.join('\n'); window.__tree.lines = lines; window.__tree.book = book; window.__tree.titles = T; window.__tree.lastFruit = F;
@@ -1576,8 +1615,9 @@ function treeCred(c, F, P, T, book, orgT) {
   const me = (s) => clean(String(s == null ? '' : s).replace(/[｜|]/g, '，').replace(/\s*[\r\n]+\s*/g, ' ')).replace(/你/g, '我');
   const out = [], isk = isIsk(c), bl = (picks.blood || {}).id;
   if (isk) {
-    out.push(`嫁接：连人带身落在${c.placeN ? me(c.placeN.t) : '这片土上'}，剪下来的这一截接在那里的一棵老树上｜接口上系的：${c.gift && c.gift !== '-' ? me(c.gift) + '（就是神殿赐物那一件）' : '她给的东西一样没要'}`);
-    if (P) out.push(`命路：${P.n}，落地以后自己挑的，还没有人领过路｜老话“${me(P.hua)}”｜我自己的一句：${me(F.mine || P.mine)}`);
+    out.push(`嫁接：连人带身落在${c.placeN ? me(c.placeN.t) : '这片土上'}，剪下来的这一截接在那里的一棵老树上｜接口上系的：${c.gift && c.gift !== '-' ? me(c.gift) + '（就是神殿赐物那一件）' : '她给的赐物一样没要'}`);
+    if (P && F.path === '*') out.push(`命路（自己写的）：${me(P.n)}｜${me(P.cus)}${F.mine ? '｜我自己的一句：' + me(F.mine) : ''}`);
+    else if (P) out.push(`命路：${P.n}，落地以后自己挑的，还没有人领过路｜老话“${me(P.hua)}”｜我自己的一句：${me(F.mine || P.mine)}`);
     out.push('※ 身穿的人没有这一世的前半生。门面上把这一截接在落脚那一处的老树上，接口系的就是神殿赐物那一行；命星、命路照落地那天挑的记。');
     return out;
   }
@@ -1589,7 +1629,7 @@ function treeCred(c, F, P, T, book, orgT) {
     if (L.slot == null) return;
     const p = picks[L.k]; if (!p || p.id === '-') { out.push(`前半生·${L.h}：留白（由她照前后几格补一段）`); return; }
     const n = nodeOf(p, ctx(i)), t = p.face === 'b' && n.b ? n.b.t : n.t, d = p.face === 'b' && n.b && n.b.d ? n.b.d : n.d;
-    out.push(`前半生·${L.h}：${me(t)}${d ? '｜' + me(d) : ''}`);
+    out.push(`前半生·${L.h}：${me(t)}${d ? '｜' + me(d) : ''}${XTRA[L.k] ? '｜这两年里还有一件：' + me(xtraName(XTRA[L.k], ctx(i))) : ''}`);
   });
   for (const [k, lab] of [['s2', '十岁那年'], ['s4', '十五岁那年']]) if (NOTES[k]) out.push(`前半生·${lab}我自己说：${me(NOTES[k])}`);
   if (c.mem.length) out.push('记忆：' + c.mem.slice(-3).map((m) => '【' + me(m) + '】').join(''));
@@ -1597,7 +1637,8 @@ function treeCred(c, F, P, T, book, orgT) {
   if (c.items.length) out.push('随身物：' + c.items.map(me).join('｜'));
   if (c.who.length) out.push('人脉：' + c.who.map(me).join('｜'));
   if (c.hook.length) out.push('前半生留下的事：' + c.hook.map(me).join('｜'));
-  if (P) {
+  if (P && F.path === '*') out.push(`命路（自己写的）：${me(P.n)}｜${me(P.cus)}${F.mine ? '｜我自己的一句：' + me(F.mine) : ''}`);
+  else if (P) {
     const guide = c.fl.has('g_' + P.n) ? (GUIDE_BY[P.n + '|' + c.place] || P.who) : '尚未遇上，全凭自己摸索', src = (c.src[P.n] || []).slice(-3);
     const turned = ov.path != null && ov.path !== (picks.dao || {}).path;
     out.push(`命路缘起：${P.n}${turned ? '（十八岁那天自己换的，前半生走到了' + ((picks.dao || {}).path || '没认路') + '的门口）' : ''}｜缘起 ${src.length ? src.map(me).join('，') : '没有'}｜引路人 ${me(guide)}｜老话“${me(P.hua)}”｜我自己的一句：${me(F.mine || P.mine)}${F.second ? '｜兼修方向：' + F.second : ''}`);
@@ -1608,7 +1649,7 @@ function treeCred(c, F, P, T, book, orgT) {
 }
 /* 12-05 长完了交回建档的东西（tree-done）：外壳照它替后面几步先填上。state 是这一棵树眼下的样子，回来改的时候原样长回去 */
 function payload() {
-  const c = ctx(LAYERS.length), F = fruit(c), P = F.path ? PBY[F.path] : null, so = (picks.soul || {}).id, nm = picks.name || {}, lk = picks.look || {}, dz = picks.dao || {};
+  const c = ctx(LAYERS.length), F = fruit(c), P = F.path ? pathOf(F.path) : null, so = (picks.soul || {}).id, nm = picks.name || {}, lk = picks.look || {}, dz = picks.dao || {};
   if (cur >= LAYERS.length) endPage();          // 照眼下的样子重出一遍那几行
   const it = (x) => (x ? { id: x.id, n: x.n, t: x.t, ty: x.ty, d: x.om ? '小时候' + x.d : x.d, cus: !!(x.cus || x.om), path: x.path || '' } : null);
   return { v: 1, soul: so === 'so_i' ? 'isekai' : so === 'so_e' ? 'reborn' : 'native', race: c.race || '', sub: (c.subN && c.subN.sub) || '', raceT: c.raceN ? c.raceN.t : '', subT: c.subN ? c.subN.t : '',
@@ -1619,14 +1660,14 @@ function payload() {
     // 12-05 补：名字、样子、金血的神亲、兵器、初心、担保人
     name: nm.ai ? '' : fullName(nm), given: nm.given || '', fam: nm.fam || '', kin: nm.kin || '', nick: nm.nick || '', nameAi: !!nm.ai || !nm.given, sex: nm.sex || '', sexo: nm.sexo || '', world: nm.world || '', age: nm.age || '',
     look: lookText(lk), hair: lk.hair || '', eye: lk.eye || '', mark: lk.mark || '', height: lk.height || '', build: lk.build || '', goldGod: c.goldGod || '',
-    weapon: dz.weapon || '', wish: dz.wish || '', guar: dz.guar || '', lean: leanOf(c), ox: Object.assign({}, c.ox),
-    state: JSON.parse(JSON.stringify({ picks, STORE, ov, rr, GD, NOTES, DD })) };
+    weapon: dz.weapon || '', wish: dz.wish || '', guar: dz.guar || '', lean: leanOf(c), ox: Object.assign({}, c.ox), pathCustom: F.path === '*' ? (dz.pcu || '') + (dz.pcd ? '：' + dz.pcd : '') : '', giftCus: (picks.gift || {}).cus != null ? (picks.gift.cus || '') : null,
+    state: JSON.parse(JSON.stringify({ picks, STORE, ov, rr, GD, NOTES, DD, XTRA })) };
 }
 function emPost(t, extra) { try { parent.postMessage(Object.assign({ aldran: 1, t }, extra || {}), '*'); } catch (e) {} }
 function emInit(m) {
   EMB = m || {}; LAND_PL = landPl(EMB.land, EMB.site);
   const S = EMB.state;
-  if (S && S.picks) { picks = S.picks; STORE = S.STORE || { L: {}, F: {} }; ov = S.ov || {}; rr = S.rr || {}; GD = S.GD || GD; NOTES = S.NOTES || {}; DD = S.DD || DD; }
+  if (S && S.picks) { picks = S.picks; STORE = S.STORE || { L: {}, F: {} }; ov = S.ov || {}; rr = S.rr || {}; GD = S.GD || GD; NOTES = S.NOTES || {}; DD = S.DD || DD; XTRA = S.XTRA || {}; }
   edit = false; more = false; writing = false; faceOf = null;
   cur = firstOpen(); if (picks.dao) cur = LAYERS.length;
   stView = null; render(); window.scrollTo(0, 0);
@@ -1657,26 +1698,27 @@ function herPick(i, R) {
   const O = options(i); if (!O.list.length) { picks[L.k] = { id: '-' }; cur = firstOpen(); return; }
   let n;
   if (O.parts) {
-    const P = O.parts, xian = P.head.filter((x) => x.kind);
-    const pth = P.head.filter((x) => x.kind), spc = P.head.filter((x) => !x.kind);          // 命路牌常挑；星坠入学、大事记这种特殊牌少挑
-    // 有树的出生地，命路牌会占掉树上的两年，替我挑一个的时候少挑一点（显露七成、引路人和学处三成），树上的事多留几格
-    n = xian.length && r() < (P.strict ? 0.7 : 0.85) ? xian[0] : pth.length && r() < (P.strict ? 0.3 : 0.5) ? pth[0] : spc.length && r() < (P.strict ? 0.12 : 0.5) ? spc[0] : P.kids.length && r() < 0.75 ? P.kids[Math.floor(r() * P.kids.length)] : P.others[Math.floor(r() * Math.min(P.others.length, 5))] || O.list[0];
+    const P = O.parts, spc = P.head;          // 星坠入学、大事记这种特殊牌少挑
+    if (!XTRA[L.k] && P.extra.length && r() < 0.85) { const x = P.extra[0], fc = x.kind === 'xian' ? (r() < 0.8 ? 'a' : 'b') : x.two ? x.two[Math.floor(r() * x.two.length)].face : 'a'; XTRA[L.k] = { id: x.id, face: fc }; }          // 命路的事不占格，多半接住
+    n = spc.length && r() < (P.strict ? 0.12 : 0.5) ? spc[0] : P.kids.length && r() < 0.75 ? P.kids[Math.floor(r() * P.kids.length)] : P.others[Math.floor(r() * Math.min(P.others.length, 5))] || O.list[0];
   } else n = O.list[Math.floor(r() * Math.min(O.list.length, 8))];
   const faces = n.two || (n.b ? [{ face: 'a' }, { face: 'b' }] : null);
   const face = n.kind === 'xian' ? (r() < 0.75 ? 'a' : 'b') : faces ? faces[Math.floor(r() * faces.length)].face : 'a';
   picks[L.k] = { id: n.id, face }; cur = firstOpen();
 }
-function fate() { justGrew = -2; skReset(); picks = {}; rr = {}; GD.ns = []; NMD = null; LKD = null; NOTES = {}; DD = { weapon: '', wish: '', wishT: '', guar: '' }; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
+function fate() { justGrew = -2; skReset(); picks = {}; rr = {}; XTRA = {}; GD.ns = []; NMD = null; LKD = null; NOTES = {}; DD = { weapon: '', wish: '', wishT: '', guar: '' }; more = false; writing = false; faceOf = null; edit = false; ov = {}; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); window.scrollTo(0, 0); }
 
 /* ---------- 点击 ---------- */
 document.addEventListener('click', (e) => {
   const q = (a) => e.target.closest(`[data-${a}]`);
   let b;
   if ((b = q('sk'))) { skClick(b); return; }
+  if ((b = q('xface'))) { XTRA[LAYERS[cur].k] = { id: b.dataset.id, face: b.dataset.xface }; faceOf = null; settle(cur); return render(); }
+  if ((b = q('xop'))) { const id = b.dataset.xop, n = (slotParts(cur).extra || []).find((x) => x.id === id); if (!n) return; if (n.two || n.b) { faceOf = faceOf === id ? null : id; return render(); } XTRA[LAYERS[cur].k] = { id, face: 'a' }; settle(cur); return render(); }
   if ((b = q('dd'))) { ddRead(); const k = b.dataset.dd; DD[k] = DD[k] === b.dataset.v ? '' : b.dataset.v; if (k === 'weapon') { const w = $('#d-wpn'); if (w) w.value = ''; } return daoPage(); }
   if ((b = q('nsex'))) { nmRead(); NMD.sex = b.dataset.nsex; return namePage(); }
   if ((b = q('nkin'))) { nmRead(); NMD.kin = NMD.kin === b.dataset.nkin ? '' : b.dataset.nkin; return namePage(); }
-  if ((b = q('lk'))) { lkRead(); const k = b.dataset.lk; LKD[k] = LKD[k] === b.dataset.v ? '' : b.dataset.v; return lookPage(); }
+  if ((b = q('lk'))) { lkRead(); const k = b.dataset.lk; LKD[k] = LKD[k] === b.dataset.v ? '' : b.dataset.v; const e = document.getElementById('l-c-' + k); if (e) e.value = ''; return lookPage(); }
   if ((b = q('face'))) return growChoose(cur, b.dataset.id, b.dataset.face);
   if ((b = q('land'))) { landSel = b.dataset.land; render(); const o = $('#lay .soilh'); if (o) o.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
   if ((b = q('op'))) { const id = b.dataset.op, n = options(cur).list.find((x) => x.id === id); if (!n) return; if (n.two || n.b) { faceOf = faceOf === id ? null : id; render(); if (b.closest('svg')) { const cd = $(`#lay .op[data-op="${CSS.escape(id)}"]`); if (cd) cd.scrollIntoView({ block: 'center', behavior: 'smooth' }); } return; } return growChoose(cur, id, 'a'); }
@@ -1693,17 +1735,20 @@ document.addEventListener('click', (e) => {
   if ((b = q('a'))) {
     const a = b.dataset.a;
     if (a === 'stview') { stWhole = !stWhole; return stageR(); }
-    if (a === 'reset') { picks = {}; rr = {}; cur = 0; edit = false; ov = {}; GD = { n: 0, sl: 0, su: 0, ns: [] }; NMD = null; LKD = null; NOTES = {}; DD = { weapon: '', wish: '', wishT: '', guar: '' }; skReset(); cur = firstOpen(); return render(); }
-    if (a === 'gdraw') { drawGifts(); const k = LAYERS[cur].k; if (picks.gift && picks.gift.gift !== '-' && !GD.ns.includes(picks.gift.gift)) delete picks.gift; toast('她把手边那几件收回去，又摆了五件。'); return render(); }
+    if (a === 'reset') { picks = {}; rr = {}; cur = 0; edit = false; ov = {}; XTRA = {}; GD = { n: 0, sl: 0, su: 0, ns: [] }; NMD = null; LKD = null; NOTES = {}; DD = { weapon: '', wish: '', wishT: '', guar: '' }; skReset(); cur = firstOpen(); return render(); }
+    if (a === 'gdraw') { drawGifts(); const k = LAYERS[cur].k; if (picks.gift && picks.gift.gift !== '-' && !GD.ns.includes(picks.gift.gift)) delete picks.gift; toast('她收起手边那几件，又重新摆出五件。'); return render(); }
     if (a === 'gnone') return growChoose(cur, 'g:-', 'a');
+    if (a === 'hcu') { const t = ($('#h-cu') || {}).value || ''; if (!t.trim()) return toast('先写一句'); picks.heart = { id: 'cu', custom: { id: 'cu', L: 'heart', t: t.trim() } }; justGrew = cur; cur = firstOpen(); render(); window.scrollTo(0, 0); return; }
+    if (a === 'gcu') { const n = ($('#g-n') || {}).value || '', d = ($('#g-d') || {}).value || ''; if (!n.trim()) return toast('先写它叫什么'); picks.gift = { id: 'g:*', gift: n.trim(), cus: d.trim() }; justGrew = cur; cur = firstOpen(); render(); window.scrollTo(0, 0); return; }
+    if (a === 'xundo') { delete XTRA[LAYERS[cur].k]; settle(cur); return render(); }
     if (a === 'nmok' || a === 'nmai') {
-      nmRead(); if (!NMD.sex) return toast(isIsk(ctx(cur)) ? '先说你是男是女，或者自己写' : '先挑生下来是男孩还是女孩，或者自己写');
+      nmRead(); if (!NMD.sex) return toast(isIsk(ctx(cur)) ? '先选你是男是女，或者自己写' : '先挑生下来是男孩还是女孩，或者自己写');
       picks.name = Object.assign({}, NMD, { id: 'nm', form: 'name', ai: a === 'nmai' || !NMD.given ? 1 : 0 }); NMD = null;
       justGrew = cur; cur = firstOpen(); render(); window.scrollTo(0, 0); return;
     }
     if (a === 'lkok') { lkRead(); picks.look = Object.assign({}, LKD, { id: 'lk', form: 'look' }); LKD = null; justGrew = cur; cur = firstOpen(); render(); window.scrollTo(0, 0); return; }
     if (a === 'done') { emPost('tree-done', { p: payload() }); return; }
-    if (a === 'exit') { emPost('tree-cancel', { state: JSON.parse(JSON.stringify({ picks, STORE, ov, rr, GD, NOTES, DD })) }); return; }
+    if (a === 'exit') { emPost('tree-cancel', { state: JSON.parse(JSON.stringify({ picks, STORE, ov, rr, GD, NOTES, DD, XTRA })) }); return; }
     if (a === 'starok') { if (!picks.star || picks.star.part) return toast('两叠各留一颗，才能往下长'); SFOC.L = null; justGrew = LAYERS.findIndex((L) => L.k === 'star'); cur = firstOpen(); render(); window.scrollTo(0, 0); return; }
     if (a === 'fate') return fate();
     if (a === 'more') { more = true; return render(); }
@@ -1711,7 +1756,7 @@ document.addEventListener('click', (e) => {
     if (a === 'reroll') { const k = LAYERS[cur].k; rr[k] = (rr[k] || 0) + 1; more = false; return render(); }
     if (a === 'her') { justGrew = cur; herPick(cur); return render(); }
     if (a === 'mine') { const P = PBY[$('[data-a=daook]').dataset.p]; if (P) $('#d-mine').value = P.mine; return; }
-    if (a === 'daook') { ddRead(); justGrew = LAYERS.findIndex((L) => L.k === 'dao'); picks.dao = { path: b.dataset.p, second: b.dataset.s, mine: ($('#d-mine') || {}).value || '', weapon: DD.weapon, wish: DD.wishT || DD.wish, guar: DD.guar }; cur = LAYERS.length; edit = false; ov = {}; return render(); }
+    if (a === 'daook') { ddRead(); justGrew = LAYERS.findIndex((L) => L.k === 'dao'); picks.dao = { path: DD.pcu ? '*' : b.dataset.p, pcu: DD.pcu || '', pcd: DD.pcd || '', second: DD.pcu ? '' : b.dataset.s, mine: ($('#d-mine') || {}).value || '', weapon: DD.weapon, wish: DD.wishT || DD.wish, guar: DD.guar }; cur = LAYERS.length; edit = false; ov = {}; return render(); }
     if (a === 'edit') { edit = true; return endPage(); }
     if (a === 'keep') { toast('已选定当前方案，往下翻即可查看完整建档履历。'); return; }
     if (a === 'edok') { const c = ctx(LAYERS.length), F = fruit(c), tot = STAT.reduce((s, [x]) => s + F.base[x], 0), now = STAT.reduce((s, [x]) => s + F.st[x], 0); if (now !== tot) return toast('六维还差 ' + (tot - now) + ' 点没分'); edit = false; return endPage(); }
@@ -1852,6 +1897,8 @@ ${T.fruit ? `<clipPath id="fruitC"><circle cx="${P2(T.fruit.at[0])}" cy="${P2(T.
   out.push(`<g class="soil"><rect x="-1400" y="0" width="2800" height="700" fill="#0c0b10"/>${PN && PN.img ? `<g mask="url(#soilM)"><image class="soilimg" href="img/${PN.img}.webp" x="-340" y="-6" width="680" height="453" preserveAspectRatio="xMidYMid slice"/></g>` : ''}<rect x="-1400" y="0" width="2800" height="700" fill="url(#soilV)"/></g>`);
   const gr = rnd('grass'), grass = Array.from({ length: 120 }, (_, j) => { const x = -700 + j * 11.7 + gr() * 6, h = 3 + gr() * 8; return `<path d="M${P2(x)} 0q${P2(gr() * 4 - 2)} ${P2(-h / 2)} ${P2(gr() * 6 - 3)} ${P2(-h)}"/>`; }).join('');
   const fl = rnd('flowers'), flowers = Array.from({ length: 22 }, () => `<circle cx="${P2(-600 + fl() * 1200)}" cy="${P2(-2 - fl() * 4)}" r="${P2(1.2 + fl() * 1.2)}" fill="${['#f3d9ff', '#ffe7a8', '#d8f0ff'][Math.floor(fl() * 3)]}"/>`).join('');
+  const ley = [[-700, 40, 0], [-700, 120, 1.3], [-700, 230, 2.6]].map(([x0, y0, dl]) => `<path class="ley" d="M${x0} ${y0}C-350 ${y0 - 34} -120 ${y0 + 40} 0 ${y0 + 8}S350 ${y0 - 30} 700 ${y0 + 12}" style="--ld:${dl}s"/>`).join('');          // 12-05 地脉：银白古树的根化成的，土底下流着
+  out.push(`<g class="leys">${ley}</g>`);
   out.push(`<g class="grass">${grass}</g><g class="flowers">${flowers}</g><path class="gl" d="M-1400 0H1400"/>`);
   const isk = isIsk(c);
   if (end || stWhole || (isk && T.place && T.place.p)) out.push(ghostTree(T, c));          // 身穿：落脚那一处的整棵老树一直在，你是接上去的那一截
@@ -1879,7 +1926,7 @@ ${T.fruit ? `<clipPath id="fruitC"><circle cx="${P2(T.fruit.at[0])}" cy="${P2(T.
     } else out.push(stTxt(gx + 22, gy + 4, '接口', 'tl-off', 'start'));
   }
   if (T.deco.name && T.deco.name.p) {          // 名字：树干上挂一块小木牌
-    const nm = picks.name, t = nm.ai ? '名字让她来起' : fullName(nm) || '没写名字', y = TRUNK_TOP + 46;
+    const nm = picks.name, t = nm.ai ? '请她起名字' : fullName(nm) || '没写名字', y = TRUNK_TOP + 46;
     grp(T.deco.name.i, `<path d="M-12 ${y - 20}L-34 ${y - 8}" stroke="#b89a62" stroke-width="1.2"/>${plate(-30, y + 2, stCut(t, 9), 'nmp', 'end')}`);
   }
   if (T.deco.blood && T.deco.blood.p) grp(T.deco.blood.i, `<circle class="pop" cx="20" cy="-28" r="4.5" fill="${sap}" filter="url(#glow)"/>${stTxt(30, -24, nm(T.deco.blood.i), 'nm sm', 'start')}`);
@@ -1906,6 +1953,10 @@ ${T.fruit ? `<clipPath id="fruitC"><circle cx="${P2(T.fruit.at[0])}" cy="${P2(T.
         body += `<path class="br off${pathc}" d="${d}" stroke-width="${P2(wOff)}"/>${tw}<g class="offend"><title>${stEsc(n.t)}</title><ellipse cx="${P2(e[0])}" cy="${P2(e[1])}" rx="4.5" ry="6.5" fill="url(#budD)"/>${!isRoot ? leafD(e[0] - 3, e[1] + 2, -55, .55, 'off') + leafD(e[0] + 3, e[1] + 2, 55, .55, 'off') : ''}</g>${stTxt(e[0], e[1] + (isRoot ? 18 : -12), stCut(n.t, 6), 'tl-off')}`;
       }
     });
+    if (f.L.slot != null && XTRA[f.L.k]) {          // 这两年里多出来的那一件（命路）：枝根上挂一枚小徽
+      const xs = XTRA[f.L.k], pn = pathCard(xs.id, ctx(f.i)), PP = PBY[pn.path], [ax, ay] = f.from;
+      if (PP) body += `<g class="xt pop"><title>${stEsc(xtraName(xs, ctx(f.i)))}</title><circle cx="${P2(ax + 16)}" cy="${P2(ay - 22)}" r="10" fill="#1b1830" stroke="#f3c35a" stroke-width="1.4" filter="url(#glow)"/><image href="img/path_${PP.k}.webp" x="${P2(ax + 8)}" y="${P2(ay - 30)}" width="16" height="16"${xs.face === 'b' ? ' opacity=".35"' : ''}/></g>`;
+    }
     if (f.k >= 0 && !f.now) {          // 走过的那一枝枝头：一簇叶子、一颗结、一块名牌
       const e = f.ends[f.k], n = f.list[f.k], side = e[0] >= f.from[0] ? 1 : -1, r = rnd(n.id + 'lv');
       const leaves = isRoot ? '' : [0, 1, 2, 3, 4].map((q) => leafD(e[0] + side * (q * 6 - 10) + (r() - .5) * 8, e[1] + (r() - .5) * 10, side * (20 + q * 26) + (r() - .5) * 18, .8 + r() * .35, 'on')).join('');
@@ -1920,7 +1971,7 @@ ${T.fruit ? `<clipPath id="fruitC"><circle cx="${P2(T.fruit.at[0])}" cy="${P2(T.
   }
   /* 果 */
   if (T.fruit && (end || T.fruit.p)) {
-    const F2 = fruit(c), P = F2.path ? PBY[F2.path] : null, [x, y] = T.fruit.at, [fx, fy] = T.F;
+    const F2 = fruit(c), P = F2.path ? pathOf(F2.path) : null, [x, y] = T.fruit.at, [fx, fy] = T.F;
     grp(T.fruit.i, `<path class="rglow" d="M${P2(fx)} ${P2(fy)}L${P2(x)} ${P2(y + 22)}" stroke-width="12"/><path class="br on draw" pathLength="1" d="M${P2(fx)} ${P2(fy)}L${P2(x)} ${P2(y + 22)}" stroke-width="4"/>${leafD(x - 16, y + 18, -70, 1, 'on')}${leafD(x + 16, y + 18, 70, 1, 'on')}<g class="fruit pop"><circle cx="${P2(x)}" cy="${P2(y)}" r="24" fill="url(#fruitG)" filter="url(#glow)"/>${P ? `<image href="img/path_${P.k}.webp" x="${P2(x - 20)}" y="${P2(y - 20)}" width="40" height="40" clip-path="url(#fruitC)" opacity=".92"/>` : ''}</g>${plate(x, y - 34, P ? P.n : '未定命路', 'fruitp', 'middle')}`);
   }
   /* 种子、血、生月这几层还在挑的时候：芽围着种子、苗散开 */
@@ -1941,10 +1992,10 @@ ${T.fruit ? `<clipPath id="fruitC"><circle cx="${P2(T.fruit.at[0])}" cy="${P2(T.
   svg.innerHTML = out.join('') + `<g class="flows">${flows.join('')}</g><g class="ffs">${ff}</g><g class="buds">${buds.join('')}</g>`;
   svg.classList.toggle('replay', end && justGrew === -2);
   justGrew = -1;
-  const sv = $('#stview'); if (sv) { sv.textContent = stWhole || end ? '跟着这一枝' : '看整棵'; sv.hidden = end; }
+  const sv = $('#stview'); if (sv) { sv.textContent = stWhole || end ? '聚焦这一枝' : '看整棵'; sv.hidden = end; }
   stCamera(T, end);
 }
-/* 镜头：跟着这一枝走；“看整棵”或者十八岁那页，整棵放进框里 */
+/* 镜头：聚焦这一枝走；“看整棵”或者十八岁那页，整棵放进框里 */
 function stCamera(T, end) {
   const svg = $('#tsvg'), box = svg.getBoundingClientRect(); if (box.width < 20 || box.height < 20) return;
   const asp = box.height / box.width;
@@ -1993,11 +2044,12 @@ addEventListener('resize', () => { stView = null; stageR(); });
 /* 天上的星：不跟镜头走的那一层 */
 (function sky() {
   const s = $('#tsky'); if (!s) return; const r = rnd('sky2');
-  s.innerHTML = Array.from({ length: 70 }, () => `<circle cx="${P2(r() * 400)}" cy="${P2(r() * 700)}" r="${P2(.35 + r() * 1.05)}" style="--tw:${P2(2 + r() * 5)}s;--td:${P2(r() * 4)}s"/>`).join('') + '<circle class="mist" cx="300" cy="140" r="120"/><circle class="mist" cx="80" cy="420" r="90"/>';
+  const tree = '<g class="yggd"><path d="M188 700C192 560 186 470 196 380L204 380C214 470 208 560 212 700Z"/><ellipse cx="200" cy="330" rx="150" ry="95"/><ellipse cx="120" cy="380" rx="80" ry="50"/><ellipse cx="285" cy="372" rx="85" ry="52"/><ellipse cx="200" cy="255" rx="95" ry="60"/></g>';          // 12-05 天边远远一棵银白古树的影子
+  s.innerHTML = tree + Array.from({ length: 70 }, () => `<circle cx="${P2(r() * 400)}" cy="${P2(r() * 700)}" r="${P2(.35 + r() * 1.05)}" style="--tw:${P2(2 + r() * 5)}s;--td:${P2(r() * 4)}s"/>`).join('') + '<circle class="mist" cx="300" cy="140" r="120"/><circle class="mist" cx="80" cy="420" r="90"/>';
 })();
 Object.defineProperties(window.__tree, { EMBED: { get: () => EMBED }, LAND_PL: { get: () => LAND_PL } });
 Object.assign(window.__tree, { payload, emInit, treeCred, gifts: () => GD, drawGifts,
-  fateAs: (so) => { justGrew = -2; skReset(); picks = { soul: { id: so, face: 'a' } }; rr = {}; GD.ns = []; edit = false; ov = {}; more = false; writing = false; faceOf = null; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); } });          // 走查用：魂定了，往后让命运来选
+  fateAs: (so) => { justGrew = -2; skReset(); picks = { soul: { id: so, face: 'a' } }; rr = {}; XTRA = {}; NMD = null; LKD = null; NOTES = {}; DD = { weapon: '', wish: '', wishT: '', guar: '' }; GD.ns = []; edit = false; ov = {}; more = false; writing = false; faceOf = null; cur = firstOpen(); let g = 0; while (cur < LAYERS.length && g++ < 40) { herPick(cur); cur = picks.dao ? LAYERS.length : firstOpen(); } render(); } });          // 走查用：魂定了，往后让命运来选
 if (EMBED) {          // 嵌在门面建档里：外壳发 tree-init 来（起点那一处、上一回长到哪）
   addEventListener('message', (e) => { const m = e.data || {}; if (m.aldran === 1 && m.t === 'tree-init') emInit(m); });
   const x = document.getElementById('emx'); if (x) x.hidden = false;
