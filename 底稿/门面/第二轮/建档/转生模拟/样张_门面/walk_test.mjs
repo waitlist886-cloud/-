@@ -3,7 +3,9 @@
 const { open, sleep } = await import('file:///E:/aldran_art/底稿/门面/第二轮/建档/tools/cdp.mjs');
 const [W, H] = [+(process.argv[2] || 1920), +(process.argv[3] || 945)]; const OUT = process.argv[4] || 'shots/t'; const SO = process.argv[5] || 'so_n';
 const url = 'http://localhost:8774/' + encodeURIComponent('小样_外壳') + '/_tree_test.html?t=' + Date.now();
-const P = await open(W, H, { mobile: W < 861, url });
+const P = await open(W, H, { mobile: W < 861 });
+if (process.env.BLOCK) { await P.send('Network.enable'); await P.send('Network.setBlockedURLs', { urls: ['*.json*', '*tree/index.html*'] }); }          // 模拟 artifact 查看器里外壳 fetch 不到资料
+await P.go(url);
 await P.until('window.Shell && document.querySelector("#lau button")', 20000); await sleep(1200);
 await P.shot(`${OUT}_0_lau.jpg`);
 await P.ev(`document.querySelectorAll('#lau button[data-n]')[2].click(); return 1`);

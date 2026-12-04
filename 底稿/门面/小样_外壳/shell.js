@@ -814,7 +814,7 @@
   const visOf = (b) => (b === 'now' ? 'now' : b);
   const BXA = (n) => A('assets/bx/' + n + '.webp');
   const hasArt = (n) => !!(DATA.art && (DATA.art.have || []).includes(n));
-  const artUrl = (n) => { try { return new URL(BXA(n), document.baseURI).href; } catch (e) { return BXA(n); } };
+  const artUrl = (n) => { if (window.__REL) return BXA(n); try { return new URL(BXA(n), document.baseURI).href; } catch (e) { return BXA(n); } };          // __REL：测试页（artifact 里）图一律写相对地址
   const RACE_ART = { human: 'race_human', elf: 'race_highelf', dwarf: 'race_dwarf', halfling: 'race_halfling', beastkin: 'race_beastkin', halforc: 'race_halforc', dragonborn: 'race_dragonborn', truedragon: 'race_truedragon', demon: 'race_demon', tiefling: 'race_tiefling', merfolk: 'race_merfolk', custom: 'race_custom' };
   const PATH_KEY = { 摧锋: 'cuifeng', 沸血: 'feixue', 熔心: 'rongxin', 洪流: 'hongliu', 真理: 'zhenli', 悲悯: 'beimin', 断罪: 'duanzui', 无形: 'wuxing', 绝影: 'jueying', 诡刃: 'guiren', 惊弦: 'jingxian', 行猎: 'xinglie',
     魔梭: 'mosuo', 渊垒: 'yuanlei', 死舞: 'siwu', 阵剑: 'zhenjian', 极光: 'jiguang', 天平: 'tianping', 鼎镬: 'dinghuo', 千锤: 'qianchui', 枯荣: 'kurong', 铁律: 'tielv', 解构: 'jiegou', '*': 'custom' };
@@ -878,7 +878,7 @@
     else if (F._route === 'life' && F._life && lifeActive()) lifeGo(F._life.i || 0, true);
     else go(Math.min(F._step || 1, F._max || 1), true);
   }
-  const absA = (p) => { try { return new URL(A(p), document.baseURI).href; } catch (e) { return A(p); } };          // 样式变量里的 url() 照样式表的目录找，先换成整的地址
+  const absA = (p) => { if (window.__REL) return A(p); try { return new URL(A(p), document.baseURI).href; } catch (e) { return A(p); } };          // 样式变量里的 url() 照样式表的目录找，先换成整的地址
   // 11-30 身份牌上每一栏点得回那一步（名字→二，种族→三，命路→七，六维→六，三颗星→八）
   const idGo = (n, t) => `data-a="idgo" data-v="${n}" role="button" tabindex="0" title="点一下，回那一步改${t}"`;
   const SIL = '<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M50 6c11 0 19 9 19 21s-8 22-19 22-19-10-19-22S39 6 50 6zM22 58c8-6 17-8 28-8s20 2 28 8c8 7 12 22 13 40l2 32H7l2-32c1-18 5-33 13-40z"/></svg>';
@@ -2512,7 +2512,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     if (!BS || TREE.el) return;
     let html;
     try { html = await fetch(A('tree/index.html')).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }); }
-    catch (e) { flashErr('那一棵树没有载下来，先走常规建档。'); return; }
+    catch (e) { flashErr('那一棵树没有载下来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
     html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
     const box = document.createElement('div'); box.className = 'bx-tree';
     box.innerHTML = '<div class="bx-tree-veil"><i></i><span>一粒种子</span></div>';

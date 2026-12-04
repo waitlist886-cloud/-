@@ -28,6 +28,18 @@ body{min-height:100vh;font-family:"Noto Serif SC","Songti SC","SimSun",serif}
 #lau .ft{font-size:12.5px;color:#8f8775}
 #wbBtn,#liteBtn,#nowCard,#nowTip{display:none!important}
 '''
+# 12-05 用户在手机上的 artifact 里点沉浸人生，回“那一棵树没有载下来”，卡牌上的图也都没出：外壳自己 fetch 的资料（data/*.json、tree/index.html）在 artifact 的查看器里取不到。
+#   测试页把这几份资料和树那一页整段写进页面（INL），外壳 fetch 之前先找这里；图照旧发在页面旁边，地址一律写相对的（__REL，外壳 artUrl、absA 认它）。
+INL = {}
+for f in sorted(os.listdir(os.path.join(SH, 'data'))):
+    if f.endswith('.json'):
+        INL['data/' + f] = io.open(os.path.join(SH, 'data', f), encoding='utf-8').read()
+INL['common/data/map_maze.json'] = io.open(os.path.join(SH, 'common', 'data', 'map_maze.json'), encoding='utf-8').read()
+INL['tree/index.html'] = io.open(os.path.join(SH, 'tree', 'index.html'), encoding='utf-8').read()
+SHIM = ('window.__REL=1;(function(){var INL=' + json.dumps(INL, ensure_ascii=False).replace('</', '<\\/') + ';'
+        'var f0=window.fetch.bind(window);window.fetch=function(u,o){var s=String(u&&u.url||u).split(/[?#]/)[0];'
+        'for(var k in INL){if(s===k||s.slice(-k.length-1)==="/"+k){return Promise.resolve(new Response(INL[k],{status:200,headers:{"content-type":/\\.json$/.test(k)?"application/json":"text/html"}}));}}'
+        'return f0(u,o);};})();')
 page = '\n'.join([
     '<title>前半生·一棵树（建档测试）</title>',
     '<meta name="claude:viewport-fit-sides" content="cover">',
@@ -38,6 +50,7 @@ page = '\n'.join([
     '<p>魂挑“连人带身落进来”的（身穿），落脚就是这一处起点，剪下来的那一截接在这里的老树上，接口系她给的一件赐物。</p>',
     '<div class="sites">' + ''.join('<button type="button" data-n="%s"><b>%s</b><span>%s</span></button>' % (s['n'], s['n'], s['t']) for s in sites) + '</div>',
     '<p class="ft">测试页没带牌桌、四本书和大图书馆；预设立绘取自外头的图床，这一页里可能显示不出来。铸印以后出的凭证可以复制，不会发到哪里去。</p></div></div>',
+    '<script>' + SHIM + '</script>',
     '<script>' + js + '</script>',
     '<script>(function(){var L=document.getElementById("lau");L.addEventListener("click",function(e){var b=e.target.closest("button[data-n]");if(!b||!window.Shell)return;var n=b.dataset.n;'
     'window.Shell.startBuild({aldran:1,t:"enter",book:"maze",era:"迷宫纪",at:"1001",now:1,title:"此刻",site:n,ti:b.querySelector("span").textContent,line:"迷宫纪1001年·"+n,year:"1001"});});})();</script>',
