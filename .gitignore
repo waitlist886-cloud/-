@@ -82,3 +82,13 @@ tools/dryrun/runs/
 底稿/器物补全/参照/
 底稿/器物补全/活/_*.log
 out/立绘_七柱神/
+
+# 12-05 测速台生成的料（prep_card、build_page、mkvar_1205 出的），不进库
+tools/dryrun/mobile/css*/
+tools/dryrun/mobile/prof_*/
+tools/dryrun/mobile/inject.css
+tools/dryrun/mobile/msgs.json
+tools/dryrun/mobile/page.html
+tools/dryrun/mobile/rules.json
+tools/dryrun/mobile/r_*.json
+tools/dryrun/mobile/r_*.log

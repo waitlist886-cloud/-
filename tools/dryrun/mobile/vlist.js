@@ -14,7 +14,9 @@
   const comp = rules.map((r) => { const m = r.regex.startsWith('/') ? r.regex.match(/^\/([\s\S]*)\/([^/]*)$/) : null; return m ? { re: new RegExp(m[1], [...m[2]].filter((f) => 'imsg'.includes(f)).join('')), rep: r.rep } : { s: r.regex, rep: r.rep }; });
   const rx = (t) => { for (const r of comp) t = r.re ? t.replace(r.re, r.rep) : t.split(r.s).join(r.rep); return t; };
   const PCCSS = P.get('pc');
-  const fixLink = (h) => ONELINK ? h.replace(/<link\b[^>]*>/g, '') : PCCSS ? h.replace(/<link\b[^>]*>/g, '<link rel="stylesheet" media="(min-width:640px) and (min-height:521px)" href="css/' + PCCSS + '"><link rel="stylesheet" media="(max-width:639px),(max-height:520px)" href="css/' + CSS + '">') : h.replace(/(<link\b[^>]*href=")[^"]+(")/g, '$1css/' + CSS + '$2');
+  const GATE = P.get('gate') === '1';
+  const ASIS = P.get('asis') === '1';          // 12-05：回复里的 link 照文件名认 css/ 下本地那一份，media 照留（prep_card.mjs 备的料）
+  const fixLink = (h) => ASIS ? h.replace(/(<link\b[^>]*href=")[^"]*\/([^"\/]+)(")/g, '$1' + (P.get('dir') || 'css') + '/$2$3') : ONELINK ?h.replace(/<link\b[^>]*>/g, '') : PCCSS ? h.replace(/<link\b[^>]*>/g, '<link rel="stylesheet" media="(min-width:640px) and (min-height:521px)" href="css/' + PCCSS + '"><link rel="stylesheet" media="(max-width:639px),(max-height:520px)" href="css/' + CSS + '">') : h.replace(/(<link\b[^>]*href=")[^"]+(")/g, '$1css/' + CSS + '$2');
   if (ONELINK) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/' + CSS; document.querySelector('div.custom-styles').prepend(l); }
   const list = document.getElementById('list');
   const conv = document.getElementById('conversation');
@@ -123,7 +125,12 @@
       const full = r.text; const out = [];
       for (let k = 1; k <= steps; k++) {
         const a = performance.now();
-        const h = fixLink(rx(full.slice(0, Math.round(full.length * k / steps))));
+        let part = full.slice(0, Math.round(full.length * k / steps));
+        if (P.get('lite') === '1' && !/\n§预载/.test(part)) {          // 12-05 试：没写完以前只出正文和台词的素样子
+          const m = part.split(/\n§正文[^\n]*\n/); const body = (m[1] || '').split(/\n§分支/)[0];
+          part = m.length < 2 ? '（推演中）' : body.split('\n').map((l) => l.startsWith('§话｜') ? '「' + (l.split('｜').pop() || '') + '」' : /^§/.test(l) ? '' : l).join('\n');
+        } else if (GATE && !/\n§预载/.test(part)) part = part.replace(/\n§(?!底座|环境|骰|推演|正文|技|判|话|分支)[^\n]*[\s\S]*$/, '\n\n（状态栏整理中）');          // 12-05 试：没写完以前不展开状态栏
+        const h = fixLink(rx(part));
         const b = performance.now();
         r.el.querySelector('.rili-markdown-renderer').innerHTML = h; dropPanes(r.el);
         r.el.getBoundingClientRect();

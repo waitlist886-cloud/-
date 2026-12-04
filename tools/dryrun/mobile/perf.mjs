@@ -44,7 +44,7 @@ for (const c of cfgs) {
     await send('Page.navigate', { url: 'about:blank' }); await sleep(300);
     await send('Emulation.setCPUThrottlingRate', { rate: c.cpu || 1 });
     const m0 = await metrics();
-    const q = new URLSearchParams({ css: c.css, mode: c.mode || 'virtual', ov: String(c.ov ?? 2500), onelink: c.onelink ? '1' : '0', nopane: c.nopane ? '1' : '0', ...(c.pc ? { pc: c.pc } : {}), ...(c.rules ? { rules: c.rules } : {}) });
+    const q = new URLSearchParams({ css: c.css, mode: c.mode || 'virtual', ov: String(c.ov ?? 2500), onelink: c.onelink ? '1' : '0', nopane: c.nopane ? '1' : '0', ...(c.pc ? { pc: c.pc } : {}), ...(c.asis ? { asis: '1' } : {}), ...(c.gate ? { gate: '1' } : {}), ...(c.dir ? { dir: c.dir } : {}), ...(c.lite ? { lite: '1' } : {}), ...(c.rules ? { rules: c.rules } : {}) });
     const tNav = Date.now();
     await send('Page.navigate', { url: `http://127.0.0.1:${port}/page.html?${q}` });
     let ok = false;
