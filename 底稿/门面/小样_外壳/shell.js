@@ -989,6 +989,7 @@
     } else {
       const done = F._done || [], li = BS.mode === 'life' && F._life ? F._life.i : -1, lmax = F._life ? (F._life.left ? 99 : F._life.max || 0) : -1;
       $b('.bx-steps').innerHTML = railItems().map((it) => {
+        if (it.tree) return `<li class="lf"><button type="button" class="bx-st lf done" data-a="treeopen" title="前半生 · 一棵树：回去换一枝"><i></i><span>一棵树</span></button></li>`;
         if (it.life != null) {
           const j = it.life, on = j <= lmax || (j === 0 && done.includes(3));
           return `<li class="lf"><button type="button" class="bx-st lf ${j === li ? 'cur' : (F._life && (F._life.left || j < (F._life.max || 0))) ? 'done' : ''}" data-a="lifeat" data-v="${j}"${on ? '' : ' disabled'} title="前半生 · ${esc(LIFE_NAME[it.k])}"${j === li ? ' aria-current="step"' : ''}><i></i><span>${esc(LIFE_NAME[it.k])}</span></button></li>`;
@@ -997,8 +998,9 @@
         const cls = cur ? 'cur' : (done.includes(n) ? 'done' : (n <= (F._max || 1) ? 'seen' : ''));
         return `<li><button type="button" class="bx-st ${cls}${skip ? ' skip' : ''}${(F._ai || {})[n] ? ' her' : ''}" data-a="step" data-v="${n}"${n > (F._max || 1) ? ' disabled' : ''} title="${skip ? '' : '第' + NUM[stepIdx(n)] + '步 '}${esc(stepName(n))}：${esc(stepNote(n))}${skip ? '，身穿的人没有这一步' : ''}"${cur ? ' aria-current="step"' : ''}><i></i><span>${esc(stepName(n))}</span></button></li>`;
       }).join('');
-      rt.hidden = F.soul === 'isekai'; rt.textContent = lifeActive() ? '换回常规建档' : '换成沉浸人生';
-      rt.title = lifeActive() ? '不翻前半生，照常规建档一步一步走' : '胎骨以后再翻五章前半生，后面几步她照着先替你填上';
+      if (treeOn()) { rt.hidden = false; rt.textContent = F._tree ? '回到那一棵树' : '换成沉浸人生'; rt.title = F._tree ? '回到前半生那一棵树，换一枝再交回来' : '从一粒种子长到十八岁，后面几步她照着先替你填上'; }
+      else { rt.hidden = F.soul === 'isekai'; rt.textContent = lifeActive() ? '换回常规建档' : '换成沉浸人生';
+        rt.title = lifeActive() ? '不翻前半生，照常规建档一步一步走' : '胎骨以后再翻五章前半生，后面几步她照着先替你填上'; }
     }
     // 手机上顶上只留一条：纪元、年份和走到第几步（一道细进度），步子和两枚钮收进“…”
     const pg = $b('.bx-pg'), ytx = y != null ? yText(y) : '';
@@ -1022,8 +1024,8 @@
   const stepCount = (n) => (F.soul === 'isekai' && n === 4 ? '身穿的人没有这一步' : `第${NUM[stepIdx(n)]}步，共${NUM[stepTotal()]}步`);
   const herOk = (n) => n >= 2 && n <= 10 && !(n === 4 && !isGoldSoul());          // 「这一步交给她」：第一步魂、第十一步铸印没有，身穿的人没有金血那一页
   const herSync = () => { const b = $b('.bx-ctl [data-a="toher"]'); if (b) b.hidden = !(BS && BS.mode === 'step' && herOk(BS.step)); };
-  const railItems = () => { const out = []; for (let n = 1; n <= 11; n++) { out.push({ n }); if (n === 3 && lifeActive()) lifeList().forEach((k, j) => out.push({ life: j, k })); } return out; };
-  const preOn = (n) => lifeActive() && F._life && F._life.left && !!(F._pre || {})[n];
+  const railItems = () => { const out = []; for (let n = 1; n <= 11; n++) { out.push({ n }); if (n === 1 && treeOn() && F._tree) out.push({ tree: 1 }); if (n === 3 && lifeActive()) lifeList().forEach((k, j) => out.push({ life: j, k })); } return out; };
+  const preOn = (n) => ((lifeActive() && F._life && F._life.left) || (treeOn() && !!F._tree)) && !!(F._pre || {})[n];
   function renderStep(enter) {
     const r = STEP[BS.step]();
     const body = bodyEl();
@@ -1138,7 +1140,7 @@ ${OPTS.map(([k, lab, , cs]) => `<div class="b2-orow"><span class="ol">${esc(lab)
     const isk = F.soul === 'isekai', tk = !BS.free && BS.FR && !BS.m.site;          // 拿车票进来的：车票定了纪、主线和落在哪；这一纪有自己报年份的，另给一条从头建的路
     const body = bodyEl(); body.className = 'bx-body gate';
     body.innerHTML = `<div class="bx-gate">
-<button type="button" class="bx-card bx-way life" data-deal data-a="way" data-v="life"${isk ? ' disabled' : ''}><span class="face"${hasArt('life_end') ? ` style="--img:url('${artUrl('life_end')}')"` : ''}><span class="pic"></span><b>沉浸人生</b><small>十一步，再翻五章前半生</small><em>${isk ? '你是整个人掉进来的，这一纪没有你的前半生。' : '胎骨定了以后，降生、家、孩童、少年、离家，一章一张牌，或者自己写。她照你翻的替后面几步先填上，到了那一步还能改。'}</em></span></button>
+<button type="button" class="bx-card bx-way life" data-deal data-a="way" data-v="life"${isk && !treeOn() ? ' disabled' : ''}><span class="face"${hasArt('life_end') ? ` style="--img:url('${artUrl('life_end')}')"` : ''}><span class="pic"></span><b>沉浸人生</b><small>${treeOn() ? '一棵树，长到十八岁' : '十一步，再翻五章前半生'}</small><em>${treeOn() ? (F._tree ? '那一棵树还在。回去看看，换一枝再交回来。' : '挑魂，种进一片土，长出根、树干和两枚芽，六岁到十八岁每两年一枝，十八岁那天结果。长出来的替后面几步先填上，还能改。身穿的接到落脚那一处的老树上。') : isk ? '你是整个人掉进来的，这一纪没有你的前半生。' : '胎骨定了以后，降生、家、孩童、少年、离家，一章一张牌，或者自己写。她照你翻的替后面几步先填上，到了那一步还能改。'}</em></span></button>
 <button type="button" class="bx-card bx-way quick" data-deal data-a="way" data-v="quick"><span class="face"><span class="qk-art"><i></i><i></i><i></i><i></i><i></i></span><b>快速建档</b><small>一张表，填完就进</small><em>名字、种族、命路、命星和世界设置一屏填完，留空的地方她替你补全。默认跳过殿里那一轮序幕，第一条回复直接进入第一幕。</em></span></button>
 <button type="button" class="bx-card bx-way direct" data-deal data-a="way" data-v="direct"><span class="face"><span class="sheet-art"><i></i><i></i><i></i><i></i><i></i></span><b>常规建档</b><small>${isk ? '十步' : '十一步'}，一步一样自己定</small><em>魂、胎骨、金血、起点、六维、命路、命星、誓心，一步一样自己挑，不想定的就交给她。</em></span></button>
 </div>
@@ -1919,6 +1921,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     L.push('这一段的本事：' + (sk.length ? sk.join('、') + (iskIn ? '（原来的世界带来的本事，照这一纪的叫法记的。这一纪的地方和人还没经过，往后想往这边长）' : '') : '未选择（由 AI 照这一纪的本事和我的来处定一个方向）'));
     L.push(...lifeCarry());          // 11-30 沉浸人生：随身物、人脉、前半生留下的事，挑的牌上有才添
     L.push(...ownCredLines());          // 11-26 前半生自己写的那几章，一章一行，末了一行说明；没有自述的一行不添
+    if (treeOn() && F._tree && F._tree.soul === soul) L.push(...(F._tree.lines || []).map(clean));          // 12-05 此刻那一本：前半生那一棵树长出来的几行（树那一页出的，玩家的口气）；魂后来改了的不带
     if (isk) {
       const gf = giftOf();
       L.push('神殿赐物：' + (gf ? gf.n + '（' + gf.r + (gf.kind === 'relic' ? '，遗物，原主已经不在了' : '') + '）：' + clean(gf.d) + '　效果：' + clean(gf.e) + (gf.note ? '　' + clean(gf.note) : '') + (gf.kind === 'relic' ? '　（所印数值为启源档，随持有者位阶折算，武具入装备格写 名〔品阶·类型·×修正〕）' : '') : (df['神殿赐物'] || '未选择（拒绝了她的馈赠）')));
@@ -2255,8 +2258,10 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
         case 'say': if (isM()) t.classList.toggle('open'); return;
         case 'hdp': if (isM()) t.classList.toggle('open'); return;
         case 'out': hide(buildEl); clearTimeout(BX.idleT); if (frame) { bookHide(false); tableOn(false); } else toTable(); return;
-        case 'way': if (v === 'quick') { quickOpen(BS.m); return; } F.lifeOn = v === 'life' && F.soul !== 'isekai'; F._route = 'direct'; go(Math.min(F._step || 1, F._max || 1)); return;
+        case 'way': if (v === 'quick') { quickOpen(BS.m); return; } if (v === 'life' && treeOn()) { openTree(); return; } F.lifeOn = v === 'life' && F.soul !== 'isekai'; F._route = 'direct'; go(Math.min(F._step || 1, F._max || 1)); return;
+        case 'treeopen': openTree(); return;
         case 'route': {          // 顶上那一枚：翻、不翻前半生随时换。已经过了胎骨的，翻就从降生那一章起；在那几章里说不翻，接着往金血走
+          if (treeOn()) { menuOn(false); openTree(); return; }          // 此刻那一本：回到那一棵树
           F.lifeOn = !lifeActive();
           if (F.lifeOn && BS.mode === 'step' && BS.step >= 4) { lifeGo(0); speak(LINES.lifeOn); return; }
           if (!F.lifeOn && BS.mode === 'life') { go(afterLife()); speak(LINES.lifeOff); return; }
@@ -2492,8 +2497,88 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   const LIFE_IMG = { birth: 'life_birth', home: 'life_home', child: 'life_child', youth: 'life_youth', depart: 'life_depart' };
   const LIFE_SAY = {};
   const lifeList = () => ['birth', 'home', 'child', 'youth', 'depart'];
-  const lifeActive = () => !!F.lifeOn && F.soul !== 'isekai';          // 翻前半生：开头那一问答了翻，而且不是整个人掉进来的
+  const lifeActive = () => !!F.lifeOn && F.soul !== 'isekai' && !treeOn();          // 翻前半生：开头那一问答了翻，而且不是整个人掉进来的；此刻那一本走一棵树，不翻五章
   const afterLife = () => (isGoldSoul() ? 4 : 5);
+  /* ---------- 前半生·一棵树（12-05，用户：“照着现有的门面，把种树替换沉浸并修正补全”）----------
+     此刻那一本（迷宫纪1001年）的沉浸人生换成一棵树：tree/index.html（第二轮/建档/转生模拟/样张_树/mk_tree.py 出的那一份），照旧 1001 页的做法 srcdoc 开，
+     图的地址这里换（@@BX@@ → assets/bx/，@@TR@@ → tree/）。树那一页发 tree-ready，这里回 tree-init（起点那一处、上一回长到哪）；
+     长完了发 tree-done，带回魂、种族支系、金血、命星三颗、命路、六维、本事、誓心、身穿的赐物，和写进凭证【六】的几行（lines）。
+     带回来以后替后面几步先填上（照前半生那一套 F._pre），从第二步（名字和样子）接着走；身份牌底下“一棵树”那一格、顶上那一枚都能回去换一枝。
+     身穿的人也走这一条：连人带身接到落脚那一处的老树上，接口系她给的赐物（嫁接）。 */
+  const treeOn = () => !!(BS && BS.vis === 'now');
+  const TREE = { el: null, fr: null };
+  async function openTree() {
+    if (!BS || TREE.el) return;
+    let html;
+    try { html = await fetch(A('tree/index.html')).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+    catch (e) { flashErr('那一棵树没有载下来，先走常规建档。'); return; }
+    html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
+    const box = document.createElement('div'); box.className = 'bx-tree';
+    box.innerHTML = '<div class="bx-tree-veil"><i></i><span>一粒种子</span></div>';
+    const fr = document.createElement('iframe'); fr.title = '前半生·一棵树'; fr.setAttribute('allow', 'autoplay; fullscreen; clipboard-write');
+    fr.srcdoc = html; box.insertBefore(fr, box.firstChild);
+    buildEl.appendChild(box); TREE.el = box; TREE.fr = fr;
+    clearTimeout(BX.idleT);
+  }
+  function closeTree() { if (TREE.el) TREE.el.remove(); TREE.el = null; TREE.fr = null; poke(); }
+  window.addEventListener('message', (ev) => {
+    const m = ev.data || {};
+    if (m.aldran !== 1 || !TREE.fr || ev.source !== TREE.fr.contentWindow) return;
+    if (m.t === 'tree-ready') {
+      try { TREE.fr.contentWindow.postMessage({ aldran: 1, t: 'tree-init', site: BS.m.site || '', year: 1001, state: F._treeState || null }, '*'); } catch (e) {}
+      const v = TREE.el.querySelector('.bx-tree-veil'); if (v) setTimeout(() => v.classList.add('off'), 300);
+    } else if (m.t === 'tree-cancel') { if (m.state) F._treeState = m.state; closeTree(); if (BS.mode === 'gate') speak(LINES.gate.in); }
+    else if (m.t === 'tree-done' && m.p) { closeTree(); applyTree(m.p); }
+  });
+  /* 树长出来的六维照它的高低，摊到这一档的点数里（单项上限照胎骨和起点） */
+  function treeStats(t) {
+    const c = caps(), B = budget(), sum = STAT.reduce((a, [k]) => a + Math.max(1, +(t || {})[k] || 0), 0);
+    const s = {}; let used = 0; const rem = [];
+    for (const [k] of STAT) { const raw = B * Math.max(1, +(t || {})[k] || 0) / sum, v = Math.max(1, Math.min(c[k], Math.floor(raw))); s[k] = v; used += v; rem.push([raw - v, k]); }
+    rem.sort((a, b) => b[0] - a[0]);
+    for (let g = 0; used < B && g < 5000; g++) { let mv = false; for (const [, k] of rem) { if (used >= B) break; if (s[k] < c[k]) { s[k]++; used++; mv = true; } } if (!mv) break; }
+    return s;
+  }
+  function applyTree(p) {
+    F._tree = { lines: (p.lines || []).slice(), book: p.book || '', titles: p.titles || [], soul: p.soul, gift: p.gift || '', items: p.items || [] };
+    F._treeState = p.state || null; F.lifeOn = false; F._route = 'direct';
+    F.soul = SOUL[p.soul] ? p.soul : 'native';
+    // 种族、支系
+    const races = BS.E.races || {}, rid = races[p.race] ? p.race : p.race ? 'custom' : '';
+    if (rid !== F.race) { F.race = rid; F.sub = ''; F.kin = ''; }
+    if (rid) { const S = subsNow(raceOf(rid)).find((x) => x.name === p.sub); F.sub = S ? S.name : ''; }
+    if (rid === 'custom' && p.raceT) F.race2 = String(p.raceT).replace(/^（自己写）/, '');
+    // 金血：树液那一层挑了金血的，第四步挑是哪一位（没挑就是醒着、神亲不挑）
+    if (isGoldSoul()) { if (!p.gold) F.goldN = ''; else if (!F.goldN) F.goldN = '*'; } else F.goldN = '';
+    // 起点、六维、本事
+    F.tier = '启源·初识'; F.statMode = 'manual'; F.stats = treeStats(p.stats); F.statKey = statKey(); F._lean = null;
+    const P = curP(), y = oyear(), ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s);
+    F.skills = (p.skills || []).map((x) => x[0]).filter((s) => ok.includes(s)).slice(0, skLim());
+    // 命路（兵器到第七步再挑）
+    F.path = p.path && ((BS.D.paths || []).some((x) => x.name === p.path)) ? p.path : '';
+    // 命星三颗：池子里有的照编号；小毛病、自己写的、池子里没有的写成自定义的那一颗
+    for (const k of ['S', 'P', 'A']) {
+      const x = (p.stars || {})[k]; if (!x) continue;
+      if (!x.cus && starPool(k).some((t) => t.id === x.id)) F['star' + k] = x.id;
+      else { F['star' + k] = '*'; F['sc' + k + 'n'] = x.n || ''; F['sc' + k + 'd'] = x.d || ''; F['sc' + k + 'r'] = x.t || 'Rare'; F['sc' + k + 't'] = k === 'A' ? (x.ty === 'Active' ? 'Active' : 'Art') : KIND_TYPES[k][0]; }
+    }
+    if (p.oath && OATH.some((o) => o[0] === p.oath)) F.oath = p.oath;
+    // 身穿：接口上系的赐物
+    if (F.soul === 'isekai') {
+      F.giftN = p.gift === '-' ? '-' : (p.gift || '');
+      if (p.giftHand && p.giftHand.length) { const d = p.giftDraw || {}; F.drawG = { n: d.n || 1, sl: d.sl || 0, su: d.su || 0, ns: p.giftHand.slice() }; }
+    }
+    // 生在这一纪的：树长到十八岁，年岁和册子上“从哪里来”那一栏照树填（自己改过的不盖）
+    if (F.soul !== 'isekai') {
+      if (!String(F.age || '').trim()) F.age = '18';
+      const SB = sheetOf(curP()).blank; if (SB && SB.label && p.placeT) { F.sheet = F.sheet || {}; if (!F.sheet[SB.label]) F.sheet[SB.label] = String(p.placeT).replace(/^（自己写）/, ''); }
+    }
+    F._pre = { 5: 1, 6: 1, 8: 1, 9: 1 }; if (F.path) F._pre[7] = 1;
+    markDone(1); markDone(3);
+    F._max = Math.max(F._max || 1, 2);
+    go(2, true);
+    speak(['这一棵我收下了。', '名字和样子还空着，先写下来。后面几页我照这一棵树替你填好了，不合意就改。']);
+  }
   function lifeGroup() {
     const G = ((DATA.life && DATA.life.eras) || {})[BS.vis === 'now' ? 'now' : BS.book] || [], y = oyear();
     return G.find((g) => y != null && (g.from == null || g.from <= y) && (g.to == null || y <= g.to)) || G[0] || null;
@@ -2992,7 +3077,8 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   buildEl.addEventListener('focusin', (e) => { const t = e.target; if (!isM() || !t.closest || !t.closest('.bx-lown')) return; ownKeep(t); setTimeout(() => { if (document.activeElement === t) ownKeep(t); }, 350); });
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { const t = document.activeElement; if (!buildEl.hidden && isM() && t && t.closest && t.closest('.bx-lown')) ownKeep(t); });
   /* 走查用（act_build.mjs 这几支）：看走到哪一步、填了什么，直接跳步 */
-  window.__bd = { lp: (o) => (BS ? lpCalc(o || null) : null), go: (n) => BS && go(n), next: () => BS && next(), get F() { return F; }, get step() { return BS ? BS.step : 0; }, get mode() { return BS ? BS.mode : ''; }, get free() { return BS ? BS.free : null; }, get busy() { return BX.busy; }, get BS() { return BS; },
+  window.__bd = { enter: (m) => startBuild(Object.assign({ aldran: 1, t: 'enter' }, m)), tree: () => openTree(), applyTree: (p) => applyTree(p), get treeFrame() { return TREE.fr; }, cred: () => (BS ? credential() : ''),
+    lp: (o) => (BS ? lpCalc(o || null) : null), go: (n) => BS && go(n), next: () => BS && next(), get F() { return F; }, get step() { return BS ? BS.step : 0; }, get mode() { return BS ? BS.mode : ''; }, get free() { return BS ? BS.free : null; }, get busy() { return BX.busy; }, get BS() { return BS; },
     cred: () => (BS ? credential() : ''), drawn: (k) => (BS ? drawn(k) : []), gifts: () => (BS ? giftsDrawn() : []), giftPool: () => (BS ? giftPool() : []), gods: () => (BS ? godsNow() : []), pool: (k) => (BS ? starPool(k) : []),
     // 命星几处的账（第二轮/建档/tools/starpile.mjs 测逻辑用）：zones 这一池各处有哪几颗，draw 抽一手（回抽到几张），keep、hold、drop、reset 同页面上那几枚钮
     star: { zones: (k) => { if (!BS) return null; const D = starZ(k); return { kept: F['star' + k] || '', hand: D.ids.slice(), hold: D.hold.slice(), gone: D.gone.slice(), deck: starDeck(k).map((t) => t.id), pool: starPool(k).map((t) => t.id), n: D.n }; },

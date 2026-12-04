@@ -86,6 +86,8 @@ for i, t, d, need, mk, img in P:
 # ---------------- 结：魂、血、生在哪个月 ----------------
 N('so_n', 'soul', '寻常的魂', '睁眼的时候什么也不记得，跟世上所有的孩子一样。', w=6)
 N('so_e', 'soul', '带着上一世的记忆', '另一个世界的二十几年，你还记得。没有人知道，你也没法跟人说。', fl=['earth'], st={'MIND': 3}, hook='没有人知道，我其实已经活过一次了', w=2)
+# 12-05 身穿（用户：“照接嫁”）：连人带身落进来，没有这一世的前半生。树上不长根以上那几层，剪下来的这一截接到落脚那一处的老树上，接口系她给的一件赐物
+N('so_i', 'soul', '连人带身落进来', '你连同身体和随身的东西，一起从另一个世界跌了进来。这里没有你的生日，也没有你的故乡。', fl=['isekai'], w=1)
 N('bl_n', 'blood', '寻常的血', '血是红的。凡人的本钱，是没人盯着你。', w=6)
 N('bl_g', 'blood', '金血', '祖上是山铜纪七神里一位的孩子，那一份血隔了几代，在你身上醒了。', need={'notrace': ['truedragon']}, fl=['gold'], st={'VGR': 2, 'FTH': 2}, hook='金色的血谁看见了', w=1)
 N('bl_o', 'blood', '旧金 ★', '一位纷争纪倒下的正神，祂的血睡了一万多年，暗金色，像旧了的金器。向祂祷告，没有回应。', need={'notrace': ['truedragon']}, fl=['oldgold'], st={'VGR': 2, 'MIND': 2}, hook='背着祂那一份神性的柱神，祂的圣堂认我是他们的人', w=1)
@@ -480,7 +482,7 @@ for fn in sorted(os.listdir(TREE_DIR)) if os.path.isdir(TREE_DIR) and not os.env
         _fr = [f if f.startswith(('p_', 'o_', 'm_')) else 'c_' + _pre + f for f in (_n.get('from') or [])]
         _need = dict(_n.get('need') or {})
         _need['anyplace'] = [_pl]
-        _ex = {k: _n[k] for k in ('who', 'hook', 'xp', 'ox', 'b', 'pick', 'bond', 'year') if _n.get(k)}
+        _ex = {k: _n[k] for k in ('who', 'hook', 'xp', 'ox', 'b', 'pick', 'bond', 'year', 'item') if _n.get(k)}
         card(_pre + _n['id'], _n['t'], _n.get('d', ''), [_n['slot'], _n['slot']], need=_need, fr=_fr, st=_n.get('st'), sk=_n.get('sk'), mk=_n.get('mk'), mem=_n.get('mem') or _n['t'], tr=_pl, src='tree', **_ex)
     if _T.get('d'):
         for _o in NODES:
@@ -508,7 +510,7 @@ if os.path.exists(_PLAY) and not os.environ.get('NO_TREE'):
             _fr = [('p_' + _v['id'] if f == 'p_' + _base else f) if f.startswith(('p_', 'o_', 'm_')) else 'c_' + _pre + f for f in (_n.get('from') or [])]
             _need = dict(_n.get('need') or {})
             _need['anyplace'] = [_v['id']]
-            _ex = {k: _n[k] for k in ('who', 'hook', 'xp', 'ox', 'b', 'pick', 'bond', 'year') if _n.get(k)}
+            _ex = {k: _n[k] for k in ('who', 'hook', 'xp', 'ox', 'b', 'pick', 'bond', 'year', 'item') if _n.get(k)}
             card(_pre + _n['id'], _n['t'], _n.get('d', ''), [_n['slot'], _n['slot']], need=_need, fr=_fr, st=_n.get('st'), sk=_n.get('sk'), mk=_n.get('mk'), mem=_n.get('mem') or _n['t'], tr=_v['id'], src='tree', **_ex)
 
 for o in NODES:
@@ -623,7 +625,7 @@ for _o in NODES:
     if _o['L'] == 'race':          # 12-05：种族、魂用建档那一套立着的画
         _nm = 'race_highelf' if _o['id'] == 'r_elf' else 'race_' + _o['id'][2:]
     elif _o['L'] == 'soul':
-        _nm = {'so_n': 'soul_native', 'so_e': 'soul_isekai'}.get(_o['id'])
+        _nm = {'so_n': 'soul_native', 'so_e': 'soul_reborn', 'so_i': 'soul_isekai'}.get(_o['id'])
     if _nm and os.path.exists(os.path.join(_BX, _nm + '.webp')):
         _o['img'] = _nm
         _tpic += 1
@@ -667,7 +669,11 @@ else:
     NODES_OUT = NODES
     print('还有出生地没有树：', sorted(_all_pl - _have_tree)[:12])
 _PINS = json.load(io.open(os.path.join(HERE, '树', '出生地_地图.json'), encoding='utf-8'))          # 12-05：出生地在全图上的钉（种在哪里那一层）
-data = 'const PINS = %s;%sconst ADOPT = %s;%s' % (js(_PINS), NL, js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
+# 12-05 身穿接到树上，接口那一道是她给的赐物：照建档（shell.js giftPool）的口径，迷宫纪1001年拿得到的赐物和遗物
+_G = json.load(io.open(os.path.join(SHELL, 'data', 'gifts.json'), encoding='utf-8'))
+_gok = lambda av: not av or (av.get('maze') is not None and 1001 >= av['maze'])
+GIFTS = [dict(g, kind='gift') for g in _G.get('gifts', []) if _gok(g.get('avail'))] + [dict(g, kind='relic') for g in _G.get('relics', []) if g.get('avail') and _gok(g['avail'])]
+data = 'const PINS = %s;%sconst GIFTS = %s;%sconst ADOPT = %s;%s' % (js(_PINS), NL, js(GIFTS), NL, js(ADOPT), NL) +'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
     js(NODES_OUT), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
 # 界面字：洗稿/界面字.json（[{from, to}]，Gemini 写的）。页面源稿不动，出页面时整段换；源稿那一段改了的找不到就不换，报出来。
@@ -708,6 +714,17 @@ for p in sorted(pics):
 _MAP = os.path.join(SHELL, '..', '小样_此刻书', 'assets', 'map.webp')          # 全图（此刻那一本的那一张，不带字）
 if WRITE and os.path.exists(_MAP):
     shutil.copyfile(_MAP, os.path.join(HERE, 'img', 'map_now.webp'))
+# 12-05 嵌进门面建档那一份（用户：“照着现有的门面，把种树替换沉浸”）：小样_外壳/tree/index.html。
+#   外壳拿 srcdoc 开它（跟旧 1001 页一样），图的地址由外壳换：@@BX@@ 换成 assets/bx/ 的整地址，@@TR@@ 换成 tree/ 的整地址，@@EMBED@@ 换成 1。
+#   图不另拷，用外壳 assets/bx/ 下那几张；只有全图拷进 tree/。
+if WRITE:
+    _TD = os.path.join(SHELL, 'tree')
+    os.makedirs(_TD, exist_ok=True)
+    emb = page.replace('img/map_now.webp', '@@TR@@map_now.webp').replace('img/', '@@BX@@')
+    io.open(os.path.join(_TD, 'index.html'), 'w', encoding='utf-8', newline=NL).write(emb)
+    if os.path.exists(_MAP):
+        shutil.copyfile(_MAP, os.path.join(_TD, 'map_now.webp'))
+    print('嵌进外壳那一份：', os.path.join(_TD, 'index.html'), len(emb) // 1024, 'KB')
 cnt = {}
 for o in NODES:
     cnt[o['L']] = cnt.get(o['L'], 0) + 1

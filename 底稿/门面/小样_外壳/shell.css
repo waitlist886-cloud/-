@@ -1883,3 +1883,11 @@ body:has(#note:not([hidden])) #qkBtn{top:max(122px,calc(env(safe-area-inset-top)
   .bx-skg h4{padding:0 0 4px;text-align:left}
   .bx-skg .bx-sks{grid-template-columns:repeat(auto-fill,minmax(min(30%,104px),1fr))}
 }
+/* 12-05 前半生·一棵树（此刻那一本的沉浸人生）：整页盖在建档上头，srcdoc 开树那一页 */
+.bx-tree{position:fixed;inset:0;z-index:90;background:#07070b}
+.bx-tree iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#07070b}
+.bx-tree-veil{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:14px;background:#07070b;color:#d6b070;font-family:"Noto Serif SC","Songti SC",serif;letter-spacing:.4em;text-indent:.4em;transition:opacity .6s ease}
+.bx-tree-veil i{width:14px;height:10px;border-radius:50%;background:#c89a5a;box-shadow:0 0 22px rgba(255,198,120,.6);animation:bxSeed 2.4s ease-in-out infinite}
+.bx-tree-veil.off{opacity:0;pointer-events:none}
+@keyframes bxSeed{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.bx-tree-veil i{animation:none}}
