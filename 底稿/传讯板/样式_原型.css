@@ -1,0 +1,23 @@
+/* 传讯板（模组）：收着是一行，点开是一叠帖子。颜色借大框的变量，跟着纪走 */
+.custom-styles .sz-net{margin:14px 0 4px;border:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 88%,transparent);overflow:hidden}
+.custom-styles .sz-net>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;user-select:none}
+.custom-styles .sz-net>summary::-webkit-details-marker{display:none}
+.custom-styles .sz-net .sn-n{flex:none;font-weight:700;letter-spacing:.12em;color:var(--fm-acc2,#f0d48c);font-size:.92em;padding-left:22px;position:relative}
+.custom-styles .sz-net .sn-n::before{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border:1.5px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px color-mix(in srgb,currentColor 25%,transparent)}
+.custom-styles .sz-net .sn-h{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.88em;opacity:.85}
+.custom-styles .sz-net .sn-h i{font-style:normal;opacity:.6;margin-right:8px}
+.custom-styles .sz-net .sn-o{flex:none;font-size:.78em;opacity:.65}
+.custom-styles .sz-net .sn-o::after{content:" ▾"}
+.custom-styles .sz-net[open] .sn-o{font-size:0}
+.custom-styles .sz-net[open] .sn-o::after{content:"收起 ▴";font-size:.78rem}
+.custom-styles .sz-net[open] .sn-h{visibility:hidden}
+.custom-styles .sz-net .sn-b{display:flex;flex-direction:column;gap:8px;padding:2px 12px 12px}
+.custom-styles .sz-post{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 70%,#000 30%);border-left:2px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 60%,transparent)}
+.custom-styles .sz-post .sp-where{grid-column:1;font-size:.74em;font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--fm-acc,#c9a86a) 18%,transparent);color:var(--fm-acc2,#f0d48c);align-self:center}
+.custom-styles .sz-post .sp-who{grid-column:2;font-size:.78em;font-weight:400;opacity:.7;align-self:center}
+.custom-styles .sz-post .sp-re{grid-column:3;font-size:.74em;font-style:normal;opacity:.55;align-self:center}
+.custom-styles .sz-post .sp-re:empty{display:none}
+.custom-styles .sz-post .sp-t{grid-column:1/-1;font-size:.95em;margin-top:3px}
+.custom-styles .sz-post .sp-x{grid-column:1/-1;font-size:.88em;opacity:.85;line-height:1.6}
+.custom-styles .rili-markdown-renderer:has(.sz-net):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+.custom-styles .sz-net>summary::after,.custom-styles .sz-net>summary::before{content:none!important;display:none!important}
