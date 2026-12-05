@@ -260,7 +260,7 @@ BATCH = os.path.join(DONE, '日志', 'batch.json')
 
 
 def params(m, system, user):
-    p = {'model': m, 'max_tokens': 64000, 'system': system, 'messages': [{'role': 'user', 'content': user}]}
+    p = {'model': m, 'max_tokens': 128000, 'system': system, 'messages': [{'role': 'user', 'content': user}]}
     if not m.startswith('claude-fable'):
         p['thinking'] = {'type': 'adaptive'}
         p['output_config'] = {'effort': 'high'}
