@@ -419,6 +419,10 @@ def main():
     import qf_lore
     mod = {'prompt': {'systemPrompt': '', 'headPrompt': '', 'rearPrompt': '', 'lorebook': qf_lore.entries()},
            'assistantRegexReplace': regexes(url), 'injectStyles': '', 'voices': []}
+    # 平台的 safe-regex 检查（safe_regex_py.py），过不了的整条不用，这里拦住
+    sys.path.insert(0, os.path.join(ROOT, '底稿', '状态栏', '大框'))
+    import safe_regex_py
+    safe_regex_py.check_card(mod)
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, '奥尔德兰模组_千风原_%s%s.json' % (a.ver, '_本地测' if a.local else ''))
     json.dump(mod, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

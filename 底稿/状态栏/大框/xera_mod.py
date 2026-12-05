@@ -202,6 +202,8 @@ def main():
              'impactRange': ['system'], 'contentMethod': 'single', 'content': GUIDE.strip()}
     mod = {'prompt': {'systemPrompt': '', 'headPrompt': '', 'rearPrompt': '', 'lorebook': [guide] + ents},
            'assistantRegexReplace': mod_regex(urls), 'injectStyles': '', 'voices': []}
+    import safe_regex_py  # 平台的 safe-regex 检查，过不了的整条不用，这里拦住
+    safe_regex_py.check_card(mod)
     os.makedirs(OUT, exist_ok=True)
     fn = os.path.join(OUT, '奥尔德兰模组_跨纪的人_%s.json' % a.ver)
     json.dump(mod, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

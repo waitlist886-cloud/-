@@ -585,7 +585,7 @@
  },
  {
   "name": "底座加环境",
-  "regex": "/^§底座｜(?:纪元：)?((([^\\s·\\n]{3,20})(·[^\\s\\n]{1,40}|)) · (\\d{1,2}[:：]\\d{2})\\s?([^\\n·]{0,20})· ((?:[^\\s]| (?!· )){1,90}) · ((?:[^\\s]| (?!· )){1,90}) · 防抢话[ ：:]*(开|关|—)[^\\s·]{0,2}((?: · 难度[ ：:]*[^\\s·\\n]{1,4}|)(?: · 节奏[ ：:]*[^\\s·\\n]{1,4}|)(?: · 调子[ ：:]*[^\\s·\\n]{1,4}|)(?: · 路人[ ：:]*[^\\s·\\n]{1,4}|)(?: · 成长[ ：:]*[^\\s·\\n]{1,4}|)) · 档位[ ：:]*([^\\s\\n]{1,6}))\\s*\\n§环境｜([^｜\\n]{1,60})｜?([^\\n]*)$/m",
+  "regex": "/^§底座｜(?:纪元：)?((([^\\s·\\n]{3,20})(·[^\\s\\n]{1,40}|)) · (\\d{1,2}[:：]\\d{2})\\s?([^\\n·]{0,20})· ((?:[^\\s]| (?!· )){1,90}) · ((?:[^\\s]| (?!· )){1,90}) · 防抢话[ ：:]*(开|关|—)[^\\s·]{0,2}([^\\n]{0,90}?) · 档位[ ：:]*([^\\s\\n]{1,6}))\\s*\\n§环境｜([^｜\\n]{1,60})｜?([^\\n]*)$/m",
   "replaceString": "<details class=\"sz-hud\"><summary class=\"sz-head\"><i class=\"sz-dial\"><i></i><span class=\"sz-time\">$5</span></i><span class=\"sz-sub\"><span class=\"sz-place\"><b>$7</b></span><span class=\"sz-dl1\"><span class=\"sz-year\">$3</span><span class=\"sz-date\">$4</span><span class=\"sz-tod\">$6</span></span>ⓠ</span>ⓨⓑ<span class=\"sz-more\">推演</span></summary><div class=\"sz-hud-body\"><div class=\"sz-grid\"><div><b>日期</b>$2</div><div><b>时辰</b>$5 $6 · $13</div><div><b>天气</b>$12</div><div><b>地点</b>$7</div><div><b>潮汐</b>$8</div><div><b>档位</b>$11 · 防抢话 $9$10</div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1193,7 +1193,7 @@
  },
  {
   "name": "预设的思考·收起",
-  "regex": "/<p>[#*\\s]{0,4}(安全判断|心理判断|【我的判断】|思维链|【思维链】)[*\\s：:]{0,4}<\\/p>ⓔ((?:\\s*<p>[^<\\n]{0,60}<\\/p>ⓔ){0,60})/g",
+  "regex": "/<p>[#*\\s]{0,4}(安全判断|心理判断|【我的判断】|思维链|【思维链】)[*\\s：:]{0,4}<\\/p>(ⓔ|ⓔ[\\s\\S]{0,6000}?ⓔ)(?!\\s*<p>[^<\\n]{0,60}<\\/p>ⓔ)/g",
   "replaceString": "<details class=\"sz-tc\"><summary><i></i>预设写的思考</summary><div class=\"sz-tc-b\"><p>$1</p>$2</div></details>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1457,7 +1457,7 @@
  },
  {
   "name": "伟业·心得与印记",
-  "regex": "/ⓧ([\\s\\S]*?)((?:§伟业｜(?:心得|突破印记)｜[^\\n]*(?:\\n|$))+)/",
+  "regex": "/ⓧ([\\s\\S]*?)(§伟业｜(?:心得|突破印记)｜[\\s\\S]{0,6000}?(?:\\n|$))(?!§伟业｜(?:心得|突破印记)｜)/",
   "replaceString": "<div class=\"sz-deedx\">\n$2</div>$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -2064,9 +2064,25 @@
   "applyMode": "front-end"
  },
  {
+  "name": "背包·队伍共用·钱",
+  "regex": "/(§背包｜队伍共用｜[^\\n]*?公款) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9})/m",
+  "replaceString": "$1Ⓣ<i class=\"c-b\"><b>$2</b>$3</i><i class=\"c-s\"><b>$4</b>$5</i><i class=\"c-p\"><b>$6</b>$7</i>Ⓣ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "背包·队伍共用",
-  "regex": "/§背包｜队伍共用｜ ?(?:([^｜\\n]*?) ?｜ ?)?公款 ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?(?:[（(]([^）)\\n]{1,16}?) ?保管[）)])?([^｜\\n]*)(?:｜ ?保管人?[：: ]?([^｜\\n]{1,16}?) ?)?(?:｜ ?(?:最近一笔|进出|记账)?[：: ]?([^\\n]*))?$/m",
-  "replaceString": "<div class=\"sz-f sz-team\" data-k=\"队伍共用\"><span class=\"sz-team-h\"><i class=\"sz-ic\"></i><b>队伍共用</b><em class=\"tk\">$8$10</em></span><span class=\"sz-coins\"><i class=\"c-b\"><b>$2</b>$3</i><i class=\"c-s\"><b>$4</b>$5</i><i class=\"c-p\"><b>$6</b>$7</i></span><small class=\"sz-team-n\">$9$11</small><span class=\"sz-team-i\">$1</span></div>ⓔ",
+  "regex": "/§背包｜队伍共用｜ ?(?:([^｜\\n]*?) ?｜ ?|)公款Ⓣ([^Ⓣ\\n]*)Ⓣ ?(?:[（(]([^）)\\n]{1,16}?) ?保管[）)]|)([^｜\\n]*)(?:｜ ?保管人?[：: ]?([^｜\\n]{1,16}?) ?|)(?:｜ ?(?:最近一笔|进出|记账|)[：: ]?([^\\n]*)|)$/m",
+  "replaceString": "<div class=\"sz-f sz-team\" data-k=\"队伍共用\"><span class=\"sz-team-h\"><i class=\"sz-ic\"></i><b>队伍共用</b><em class=\"tk\">$3$5</em></span><span class=\"sz-coins\">$2</span><small class=\"sz-team-n\">$4$6</small><span class=\"sz-team-i\">$1</span></div>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "背包·队伍共用·钱没认上",
+  "regex": "/Ⓣ/g",
+  "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

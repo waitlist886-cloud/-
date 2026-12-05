@@ -1,6 +1,6 @@
 // 用 safe-regex 过一遍模组 json 里的显示正则：哪几条它当成危险（量词套量词）
 // 12-05 千风原在平台上一条没接上，探针三回查出来：日里给模组的正则套了一道 safe-regex 那样的检查，判成危险的整条不用
-// （本体卡里的正则不受这个限）。往后出模组先跑这个，危险要是 0。
+// 12-05 夜：本体卡的正则也受这个限（底座那一条 27 个量词，平台上整条没了），默认一条至多 25 个量词。打卡和出模组现在由 底稿/状态栏/大框/safe_regex_py.py 自动核，这一份留着对照。
 //   先在随便一个临时目录 npm install safe-regex@2.1.1，再 NODE_PATH=<那个目录>/node_modules node tools/dryrun/safe_regex_check.cjs <模组.json…>
 const fs = require('fs');
 const safe = require('safe-regex');

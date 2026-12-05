@@ -249,6 +249,11 @@ print('11-23 主提示词读源稿（%d 节）：主提示词 %d → %d 字，�
 print('11-28 前置词读源稿：%d → %d 字；输出模板补 %d 处' % (_ps['前置词'] + (_ps['输出模板改'],)))
 if _ps['提醒']:
     print(_ps['提醒'])
+# 12-05 夜：平台给本体的显示正则也套 safe-regex 那道检查（一条至多 25 个量词、量词不许套量词，? 也算），过不了的整条不用、不报。
+# 12-05b 底座那一条添了「成长」到 27 个量词，平台上整条没了，头上只剩原样的底座，本地复刻台照旧拆得开，查了一夜。这里拦住
+import safe_regex_py as SRX  # noqa: E402
+SRX.check_card(card)
+print('12-05 显示正则 %d 条都过 safe-regex（一条至多 %d 个量词、量词不套量词）' % (len(rules), SRX.LIMIT))
 path = os.path.join(outdir, OUTNAME)
 with open(path, 'w', encoding='utf-8', newline='\n') as f:
     json.dump(card, f, ensure_ascii=False, separators=(',', ':'))
