@@ -2517,6 +2517,16 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     try { html = await preGet(absA('tree/index.html')); }          // 12-05 载入页一开就把它取进内存（build_gate 第二层头一个）
     catch (e) { flashErr('那一棵树没能加载出来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
     html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
+    // 12-05 叶子画在图床上另放几段（front_leaf_<段>，deploy_front.py 推完写 data/leaf_cdn.json：{repo, parts: {l1: 提交, …}}）：
+    //   外壳在图床上时把 assets/bx/ 那一截的提交号换成那一段的；本地（地址里没有 gh/…@提交）各段都照本地的 assets/bx/ 取
+    try {
+      const lc = await fetch(absA('data/leaf_cdn.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (lc && lc.parts) {
+        const bx = absA('assets/bx/'), m = bx.match(/^(.*\/gh\/[^/]+\/[^/@]+)@[0-9a-f]{40}\/(.*)$/), lfb = {};
+        Object.keys(lc.parts).forEach((sg) => { const c = lc.parts[sg]; lfb[sg] = m && /^[0-9a-f]{40}$/.test(c) ? m[1] + '@' + c + '/' + m[2] : bx; });
+        html = html.split('/*@@LF@@*/null').join(JSON.stringify(lfb).replace(/</g, '\\u003c'));
+      }
+    } catch (e) {}
     const box = document.createElement('div'); box.className = 'bx-tree';
     box.innerHTML = '<div class="bx-tree-veil"><i></i><span>一粒种子</span></div>';
     const fr = document.createElement('iframe'); fr.title = '前半生·一棵树'; fr.setAttribute('allow', 'autoplay; fullscreen; clipboard-write');

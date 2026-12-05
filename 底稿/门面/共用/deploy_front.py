@@ -43,7 +43,13 @@ for sg in PLATE_SEGS:
     UNITS['front_plates_' + sg] = {'src': '小样_外壳', 'take': ['common/assets/lib/plates/%s/*' % sg], 'skip': ['*/_*']}
 # 背景音乐（11-27）：八首 mp3 二十几 MB，另放一段 front_bgm，外壳那一段不带。推完把它的提交号写进 小样_外壳/data/bgm_cdn.json（跟着外壳走，播放器照它换地址）。
 UNITS['front_bgm'] = {'src': '小样_外壳', 'take': ['assets/bgm/*'], 'skip': ['*/_*']}
-UNITS['front_shell'] = {'src': '小样_外壳', 'take': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/*', 'data/*', 'assets/*', 'tree/*'], 'skip': ['local.html', '*/_*', 'common/assets/lib/plates/*', 'assets/bgm/*']}
+# 前半生树的叶子画（12-05）：assets/bx/leaf_*.webp 照编号分几段（共用/leaf_seg.py），front_leaf_<段>，外壳那一段不带。
+#   推完把各段的提交号写进 小样_外壳/data/leaf_cdn.json（跟着外壳走，openTree 照它给树那一页拼地址）。只重画了叶子也要连外壳一起推、再挪指针。
+sys.path.insert(0, HERE)
+import leaf_seg  # noqa: E402
+for sg in leaf_seg.SEGS:
+    UNITS['front_leaf_' + sg] = {'src': '小样_外壳', 'take': ['assets/bx/leaf_*'], 'skip': ['*/_*'], 'pick': (lambda s: (lambda rel: leaf_seg.seg_of_file(rel) == s))(sg)}
+UNITS['front_shell'] = {'src': '小样_外壳', 'take': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/*', 'data/*', 'assets/*', 'tree/*'], 'skip': ['local.html', '*/_*', 'common/assets/lib/plates/*', 'assets/bgm/*', 'assets/bx/leaf_*']}
 for b, d in BOOKS.items():
     UNITS['front_' + b] = {'src': d, 'take': ['index.html', 'data/*', 'assets/*'], 'skip': SKIP + [p + '*' for p in SPLIT[b]]}
     for p in SPLIT[b]:
@@ -61,6 +67,8 @@ def files_of(u):
             if not any(fnmatch.fnmatch(rel, t) for t in u['take']):
                 continue
             if any(fnmatch.fnmatch(rel, s) for s in u.get('skip', [])):
+                continue
+            if u.get('pick') and not u['pick'](rel):
                 continue
             assert rel.isascii(), ('路径里有非 ASCII 字符，图床上不放', rel)
             out.append(rel)
@@ -107,21 +115,42 @@ def write_bgm_cdn(man):
     print('bgm_cdn.json', man['front_bgm']['commit'][:10])
 
 
+def write_leaf_cdn(man):
+    """叶子画各段的提交号写进 小样_外壳/data/leaf_cdn.json（外壳那一段要带上新的这一份）。一片叶子画也没有的段不推、不写。"""
+    parts = {}
+    for sg in leaf_seg.SEGS:
+        n = 'front_leaf_' + sg
+        if not files_of(UNITS[n]):
+            continue
+        assert n in man, ('叶子画那一段还没推过，先推它：' + n)
+        parts[sg] = man[n]['commit']
+    body = json.dumps({'repo': REPO, 'parts': parts}, ensure_ascii=False, indent=1)
+    p = os.path.join(FRONT, '小样_外壳', 'data', 'leaf_cdn.json')
+    old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+    if old != body:
+        open(p, 'w', encoding='utf-8', newline='\n').write(body)
+    print('leaf_cdn.json', ' '.join('%s=%s' % (k, v[:10]) for k, v in parts.items()))
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry, only_list = '--dry' in sys.argv, '--list' in sys.argv
     todo = args or list(UNITS)
     man_path = os.path.join(HERE, 'front_manifest.json')
     man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
-    todo = sorted(todo, key=lambda n: 0 if n.startswith('front_plates_') or n == 'front_bgm' else 1)          # 插图那几段、背景音乐那一段排在外壳前头
+    todo = sorted(todo, key=lambda n: 0 if n.startswith(('front_plates_', 'front_leaf_')) or n == 'front_bgm' else 1)          # 插图、叶子画、背景音乐那几段排在外壳前头
     for name in todo:
         if name == 'front_shell' and PLATE_SEGS and not (dry or only_list):
             write_plates_cdn(man)
         if name == 'front_shell' and not (dry or only_list):
             write_bgm_cdn(man)
+            write_leaf_cdn(man)
         u = UNITS[name]
         base = os.path.join(FRONT, u['src'])
         fs = files_of(u)
+        if not fs and name.startswith('front_leaf_'):
+            print('%-18s 一片叶子画也没有，跳过' % name)
+            continue
         size = sum(os.path.getsize(os.path.join(base, f)) for f in fs)
         big = [f for f in fs if os.path.getsize(os.path.join(base, f)) > FILE_CAP]
         assert not big, ('单个文件过 19 MB', big[:5])

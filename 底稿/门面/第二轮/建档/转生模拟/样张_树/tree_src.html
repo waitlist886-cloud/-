@@ -698,6 +698,9 @@ const isIsk = (c) => !!(c && c.fl && c.fl.has('isekai'));
 const LX = (L, c) => (isIsk(c) && ISK_TX[L.k] ? Object.assign({}, L, ISK_TX[L.k]) : L);
 /* 嵌进门面建档（外壳拿 srcdoc 开，@@EMBED@@ 换成 1）：外壳发来 tree-init（起点那一处、上一回长到哪），长完了交回 tree-done */
 const EMBED = '@@EMBED@@' === '1';
+/* 12-05 叶子画在图床上另放几段（front_leaf_<段>），外壳照 leaf_cdn.json 把 null 换成 {段: 那一段 assets/bx/ 的整地址}；本地、没换的照 img/ 取 */
+const LFB = /*@@LF@@*/null;
+const leafSrc = (n) => (LFB && n.lf && LFB[n.lf] ? LFB[n.lf] + n.img : 'img/' + n.img) + '.webp';
 let EMB = null, LAND_PL = '';
 const clean = (s) => String(s == null ? '' : s).replace(/（★）|★/g, '').replace(/(\d)\s*[—–]\s*(\d)/g, '$1到$2').replace(/——|—|–/g, '，').replace(/；/g, '，').replace(/…+/g, '。').replace(/！/g, '。').replace(/，\s*(?=[，。、）])/g, '').replace(/^[，\s]+|[，\s]+$/g, '');
 /* 赐物：照建档的抽法（shell.js drawGifts），一回五件，三抽以内保一件 Legend、八抽以内保一件 Unique */
@@ -999,7 +1002,7 @@ function soilHTML(list, c, on) {
 function optHTML(n, c, on, tag) {
   // 12-05 用户：“每片叶子我觉得都可以有一张自己的画，可以先预留出位置回头跑图补上”。叶子一律是带画的宽牌；还没画的先垫这一处出生地的画（压暗，盖一枚叶子）
   const leaf = n.L === 'slot' && !n.kind, lpic = leaf ? (n.img || (BY['p_' + (n.tr || (c ? treePl(c) : ''))] || {}).img || 'life_birth') : '';
-  const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (leaf ? ' wide leaf' : n.img ? (n.kind ? '' : n.L === 'race' || n.L === 'soul' || n.L === 'heart' ? ' tall' : n.L === 'place' || n.L === 'org' ? ' wide' : '') : ' noimg') + (tag ? ' ' + tag : ''), img = leaf ? `<i class="pic${n.img ? '' : ' ph'}" style="background-image:url('img/${lpic}.webp')"></i>` : n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
+  const kind = (n.kind ? ' path' : n.year ? ' yr' : '') + (leaf ? ' wide leaf' : n.img ? (n.kind ? '' : n.L === 'race' || n.L === 'soul' || n.L === 'heart' ? ' tall' : n.L === 'place' || n.L === 'org' ? ' wide' : '') : ' noimg') + (tag ? ' ' + tag : ''), img = leaf ? `<i class="pic${n.img ? '' : ' ph'}" style="background-image:url('${n.img ? leafSrc(n) : 'img/' + lpic + '.webp'}')"></i>` : n.img ? `<i class="pic${n.kind ? ' em' : ''}" style="background-image:url('img/${n.img}.webp')"></i>` : '';
   let d = n.d || '';
   const faces = n.two || (n.b ? [{ t: n.pick || n.t, s: n.pick ? n.t : '', face: 'a', ox: n.ox }, { t: n.b.pick || n.b.t, s: n.b.pick ? n.b.t : '', face: 'b', ox: 'ox' in n.b ? n.b.ox : n.ox }] : null);          // 两面牌：按钮上是你怎么做（pick），底下小字是结果和偏向
   const two = faceOf === n.id && faces ? `<span class="two${faces.length > 2 ? ' col' : ''}">${faces.map((x) => `<button type="button" data-face="${x.face}" data-id="${esc(n.id)}">${esc(x.t)}<small>${esc(x.s)}</small>${x.ox ? `<em class="fox">${[...String(x.ox)].map((q) => OX_CN[q]).filter(Boolean).join('、')}</em>` : ''}</button>`).join('')}</span>` : '';
@@ -1233,9 +1236,11 @@ const SAY = { hold: '先替你压在手边。候星只压得下三颗，再抽�
   swapHold: '换这一颗。原先那一颗，压进候星了。', swapBack: '换这一颗。候星满了，原先那一颗放回台面了。', swapTable: '换这一颗。原先那一颗还在台面上。' };
 const ART_PATH = {}; for (const p in PATH_ARTS) for (const id of PATH_ARTS[p]) if (!(String(id) in ART_PATH)) ART_PATH[String(id)] = p;
 const SI = LAYERS.findIndex((L) => L.k === 'star'), OMEN_L = { k: 'omen' };
-const itS = (x) => ({ k: 'S', id: String(x.id), n: x.n, t: x.t, ty: 'Special', d: x.d, path: x.path || '', miao: x.miao || '' });
-const itP = (x) => ({ k: 'P', id: String(x.id), n: x.n, t: x.t, ty: 'Passive', d: x.d, path: x.path || '', miao: x.miao || '' });
-const itA = (x) => ({ k: 'A', id: String(x.id), n: x.n, t: x.t, ty: x.ty || 'Art', d: x.d, path: x.path || ART_PATH[String(x.id)] || '', miao: x.miao || '' });
+// 12-05：b、r、x、h（描述、稀有度、牌面全文、原主人）一起带上，点开那一栏照建档的牌画；原来只抄了名字和一句话，右栏只剩那一句
+const FULL = (x) => ({ b: x.b || '', r: x.r || '', x: x.x || '', h: x.h || null });
+const itS = (x) => Object.assign({ k: 'S', id: String(x.id), n: x.n, t: x.t, ty: 'Special', d: x.d, path: x.path || '', miao: x.miao || '' }, FULL(x));
+const itP = (x) => Object.assign({ k: 'P', id: String(x.id), n: x.n, t: x.t, ty: 'Passive', d: x.d, path: x.path || '', miao: x.miao || '' }, FULL(x));
+const itA = (x) => Object.assign({ k: 'A', id: String(x.id), n: x.n, t: x.t, ty: x.ty || 'Art', d: x.d, path: x.path || ART_PATH[String(x.id)] || '', miao: x.miao || '' }, FULL(x));
 function itOm(n, c) { const ps = PS_BY_NAME[n.passive]; return { k: 'P', id: 'om:' + n.id, n: n.passive, t: ps ? ps.t : 'Rare', ty: 'Passive', d: n.d, path: Object.keys(n.mk || {})[0] || '', miao: n.miao || '', om: n.id, ps: ps ? String(ps.id) : '', psd: ps ? ps.d : '', local: !!(c && (n.src || has(n.boost, c.place))) }; }
 function itCus(k, cs) { return cs ? { k, id: '*', n: cs.n || '自己写的一颗', t: cs.t || 'Rare', ty: k === 'S' ? 'Special' : k === 'P' ? 'Passive' : 'Art', d: cs.d || '', path: cs.path || '', miao: cs.miao || '', cus: 1 } : null; }
 function itemById(k, id, c, cs) {
@@ -1421,13 +1426,14 @@ function detHTML(st, kinds, c) {
   // 12-05 用户：命星照老版本显示完整的效果和描述。照建档那一步的牌排：描述、稀有度一句、1001 年的注、牌面全文（被动、主动、限制各起一行）、Unique 的原主人
   const fullCard = () => {
     const fx = x.x ? esc(x.x).replace(/(被动：|主动：|限制：)/g, '<br><b>$1</b>') : '';
+    if (!x.b && !fx) return `<p>${esc(x.d)}</p>` + holderHTML(x.h);
     return `${x.b ? `<p class="sb">${esc(x.b)}</p>` : ''}${x.r ? `<p class="sr">${esc(x.r)}</p>` : ''}${x.d && x.d !== x.b ? `<h5>在迷宫纪1001年</h5><p>${esc(x.d)}</p>` : ''}`
-      + (fx ? `<h5>牌面</h5><p class="sx">${fx}</p>` : x.b ? '' : `<p>${esc(x.d)}</p>`) + holderHTML(x.h);
+      + (fx ? `<h5>牌面</h5><p class="sx">${fx}</p>` : '') + holderHTML(x.h);
   };
   const body = x.om ? `<h5>小时候</h5><p>${esc(x.d)}</p><h5>觉醒那天</h5><p>它有了名字，是一颗 Passive：【${esc(x.n)}】${x.psd ? '。' + esc(x.psd) : '。'}</p>` : fullCard();
   const can = at === 'hand' || at === 'hold';
   return `${cl}<h3>${esc(x.n)}</h3><div class="tg"><span class="tag">${esc(x.ty)}</span><span class="tag t-${x.t}">${esc(x.t)}</span>${x.om ? `<span class="tag om">小毛病 · ${x.local ? '这一处的' : '常见的'}</span>` : ''}</div>
-<div class="sact"><span class="at">${AT}</span>${acts}</div>${tip}${signsHTML(st, x)}${body}
+<div class="sact"><span class="at">${AT}</span>${acts}</div>${tip}${body}${signsHTML(st, x)}
 <div class="sbar"><button type="button" class="bt" data-sk="close" data-ss="${st}">${can ? '再看看' : '收起'}</button>${can ? b('keep', x.id, '留下这一颗', 'pri') : ''}</div>`;
 }
 function skHTML(st, kinds, c) {

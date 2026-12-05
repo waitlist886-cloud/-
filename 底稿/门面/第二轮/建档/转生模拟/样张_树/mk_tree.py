@@ -13,6 +13,9 @@ import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHELL = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..', '小样_外壳'))
+import sys as _sysL  # noqa: E402
+_sysL.path.insert(0, os.path.normpath(os.path.join(SHELL, '..', '共用')))
+import leaf_seg as _LSEG  # noqa: E402
 NL = chr(10)
 B = json.load(io.open(os.path.join(SHELL, 'data', 'build.json'), encoding='utf-8'))
 RACES = B['eras']['maze']['races']
@@ -655,6 +658,7 @@ for _o in NODES:
     _fn = 'leaf_' + _o['id']
     if os.path.exists(os.path.join(_BX, _fn + '.webp')):
         _o['img'] = _fn
+        _o['lf'] = _LSEG.seg(_o['id'])          # 叶子画在图床上另放几段（共用/leaf_seg.py），树那一页照段拼地址
         _leaf += 1
     _rows.append(SEP.join([_o['id'], _o.get('tr', ''), str(_o['at'][0]), _o['t'], (_o.get('d') or '').replace(SEP, ' '), _fn + '.webp']))
 io.open(os.path.join(HERE, '树', '叶子画单.tsv'), 'w', encoding='utf-8', newline=NL).write(NL.join(_rows) + NL)
