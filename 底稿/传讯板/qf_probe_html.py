@@ -51,9 +51,26 @@ def dump():
     ]
 
 
+def tests3():
+    """第三回（12-05）：T4a 到 T4e 都认上了、T4 没认上，HTML 跟本地一模一样。T4 跟它们比只多了长度（225 字对 151 字以内）和括号分组（7 对 1）。
+    G 组：短，带几个括号分组。L 组：不带括号，越来越长（从开板那张卡一路接到热帖那张卡的头，平台上这一条回复里都有）。"""
+    G = [('G1', '(开板)<\\/b>'), ('G3', '(开板)(<\\/b>)(<span class="sz-arct">)'),
+         ('G5', '(开板)(<\\/b>)(<span class="sz-arct">)([^<]*?)(<\\/span>)')]
+    lit = (ROW + '开板<\\/b><span class="sz-arct">[^<]*?<\\/span><\\/div><div class="sz-nw sz-card" data-k="MOD" data-m="千风原">'
+           '<b class="sz-nwt"><span class="sz-modn">千风原 · <\\/span>热<\\/b><span class="sz-arct">#')
+    L = []
+    for n in (160, 175, 190, 205, 220, 240, 260, 280):
+        cut = n - len('^(?=[\\s\\S]*?)') - 2
+        p = lit[:cut]
+        while p.endswith('\\') or p.endswith('<') or p.count('[') != p.count(']'):
+            p = p[:-1]
+        L.append(('L%d' % len('/^(?=[\\s\\S]*?%s)/' % p), p))
+    return [rx('/^(?=[\\s\\S]*?%s)/' % p, '【%s】' % k) for k, p in reversed(G + L)]
+
+
 def main():
     mod = {'prompt': {'systemPrompt': '', 'headPrompt': '', 'rearPrompt': '', 'lorebook': []},
-           'assistantRegexReplace': tests() + dump(), 'injectStyles': '', 'voices': []}
+           'assistantRegexReplace': tests3(), 'injectStyles': '', 'voices': []}
     out = os.path.join(ROOT, 'out', '探针_模组_12-05', '千风原_看HTML.json')
     json.dump(mod, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(out, len(mod['assistantRegexReplace']), '条')

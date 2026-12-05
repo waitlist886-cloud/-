@@ -10,162 +10,78 @@
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-mods\" data-k=\"千风原\"><b class=\"sz-nwt\"><i class=\"sz-ic\"><\\/i>千风原<\\/b>)/",
-   "replaceString": "【T6】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div><div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>热)/",
+   "replaceString": "【L280】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-choices\"><ol>)/",
-   "replaceString": "【T5】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div><div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-m)/",
+   "replaceString": "【L260】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*?风势)/",
-   "replaceString": "【T4e】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div><div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nw)/",
+   "replaceString": "【L240】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*? · 第 ?[^<·]*? ?天)/",
-   "replaceString": "【T4d】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div><div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\")/",
+   "replaceString": "【L220】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*? · 第)/",
-   "replaceString": "【T4c】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div><div class=\"sz-nw sz-card\" data-k)/",
+   "replaceString": "【L205】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div>)/",
-   "replaceString": "【T4b】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div><div class=\"sz-nw )/",
+   "replaceString": "【L190】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span>)/",
-   "replaceString": "【T4a】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div><di)/",
+   "replaceString": "【L175】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">([^<]*?) · 第 ?([^<·]*?) ?天(?: · 风势 ?([^<·]*?))?(?: · (肃穆))?<\\/span><\\/div>)/",
-   "replaceString": "【T4】"
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/)/",
+   "replaceString": "【L160】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">)/",
-   "replaceString": "【T3】"
+   "regex": "/^(?=[\\s\\S]*?(开板)(<\\/b>)(<span class=\"sz-arct\">)([^<]*?)(<\\/span>))/",
+   "replaceString": "【G5】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b>)/",
-   "replaceString": "【T2】"
+   "regex": "/^(?=[\\s\\S]*?(开板)(<\\/b>)(<span class=\"sz-arct\">))/",
+   "replaceString": "【G3】"
   },
   {
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/^(?=[\\s\\S]*?data-m=\"千风原\")/",
-   "replaceString": "【T1】"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/(<span class=\"sz-modn\">千风原 · <\\/span>开板[\\s\\S]{0,400})/",
-   "replaceString": "$1@@QFD@@$1@@QFE@@"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/<(?=[^@]*@@QFE@@)/g",
-   "replaceString": "‹"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/ (?=[^@]*@@QFE@@)/g",
-   "replaceString": "␣"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/\\u00a0(?=[^@]*@@QFE@@)/g",
-   "replaceString": "⍽"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/\\n(?=[^@]*@@QFE@@)/g",
-   "replaceString": "⏎"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/\\u00b7(?=[^@]*@@QFE@@)/g",
-   "replaceString": "[B7]"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/\\u30fb(?=[^@]*@@QFE@@)/g",
-   "replaceString": "[FB]"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/\\uff65(?=[^@]*@@QFE@@)/g",
-   "replaceString": "[65]"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/\\u2022(?=[^@]*@@QFE@@)/g",
-   "replaceString": "[22]"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/\\u3000(?=[^@]*@@QFE@@)/g",
-   "replaceString": "[全空]"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/@@QFD@@/",
-   "replaceString": "<br><b>【千风原 HTML 开始】</b><br>"
-  },
-  {
-   "enabled": true,
-   "applyMode": "front-end",
-   "messageRole": "assistant",
-   "regex": "/@@QFE@@/",
-   "replaceString": "<br><b>【千风原 HTML 结束】</b><br>"
+   "regex": "/^(?=[\\s\\S]*?(开板)<\\/b>)/",
+   "replaceString": "【G1】"
   }
  ],
  "injectStyles": "",
