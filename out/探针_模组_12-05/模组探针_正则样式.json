@@ -1,0 +1,33 @@
+{
+  "prompt": {
+    "systemPrompt": "",
+    "headPrompt": "",
+    "rearPrompt": "",
+    "lorebook": []
+  },
+  "assistantRegexReplace": [
+    {
+      "enabled": true,
+      "applyMode": "front-end",
+      "messageRole": "assistant",
+      "regex": "/$/",
+      "replaceString": "\n\n<span class=\"mod-probe\">【探针一】模组的正则生效了</span>"
+    },
+    {
+      "enabled": true,
+      "applyMode": "front-end",
+      "messageRole": "assistant",
+      "regex": "/sz-page sz-prose/",
+      "replaceString": "sz-page sz-prose mod-after"
+    },
+    {
+      "enabled": true,
+      "applyMode": "front-end",
+      "messageRole": "assistant",
+      "regex": "/(§正文｜)/",
+      "replaceString": "$1【探针三：模组在本体之前】"
+    }
+  ],
+  "injectStyles": ".mod-probe{color:#ff5a4a;font-weight:700}\n.mod-probe::after{content:\"，【探针二】模组的样式也生效了\"}\n.mod-after::before{content:\"【探针四】模组的正则在本体之后\";display:block;color:#ff5a4a;font-weight:700;padding:6px 12px}\n",
+  "voices": []
+}
