@@ -86,6 +86,36 @@ def main():
             d = json.loads(rb.call(rb.API, {'requests': reqs}))
             json.dump({'id': d['id'], 'groups': groups, 'model': MODEL}, io.open(BATCH, 'w', encoding='utf-8'), ensure_ascii=False)
             print('交上去了：', d['id'], d.get('processing_status'))
+    elif cmd == 'salvage':
+        # 12-05 头一批一份四处、max_tokens 32000 撞了上限，回到半截 JSON 没收尾：从 日志/api_leaf_*.txt 里把写完整的那些片抢回来
+        b = json.load(io.open(BATCH, encoding='utf-8'))
+        tot = 0
+        for f in sorted(os.listdir(os.path.join(OUT, '日志'))):
+            m = re.match(r'api_leaf_(\d+)\.txt$', f)
+            if not m:
+                continue
+            g = b['groups'][int(m.group(1))]
+            s = io.open(os.path.join(OUT, '日志', f), encoding='utf-8').read()
+            pos = [(x.start(), x.group(1)) for x in re.finditer(r'"([a-z_]+)"\s*:\s*\{', s)]
+            got = {}
+            for j, (p, k) in enumerate(pos):
+                seg = s[p:pos[j + 1][0] if j + 1 < len(pos) else len(s)]
+                d = {}
+                for x in re.finditer(r'"(c_t_[^"]+)"\s*:\s*"((?:[^"\\]|\\.)*)"', seg):
+                    try:
+                        d[x.group(1)] = json.loads('"%s"' % x.group(2))
+                    except Exception:
+                        pass
+                if k in g:
+                    got[k] = d
+            for k, d in got.items():
+                fp = os.path.join(OUT, k + '.json')
+                have = json.load(io.open(fp, encoding='utf-8')) if os.path.exists(fp) else {}
+                have.update(d)
+                tot += len(d)
+                io.open(fp, 'w', encoding='utf-8').write(json.dumps(have, ensure_ascii=False, indent=1))
+            print(f, {k: len(v) for k, v in got.items()})
+        print('抢回', tot, '片')
     elif cmd == 'try':
         # 先试几处量消耗：不走批处理、照正式的参数一处一份直接发，写回 JSON，印用量和照批处理五折折算的钱
         import urllib.request
