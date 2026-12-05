@@ -63,21 +63,32 @@ def regexes(css_url):
     # pre_regexes() 不用：本地照“模组排在本体前头”模拟过，插进去的 HTML 会被本体当成模型写的 HTML 剥掉标签，只剩一串字堆在分支里。
     # 模组在本体前头时，模组什么 HTML 都插不进去（link 也一样），只能靠模组排在本体后头（12-05 探针在“当前对话”那一层测出来的次序）。
     return [
+        # 12-05 平台上查出来：模组的正则过一道 safe-regex 那样的检查，量词套量词（可有可无的分组里头又带 *?、{1,16} 这类）
+        # 的整条不用。所以这里一条正则里只许一层量词：可有可无的那一截拆成几条分开认，具体的排前头。改了跑 safe 检查（见文件末尾 safe_check）。
         # 开板那一行：日期、第几天、风势（稳、弱、断续），可带肃穆
-        rx('/%s开板<\\/b><span class="sz-arct">%s · 第 ?([^<·]*?) ?天(?: · 风势 ?([^<·]*?))?(?: · (肃穆))?<\\/span><\\/div>/g' % (ROW, F),
-           '<div class="qf-head" data-wind="$3" data-mood="$4"><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 $3</span></div>'),
+        rx('/%s开板<\\/b><span class="sz-arct">%s · 第 ?([^<·]*?) ?天 · 风势 ?([^<·]*?) · 肃穆<\\/span><\\/div>/g' % (ROW, F),
+           '<div class="qf-head" data-wind="$3" data-mood="肃穆"><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 $3</span></div>'),
+        rx('/%s开板<\\/b><span class="sz-arct">%s · 第 ?([^<·]*?) ?天 · 风势 ?([^<·]*?)<\\/span><\\/div>/g' % (ROW, F),
+           '<div class="qf-head" data-wind="$3" data-mood=""><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 $3</span></div>'),
+        rx('/%s开板<\\/b><span class="sz-arct">%s · 第 ?([^<·]*?) ?天<\\/span><\\/div>/g' % (ROW, F),
+           '<div class="qf-head" data-wind="" data-mood=""><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 稳</span></div>'),
         # 名册（12-05 用户改了：ID 不预设、现场起，括号里写是谁，不用名册）：模型照旧写了也不显示
         rx('/%s名册<\\/b><span class="sz-arct">[^<]*<\\/span><\\/div>/g' % ROW, ''),
         # 热帖：帖号、地方、楼主、标题、热度，后头几楼
-        rx('/%s热<\\/b><span class="sz-arct">%s · %s · %s · %s · 热度 ?%s((?: · [^<]*)?)<\\/span><\\/div>/g' % (ROW, F, F, F, F, F),
+        rx('/%s热<\\/b><span class="sz-arct">%s · %s · %s · %s · 热度 ?([^<·]*?)( · [^<]*|)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
            '<div class="qf-hot"><div class="qh-h"><b class="qh-no">$1</b><b class="qh-w">$2</b><b class="qh-who">$3</b><i class="qh-heat">$5</i></div><b class="qh-t">$4</b><div class="qh-r">$6<i class="qh-e"></i></div></div>'),
         # 热帖底下那几楼：ID：一句（不用 ol、li：千风原插在分支那一块里，本体给分支的 li 画成大按钮）
         # 旅伴、主角写成 ID（名字）：括号那一截只给玩家看，另起一个小签
-        rx('/ · ([^<·：:（(]{1,16})(?:[（(]([^）)<·]{1,12})[）)])?[：:]([^<]*?)(?=(?: · [^<]*)?<i class="qh-e">)/g',
+        # 先认带括号名字的（这时候几楼都还是字，往后看得见 qh-e），再认不带的（往后看到的可能是已经换好的那一楼）
+        rx('/ · ([^<·：:（(]{1,16})[（(]([^）)<·]{1,12})[）)][：:]([^<]*?)(?=( · [^<]*|)<i class="qh-e">)/g',
            '<span class="qr"><b>$1</b><em class="qi">$2</em><i class="qc">：</i>$3</span>'),
+        rx('/ · ([^<·：:（(]{1,16})[：:]([^<]*?)(?=( · [^<]*|)<(i class="qh-e"|span class="qr"))/g',
+           '<span class="qr"><b>$1</b><em class="qi"></em><i class="qc">：</i>$2</span>'),
         # 别的帖
-        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s(?: · 回 ?([^<]*?))?<\\/span><\\/div>/g' % (ROW, F, F, F, F),
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s · 回 ?([^<·]*?)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
            '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b><i class="qp-re">$5</i></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s<\\/span><\\/div>/g' % (ROW, F, F, F, F),
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b><i class="qp-re"></i></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
         # 楼主、发帖人是旅伴或主角的，ID（名字）拆开
         rx('/(<b class="q[hp]-who">)([^<（(]{1,16})[（(]([^）)<]{1,12})[）)]<\\/b>/g', '$1$2</b><em class="qi">$3</em>'),
         # 板块：地方最后一个“·”后头那一截记成 data-b，样式照它挂小图标（BOARDS）
@@ -90,7 +101,8 @@ def regexes(css_url):
         rx('/<b class="q([hp])-who">((?:风之)?璐璐薇)<\\/b>/g', '<b class="q$1-who qlu">$2</b>'),
         rx('/<span class="qr"><b>((?:风之)?璐璐薇)<\\/b>/g', '<span class="qr qlu"><b>$1</b>'),
         # 关了：这一行不显示
-        rx('/%s关<\\/b>(?:<span class="sz-arct">[^<]*<\\/span>)?<\\/div>/g' % ROW, ''),
+        rx('/%s关<\\/b><span class="sz-arct">[^<]*<\\/span><\\/div>/g' % ROW, ''),
+        rx('/%s关<\\/b><\\/div>/g' % ROW, ''),
         # 整块从扩展页挪到正文页的分支底下，收成一栏：收着那一行写第几天和头一个热帖的标题
         rx('/(<div class="sz-choices"><ol>[\\s\\S]*?<\\/ol>)([\\s\\S]*?)<div class="sz-nw sz-mods" data-k="%s"><b class="sz-nwt"><i class="sz-ic"><\\/i>%s<\\/b>'
            '(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qn">([^<]*)|$))(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qh-t">([^<]*)|$))'
