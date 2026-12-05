@@ -32,7 +32,36 @@ def rx(regex, rep):
     return {'enabled': True, 'applyMode': 'front-end', 'messageRole': 'assistant', 'regex': regex, 'replaceString': rep}
 
 
+PR = '§MOD｜千风原｜'
+SUMMARY = '<summary><b class="sn-n">%s</b><span class="sn-d"></span><span class="sn-h"></span><small class="sn-o">展开</small></summary>' % N
+
+
+def pre_regexes():
+    """12-05 用户在平台上试：千风原原样进了扩展页，模组的正则一条没接上。12-05 那回探针（导进当前对话那一层）测出来模组排在本体后头，
+    换一种装法次序可能反过来。这一组认模型写的原始那几行（模组排在本体前头时才有），自己拼成那一栏、挪到最后一条分支底下；
+    模组排在本体后头时原始那几行早叫本体换掉了，这一组什么也不做，后头那一组照旧接手本体展开的 HTML。"""
+    return [
+        rx('/^%s(?:关|名册)[^\\n]*\\n?/gm' % PR, ''),
+        rx('/^%s开板｜([^｜\\n]*)｜第 ?([^｜\\n]*?) ?天(?:｜风势 ?([^｜\\n]*?))?(?:｜(肃穆))?[ \\t]*$/gm' % PR,
+           '<div class="qf-head" data-wind="$3" data-mood="$4"><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 $3</span></div>'),
+        rx('/^%s热｜([^｜\\n]*)｜([^｜\\n]*)｜([^｜\\n]*)｜([^｜\\n]*)｜热度 ?([^｜\\n]*?)((?:｜[^\\n]*)?)[ \\t]*$/gm' % PR,
+           '<div class="qf-hot"><div class="qh-h"><b class="qh-no">$1</b><b class="qh-w">$2</b><b class="qh-who">$3</b><i class="qh-heat">$5</i></div><b class="qh-t">$4</b><div class="qh-r">$6<i class="qh-e"></i></div></div>'),
+        rx('/^%s帖｜([^｜\\n]*)｜([^｜\\n]*)｜([^｜\\n]*)｜([^｜\\n]*?)(?:｜回 ?([^｜\\n]*?))?[ \\t]*$/gm' % PR,
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b><i class="qp-re">$5</i></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
+        # 楼与楼之间的全角竖线换成本体那样的“ · ”，后头认楼的那一条才对得上
+        rx('/｜(?=[^<\\n]*<i class="qh-e">)/g', ' · '),
+        # 几行并成一行，再整块挪到最后一条分支底下
+        rx('/(<\\/div>)\\n+(?=<div class="qf-(?:head|hot|post)")/g', '$1'),
+        rx('/(^§分支｜[^\\n]*\\n)(?![\\s\\S]*?^§分支｜)([\\s\\S]*?)^(<div class="qf-(?:head|hot|post)"[^\\n]*)\\n?/m',
+           '$1<details class="sz-net qf">%s<div class="sn-b">$3</div></details>\n$2' % SUMMARY),
+        rx('/<span class="sn-d"><\\/span>(?=[\\s\\S]*?class="qn">([^<]*))/', '<span class="sn-d">$1</span>'),
+        rx('/<span class="sn-h"><\\/span>(?=[\\s\\S]*?class="qh-t">([^<]*))/', '<span class="sn-h">$1</span>'),
+    ]
+
+
 def regexes(css_url):
+    # pre_regexes() 不用：本地照“模组排在本体前头”模拟过，插进去的 HTML 会被本体当成模型写的 HTML 剥掉标签，只剩一串字堆在分支里。
+    # 模组在本体前头时，模组什么 HTML 都插不进去（link 也一样），只能靠模组排在本体后头（12-05 探针在“当前对话”那一层测出来的次序）。
     return [
         # 开板那一行：日期、第几天、风势（稳、弱、断续），可带肃穆
         rx('/%s开板<\\/b><span class="sz-arct">%s · 第 ?([^<·]*?) ?天(?: · 风势 ?([^<·]*?))?(?: · (肃穆))?<\\/span><\\/div>/g' % (ROW, F),
