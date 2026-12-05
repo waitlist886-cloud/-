@@ -54,6 +54,18 @@ for (const dir of dirArg.split(',')) {
   await ev(`(async () => { const c = document.getElementById('conversation'); const els = [...document.querySelectorAll('#list > div')]; const last = els.sort((a, b) => a.offsetTop - b.offsetTop).pop(); c.scrollTop = last.offsetTop + 300; })()`);
   await sleep(6000);
   await send('LayerTree.enable'); await sleep(500);
+  if (process.env.INV) {          // 12-05：点一个页签，样式失效追踪按原因、节点分组
+    traceBuf.length = 0;
+    await send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['devtools.timeline', 'disabled-by-default-devtools.timeline.invalidationTracking'] } });
+    await ev(`API.clickTab(${JSON.stringify(process.env.INV)})`); await sleep(500);
+    await new Promise((res) => { traceDone = res; send('Tracing.end'); });
+    const by = {}, sel = {};
+    for (const e of traceBuf) { if (!/InvalidationTracking/.test(e.name)) continue; const d = e.args?.data || {}; const k = e.name.replace('InvalidationTracking', '') + '｜' + (d.reason || d.changedPseudo || d.changedAttribute || d.changedClass || '') ; by[k] = (by[k] || 0) + 1; for (const s of (d.selectors || [])) { const t = String(s.selector || s).slice(0, 90); sel[t] = (sel[t] || 0) + 1; } }
+    console.log(JSON.stringify(Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 15)));
+    console.log(JSON.stringify(Object.entries(sel).sort((a, b) => b[1] - a[1]).slice(0, 15)));
+    continue;
+  }
+  if (process.env.EVAL) { console.log(JSON.stringify(await ev(process.env.EVAL), null, 1)); continue; }          // 12-05：读页面里随便什么（结构、数）
   if (process.env.TAB) {          // 点页签那一下：样式重算碰了多少个元素、各花多少
     await send('Emulation.setCPUThrottlingRate', { rate: Number(cpuArg) });
     for (const k of process.env.TAB.split(',')) {
