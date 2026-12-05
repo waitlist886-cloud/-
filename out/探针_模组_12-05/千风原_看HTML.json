@@ -1,0 +1,82 @@
+{
+ "prompt": {
+  "systemPrompt": "",
+  "headPrompt": "",
+  "rearPrompt": "",
+  "lorebook": []
+ },
+ "assistantRegexReplace": [
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-mods\" data-k=\"千风原\"><b class=\"sz-nwt\"><i class=\"sz-ic\"><\\/i>千风原<\\/b>)/",
+   "replaceString": "【T6】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-choices\"><ol>)/",
+   "replaceString": "【T5】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">([^<]*?) · 第 ?([^<·]*?) ?天(?: · 风势 ?([^<·]*?))?(?: · (肃穆))?<\\/span><\\/div>)/",
+   "replaceString": "【T4】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">)/",
+   "replaceString": "【T3】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b>)/",
+   "replaceString": "【T2】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?data-m=\"千风原\")/",
+   "replaceString": "【T1】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/(千风原[\\s\\S]{0,1000})/",
+   "replaceString": "$1@@QFD@@$1@@QFE@@"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/<(?=[^@]*@@QFE@@)/g",
+   "replaceString": "‹"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/@@QFD@@/",
+   "replaceString": "<br><b>【千风原 HTML 开始】</b><br>"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/@@QFE@@/",
+   "replaceString": "<br><b>【千风原 HTML 结束】</b><br>"
+  }
+ ],
+ "injectStyles": "",
+ "voices": []
+}
