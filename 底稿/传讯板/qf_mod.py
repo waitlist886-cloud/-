@@ -51,6 +51,15 @@ def regexes(css_url):
            '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b><i class="qp-re">$5</i></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
         # 楼主、发帖人是旅伴或主角的，ID（名字）拆开
         rx('/(<b class="q[hp]-who">)([^<（(]{1,16})[（(]([^）)<]{1,12})[）)]<\\/b>/g', '$1$2</b><em class="qi">$3</em>'),
+        # 板块：地方最后一个“·”后头那一截记成 data-b，样式照它挂小图标（BOARDS）
+        rx('/<b class="q([hp])-w">([^<]*)·([^<·]{1,8})<\\/b>/g', '<b class="q$1-w" data-b="$3">$2·$3</b>'),
+        # 热度分三档：千以上狂风、百以上劲风、别的微风
+        rx('/<i class="qh-heat">(?=\\d{4}|[\\d.]+万)/g', '<i class="qh-heat" data-t="3">'),
+        rx('/<i class="qh-heat">(?=\\d{3}(?!\\d))/g', '<i class="qh-heat" data-t="2">'),
+        rx('/<i class="qh-heat">/g', '<i class="qh-heat" data-t="1">'),
+        # 璐璐薇本人上来（发帖人、楼里的 ID 写“璐璐薇”）：帖上一枚金羽、带祂的头像
+        rx('/<b class="q([hp])-who">((?:风之)?璐璐薇)<\\/b>/g', '<b class="q$1-who qlu">$2</b>'),
+        rx('/<span class="qr"><b>((?:风之)?璐璐薇)<\\/b>/g', '<span class="qr qlu"><b>$1</b>'),
         # 关了：这一行不显示
         rx('/%s关<\\/b>(?:<span class="sz-arct">[^<]*<\\/span>)?<\\/div>/g' % ROW, ''),
         # 整块从扩展页挪到正文页的分支底下，收成一栏：收着那一行写第几天和头一个热帖的标题
@@ -116,13 +125,132 @@ CSS = r'''/* 千风原（模组）：收着一行，点开是热帖和别的帖�
 '''
 
 
+# 12-05 美术（底稿/传讯板/美术/gen_qf_art.py 出的图，推图床 st8_qf）。图只在有千风原的回复里随样式一起载。
+# 板块图标的次序跟 gen_qf_art.ICONS 一样；认字写在后头的盖前头的（军情、情报都带“情”，具体的排后头）
+BOARDS = [
+    (4, '杂谈 闲聊 八卦 吐槽 日常 灌水 闲话'),
+    (11, '学 研究 书 术 知识 院'),
+    (0, '交易 集市 买卖 收购 出售 商 市 换'),
+    (1, '军 前线 防线 墙 哨 战况 战报 军情'),
+    (5, '传闻 消息 情报 爆料 新闻 小道'),
+    (6, '争鸣 辩 对线 论战 吵'),
+    (7, '告示 公告 广播 站台 通告 布告'),
+    (8, '组队 公会 招募 冒险 队'),
+    (9, '委托 任务 悬赏 赏'),
+    (2, '求助 求援 救 急'),
+    (3, '寻人 找人 走失 失散 寻'),
+    (10, '念 悼 平安 祈 祷 安息 报名'),
+]
+NICON = 12
+def wind(p):
+    return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='" + p +
+            "' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")
+GUST = {1: 'M4 12c5-3 10 3 16 0', 2: 'M4 9c5-3 10 3 16 0M4 15c5-3 10 3 16 0', 3: 'M3 7c5-3 10 3 15 0M3 12c6-3 11 3 18 0M5 17c4-2 8 2 12 0'}
+
+
+def art_css(A):
+    ic = []
+    for idx, words in BOARDS:
+        sel = ','.join('.custom-styles .sz-net.qf [data-b*="%s"]::before' % w for w in words.split())
+        ic.append('%s{background:url("%s") %.4f%% 0/%d00%% 100%% no-repeat}' % (sel, A['icons'], idx * 100 / (NICON - 1), NICON))
+    gust = '\n'.join('.custom-styles .qh-heat[data-t="%d"]::after{-webkit-mask-image:url("%s");mask-image:url("%s")}' % (t, wind(p), wind(p)) for t, p in GUST.items())
+    return ('''
+/* ---------- 12-05 美术：横幅、徽记、羽叶、板块图标、风势、璐璐薇 ---------- */
+/* 收着那一行：徽记换成金色风羽印，右边垫一截千风原 */
+.custom-styles .sz-net.qf>summary{position:relative;background:linear-gradient(90deg,color-mix(in srgb,var(--fm-bg2,#1c1a33) 96%,transparent) 0%,color-mix(in srgb,var(--fm-bg2,#1c1a33) 90%,transparent) 48%,color-mix(in srgb,var(--fm-bg2,#1c1a33) 55%,transparent) 100%),url("@BANNER_M@") right 0 center/auto 230% no-repeat}
+.custom-styles .sz-net.qf .sn-n{padding-left:26px}
+.custom-styles .sz-net.qf .sn-n::before{width:21px;height:21px;margin-top:-11px;background:url("@SEAL@") center/contain no-repeat;-webkit-mask:none;mask:none;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fm-acc2,#f0d48c) 45%,transparent))}
+.custom-styles .sz-net.qf[open]>summary{background:color-mix(in srgb,var(--fm-bg2,#1c1a33) 96%,transparent)}
+/* 点开：头上一张千风原的横幅，开板的日子写在左边 */
+.custom-styles .sz-net.qf .sn-b{padding-top:0}
+.custom-styles .qf-head{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:end;gap:0 12px;min-height:122px;margin:0 -12px 4px;padding:14px 18px 12px;opacity:1;font-size:.8em;
+  background:linear-gradient(90deg,rgba(8,10,26,.82) 0%,rgba(8,10,26,.5) 34%,rgba(8,10,26,0) 62%),linear-gradient(0deg,color-mix(in srgb,var(--fm-bg2,#1c1a33) 92%,transparent) 0%,transparent 38%),url("@BANNER@") center 46%/cover no-repeat;
+  border-top:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 30%,transparent)}
+.custom-styles .qf-head .qn{grid-column:1;grid-row:1;font-size:1.7em;font-weight:700;letter-spacing:.08em;color:#fff6dc;text-shadow:0 1px 8px rgba(0,0,0,.65),0 0 14px color-mix(in srgb,var(--fm-acc2,#f0d48c) 45%,transparent)}
+.custom-styles .qf-head .qd{grid-column:1;grid-row:2;opacity:.85;color:#eef2ff;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.custom-styles .qf-head .qw{position:absolute;top:10px;right:12px;margin:0;padding:2px 10px 2px 24px;border-radius:999px;color:#eef6ff;background:rgba(8,10,26,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(2px)}
+.custom-styles .qf-head .qw::before{content:"";position:absolute;left:8px;top:50%;width:13px;height:13px;margin-top:-6.5px;background:currentColor;-webkit-mask:url("''' + wind(GUST[3]) + '''") center/contain no-repeat;mask:url("''' + wind(GUST[3]) + '''") center/contain no-repeat}
+.custom-styles .qf-head[data-wind="弱"] .qw::before{-webkit-mask-image:url("''' + wind(GUST[1]) + '''");mask-image:url("''' + wind(GUST[1]) + '''");opacity:.7}
+.custom-styles .qf-head[data-wind="断续"] .qw::before{-webkit-mask-image:url("''' + wind(GUST[2]) + '''");mask-image:url("''' + wind(GUST[2]) + '''");opacity:.55}
+.custom-styles .qf-head[data-wind="断续"]{filter:saturate(.55) brightness(.9)}
+.custom-styles .qf-head[data-mood="肃穆"]{background-image:linear-gradient(90deg,rgba(6,7,12,.84) 0%,rgba(6,7,12,.5) 36%,rgba(6,7,12,0) 64%),linear-gradient(0deg,rgba(14,16,22,.92) 0%,transparent 38%),url("@MUTE@")}
+.custom-styles .qf-head[data-mood="肃穆"] .qn{color:#e9ecf2;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"])>summary{background-image:linear-gradient(90deg,rgba(14,16,22,.97) 0%,rgba(14,16,22,.9) 48%,rgba(14,16,22,.55) 100%),url("@MUTE_M@")}
+/* 点开那一下，两根羽毛从横幅上掠过去（只播一回，播完不留层；风势断续、肃穆、减弱动画都不播） */
+.custom-styles .qf-head::before,.custom-styles .qf-head::after{content:"";position:absolute;pointer-events:none;width:64px;height:64px;left:-80px;top:18px;opacity:0;background:url("@FEATHER@") center/contain no-repeat}
+.custom-styles .qf-head::after{width:42px;height:42px;top:56px}
+@media (prefers-reduced-motion:no-preference){
+.custom-styles .sz-net.qf[open] .qf-head:not([data-mood="肃穆"]):not([data-wind="断续"])::before{animation:qf-gust 1.9s cubic-bezier(.3,.6,.4,1) .1s 1 backwards}
+.custom-styles .sz-net.qf[open] .qf-head:not([data-mood="肃穆"]):not([data-wind="断续"])::after{animation:qf-gust2 2.3s cubic-bezier(.3,.6,.4,1) .35s 1 backwards}
+}
+@keyframes qf-gust{0%{opacity:0;transform:translate(0,22px) rotate(-30deg)}18%{opacity:.95}100%{opacity:0;transform:translate(min(820px,92vw),-26px) rotate(25deg)}}
+@keyframes qf-gust2{0%{opacity:0;transform:translate(0,10px) rotate(10deg)}20%{opacity:.8}100%{opacity:0;transform:translate(min(700px,80vw),-40px) rotate(-30deg)}}
+/* 热帖：右上角一根淡淡的羽叶；热度前头三档风 */
+.custom-styles .qf-hot{position:relative;overflow:hidden}
+.custom-styles .qf-hot>*{position:relative}
+.custom-styles .qf-hot::before{content:"";position:absolute;right:-26px;top:-30px;width:150px;height:150px;background:url("@FEATHER@") center/contain no-repeat;opacity:.09;transform:rotate(24deg);pointer-events:none}
+.custom-styles .qh-heat{display:inline-flex;align-items:center;gap:3px}
+.custom-styles .qh-heat::after{content:"";order:-1;width:14px;height:14px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+''' + gust + '''
+.custom-styles .qh-heat[data-t="3"]{opacity:1;color:var(--fm-acc2,#f0d48c);font-weight:700;text-shadow:0 0 8px color-mix(in srgb,var(--fm-acc2,#f0d48c) 50%,transparent)}
+.custom-styles .qh-heat[data-t="2"]{opacity:.85;color:var(--fm-acc2,#f0d48c)}
+/* 板块小图标：照 data-b 认字，认不出的垫风羽印 */
+.custom-styles .qh-w,.custom-styles .qp-w{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.custom-styles .qh-h,.custom-styles .qp-h{flex-wrap:wrap;row-gap:4px}
+.custom-styles .qh-who,.custom-styles .qp-who,.custom-styles .qh-heat,.custom-styles .qp-re{white-space:nowrap}
+.custom-styles .qh-w::before,.custom-styles .qp-w::before{content:"";flex:none;width:17px;height:17px;margin:-3px 0 -3px -3px;background:url("@SEAL@") center/72% no-repeat;opacity:.95}
+''' + '\n'.join(ic) + '''
+/* 璐璐薇本人：头像（祂的表情图第二格）、名字后一枚金羽，整帖带一点风的青金 */
+.custom-styles .sz-net.qf .qlu{display:inline-flex;align-items:center;gap:5px;color:#d9f5c8;font-weight:700;opacity:1}
+.custom-styles .sz-net.qf .qlu::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:url("@LULU@") 50% 0/300% 300% no-repeat;box-shadow:0 0 0 1px #e9d488,0 0 8px rgba(190,240,170,.55)}
+.custom-styles .sz-net.qf .qlu::after{content:"";flex:none;width:13px;height:13px;background:url("@SEAL@") center/contain no-repeat}
+.custom-styles .qh-r .qr.qlu{display:block}
+.custom-styles .qh-r .qr.qlu b{display:inline-flex;align-items:center;gap:5px;color:#d9f5c8;opacity:1}
+.custom-styles .qh-r .qr.qlu b::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:url("@LULU@") 50% 0/300% 300% no-repeat;box-shadow:0 0 0 1px #e9d488}
+.custom-styles .qf-post:has(.qp-who.qlu),.custom-styles .qf-hot:has(.qh-who.qlu){border-left-color:#bfe8a6;background:linear-gradient(100deg,rgba(150,210,140,.14),rgba(240,212,140,.08) 60%,transparent),color-mix(in srgb,var(--fm-bg2,#1c1a33) 70%,#000 30%);box-shadow:inset 0 0 0 1px rgba(200,235,170,.22)}
+/* 手机：横幅矮一截、换小图 */
+@media (max-width:640px){
+.custom-styles .qf-head{min-height:92px;padding:10px 14px 9px;background-image:linear-gradient(90deg,rgba(8,10,26,.82) 0%,rgba(8,10,26,.45) 45%,rgba(8,10,26,0) 75%),linear-gradient(0deg,color-mix(in srgb,var(--fm-bg2,#1c1a33) 92%,transparent) 0%,transparent 40%),url("@BANNER_M@")}
+.custom-styles .qf-head[data-mood="肃穆"]{background-image:linear-gradient(90deg,rgba(6,7,12,.84) 0%,rgba(6,7,12,.5) 45%,rgba(6,7,12,0) 75%),linear-gradient(0deg,rgba(14,16,22,.92) 0%,transparent 40%),url("@MUTE_M@")}
+.custom-styles .qf-head .qn{font-size:1.45em}
+.custom-styles .qf-head .qw{top:8px;right:8px}
+.custom-styles .qf-hot::before{width:110px;height:110px}
+}
+''').replace('@BANNER@', A['banner']).replace('@BANNER_M@', A['banner_m']).replace('@MUTE@', A['banner_mute']).replace('@MUTE_M@', A['banner_mute_m']) \
+        .replace('@SEAL@', A['seal']).replace('@FEATHER@', A['feather']).replace('@LULU@', A['lulu'])
+
+
+LULU_FACE = 'https://cdn.jsdelivr.net/gh/waitlist886-cloud/aldran-img@30ec5d517b23761e5149c9123b5871d4d72964fa/face_gwp_lixian.webp'
+ARTDIR = os.path.join(ROOT, '底稿', '状态栏', 'comfy', 'out', '千风原', 'web')
+GH = os.path.join(ROOT, '底稿', '状态栏', 'comfy', 'out', '图床', 'gh_st8_qf.json')
+NAMES = {'banner': 'qf_banner.webp', 'banner_m': 'qf_banner_m.webp', 'banner_mute': 'qf_banner_mute.webp', 'banner_mute_m': 'qf_banner_mute_m.webp',
+         'seal': 'qf_seal.webp', 'feather': 'qf_feather.webp', 'icons': 'qf_icons.webp'}
+
+
+def art_urls(local):
+    """local：本机文件地址给 render.mjs 测；不然照 gh_img_up 写的清单取钉在提交上的地址"""
+    if local:
+        A = {k: 'file:///' + os.path.join(ARTDIR, v).replace('\\', '/') for k, v in NAMES.items()}
+        A['lulu'] = 'file:///' + os.path.join(ROOT, '底稿', '状态栏', 'comfy', 'out', '立绘_神明', 'art', 'face_gwp_lixian.webp').replace('\\', '/')
+        return A
+    man = json.load(open(GH, encoding='utf-8'))
+    A = {}
+    for k, v in NAMES.items():
+        if v not in man:
+            raise SystemExit('图床清单里没有 %s（先 gh_img_up.py st8_qf）' % v)
+        A[k] = man[v]['url']
+    A['lulu'] = LULU_FACE
+    return A
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
     ap.add_argument('--ver', default='12-05d')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
+    ap.add_argument('--noart', action='store_true', help='不带美术（图还没推的时候）')
     a = ap.parse_args()
-    css = CSS
+    css = CSS if a.noart else CSS + art_css(art_urls(a.local))
     sha = hashlib.sha256(css.encode('utf-8')).hexdigest()[:12]
     fn = 'aldran_qf_%s.css' % sha
     open(os.path.join(CSSOUT, fn), 'w', encoding='utf-8', newline='').write(css)
