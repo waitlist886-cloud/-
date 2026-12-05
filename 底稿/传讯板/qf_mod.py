@@ -75,20 +75,46 @@ def regexes(css_url):
         # 名册（12-05 用户改了：ID 不预设、现场起，括号里写是谁，不用名册）：模型照旧写了也不显示
         rx('/%s名册<\\/b><span class="sz-arct">[^<]*<\\/span><\\/div>/g' % ROW, ''),
         # 热帖：帖号、地方、楼主、标题、热度，后头几楼
-        rx('/%s热<\\/b><span class="sz-arct">%s · %s · %s · %s · 热度 ?([^<·]*?)( · [^<]*|)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
-           '<div class="qf-hot"><div class="qh-h"><b class="qh-no">$1</b><b class="qh-w">$2</b><b class="qh-who">$3</b><i class="qh-heat">$5</i></div><b class="qh-t">$4</b><div class="qh-r">$6<i class="qh-e"></i></div></div>'),
-        # 热帖底下那几楼：ID：一句（不用 ol、li：千风原插在分支那一块里，本体给分支的 li 画成大按钮）
+        # 12-05 用户：“可不可以进一步做成能够点开每一个帖子看回复”。有楼的帖，标题（别的帖连正文）收在一个能点开的 details 里，点开才看得见楼
+        # 一帖的样子：头一行（板块、发帖人、热度）；能点开的 details 里 summary 只套一层 qf-sm，标题、正文、底下一排（赞踩转、回帖数、看回复）都在 qf-sm 里
+        # （本体有一条 details:not([open])>summary 的通用样式带 !important，生成时的等待动画也挂在 summary 的前后伪元素上，所以 summary 自己不画东西）
+        rx('/%s热<\\/b><span class="sz-arct">%s · %s · %s · %s · 热度 ?([^<·]*?)( · [^<]*)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
+           '<div class="qf-hot"><div class="qh-h"><b class="qh-no">$1</b><b class="qh-w">$2</b><b class="qh-who">$3</b><i class="qh-heat">$5</i></div>'
+           '<details class="qf-pd"><summary><span class="qf-sm"><b class="qh-t">$4</b><span class="qf-act"><small class="qf-more"></small></span></span></summary>'
+           '<div class="qh-r">$6<i class="qh-e"></i></div></details></div>'),
+        rx('/%s热<\\/b><span class="sz-arct">%s · %s · %s · %s · 热度 ?([^<·]*?)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
+           '<div class="qf-hot"><div class="qh-h"><b class="qh-no">$1</b><b class="qh-w">$2</b><b class="qh-who">$3</b><i class="qh-heat">$5</i></div><b class="qh-t">$4</b></div>'),
+        # 别的帖：地方｜发帖人｜标题｜正文｜回 n｜赞踩转｜楼…。模型有时漏了正文那一格（12-05 平台上见过），回帖数要是数字开头才认
+        # 次序要紧：四格带楼 → 四格带回帖数 → 三格带楼 → 三格带回帖数 → 四格 → 三格（赞踩转算在“楼”那一截里，后头另一条挪出来）
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s · 回 ?(\\d[^<·]*?)( · [^<]*)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div>'
+           '<details class="qf-pd"><summary><span class="qf-sm"><b class="qp-t">$3</b><span class="qp-x">$4</span><span class="qf-act"><i class="qa-cm">$5</i><small class="qf-more"></small></span></span></summary>'
+           '<div class="qh-r">$6<i class="qh-e"></i></div></details></div>'),
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s · 回 ?(\\d[^<·]*?)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div><b class="qp-t">$3</b><span class="qp-x">$4</span><span class="qf-act"><i class="qa-cm">$5</i></span></div>'),
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · 回 ?(\\d[^<·]*?)( · [^<]*)<\\/span><\\/div>/g' % (ROW, F, F, F),
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div>'
+           '<details class="qf-pd"><summary><span class="qf-sm"><b class="qp-t">$3</b><span class="qf-act"><i class="qa-cm">$4</i><small class="qf-more"></small></span></span></summary>'
+           '<div class="qh-r">$5<i class="qh-e"></i></div></details></div>'),
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · 回 ?(\\d[^<·]*?)<\\/span><\\/div>/g' % (ROW, F, F, F),
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div><b class="qp-t">$3</b><span class="qf-act"><i class="qa-cm">$4</i></span></div>'),
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s<\\/span><\\/div>/g' % (ROW, F, F, F, F),
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
+        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s<\\/span><\\/div>/g' % (ROW, F, F, F),
+           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div><b class="qp-t">$3</b></div>'),
+        # 赞踩转：在“楼”那一截的头上，挪到底下那一排（看回复前头）
+        rx('/<small class="qf-more"><\\/small><\\/span><\\/span><\\/summary><div class="qh-r"> · 赞 ?(\\d+) ?踩 ?(\\d+) ?转 ?(\\d+)/g',
+           '<i class="qa-up">$1</i><i class="qa-dn">$2</i><i class="qa-rt">$3</i><small class="qf-more"></small></span></span></summary><div class="qh-r">'),
+        # 两块小标题：当期热门、最新（各插在头一帖前头）
+        rx('/<div class="qf-hot">/', '<div class="qf-sec qs-hot">当期热门</div><div class="qf-hot">'),
+        rx('/<div class="qf-post">/', '<div class="qf-sec qs-new">最新</div><div class="qf-post">'),
+        # 楼：ID：一句（热帖和别的帖都用；不用 ol、li：千风原插在分支那一块里，本体给分支的 li 画成大按钮）
         # 旅伴、主角写成 ID（名字）：括号那一截只给玩家看，另起一个小签
         # 先认带括号名字的（这时候几楼都还是字，往后看得见 qh-e），再认不带的（往后看到的可能是已经换好的那一楼）
         rx('/ · ([^<·：:（(]{1,16})[（(]([^）)<·]{1,12})[）)][：:]([^<]*?)(?=( · [^<]*|)<i class="qh-e">)/g',
            '<span class="qr"><b>$1</b><em class="qi">$2</em><i class="qc">：</i>$3</span>'),
         rx('/ · ([^<·：:（(]{1,16})[：:]([^<]*?)(?=( · [^<]*|)<(i class="qh-e"|span class="qr"))/g',
            '<span class="qr"><b>$1</b><em class="qi"></em><i class="qc">：</i>$2</span>'),
-        # 别的帖
-        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s · 回 ?([^<·]*?)<\\/span><\\/div>/g' % (ROW, F, F, F, F),
-           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b><i class="qp-re">$5</i></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
-        rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s · %s<\\/span><\\/div>/g' % (ROW, F, F, F, F),
-           '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b><i class="qp-re"></i></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
         # 楼主、发帖人是旅伴或主角的，ID（名字）拆开
         rx('/(<b class="q[hp]-who">)([^<（(]{1,16})[（(]([^）)<]{1,12})[）)]<\\/b>/g', '$1$2</b><em class="qi">$3</em>'),
         # 板块：地方最后一个“·”后头那一截记成 data-b，样式照它挂小图标（BOARDS）
@@ -100,6 +126,12 @@ def regexes(css_url):
         # 璐璐薇本人上来（发帖人、楼里的 ID 写“璐璐薇”）：帖上一枚金羽、带祂的头像
         rx('/<b class="q([hp])-who">((?:风之)?璐璐薇)<\\/b>/g', '<b class="q$1-who qlu">$2</b>'),
         rx('/<span class="qr"><b>((?:风之)?璐璐薇)<\\/b>/g', '<span class="qr qlu"><b>$1</b>'),
+        # 楼主出来回：楼里的 ID 跟发帖人一样的挂“楼主”（一回一帖标一楼，过三回）
+    ] + [rx('/(<b class="q[hp]-who">([^<]{1,16})<\\/b>(?:(?!class="qf-(?:hot|post)")[\\s\\S])*?<span class="qr"><b>)\\2<\\/b>/g',
+            '$1$2<i class="qop">楼主</i></b>')] * 3 + [
+        # 首字头像（璐璐薇的另有祂的表情图）
+        rx('/<b class="q([hp])-who">([^<])/g', '<b class="q$1-who"><i class="qav">$2</i>$2'),
+        rx('/<span class="qr"><b>([^<])/g', '<span class="qr"><i class="qav">$1</i><b>$1'),
         # 关了：这一行不显示
         rx('/%s关<\\/b><span class="sz-arct">[^<]*<\\/span><\\/div>/g' % ROW, ''),
         rx('/%s关<\\/b><\\/div>/g' % ROW, ''),
@@ -144,17 +176,70 @@ CSS = r'''/* 千风原（模组）：收着一行，点开是热帖和别的帖�
 .custom-styles .qp-re:not(:empty)::before{content:"回 "}
 .custom-styles .qh-t,.custom-styles .qp-t{font-size:.95em;margin-top:2px}
 .custom-styles .qp-x{font-size:.88em;opacity:.85;line-height:1.6}
+/* 12-05 一帖一帖点开看楼。summary 自己不画东西（本体 details:not([open])>summary 那条通用样式带 !important，生成时的等待动画挂在 summary 的伪元素上），
+   一律压回去；标题、正文、底下一排都在里头的 qf-sm 里 */
+.custom-styles .sz-net.qf details.qf-pd{display:block;margin:0;padding:0;border:0;background:none}
+.custom-styles .sz-net.qf details.qf-pd>summary{display:block!important;position:static!important;padding:0!important;margin:0!important;min-height:0!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;animation:none!important;font-size:inherit!important;letter-spacing:normal!important;color:inherit!important;text-align:left!important;cursor:pointer;list-style:none;user-select:none}
+.custom-styles .sz-net.qf details.qf-pd>summary::before,.custom-styles .sz-net.qf details.qf-pd>summary::after{content:none!important;display:none!important}
+.custom-styles .sz-net.qf details.qf-pd>summary::-webkit-details-marker{display:none}
+.custom-styles .sz-net.qf .qf-sm{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.custom-styles .sz-net.qf details.qf-pd>.qh-r{margin-top:9px}
+/* 底下一排：赞、踩、转、回，最右一枚看回复 */
+.custom-styles .sz-net.qf .qf-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:7px;font-size:.78em;line-height:1.4}
+.custom-styles .sz-net.qf .qf-act i{font-style:normal;display:inline-flex;align-items:center;gap:5px;font-weight:600;font-variant-numeric:tabular-nums}
+.custom-styles .sz-net.qf .qf-act i::before{content:"";flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:var(--qic) center/contain no-repeat;mask:var(--qic) center/contain no-repeat}
+.custom-styles .sz-net.qf .qa-up{--qic:url("@IC_UP@");color:#ff9a6e}
+.custom-styles .sz-net.qf .qa-dn{--qic:url("@IC_UP@");color:#93a6cc}
+.custom-styles .sz-net.qf .qa-dn::before{transform:scaleY(-1)}
+.custom-styles .sz-net.qf .qa-rt{--qic:url("@IC_RT@");color:#7fd6bd}
+.custom-styles .sz-net.qf .qa-cm{--qic:url("@IC_CM@");color:var(--fm-acc2,#f0d48c);order:4}
+.custom-styles .sz-net.qf .qa-cm:empty{display:none}
+.custom-styles .sz-net.qf .qf-more{order:5;margin-left:auto;padding:2px 11px;border-radius:999px;font-size:.95em;color:var(--fm-acc2,#f0d48c);border:1px solid color-mix(in srgb,var(--fm-acc,#c9a86a) 50%,transparent);background:color-mix(in srgb,var(--fm-acc,#c9a86a) 12%,transparent);white-space:nowrap}
+.custom-styles .sz-net.qf .qf-more::before{content:"看回复 ▾"}
+.custom-styles .sz-net.qf details.qf-pd[open] .qf-more::before{content:"收起 ▴"}
+.custom-styles .sz-net.qf details.qf-pd>summary:hover .qf-more{background:color-mix(in srgb,var(--fm-acc,#c9a86a) 24%,transparent)}
+.custom-styles .sz-net.qf details.qf-pd:not(:has(.qr)) .qf-more{display:none}
+.custom-styles .sz-net.qf details.qf-pd:not(:has(.qr))>summary{cursor:default}
+/* 两块小标题 */
+.custom-styles .sz-net.qf .qf-sec{display:flex;align-items:center;gap:8px;margin:8px 2px -2px;font-size:.8em;font-weight:800;letter-spacing:.2em;color:var(--fm-acc2,#f0d48c)}
+.custom-styles .sz-net.qf .qf-sec::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("@IC_FIRE@") center/contain no-repeat;mask:url("@IC_FIRE@") center/contain no-repeat}
+.custom-styles .sz-net.qf .qf-sec.qs-hot{color:#ffa24d}
+.custom-styles .sz-net.qf .qf-sec.qs-new::before{-webkit-mask-image:url("@IC_NEW@");mask-image:url("@IC_NEW@")}
+.custom-styles .sz-net.qf .qf-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,currentColor 55%,transparent),transparent)}
+/* 热门名次 */
+.custom-styles .sz-net.qf .sn-b{counter-reset:qfr}
+.custom-styles .sz-net.qf .qf-hot{counter-increment:qfr}
+.custom-styles .sz-net.qf .qf-hot .qh-no::before{content:"热门 " counter(qfr);margin-right:7px;padding:1px 8px;border-radius:5px;background:linear-gradient(90deg,#ff6a3d,#ffb347);color:#2a1206;font-weight:800;letter-spacing:.06em}
+.custom-styles .sz-net.qf .qs-hot+.qf-hot .qh-no::before{box-shadow:0 0 10px rgba(255,120,60,.55)}
+/* 首字头像，颜色轮着换 */
+.custom-styles .sz-net.qf .qav{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin-right:-2px;border-radius:50%;font-style:normal;font-weight:800;font-size:.78em;line-height:1;color:#1d1830;background:hsl(var(--qh,38) 72% 74%);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.custom-styles .sz-net.qf :nth-child(5n+2)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n+2)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n+2) .qav{--qh:200}
+.custom-styles .sz-net.qf :nth-child(5n+3)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n+3)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n+3) .qav{--qh:150}
+.custom-styles .sz-net.qf :nth-child(5n+4)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n+4)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n+4) .qav{--qh:330}
+.custom-styles .sz-net.qf :nth-child(5n)>.qh-h .qav,.custom-styles .sz-net.qf :nth-child(5n)>.qp-h .qav,.custom-styles .sz-net.qf .qr:nth-child(5n) .qav{--qh:265}
+.custom-styles .sz-net.qf .qh-r .qav{width:19px;height:19px;font-size:.72em;margin-right:5px;vertical-align:-3px}
+.custom-styles .sz-net.qf :is(.qh-who,.qp-who){display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.custom-styles .sz-net.qf :is(.qh-who,.qp-who) .qav{margin-right:0}
+/* 标题一个颜色（能点开的那几帖本体会染成金色） */
+.custom-styles .sz-net.qf :is(.qh-t,.qp-t){color:#f4ecd8!important;font-weight:700}
+/* 璐璐薇那一楼：楼层号照常在右边，金羽挪到祂名字后头 */
+.custom-styles .sz-net.qf .qh-r .qr.qlu::after{content:counter(qfl) "楼";background:none;width:auto;height:auto;display:block}
+.custom-styles .sz-net.qf .qh-r .qr.qlu b::after{content:"";flex:none;width:13px;height:13px;margin-left:2px;background:url("@SEAL_REPLY@") center/contain no-repeat}
+/* 楼主、楼层号 */
+.custom-styles .sz-net.qf .qop{font-style:normal;font-size:.72em;font-weight:700;margin-left:5px;padding:0 5px;border-radius:4px;background:#e0574f;color:#fff;vertical-align:1px}
+.custom-styles .sz-net.qf .qh-r{counter-reset:qfl}
+.custom-styles .sz-net.qf .qh-r .qr{counter-increment:qfl;position:relative;padding-right:40px}
+.custom-styles .sz-net.qf .qh-r .qr::after{content:counter(qfl) "楼";position:absolute;right:0;top:3px;font-size:.78em;opacity:.42;font-variant-numeric:tabular-nums}
 .custom-styles .qh-r{margin:2px 0 0;padding:0 0 0 10px;border-left:1px dashed color-mix(in srgb,var(--fm-acc,#c9a86a) 35%,transparent);display:flex;flex-direction:column;gap:2px}
 .custom-styles .qh-r:not(:has(.qr)){display:none}
 .custom-styles .qh-r .qr{display:block;font-size:.86em;line-height:1.55;opacity:.9}
+.custom-styles .qh-r .qr+.qr{padding-top:4px;border-top:1px dotted color-mix(in srgb,var(--fm-acc,#c9a86a) 18%,transparent)}
 .custom-styles .qh-r .qr b{font-weight:600;color:var(--fm-acc2,#f0d48c);margin-right:6px;opacity:.85}
 .custom-styles .qh-r .qc{font-style:normal;margin-right:4px;opacity:.6}
 /* ID（名字）：括号里的名字只给玩家看，世上的人只看得见 ID */
 .custom-styles .sz-net.qf em.qi{font-style:normal;font-size:.74em;font-weight:500;padding:0 6px;margin-left:5px;border-radius:4px;border:1px dashed color-mix(in srgb,var(--fm-acc2,#f0d48c) 55%,transparent);color:var(--fm-acc2,#f0d48c);opacity:.8;vertical-align:1px}
 .custom-styles .sz-net.qf em.qi:empty{display:none}
 .custom-styles .sz-net.qf em.qi::before{content:"是 "}
-.custom-styles .qf-hot+.qf-post{margin-top:6px}
-.custom-styles .qf-hot+.qf-post::before{content:"别的帖";display:block;font-size:.72em;letter-spacing:.2em;opacity:.5;margin:-2px 0 4px}
 /* 风势弱、断续：字发虚、边断开；肃穆：整栏暗下去，金色退成灰 */
 .custom-styles .sz-net.qf:has(.qf-head[data-wind="弱"]) .sn-b{filter:saturate(.7)}
 .custom-styles .sz-net.qf:has(.qf-head[data-wind="断续"]){border-style:dashed}
@@ -187,6 +272,21 @@ def wind(p):
     return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='" + p +
             "' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")
 GUST = {1: 'M4 12c5-3 10 3 16 0', 2: 'M4 9c5-3 10 3 16 0M4 15c5-3 10 3 16 0', 3: 'M3 7c5-3 10 3 15 0M3 12c6-3 11 3 18 0M5 17c4-2 8 2 12 0'}
+
+
+def svg(path, rule=''):
+    return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath " + rule + "d='" + path +
+            "' fill='black'/%3E%3C/svg%3E")
+
+
+# 论坛那一排的小图标（12-05 用户：“更像一个真正的论坛...点赞，点踩，转发，热门这些”）
+ICONS = {
+    '@IC_UP@': svg('M2 9h4v12H2zM8 21V9.6l5.2-7c.9-1.1 2.7-.4 2.5 1L15 8h5.1c1.3 0 2.2 1.2 1.9 2.4l-2 8.1c-.3 1.4-1.5 2.5-3 2.5z'),
+    '@IC_RT@': svg('M17 1l4 4-4 4V6H7a3 3 0 0 0-3 3v2H2V9a5 5 0 0 1 5-5h10zM7 23l-4-4 4-4v3h10a3 3 0 0 0 3-3v-2h2v2a5 5 0 0 1-5 5H7z'),
+    '@IC_CM@': svg('M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'),
+    '@IC_FIRE@': svg('M12 1.5c1.2 4.2 6.5 6.4 6.5 12.6A6.5 6.5 0 0 1 5.5 14c0-3.2 1.8-5.3 3-7.4.2 2.2 1.2 3.6 2.5 3.9-.3-3.3.1-6.3 1-9z'),
+    '@IC_NEW@': svg('M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zM11 6h2v5.6l3.8 2.2-1 1.7L11 12.8z', "fill-rule='evenodd' "),
+}
 
 
 def art_css(A):
@@ -291,7 +391,14 @@ def main():
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没推的时候）')
     a = ap.parse_args()
-    css = CSS if a.noart else CSS + art_css(art_urls(a.local))
+    base = CSS
+    for k, v in ICONS.items():
+        base = base.replace(k, v)
+    if a.noart:
+        css = base.replace('@SEAL_REPLY@', '')
+    else:
+        A = art_urls(a.local)
+        css = base.replace('@SEAL_REPLY@', A['seal']) + art_css(A)
     sha = hashlib.sha256(css.encode('utf-8')).hexdigest()[:12]
     fn = 'aldran_qf_%s.css' % sha
     open(os.path.join(CSSOUT, fn), 'w', encoding='utf-8', newline='').write(css)
