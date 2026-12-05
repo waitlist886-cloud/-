@@ -49,30 +49,49 @@ await send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceSc
 
 // 页里用的：取一个元素（连两个伪元素）的全部值
 const SNAP = `window.__snap=(full)=>{const V=${JSON.stringify(VARS)};const P=[...getComputedStyle(document.body)].filter(p=>!/^animation/.test(p));
-const val=(cs)=>P.map(p=>cs.getPropertyValue(p)).join('\\u0001')+'\\u0002'+V.map(v=>{const x=cs.getPropertyValue(v);return /\\binfinite\\b/.test(x)?(x.split(/,(?![^(]*\\))/).filter(t=>!/\\binfinite\\b/.test(t)).join(',').trim()||'none'):x}).join('\\u0001');
+const EQ=${opt.eq?1:0},GEO=${opt.geo?1:0};const nz=(p,x)=>!EQ?x:(p==='transform'&&/^(none|matrix\(1, 0, 0, 1, 0, 0\)|matrix3d\(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -?[\d.]+, 0, 0, 0, 1\))$/.test(x))?'none':(p==='translate'&&/^(none|0px( 0px)*)$/.test(x))?'none':(p==='scale'&&/^(none|1( 1)*)$/.test(x))?'none':x;
+const geo=(e)=>{if(!GEO)return '';const r=e.getBoundingClientRect();return '|框'+[r.left,r.top,r.width,r.height].map(v=>Math.round(v*2)/2).join(',')};
+const val=(cs)=>P.map(p=>nz(p,cs.getPropertyValue(p))).join('\\u0001')+'\\u0002'+V.map(v=>{const x=cs.getPropertyValue(v);return /\\binfinite\\b/.test(x)?(x.split(/,(?![^(]*\\))/).filter(t=>!/\\binfinite\\b/.test(t)).join(',').trim()||'none'):x}).join('\\u0001');
 const h=(s)=>{let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return x>>>0};
 const out=[];for(const m of document.querySelectorAll('[data-cmpm]')){const els=[m,...m.getElementsByTagName('*')];
 const pv=(e,ps)=>{const cs=getComputedStyle(e,ps);const c=cs.getPropertyValue('content');return c==='none'||c==='normal'?c:val(cs)};
-out.push(els.map(e=>{const cs=getComputedStyle(e);const s=e.getClientRects().length?val(cs)+'|'+pv(e,'::before')+'|'+pv(e,'::after'):'不显示 '+cs.display;return full?s:h(s)}))}return out};
+out.push(els.map(e=>{const cs=getComputedStyle(e);const s=e.getClientRects().length?val(cs)+'|'+pv(e,'::before')+'|'+pv(e,'::after')+geo(e):'不显示 '+cs.display;return full?s:h(s)}))}return out};
 window.__detail=(mi,ei)=>{const m=document.querySelectorAll('[data-cmpm]')[mi];const e=[m,...m.getElementsByTagName('*')][ei];const V=${JSON.stringify(VARS)};const P=[...getComputedStyle(document.body)].filter(p=>!/^animation/.test(p)).concat(V);
-const r={};for(const ps of ['','::before','::after']){const cs=getComputedStyle(e,ps||null);for(const p of P)r[ps+p]=cs.getPropertyValue(p)}
+const r={};for(const ps of ['','::before','::after']){const cs=getComputedStyle(e,ps||null);for(const p of P)r[ps+p]=cs.getPropertyValue(p)}if(${opt.geo?1:0}){const q=e.getBoundingClientRect();r['框']=[q.left,q.top,q.width,q.height].map(v=>Math.round(v*2)/2).join(',')}
 const path=[];let x=e;while(x&&x!==m){path.unshift(x.tagName.toLowerCase()+(x.className&&typeof x.className==='string'?'.'+x.className.trim().split(/\\s+/).join('.'):''));x=x.parentElement}return {path:path.slice(-4).join(' > '),r}};1`;
 async function load(f) {
   const loaded = new Promise((r) => waiters.push({ ev: 'Page.loadEventFired', fn: r }));
   await send('Page.navigate', { url: pathToFileURL(f).href });
   await loaded; await sleep(400);
   await ev(SNAP);
-  await ev(SETTLE);
+  if (opt.natural) await sleep(Number(opt.natural)); else await ev(SETTLE);          // natural=毫秒：不跳到结尾，自然播完
 }
 // 动画定格：有限次的跳到末尾，无限循环的撤掉（乙那一份本来就关了），两边比的是不动的样子
 const SETTLE = `(async()=>{for(const a of document.getAnimations()){try{if(a.effect&&a.effect.getTiming().iterations===Infinity)a.cancel();else a.finish()}catch(e){}}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return 1})()`;
 const tabs = ['', ...(opt.tabs ? (opt.tabs === '1' ? ['panel', 'deed', 'bag', 'estate', 'party', 'news', 'mod', 'map', 'mem', 'war', 'prose'] : opt.tabs.split(',')) : [])];
-const click = (k) => `(async()=>{if(${JSON.stringify(k)})for(const m of document.querySelectorAll('[data-cmpm]')){const i=m.querySelector('.sz-tab.t-${k} input');if(i)i.click()}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(${JSON.stringify(k)})for(const a of document.getAnimations()){try{if(a.effect&&a.effect.getTiming().iterations===Infinity)a.cancel();else a.finish()}catch(e){}}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return 1})()`;
+const click = (k) => `(async()=>{if(${JSON.stringify(k)})for(const m of document.querySelectorAll('[data-cmpm]')){const i=m.querySelector('.sz-tab.t-${k} input');if(i)i.click()}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(${opt.natural ? 0 : 1}&&${JSON.stringify(k)})for(const a of document.getAnimations()){try{if(a.effect&&a.effect.getTiming().iterations===Infinity)a.cancel();else a.finish()}catch(e){}}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return 1})()`;
+if (opt.probe) {          // 12-05：probe=选择器，两边各读这几个元素（连伪元素）的几项样式，props=逗号隔开
+  const PR = (opt.props || 'filter,opacity,transform,background-image,color').split(',');
+  for (const k of tabs) for (const ab of ['a', 'b']) {
+    await load(path.join(tmp, ab + '.html')); await ev(click(k));
+    const r = await ev(`[...document.querySelectorAll(${JSON.stringify(opt.probe)})].slice(0, 6).map(e => ['', '::before', '::after'].map(ps => { const cs = getComputedStyle(e, ps || null); return ps + ' ' + ${JSON.stringify(PR)}.map(p => p + '=' + cs.getPropertyValue(p).slice(0, 90)).join(' ｜ '); }).join(' ¶ '))`);
+    console.log(`[${k || '初始'} ${ab}]`); for (const x of r) console.log('    ' + x);
+  }
+  process.exit(0);
+}
 const report = [];
 let totalBad = 0, totalEls = 0;
 for (const k of tabs) {
   await load(path.join(tmp, 'a.html')); await ev(click(k)); const ha = await ev('__snap(false)');
   await load(path.join(tmp, 'b.html')); await ev(click(k)); const hb = await ev('__snap(false)');
+  if (opt.shot) {          // 12-05：两边各截一张整页图（动画都播完以后），拿去逐像素比
+    for (const ab of ['a', 'b', 'a', 'b']) {          // 头两遍先把图载进缓存
+      await load(path.join(tmp, ab + '.html')); await ev(click(k)); await sleep(1500);
+      const m = (await send('Page.getLayoutMetrics')).result; const hh = Math.min(16000, Math.ceil(m.cssContentSize.height));
+      const sh = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: W, height: hh, scale: 1 } });
+      fs.mkdirSync(opt.shot, { recursive: true }); fs.writeFileSync(path.join(opt.shot, `${k || 'init'}_${ab}.png`), Buffer.from(sh.result.data, 'base64'));
+    }
+  }
   const bad = [];
   ha.forEach((row, mi) => row.forEach((x, ei) => { if (hb[mi][ei] !== x) bad.push([mi, ei]); }));
   const n = ha.reduce((s, r) => s + r.length, 0);

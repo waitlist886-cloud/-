@@ -430,5 +430,8 @@ for a, b in [('@MODULES@', modules_css.build()), ('@SHOW@', SHOW), ('@ICONS@', I
              ('@GRAIN@', noise('.07', '1', '1', '1', '.9')), ('@TOPLAYERS@', TOPLAYERS), ('@GEMFROM@', GEMFROM), ('@GEMTO@', GEMTO), ('@IDLE@', IDLE), ('@IB@', IB), ('@IP@', IP), ('@PN@', PN), ('@CH@', CH), ('@TA@', TA), ('@TB@', TB), ('@L@', L), ('@O@', O), ('@IN@', IN), ('@SH@', SH), ('@R@', R), ('@RM@', '.rili-markdown-renderer:has(.era-moon)'), ('@RS@', '.rili-markdown-renderer:has(.era-strife)'), ('@RB@', '.rili-markdown-renderer:has(.era-bronze)')]:
     out = out.replace(a, b)
 w(out)
+# 12-05 手机端流畅：一次性动画播完不再停在末一帧占着合成层（末一帧写回元素，见 settle_anim.py 开头）。手机、电脑两份都走这里
+import settle_anim
+css = [settle_anim.settle('\n'.join(css))]
 open(sys.argv[1], 'w', encoding='utf-8').write('\n'.join(css))
 print(sum(len(x) for x in css))
