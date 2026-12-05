@@ -21,6 +21,8 @@ import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import map_labels as ML  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 OUT = os.path.join(HERE, 'era_map')
 IMG_BASE = '@MAPIMG@'   # 底图的目录地址，push_era_maps.py 推完写进 era_map/img.json；没有就用这个占位
@@ -249,12 +251,17 @@ def build_css(key, pins, subs, regs, img_base):
     w('%s .mwhere{flex-wrap:wrap}' % S)
     w('@media (max-width:639px){%s .mwhere::after{flex-basis:100%%;margin-left:0;padding-left:0;text-align:left}}' % S)
     for z, _, c, _ in KIND:
-        w('%s .ml [data-z="%s"]{--c:%s}' % (S, z, c))
+        w('%s :is(.ml,.mxs) [data-z="%s"]{--c:%s}' % (S, z, c))
+    w('\n'.join(ML.zone_filter(S, [k[0] for k in KIND])))
     af = os.path.join(OUT, 'art.json')      # 12-02 地标原画（era_map_art.py push 写的）：有图的地点卡片左边出画
     arts = json.load(open(af, encoding='utf-8')).get(key, {}) if os.path.exists(af) else {}
+    # 12-05 夜：标签照电脑、手机上的实际大小提前算好放大到多少倍才露，不叠（map_labels.py）
+    _pri = sorted(pins, key=lambda p: (p['t'], not p['main'], pins.index(p)))
+    _pp = [(p['n'], p['x'], p['y'], p['t']) for p in _pri]
+    LT, LTM = ML.thresholds(_pp, ML.DESK), ML.thresholds(_pp, ML.MOB)
     for p in pins:
-        w('%s .m[data-l="%s"]{--x:%s%%;--y:%s%%;--c:%s;--t:%s}' % (S, p['n'], p['x'], p['y'], dict((k[0], k[2]) for k in KIND)[p['z']], p['t']))
-        w('%s:has(.m[data-l="%s"] input:checked){--fx:%s;--fy:%s;--n:%s;--r:%s;--lv:%s;--d:%s;%s}' % (
+        w('%s .m[data-l="%s"]{--x:%s%%;--y:%s%%;--c:%s;--t:%s;--lt:%s;--ltm:%s}' % (S, p['n'], p['x'], p['y'], dict((k[0], k[2]) for k in KIND)[p['z']], p['t'], LT[p['n']], LTM[p['n']]))
+        w('%s:has(:is(.m,.mx)[data-l="%s"] input:checked){--fx:%s;--fy:%s;--n:%s;--r:%s;--lv:%s;--d:%s;%s}' % (
             S, p['n'], round(p['x'] / 100, 4), round(p['y'] / 100, 4), cs(p['n']), cs(p['k'] + ' · ' + ('主要' if p['main'] else '次要')), cs(years_text(p['a'], p['b'], E)), cs(p['d']),
             '--art:url("%s");--ad:block' % arts[p['n']] if p['n'] in arts else '--ad:none'))
     # 照年份藏：同一段年份的几处并一条
@@ -263,7 +270,8 @@ def build_css(key, pins, subs, regs, img_base):
         if p['a'] > E['y0'] or p['b'] < E['y1']:
             by.setdefault((p['a'], p['b']), []).append(p['n'])
     for (a, b), ns in sorted(by.items()):
-        w('%s:not(:is(%s)) :is(%s){display:none}' % (S, year_sels(a, b, E), ','.join('.m[data-l="%s"]' % n for n in ns)))
+        w('%s:not(:is(%s)) :is(%s){display:none}' % (S, year_sels(a, b, E), ','.join(':is(.m,.mx)[data-l="%s"]' % n for n in ns)))
+    w(ML.list_on(S, [p['n'] for p in pins]))
     # 玩家在哪：先兜底的大片，再小地方，再地标（后写的盖先写的）
     for r in regs:
         w('%s[data-loc*="%s"]{--hx:%s;--hy:%s;--z0:1.4;--hd:block;--hl:" · 大致在%s一带"}' % (S, r['k'], round(r['x'] / 100, 4), round(r['y'] / 100, 4), r['k']))
@@ -299,15 +307,13 @@ def rules(cell, back):
     R = []
     for key, E in ERAS.items():
         d = json.load(open(os.path.join(OUT, 'map_%s.json' % key), encoding='utf-8'))
-        pin = ''.join('<label class="m" data-l="%s"><input type="radio" name="sz-mp"></label>' % p['n'] for p in d['pins'])
-        zb = ''.join('<label class="mzb mz-%d"><input type="radio" name="sz-mz"><b>%s</b></label>' % (i + 1, t) for i, t in enumerate(['全图', '放大', '细看']))
-        leg = ''.join('<span data-z="%s"><i></i>%s</span>' % (z, n) for z, n, _, _ in KIND)
+        # 12-05 夜：跟 1001 那一张一起改版（缩放钮挪出地图、标签不叠、分区加一排地名可点着跳），HTML 的几截在 map_labels.py
+        zo = [k[0] for k in KIND]
+        order = sorted(d['pins'], key=lambda p: (zo.index(p['z']), p['t'], not p['main'], d['pins'].index(p)))
         html = ('</ol></details></div></div></div></div></section><section class="sz-page sz-pane p-map"><div class="sz-pane-head"><i></i><b class="mtt">' + E['title'] + '</b>' + back + '</div><div class="sz-pane-body">'
-                '<div class="sz-map" data-e="' + key + '" data-ji="$2" data-y="a$3b$4c$5d$6e$7" data-loc="$8"><div class="mwhere"><small>此刻在</small><b>$8</b></div>'
-                '<div class="mv"><div class="mi"><div class="mg">' + cell * 60 + '</div>' + pin + '<i class="mhere"><b>你在这里</b></i></div>'
-                '<div class="mz">' + zb + '<label class="mzb mme"><input type="radio" name="sz-mp"><b>我在哪</b></label></div></div>'
-                '<div class="ml">' + leg + '</div>'
-                '<div class="mc"><i class="mc-a"></i><span class="mc-t"><b class="mc-n"></b><small class="mc-r"></small><em class="mc-lv"></em><span class="mc-d"></span></span></div></div>'
+                '<div class="sz-map" data-e="' + key + '" data-ji="$2" data-y="a$3b$4c$5d$6e$7" data-loc="$8">' + ML.bar_html('$8') +
+                '<div class="mv"><div class="mi"><div class="mg">' + cell * 60 + '</div>' + ML.pin_html([p['n'] for p in d['pins']]) + '<i class="mhere"><b>你在这里</b></i></div></div>'
+                + ML.find_html([(z, n) for z, n, _, _ in KIND], [(p['n'], p['z']) for p in order]) + ML.CARD + '</div>'
                 '<link rel="stylesheet" data-aldran-map="' + key + '" href="@MAPCSS_' + key + '@">')
         rx = (r'/^((?:[\s\S]*\n|)§底座｜(?:纪元：)?' + E['era_re'] + r'(?:(\d{5})|(\d{4})|(\d{3})|(\d{2})|(\d)|元)年[^\s\n]{0,40} · \d{1,2}[:：]\d{2}\s?[^\n·]{0,20}· '
               r'((?:[^\s"]| (?!· )){1,90}) · [\s\S]*)\n([ⓂⓈⒷ]?)ⓩ\s*$/')

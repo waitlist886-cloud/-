@@ -38,15 +38,16 @@ rule('功能轮', r'/^(?![\s\S]*\n§正文｜)[^§]*§底座｜[\s\S]*\n§功能
 # ---- 地图页（只有迷宫纪）：放在最后一页之后，开页先收上一页，末尾由「收卷」收。平台不跑脚本，缩放、点位、移动全靠单选钮：
 #   sz-mz 三档倍数；sz-mp 一组里有地标和一张 10×6 的底格，点地标出卡片并移到中间，点空白处把那一格移到中间，「我在哪」回到玩家身上。底图写在样式里，翻到这一页才下载
 MAP_CELL = '<label><input type="radio" name="sz-mp"></label>'
-MAP_PIN = ''.join('<label class="m" data-l="%s"><input type="radio" name="sz-mp"></label>' % l['n'] for l in MAP['lands'])
-MAP_ZB = ''.join('<label class="mzb mz-%d"><input type="radio" name="sz-mz"><b>%s</b></label>' % (i + 1, t) for i, t in enumerate(['全图', '放大', '细看']))
-MAP_LEG = ''.join('<span data-z="%s"><i></i>%s</span>' % z for z in [('center', '中央'), ('east', '东陆'), ('west', '西陆'), ('old', '古老种族'), ('polar', '极地沙海'), ('town', '迷宫城与镇'), ('geo', '山川水系')])
+# 12-05 夜：地图页改版（群里玩家：“小地图真的很阴间，尤其是点地点的时候，标会重叠，能不能搞个检索之类的直接跳转”）。
+#   缩放钮挪出地图、地名标签照提前算好的倍数露（不叠）、图例成了可点的分区加一排地名（点哪儿跳哪儿），HTML 的几截在 map_labels.py，前四纪也用
+import map_labels as _ML
+MAP_ZONES = [('center', '中央'), ('east', '东陆'), ('west', '西陆'), ('old', '古老种族'), ('polar', '极地沙海'), ('town', '迷宫城与镇'), ('geo', '山川水系')]
+_zo = [z for z, _ in MAP_ZONES]
+MAP_FIND = _ML.find_html(MAP_ZONES, [(l['n'], l['z']) for l in sorted(MAP['lands'], key=lambda l: (_zo.index(l['z']), l['t'], MAP['lands'].index(l)))])
 MAP_HTML = ('</ol></details></div></div></div></div></section><section class="sz-page sz-pane p-map"><div class="sz-pane-head"><i></i><b>大陆全图</b>' + BACK + '</div><div class="sz-pane-body">'
-            '<div class="sz-map" data-loc="$2"><div class="mwhere"><small>此刻在</small><b>$2</b></div>'
-            '<div class="mv"><div class="mi"><div class="mg">' + MAP_CELL * 60 + '</div>' + MAP_PIN + '<i class="mhere"><b>你在这里</b></i></div>'
-            '<div class="mz">' + MAP_ZB + '<label class="mzb mme"><input type="radio" name="sz-mp"><b>我在哪</b></label></div></div>'
-            '<div class="ml">' + MAP_LEG + '</div>'
-            '<div class="mc"><i class="mc-a"></i><span class="mc-t"><b class="mc-n"></b><small class="mc-r"></small><em class="mc-lv"></em><span class="mc-d"></span></span></div></div>')
+            '<div class="sz-map" data-loc="$2">' + _ML.bar_html('$2') +
+            '<div class="mv"><div class="mi"><div class="mg">' + MAP_CELL * 60 + '</div>' + _ML.pin_html([l['n'] for l in MAP['lands']]) + '<i class="mhere"><b>你在这里</b></i></div></div>'
+            + MAP_FIND + _ML.CARD + '</div>')
 rule('地图页', r'/^([^§]*§底座｜(?:纪元：)?迷宫纪(?=\d{4})(?!1000年)[^\s\n]{0,44} · \d{1,2}[:：]\d{2}\s?[^\n·]{0,20}· ((?:[^\s"]| (?!· )){1,60}) · [\s\S]*)\n[ⓂⓈ]?ⓩ\s*$/', '$1\n' + MAP_HTML + 'ⓔ\nⓩ')
 # 12-01 前四纪各一张地图页（era_map.py，方向稿 前四纪地图页_方向稿.md）。1001 那一条上面收窄成只认四位数的年份、不认 1000 年，前传不再落到它头上
 import era_map as _EM

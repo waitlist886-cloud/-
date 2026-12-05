@@ -245,12 +245,24 @@ def tables():
     w('.sz-map{--map-img:url("%s")}' % MAP['img'])
     ZC = {'center': '#E1B85C', 'east': '#5CD6D2', 'west': '#C96A6A', 'old': '#85E6A8', 'polar': '#BFD7FF', 'town': '#A78BFA', 'geo': '#9AA0C0'}
     for z, c in ZC.items():
-        w('.ml [data-z="%s"]{--c:%s}' % (z, c))
+        w(':is(.ml,.mxs) [data-z="%s"]{--c:%s}' % (z, c))
+    # 12-05 夜地图改版（map_labels.py）：分区筛底下那一排地名；标签照电脑、手机上的实际大小提前算好放大到多少倍才露（--lt、--ltm），不叠；
+    #   点底下那一排跟点地图上的点一样移过去、出卡片，地图上那一点也亮；介绍分两段（\A，样式里 pre-line）
+    import map_labels as ML
+    for line in ML.zone_filter('.sz-map', ZC):
+        w(line)
+    _pri = sorted(MAP['lands'], key=lambda l: (l['t'], MAP['lands'].index(l)))
+    _pp = [(l['n'], l['x'], l['y'], l['t']) for l in _pri]
+    LT, LTM = ML.thresholds(_pp, ML.DESK), ML.thresholds(_pp, ML.MOB)
+
+    def cd(v):
+        return '"%s"' % v.strip().replace('\\', '').replace('"', '＂').replace('\n\n', '\\A\\A ').replace('\n', ' ')
     for l in MAP['lands']:
-        w('.m[data-l="%s"]{--x:%s%%;--y:%s%%;--c:%s;--t:%s}' % (l['n'], l['x'], l['y'], ZC[l['z']], l['t']))
-        w('.sz-map:has(.m[data-l="%s"] input:checked){--fx:%s;--fy:%s;--n:%s;--r:%s;--lv:%s;--d:%s%s}' % (
-            l['n'], round(l['x'] / 100, 4), round(l['y'] / 100, 4), cs(l['n']), cs(l['r']), cs(l['lv']), cs(l['d']),
+        w('.m[data-l="%s"]{--x:%s%%;--y:%s%%;--c:%s;--t:%s;--lt:%s;--ltm:%s}' % (l['n'], l['x'], l['y'], ZC[l['z']], l['t'], LT[l['n']], LTM[l['n']]))
+        w('.sz-map:has(:is(.m,.mx)[data-l="%s"] input:checked){--fx:%s;--fy:%s;--n:%s;--r:%s;--lv:%s;--d:%s%s}' % (
+            l['n'], round(l['x'] / 100, 4), round(l['y'] / 100, 4), cs(l['n']), cs(l['r']), cs(l['lv']), cd(l['d']),
             ';--art:url("%s");--ad:block' % l['art'] if l['art'] else ''))
+    w(ML.list_on('.sz-map', [l['n'] for l in MAP['lands']]))
     seen = {}
     def where(l, k):
         seen[k] = l
@@ -1176,55 +1188,74 @@ MODULES = r'''
 /* 角色签写「无」的不出 */
 @R@ .sz-npc-tags span:is([data-v="无"],[data-v="暂无"],[data-v=" 无"],[data-v="无 "]){display:none}
 /* ---- 地图：--z 倍数，--fx --fy 对准哪儿（0 到 1），--hx --hy 玩家在哪。没点过就对准玩家；地名没认出来就看全图、不插旗 ---- */
+/* 12-05 夜改版（群里玩家：“小地图真的很阴间，尤其是点地点的时候，标会重叠，能不能搞个检索之类的直接跳转”）：
+   缩放钮挪到“此刻在”那一行；名字照提前算好的倍数露（--lt 电脑、--ltm 手机，map_labels.py），点中一处时别处的名字收起来、“你在这里”只留菱形；
+   分区加一排地名，点了就跳过去放大；手机上地图钉在页顶，卡片在底下滚。*/
 @R@ .sz-map{--z:var(--z0, 1);--fx:calc((var(--hx, var(--tx, .5)) + var(--tx, var(--hx, .5))) / 2);--fy:calc((var(--hy, var(--ty, .5)) + var(--ty, var(--hy, .5))) / 2);display:flex;flex-direction:column;gap:10px}
+@R@ .sz-map:has(.mx input:checked){--z:max(var(--z0, 1), 2.4)}
+@R@ .sz-map:has(:is(.m,.mx) input:checked){--mfoc:0;--mcd:grid}
 @R@ .sz-map:has(.mz-1 input:checked){--z:1}
 @R@ .sz-map:has(.mz-2 input:checked){--z:2}
 @R@ .sz-map:has(.mz-3 input:checked){--z:3.4}
-@R@ .mwhere{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:14px;color:var(--fm-ink)}
+@R@ .mbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+@R@ .mwhere{flex:1 1 220px;display:flex;align-items:baseline;gap:8px;min-width:0;font-size:14px;color:var(--fm-ink)}
 @R@ .mwhere small{flex:none;font-size:11.5px;letter-spacing:.1em;color:var(--fm-acc)}
 @R@ .mwhere b{font-weight:600}
 @R@ .mv{position:relative;aspect-ratio:8000/5091;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at 50% 50%, #17204a, #0b1024 70%);box-shadow:inset 0 0 0 1px var(--fm-line), 0 8px 22px rgb(0 0 0 / .35)}
-@R@ .mi{position:absolute;inset:0;transform-origin:0 0;transform:translate(clamp(calc((1 - var(--z)) * 100%), calc(50% - var(--z) * var(--fx) * 100%), 0%), clamp(calc((1 - var(--z)) * 100%), calc(50% - var(--z) * var(--fy) * 100%), 0%)) scale(var(--z));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+@R@ .mi{position:absolute;inset:0;transform-origin:0 0;transform:translate(clamp(calc((1 - var(--z)) * 100%), calc(var(--cx, 50%) - var(--z) * var(--fx) * 100%), 0%), clamp(calc((1 - var(--z)) * 100%), calc(50% - var(--z) * var(--fy) * 100%), 0%)) scale(var(--z));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
 @R@ .mi::before{content:"";position:absolute;inset:0;background:var(--map-img) center/100% 100% no-repeat;filter:saturate(.94) brightness(.97);pointer-events:none}
 @R@ .mg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr)}
 @R@ .mg label{display:block;cursor:crosshair}
-@R@ .mg input,@R@ .m input,@R@ .mzb input{display:none}
-@R@ .m{position:absolute;left:var(--x);top:var(--y);z-index:2;display:block;width:22px;height:22px;margin:-11px 0 0 -11px;cursor:pointer;transform:scale(calc(1 / var(--z)));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
-@R@ .m::before{content:"";position:absolute;left:50%;top:50%;width:calc(11px - min(var(--t), 1.5) * 2.5px);aspect-ratio:1;border-radius:50%;background:var(--c);transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px rgb(11 16 36 / .78), 0 0 8px 2px color-mix(in srgb, var(--c) 55%, transparent);transition:box-shadow .2s}
-@R@ .m::after{content:attr(data-l);position:absolute;left:50%;top:calc(100% - 2px);padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11px;line-height:1.35;letter-spacing:.02em;color:#f4f1fa;background:rgb(8 12 30 / .8);box-shadow:inset 0 0 0 1px rgb(42 53 102 / .9);transform:translateX(-50%);opacity:clamp(0, calc((var(--z) - var(--t) * var(--tq, 1)) * 100 + 1), 1);pointer-events:none;transition:opacity .25s}
-@R@ .m:hover{z-index:5}
-@R@ .m:hover::after{opacity:1}
-@R@ .m:has(input:checked){z-index:7}
-@R@ .m:has(input:checked)::before{box-shadow:0 0 0 2.5px var(--fm-acc2), 0 0 16px 5px color-mix(in srgb, var(--fm-acc2) 60%, transparent)}
-@R@ .m:has(input:checked)::after{opacity:1;color:#fff;box-shadow:inset 0 0 0 1px var(--fm-acc)}
+@R@ .mg input,@R@ .m input,@R@ .mzb input,@R@ .mr input,@R@ .mx input{display:none}
+@R@ .m{position:absolute;left:var(--x);top:var(--y);z-index:var(--mzi, 2);display:block;width:22px;height:22px;margin:-11px 0 0 -11px;cursor:pointer;transform:scale(calc(1 / var(--z)));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+@R@ .m::before{content:"";position:absolute;left:50%;top:50%;width:calc(11px - min(var(--t), 1.5) * 2.5px);aspect-ratio:1;border-radius:50%;background:var(--c);transform:translate(-50%,-50%);box-shadow:var(--mks, 0 0 0 1.5px rgb(11 16 36 / .78), 0 0 8px 2px color-mix(in srgb, var(--c) 55%, transparent));transition:box-shadow .2s}
+@R@ .m::after{content:attr(data-s);position:absolute;left:50%;top:calc(100% - 2px);padding:1px 5px;border-radius:3px;white-space:nowrap;font-size:11px;line-height:1.35;letter-spacing:.02em;color:var(--mlc, #f4f1fa);background:rgb(8 12 30 / .8);box-shadow:var(--mlb, inset 0 0 0 1px rgb(42 53 102 / .9));transform:translateX(-50%);opacity:var(--mo, calc(clamp(0, calc((var(--z) - var(--lt, var(--t))) * 100 + 1), 1) * var(--mfoc, 1)));pointer-events:none;transition:opacity .25s}
+@R@ .m:hover{--mzi:8;--mo:1}
+@R@ .m:has(input:checked){--mzi:7;--mo:1;--mks:0 0 0 2.5px var(--fm-acc2), 0 0 16px 5px color-mix(in srgb, var(--fm-acc2) 60%, transparent);--mlc:#fff;--mlb:inset 0 0 0 1px var(--fm-acc)}
 @R@ .mhere{position:absolute;left:calc(calc((var(--hx, var(--tx, .5)) + var(--tx, var(--hx, .5))) / 2) * 100%);top:calc(calc((var(--hy, var(--ty, .5)) + var(--ty, var(--hy, .5))) / 2) * 100%);z-index:6;display:var(--hd, none);width:0;height:0;pointer-events:none;transform:scale(calc(1 / var(--z)));transition:transform .55s cubic-bezier(.22,.7,.2,1)}
 @R@ .mhere::before{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px #fff3c8, 0 0 14px 4px rgb(255 226 150 / .85);animation:sz-mhere 1.9s ease-out infinite}
 @R@ .mhere::after{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:#ffe9a8;transform:rotate(45deg);box-shadow:0 0 0 2px #7a5a1c, 0 0 10px 3px rgb(255 226 150 / .9)}
-@R@ .mhere b{position:absolute;left:0;top:-36px;padding:2px 7px;border-radius:3px;white-space:nowrap;font-size:11.5px;font-weight:600;line-height:1.4;color:#2a1c05;background:#ffe9a8;transform:translateX(-50%);box-shadow:0 2px 6px rgb(0 0 0 / .5)}
+@R@ .mhere b{position:absolute;left:0;top:-36px;padding:2px 7px;border-radius:3px;white-space:nowrap;font-size:11.5px;font-weight:600;line-height:1.4;color:#2a1c05;background:#ffe9a8;transform:translateX(-50%);box-shadow:0 2px 6px rgb(0 0 0 / .5);opacity:var(--mfoc, 1);transition:opacity .25s}
 @R@ .mhere b::after{content:var(--hl, "")}
 @keyframes sz-mhere{0%{opacity:.95;transform:scale(.55)}70%{opacity:0;transform:scale(1.35)}100%{opacity:0;transform:scale(1.35)}}
 @media (prefers-reduced-motion:reduce){@R@ .mhere::before{animation:none}@R@ :is(.mi,.m,.mhere){transition:none}}
-@R@ .mz{position:absolute;right:8px;top:8px;z-index:9;display:flex;flex-direction:column;gap:5px}
-@R@ .mzb{display:block;min-width:40px;padding:3px 7px;border-radius:7px;text-align:center;cursor:pointer;font-size:12px;line-height:1.5;color:var(--fm-ink);background:rgb(8 12 30 / .82);box-shadow:inset 0 0 0 1px var(--fm-line)}
+@R@ .mz{display:flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+@R@ .mzb{display:block;padding:3px 9px;border-radius:7px;text-align:center;cursor:pointer;font-size:12px;line-height:1.5;color:var(--fm-ink);background:rgb(8 12 30 / .45);box-shadow:inset 0 0 0 1px var(--fm-line)}
 @R@ .mzb b{font-weight:500}
 @R@ .mzb:hover{color:var(--fm-acc2);box-shadow:inset 0 0 0 1px var(--fm-acc)}
 @R@ .mzb:has(input:checked){color:#241a07;background:var(--fm-acc2)}
 @R@ .mme{display:var(--hd, none)}
-@R@ .ml{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--fm-ink2)}
-@R@ .ml span{display:inline-flex;align-items:center;gap:5px}
-@R@ .ml i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-@R@ .mc{display:flex;gap:14px;min-height:96px;padding:12px 14px;border-radius:10px;background:var(--fm-panel);box-shadow:inset 0 0 0 1px var(--fm-line)}
-@R@ .mc-a{flex:none;display:var(--ad, none);width:152px;align-self:stretch;min-height:96px;border-radius:7px;background:var(--art, none) center/cover no-repeat, rgb(0 0 0 / .25)}
-@R@ .mc-t{min-width:0;display:block}
+@R@ .mfind{display:flex;flex-direction:column;gap:7px;min-width:0}
+@R@ .ml{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:11.5px;color:var(--fm-ink2)}
+@R@ .mft{margin-right:3px;font-size:11.5px;font-weight:600;letter-spacing:.1em;color:var(--fm-acc)}
+@R@ .mr{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:11px;cursor:pointer;line-height:1.55;color:var(--fm-ink2);background:rgb(8 12 30 / .3);box-shadow:inset 0 0 0 1px var(--fm-line)}
+@R@ .mr i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+@R@ .mr b{font-weight:500}
+@R@ .mr:hover{color:var(--fm-acc2)}
+@R@ .mr:has(input:checked){color:#241a07;background:var(--fm-acc2);box-shadow:none}
+@R@ .mxs{display:flex;flex-wrap:wrap;gap:5px;max-height:96px;overflow-y:auto;padding:1px;scrollbar-width:thin}
+@R@ .mx{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;cursor:pointer;font-size:12px;line-height:1.55;white-space:nowrap;color:var(--fm-ink);background:var(--fm-panel);box-shadow:inset 0 0 0 1px var(--fm-line)}
+@R@ .mx::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--c)}
+@R@ .mx::after{content:attr(data-s)}
+@R@ .mx:hover{box-shadow:inset 0 0 0 1px var(--fm-acc)}
+@R@ .mx:has(input:checked){color:#241a07;background:var(--fm-acc2);box-shadow:none}
+@R@ .mc{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;align-content:start;padding:12px 14px;border-radius:10px;background:var(--fm-panel);box-shadow:inset 0 0 0 1px var(--fm-line)}
+@R@ .mc-a{display:var(--ad, none);grid-row:1;align-self:center;width:112px;height:74px;margin-right:12px;border-radius:7px;background:var(--art, none) center/cover no-repeat, rgb(0 0 0 / .25)}
+@R@ .mc-t{grid-column:2;min-width:0;display:block;padding-right:22px}
 @R@ .mc-n{display:block;font-family:var(--fm-serif);font-size:16px!important;font-weight:600;color:var(--fm-head)}
-@R@ .mc-n::before{content:var(--n, "点地图上的点，看那里的风土")}
+@R@ .mc-n::before{content:var(--n, "点地图上的点，或者在上面按分区挑一个地名")}
 @R@ .mc-r{display:block;margin-top:2px;font-size:11.5px;color:var(--fm-ink2)}
-@R@ .mc-r::before{content:var(--r, "点别的地方，地图就移到那里。缩放在右上角")}
+@R@ .mc-r::before{content:var(--r, "点哪儿地图就移到哪儿，缩放在“此刻在”那一行")}
 @R@ .mc-lv{display:block;margin-top:2px;font-style:normal;font-size:11.5px;color:var(--fm-acc)}
 @R@ .mc-lv::before{content:var(--lv, "")}
-@R@ .mc-d{display:block;margin-top:6px;font-size:13px;line-height:1.7;color:var(--fm-ink)}
+@R@ .mc-d{grid-column:1 / -1;display:block;margin-top:8px;font-size:13px;line-height:1.7;white-space:pre-line;color:var(--fm-ink)}
 @R@ .mc-d::before{content:var(--d, "")}
-@media (max-width:639px){@R@ .sz-map{--tq:1.6}@R@ .mc{flex-direction:column}@R@ .mc-a{width:100%;height:140px}@R@ .m::after{font-size:10.5px}@R@ .mz{right:6px;top:6px;flex-direction:row;gap:4px}@R@ .mzb{min-width:0;padding:2px 7px;font-size:11.5px}}
+@R@ .mcx{position:absolute;right:8px;top:6px;display:none;width:22px;height:22px;border-radius:50%;cursor:pointer;text-align:center;font-size:15px;line-height:22px;color:var(--fm-ink2)}
+@R@ .mcx input{display:none}
+@R@ .mcx:hover{color:var(--fm-acc2);box-shadow:inset 0 0 0 1px var(--fm-acc)}
+/* 电脑：页有封顶，卡片原来在地图底下要往下滚。点中一处时卡片浮在地图右侧（跟地图同一格），地图把那一点挪到左边三成处；没点中时不出卡片，叉或点空白处收起 */
+@media (min-width:640px){@R@ .sz-map{display:grid;grid-template-columns:minmax(0,1fr);row-gap:10px;container-type:inline-size}@R@ .sz-map:has(:is(.m,.mx) input:checked){--cx:30%}@R@ .mv{grid-row:2;grid-column:1}@R@ .mfind{grid-row:3}@R@ .mc{grid-row:2;grid-column:1;z-index:5;display:var(--mcd, none);align-self:start;justify-self:end;width:min(300px, 50%);max-height:calc(100cqw * 5091 / 8000 - 20px);margin:10px;overflow-y:auto;scrollbar-width:thin;background:rgb(10 13 32 / .93);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px var(--fm-line), 0 6px 18px rgb(0 0 0 / .4)}@R@ .mcx{display:block}}
+@media (max-width:639px){@R@ .m::after{font-size:10.5px;opacity:var(--mo, calc(clamp(0, calc((var(--z) - var(--ltm, var(--t))) * 100 + 1), 1) * var(--mfoc, 1)))}@R@ .mwhere{flex-basis:100%;font-size:13px}@R@ .mz{margin-left:0;gap:4px}@R@ .mzb{padding:2px 8px;font-size:11.5px}@R@ .mv{position:sticky;top:0;z-index:4}@R@ :is(.ml,.mxs){flex-wrap:nowrap;max-height:none;overflow-x:auto;overflow-y:hidden;padding-bottom:3px;scrollbar-width:none}@R@ :is(.mr,.mx,.mft){flex:none}@R@ .mc{padding:10px 12px}@R@ .mc-a{width:96px;height:64px;margin-right:10px}}
 /* 迷宫里的层级：所在、第几层、离安全层多远、好不好撤，跟命路一个样子 */
 @R@ .sz-road.sz-floor{grid-row:8;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:639px){@R@ .sz-road.sz-floor{grid-column:1;grid-row:10;grid-template-columns:repeat(2,minmax(0,1fr))}}
