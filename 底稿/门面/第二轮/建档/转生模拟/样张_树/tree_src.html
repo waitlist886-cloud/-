@@ -302,6 +302,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sk-det h3{margin:0 0 8px;font-size:21px;letter-spacing:.14em;font-weight:600;color:#fff3d8;padding-right:3.5em}
 .sk-det h5{margin:12px 0 2px;font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:600}
 .sk-det p{margin:6px 0}
+.sk-det p.sb{margin:4px 0 0;font-size:15px;line-height:1.75;color:#f6ecd2;font-weight:600}
+.sk-det p.sr{margin:8px 0 10px;padding-left:10px;border-left:2px solid rgba(214,184,116,.45);font-size:12.5px;line-height:1.8;color:#a89f8b}
+.sk-det p.sx{display:block!important;font-size:13.5px;line-height:1.85;color:#e4dccb}
+.sk-det p.sx b{display:inline!important;color:var(--gold);font-weight:600;margin:0;padding:0}
+.sk-det p.sh{margin:12px 0 4px;padding:8px 10px;border-radius:9px;background:rgba(214,184,116,.08);box-shadow:inset 0 0 0 1px rgba(214,184,116,.25);font-size:12.5px;line-height:1.7}
+.sk-det p.sh b{display:block;color:#f3dba6;letter-spacing:.08em}
+.sk-det p.sh span{color:#bfb59f}
 .sk-det .x{all:unset;cursor:pointer;position:absolute;right:12px;top:12px;padding:2px 10px;border-radius:999px;font-size:12px;letter-spacing:.14em;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line)}
 .sk-det .tg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .sk-det .tag{display:inline-block;padding:1px 10px;border-radius:4px;font-size:12px;letter-spacing:.12em;color:#1d1408;background:#d6c193}
@@ -1356,6 +1363,16 @@ function trayHTML(st, k, Z, deckN) {
 <button type="button" class="tk sum" data-sk="tray" ${attrs(st, k, '#tray')} aria-label="${TRAY.hold} ${hold.length}，至多 ${HOLD_MAX}">${TRAY.hold}<b>${hold.length}/${HOLD_MAX}</b></button><button type="button" class="tk gn" data-sk="tray" ${attrs(st, k, '#tray')} title="抽过没留的，再抽不会再出">${TRAY.gone}<b>${D.gone.length}</b></button>
 <button type="button" class="tk rs${!deckN && D.gone.length ? ' call' : ''}" data-sk="reset" ${attrs(st, k, '')} title="只把${TRAY.gone}倒回${TRAY.deck}，留下的和${TRAY.hold}不动"${D.gone.length ? '' : ' disabled'}>${TRAY.reset}</button><button type="button" class="dr${deckN ? '' : ' off'}" data-sk="draw" ${attrs(st, k, '')}>${deckN ? '再抽' + NUMCN[Math.min(10, deckN)] + '张' : '叠空了'}</button></div>`;
 }
+// Unique 的原主人（照外壳 holderLine、holderNote 的写法；这一页是迷宫纪1001年，总纪年 22059 + 1001）
+const HOLD_ERA = { moon: '月银纪', strife: '纷争纪', bronze: '山铜纪', maze: '迷宫纪', pre: '迷宫纪' };
+function holderHTML(h) {
+  if (!h || !h.who) return '';
+  const abs = 22059 + 1001;
+  const st = h.d && h.d <= abs ? '已故' : h.b && h.b > abs ? '尚未降生' : h.lost && h.era !== 'maze' ? '下落不明' : '存世';
+  const note = st === '存世' ? `这颗星古今只属于${h.who}一人，${h.who}眼下在世。它亮了第二回，那个人和世界都会察觉。`
+    : st === '已故' ? `这颗星古今只属于${h.who}一人，${h.who}已经故去。它是第二回亮起，认得它的人和神会察觉。` : `这颗星古今只属于${h.who}一人。它亮了第二回，世界会察觉。`;
+  return `<p class="sh"><b>持有者：${esc(h.who)}｜${HOLD_ERA[h.era] || ''}｜${st}</b><span>${esc(note)}</span></p>`;
+}
 function signsHTML(st, x) {
   const P = PBY[x.path], m = x.miao && MIAO_CN[x.miao];
   const hen = P ? (x.k === 'A' ? `这一门出自${esc(x.path)}那一路的学处。` : st === 'L' ? `这颗星偏${esc(x.path)}那一路。留下以后，${esc(x.path)}多一道痕，侧栏的纹章跟着亮；攒够三道，那一路会在十二年里显出来。` : `这颗星偏${esc(x.path)}那一路。十八岁这一页换星，前半生攒下的痕不变。`) : '';
@@ -1401,7 +1418,13 @@ function detHTML(st, kinds, c) {
       : at === 'keep' ? b('hold', x.id, `改放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dim' : '') + b('drop', x.id, '先不留')
         : at === 'keep-off' ? b('hold', x.id, `改放进${TRAY.hold} ${n}/${HOLD_MAX}`, full ? 'dim' : '') + b('drop', x.id, `撤下，落进${TRAY.gone}`) : '';
   const tip = at === 'gone' ? `<p class="nt">这一颗落在${TRAY.gone}里，再抽不会再出。${TRAY.reset}以后它回到${TRAY.deck}，再抽才可能遇见。</p>` : at === 'hold' ? `<p class="nt">压在${TRAY.hold}里，再抽不动它。</p>` : at === 'keep-off' ? `<p class="nt">已经留下，不在台面上，再抽不动它。</p>` : '';
-  const body = x.om ? `<h5>小时候</h5><p>${esc(x.d)}</p><h5>觉醒那天</h5><p>它有了名字，是一颗 Passive：【${esc(x.n)}】${x.psd ? '。' + esc(x.psd) : '。'}</p>` : `<p>${esc(x.d)}</p>`;
+  // 12-05 用户：命星照老版本显示完整的效果和描述。照建档那一步的牌排：描述、稀有度一句、1001 年的注、牌面全文（被动、主动、限制各起一行）、Unique 的原主人
+  const fullCard = () => {
+    const fx = x.x ? esc(x.x).replace(/(被动：|主动：|限制：)/g, '<br><b>$1</b>') : '';
+    return `${x.b ? `<p class="sb">${esc(x.b)}</p>` : ''}${x.r ? `<p class="sr">${esc(x.r)}</p>` : ''}${x.d && x.d !== x.b ? `<h5>在迷宫纪1001年</h5><p>${esc(x.d)}</p>` : ''}`
+      + (fx ? `<h5>牌面</h5><p class="sx">${fx}</p>` : x.b ? '' : `<p>${esc(x.d)}</p>`) + holderHTML(x.h);
+  };
+  const body = x.om ? `<h5>小时候</h5><p>${esc(x.d)}</p><h5>觉醒那天</h5><p>它有了名字，是一颗 Passive：【${esc(x.n)}】${x.psd ? '。' + esc(x.psd) : '。'}</p>` : fullCard();
   const can = at === 'hand' || at === 'hold';
   return `${cl}<h3>${esc(x.n)}</h3><div class="tg"><span class="tag">${esc(x.ty)}</span><span class="tag t-${x.t}">${esc(x.t)}</span>${x.om ? `<span class="tag om">小毛病 · ${x.local ? '这一处的' : '常见的'}</span>` : ''}</div>
 <div class="sact"><span class="at">${AT}</span>${acts}</div>${tip}${signsHTML(st, x)}${body}

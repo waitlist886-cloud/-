@@ -552,6 +552,17 @@ def maze_ok(st):
     return not e or e.get('maze') is not None
 
 
+def full_of(o, st):
+    """12-05 用户：命星要显示老版本那种完整的效果和描述。点开一颗看的那一页照建档那一步的牌：描述（b）、稀有度一句（r）、
+    牌面全文（x：总述、被动、主动、限制）、Unique 的原主人（h）。卡面那一句 d 照旧（1001 年的注，没有就是描述）"""
+    for k, f in (('b', 'brief'), ('r', 'rare'), ('x', 'desc')):
+        if st.get(f):
+            o[k] = st[f]
+    if st.get('holder'):
+        o['h'] = st['holder']
+    return o
+
+
 SPECIALS, PASSIVES = [], []
 for st in STARS['stars']:
     if st['type'] not in ('Special', 'Passive') or not maze_ok(st):
@@ -561,8 +572,9 @@ for st in STARS['stars']:
     o = {'id': st['id'], 'n': (m.get('name') if isinstance(m, dict) else None) or st['name'], 't': st['tier'], 'd': (m.get('note') if isinstance(m, dict) else None) or st.get('brief', ''), 'miao': tag, 'path': path}
     if st.get('need'):
         o['need'] = st['need']
+    full_of(o, st)
     (SPECIALS if st['type'] == 'Special' else PASSIVES).append(o)
-ARTS = [{'id': st['id'], 'n': st['name'], 't': st['tier'], 'ty': st['type'], 'd': st.get('brief', '')} for st in STARS['stars'] if st['type'] in ('Art', 'Active') and maze_ok(st)]
+ARTS = [full_of({'id': st['id'], 'n': st['name'], 't': st['tier'], 'ty': st['type'], 'd': st.get('brief', '')}, st) for st in STARS['stars'] if st['type'] in ('Art', 'Active') and maze_ok(st)]
 # 12-04 夜：星的痕（偏哪一条命路）和苗，另一路照每颗星的字逐颗定，写在 树/星_痕苗.json（{"星的 id": {"path": "命路名", "miao": "fire"}}）；有这一份就照它盖掉上面照关键字猜的
 HM_FILE = os.path.join(HERE, '树', '星_痕苗.json')
 if os.path.exists(HM_FILE):
