@@ -1176,6 +1176,14 @@
   "applyMode": "front-end"
  },
  {
+  "name": "模型那头的标记",
+  "regex": "/(?:^[ \\t]*\\[[A-Za-z]{2,16}\\|[A-Za-z0-9._-]{2,24}\\][ \\t]*$|\\[(?:abuse|moderation|moderated|flagged|filtered|censored)\\|[A-Za-z0-9._-]{1,24}\\])/gim",
+  "replaceString": "",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "段落",
   "regex": "/^(?!§|<|ⓔ|ⓩ)([^\\n]+)$(?=[\\s\\S]*ⓩ)/gm",
   "replaceString": "<p>$1</p>ⓔ",

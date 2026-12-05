@@ -1,15 +1,15 @@
 {
- "made": "2026-12-05 10:03",
+ "made": "2026-12-05 10:09",
  "mode": "原地",
  "ver": "12-05e",
  "base": "12-05e",
  "hard": 40,
- "regex": 494,
+ "regex": 495,
  "full": {
   "file": "奥尔德兰_四纪大框.json",
   "entries": 9977,
-  "bytes": 48461207,
-  "sha256": "8cdce93848ca30852c0d5171033fdd8d5b462e958a49a91edbce23bb336d0607"
+  "bytes": 48461458,
+  "sha256": "68ae2a4f74695c00e857a4ef225102121eb010262bf9f7de8427874a191a4ec0"
  },
  "bodies": [
   {
@@ -17,20 +17,20 @@
    "file": "奥尔德兰_四纪大框.json",
    "path": "out/发布卡_四纪大框/奥尔德兰_四纪大框.json",
    "entries": 6141,
-   "bytes": 33603250,
-   "sha256": "8d3ade476b4f9f300235643ab30ff6185d6e156c39bc6d2d5124a4af5e5e4575",
+   "bytes": 33603501,
+   "sha256": "58a5d37010a2c539e454e90b22185975128e61254502542278dd29cd0045107f",
    "full_entries": 9977,
-   "full_bytes": 48461207
+   "full_bytes": 48461458
   },
   {
    "which": "原介绍页",
    "file": "奥尔德兰_四纪大框_原介绍页.json",
    "path": "out/发布卡_四纪大框/奥尔德兰_四纪大框_原介绍页.json",
    "entries": 6141,
-   "bytes": 36487807,
-   "sha256": "d7764aaebbdd19b22d5161e1d5433656360ed49c01242e0f616e09febd7673d6",
+   "bytes": 36488068,
+   "sha256": "222ff4d3af3fff208d2cabda9d8398917ffdac07d1c95cbba2601270e06e47b1",
    "full_entries": 9977,
-   "full_bytes": 51160711
+   "full_bytes": 51160962
   }
  ],
  "packs": [
