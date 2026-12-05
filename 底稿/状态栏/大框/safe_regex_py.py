@@ -1,6 +1,6 @@
 # 12-05 夜：照 safe-regex 2.1.1 的判法量显示正则（一条里量词至多 25 个，量词不许套量词；? 也算量词，(?:…)? 里头再带量词就算套）。
 # 日里给模组、也给本体的显示正则套了这道检查，判成危险的整条不用、也不报（12-05b 底座那一条 27 个量词，平台上整条没了，头上只剩原样的底座）。
-# 拿 Python 自带的正则解析器数，跟 node 的 safe-regex 在 495 条上逐条对过一样（tools/dryrun/safe_regex_check.cjs 是 node 那一份）。
+# 拿 Python 自带的正则解析器数，跟 node 的 safe-regex 逐条对过一样（12-05e、12-05 两版共 985 条，量词数、嵌套层数、判定都一样）（tools/dryrun/safe_regex_check.cjs 是 node 那一份）。
 # 用法：python -I -X utf8 safe_regex_py.py <卡.json 或 规则数组.json> [--near 21]
 #   make_four_era_card.py 打完卡会调 check_card()，有危险的就停。
 import json, re, sys
