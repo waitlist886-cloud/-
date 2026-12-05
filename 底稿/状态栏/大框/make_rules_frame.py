@@ -209,7 +209,7 @@ BAGTOP = ('<div class="sz-bagtop">ⓒⓦ</div><div class="sz-filter"><label data
 TIERS = ['启源', '共鸣', '灵格', '极境', '英雄', '传奇', '凡极']
 ABC = ['命星', 'Art', 'Passive', 'Active', 'Skill', '职业能力']
 # 伟业：七境一条路、目标、职业，底下一本技能书。上头一排书签，一次翻开一类；左页一枚一枚，右页是选中那一枚
-DEEDTOP = ('<div class="sz-path">' + ''.join('<i data-t="%s"><b>%s</b></i>' % (t, t) for t in TIERS) + '</div>ⓖⓡⓙ<div class="sz-book"><div class="sz-marks">' +
+DEEDTOP = ('<div class="sz-path">' + ''.join('<i data-t="%s"><b>%s</b></i>' % (t, t) for t in TIERS) + '</div>ⓖⓡⓙⓧ<div class="sz-book"><div class="sz-marks">' +
            ''.join('<label class="sz-cat" data-c="%s"><input type="radio" name="sz-ac"><i></i><b>%s</b></label>' % (c, c) for c in ABC) +
            '</div><div class="sz-abs"><b class="sz-chap"></b>')
 opener('战斗', 'war', '交战')
@@ -248,6 +248,10 @@ rule('伟业·职业',r'/ⓙ([\s\S]*)§伟业｜职业｜([^｜\n]{0,60})｜([^�
      '<div class="sz-f sz-job" data-k="职业"><span><small>职业</small><b>$2</b></span><span><small>评定</small><b>$3</b></span><span><small>进阶</small><b>$4</b></span></div>$1ⓔ')
 rule('伟业·职业·简',r'/ⓙ([\s\S]*)§伟业｜职业｜([^｜\n]{0,60})$/m', '<div class="sz-f sz-job" data-k="职业"><span><small>职业</small><b>$2</b></span></div>$1ⓔ')
 rule('伟业·职业没有', r'/ⓙ/', '')
+# 12-05 群里截图：心得、突破印记两行（12-05b 添的）没有预留位，原地落进了底下的技能书里（“心得也是……跑下面了”）。
+#   照职业那几行的做法，页头职业底下留一个位置（ⓧ），连着的几行 §伟业｜心得、§伟业｜突破印记 挪上来，再由「伟业各行」画成一行一行
+rule('伟业·心得与印记', r'/ⓧ([\s\S]*?)((?:§伟业｜(?:心得|突破印记)｜[^\n]*(?:\n|$))+)/', '<div class="sz-deedx">\n$2</div>$1')
+rule('伟业·心得与印记没有', r'/ⓧ/', '')
 # 入场卡：开战那一轮，手札页头上亮一下名号
 rule('入场卡', r'/ⓓ([\s\S]*)§首领｜([^｜\n]{1,30})｜([^\n]*)/', '<div class="sz-bintro"><small>BOSS ENCOUNTER</small><b>$2</b><span>$3</span></div>$1ⓔ')
 rule('入场卡·没有', r'/ⓓ/', '')

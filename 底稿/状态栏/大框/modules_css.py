@@ -549,6 +549,11 @@ MODULES = r'''
 @R@ .sz-goal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin-bottom:18px;padding:12px 14px;border-radius:12px;background:linear-gradient(120deg, color-mix(in srgb, var(--fm-acc) 11%, transparent), transparent);box-shadow:inset 0 0 0 1px var(--fm-line)}
 @R@ .sz-goal .g-to b{font-family:var(--fm-serif);font-size:15px!important;color:var(--fm-head)!important}
 @R@ .sz-job{margin:-6px 0 18px;padding:0 14px;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+/* 12-05 心得、突破印记从技能书里挪到职业底下（make_rules_frame「伟业·心得与印记」） */
+@R@ .sz-deedx{display:grid;gap:6px;margin:-8px 0 18px;padding:0 14px}
+@R@ .sz-deedx .sz-row{display:grid!important;grid-template-columns:4.6em minmax(0,1fr);gap:10px;align-items:baseline}
+@R@ .sz-deedx .sz-row>b{font-size:10.5px!important;font-weight:500!important;letter-spacing:.1em;color:var(--fm-acc)!important}
+@R@ .sz-deedx .sz-row>span{font-size:13px;line-height:1.55;color:var(--fm-ink)}
 /* 技能书：皮面、两页纸、当中一道装订的折，书签一排插在上头。一次翻开一类，左页一枚一枚，右页是选中的那一枚 */
 @R@ .sz-book{position:relative;isolation:isolate;margin:0 4px 16px}
 @R@ .sz-book::before{content:"";position:absolute;left:-7px;right:-7px;top:30px;bottom:-12px;z-index:-1;border-radius:10px;background:linear-gradient(170deg, #4a2d1a, #281609);box-shadow:inset 0 0 0 1px rgb(214 178 106 / .4), inset 0 0 0 4px rgb(0 0 0 / .18), 0 16px 30px rgb(0 0 0 / .45)}
