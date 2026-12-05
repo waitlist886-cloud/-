@@ -24,6 +24,41 @@
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*?风势)/",
+   "replaceString": "【T4e】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*? · 第 ?[^<·]*? ?天)/",
+   "replaceString": "【T4d】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*? · 第)/",
+   "replaceString": "【T4c】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span><\\/div>)/",
+   "replaceString": "【T4b】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/^(?=[\\s\\S]*?开板<\\/b><span class=\"sz-arct\">[^<]*?<\\/span>)/",
+   "replaceString": "【T4a】"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
    "regex": "/^(?=[\\s\\S]*?<div class=\"sz-nw sz-card\" data-k=\"MOD\" data-m=\"千风原\"><b class=\"sz-nwt\"><span class=\"sz-modn\">千风原 · <\\/span>开板<\\/b><span class=\"sz-arct\">([^<]*?) · 第 ?([^<·]*?) ?天(?: · 风势 ?([^<·]*?))?(?: · (肃穆))?<\\/span><\\/div>)/",
    "replaceString": "【T4】"
   },
@@ -52,7 +87,7 @@
    "enabled": true,
    "applyMode": "front-end",
    "messageRole": "assistant",
-   "regex": "/(千风原[\\s\\S]{0,1000})/",
+   "regex": "/(<span class=\"sz-modn\">千风原 · <\\/span>开板[\\s\\S]{0,400})/",
    "replaceString": "$1@@QFD@@$1@@QFE@@"
   },
   {
@@ -61,6 +96,62 @@
    "messageRole": "assistant",
    "regex": "/<(?=[^@]*@@QFE@@)/g",
    "replaceString": "‹"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/ (?=[^@]*@@QFE@@)/g",
+   "replaceString": "␣"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/\\u00a0(?=[^@]*@@QFE@@)/g",
+   "replaceString": "⍽"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/\\n(?=[^@]*@@QFE@@)/g",
+   "replaceString": "⏎"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/\\u00b7(?=[^@]*@@QFE@@)/g",
+   "replaceString": "[B7]"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/\\u30fb(?=[^@]*@@QFE@@)/g",
+   "replaceString": "[FB]"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/\\uff65(?=[^@]*@@QFE@@)/g",
+   "replaceString": "[65]"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/\\u2022(?=[^@]*@@QFE@@)/g",
+   "replaceString": "[22]"
+  },
+  {
+   "enabled": true,
+   "applyMode": "front-end",
+   "messageRole": "assistant",
+   "regex": "/\\u3000(?=[^@]*@@QFE@@)/g",
+   "replaceString": "[全空]"
   },
   {
    "enabled": true,
