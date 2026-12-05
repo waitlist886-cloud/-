@@ -255,6 +255,12 @@ def build_css(key, pins, subs, regs, img_base):
     w('\n'.join(ML.zone_filter(S, [k[0] for k in KIND])))
     af = os.path.join(OUT, 'art.json')      # 12-02 地标原画（era_map_art.py push 写的）：有图的地点卡片左边出画
     arts = json.load(open(af, encoding='utf-8')).get(key, {}) if os.path.exists(af) else {}
+    # 12-05 夜：地点介绍（底稿/地图/介绍洗稿/era_wash.py apply 写的，核过的才进），没有的照旧出地点谱那一句位置
+    nf = os.path.join(OUT, 'intro_%s.json' % key)
+    intro = json.load(open(nf, encoding='utf-8')) if os.path.exists(nf) else {}
+
+    def cd(v):
+        return '"%s"' % v.strip().replace('\\', '').replace('"', '＂').replace('\n\n', '\\A\\A ').replace('\n', ' ')
     # 12-05 夜：标签照电脑、手机上的实际大小提前算好放大到多少倍才露，不叠（map_labels.py）
     _pri = sorted(pins, key=lambda p: (p['t'], not p['main'], pins.index(p)))
     _pp = [(p['n'], p['x'], p['y'], p['t']) for p in _pri]
@@ -262,7 +268,7 @@ def build_css(key, pins, subs, regs, img_base):
     for p in pins:
         w('%s .m[data-l="%s"]{--x:%s%%;--y:%s%%;--c:%s;--t:%s;--lt:%s;--ltm:%s}' % (S, p['n'], p['x'], p['y'], dict((k[0], k[2]) for k in KIND)[p['z']], p['t'], LT[p['n']], LTM[p['n']]))
         w('%s:has(:is(.m,.mx)[data-l="%s"] input:checked){--fx:%s;--fy:%s;--n:%s;--r:%s;--lv:%s;--d:%s;%s}' % (
-            S, p['n'], round(p['x'] / 100, 4), round(p['y'] / 100, 4), cs(p['n']), cs(p['k'] + ' · ' + ('主要' if p['main'] else '次要')), cs(years_text(p['a'], p['b'], E)), cs(p['d']),
+            S, p['n'], round(p['x'] / 100, 4), round(p['y'] / 100, 4), cs(p['n']), cs(p['k'] + ' · ' + ('主要' if p['main'] else '次要')), cs(years_text(p['a'], p['b'], E)), cd(intro[p['n']]) if p['n'] in intro else cs(p['d']),
             '--art:url("%s");--ad:block' % arts[p['n']] if p['n'] in arts else '--ad:none'))
     # 照年份藏：同一段年份的几处并一条
     by = {}

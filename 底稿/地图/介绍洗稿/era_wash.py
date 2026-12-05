@@ -30,7 +30,7 @@ ERA = {
     'maze': {'ji': '迷宫纪前传', 'gate': '迷宫纪', 'y0': 1, 'y1': 1000},
 }
 
-RULES = MW.RULES.replace(
+RULES = MW.RULES.replace('宁短勿长。', '宁短勿长，不过二百五十。').replace(
     '玩家在迷宫纪 1001 年的局里点开状态栏的“大陆全图”，点地图上的一处地方，底下出一张小卡：地名、所属、等级、一段介绍。',
     '玩家在【纪】的局里点开状态栏的地图页，点地图上的一处地方，底下出一张小卡：地名、种类、这一处在地图上挂着的年份、一段介绍。'
 ).replace(
@@ -38,10 +38,13 @@ RULES = MW.RULES.replace(
     '- 东方语感的字和中式口语、古文不用（爹、娘、俺、啥、咱、吾、汝、灶、庙、师父、徒弟、银子、铜钱、客栈、掌柜、时辰、丈、尺、寸、刻当时间单位、营寨……）。钱照材料里这一纪的叫法。'
 ).replace('# 卡面标点和禁字', '''# 这一纪、这一段年份
 
-- 这一处在地图上挂着一段年份（原稿前头写了），玩家在这一段里哪一年点开都看到同一段介绍。所以写它在这一段年份里一直是什么样、做什么用。这一段里后来才出的事（被围、陷落、易主、改名、毁掉、谁死在这里）一律不写，也不写“后来”“往后会”。
+- 这一处在地图上挂着一段年份（原稿前头写了），玩家在这一段里哪一年点开都看到同一段介绍。先写它在这一段年份里一直是什么样、做什么用。
+- 这一段年份里出过的小事、立下的规矩、修起来的东西可以写，带上年份（“约 300 年，村里的畜栏底下开过一口井”），像地方志那样记。这一纪的大转折不写：大战、围城、陷落、毁城、易主、黑潮、天灾，有名有姓的人死在这里。
 - 后世的叫法、它往后变成了什么（地点谱里“后世叫什么”那一类）不写。这一纪还没有的东西不写：月银纪、纷争纪、山铜纪没有冒险者公会、旅印、面板、等级；迷宫纪前传照材料里那一段年份有的写。
 - 材料里别的纪、别的年份的事只当背景，不拿来写这一处。
-- 材料里不少条目只管其中一小段年份（【调用】里写着“管多少年到多少年”“探井的年月的回合里”这一类）。那一小段的样子、那几年才有的怪事和人，不当成这一处一直如此。动笔以前先想清楚：在挂着的整段年份里，这一处始终不变的是什么（地势、样子、它在世上的位置、人来这里做什么），写那些。挂着的年份很长的大地方，宁可写得概括一点。
+- 材料里不少条目只管其中一小段年份（【调用】里写着“管多少年到多少年”“探井的年月的回合里”这一类）。那一小段的样子、那几年才有的怪事和人，不当成这一处一直如此，要写就带上年份。挂着的年份很长的大地方，宁可写得概括一点。
+- 材料里说的是这一处底下的迷宫、井里的层、附近别处的东西，就照原样说它在哪，别安到这一处的地面上。
+- 材料少的小地方写一段八十到一百五十字就够，不硬凑两段，不拿“你路过这里可以问路”这类话填。
 
 # 卡面标点和禁字''')
 
@@ -236,9 +239,19 @@ def by_name(key, ns):
     return out
 
 
-def check_one(p, t):
-    l = {'d': p['d'] + p.get('hist', ''), 'lv': ''}
-    probs = [x for x in MW.check_one(l, t) if not x.startswith('丢数')]
+def check_one(p, t, mats=None):
+    """篇幅（一段八十起、合计至多二百六十）、标点禁字、段数一到二；添的数要在原稿、经历或材料里找得到"""
+    src = p['d'] + p.get('hist', '') + ' %d %d ' % (p['a'], p['b']) + ('\n'.join(mats) if mats else '')
+    l = {'d': src, 'lv': ''}
+    probs = [x for x in MW.check_one(l, t) if not x.startswith(('丢数', '字数', '段数'))]
+    n = len(re.sub(r'\s', '', t))
+    paras = [x for x in re.split(r'\n\s*\n', t.strip()) if x.strip()]
+    if n < 80 or n > 300:
+        probs.append('字数%d' % n)
+    if len(paras) > 2 or any('\n' in x.strip() for x in paras):
+        probs.append('段数%d' % len(paras))
+    if re.search(r'^[#>\-*]|^“|”$', t.strip()):
+        probs.append('格式')
     return probs
 
 
@@ -263,9 +276,100 @@ def main():
                 '# %s · %s\n\n## 原稿\n\n%s\n\n## 重写\n\n%s\n' % (ERA[key]['ji'], p['n'], p['d'].strip(), t))
             print('==', ERA[key]['ji'], p['n'], EFFORT, '入 %d 缓存写 %d 读 %d 出 %d token｜$%.3f' % (
                 u.get('input_tokens', 0), u.get('cache_creation_input_tokens', 0), u.get('cache_read_input_tokens', 0),
-                u.get('output_tokens', 0), c), check_one(p, t))
+                u.get('output_tokens', 0), c), check_one(p, t, material(key, p)))
             print(t)
         print('合计约 $%.2f（直发价，批处理减半）' % cost)
+    elif a[0] == 'batch':
+        # era_wash.py batch <all|main|minor> build|submit|wait    （key 那一格写 all 也行：四纪一起）
+        import review_batch as rb
+        sel, act = a[1], a[2]
+        keys = list(ERA) if sel in ('all', 'main', 'minor') else [sel]
+        flt = {'main': lambda p: p['main'], 'minor': lambda p: not p['main']}.get(sel, lambda p: True)
+        bf = os.path.join(MW.LOG, 'batch_era_%s.json' % sel)
+        if act in ('build', 'submit'):
+            todo = []
+            for k in keys:
+                for p in pins(k):
+                    if flt(p) and not os.path.exists(done_path(k, p)):
+                        todo.append((k, p))
+            chars = sum(len(user(k, p)[0]) for k, p in todo)
+            print('要写 %d 处｜用户那一段合计 %d 字（约 %.1fM token）｜思考 %s' % (len(todo), chars, chars * 1.147 / 1e6, EFFORT))
+            if act == 'submit' and todo:
+                reqs = [{'custom_id': 'e_%d' % i, 'params': params(k, p)} for i, (k, p) in enumerate(todo)]
+                d = json.loads(rb.call(rb.API, {'requests': reqs}))
+                json.dump({'id': d['id'], 'todo': [[k, p['n']] for k, p in todo]}, io.open(bf, 'w', encoding='utf-8'), ensure_ascii=False)
+                print('交上去了：', d['id'], d.get('processing_status'))
+        elif act == 'wait':
+            import time
+            b = json.load(io.open(bf, encoding='utf-8'))
+            for _ in range(1440):
+                d = json.loads(rb.call(rb.API + '/' + b['id']))
+                print(time.strftime('%H:%M'), d.get('processing_status'), d.get('request_counts'), flush=True)
+                if d.get('processing_status') == 'ended':
+                    break
+                time.sleep(120)
+            cost, n, hit = 0.0, 0, 0
+            for line in rb.call(d['results_url']).splitlines():
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                k, name = b['todo'][int(r['custom_id'].split('_')[1])]
+                res = r['result']
+                if res['type'] != 'succeeded':
+                    print('！%s %s 没成：%s' % (k, name, json.dumps(res, ensure_ascii=False)[:200]))
+                    continue
+                msg = res['message']
+                u = msg.get('usage', {})
+                cost += cost_of(u, half=True)
+                hit += bool(u.get('cache_read_input_tokens'))
+                if msg.get('stop_reason') != 'end_turn':
+                    print('！%s %s 停在 %s' % (k, name, msg.get('stop_reason')))
+                    continue
+                t = ''.join(c.get('text', '') for c in msg['content'] if c.get('type') == 'text').strip()
+                p = by_name(k, [name])[0]
+                os.makedirs(os.path.dirname(done_path(k, p)), exist_ok=True)
+                io.open(done_path(k, p), 'w', encoding='utf-8').write(t + '\n')
+                n += 1
+            print('收了 %d 处｜读上缓存的 %d｜合计约 $%.2f（批处理价）' % (n, hit, cost))
+    elif a[0] == 'check':
+        # era_wash.py check <纪|all>：机器核，写 日志/核对_前四纪.tsv
+        rows, bad = [], 0
+        for k in (list(ERA) if key == 'all' else [key]):
+            for p in pins(k):
+                f = done_path(k, p)
+                if not os.path.exists(f):
+                    continue
+                pr = check_one(p, rd(f).strip(), material(k, p))
+                bad += bool(pr)
+                rows.append([ERA[k]['ji'], p['n'], '主要' if p['main'] else '次要', '、'.join(pr)])
+        io.open(os.path.join(MW.LOG, '核对_前四纪.tsv'), 'w', encoding='utf-8').write('\n'.join('\t'.join(r) for r in rows) + '\n')
+        for r in rows:
+            if r[3]:
+                print('\t'.join(r))
+        print('共 %d 处，有问题 %d' % (len(rows), bad))
+    elif a[0] == 'apply':
+        # era_wash.py apply <纪|all> [不换的地名…]：核过的（只差字数的也算）写 era_map/intro_<纪>.json，era_map.py 出样式时套上
+        skip = set(a[2:])
+        for k in (list(ERA) if key == 'all' else [key]):
+            out, kept = {}, []
+            for p in pins(k):
+                f = done_path(k, p)
+                if p['n'] in skip or not os.path.exists(f):
+                    continue
+                t = rd(f).strip()
+                pr = [x for x in check_one(p, t, material(k, p)) if not x.startswith('字数')]
+                if pr:
+                    kept.append('%s %s' % (p['n'], '、'.join(pr)))
+                    continue
+                out[p['n']] = t
+            json.dump(out, io.open(os.path.join(ERA_DIR, 'intro_%s.json' % k), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+            print('%s 换了 %d 处，留原句 %d 处' % (ERA[k]['ji'], len(out), len(kept)))
+            for x in kept:
+                print('   留原句：', x)
+
+
+def done_path(k, p):
+    return os.path.join(HERE, '成稿_前四纪', k, re.sub(r'[\\/:*?"<>|]', '_', p['n']) + '.md')
 
 
 if __name__ == '__main__':
