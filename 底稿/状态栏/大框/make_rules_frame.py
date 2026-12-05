@@ -160,6 +160,10 @@ for _n, _rx, _rep in _LF.RULES_MEAL:
     rule(_n, _rx, _rep)
 rule('话·冒号', r'/^(?![^：:\n]*[说道问答喊叫笑着写念唱吼骂][：:])([^｜\n·：:“”「」（(，。§<"]{1,8})((?:·[^｜\n：:“”「」（(，。"]{1,10}|))[：:] ?[“「]([^”」\n]{1,400})[”」]$' + G + '/gm', SAY % ('', '$3'))
 rule('段落', r'/^(?!§|<|ⓔ|ⓩ)([^\n]+)$' + G + '/gm', '<p>$1</p>ⓔ')
+# 12-05 群里：“情感tc这个思维链真的优化不了吗”。玩家自己挂的预设（情感 TC 那一类）让模型在记录中间、末尾多写一段“安全判断／心理判断”，
+#   落在页签底下一行一行摊开。从那几个起头的字起，连着的短段落（一段六十字以内）收进一个默认收着的小格子，点开照样看得到。长段落不收（防着吞正文）。
+rule('预设的思考·收起', r'/<p>[#*\s]{0,4}(安全判断|心理判断|【我的判断】|思维链|【思维链】)[*\s：:]{0,4}<\/p>ⓔ((?:\s*<p>[^<\n]{0,60}<\/p>ⓔ){0,60})/g',
+     '<details class="sz-tc"><summary><i></i>预设写的思考</summary><div class="sz-tc-b"><p>$1</p>$2</div></details>ⓔ')
 # ---- 正文里的专名（11-05）：悬停或点一下出一张小卡。卡里有的词在 glossary.tsv，规则只包一层，字写在样式里，模型不用写，也不会写错；这一局新起的东西模型写成〔名｜一句话〕。
 # 只碰段落和对话框里的字：这时候别的记录还没展开，行尾是 </p>ⓔ 的只有这两样；不碰标签里头的字。这一张表是迷宫纪 1001 的，别的纪（行尾带记号）不认。
 IN_P = r'(?![^<>\n]*(?:>|<\/span>|<\/b>|<i ))(?=[^\n]*<\/p>(?:<\/div><\/div>)?ⓔ$)'
@@ -198,7 +202,7 @@ DOLL = ('<div class="sz-doll"><i class="sz-doll-ring"></i><i class="sz-doll-fig"
 DOLL = DOLL.replace('<label class="sz-arch-t">', '<span class="sz-ly"><label class="ly-out"><input type="radio" name="sz-ly"><b>外层</b></label><label class="ly-in"><input type="radio" name="sz-ly"><b>内层</b></label></span><label class="sz-arch-t">')   # 11-10 外层、内层分开看
 DOLL = DOLL.replace('<i class="sz-doll-fig"></i>', '<i class="sz-doll-fig"><details class="sz-zoom"><summary></summary></details></i>')   # 11-10 主角立绘点开放大
 assert 'sz-zoom' in DOLL
-CATS = [('未装备', '备用'), ('消耗', '消耗'), ('贵重', '贵重'), ('材料', '材料'), ('不可丢弃', '绑定')]
+CATS = [('未装备', '备用'), ('消耗', '消耗'), ('贵重', '贵重'), ('材料', '材料'), ('不可丢弃', '绑定'), ('公有', '公有')]          # 12-05 公有：队伍共用的东西（§物品｜公有｜…）
 BAGTOP = ('<div class="sz-bagtop">ⓒⓦ</div><div class="sz-filter"><label data-f="全部"><input type="radio" name="sz-fc"><i class="sz-ic"></i><b>全部</b></label>' +
           ''.join('<label data-f="%s"><input type="radio" name="sz-fc"><i class="sz-ic"></i><b>%s</b></label>' % c for c in CATS) +
           '</div><div class="sz-gridit">')
@@ -411,7 +415,16 @@ rule('物品·四栏', r'/§物品｜([^｜\n"]{1,12})｜([^｜\n"]{1,40})｜([^
 rule('物品·简', r'/§物品｜[^｜\n]{0,8}｜([^\n]{0,60})/g', '<div class="sz-f sz-row"><span>$1</span></div>ⓔ')
 # 12-01 生活技能：小卡那一句后头的 ｜特性 …｜来历 … 挪出来各成一块（life_fx.py），装备那几条也在这一条前头展开了
 rule(*_LF.TIP_RULE)
-rule('背包各行', r'/§背包｜([^｜\n]{1,8})｜([^\n]*)/g', '<div class="sz-f sz-row sz-bagn" data-k="$1"><b>$1</b><span>$2</span></div>ⓔ')
+# 12-05 群里：“小队共有财产没格式其实很奇怪”。队伍共用那一行原来跟别的背包行一样只出一行字。照主角的钱袋画一块：
+#   标题、保管人的小签、三种钱、一句进出；公有的东西改写成 §物品｜公有｜…（照常出格子，带“公”字角标，筛选多一枚“公有”），这一块排在它们前头当小标题。
+#   认得的写法：新的 公款 … ｜ 保管人：名 ｜ 最近一笔 一句；旧的 公款 …（某某保管）、公款 …（单人）、东西 ｜ 公款 … ｜ 保管人：名（东西那一截照旧出一行字）
+_CN = r'([^\d｜\n（(、，<>" ]{1,3}) ?(\d{1,9})'
+rule('背包·队伍共用', r'/§背包｜队伍共用｜ ?(?:([^｜\n]*?) ?｜ ?)?公款 ?' + _CN + ' ?' + _CN + ' ?' + _CN +
+     r' ?(?:[（(]([^）)\n]{1,16}?) ?保管[）)])?([^｜\n]*)(?:｜ ?保管人?[：: ]?([^｜\n]{1,16}?) ?)?(?:｜ ?(?:最近一笔|进出|记账)?[：: ]?([^\n]*))?$/m',
+     '<div class="sz-f sz-team" data-k="队伍共用"><span class="sz-team-h"><i class="sz-ic"></i><b>队伍共用</b><em class="tk">$8$10</em></span>'
+     '<span class="sz-coins"><i class="c-b"><b>$2</b>$3</i><i class="c-s"><b>$4</b>$5</i><i class="c-p"><b>$6</b>$7</i></span>'
+     '<small class="sz-team-n">$9$11</small><span class="sz-team-i">$1</span></div>ⓔ')
+rule('背包各行', r'/§背包｜([^｜\n]{1,8})｜([^\n]*)/g','<div class="sz-f sz-row sz-bagn" data-k="$1"><b>$1</b><span>$2</span></div>ⓔ')
 
 # ---- 见闻：一种东西一种样子。写「无」的不出 ----
 def nwt(k, title=None):

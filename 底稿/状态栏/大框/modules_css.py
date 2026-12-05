@@ -42,10 +42,10 @@ OUTER = ['头', '上衣', '下装', '鞋', '主手', '副手', '饰品', '配饰
 INNER = ['内衣', '内裤', '袜', '内层']
 NEW_ONLY = ['头', '上衣', '下装', '鞋', '袜', '内衣', '内裤']
 OLD_ONLY = ['甲', '外层', '足', '内层']
-FILT = {'全部': (10, 4), '未装备': (0, 0), '消耗': (3, 2), '贵重': (9, 4), '材料': (2, 3), '不可丢弃': (8, 4)}
+FILT = {'全部': (10, 4), '未装备': (0, 0), '消耗': (3, 2), '贵重': (9, 4), '材料': (2, 3), '不可丢弃': (8, 4), '公有': (5, 4)}
 QUAL = [('#7d8088', ['粗糙', '破损', '低劣']), ('#5fae7b', ['优', '精良', 'Uncommon']), ('#4f8fd8', ['稀有', 'Rare']), ('#a06be0', ['史诗', 'Epic', '名器']),
         ('#e0a63c', ['传说', '传奇', 'Legend']), ('#e25a4e', ['神话', '神器', '遗物', 'Unique'])]
-ORDER = ['未装备', '消耗', '贵重', '材料', '不可丢弃']
+ORDER = ['未装备', '消耗', '贵重', '材料', '不可丢弃', '公有']
 ABC = ['命星', 'Art', 'Passive', 'Active', 'Skill', '职业能力']
 ABIC = {'命星': "M16 2l3.2 10.8L30 16l-10.8 3.2L16 30l-3.2-10.8L2 16l10.8-3.2z", 'Art': "M4 7c4-2 8-2 12 0c4-2 8-2 12 0v19c-4-2-8-2-12 0c-4-2-8-2-12 0zM16 7v19",
         'Passive': "M16 3l11 4v9c0 7-5 11-11 13C10 27 5 23 5 16V7z", 'Active': "M18 2L6 18h8l-2 12 14-18h-9z",
@@ -516,6 +516,29 @@ MODULES = r'''
 @R@ .sz-it:hover .sz-pad .sz-ic{transform:scale(1.07)}
 @R@ .sz-it:hover .sz-nm,@R@ .sz-it:has(>.sz-face input:checked) .sz-nm{color:var(--fm-ink)!important}
 @R@ .sz-bagn{margin-top:8px;font-size:12px!important;color:var(--fm-ink2)}
+/* 12-05 队伍共用：一块小钱袋（标题、保管人、三种钱、一句进出），排在公有的东西前头当它们的小标题；公有的格子角上一枚“公”字 */
+@R@ .sz-gridit .sz-team{grid-column:1 / 5;order:91}
+@R@ .sz-gridit .sz-it[data-c="公有"]>*{order:92}
+@R@ .sz-f.sz-team{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 12px;padding:9px 12px;border-radius:12px;background:linear-gradient(100deg, color-mix(in srgb, var(--fm-acc) 13%, transparent), transparent 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 38%, var(--fm-line))}
+@R@ .sz-team-h{display:inline-flex;align-items:center;gap:7px}
+@R@ .sz-team-h .sz-ic{width:22px;height:22px;--ix:5;--iy:4}
+@R@ .sz-team-h b{font-size:13px!important;font-weight:700!important;letter-spacing:.12em;color:var(--fm-head)!important}
+@R@ .sz-team .tk{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;color:var(--fm-acc2);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 55%, transparent)}
+@R@ .sz-team .tk::before{content:"保管 ";opacity:.75}
+@R@ .sz-team .tk:empty,@R@ .sz-team-n:empty,@R@ .sz-team-i:empty{display:none}
+@R@ .sz-team-n{flex-basis:100%;font-size:11.5px!important;color:var(--fm-ink2);line-height:1.5}
+@R@ .sz-team-i{flex-basis:100%;font-size:12px;color:var(--fm-ink)}
+@R@ .sz-team-i::before{content:"公有 · ";color:var(--fm-ink2)}
+@R@ details.sz-tc{display:block;margin:10px 0}
+@R@ details.sz-tc>summary{display:inline-flex!important;align-items:center;gap:7px;min-height:0!important;width:max-content;padding:3px 13px!important;border-radius:999px;font-size:11.5px!important;letter-spacing:.08em;color:var(--fm-ink2)!important;box-shadow:inset 0 0 0 1px var(--fm-line);cursor:pointer;list-style:none}
+@R@ details.sz-tc>summary::-webkit-details-marker{display:none}
+@R@ details.sz-tc>summary::before,@R@ details.sz-tc>summary::after{content:none!important}
+@R@ details.sz-tc>summary i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--fm-acc);transition:transform .2s}
+@R@ details.sz-tc[open]>summary i{transform:rotate(225deg)}
+@R@ .sz-tc-b{margin-top:6px;padding:6px 12px;border-left:2px solid var(--fm-line)}
+@R@ .sz-tc-b p{margin:2px 0!important;font-size:12px!important;line-height:1.6!important;color:var(--fm-ink2)!important}
+@R@ .sz-it[data-c="公有"]{--cm:"公";--cmi:none}
+@R@ .sz-it[data-c="公有"] .sz-pad .sz-ic::before{font:700 11px/19px serif;text-align:center;color:#fff8e4;border-radius:50%;background:radial-gradient(circle at 35% 30%, #f2d27c, #b98a2e 60%, #6e4e12);box-shadow:0 0 5px rgb(0 0 0 / .5)}
 
 /* ---------- 伟业：七境一条路，底下下一境的门槛；能力一个一枚六角，右边是卡 ---------- */
 @R@ .sz-path{position:relative;display:flex;justify-content:space-between;margin:2px 6px 16px}
@@ -997,7 +1020,7 @@ MODULES = r'''
   @R@ .sz-gridit{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;column-gap:6px;grid-auto-flow:dense}
   @R@ .sz-gridit::before{display:none}
   @R@ .sz-gridit .sz-tip{grid-column:1 / -1;grid-row:auto;position:relative;top:auto;height:auto;margin:0 0 10px}
-  @R@ .sz-gridit :is(.sz-bagn,.sz-row){grid-column:1 / -1}
+  @R@ .sz-gridit :is(.sz-bagn,.sz-row,.sz-team){grid-column:1 / -1}
   @R@ .sz-pad{width:100%;height:auto;aspect-ratio:1}
   @R@ .sz-ab .sz-nm{width:100%}
   @R@ .sz-hx{width:50px;height:56px}

@@ -350,7 +350,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
   @IB@{transition:padding .16s ease .03s, gap .16s ease .03s}
   @SH@:has(.sz-hud) @TA@{transition:height .16s ease .03s, min-height .16s ease .03s, max-height .16s ease .03s, padding .16s ease .03s}
   @IB@ > :not(:has(textarea)):not(textarea){max-height:120px;transition:max-height .16s ease .03s, margin .16s ease .03s, padding .16s ease .03s, opacity .14s ease .06s}
-  @IDLE@{--fm-dock:68px}
+  @IDLE@{--fm-dock:68px;--fm-idle:1}
   @IDLE@ #conversation div[style*="contain: size"]{transition:margin-bottom .16s ease .24s}
   @IDLE@ @L@ .sz-tabs{transition:bottom .16s ease .24s}
   @IDLE@::after{transition:bottom .16s ease .24s}
@@ -433,5 +433,10 @@ w(out)
 # 12-05 手机端流畅：一次性动画播完不再停在末一帧占着合成层（末一帧写回元素，见 settle_anim.py 开头）。手机、电脑两份都走这里
 import settle_anim
 css = [settle_anim.settle('\n'.join(css))]
+# 12-05 电脑端打字卡顿：挂在整页最外层的 :has() 后头还往下选的那几种改写掉（见 has_scope.py 开头），优先级补成跟原来一样
+import has_scope
+_hs, _used = has_scope.rewrite(css[0])
+css = [_hs]
+print('has_scope', _used, file=sys.stderr)
 open(sys.argv[1], 'w', encoding='utf-8').write('\n'.join(css))
 print(sum(len(x) for x in css))

@@ -40,7 +40,7 @@ function scope(css, sc = '.custom-styles') {
     return splitSel(t.slice(0, b)).map((s) => { s = s.trim(); return s.startsWith(':root') ? sc + s.slice(5) : sc + ' ' + s; }).join(',') + t.slice(b);
   }).join('\n');
 }
-const ownCss = scope(fs.readFileSync(path.join(here, 'inject.css'), 'utf8'));
+const ownCss = scope(fs.readFileSync(process.env.INJ || path.join(here, 'inject.css'), 'utf8'));          // 12-05 INJ=另一份样式格、OUT=另一个页面文件名
 const PREFLIGHT = `*,::after,::before,::backdrop,::file-selector-button{box-sizing:border-box;margin:0;padding:0;border:0 solid}
 html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}body{line-height:inherit}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}
 ol,ul,menu{list-style:none}img,svg,video,canvas{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}
@@ -48,5 +48,5 @@ button,input,select,textarea{font:inherit;color:inherit;background-color:transpa
 const shell = fs.readFileSync(path.join(ROOT, 'tools/rili_bench/shell.css'), 'utf8');
 const page = `<!doctype html><html lang="zh" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${PREFLIGHT}</style><style>${shell}</style></head><body><div id="root"><div class="sidebar-wrapper"><div class="flex-1"><nav class="sticky top-0 w-full z-50 backdrop-blur custom-styles"><header><div class="h-left">▣</div><div class="h-center"></div><div class="h-right">◔ ◑ ☾</div></header></nav><main><div class="w-full h-full relative bg-background custom-styles"><style>${ownCss.split('</style').join('<\\/style')}</style><div class="flex flex-col items-center"><div id="conversation"><div class="conv-inner"><div id="list" style="contain: size style; overflow-anchor: none; flex: 0 0 auto; position: relative; width: 100%"></div></div></div><div class="fake-input"><div class="fake-input-inner rounded-xl bg-background"><textarea id="chat-input"></textarea></div></div></div></div></main></div></div></div>
 <script src="vlist.js"></script></body></html>`;
-fs.writeFileSync(path.join(here, 'page.html'), page);
+fs.writeFileSync(path.join(here, process.env.OUT || 'page.html'), page);
 console.log('msgs', msgs.length, 'page', page.length);

@@ -46,7 +46,7 @@ for (const c of cfgs) {
     const m0 = await metrics();
     const q = new URLSearchParams({ css: c.css, mode: c.mode || 'virtual', ov: String(c.ov ?? 2500), onelink: c.onelink ? '1' : '0', nopane: c.nopane ? '1' : '0', ...(c.pc ? { pc: c.pc } : {}), ...(c.asis ? { asis: '1' } : {}), ...(c.gate ? { gate: '1' } : {}), ...(c.dir ? { dir: c.dir } : {}), ...(c.lite ? { lite: '1' } : {}), ...(c.rules ? { rules: c.rules } : {}) });
     const tNav = Date.now();
-    await send('Page.navigate', { url: `http://127.0.0.1:${port}/page.html?${q}` });
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/${c.page || 'page.html'}?${q}` });
     let ok = false;
     for (let i = 0; i < 1200 && !ok; i++) { await sleep(100); try { ok = await ev('!!window.__ready'); } catch {} }
     const wall = Date.now() - tNav;
@@ -57,6 +57,22 @@ for (const c of cfgs) {
     const res = { label: c.label, rep, wallToReady: wall, T: Object.fromEntries(Object.entries(info.T).map(([k, v]) => [k, Math.round(v)])), load: dm(m0, m1), nodes: info.nodes, mounted: info.mounted, perMsgNodes: info.per, rxMs: Math.round(info.rx), firstMounts: info.mounts.map((x) => Math.round(x.ms)), tabs: info.tabs };
     await sleep(1500);
     { const a = await metrics(); await sleep(3000); const b = await metrics(); res.idle = dm(a, b); }
+    // 12-05 打字：照平台输入框那一侧的改动（字数、自动长高、有字没字的类）每敲一个字动一下 DOM，量样式重算和敲字到下一帧画出来的延迟。c.type＝敲几个字，c.noanim＝先把一直循环的动画停掉
+    if (c.type) {
+      if (c.noanim) await ev(`(()=>{for(const a of document.getAnimations()){const t=a.effect&&a.effect.getTiming();if(t&&t.iterations===Infinity)a.cancel();}return 1})()`);
+      await ev(`(()=>{const t=document.querySelector('#chat-input');t.focus();window.__lat=[];const cnt=document.createElement('span');cnt.id='__cnt';t.parentNode.appendChild(cnt);
+        const M=${JSON.stringify(c.mut ?? 'tsc')};
+        t.addEventListener('input',()=>{const s=performance.now();if(M.includes('t'))cnt.textContent=t.value.length;if(M.includes('s')){t.style.height='auto';t.style.height=t.scrollHeight+'px';}if(M.includes('c'))t.parentNode.classList.toggle('has-text',t.value.length%2===1);
+          requestAnimationFrame(()=>requestAnimationFrame(()=>window.__lat.push(performance.now()-s)));});return 1})()`);
+      const a = await metrics();
+      for (let i = 0; i < c.type; i++) { await send('Input.insertText', { text: '字' }); await sleep(c.gap || 60); }
+      await sleep(600);
+      const b = await metrics();
+      const lat = (await ev('window.__lat')).sort((x, y) => x - y);
+      const d = dm(a, b);
+      res.type = { n: c.type, ...d, stylePerKey: +(d.style / c.type).toFixed(1), p50: Math.round(lat[Math.floor(lat.length * 0.5)]), p95: Math.round(lat[Math.floor(lat.length * 0.95)]), max: Math.round(lat[lat.length - 1]) };
+      console.log('TYPE', JSON.stringify({ label: c.label, ...res.type }));
+    }
     // 页签
     if (c.tabs !== false) {
       res.tabSw = [];

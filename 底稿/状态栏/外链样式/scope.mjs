@@ -3,7 +3,8 @@
 //   node scope.mjs <源.css> <出.css>
 import fs from 'fs';
 import postcss from 'postcss';
-const KEEP = new Set(['media', 'keyframes', '-webkit-keyframes', 'font-face']);
+// 12-05 加 container：输入栏那几条的门槛改成 @container style(--fm-on: 1)（大框/has_scope.py）。这一份挂在 link 上自己载，平台不经手，不受样式格那张单子限
+const KEEP = new Set(['media', 'keyframes', '-webkit-keyframes', 'font-face', 'container']);
 const [, , src, dst] = process.argv;
 const root = postcss.parse(fs.readFileSync(src, 'utf8'));
 const dropped = {};

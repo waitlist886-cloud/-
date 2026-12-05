@@ -14,17 +14,17 @@
   --sz-day:clamp(0, sin(calc((var(--sz-t) - 6) * 15deg)), 1);
   background:var(--fm-base)!important;
 }
-:root:has(#conversation):has(.sz-hud) #conversation{background:var(--fm-mat);background-size:var(--fm-colw) 100%;background-position:center top;background-repeat:no-repeat}
+:root:not(#__z) #conversation:has(.sz-hud){background:var(--fm-mat);background-size:var(--fm-colw) 100%;background-position:center top;background-repeat:no-repeat}
 header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(--sz-on, 0);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40'%3E%3Cg stroke='%23c9a75e' stroke-width='1' fill='none'%3E%3Cpath d='M6 20H96M144 20H234'/%3E%3C/g%3E%3Cg fill='%23c9a75e'%3E%3Cpath d='M100 20l3-3 3 3-3 3z'/%3E%3Cpath d='M134 20l3-3 3 3-3 3z'/%3E%3C/g%3E%3Cpath d='M120 4l3 13 13 3-13 3-3 13-3-13-13-3 13-3z' fill='%23ecd497'/%3E%3C/svg%3E") center/contain no-repeat}
 :root:has(~ main .sz-hud) header,:root:has(~ main .sz-hud) header button{color:#efe6d2!important}
 
 /* ---------- 框里：一条回复是一页手札，不另加卡 ---------- */
 /* 平台的气泡：灰底、边框、内边距都不要，每一层撑满。它的内边距（真页面上 17 像素上下）留着的话内容列被顶到右边，手机上直接出框 */
-:root:has(#conversation) .is-assistant:has(.sz-hud),:root:has(#conversation) .is-assistant:has(.sz-hud) div:has(.rili-markdown-renderer){background:transparent!important;border-color:transparent!important;box-shadow:none!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;border-left-width:0!important;border-right-width:0!important}
+:root:not(#__z) .is-assistant:has(.sz-hud),:root:not(#__z) .is-assistant:has(.sz-hud) div:has(.rili-markdown-renderer){background:transparent!important;border-color:transparent!important;box-shadow:none!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;border-left-width:0!important;border-right-width:0!important}
 /* 回复底下那一行：字和图标照这一纪的墨色；手机上那一排钮平台给了底，换成这一纪的面板，浅色主题下不再是一块白 */
-:root:has(#conversation) .is-assistant:has(.sz-hud){color:var(--fm-ink2)}
-:root:has(#conversation) .is-assistant:has(.sz-hud) div[class*="bg-"]:not(:has(.rili-markdown-renderer)):not(.rili-markdown-renderer *){background-color:var(--fm-panel)!important;border:1px solid var(--fm-line)!important;color:var(--fm-ink2)!important}
-:root:has(#conversation) .is-assistant:has(.sz-hud) div[class*="bg-"]:not(:has(.rili-markdown-renderer)):not(.rili-markdown-renderer *) button{color:var(--fm-ink2)!important}
+:root:not(#__z) .is-assistant:has(.sz-hud){color:var(--fm-ink2)}
+:root:not(#__z) .is-assistant:has(.sz-hud) div[class*="bg-"]:not(:has(.rili-markdown-renderer)):not(.rili-markdown-renderer *){background-color:var(--fm-panel)!important;border:1px solid var(--fm-line)!important;color:var(--fm-ink2)!important}
+:root:not(#__z) .is-assistant:has(.sz-hud) div[class*="bg-"]:not(:has(.rili-markdown-renderer)):not(.rili-markdown-renderer *) button{color:var(--fm-ink2)!important}
 .rili-markdown-renderer:has(.sz-hud){background:none!important;color:var(--fm-ink)!important;width:100%!important;padding:4px 4px 6px!important;margin:6px 0 4px!important;border:0!important;box-shadow:none!important;position:relative}
 .rili-markdown-renderer:has(.sz-hud)::before{content:"";display:block;height:20px;width:240px;max-width:70%;margin:0 auto 10px;background:var(--fm-sep) center/contain no-repeat}
 .rili-markdown-renderer:has(.sz-hud) details.sz-hud{margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
@@ -311,6 +311,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .sz-filter [data-f="贵重"]{--ix:9;--iy:4}
 .sz-filter [data-f="材料"]{--ix:2;--iy:3}
 .sz-filter [data-f="不可丢弃"]{--ix:8;--iy:4}
+.sz-filter [data-f="公有"]{--ix:5;--iy:4}
 .sz-it[data-q*="粗糙"],.sz-it[data-q*="破损"],.sz-it[data-q*="低劣"]{--q:#7d8088}
 .sz-it[data-q*="优"],.sz-it[data-q*="精良"],.sz-it[data-q*="Uncommon"]{--q:#5fae7b}
 .sz-it[data-q*="稀有"],.sz-it[data-q*="Rare"]{--q:#4f8fd8}
@@ -332,6 +333,9 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .sz-it[data-c="不可丢弃"]>*{order:5}
 .p-bag:has([data-f="不可丢弃"] input:checked) .sz-it:not([data-c="不可丢弃"]){display:none}
 .p-bag:not(:has(.sz-it[data-c="不可丢弃"])) [data-f="不可丢弃"]{display:none}
+.sz-it[data-c="公有"]>*{order:6}
+.p-bag:has([data-f="公有"] input:checked) .sz-it:not([data-c="公有"]){display:none}
+.p-bag:not(:has(.sz-it[data-c="公有"])) [data-f="公有"]{display:none}
 .sz-book:not(:has(.sz-ab[data-c="命星"])) .sz-cat[data-c="命星"]{display:none}
 .sz-it[data-c="命星"],.sz-cat[data-c="命星"]{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.2 10.8L30 16l-10.8 3.2L16 30l-3.2-10.8L2 16l10.8-3.2z'/%3E%3C/svg%3E")}
 .sz-book:has(.sz-cat[data-c="命星"] input:checked) .sz-ab[data-c="命星"]{display:contents}
@@ -2195,6 +2199,29 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .rili-markdown-renderer:has(.sz-hud) .sz-it:hover .sz-pad .sz-ic{transform:scale(1.07)}
 .rili-markdown-renderer:has(.sz-hud) .sz-it:hover .sz-nm,.rili-markdown-renderer:has(.sz-hud) .sz-it:has(>.sz-face input:checked) .sz-nm{color:var(--fm-ink)!important}
 .rili-markdown-renderer:has(.sz-hud) .sz-bagn{margin-top:8px;font-size:12px!important;color:var(--fm-ink2)}
+/* 12-05 队伍共用：一块小钱袋（标题、保管人、三种钱、一句进出），排在公有的东西前头当它们的小标题；公有的格子角上一枚“公”字 */
+.rili-markdown-renderer:has(.sz-hud) .sz-gridit .sz-team{grid-column:1 / 5;order:91}
+.rili-markdown-renderer:has(.sz-hud) .sz-gridit .sz-it[data-c="公有"]>*{order:92}
+.rili-markdown-renderer:has(.sz-hud) .sz-f.sz-team{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 12px;padding:9px 12px;border-radius:12px;background:linear-gradient(100deg, color-mix(in srgb, var(--fm-acc) 13%, transparent), transparent 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 38%, var(--fm-line))}
+.rili-markdown-renderer:has(.sz-hud) .sz-team-h{display:inline-flex;align-items:center;gap:7px}
+.rili-markdown-renderer:has(.sz-hud) .sz-team-h .sz-ic{width:22px;height:22px;--ix:5;--iy:4}
+.rili-markdown-renderer:has(.sz-hud) .sz-team-h b{font-size:13px!important;font-weight:700!important;letter-spacing:.12em;color:var(--fm-head)!important}
+.rili-markdown-renderer:has(.sz-hud) .sz-team .tk{font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;color:var(--fm-acc2);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 55%, transparent)}
+.rili-markdown-renderer:has(.sz-hud) .sz-team .tk::before{content:"保管 ";opacity:.75}
+.rili-markdown-renderer:has(.sz-hud) .sz-team .tk:empty,.rili-markdown-renderer:has(.sz-hud) .sz-team-n:empty,.rili-markdown-renderer:has(.sz-hud) .sz-team-i:empty{display:none}
+.rili-markdown-renderer:has(.sz-hud) .sz-team-n{flex-basis:100%;font-size:11.5px!important;color:var(--fm-ink2);line-height:1.5}
+.rili-markdown-renderer:has(.sz-hud) .sz-team-i{flex-basis:100%;font-size:12px;color:var(--fm-ink)}
+.rili-markdown-renderer:has(.sz-hud) .sz-team-i::before{content:"公有 · ";color:var(--fm-ink2)}
+.rili-markdown-renderer:has(.sz-hud) details.sz-tc{display:block;margin:10px 0}
+.rili-markdown-renderer:has(.sz-hud) details.sz-tc>summary{display:inline-flex!important;align-items:center;gap:7px;min-height:0!important;width:max-content;padding:3px 13px!important;border-radius:999px;font-size:11.5px!important;letter-spacing:.08em;color:var(--fm-ink2)!important;box-shadow:inset 0 0 0 1px var(--fm-line);cursor:pointer;list-style:none}
+.rili-markdown-renderer:has(.sz-hud) details.sz-tc>summary::-webkit-details-marker{display:none}
+.rili-markdown-renderer:has(.sz-hud) details.sz-tc>summary::before,.rili-markdown-renderer:has(.sz-hud) details.sz-tc>summary::after{content:none!important}
+.rili-markdown-renderer:has(.sz-hud) details.sz-tc>summary i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--fm-acc);transition:transform .2s}
+.rili-markdown-renderer:has(.sz-hud) details.sz-tc[open]>summary i{transform:rotate(225deg)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tc-b{margin-top:6px;padding:6px 12px;border-left:2px solid var(--fm-line)}
+.rili-markdown-renderer:has(.sz-hud) .sz-tc-b p{margin:2px 0!important;font-size:12px!important;line-height:1.6!important;color:var(--fm-ink2)!important}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-c="公有"]{--cm:"公";--cmi:none}
+.rili-markdown-renderer:has(.sz-hud) .sz-it[data-c="公有"] .sz-pad .sz-ic::before{font:700 11px/19px serif;text-align:center;color:#fff8e4;border-radius:50%;background:radial-gradient(circle at 35% 30%, #f2d27c, #b98a2e 60%, #6e4e12);box-shadow:0 0 5px rgb(0 0 0 / .5)}
 
 /* ---------- 伟业：七境一条路，底下下一境的门槛；能力一个一枚六角，右边是卡 ---------- */
 .rili-markdown-renderer:has(.sz-hud) .sz-path{position:relative;display:flex;justify-content:space-between;margin:2px 6px 16px}
@@ -2676,7 +2703,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
   .rili-markdown-renderer:has(.sz-hud) .sz-gridit{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;column-gap:6px;grid-auto-flow:dense}
   .rili-markdown-renderer:has(.sz-hud) .sz-gridit::before{display:none}
   .rili-markdown-renderer:has(.sz-hud) .sz-gridit .sz-tip{grid-column:1 / -1;grid-row:auto;position:relative;top:auto;height:auto;margin:0 0 10px}
-  .rili-markdown-renderer:has(.sz-hud) .sz-gridit :is(.sz-bagn,.sz-row){grid-column:1 / -1}
+  .rili-markdown-renderer:has(.sz-hud) .sz-gridit :is(.sz-bagn,.sz-row,.sz-team){grid-column:1 / -1}
   .rili-markdown-renderer:has(.sz-hud) .sz-pad{width:100%;height:auto;aspect-ratio:1}
   .rili-markdown-renderer:has(.sz-hud) .sz-ab .sz-nm{width:100%}
   .rili-markdown-renderer:has(.sz-hud) .sz-hx{width:50px;height:56px}
@@ -2884,25 +2911,25 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 /* 功能命令轮（存档、差评、校准）：一道小题，底下照 Markdown 排。它不带 sz-hud，上一条回复的页签和整页都不动 */
 .sz-fnh{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 0 6px;font-size:13px;letter-spacing:.12em;color:var(--fm-acc, inherit);border-bottom:1px solid var(--fm-line, rgb(128 128 128 / .3))}
 .sz-fnh i{width:7px;height:7px;transform:rotate(45deg);background:currentColor}
-:root:has(#conversation):has(.sz-hud) .is-assistant:has(.sz-fnh),:root:has(#conversation):has(.sz-hud) .is-assistant:has(.sz-fnh) div:has(.rili-markdown-renderer){background:transparent!important;border-color:transparent!important;box-shadow:none!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
-:root:has(#conversation):has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh){color:var(--fm-ink);font-size:15px;line-height:1.8;width:min(100%, 640px);margin-inline:auto}
-:root:has(#conversation):has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh) pre{white-space:pre-wrap;word-break:break-word;max-height:60dvh;overflow:auto;padding:12px 14px;border-radius:8px;background:rgb(0 0 0 / .28);box-shadow:inset 0 0 0 1px var(--fm-line)}
-:root:has(#conversation):has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh) :is(pre,code){color:var(--fm-ink)}:root:has(#conversation):has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh) pre code{background-color:transparent}
+:root #conversation:has(.sz-hud) .is-assistant:has(.sz-fnh),:root #conversation:has(.sz-hud) .is-assistant:has(.sz-fnh) div:has(.rili-markdown-renderer){background:transparent!important;border-color:transparent!important;box-shadow:none!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+:root #conversation:has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh){color:var(--fm-ink);font-size:15px;line-height:1.8;width:min(100%, 640px);margin-inline:auto}
+:root #conversation:has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh) pre{white-space:pre-wrap;word-break:break-word;max-height:60dvh;overflow:auto;padding:12px 14px;border-radius:8px;background:rgb(0 0 0 / .28);box-shadow:inset 0 0 0 1px var(--fm-line)}
+:root #conversation:has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh) :is(pre,code){color:var(--fm-ink)}:root #conversation:has(.sz-hud) .rili-markdown-renderer:has(.sz-fnh) pre code{background-color:transparent}
 /* 11-26 入局：一局头一条回复就是功能轮，那时候对话里还没有大框，上面几条挂不上；代码块（主控锚点）自己也要折行、有框、手机上点一下整块选中 */
 .rili-markdown-renderer:has(.sz-fnh) pre{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;max-height:60dvh;overflow:auto;padding:12px 14px;border-radius:8px;background:rgb(128 128 128 / .12);box-shadow:inset 0 0 0 1px rgb(128 128 128 / .35);-webkit-user-select:all;user-select:all}.rili-markdown-renderer:has(.sz-fnh) pre code{white-space:inherit;background:transparent}
 
 /* 玩家说的话：一道细线，不另起一块 */
-:root:has(.sz-hud) .is-user :is(.bubble,div[class*="bg-"]){background:color-mix(in srgb, var(--fm-acc) 14%, transparent)!important;border:1px solid color-mix(in srgb, var(--fm-acc) 40%, transparent);color:var(--fm-ink)}
+:root :where(#conversation):has(.sz-hud) .is-user :is(.bubble,div[class*="bg-"]){background:color-mix(in srgb, var(--fm-acc) 14%, transparent)!important;border:1px solid color-mix(in srgb, var(--fm-acc) 40%, transparent);color:var(--fm-ink)}
 
 /* ---------- 输入栏：框的底色、框的线，预设那一排和框里的钮换成细线（只动颜色、边和底，不动位置大小，发送钮照平台的）。
    真页面上这一块是输入框往上好几层的一个圆角块，连上头那排钮一起，底色是平台的 bg-background。没有底色的外层可能铺满整宽，不刷底，只改主题变量 ---------- */
-:root:has(#conversation):has(.sz-hud) textarea:not(#conversation textarea){background:transparent!important;color:#efe6d2!important;caret-color:var(--fm-acc)}
-:root:has(#conversation):has(.sz-hud) textarea:not(#conversation textarea)::placeholder{color:rgb(239 230 210 / .5)!important}
-:root:has(#conversation):has(.sz-hud) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation)){color:#efe6d2;--background:var(--fm-band);--color-background:var(--fm-band);--card:var(--fm-band);--color-card:var(--fm-band);--foreground:#efe6d2;--color-foreground:#efe6d2;--muted-foreground:rgb(239 230 210 / .6);--color-muted-foreground:rgb(239 230 210 / .6);--border:var(--fm-edge2);--color-border:var(--fm-edge2)}
-:root:has(#conversation):has(.sz-hud) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation))[class*="bg-"]:not([class*="bg-transparent"]){background-color:var(--fm-band)!important;border-color:var(--fm-edge2)!important}
-:root:has(#conversation):has(.sz-hud) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation))[class*="bg-"]:not([class*="bg-transparent"]):focus-within{box-shadow:0 0 0 1px var(--fm-edge2), 0 0 22px color-mix(in srgb, var(--fm-glow) 16%, transparent)!important}
-:root:has(#conversation):has(.sz-hud) div:has(textarea:not(#conversation textarea)):not(:has(#conversation)) button{border-color:var(--fm-edge2)!important}
-:root:has(#conversation):has(.sz-hud) div:has(textarea:not(#conversation textarea)):not(:has(#conversation)) button:hover{border-color:var(--fm-acc)!important}
+@container style(--fm-on: 1){:root:not(#__z):not(.__z):not(__z) #conversation ~ * textarea{background:transparent!important;color:#efe6d2!important;caret-color:var(--fm-acc)}}
+@container style(--fm-on: 1){:root:not(#__z):not(.__z):not(__z) #conversation ~ * textarea::placeholder{color:rgb(239 230 210 / .5)!important}}
+@container style(--fm-on: 1){:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ * :is(div,form):has(textarea),:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ :is(div,form):has(textarea){color:#efe6d2;--background:var(--fm-band);--color-background:var(--fm-band);--card:var(--fm-band);--color-card:var(--fm-band);--foreground:#efe6d2;--color-foreground:#efe6d2;--muted-foreground:rgb(239 230 210 / .6);--color-muted-foreground:rgb(239 230 210 / .6);--border:var(--fm-edge2);--color-border:var(--fm-edge2)}}
+@container style(--fm-on: 1){:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ * :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]),:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]){background-color:var(--fm-band)!important;border-color:var(--fm-edge2)!important}}
+@container style(--fm-on: 1){:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ * :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]):focus-within,:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]):focus-within{box-shadow:0 0 0 1px var(--fm-edge2), 0 0 22px color-mix(in srgb, var(--fm-glow) 16%, transparent)!important}}
+@container style(--fm-on: 1){:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ * div:has(textarea) button,:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ div:has(textarea) button{border-color:var(--fm-edge2)!important}}
+@container style(--fm-on: 1){:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ * div:has(textarea) button:hover,:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ div:has(textarea) button:hover{border-color:var(--fm-acc)!important}}
 
 /* ---------- 宽屏：框是浮雕刻成的，对话压在最底下，在正中那扇窗后面滚
    从下往上：对话（材质、回复、页签）｜框边一道线、窗外一圈底｜左右两扇｜顶上一道楣、底下一道座、四个框角、右边跟着滚动走的那一颗
@@ -2911,18 +2938,18 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
    两扇的图高度跟着视口，一张 1400×2000，靠窗那一头 90 像素是伸进窗里的余量，所以伸进去多少按视口高算（4.5dvh），高屏上窗口跟着放宽一点，字不会被盖住。超宽屏图不够宽，外侧补底色 ---------- */
 @media (min-width:1100px){
   :root:has(#conversation):has(.sz-hud){--fm-win:max(760px, calc(640px + 11dvh));--fm-bite:4.5dvh;--fm-toph:300px;--fm-both:282px;--fm-colw:var(--fm-win);--fm-ftop:calc(var(--fm-topband) - 10px);timeline-scope:--fm-scroll}
-  :root:has(#conversation):has(.sz-hud) #conversation{scroll-timeline:--fm-scroll y}
+  :root:not(#__z) #conversation:has(.sz-hud){scroll-timeline:--fm-scroll y}
   /* 滚动条只占右边的话内容列会往左偏，两边留一样宽的槽（滚动条盖在右扇底下，看不见） */
-  :root:has(#conversation):has(.sz-hud) #conversation{scrollbar-gutter:stable both-edges}
+  :root:not(#__z) #conversation:has(.sz-hud){scrollbar-gutter:stable both-edges}
   :root:has(#conversation):has(.sz-hud)::after{content:"";position:absolute;left:calc(50% - var(--fm-win) / 2);width:var(--fm-win);top:var(--fm-ftop);bottom:calc(var(--fm-dock) - 6px);z-index:2;pointer-events:none;
     border:var(--fm-bw) solid var(--fm-edge);border-image:var(--fm-bimg);border-radius:16px;
     box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--fm-band) 85%, transparent), inset 0 0 0 4px var(--fm-edge2), inset 0 14px 20px -6px rgb(0 0 0 / .45), 0 0 0 1px rgb(0 0 0 / .5),
       0 -60px 0 48px var(--fm-band2), 0 calc(var(--fm-dock) - 46px) 0 48px var(--fm-band2)}
-  :root:has(#conversation) > div:has(#conversation)::before,:root:has(#conversation) > div:has(#conversation)::after{content:"";position:absolute;top:-64px;bottom:0;width:calc(50% - var(--fm-win) / 2 + var(--fm-bite));z-index:3;pointer-events:none;
+  :root:not(#__z) > div:has(#conversation)::before,:root:not(#__z) > div:has(#conversation)::after{content:"";position:absolute;top:-64px;bottom:0;width:calc(50% - var(--fm-win) / 2 + var(--fm-bite));z-index:3;pointer-events:none;
     background-repeat:no-repeat;filter:brightness(calc(.55 + .45 * var(--sz-day))) drop-shadow(0 4px 9px rgb(2 4 12 / .62))}
-  :root:has(#conversation) > div:has(#conversation)::before{left:0;background-image:linear-gradient(90deg, rgb(0 0 0 / .34), transparent 30%), var(--fm-l), linear-gradient(var(--fm-pl), var(--fm-pl));
+  :root:not(#__z) > div:has(#conversation)::before{left:0;background-image:linear-gradient(90deg, rgb(0 0 0 / .34), transparent 30%), var(--fm-l), linear-gradient(var(--fm-pl), var(--fm-pl));
     background-size:calc(100% - var(--fm-bite)) 100%, auto 100%, var(--fm-fw) 100%;background-position:left top, right center, left top}
-  :root:has(#conversation) > div:has(#conversation)::after{right:0;background-image:linear-gradient(270deg, rgb(0 0 0 / .34), transparent 30%), var(--fm-r), linear-gradient(var(--fm-pr), var(--fm-pr));
+  :root:not(#__z) > div:has(#conversation)::after{right:0;background-image:linear-gradient(270deg, rgb(0 0 0 / .34), transparent 30%), var(--fm-r), linear-gradient(var(--fm-pr), var(--fm-pr));
     background-size:calc(100% - var(--fm-bite)) 100%, auto 100%, var(--fm-fw) 100%;background-position:right top, left center, right top}
   :root:has(#conversation):has(.sz-hud)::before{content:"";position:absolute;left:0;right:0;top:-64px;bottom:0;z-index:4;pointer-events:none;
     background:var(--fm-c1) left calc(50% - var(--fm-win) / 2 + 29px) top calc(64px + var(--fm-ftop) + 2px)/54px no-repeat, var(--fm-c2) left calc(50% + var(--fm-win) / 2 - 29px) top calc(64px + var(--fm-ftop) + 2px)/54px no-repeat, var(--fm-c3) left calc(50% - var(--fm-win) / 2 + 29px) bottom calc(var(--fm-dock) - 4px)/54px no-repeat, var(--fm-c4) left calc(50% + var(--fm-win) / 2 - 29px) bottom calc(var(--fm-dock) - 4px)/54px no-repeat, var(--fm-gem) left calc(50% + var(--fm-win) / 2) bottom calc(var(--fm-dock) + 64px)/16px 16px no-repeat, var(--fm-lance, none) left calc(50% + var(--fm-win) / 2) top 6dvh/auto 25dvh no-repeat, var(--fm-top) center top/auto var(--fm-toph, calc(64px + var(--fm-topband) + 20px)) no-repeat, var(--fm-hl, none) left var(--fm-hx, 0px) bottom -8dvh/auto 37.6dvh no-repeat, var(--fm-hr, none) right var(--fm-hx, 0px) bottom -8dvh/auto 37.6dvh no-repeat, var(--fm-bot) center bottom/auto var(--fm-both, calc(var(--fm-dock) + 30px)) no-repeat;
@@ -2961,24 +2988,24 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 @media (max-width:767px),(max-width:1099px) and (max-height:520px){
   :root:has(#conversation):has(.sz-hud){--fm-dk0:68px}
   /* 滚到底时平台在最后一条底下留的空（一百四十上下）也让出一截，回复底下那排钮还露在输入栏上头 */
-  :root:has(#conversation):has(.sz-hud) #conversation div[style*="contain: size"]{margin-bottom:calc(var(--fm-dock) - 134px);transition:margin-bottom .16s ease .03s}
+  :root:not(#__z) #conversation:has(.sz-hud) div[style*="contain: size"]{margin-bottom:calc(var(--fm-dock) - 134px);transition:margin-bottom .16s ease .03s}
   /* 跟着框底走的都等一等再挪：手指正点着页签的时候页签不能走开。--fm-dock 这个变量过渡不了（没注册的变量不起过渡，@property 平台又丢），一样一样写 */
   .rili-markdown-renderer.rili-markdown-renderer:has(.sz-hud):not(span):not(p) .sz-tabs{transition:bottom .16s ease .03s}
   :root:has(#conversation):has(.sz-hud)::after{transition:bottom .16s ease .03s}
   :root:has(#conversation):has(.sz-hud)::before{transition:background-size .16s ease .03s}
-  :root:has(#conversation):has(.sz-hud) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation)){transition:padding .16s ease .03s, gap .16s ease .03s}
-  :root:has(#conversation):has(.sz-hud) textarea:not(#conversation textarea){transition:height .16s ease .03s, min-height .16s ease .03s, max-height .16s ease .03s, padding .16s ease .03s}
-  :root:has(#conversation):has(.sz-hud) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation)) > :not(:has(textarea)):not(textarea){max-height:120px;transition:max-height .16s ease .03s, margin .16s ease .03s, padding .16s ease .03s, opacity .14s ease .06s}
-  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])){--fm-dock:68px}
-  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])) #conversation div[style*="contain: size"]{transition:margin-bottom .16s ease .24s}
-  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])) .rili-markdown-renderer.rili-markdown-renderer:has(.sz-hud):not(span):not(p) .sz-tabs{transition:bottom .16s ease .24s}
+  @container style(--fm-on: 1){:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ * :is(div,form):has(textarea),:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ :is(div,form):has(textarea){transition:padding .16s ease .03s, gap .16s ease .03s}}
+  @container style(--fm-on: 1){:root:not(#__z):not(.__z):not(__z) #conversation ~ * textarea{transition:height .16s ease .03s, min-height .16s ease .03s, max-height .16s ease .03s, padding .16s ease .03s}}
+  @container style(--fm-on: 1){:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ * :is(div,form):has(textarea) > :not(:has(textarea)):not(textarea),:root:not(#__z):not(#__z):not(.__z):not(__z) #conversation ~ :is(div,form):has(textarea) > :not(:has(textarea)):not(textarea){max-height:120px;transition:max-height .16s ease .03s, margin .16s ease .03s, padding .16s ease .03s, opacity .14s ease .06s}}
+  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])){--fm-dock:68px;--fm-idle:1}
+  @container style(--fm-idle: 1){:root:not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z) #conversation div[style*="contain: size"]{transition:margin-bottom .16s ease .24s}}
+  @container style(--fm-idle: 1){:root:not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z) .rili-markdown-renderer.rili-markdown-renderer:has(.sz-hud):not(span):not(p) .sz-tabs{transition:bottom .16s ease .24s}}
   :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"]))::after{transition:bottom .16s ease .24s}
   :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"]))::before{transition:background-size .16s ease .24s}
-  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])) textarea:not(#conversation textarea){height:40px!important;min-height:40px!important;max-height:40px!important;padding-top:11px!important;padding-bottom:11px!important;font-size:12px!important;line-height:18px!important;overflow:hidden!important;resize:none;transition:height .16s ease .24s, min-height .16s ease .24s, max-height .16s ease .24s, padding .16s ease .24s}
-  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation)) > :not(:has(textarea)):not(textarea){max-height:0;min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;border-top-width:0!important;border-bottom-width:0!important;overflow:hidden!important;opacity:0;visibility:hidden;
-    transition:max-height .16s ease .24s, margin .16s ease .24s, padding .16s ease .24s, opacity .1s ease .14s, visibility 0s linear .4s}
-  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation))[class*="bg-"]:not([class*="bg-transparent"]){min-height:0!important;padding-top:2px!important;padding-bottom:2px!important;gap:0!important;transition:padding .16s ease .24s, gap .16s ease .24s}
-  :root:has(#conversation):has(.sz-hud):has(textarea:not(#conversation textarea):placeholder-shown):not(:has(textarea:not(#conversation textarea):focus)):not(:has(#conversation ~ * :focus)):not(:has([aria-haspopup][aria-expanded="true"])):not(:has([role="combobox"][aria-expanded="true"])) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation))[class*="bg-"]:not([class*="bg-transparent"]) :is(div,form):has(textarea:not(#conversation textarea)):not(:has(#conversation)){min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;gap:0!important;transition:padding .16s ease .24s, gap .16s ease .24s}
+  @container style(--fm-idle: 1){:root:not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z):not(__z) #conversation ~ * textarea{height:40px!important;min-height:40px!important;max-height:40px!important;padding-top:11px!important;padding-bottom:11px!important;font-size:12px!important;line-height:18px!important;overflow:hidden!important;resize:none;transition:height .16s ease .24s, min-height .16s ease .24s, max-height .16s ease .24s, padding .16s ease .24s}}
+  @container style(--fm-idle: 1){:root:not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z):not(__z) #conversation ~ * :is(div,form):has(textarea) > :not(:has(textarea)):not(textarea),:root:not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z):not(__z) #conversation ~ :is(div,form):has(textarea) > :not(:has(textarea)):not(textarea){max-height:0;min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;border-top-width:0!important;border-bottom-width:0!important;overflow:hidden!important;opacity:0;visibility:hidden;
+    transition:max-height .16s ease .24s, margin .16s ease .24s, padding .16s ease .24s, opacity .1s ease .14s, visibility 0s linear .4s}}
+  @container style(--fm-idle: 1){:root:not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z):not(__z) #conversation ~ * :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]),:root:not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z):not(__z) #conversation ~ :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]){min-height:0!important;padding-top:2px!important;padding-bottom:2px!important;gap:0!important;transition:padding .16s ease .24s, gap .16s ease .24s}}
+  @container style(--fm-idle: 1){:root:not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z):not(__z):not(__z) #conversation ~ * :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]) :is(div,form):has(textarea),:root:not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(#__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(.__z):not(__z):not(__z):not(__z):not(__z):not(__z):not(__z) #conversation ~ :is(div,form):has(textarea)[class*="bg-"]:not([class*="bg-transparent"]) :is(div,form):has(textarea){min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;gap:0!important;transition:padding .16s ease .24s, gap .16s ease .24s}}
 }
 
 
@@ -3496,7 +3523,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 :is(.sz-npc,.sz-say,.sz-pfc):not([data-portrait]){}
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-prose{position:relative}
 .rili-markdown-renderer:has(.sz-hud) .sz-pf{position:absolute;z-index:6;top:0;bottom:0;right:0;width:64px;pointer-events:none}
-*:has(.sz-zoom[open]) .sz-pf{visibility:hidden!important}
+:where(#conversation):has(.sz-zoom[open]) .sz-pf{visibility:hidden!important}
 .rili-markdown-renderer:has(.sz-hud) .sz-pf-in{position:sticky;top:132px;display:flex;flex-direction:column;gap:12px;width:64px;pointer-events:auto;animation:sz-pf-in .5s ease-out backwards}
 .rili-markdown-renderer:has(.sz-hud) .sz-pfc{position:relative;display:grid;justify-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rili-markdown-renderer:has(.sz-hud) .sz-pfc:not(:has(>.sz-pfk>.sz-pfm:is([data-v="同行"],[data-v="主角"]))){display:none}
@@ -6094,7 +6121,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rj *{box-sizing:border-box}
 .rj p{margin:0}
 .rili-markdown-renderer:has(.rj) .rj-fnh{display:none!important}
-:root:has(#conversation) .is-assistant:has(.rj),:root:has(#conversation) .is-assistant:has(.rj) div:has(.rili-markdown-renderer){background:transparent!important;border-color:transparent!important;box-shadow:none!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important}
+:root:not(#__z) .is-assistant:has(.rj),:root:not(#__z) .is-assistant:has(.rj) div:has(.rili-markdown-renderer){background:transparent!important;border-color:transparent!important;box-shadow:none!important;width:100%!important;max-width:100%!important;padding-left:0!important;padding-right:0!important}
 .rili-markdown-renderer:has(.rj){width:100%!important;max-width:100%!important}
 /* 题头：殿的画在上（照画的宽高比，王座和那只手不叫字压着），题字压在画底下渐黑的那一截 */
 .rj-hd{position:relative;display:block;isolation:isolate}
@@ -6120,10 +6147,10 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rj-op::after{content:"";display:block;width:120px;height:9px;margin:20px auto 0;background:radial-gradient(circle at 50% 50%, var(--rj-gold) 0 2.5px, transparent 3px), linear-gradient(90deg, transparent, rgb(212 176 106 / .7) 40%, transparent 45%, transparent 55%, rgb(212 176 106 / .7) 60%, transparent) 50% 50%/100% 1px no-repeat}
 /* 只在对话里还没有大框的时候（入局是这一局最新的那一条）一句一句淡入；滚走再滚回来、往后翻回来看都不再动 */
 @keyframes rjIn{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-:root:has(#conversation):not(:has(.sz-hud)) .rj-op span{animation:rjIn 1.3s ease-out backwards}
-:root:has(#conversation):not(:has(.sz-hud)) .rj-op span:nth-child(2){animation-delay:.9s}:root:has(#conversation):not(:has(.sz-hud)) .rj-op span:nth-child(3){animation-delay:1.8s}
-:root:has(#conversation):not(:has(.sz-hud)) .rj-op span:nth-child(4){animation-delay:2.7s}:root:has(#conversation):not(:has(.sz-hud)) .rj-op span:nth-child(5){animation-delay:3.6s}
-:root:has(#conversation):not(:has(.sz-hud)) .rj-op span:nth-child(6){animation-delay:4.5s}:root:has(#conversation):not(:has(.sz-hud)) .rj-op span:nth-child(n+7){animation-delay:5.4s}
+:root #conversation:not(:has(.sz-hud)) .rj-op span{animation:rjIn 1.3s ease-out backwards}
+:root #conversation:not(:has(.sz-hud)) .rj-op span:nth-child(2){animation-delay:.9s}:root #conversation:not(:has(.sz-hud)) .rj-op span:nth-child(3){animation-delay:1.8s}
+:root #conversation:not(:has(.sz-hud)) .rj-op span:nth-child(4){animation-delay:2.7s}:root #conversation:not(:has(.sz-hud)) .rj-op span:nth-child(5){animation-delay:3.6s}
+:root #conversation:not(:has(.sz-hud)) .rj-op span:nth-child(6){animation-delay:4.5s}:root #conversation:not(:has(.sz-hud)) .rj-op span:nth-child(n+7){animation-delay:5.4s}
 @media (prefers-reduced-motion:reduce){.rj-op span{animation:none!important}}
 /* 前半生：一页账。羊皮纸、格线、左边两道红线、右上一枚印；祂的话是墨字，旁白是浅一档的小字 */
 .rj-led{position:relative;margin:0 16px 18px;padding:46px 26px 28px 50px;border-radius:3px;color:var(--rj-pink);
@@ -6849,7 +6876,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .sz-es{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .sz-pet{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .sz-meal{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){:root:has(#conversation):not(:has(.sz-hud)) .rj-op span{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:no-preference){:root #conversation:not(:has(.sz-hud)) .rj-op span{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .dz-r{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .dz-f{transform:perspective(160px) rotateX(720deg) rotateY(360deg)}}
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .dz-r>b{opacity:1;scale:none}}

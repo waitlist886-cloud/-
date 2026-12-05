@@ -10,6 +10,7 @@ BAND2 = {'maze': '#0d0c2a', 'moon': '#111824', 'strife': '#181412', 'bronze': '#
 
 def sheet(k):
     """一条回复里那一段 <style>。顶栏和 main 不在外壳里，读不到外壳上的变量，直接写颜色；浅色主题下平台的顶栏是白的，框是一整片深色，压成这一纪的底色"""
-    return ('.custom-styles{%s}' % ';'.join('--fm-%s:var(--%s-%s)' % (n, k, n) for n in NAMES) +
+    # 12-05 --fm-on：输入栏那几条的门槛（has_scope.py，@container style(--fm-on: 1)），跟这一组颜色同时有同时没有
+    return ('.custom-styles{--fm-on:1;%s}' % ';'.join('--fm-%s:var(--%s-%s)' % (n, k, n) for n in NAMES) +
             '.custom-styles:has(~ main .sz-hud){background-color:color-mix(in srgb, %s 72%%, transparent)!important}'
             '.custom-styles ~ main:has(.sz-hud){background-color:%s}' % (BAND2[k], BAND2[k]))
