@@ -23,7 +23,8 @@ def scenes():
         if f.endswith('.json'):
             place = f[:-5]
             for k, v in json.load(io.open(os.path.join(SC, f), encoding='utf-8')).items():
-                J[k] = (place, v)
+                if k.startswith('c_t_') and isinstance(v, str):      # 只认叶子编号对英文画面（12-05 api_batch.json 混进来崩过一回）
+                    J[k] = (place, v)
     return J
 
 

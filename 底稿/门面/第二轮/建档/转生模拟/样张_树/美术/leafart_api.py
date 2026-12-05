@@ -20,7 +20,7 @@ sys.dont_write_bytecode = True
 import leafart as LA  # noqa: E402
 
 OUT = LA.OUT
-BATCH = os.path.join(OUT, 'api_batch.json')
+BATCH = os.path.join(OUT, '日志', 'api_batch.json')   # 别放在 叶子画面/ 那一层：gen_leaf_art.py 把那一层的 json 都当出生地读
 MODEL = os.environ.get('LEAF_MODEL', 'claude-opus-5-5')
 PRICE = {'claude-fable-5-2': (8.0, 40.0), 'claude-opus-5-5': (4.0, 20.0), 'claude-sonnet-5-5': (2.0, 10.0), 'claude-haiku-5-5': (1.0, 5.0)}
 
