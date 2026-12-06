@@ -378,7 +378,8 @@ def art_job(k):
     if c.get('nonhuman'):
         return (ART_NH % c['palette']) + c['who'] + ' ' + c['art'], refs
     # 不再老的传奇才加那一句：1001 那一套照 NOT_LEGEND 名单，铺开的各纪照资料里的 legend（凝了名的）
-    eyes = OLD_EYES if (c.get('legend') if SET else k not in NOT_LEGEND) else ''
+    # 12-05：1001 支线任务人物（键 t_ 开头）多半不是传奇，也照资料里的 legend 认
+    eyes = OLD_EYES if (c.get('legend') if (SET or k.startswith('t_')) else k not in NOT_LEGEND) else ''
     p = (ART % c['palette']) + eyes + c.get('face', '') + c['who'] + ' ' + c['art'] + ' ' + c.get('art_extra', '') + STRAIGHT + ART_END
     if c.get('art_close') or young(c) or c.get('ya'):   # 外表容易显小的成年人和年少模样的，艺术照只到头肩
         p += ' The picture is framed from the upper chest up, on the face and the gesture of the hands.' if c.get('teen') else ' Only the head and shoulders are in the picture.'
