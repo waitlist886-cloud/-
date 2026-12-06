@@ -325,7 +325,10 @@ def sheet_prompt(k, extra=''):
 
 def make_cells(k, src):
     cs = cells_of(G.CAST[k])
-    figs = CS.figures(CS.clean(Image.open(src)), len(cs))
+    im = CS.clean(Image.open(src))
+    figs = CS.figures(im, len(cs))
+    if figs is None:   # 12-05：发光的、带光丝的人，相邻两位被几根丝连着，提高门槛再认一回
+        figs = CS.figures(im, len(cs), th=160)
     if figs is None:
         return False
     for name, f in zip(cs, CS.cells(figs)[0]):

@@ -21,10 +21,11 @@ def clean(im):
     return im
 
 
-def figures(im, n=4):
-    """回 n 张和原图同大的 RGBA，一人一张，从左到右；分不开回 None。"""
+def figures(im, n=4, th=40):
+    """回 n 张和原图同大的 RGBA，一人一张，从左到右；分不开回 None。
+    th 是认“实心”的透明度门槛。12-05 科伊塔尔：光丝编的翅膀、拖地的光丝把相邻两位连成一块，门槛提到 160 才分得开（gpt_sheet.make_cells 先 40 后 160）。"""
     arr = np.array(im)
-    solid = arr[..., 3] > 40
+    solid = arr[..., 3] > th
     lab, cnt = ni.label(solid, structure=np.ones((3, 3)))
     sizes = ni.sum(solid, lab, range(1, cnt + 1))
     order = np.argsort(sizes)[::-1]
