@@ -41,7 +41,8 @@ TRAY = ('<div class="sz-dice" data-s="%s"><style>.sz-dice.sz-dice{--dz-skip:-60s
         '<span class="dz-hd"><b>命运骰</b></span><span class="dz-row">%s</span></div>$1'
         % (STAMP, STAMP, ''.join(_DIE % (k + 1, k + 2, k + 2, NUM[k]) for k in range(6))))
 TRAY_RULES = [
-    ('骰盘', '/(<details class="sz-hud">)(?=[\\s\\S]{0,6000}\\n§骰｜' + LEAD + D + ''.join('(?:' + SEP + D + '|)' for _ in range(5)) + ')/', TRAY),
+    # 12-05 夜：往后看的范围 6000 → 40000（§骰 写到推演、正文后头，甚至回复末尾的也认得上；群里：玩几轮就不显示了）
+    ('骰盘', '/(<details class="sz-hud">)(?=[\\s\\S]{0,40000}\\n§骰｜' + LEAD + D + ''.join('(?:' + SEP + D + '|)' for _ in range(5)) + ')/', TRAY),
     ('骰·收', '/^§骰｜[^\\n]*\\n?/gm', ''),
 ]
 LIT_RULES = [
