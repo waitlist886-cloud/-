@@ -243,7 +243,7 @@ def check_one(p, t, mats=None):
     """篇幅（一段八十起、合计至多二百六十）、标点禁字、段数一到二；添的数要在原稿、经历或材料里找得到"""
     src = p['d'] + p.get('hist', '') + ' %d %d ' % (p['a'], p['b']) + ('\n'.join(mats) if mats else '')
     l = {'d': src, 'lv': ''}
-    probs = [x for x in MW.check_one(l, t) if not x.startswith(('丢数', '字数', '段数'))]
+    probs = [x for x in MW.check_one(l, re.sub('姑娘|新娘', '', t)) if not x.startswith(('丢数', '字数', '段数'))]   # 姑娘、新娘照写作口径放行
     n = len(re.sub(r'\s', '', t))
     paras = [x for x in re.split(r'\n\s*\n', t.strip()) if x.strip()]
     if n < 80 or n > 300:
