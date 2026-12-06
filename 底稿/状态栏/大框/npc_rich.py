@@ -27,6 +27,7 @@ CSS = r'''
 /* 身体：状态小牌里添一种 */
 @R@ .sz-cond>i[data-k="身体"]{--cc:#9fd3a6;flex-basis:100%}
 @R@ :is(.sz-gr,.sz-ga) em:empty{display:none}
+@R@ .b-i>b:empty{display:none}
 @R@ .sz-ga[data-c="职业能力"]:is([data-q="专长"],[data-q="独有机制"]){--q:#e0a63c}
 @R@ .sz-ga[data-c="职业能力"][data-q="被动"]{--q:#5fae7b}
 @R@ .sz-ga[data-c="职业能力"][data-q="主动"]{--q:#4f8fd8}

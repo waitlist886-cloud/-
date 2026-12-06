@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { loadCard, applyRules } from './lib.mjs';
 const [a, b, ...files] = process.argv.slice(2);
 const A = loadCard(a).assistantRegexReplace || [], B = loadCard(b).assistantRegexReplace || [];
-const strip = (s) => s.replace(/<link[^>]*>/g, '').replace(/<em><\/em>/g, '');
+const strip = (s) => s.replace(/<link[^>]*>/g, '').replace(/<em><\/em>/g, '').replace(/ data-x=""/g, '');
 let diff = 0;
 for (const f of files) {
   const src = fs.readFileSync(f, 'utf8');

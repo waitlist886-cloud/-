@@ -34,12 +34,13 @@ NUM = '一二三四五六'
 # 数与数之间：空格、顿号、逗号都认；模型写成「第1颗 7」的，「第1颗」整个当隔开的字
 SEP = r'(?:第[1-6]颗|[^\d\n]){1,10}'
 LEAD = r'(?:第[1-6]颗|[^\d\n]){0,12}'
-D = r'(\d{1,2})'
-STAMP = '$2-$3-$4-$5-$6-$7'
-_DIE = '<i class="dz dz%d" data-v="$%d"><i class="dz-r"><i class="dz-f"></i><b>$%d</b></i><small>%s</small></i>'
+# 12-06 骰印：转换那一组把配不上印的骰标了 ✗（robust_rules「稳·骰印·对不上」），这里一颗两个组：点数、✗
+D = r'(\d{1,2})(✗|)'
+STAMP = '$2-$4-$6-$8-$10-$12'
+_DIE = '<i class="dz dz%d" data-v="$%d" data-x="$%d"><i class="dz-r"><i class="dz-f"></i><b>$%d</b></i><small>%s</small></i>'
 TRAY = ('<div class="sz-dice" data-s="%s"><style>.sz-dice.sz-dice{--dz-skip:-60s}.sz-dice[data-s="%s"]{--dz-skip:0s}</style>'
         '<span class="dz-hd"><b>命运骰</b></span><span class="dz-row">%s</span></div>$1'
-        % (STAMP, STAMP, ''.join(_DIE % (k + 1, k + 2, k + 2, NUM[k]) for k in range(6))))
+        % (STAMP, STAMP, ''.join(_DIE % (k + 1, 2 * k + 2, 2 * k + 3, 2 * k + 2, NUM[k]) for k in range(6))))
 TRAY_RULES = [
     # 12-05 夜：往后看的范围 6000 → 40000（§骰 写到推演、正文后头，甚至回复末尾的也认得上；群里：玩几轮就不显示了）
     ('骰盘', '/(<details class="sz-hud">)(?=[\\s\\S]{0,40000}\\n§骰｜' + LEAD + D + ''.join('(?:' + SEP + D + '|)' for _ in range(5)) + ')/', TRAY),
@@ -121,6 +122,20 @@ CSS = r'''
   animation:sz-dz-tumble .85s cubic-bezier(.12,.62,.25,1) calc(var(--dz-skip, -60s) + var(--dz-d, .1s)) both, sz-dz-shake .4s linear calc(var(--dz-skip, -60s) + var(--dz-d, .1s) + .8s) both}
 @R@ .dz:is([data-v="1"],[data-v="01"]) .dz-r>b{color:var(--jg-n1, #ffc4b8)!important;text-shadow:var(--jg-n1s, 0 0 8px #d8281c, 0 1px 2px #000)}
 @R@ .dz:is([data-v="1"],[data-v="01"])>small{color:#e0685a;opacity:1}
+/* 12-06 骰印对不上的那一颗（抄的时候改了点数）：褪成灰、裂开、点数划掉，下头小字写「对不上」，骰盘抬头补一句 */
+@R@ .dz[data-x="✗"],@R@ .dz[data-x="✗"] .dz-f{filter:grayscale(1) brightness(.55) drop-shadow(0 0 5px rgb(220 40 30 / .9))!important}
+@R@ .dz[data-x="✗"] .dz-f::after{content:"";position:absolute;inset:0;background:var(--jg-crk, none) center/contain no-repeat;opacity:1}
+@R@ .dz[data-x="✗"] .dz-r>b{color:#d9d4cf!important;text-decoration:line-through 2px #e0483a;text-shadow:none}
+@R@ .dz[data-x="✗"]>small{font-size:0!important;opacity:1}
+@R@ .dz[data-x="✗"]>small::after{content:"对不上";font-size:10px;letter-spacing:.05em;color:#ff8a7a}
+@R@ .sz-dice:has(.dz[data-x="✗"]) .dz-hd::after{content:"有骰对不上";margin-top:8px;color:#ff8a7a;letter-spacing:.12em}
+/* §判 里写的点数跟 §骰 那一颗不是一个数（robust_rules「稳·判对骰」标的 ✗，落在点数后头那个 em 里） */
+@R@ .jg-dn>u:has(+em:not(:empty)){text-decoration:line-through 2px #e0483a}
+@R@ .jg-dn>u+em:not(:empty){display:inline!important;color:#ff8a7a!important;font-style:normal}
+@R@ .sz-judge:has(.jg-dn>u+em:not(:empty)) .jg-di{filter:grayscale(1) brightness(.55)}
+@R@ .sz-judge:has(.jg-dn>u+em:not(:empty)) .jg-rb b::after{content:" · 骰对不上";font-size:.55em;letter-spacing:.08em;color:#ff8a7a;vertical-align:middle}
+@R@ .dz[data-x="✗"] .dz-r::before{display:none}
+@R@ .jg-dn>u+em:not(:empty)::after{content:" 对不上骰";font-size:.85em;letter-spacing:.05em}
 /* §判 用到的那一颗：抬起来、亮一圈，下头的小字换成金的、底下一颗金点（横线会把“一”看成“二”）；同一条回复里有用到的，别的几颗压暗一点 */
 @R@:has(.sz-judge[data-dk]) .dz{filter:brightness(.6) saturate(.5)}
 @LIT@{filter:none}

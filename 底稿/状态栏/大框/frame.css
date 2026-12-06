@@ -6324,6 +6324,20 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
   animation:sz-dz-tumble .85s cubic-bezier(.12,.62,.25,1) calc(var(--dz-skip, -60s) + var(--dz-d, .1s)) backwards, sz-dz-shake .4s linear calc(var(--dz-skip, -60s) + var(--dz-d, .1s) + .8s) backwards}
 .rili-markdown-renderer:has(.sz-hud) .dz:is([data-v="1"],[data-v="01"]) .dz-r>b{color:var(--jg-n1, #ffc4b8)!important;text-shadow:var(--jg-n1s, 0 0 8px #d8281c, 0 1px 2px #000)}
 .rili-markdown-renderer:has(.sz-hud) .dz:is([data-v="1"],[data-v="01"])>small{color:#e0685a;opacity:1}
+/* 12-06 骰印对不上的那一颗（抄的时候改了点数）：褪成灰、裂开、点数划掉，下头小字写「对不上」，骰盘抬头补一句 */
+.rili-markdown-renderer:has(.sz-hud) .dz[data-x="✗"],.rili-markdown-renderer:has(.sz-hud) .dz[data-x="✗"] .dz-f{filter:grayscale(1) brightness(.55) drop-shadow(0 0 5px rgb(220 40 30 / .9))!important}
+.rili-markdown-renderer:has(.sz-hud) .dz[data-x="✗"] .dz-f::after{content:"";position:absolute;inset:0;background:var(--jg-crk, none) center/contain no-repeat;opacity:1}
+.rili-markdown-renderer:has(.sz-hud) .dz[data-x="✗"] .dz-r>b{color:#d9d4cf!important;text-decoration:line-through 2px #e0483a;text-shadow:none}
+.rili-markdown-renderer:has(.sz-hud) .dz[data-x="✗"]>small{font-size:0!important;opacity:1}
+.rili-markdown-renderer:has(.sz-hud) .dz[data-x="✗"]>small::after{content:"对不上";font-size:10px;letter-spacing:.05em;color:#ff8a7a}
+.rili-markdown-renderer:has(.sz-hud) .sz-dice:has(.dz[data-x="✗"]) .dz-hd::after{content:"有骰对不上";margin-top:8px;color:#ff8a7a;letter-spacing:.12em}
+/* §判 里写的点数跟 §骰 那一颗不是一个数（robust_rules「稳·判对骰」标的 ✗，落在点数后头那个 em 里） */
+.rili-markdown-renderer:has(.sz-hud) .jg-dn>u:has(+em:not(:empty)){text-decoration:line-through 2px #e0483a}
+.rili-markdown-renderer:has(.sz-hud) .jg-dn>u+em:not(:empty){display:inline!important;color:#ff8a7a!important;font-style:normal}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:has(.jg-dn>u+em:not(:empty)) .jg-di{filter:grayscale(1) brightness(.55)}
+.rili-markdown-renderer:has(.sz-hud) .sz-judge:has(.jg-dn>u+em:not(:empty)) .jg-rb b::after{content:" · 骰对不上";font-size:.55em;letter-spacing:.08em;color:#ff8a7a;vertical-align:middle}
+.rili-markdown-renderer:has(.sz-hud) .dz[data-x="✗"] .dz-r::before{display:none}
+.rili-markdown-renderer:has(.sz-hud) .jg-dn>u+em:not(:empty)::after{content:" 对不上骰";font-size:.85em;letter-spacing:.05em}
 /* §判 用到的那一颗：抬起来、亮一圈，下头的小字换成金的、底下一颗金点（横线会把“一”看成“二”）；同一条回复里有用到的，别的几颗压暗一点 */
 .rili-markdown-renderer:has(.sz-hud):has(.sz-judge[data-dk]) .dz{filter:brightness(.6) saturate(.5)}
 .rili-markdown-renderer:has(.sz-hud):has(.sz-judge:is([data-dk="一"],[data-dk="1"])) .dz1,.rili-markdown-renderer:has(.sz-hud):has(.sz-judge:is([data-dk="二"],[data-dk="2"])) .dz2,.rili-markdown-renderer:has(.sz-hud):has(.sz-judge:is([data-dk="三"],[data-dk="3"])) .dz3,.rili-markdown-renderer:has(.sz-hud):has(.sz-judge:is([data-dk="四"],[data-dk="4"])) .dz4,.rili-markdown-renderer:has(.sz-hud):has(.sz-judge:is([data-dk="五"],[data-dk="5"])) .dz5,.rili-markdown-renderer:has(.sz-hud):has(.sz-judge:is([data-dk="六"],[data-dk="6"])) .dz6{filter:none}
@@ -6429,6 +6443,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 /* 身体：状态小牌里添一种 */
 .rili-markdown-renderer:has(.sz-hud) .sz-cond>i[data-k="身体"]{--cc:#9fd3a6;flex-basis:100%}
 .rili-markdown-renderer:has(.sz-hud) :is(.sz-gr,.sz-ga) em:empty{display:none}
+.rili-markdown-renderer:has(.sz-hud) .b-i>b:empty{display:none}
 .rili-markdown-renderer:has(.sz-hud) .sz-ga[data-c="职业能力"]:is([data-q="专长"],[data-q="独有机制"]){--q:#e0a63c}
 .rili-markdown-renderer:has(.sz-hud) .sz-ga[data-c="职业能力"][data-q="被动"]{--q:#5fae7b}
 .rili-markdown-renderer:has(.sz-hud) .sz-ga[data-c="职业能力"][data-q="主动"]{--q:#4f8fd8}

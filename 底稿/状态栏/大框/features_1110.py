@@ -38,13 +38,18 @@ NUM = '一二三四五六'
 
 # 11-27 命运骰先掷（备注_命运骰与等待_11-27.md）：四纪大框那一张，第六颗后头添一句，叫模型把六颗原样写进 §环境 下一行的 §骰，显示层展开成骰盘。
 # 1001 年切片的骨架和显示层没跟，不添（apply 的 four 传进来）
-LINE = '\n这六颗照第一颗到第六颗的次序，原样写进回复里 §环境 下一行：§骰｜六个点数，空格隔开，不改、不挑、不换次序。'
+LINE = '\n这六颗照第一颗到第六颗的次序，原样写进回复里 §环境 下一行：§骰｜六颗，点数连着后头那个印字一起抄（写成 7砾），空格隔开，不改、不挑、不换次序。骰是平台掷的，你只抄不掷。'
+# 12-06 骰印（群里：“我亲眼看着哈基米把1改成了20”）：四纪大框那一张，每个点数后头连一个印字，模型连着抄进 §骰。
+# 转换那一组（robust_rules，applyMode all）认得出配对：对上的把印字去掉（发回给模型的历史里也没有，攒不出对照表），
+# 配不上的（1 改成 20 却照旧连着鸦）标 ✗，骰盘上那一颗画成裂开。六颗共用一张表。
+from robust_rules import SEAL
+assert len(SEAL) == 20 and len(set(SEAL)) == 20
 
 
 def dice_entries(line=False):
     out = []
     for k in range(6):
-        cs = [('本轮第%s颗命运骰：%d' % (NUM[k], n) + (LINE if line and k == 5 else ''), 5) for n in range(1, 21)]
+        cs = [('本轮第%s颗命运骰：%d%s' % (NUM[k], n, SEAL[n - 1] if line else '') + (LINE if line and k == 5 else ''), 5) for n in range(1, 21)]
         out.append(_entry('命运骰·第%s颗' % NUM[k], ['/^/'], contents=cs, prio=k))
     return out
 
