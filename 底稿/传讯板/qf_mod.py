@@ -65,6 +65,14 @@ def regexes(css_url):
     return [
         # 12-05 平台上查出来：模组的正则过一道 safe-regex 那样的检查，量词套量词（可有可无的分组里头又带 *?、{1,16} 这类）
         # 的整条不用。所以这里一条正则里只许一层量词：可有可无的那一截拆成几条分开认，具体的排前头。改了跑 safe 检查（见文件末尾 safe_check）。
+        # 12-06 群里：玩了十几轮后整块掉回扩展页、变成挤在一起的字。tools/dryrun/qf_probe.mjs 试了十八种写法，十种会出事。
+        # 先把写走样的名目理顺：模组名写成千风原论坛、千风原板；名目前头多空格；开版；热门、热帖；帖子、新帖、普通帖；热度没写名目
+        rx('/(data-[mk]="|<span class="sz-modn">|<i class="sz-ic"><\\/i>)千风原(?:论坛|板)/g', '$1千风原'),
+        rx('/(<span class="sz-modn">千风原 · <\\/span>) +/g', '$1'),
+        rx('/(<span class="sz-modn">千风原 · <\\/span>)(?:开版|开盘)<\\/b>/g', '$1开板</b>'),
+        rx('/(<span class="sz-modn">千风原 · <\\/span>)(?:热门|热帖)<\\/b>/g', '$1热</b>'),
+        rx('/(<span class="sz-modn">千风原 · <\\/span>)(?:帖子|新帖|普通帖|普帖)<\\/b>/g', '$1帖</b>'),
+        rx('/(<span class="sz-modn">千风原 · <\\/span>热<\\/b><span class="sz-arct">[^<]*? · [^<]*? · [^<]*? · [^<]*? · )(\\d[\\d.]*万?)(?= · |<\\/span>)/g', '$1热度 $2'),
         # 开板那一行：日期、第几天、风势（稳、弱、断续），可带肃穆
         rx('/%s开板<\\/b><span class="sz-arct">%s · 第 ?([^<·]*?) ?天 · 风势 ?([^<·]*?) · 肃穆<\\/span><\\/div>/g' % (ROW, F),
            '<div class="qf-head" data-wind="$3" data-mood="肃穆"><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 $3</span></div>'),
@@ -72,6 +80,11 @@ def regexes(css_url):
            '<div class="qf-head" data-wind="$3" data-mood=""><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 $3</span></div>'),
         rx('/%s开板<\\/b><span class="sz-arct">%s · 第 ?([^<·]*?) ?天<\\/span><\\/div>/g' % (ROW, F),
            '<div class="qf-head" data-wind="" data-mood=""><span class="qd">开板 $1</span><span class="qn">第 $2 天</span><span class="qw">风势 稳</span></div>'),
+        # 12-06 开板写歪了（漏了第几天、多一格）：有风势的认风势，别的整行当日期
+        rx('/%s开板<\\/b><span class="sz-arct">([^<]*?) · 风势 ?([^<·]*?)<\\/span><\\/div>/g' % ROW,
+           '<div class="qf-head" data-wind="$2" data-mood=""><span class="qd">开板 $1</span><span class="qw">风势 $2</span></div>'),
+        rx('/%s开板<\\/b><span class="sz-arct">([^<]*)<\\/span><\\/div>/g' % ROW,
+           '<div class="qf-head" data-wind="" data-mood=""><span class="qd">开板 $1</span></div>'),
         # 名册（12-05 用户改了：ID 不预设、现场起，括号里写是谁，不用名册）：模型照旧写了也不显示
         rx('/%s名册<\\/b><span class="sz-arct">[^<]*<\\/span><\\/div>/g' % ROW, ''),
         # 热帖：帖号、地方、楼主、标题、热度，后头几楼
@@ -102,6 +115,11 @@ def regexes(css_url):
            '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div><b class="qp-t">$3</b><span class="qp-x">$4</span></div>'),
         rx('/%s帖<\\/b><span class="sz-arct">%s · %s · %s<\\/span><\\/div>/g' % (ROW, F, F, F),
            '<div class="qf-post"><div class="qp-h"><b class="qp-w">$1</b><b class="qp-who">$2</b></div><b class="qp-t">$3</b></div>'),
+        # 12-06 兜底：千风原里哪一种都没认出来的行（格数不够、名目认不得），画成一张朴素的帖，不露成原样的字
+        rx('/%s(?!关<)([^<]{1,8})<\\/b><span class="sz-arct">([^<]*)<\\/span><\\/div>/g' % ROW,
+           '<div class="qf-post qf-raw"><div class="qp-h"><b class="qp-w">$1</b></div><span class="qp-x">$2</span></div>'),
+        rx('/%s(?!关<)([^<]{1,200})<\\/b><\\/div>/g' % ROW,
+           '<div class="qf-post qf-raw"><span class="qp-x">$1</span></div>'),
         # 赞踩转：在“楼”那一截的头上，挪到底下那一排（看回复前头）
         rx('/<small class="qf-more"><\\/small><\\/span><\\/span><\\/summary><div class="qh-r"> · 赞 ?(\\d+) ?踩 ?(\\d+) ?转 ?(\\d+)/g',
            '<i class="qa-up">$1</i><i class="qa-dn">$2</i><i class="qa-rt">$3</i><small class="qf-more"></small></span></span></summary><div class="qh-r">'),
@@ -137,7 +155,8 @@ def regexes(css_url):
         rx('/%s关<\\/b><\\/div>/g' % ROW, ''),
         # 整块从扩展页挪到正文页的分支底下，收成一栏：收着那一行写第几天和头一个热帖的标题
         rx('/(<div class="sz-choices"><ol>[\\s\\S]*?<\\/ol>)([\\s\\S]*?)<div class="sz-nw sz-mods" data-k="%s"><b class="sz-nwt"><i class="sz-ic"><\\/i>%s<\\/b>'
-           '(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qn">([^<]*)|$))(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qh-t">([^<]*)|$))'
+           # 12-06：这一轮没写开板、没有热帖的时候，原来往后找文末（$），可“不越过这一页的结尾”拦着到不了文末，整条不认，整块留在扩展页。改成停在这一页的结尾
+           '(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qn">([^<]*)|<\\/section>))(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qh-t">([^<]*)|<\\/section>))'
            '(<div class="qf-[\\s\\S]*?)<\\/div>(?=<\\/ol><\\/details>|<div class="sz-nw sz-mods")/' % (N, N),
            '$1<details class="sz-net qf"><summary><b class="sn-n">%s</b><span class="sn-d">$3</span><span class="sn-h">$4</span><small class="sn-o">展开</small></summary><div class="sn-b">$5</div></details>$2' % N),
         # 有千风原的回复，载样式
