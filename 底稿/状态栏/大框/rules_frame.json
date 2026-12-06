@@ -2610,7 +2610,7 @@
  {
   "name": "角色·职业能力",
   "regex": "/§角色细｜职业能力｜([^\\n]*)/g",
-  "replaceString": "<div class=\"sz-nc\" data-t=\"能力\" data-k=\"职业能力\"><b class=\"sz-ht\"><span class=\"lw\"><span class=\"w0\">职业能力</span><span class=\"wm\">风格本事</span><span class=\"ws\">路子上的本事</span><span class=\"wb\">路子上的本事</span></span></b><span class=\"sz-arct\">$1</span></div>ⓔ",
+  "replaceString": "<div class=\"sz-nc\" data-t=\"能力\" data-k=\"职业能力\"><b class=\"sz-ht\"><span class=\"lw\"><span class=\"w0\">职业能力</span><span class=\"wm\">风格本事</span><span class=\"ws\">路子上的本事</span><span class=\"wb\">路子上的本事</span></span></b><div class=\"sz-gabs\">ⓔ\n§能 $1ⓢ能\n</div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3009,7 +3009,7 @@
  },
  {
   "name": "拆行·去句尾",
-  "regex": "/[。；\\s]+(?=ⓜ)/g",
+  "regex": "/[。；\\s]+(?=[ⓜⓢ])/g",
   "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
@@ -3048,8 +3048,16 @@
   "applyMode": "front-end"
  },
  {
+  "name": "拆行·分号",
+  "regex": "/ ?；[ 。]?(?![^（\\n]*）)(?=[^\\n]*ⓢ([^\\n｜]{1,4})$)/gm",
+  "replaceString": "\n§$1 ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "拆行·去记号",
-  "regex": "/[ⓛⓚⓜⓝ][^\\n｜]{1,4}$/gm",
+  "regex": "/[ⓛⓚⓜⓝⓢ][^\\n｜]{1,4}$/gm",
   "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
@@ -3337,16 +3345,8 @@
  },
  {
   "name": "装·全",
-  "regex": "/^§装 ([^\\s\\n]{1,6}) ([^〔\\n\"]{1,30})〔([^〕\\n\"]{0,40})〕[：:]([^\\n]*)$/gm",
+  "regex": "/^§装 ([^\\s\\n]{1,6}) ([^〔\\n\"]{1,30})〔([^〕\\n\"]{0,40})〕(?:[：:]([^\\n]*)| *)$/gm",
   "replaceString": "<span class=\"sz-it sz-gr\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1 · $3</small><em>$4</em></span></span>ⓔ",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "装",
-  "regex": "/^§装 ([^\\s\\n]{1,6}) ([^〔\\n\"]{1,30})〔([^〕\\n\"]{0,40})〕 *$/gm",
-  "replaceString": "<span class=\"sz-it sz-gr\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><i class=\"sz-ic\"></i><span><b>$2</b><small>$1 · $3</small></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3369,16 +3369,8 @@
  },
  {
   "name": "能·全",
-  "regex": "/^§能 ([^(（：\\n]{1,20})[(（]([^·)）\\n\"]{1,10})·([^)）\\n\"]{1,10})[)）][：:]([^\\n]*)$/gm",
+  "regex": "/^§能 ([^(（：\\n]{1,20})[(（]([^·)）\\n\"]{1,10})·([^)）\\n\"]{1,10})[)）](?:[：:]([^\\n]*)| *)$/gm",
   "replaceString": "<span class=\"sz-it sz-ga\" data-c=\"$2\" data-q=\"$3\"><i class=\"sz-hx\"></i><span><b>$1</b><small>$2 · $3</small><em>$4</em></span></span>ⓔ",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "能",
-  "regex": "/^§能 ([^(（：\\n]{1,20})[(（]([^·)）\\n\"]{1,10})·([^)）\\n\"]{1,10})[)）] *$/gm",
-  "replaceString": "<span class=\"sz-it sz-ga\" data-c=\"$2\" data-q=\"$3\"><i class=\"sz-hx\"></i><span><b>$1</b><small>$2 · $3</small></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3387,6 +3379,14 @@
   "name": "能·阶",
   "regex": "/^§能 ([^(（：\\n]{1,20})[(（]([^)）\\n\"]{1,20})[)）] *$/gm",
   "replaceString": "<span class=\"sz-it sz-ga\" data-c=\"Skill\" data-q=\"\"><i class=\"sz-hx\"></i><span><b>$1</b><small>$2</small></span></span>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "能·职业",
+  "regex": "/^§能 (专长|被动|主动|独有机制)[／/ ]?【([^】\\n]{1,24})】([×x][0-9.]{1,5}|)[：:｜ ]?([^\\n]*)$/gm",
+  "replaceString": "<span class=\"sz-it sz-ga\" data-c=\"职业能力\" data-q=\"$1\"><i class=\"sz-hx\"></i><span><b>$2</b><small>$1$3</small><em>$4</em></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

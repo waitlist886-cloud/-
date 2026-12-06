@@ -26,6 +26,10 @@ CSS = r'''
 @R@ p.sz-npc-say.sz-think>em{position:absolute;right:12px;top:7px;font-style:normal;font-family:var(--fm-sans, inherit);font-size:11px;line-height:19px;padding:0 9px;border-radius:10px;color:#f3c3d8;background:color-mix(in srgb, #e9a6c4 18%, transparent)}
 /* 身体：状态小牌里添一种 */
 @R@ .sz-cond>i[data-k="身体"]{--cc:#9fd3a6;flex-basis:100%}
+@R@ :is(.sz-gr,.sz-ga) em:empty{display:none}
+@R@ .sz-ga[data-c="职业能力"]:is([data-q="专长"],[data-q="独有机制"]){--q:#e0a63c}
+@R@ .sz-ga[data-c="职业能力"][data-q="被动"]{--q:#5fae7b}
+@R@ .sz-ga[data-c="职业能力"][data-q="主动"]{--q:#4f8fd8}
 /* 关系：新添三种小笺的颜色 */
 @R@ .sz-rel[data-k*="对主角"]{--rc:#e9a6c4}
 @R@ .sz-rel[data-k*="想做"]{--rc:#9fd3a6}
