@@ -165,10 +165,41 @@ def build(card_key, eras, rili_card):
 # 各纪的常驻不放进外壳：切卷那一头（fy_uni.py）把文件夹「40·X纪｜常驻与时钟」里的条目照纪带进来，纪元的锚在它们的钥匙里。
 # 只做风月这个平台的改动，不做“单纪的卡里说别纪”的那一类改写。
 CONST_ALL = [('02', '# 世界与知情', 12, 1, '[\\s\\S]+'), ('03', '# 统一运行驱动', 18, 1, '[\\s\\S]{1,}'), ('04', '# 检定、结算与记忆', 20, 1, '[\\s\\S]{2,}'),
-             ('05', '# 输出驱动·骨架（常驻·内部规格）', 24, 1, '[\\s\\S]{2,}'), ('06', '# 正文输出档位（常驻·三档）', 48, 2, '[\\s\\S]{3,}'),
+             ('05', '# 输出驱动·骨架（常驻·内部规格）', 24, 1, '[\\s\\S]{1,2}'), ('06', '# 正文输出档位（常驻·三档）', 48, 2, '[\\s\\S]{3,}'),
              ('07', '# 正文怎么写', 49, 2, '[\\s\\S]{4,}'), ('08', '# 单轮协议（承接·口径）', 66, 2, '[\\s\\S]{5,}')]
 PT_LIMIT = 30000      # 平台：卡的提示词（pre_pt）至多三万字
 WB_LIMIT = 40000      # 世界书一条内容至多四万字
+# 12-07 用户在平台上开月银纪的局：模型没照骨架写（推演十行、面板、角色的栏位都是照后置词和「格式刷新」那一条猜的），
+# 骨架那一条 23265 字（63.6KB）没送到模型手里；11-28 那几张 17158 字的送得到，别的条目最长也不过一万七。
+# 所以常驻条目一条不过 ENTRY_SAFE 字，过了的照节切成几条，次序接着排，钥匙各不一样。
+ENTRY_SAFE = 14000
+SPLIT_AT = re.compile(r'(?m)^(?=[①-⑳]|家业（|MOD 面板)')
+SPLIT_KEYS = ['[\\s\\S]{1,%d}' % n for n in range(3, 9)]
+
+
+def split_entry(head, text):
+    """一条过了 ENTRY_SAFE 的常驻照节切成几块，尽量一般长。返回 [(标题, 正文)]，头一块是原来的开头，后面几块各添一行说明。"""
+    if len(text) <= ENTRY_SAFE:
+        return [(head, text)]
+    n = -(-len(text) // ENTRY_SAFE)
+    marks = [m.start() for m in SPLIT_AT.finditer(text) if m.start() > 0]
+    cuts = []
+    for i in range(1, n):
+        want = len(text) * i // n
+        c = min((x for x in marks if x not in cuts), key=lambda x: abs(x - want))
+        cuts.append(c)
+    cuts = sorted(cuts)
+    out, a = [], 0
+    for j, b in enumerate(cuts + [len(text)]):
+        part = text[a:b].strip()
+        if j:
+            first = part.split('\n', 1)[0]
+            name = head.lstrip('# ').split('（')[0]
+            part = '# %s（续%d）\n这一条接着「%s」上一条往下写，是同一份规格的后一截，从「%s」起。\n\n%s' % (name, j, name, re.split('[（：，。 ]', first, maxsplit=1)[0][:14], part)
+        out.append((head if not j else '# %s（续%d）' % (head.lstrip('# ').split('（')[0], j), part))
+        a = b
+    assert all(len(t) <= ENTRY_SAFE for _, t in out), ('切完还是过线', [len(t) for _, t in out])
+    return out
 # 平台的改动：（哪一节, 说明, 原句, 新句）
 EDITS_ALL = [('05', '分支点不了（这个平台回复里的东西点不动）', '玩家点击后就会直接填入输入框，因此要写成主角自己会说出口的那句话', '玩家会照着说或者自己改，因此要写成主角自己会说出口的那句话')]
 # --no-dice：世界书那一头不带加权的骰条目（平台的概率模式不管用的时候）。源稿里本来就有“提示里没有命运骰的回合不写 §骰、直接按实力判定”那一句，
@@ -201,9 +232,16 @@ def build_all(rili_card, dice=True):
     if ptx.strip() != (rili_card['prompt'].get('headPrompt') or '').strip():
         acct['提醒'].append('前置词照源稿，跟日里全本那张卡里的不一样（源稿在打卡以后改过）')
     wb, heads = [], []
+    spare = list(SPLIT_KEYS)
     for k, head, sort, depth, key in CONST_ALL:
-        wb.append(entry(key, sec[k].strip(), sort, depth))
-        heads.append(head)
+        parts = split_entry(head, sec[k].strip())
+        for j, (h, t) in enumerate(parts):
+            wb.append(entry(key if not j else spare.pop(0), t, sort + j, depth))
+            heads.append(h)
+        if len(parts) > 1:
+            acct['改'].append('%s 切成 %d 条（%s 字）' % (head.lstrip('# '), len(parts), '、'.join(str(len(t)) for _, t in parts)))
+    assert len(set(e['key'] for e in wb)) == len(wb), '常驻条目的钥匙重了'
+    assert len(set(e['sort'] for e in wb)) == len(wb), '常驻条目的次序重了'
     pre_pt = sec['01'].strip()
     allt = pre_pt + '\n' + '\n'.join(e['value'] for e in wb)
     lost = [f for f in PSRC.formats(PSRC.system()) if f not in allt]
