@@ -45,6 +45,58 @@ FALL = ('<div class="sk-fall" data-p="%s"><i class="sk-beam"></i>' + DIAL + '<sp
 PAST = '<div class="sk-past" data-r="%s">' + DIAL + '<small class="sk-k"></small><b class="sk-n">%s</b><i class="sk-r"></i><span class="sk-d">%s</span></div>'
 LINE = '<div class="sk-line"><small class="sk-k"></small><span class="sk-l1">%s</span><span class="sk-l2">%s</span></div>'
 
+# 12-07b 世界线的册子（玩家羽毛提灯：【世界线】那一轮是纯字、没有专门的栏可以看；用户：让它在记忆栏里追加记录玩家造成的涟漪、浪潮、时刻变动）。
+# 记忆区多一类 §记忆｜世界线｜改写|补位|大势|涟漪｜题｜纪年，地点｜一句，本体照「记忆各行」展开成
+#   <div class="sz-mm" data-k="世界线"><span class="m-t">改写 · 题 · 纪年，地点 · 一句</span></div>（竖线叫本体换成了“ · ”）
+# 这里画成一行一张的小牌，记忆页头上那一排筛选钮里添一枚「世界线」、添一道分组题头（都只在有这一类的行时才添）。
+# 【世界线】那一轮是功能命令轮，本体只给一道小题、底下原样照 Markdown 排，所以那一轮的行不走 § 记录，写成〔刻盘〕〔改写〕〔大势〕这种行首带记号的行，这里直接认。
+MROW = r'<div class="sz-mm" data-k="世界线"><span class="m-t">'
+MEND = r'<\/span><\/div>'
+SEP = '(?: · |｜)'          # 本体把记忆行里的竖线换成了“ · ”，两种都认
+KIND = '(改写|补位|大势|涟漪)'
+ROW = ('<div class="%s" data-t="%s"><i class="sk-dial sk-wi"></i><span class="sk-wh"><em class="sk-wt"></em><b class="sk-wn">%s</b><time class="sk-ww">%s</time></span>'
+       '<span class="sk-wd">%s</span></div>')
+WROW = lambda t, n, w, d: ROW % ('sz-mm sk-wl" data-k="世界线', t, n, w, d)        # 记忆页里的一行（留着 sz-mm 和 data-k，本体的筛选和计数照认）
+FROW = lambda t, n, w, d: ROW % ('sk-wl sk-fl', t, n, w, d)                        # 【世界线】那一轮里的一行
+WL_TAB = '<label class="sz-mt" data-k="世界线"><input type="radio" name="sz-mf"><i class="sk-dial"></i><em></em><b>世界线</b><span class="sk-tb"><i></i><i></i><i></i></span></label>'
+WL_HEAD = '<div class="sz-mh" data-k="世界线"><i class="sk-dial"></i><b>世界线</b><small></small><em></em></div>'
+PLATE = ('<div class="sk-plate" style="--n:%s;--p:%s"><i class="sk-big"><i class="sk-bd"></i><i class="sk-bl"></i><i class="sk-bf"></i><b class="sk-bn">%s<small>%s</small></b></i>'
+         '<span class="sk-px"><small class="sk-k"></small><b class="sk-pn">%s</b><span class="sk-ps"><i class="sk-s1"><b>%s</b></i><i class="sk-s2"><b>%s</b></i><i class="sk-s3" data-c="%s"><b>%s</b></i></span></span></div>')
+PLATE0 = '<div class="sk-plate sk-plate0"><i class="sk-dial"></i><span class="sk-px"><small class="sk-k"></small><b class="sk-pn">%s</b></span></div>'
+
+
+def ledger():
+    """世界线的册子：记忆页里的那一类，和【世界线】那一轮。排在载样式那一条前头"""
+    N = r'[^｜\n0-9]*([0-9]{1,3})[^｜\n]*'
+    return [
+        # —— 记忆页 ——
+        # 本体把格子里的箭头换成了一个小元素，换回字（一行至多三处）
+        *[rx('/(' + MROW + r'[^<]*)<i class="sz-ar"><\/i>/g', '$1 → ')] * 3,
+        # 类名写歪的理顺：前头多写一格“时刻”、改刻、浪潮
+        rx('/(' + MROW + r')时刻(?: · |[·・｜ ]|)(?=改|补)/g', '$1'),
+        rx('/(' + MROW + r')改刻(?= · |｜)/g', '$1改写'),
+        rx('/(' + MROW + r')(?:浪潮|大勢)(?= · |｜)/g', '$1大势'),
+        # 并起来的那一行：早先的涟漪
+        rx('/' + MROW + '涟漪' + SEP + r'早先[^｜<·]{0,6}' + SEP + r'(?:[^｜<]*?' + SEP + r'|)([^<]*)' + MEND + '/g', WROW('早先', '', '', '$1')),
+        # 四格、三格、两格
+        rx('/' + MROW + KIND + SEP + r'([^｜<]*?)' + SEP + r'([^｜<]*?)' + SEP + r'([^<]*)' + MEND + '/g', WROW('$1', '$2', '$3', '$4')),
+        rx('/' + MROW + KIND + SEP + r'([^｜<]*?)' + SEP + r'([^<]*)' + MEND + '/g', WROW('$1', '$2', '', '$3')),
+        rx('/' + MROW + KIND + SEP + r'([^<]*)' + MEND + '/g', WROW('$1', '', '', '$2')),
+        # 有这一类的行，页头那一排添一枚筛选钮、一道分组题头（记忆统计排在各行后头）
+        rx(r'/(class="sz-mm sk-wl"[\s\S]*?<\/label>)(<\/div><div class="sz-mh" data-k="核心">)/', '$1' + WL_TAB + '</div>' + WL_HEAD + '<div class="sz-mh" data-k="核心">'),
+        # —— 【世界线】那一轮 ——
+        rx(r'/^〔(?:时刻[·・ ]?|)(?:改刻|改写)〕/gm', '〔改写〕'),
+        rx(r'/^〔(?:时刻[·・ ]?|)补位〕/gm', '〔补位〕'),
+        rx(r'/^〔(?:浪潮|大勢)〕/gm', '〔大势〕'),
+        rx(r'/^〔刻盘〕([^｜\n]*)｜' + N + '｜' + N + '｜' + N + '$/gm', PLATE % ('$2', '$3', '$3', '$2', '$1', '$2', '$3', '$4', '$4')),
+        rx(r'/^〔刻盘〕([^｜\n]*)[^\n]*$/gm', PLATE0 % '$1'),
+        rx(r'/^〔涟漪〕早先[^｜\n]{0,6}｜(?:[^｜\n]*｜|)([^\n]*)$/gm', FROW('早先', '', '', '$1')),
+        rx('/^〔' + KIND + r'〕([^｜\n]*)｜([^｜\n]*)｜([^\n]*)$/gm', FROW('$1', '$2', '$3', '$4')),
+        rx('/^〔' + KIND + r'〕([^｜\n]*)｜([^\n]*)$/gm', FROW('$1', '$2', '', '$3')),
+        rx('/^〔' + KIND + r'〕([^\n]*)$/gm', FROW('$1', '', '', '$2')),
+        rx(r'/^〔如常〕([^\n]*)$/gm', '<div class="sk-none"><i class="sk-dial"></i><span>$1</span></div>'),
+    ]
+
 
 def regexes(css_url):
     # 平台给显示正则过一道 safe-regex：一条至多 25 个量词，量词不套量词。可有可无的写 (?:X|)。出模组时自动核（safe_regex_py）
@@ -80,8 +132,9 @@ def regexes(css_url):
         rx(r'/(<div class="sz-nw sz-mods" data-k="时刻"><div class="sk-box">[\s\S]*?)<\/div>(?=' + END + ')/g', '$1<i class="sk-be"></i></div></div>'),
         # 整块从扩展页挪到正文页的地名牌前头（没有正文的回复留在扩展页）
         rx(r'/(<div class="sz-sec">[\s\S]*?)<div class="sz-nw sz-mods" data-k="时刻">(<div class="sk-box">[\s\S]*?<\/div>)<\/div>(?=' + END + ')/', '$2$1'),
-        # 载样式
-        rx(r'/^(?=[\s\S]*?class="sz-hud")/', '<link rel="stylesheet" data-aldran-sk href="%s">' % css_url),
+        *ledger(),
+        # 载样式（【世界线】那一轮不带 sz-hud，照这一卷自己的牌认）
+        rx(r'/^(?=[\s\S]*?class="(?:sz-hud|sk-plate|sk-wl|sk-none))/', '<link rel="stylesheet" data-aldran-sk href="%s">' % css_url),
     ]
 
 
@@ -168,6 +221,100 @@ CSS = r'''/* 时刻（模组）：兆、临、过、世界线四种牌。徽记�
 @Y@ .sk-line .sk-l2::before{content:"改写";background:#e58cff}
 @Y@ .sk-line :is(.sk-l1,.sk-l2):empty{display:none}
 @Y@ .sk-line:has(.sk-l2:not(:empty)){--sc:#c7a6ff;animation:sk-rise .5s ease-out backwards,sk-jolt .6s linear .5s backwards}
+/* ---------- 世界线的册子：记忆页里的一类，和【世界线】那一轮 ----------
+   一行一张小牌。底色是这一种的颜色淡淡地垫一层，字用这一页自己的墨色，深色浅色的页上都看得清。
+   改写紫红、补位青（都是刻盘）、大势蓝（三道浪）、涟漪灰蓝（几圈水纹）。牌上的刻盘不转。 */
+@Y@ :is(.sk-wl,.sk-plate,.sk-none) :is(i,em,b,small,span,time){font-style:normal;text-decoration:none}
+@Y@ .sk-wl{--sc:#9fb6d8;position:relative;order:44;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;align-items:start;margin:0 0 8px;padding:8px 14px 9px 11px;border-radius:4px 12px 12px 4px;
+  font-size:13.5px;line-height:1.7;text-indent:0;text-align:left;color:var(--fm-ink,inherit);background:linear-gradient(100deg,color-mix(in srgb,var(--sc) 17%,transparent),color-mix(in srgb,var(--sc) 4%,transparent) 85%);
+  box-shadow:inset 3px 0 0 var(--sc),inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent);counter-increment:ma skw skz}
+@Y@ .sk-wl[data-t="改写"]{--sc:#e58cff;order:41;counter-increment:ma skw skx}
+@Y@ .sk-wl[data-t="补位"]{--sc:#7fd6c8;order:42;counter-increment:ma skw skx}
+@Y@ .sk-wl[data-t="大势"]{--sc:#8fc4ff;order:43;counter-increment:ma skw sky}
+@Y@ .sk-wl[data-t="早先"]{order:45;opacity:.82}
+@Y@ .sk-wl>.sk-wi{--ds:26px;grid-row:1 / span 2;margin-top:2px}
+@Y@ .sk-wl .sk-dial::after{animation:none}
+@Y@ .sk-wl[data-t="改写"] .sk-wi{--ha:196.4deg}
+@Y@ .sk-wl[data-t="补位"] .sk-wi{--ha:180deg}
+/* 大势：三道浪 */
+@Y@ .sk-wl[data-t="大势"] .sk-wi::before{border-radius:0;background:var(--sc);-webkit-mask:@WAVE@ center/contain no-repeat;mask:@WAVE@ center/contain no-repeat}
+@Y@ .sk-wl[data-t="大势"] .sk-wi::after{display:none}
+/* 涟漪：几圈水纹 */
+@Y@ .sk-wl:is([data-t="涟漪"],[data-t="早先"]) .sk-wi::before{-webkit-mask-image:none;mask-image:none;
+  background:radial-gradient(circle,var(--sc) 0 8%,transparent 9% 27%,var(--sc) 28% 33%,transparent 34% 52%,color-mix(in srgb,var(--sc) 70%,transparent) 53% 57%,transparent 58% 78%,color-mix(in srgb,var(--sc) 38%,transparent) 79% 82%,transparent 83%)}
+@Y@ .sk-wl:is([data-t="涟漪"],[data-t="早先"]) .sk-wi::after{display:none}
+@Y@ .sk-wh{grid-column:2;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 9px;min-width:0}
+@Y@ .sk-wt{flex:none;padding:0 8px 1px;border-radius:4px;font:700 11px/1.65 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:#10111c;background:var(--sc)}
+@Y@ .sk-wl[data-t="改写"] .sk-wt::before{content:"时刻 · 改写"}
+@Y@ .sk-wl[data-t="补位"] .sk-wt::before{content:"时刻 · 补位"}
+@Y@ .sk-wl[data-t="大势"] .sk-wt::before{content:"大势"}
+@Y@ .sk-wl[data-t="涟漪"] .sk-wt::before{content:"涟漪"}
+@Y@ .sk-wl[data-t="早先"] .sk-wt::before{content:"早先的涟漪"}
+@Y@ .sk-wl b.sk-wn{font-family:var(--fm-serif,serif);font-size:14.5px!important;font-weight:700!important;letter-spacing:.06em;color:var(--fm-head,inherit)!important}
+@Y@ .sk-ww{margin-left:auto;font-size:11.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--fm-ink2,inherit);opacity:.9}
+@Y@ :is(.sk-wn,.sk-ww):empty{display:none}
+@Y@ .sk-wd{grid-column:2;display:block;min-width:0;margin-top:1px}
+@Y@ .sk-wl:is([data-t="涟漪"],[data-t="早先"]){padding-top:6px;padding-bottom:7px;margin-bottom:6px;font-size:13px}
+@Y@ .sk-wl:is([data-t="涟漪"],[data-t="早先"]) b.sk-wn{font-size:13.5px!important}
+/* 记忆页：筛选钮、分组题头、计数。没有这一类的行时钮和题头都不出（钮本来就只在有行时才添） */
+@Y@ :is(.sz-mt,.sz-mh)[data-k="世界线"]{--mc:#c9b3ff}
+/* 筛选钮：一整条，排在那一排底下。右边是时刻、大势、涟漪各几行 */
+@Y@ .sz-mt[data-k="世界线"]{grid-column:1 / -1;display:flex;align-items:center;gap:9px;padding:6px 12px 6px 9px}
+@Y@ .sz-mt[data-k="世界线"]>.sk-dial{--ds:26px;--sc:var(--mc);--ha:196.4deg;filter:drop-shadow(0 2px 4px rgb(0 0 0 / .4))}
+@Y@ .sz-mt[data-k="世界线"]>em{font-size:20px}
+@Y@ .sz-mt[data-k="世界线"]>b{font-size:12px!important;letter-spacing:.16em}
+@Y@ .sk-tb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;margin-left:auto;font-size:11.5px;line-height:1.6;color:var(--fm-ink,inherit)}
+@Y@ .sk-tb>i{--c:#9fb6d8;font-style:normal;padding:0 9px 1px;border-radius:99px;white-space:nowrap;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent)}
+@Y@ .sk-tb>i:nth-child(1){--c:#e58cff}
+@Y@ .sk-tb>i:nth-child(2){--c:#8fc4ff}
+@Y@ .sk-tb>i:nth-child(1)::before{content:"时刻 " counter(skx)}
+@Y@ .sk-tb>i:nth-child(2)::before{content:"大势 " counter(sky)}
+@Y@ .sk-tb>i:nth-child(3)::before{content:"涟漪 " counter(skz)}
+@Y@ .sz-mt[data-k="世界线"]>.sk-dial::after,@Y@ .sz-mh[data-k="世界线"]>.sk-dial::after{animation:none}
+@Y@ .sz-mh[data-k="世界线"]{order:40}
+@Y@ .sz-mh[data-k="世界线"]>.sk-dial{--ds:22px;--sc:var(--mc);--ha:196.4deg}
+@Y@ .sz-mh[data-k="世界线"]>small{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11.5px;letter-spacing:.06em;color:var(--fm-ink2,inherit)}
+@Y@ .sz-mh[data-k="世界线"]>small::before{content:"这一局跟正史岔开的地方"}
+@Y@ .sz-mt[data-k="世界线"]>em::before,@Y@ .sz-mh[data-k="世界线"]>em::before{content:counter(skw)}
+@Y@ .sz-mm[data-k="世界线"]:not(.sk-wl){order:46}
+.custom-styles .p-mem:not(:has(.sk-wl)) :is(.sz-mt,.sz-mh)[data-k="世界线"]{display:none!important}
+.custom-styles .p-mem:has(.sz-mt[data-k="世界线"] input:checked) .sz-mm:not([data-k="世界线"]){position:absolute;visibility:hidden}
+.custom-styles .p-mem:has(.sz-mt[data-k="世界线"] input:checked) .sz-mh:not([data-k="世界线"]){display:none!important}
+/* 【世界线】那一轮：一张刻盘的大牌（这一纪几处时刻，亮着的是过了的），底下一行一张 */
+@Y@ .sk-wl.sk-fl{order:0;counter-increment:none}
+@Y@ .sk-plate{--sc:#f2e3b4;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:4px 0 14px;padding:16px 20px;border-radius:8px;text-indent:0;text-align:left;color:#efe9da;
+  background:radial-gradient(ellipse 90% 140% at 0 0,#2b2642 0,#13121f 55%,#0a0a13 100%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 50%,transparent),inset 0 0 50px rgb(242 227 180 / .08),0 10px 28px rgb(0 0 0 / .4);
+  animation:sk-rise .5s ease-out backwards}
+@Y@ .sk-big{position:relative;flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;filter:drop-shadow(0 0 9px rgb(242 227 180 / .45))}
+@Y@ .sk-big>:is(.sk-bd,.sk-bl){position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -1.6deg,var(--sc) 0 3.2deg,transparent 3.2deg calc(360deg / var(--n,22)))}
+@Y@ .sk-big>.sk-bd{opacity:.2}
+@Y@ .sk-big>.sk-bl{-webkit-mask-image:conic-gradient(from -1.6deg,#000 0 calc(360deg * var(--p,0) / var(--n,22)),transparent 0);mask-image:conic-gradient(from -1.6deg,#000 0 calc(360deg * var(--p,0) / var(--n,22)),transparent 0)}
+@Y@ .sk-big>.sk-bf{position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 50% 30%,#2a2640,#0c0c16 78%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 45%,transparent)}
+@Y@ .sk-big::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:46%;margin-left:-1px;border-radius:2px;transform-origin:50% 0;transform:rotate(calc(180deg + 360deg * var(--p,0) / var(--n,22)));
+  background:linear-gradient(180deg,transparent 0 62%,var(--sc) 62%);box-shadow:0 0 6px var(--sc)}
+@Y@ .sk-big b.sk-bn{position:relative;font-family:var(--fm-serif,serif);font-size:26px!important;font-weight:800!important;line-height:1;color:#fff!important;text-shadow:0 0 12px rgb(242 227 180 / .5)}
+@Y@ .sk-bn small{margin-left:2px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--sc) 80%,#fff)}
+@Y@ .sk-bn small::before{content:"/"}
+@Y@ .sk-px{flex:1 1 200px;display:grid;row-gap:4px;min-width:0}
+@Y@ .sk-plate .sk-k::before{content:"世界线"}
+@Y@ .sk-plate .sk-k::after{content:"WORLD LINE"}
+@Y@ .sk-plate b.sk-pn{font-family:var(--fm-serif,serif);font-size:21px!important;font-weight:800!important;line-height:1.35;letter-spacing:.2em;color:#fff!important}
+@Y@ .sk-ps{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:3px}
+@Y@ .sk-ps>i{padding:1px 10px 2px;border-radius:99px;font-size:12px;letter-spacing:.08em;color:#e6e0d0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 40%,transparent)}
+@Y@ .sk-ps>i b{margin:0 3px;font-size:13.5px!important;font-weight:800!important;color:var(--sc)!important}
+@Y@ .sk-s1::before{content:"这一纪"}
+@Y@ .sk-s1::after{content:"处时刻"}
+@Y@ .sk-s2::before{content:"过了"}
+@Y@ .sk-s2::after{content:"处"}
+@Y@ .sk-s3::before{content:"你改写了"}
+@Y@ .sk-s3::after{content:"处"}
+@Y@ .sk-s3:not([data-c="0"]){color:#10111c;background:#e58cff;box-shadow:none}
+@Y@ .sk-s3:not([data-c="0"]) b{color:#10111c!important}
+@Y@ .sk-plate0 .sk-dial{--ds:44px;--ha:180deg}
+@Y@ .sk-none{--sc:#8f98aa;display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 14px 8px 11px;border-radius:4px 12px 12px 4px;font-size:13.5px;text-indent:0;color:var(--fm-ink2,inherit);
+  box-shadow:inset 3px 0 0 var(--sc),inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent)}
+@Y@ .sk-none .sk-dial{--ds:24px;--ha:196.4deg}
+@Y@ .sk-none .sk-dial::after{animation:none}
 /* 扩展页被搬空了，页签藏起来；没有正文的回复，这一块留在扩展页，本体那一层不排格子 */
 .custom-styles .rili-markdown-renderer:has(.sz-prose > .sk-box):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
 .custom-styles .p-mod .sz-mods[data-k="时刻"]{display:block}
@@ -183,12 +330,27 @@ CSS = r'''/* 时刻（模组）：兆、临、过、世界线四种牌。徽记�
 @Y@ .sk-fall b.sk-n{font-size:22px!important;letter-spacing:.16em;padding-left:.16em}
 @Y@ .sk-fall .sk-d{font-size:13.5px}
 @Y@ .sk-beam{width:130px;margin-left:-65px}
+@Y@ .sk-wl{grid-template-columns:22px minmax(0,1fr);column-gap:8px;padding:7px 10px 8px 9px}
+@Y@ .sk-wl>.sk-wi{--ds:22px}
+@Y@ .sk-ww{flex-basis:100%;margin-left:0}
+@Y@ .sz-mh[data-k="世界线"]>small{display:none}
+@Y@ .sk-plate{gap:10px 14px;padding:14px}
+@Y@ .sk-big{width:76px;height:76px}
+@Y@ .sk-big b.sk-bn{font-size:22px!important}
+@Y@ .sk-plate b.sk-pn{font-size:18px!important;letter-spacing:.14em}
 }
 '''
 
+# 大势那一枚的三道浪（当遮罩用，颜色照这一行的 --sc）
+WAVE_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'>"
+            "<path d='M2 7.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/><path d='M2 12.7c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/>"
+            "<path d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/></svg>")
+
 
 def build_css():
-    return CSS.replace('@Y@', Y)
+    from urllib.parse import quote
+    wave = 'url("data:image/svg+xml,' + quote(WAVE_SVG, safe="/:=' ") + '")'
+    return CSS.replace('@WAVE@', wave).replace('@Y@', Y)
 
 
 def main():
