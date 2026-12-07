@@ -28,6 +28,11 @@ MAN = os.path.join(HERE, 'sk_manifest.json')
 SP = r'<span class="sz-modn">时刻 · <\/span>'
 EOL = r'<\/span><\/div>'
 END = r'<div class="sz-nw sz-mods"|<div class="jd-book"|<\/ol><\/details>'      # 这一块的后头：别的模组的那一块，或者这一页的结尾
+# 12-07 这一块到哪为止：原来只往后找“后头跟着 END 的 </div>”，这几行后头跟着别的东西（一段话、魔宠卡、写错地方的分支和装备）时一路找过头，
+#   找到后面哪一页的结尾去，把当中的几页一起拖进正文，分支落进了「记忆」页。现在本体（12-07d 起）在每一块模组记录的末尾垫一枚记号，照它认；
+#   老的本体没有记号，照旧找后头的接头，可不许越过这一页、不许越过下一块（找不到就不挪，整块留在扩展页，页签还在）
+ME = r'<i class="sz-me"><\/i>'
+IN = r'(?:(?!<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\s\S])*?'
 
 
 def row(kind):
@@ -129,9 +134,9 @@ def regexes(css_url):
         rx('/' + row('([^<]{1,8})') + r'([^<]*)' + EOL + '/g', '<div class="sk-raw"><b>$1</b>$2</div>'),
         # 外壳：本体那一层留着（别的模组认它当一块的边界），里头套一层 sk-box
         rx(r'/<div class="sz-nw sz-mods" data-k="时刻"><b class="sz-nwt"><i class="sz-ic"><\/i>时刻<\/b>/g', '<div class="sz-nw sz-mods" data-k="时刻"><div class="sk-box">'),
-        rx(r'/(<div class="sz-nw sz-mods" data-k="时刻"><div class="sk-box">[\s\S]*?)<\/div>(?=' + END + ')/g', '$1<i class="sk-be"></i></div></div>'),
+        rx(r'/(<div class="sz-nw sz-mods" data-k="时刻"><div class="sk-box">' + IN + r')(?:' + ME + r'<\/div>|<\/div>(?=' + END + '))/g', '$1<i class="sk-be"></i></div></div>'),
         # 整块从扩展页挪到正文页的地名牌前头（没有正文的回复留在扩展页）
-        rx(r'/(<div class="sz-sec">[\s\S]*?)<div class="sz-nw sz-mods" data-k="时刻">(<div class="sk-box">[\s\S]*?<\/div>)<\/div>(?=' + END + ')/', '$2$1'),
+        rx(r'/(<div class="sz-sec">[\s\S]*?)<div class="sz-nw sz-mods" data-k="时刻">(<div class="sk-box">' + IN + r'<i class="sk-be"><\/i><\/div>)<\/div>/', '$2$1'),
         *ledger(),
         # 载样式（【世界线】那一轮不带 sz-hud，照这一卷自己的牌认）
         rx(r'/^(?=[\s\S]*?class="(?:sz-hud|sk-plate|sk-wl|sk-none))/', '<link rel="stylesheet" data-aldran-sk href="%s">' % css_url),
@@ -316,7 +321,8 @@ CSS = r'''/* 时刻（模组）：兆、临、过、世界线四种牌。徽记�
 @Y@ .sk-none .sk-dial{--ds:24px;--ha:196.4deg}
 @Y@ .sk-none .sk-dial::after{animation:none}
 /* 扩展页被搬空了，页签藏起来；没有正文的回复，这一块留在扩展页，本体那一层不排格子 */
-.custom-styles .rili-markdown-renderer:has(.sz-prose > .sk-box):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+/* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
+.custom-styles .rili-markdown-renderer:has(.sz-prose > .sk-box):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
 .custom-styles .p-mod .sz-mods[data-k="时刻"]{display:block}
 @media (prefers-reduced-motion:reduce){@Y@ :is(.sk-box *,.sk-box *::before,.sk-box *::after){animation:none!important}}
 @media (max-width:639px){
@@ -356,7 +362,7 @@ def build_css():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-07')
+    ap.add_argument('--ver', default='12-07d')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     a = ap.parse_args()
     css = build_css()

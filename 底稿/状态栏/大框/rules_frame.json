@@ -817,7 +817,7 @@
  },
  {
   "name": "推演九行",
-  "regex": "/^§推演｜(\\d)｜([^｜\\n]{1,8})｜([^\\n]*)$/gm",
+  "regex": "/^§推演｜(\\d)｜([^｜\\n]{1,16})｜([^\\n]*)$/gm",
   "replaceString": "<div class=\"sz-f d\"><b><i>$1</i>$2</b><span class=\"sz-dl\">ⓔ\n§条 $3ⓛ条\n</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -921,7 +921,7 @@
  },
  {
   "name": "浮栏·签",
-  "regex": "/^§浮签｜(?:[^｜\\n]{0,60}｜[^｜\\n]{0,40}｜([^｜\\n\"<>]{0,20})｜([^｜\\n\"<>]{0,30})｜[^｜\\n]{0,40}｜|[^\\n]*｜)([^｜\\n\"<>]{0,16})$/gm",
+  "regex": "/^§浮签｜(?:[^｜\\n]{0,60}｜[^｜\\n]{0,40}｜([^｜\\n\"<>]{0,20})｜([^｜\\n\"<>]{0,30})｜[^｜\\n]{0,40}｜|[^\\n]*｜)([^｜\\n\"<>]{0,40})$/gm",
   "replaceString": "<u class=\"sz-pfm\" data-v=\"$3\"></u><small class=\"k-lv\" data-v=\"$1\">$1 · $2</small>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1009,7 +1009,7 @@
  },
  {
   "name": "话·去引号头",
-  "regex": "/^(§话｜[^｜\\n]{1,32}｜(?:[^｜\\n]{0,8}｜|))[“\"「『]/gm",
+  "regex": "/^(§话｜[^｜\\n]{1,54}｜(?:[^｜\\n]{0,40}｜|))[“\"「『]/gm",
   "replaceString": "$1",
   "enabled": true,
   "messageRole": "assistant",
@@ -1025,7 +1025,7 @@
  },
  {
   "name": "话",
-  "regex": "/^§话｜([^｜\\n·（(\"<>]{1,14})([^｜\\n\"<>]{0,18})｜([^｜\\n\"<>]{0,8})｜([^｜\\n][^\\n]*)$/gm",
+  "regex": "/^§话｜([^｜\\n·（(\"<>]{1,14})([^｜\\n\"<>]{0,40})｜([^｜\\n\"<>]{0,40})｜([^｜\\n][^\\n]*)$/gm",
   "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"$3\" data-full=\"$1$2\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$4</p></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1033,7 +1033,7 @@
  },
  {
   "name": "话·没写表情",
-  "regex": "/^§话｜([^｜\\n·（(\"<>]{1,14})([^｜\\n\"<>]{0,18})｜([^｜\\n]+)$/gm",
+  "regex": "/^§话｜([^｜\\n·（(\"<>]{1,14})([^｜\\n\"<>]{0,40})｜([^｜\\n]+)$/gm",
   "replaceString": "<div class=\"sz-say\" data-portrait=\"$1\" data-em=\"\" data-full=\"$1$2\"><i class=\"sz-face\" data-n=\"$1\"><details class=\"sz-zoom\"><summary></summary></details></i><div class=\"sz-say-b\"><b class=\"sz-say-n\">$1$2</b><p>$3</p></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1041,7 +1041,7 @@
  },
  {
   "name": "话·没写完",
-  "regex": "/^§话｜[^\\n]*$/gm",
+  "regex": "/^§话｜(?:[^｜\\n]*|[^\\n]*｜)$/gm",
   "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
@@ -1049,7 +1049,7 @@
  },
  {
   "name": "技·分类",
-  "regex": "/§技｜([^｜\\n<>\"]{1,14})｜([^｜\\n<>\"]{1,20})｜(Active|Special|Art|Skill|命星|主动|技艺|技能)(?:[·・ ]{1,2}([A-Za-z]{2,10}|普通|精良|稀有|史诗|传说|传奇|唯一|独有|神话)|)｜([^｜\\n<>\"]{0,14})｜([^\\n<>]{0,100})$/gm",
+  "regex": "/§技｜([^｜\\n<>\"]{0,40})｜([^｜\\n<>\"]{1,40})｜(Active|Special|Art|Skill|命星|主动|技艺|技能)(?:[·・ ]{1,2}([A-Za-z]{2,10}|普通|精良|稀有|史诗|传说|传奇|唯一|独有|神话)|)[^｜\\n<>\"]{0,30}｜([^｜\\n<>\"]{0,30})｜([^\\n<>]{0,300})$/gm",
   "replaceString": "<div class=\"sz-waza\" data-c=\"$3\" data-r=\"$4\" data-k=\"$5\" data-n=\"$2\"><i class=\"wz-fx\"></i><i class=\"wz-x\"><i class=\"x1\"></i><i class=\"x2\"></i><i class=\"x3\"></i><i class=\"x4\"></i></i><i class=\"wz-em\"></i><i class=\"wz-st\"></i><span class=\"wz-who\">$1</span><b class=\"wz-n\">$2</b><small class=\"wz-k\"><i class=\"wz-q\" data-c=\"$3\" data-r=\"$4\"></i>$5</small><span class=\"wz-d\">$6</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1057,7 +1057,7 @@
  },
  {
   "name": "技",
-  "regex": "/§技｜([^｜\\n<>\"]{1,14})｜([^｜\\n<>\"]{1,20})｜([^｜\\n<>\"]{0,12})｜([^\\n<>]{0,100})$/gm",
+  "regex": "/§技｜([^｜\\n<>\"]{0,40})｜([^｜\\n<>\"]{1,40})｜([^｜\\n<>\"]{0,30})｜([^\\n<>]{0,300})$/gm",
   "replaceString": "<div class=\"sz-waza\" data-c=\"\" data-r=\"\" data-k=\"$3\" data-n=\"$2\"><i class=\"wz-fx\"></i><i class=\"wz-x\"><i class=\"x1\"></i><i class=\"x2\"></i><i class=\"x3\"></i><i class=\"x4\"></i></i><i class=\"wz-em\"></i><i class=\"wz-st\"></i><span class=\"wz-who\">$1</span><b class=\"wz-n\">$2</b><small class=\"wz-k\"><i class=\"wz-q\" data-c=\"\" data-r=\"\"></i>$3</small><span class=\"wz-d\">$4</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1065,23 +1065,23 @@
  },
  {
   "name": "起手·分类",
-  "regex": "/§(?:起手|咏唱)｜([^｜\\n<>\"]{1,14})｜([^｜\\n<>\"]{1,20})｜(Active|Special|Art|Skill|命星|主动|技艺|技能)(?:[·・ ]{1,2}([A-Za-z]{2,10}|普通|精良|稀有|史诗|传说|传奇|唯一|独有|神话)|)｜([^｜\\n<>\"]{0,14})｜([^｜\\n<>]{1,60})(?:｜([^｜\\n<>]{1,60})|)(?:｜([^｜\\n<>]{1,60})|)(?:｜([^｜\\n<>]{1,60})|)$/gm",
-  "replaceString": "<div class=\"sz-rite\" data-c=\"$3\" data-r=\"$4\" data-k=\"$5\" data-n=\"$2\"><i class=\"rt-bd\"></i><i class=\"rt-mc\"><i class=\"m1\"></i><i class=\"m2\"></i><i class=\"m3\"></i></i><i class=\"rt-c\"></i><i class=\"rt-pt\"></i><i class=\"rt-fl\"></i><i class=\"rt-st\"></i><span class=\"rt-who\">$1</span><span class=\"rt-l\">$6</span><span class=\"rt-l\">$7</span><span class=\"rt-l\">$8</span><span class=\"rt-l\">$9</span><b class=\"rt-n\">$2</b><small class=\"rt-q\" data-c=\"$3\" data-r=\"$4\"></small><i class=\"rt-fx\"></i></div>ⓔ",
+  "regex": "/§(?:起手|咏唱)｜([^｜\\n<>\"]{0,40})｜([^｜\\n<>\"]{1,40})｜(Active|Special|Art|Skill|命星|主动|技艺|技能)(?:[·・ ]{1,2}([A-Za-z]{2,10}|普通|精良|稀有|史诗|传说|传奇|唯一|独有|神话)|)[^｜\\n<>\"]{0,30}｜([^｜\\n<>\"]{0,30})｜([^｜\\n<>]{1,120})(?:｜([^｜\\n<>]{1,120})|)(?:｜([^｜\\n<>]{1,120})|)(?:｜([^｜\\n<>]{1,120})|)(?:｜([^｜\\n<>]{1,120})|)(?:｜([^\\n<>]{1,400})|)$/gm",
+  "replaceString": "<div class=\"sz-rite\" data-c=\"$3\" data-r=\"$4\" data-k=\"$5\" data-n=\"$2\"><i class=\"rt-bd\"></i><i class=\"rt-mc\"><i class=\"m1\"></i><i class=\"m2\"></i><i class=\"m3\"></i></i><i class=\"rt-c\"></i><i class=\"rt-pt\"></i><i class=\"rt-fl\"></i><i class=\"rt-st\"></i><span class=\"rt-who\">$1</span><span class=\"rt-l\">$6</span><span class=\"rt-l\">$7</span><span class=\"rt-l\">$8</span><span class=\"rt-l\">$9</span><span class=\"rt-l\">$10</span><span class=\"rt-l\">$11</span><b class=\"rt-n\">$2</b><small class=\"rt-q\" data-c=\"$3\" data-r=\"$4\"></small><i class=\"rt-fx\"></i></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "起手",
-  "regex": "/§(?:起手|咏唱)｜([^｜\\n<>\"]{1,14})｜([^｜\\n<>\"]{1,20})｜([^｜\\n<>\"]{0,14})｜([^｜\\n<>]{1,60})(?:｜([^｜\\n<>]{1,60})|)(?:｜([^｜\\n<>]{1,60})|)(?:｜([^｜\\n<>]{1,60})|)$/gm",
-  "replaceString": "<div class=\"sz-rite\" data-c=\"\" data-r=\"\" data-k=\"$3\" data-n=\"$2\"><i class=\"rt-bd\"></i><i class=\"rt-mc\"><i class=\"m1\"></i><i class=\"m2\"></i><i class=\"m3\"></i></i><i class=\"rt-c\"></i><i class=\"rt-pt\"></i><i class=\"rt-fl\"></i><i class=\"rt-st\"></i><span class=\"rt-who\">$1</span><span class=\"rt-l\">$4</span><span class=\"rt-l\">$5</span><span class=\"rt-l\">$6</span><span class=\"rt-l\">$7</span><b class=\"rt-n\">$2</b><small class=\"rt-q\" data-c=\"\" data-r=\"\"></small><i class=\"rt-fx\"></i></div>ⓔ",
+  "regex": "/§(?:起手|咏唱)｜([^｜\\n<>\"]{0,40})｜([^｜\\n<>\"]{1,40})｜([^｜\\n<>\"]{0,30})｜([^｜\\n<>]{1,120})(?:｜([^｜\\n<>]{1,120})|)(?:｜([^｜\\n<>]{1,120})|)(?:｜([^｜\\n<>]{1,120})|)(?:｜([^｜\\n<>]{1,120})|)(?:｜([^\\n<>]{1,400})|)$/gm",
+  "replaceString": "<div class=\"sz-rite\" data-c=\"\" data-r=\"\" data-k=\"$3\" data-n=\"$2\"><i class=\"rt-bd\"></i><i class=\"rt-mc\"><i class=\"m1\"></i><i class=\"m2\"></i><i class=\"m3\"></i></i><i class=\"rt-c\"></i><i class=\"rt-pt\"></i><i class=\"rt-fl\"></i><i class=\"rt-st\"></i><span class=\"rt-who\">$1</span><span class=\"rt-l\">$4</span><span class=\"rt-l\">$5</span><span class=\"rt-l\">$6</span><span class=\"rt-l\">$7</span><span class=\"rt-l\">$8</span><span class=\"rt-l\">$9</span><b class=\"rt-n\">$2</b><small class=\"rt-q\" data-c=\"\" data-r=\"\"></small><i class=\"rt-fx\"></i></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "起手·息",
-  "regex": "/<div class=\"sz-rite\"(?=[^ⓔ\\n]{0,800}?([一两二三四五六七八九])息)/g",
+  "regex": "/<div class=\"sz-rite\"(?=[^ⓔ\\n]{0,1600}?([一两二三四五六七八九])息)/g",
   "replaceString": "<div class=\"sz-rite\" data-xi=\"$1\"",
   "enabled": true,
   "messageRole": "assistant",
@@ -1089,7 +1089,7 @@
  },
  {
   "name": "技·判定",
-  "regex": "/(<div class=\"sz-waza\" data-c=\"(?:Skill|技能)\")(?=[^ⓔ\\n]{0,700}?(大成功|大失败|成功|失败))/g",
+  "regex": "/(<div class=\"sz-waza\" data-c=\"(?:Skill|技能)\")(?=[^ⓔ\\n]{0,1200}?(大成功|大失败|成功|失败))/g",
   "replaceString": "$1 data-ok=\"$2\"",
   "enabled": true,
   "messageRole": "assistant",
@@ -1097,7 +1097,7 @@
  },
  {
   "name": "技·没写完",
-  "regex": "/^§(?:技|起手|咏唱)｜[^\\n]*$/gm",
+  "regex": "/^§(?:技|起手|咏唱)｜(?:[^｜\\n]*(?:｜[^｜\\n]*|)(?:｜[^｜\\n]*|)|[^\\n]*｜)$/gm",
   "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
@@ -1105,7 +1105,7 @@
  },
  {
   "name": "判",
-  "regex": "/^§判｜ ?(?:([^｜\\n·・\"<>]{1,6})[·・｜]|)([^｜\\n\"<>]{1,80})｜ ?(([^｜\\n\"<> ·・]{1,12})[^｜\\n\"<> ]{0,16})(?: ([^｜\\n\"<>]{0,36})|)｜ ?([^｜\\n\"<>]{0,200})｜ ?(([^｜\\n\"<> ·・]{1,12})[^｜\\n\"<> ]{0,16})(?: ([^｜\\n\"<>]{0,36})|)｜ ?([^｜\\n\"<>]{0,200})｜[ 定档：:]{0,4}(稳|有利|五五|不利|几乎不可能)[^｜\\n\"<>]{0,24}(?:｜[ 骰：:]{0,3}(?:[^｜\\n\"<>]{0,40}[→＞>](?=第| 第|\\d| \\d)|)([^｜\\n\"<>]{0,14}?)(\\d{1,2}|)(✗|)(?:[^｜\\n\\d\"<>（(]{0,10}(?:[（(][^｜\\n\"<>]{0,40}|))|(?=｜(?:大成功|大失手|大失败|暴击|打实|擦中|落空|成了|险成|差一点|没成|大成|砸了|成功|失败|命中|未中)(?:｜|$)))｜([^｜\\n\"<>]{1,10})(?:｜([^｜\\n\"<>]{1,400})|)$/gm",
+  "regex": "/^§判｜ ?(?:([^｜\\n·・\"<>]{1,6})[·・｜]|)([^｜\\n\"<>]{1,80})｜ ?(([^｜\\n\"<> ·・]{1,12})[^｜\\n\"<> ]{0,16})(?: ([^｜\\n\"<>]{0,36})|)｜ ?([^｜\\n\"<>]{0,200})｜ ?(([^｜\\n\"<> ·・]{1,12})[^｜\\n\"<> ]{0,16})(?: ([^｜\\n\"<>]{0,36})|)｜ ?([^｜\\n\"<>]{0,200})｜[ 定档：:]{0,4}(稳|有利|五五|不利|几乎不可能)[^｜\\n\"<>]{0,60}(?:｜[ 骰：:]{0,3}(?:[^｜\\n\"<>]{0,40}[→＞>](?=第| 第|\\d| \\d)|)([^｜\\n\"<>]{0,14}?)(\\d{1,2}|)(✗|)(?:[^｜\\n\\d\"<>（(]{0,30}(?:[（(][^｜\\n\"<>]{0,80}|))|(?=｜(?:大成功|大失手|大失败|暴击|打实|擦中|落空|成了|险成|差一点|没成|大成|砸了|成功|失败|命中|未中)(?:｜|$)))｜([^｜\\n\"<>]{1,10})(?:｜([^｜\\n\"<>]{1,400})|)$/gm",
   "replaceString": "<div class=\"sz-judge\" data-c=\"$1\" data-t=\"$11\" data-d=\"$13\" data-o=\"$15\"><i class=\"jg-fl\"></i><i class=\"jg-co a\"></i><i class=\"jg-co b\"></i><i class=\"jg-co c\"></i><i class=\"jg-co d\"></i><span class=\"jg-hd\"><b>$1</b><span>$2</span></span><span class=\"jg-w l\" data-portrait=\"$4\"><i class=\"jg-av\" data-n=\"$4\"></i><b>$3</b><small>$5</small></span><i class=\"jg-vs\"></i><span class=\"jg-w r\" data-portrait=\"$8\"><i class=\"jg-av\" data-n=\"$8\"></i><b>$7</b><small>$9</small></span>ⓗ<s class=\"jg-f\">、$6ⓕ</s><del class=\"jg-f\">、$10ⓕ</del><span class=\"jg-tr\"><i class=\"t1\"></i><i class=\"t2\"></i><i class=\"t3\"></i><i class=\"t4\"></i><i class=\"t5\"></i><i class=\"jg-pt\"></i></span><span class=\"jg-di\"><i class=\"jg-d20\"><b>$13</b></i></span><span class=\"jg-dn\"><em>$12</em><u>$13</u><em>$14</em></span><span class=\"jg-rb\"><b>$15</b></span><span class=\"jg-ou\">$16</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1113,7 +1113,7 @@
  },
  {
   "name": "判·简",
-  "regex": "/^§判｜ ?(?:([^｜\\n·・\"<>]{1,6})[·・]|)([^｜\\n\"<>]{1,80})｜(?:[^\\n\"<>]{0,600}?｜|)[ 定档：:]{0,4}(稳|有利|五五|不利|几乎不可能)[^｜\\n\"<>]{0,24}(?:｜[ 骰：:]{0,3}(?:[^｜\\n\"<>]{0,40}[→＞>](?=第| 第|\\d| \\d)|)([^｜\\n\"<>]{0,14}?)(\\d{1,2}|)(✗|)(?:[^｜\\n\\d\"<>（(]{0,10}(?:[（(][^｜\\n\"<>]{0,40}|))|(?=｜ ?(?:大成功|大失手|大失败|暴击|打实|擦中|落空|成了|险成|差一点|没成|大成|砸了|成功|失败|命中|未中)[^｜\\n\"<>]{0,2}｜))(?:｜([^｜\\n\"<>]{1,10})|(?=｜[^｜\\n\"<>]{11}))｜([^｜\\n\"<>]{1,400}(?:｜[^\\n\"<>]{0,200}|))$/gm",
+  "regex": "/^§判｜ ?(?:([^｜\\n·・\"<>]{1,6})[·・]|)([^｜\\n\"<>]{1,80})｜(?:[^\\n\"<>]{0,600}?｜|)[ 定档：:]{0,4}(稳|有利|五五|不利|几乎不可能)[^｜\\n\"<>]{0,60}(?:｜[ 骰：:]{0,3}(?:[^｜\\n\"<>]{0,40}[→＞>](?=第| 第|\\d| \\d)|)([^｜\\n\"<>]{0,14}?)(\\d{1,2}|)(✗|)(?:[^｜\\n\\d\"<>（(]{0,30}(?:[（(][^｜\\n\"<>]{0,80}|))|(?=｜ ?(?:大成功|大失手|大失败|暴击|打实|擦中|落空|成了|险成|差一点|没成|大成|砸了|成功|失败|命中|未中)[^｜\\n\"<>]{0,2}｜))(?:｜([^｜\\n\"<>]{1,10})|(?=｜[^｜\\n\"<>]{11}))｜([^｜\\n\"<>]{1,400}(?:｜[^\\n\"<>]{0,200}|))$/gm",
   "replaceString": "<div class=\"sz-judge jg-s\" data-c=\"$1\" data-t=\"$3\" data-d=\"$5\" data-o=\"$7\"><i class=\"jg-fl\"></i><i class=\"jg-co a\"></i><i class=\"jg-co b\"></i><i class=\"jg-co c\"></i><i class=\"jg-co d\"></i><span class=\"jg-hd\"><b>$1</b><span>$2</span></span><span class=\"jg-tr\"><i class=\"t1\"></i><i class=\"t2\"></i><i class=\"t3\"></i><i class=\"t4\"></i><i class=\"t5\"></i><i class=\"jg-pt\"></i></span><span class=\"jg-di\"><i class=\"jg-d20\"><b>$5</b></i></span><span class=\"jg-dn\"><em>$4</em><u>$5</u><em>$6</em></span><span class=\"jg-rb\"><b>$7</b></span><span class=\"jg-ou\">$8</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1145,7 +1145,7 @@
  },
  {
   "name": "判·主角",
-  "regex": "/(<span class=\"jg-w [lr])(\" data-portrait=\"(?:(?:你|我|主角|玩家)\"(?=[\\s\\S]*\\n§面板｜身份｜[^｜\\n]{1,30}｜([^｜\\n\"<>]{0,12})｜[^｜\\n]{0,12}｜([^｜\\n\"<>]{0,6}))|([^\"]{1,12})\"(?=[\\s\\S]*\\n§面板｜身份｜\\5(?:[·・（( ][^｜\\n]{0,20}|)｜([^｜\\n\"<>]{0,12})｜[^｜\\n]{0,12}｜([^｜\\n\"<>]{0,6}))))(?=[\\s\\S]*\\n§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4})|)/g",
+  "regex": "/(<span class=\"jg-w [lr])(\" data-portrait=\"(?:(?:你|我|主角|玩家)\"(?=[\\s\\S]*\\n§面板｜身份｜[^｜\\n]{1,30}｜([^｜\\n\"<>]{0,40})｜[^｜\\n]{0,80}｜([^｜\\n\"<>]{0,6}))|([^\"]{1,12})\"(?=[\\s\\S]*\\n§面板｜身份｜\\5(?:[·・（( ][^｜\\n]{0,20}|)｜([^｜\\n\"<>]{0,40})｜[^｜\\n]{0,80}｜([^｜\\n\"<>]{0,6}))))(?=[\\s\\S]*\\n§面板｜立绘｜预设·([^｜\\n·<>\"\\s;:{}]{1,8})·([男女])·([^｜\\n·<>\"\\s;:{}]{1,4})|)/g",
   "replaceString": "$1 jg-pc$2 data-r=\"$3$6\" data-g=\"$4$7\" data-e=\"$8\" data-pc=\"$8-$9-$10\"",
   "enabled": true,
   "messageRole": "assistant",
@@ -1321,7 +1321,7 @@
  },
  {
   "name": "背包·钱·巴尔",
-  "regex": "/(§面板｜旅印｜[^｜\\n]{0,20}｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})[\\s\\S]*)ⓒ/",
+  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})[\\s\\S]*)ⓒ/",
   "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span>",
   "enabled": true,
   "messageRole": "assistant",
@@ -1329,7 +1329,7 @@
  },
  {
   "name": "背包·钱·金币",
-  "regex": "/(§面板｜旅印｜[^｜\\n]{0,20}｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})[\\s\\S]*)ⓒ/",
+  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})[\\s\\S]*)ⓒ/",
   "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span>",
   "enabled": true,
   "messageRole": "assistant",
@@ -1337,7 +1337,7 @@
  },
  {
   "name": "背包·钱·金",
-  "regex": "/(§面板｜旅印｜[^｜\\n]{0,20}｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})[\\s\\S]*)ⓒ/",
+  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})[\\s\\S]*)ⓒ/",
   "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span>",
   "enabled": true,
   "messageRole": "assistant",
@@ -1353,7 +1353,7 @@
  },
  {
   "name": "背包·负重",
-  "regex": "/(§面板｜资源｜[^\\n]{0,80}负重 (\\d{1,6})\\/(\\d{1,6}) ?kg[\\s\\S]*)ⓦ/",
+  "regex": "/(§面板｜资源｜[^\\n]{0,200}负重 ?(\\d{1,6}(?:\\.\\d{1,2}|))\\/(\\d{1,6}(?:\\.\\d{1,2}|)) ?(?:kg|公斤|)[\\s\\S]*)ⓦ/",
   "replaceString": "$1<span class=\"sz-bar wt\" style=\"--v:$2;--m:$3\"><b>负重</b><em>$2 / $3 kg</em><span class=\"sz-trk\"></span></span>",
   "enabled": true,
   "messageRole": "assistant",
@@ -1369,7 +1369,7 @@
  },
  {
   "name": "星页·神力",
-  "regex": "/(§面板｜位阶｜LVL \\d{1,3} [^｜\\n]{1,20}｜EXP[^｜\\n]{0,30}｜神力 ?(\\d{1,2}) ?([^·・｜\\n\"<>]{0,6})(?:[·・｜] ?薪 ?([^·・｜\\n\"<>]{0,24})|)(?:[·・｜] ?誓 ?([^\\n\"<>]{0,120})|)[\\s\\S]*)ⓖ/",
+  "regex": "/(§面板｜位阶｜LVL ?\\d{1,3} ?[^｜\\n]{1,40}｜EXP[^｜\\n]{0,80}｜神力 ?(\\d{1,2}) ?([^·・｜\\n\"<>]{0,6})(?:[·・｜] ?薪 ?([^·・｜\\n\"<>]{0,24})|)(?:[·・｜] ?誓 ?([^\\n\"<>]{0,120})|)[\\s\\S]*)ⓖ/",
   "replaceString": "$1ⓖ<div class=\"sp-god\" data-g=\"$3\"><span class=\"gd-n\"><small>神力</small><b>$2</b><em>$3</em></span><span class=\"gd-tr\"><i><b>候火</b></i><i><b>成躯</b></i><i><b>燃火</b></i><i><b>执柄</b></i><i><b>擎世</b></i></span><span class=\"gd-f\" data-v=\"$4\"><small>薪</small>$4</span><span class=\"gd-f gd-v\" data-v=\"$5\"><small>誓</small>$5</span></div>",
   "enabled": true,
   "messageRole": "assistant",
@@ -1377,7 +1377,7 @@
  },
  {
   "name": "星页·进阶",
-  "regex": "/ⓖ([\\s\\S]*)§伟业｜伟业｜([^｜\\n→\"<>-]{1,8})(?:→|->|⇒)([^｜\\n\"<>]{1,8})｜LVL ?(\\d{1,3})\\/(\\d{1,3})[ ·・]{0,3}([^｜\\n\"<>]{0,60})｜(?:命路五阶 ?|)([^｜\\n\"<>]{0,40})｜蓄势 ?(?:(\\d{1,6})\\/(\\d{1,6})|)([^｜\\n\"<>]{0,20})｜伟业簿 ?([^｜\\n\"<>]*?)(?:(\\d{1,3})件|)｜破格铸史冠名 ([^｜\\n\"<>]{0,60})｜候选称号 ([^\\n\"<>]*)/",
+  "regex": "/ⓖ([\\s\\S]*)§伟业｜伟业｜([^｜\\n→\"<>-]{1,8})(?:→|->|⇒)([^｜\\n\"<>]{1,30})｜LVL ?(\\d{1,3})\\/(\\d{1,3})[ ·・]{0,3}([^｜\\n\"<>]{0,60})｜(?:命路五阶 ?|)([^｜\\n\"<>]{0,40})｜蓄势 ?(?:(\\d{1,6})\\/(\\d{1,6})|)([^｜\\n\"<>]{0,20})｜伟业簿 ?([^｜\\n\"<>]*?)(?:(\\d{1,3})件|)｜破格铸史冠名 ([^｜\\n\"<>]{0,60})｜候选称号 ([^\\n\"<>]*)/",
   "replaceString": "<div class=\"sp-up\" data-f=\"$2\" data-t=\"$3\" data-c=\"$6\" data-h=\"$13\" style=\"--lv:$4;--cap:$5;--xv:0$8;--xm:0$9;--bn:0$12\"><i class=\"sz-goal\" data-t=\"$2→$3\"></i><div class=\"up-h\"><i class=\"up-em\"></i><span class=\"up-fr\"><b>$2</b></span><i class=\"up-ar\"></i><span class=\"up-to\"><b>$3</b></span><span class=\"up-ti\" data-v=\"$14\"><small><span class=\"lw\"><span class=\"w0\">候选称号</span><span class=\"wm\">诗人叫他</span><span class=\"ws\">墙上叫他</span><span class=\"wb\">歌里叫他</span></span></small><b>$14</b></span></div><div class=\"up-g\"><span class=\"up-c c-lv\"><small>等级</small><b>LVL $4<em> / $5</em></b><i class=\"up-bar\"></i><em class=\"up-s\"></em><u class=\"up-ck\"></u></span><span class=\"up-c c-pl\"><small><span class=\"lw\"><span class=\"w0\">命路</span><span class=\"wm\">法门</span><span class=\"ws\">命路</span><span class=\"wb\">命路</span></span></small><b>$7</b><i class=\"up-pip\"><i><b>共鸣</b></i><i><b>灵格</b></i><i><b>极境</b></i><i><b>英雄</b></i><i><b>传奇</b></i></i><em class=\"up-s\">$6</em><u class=\"up-ck\"></u></span><span class=\"up-c c-xu\" data-a=\"$8\"><small>蓄势</small><b><span>$8</span><em> / $9</em>$10</b><i class=\"up-bar\"></i></span><span class=\"up-c c-bk\" data-n=\"$12\"><small><span class=\"lw\"><span class=\"w0\">伟业簿</span><span class=\"wm\">伟业</span><span class=\"ws\">战报写过</span><span class=\"wb\">做成过</span></span></small><b>$11<i class=\"up-n\">$12</i></b><i class=\"up-s3\"><i></i><i></i><i></i></i></span><span class=\"up-c c-hr\"><small>英雄阶段</small><i class=\"up-3\"><i title=\"LVL 121–146\"><b>破格</b></i><i title=\"LVL 147–173\"><b>铸史</b></i><i title=\"LVL 174–200\"><b>冠名</b></i></i><em class=\"up-s\">$13</em></span></div></div>$1ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1385,7 +1385,7 @@
  },
  {
   "name": "星页·进阶·简",
-  "regex": "/ⓖ([\\s\\S]*)§伟业｜伟业｜([^｜\\n→\"<>-]{1,8})(?:→|->|⇒)([^｜\\n\"<>]{1,8})(?:｜([^\\n\"<>]*)|)$/m",
+  "regex": "/ⓖ([\\s\\S]*)§伟业｜伟业｜([^｜\\n→\"<>-]{1,8})(?:→|->|⇒)([^｜\\n\"<>]{1,30})(?:｜([^\\n\"<>]*)|)$/m",
   "replaceString": "<div class=\"sp-up sp-up-s\" data-f=\"$2\" data-t=\"$3\" style=\"--lv:0;--cap:1\"><i class=\"sz-goal\" data-t=\"$2→$3\"></i><div class=\"up-h\"><i class=\"up-em\"></i><span class=\"up-fr\"><b>$2</b></span><i class=\"up-ar\"></i><span class=\"up-to\"><b>$3</b></span></div><span class=\"up-x\">$4</span></div>$1ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1577,16 +1577,16 @@
  },
  {
   "name": "档案·此刻",
-  "regex": "/ⓐ([\\s\\S]*§面板｜着装｜[^｜\\n]*｜[^｜\\n]*｜[^｜\\n]*｜[^｜\\n]*｜)(?:此刻状态)?[(（]?([^)）\\n]*)[)）]?$/m",
-  "replaceString": "<div class=\"sz-kv\"><i class=\"w\"><small>身上</small>$2</i></div>ⓐ$1无",
+  "regex": "/ⓐ([\\s\\S]*§面板｜着装｜[^｜\\n]*｜[^｜\\n]*｜[^｜\\n]*｜[^｜\\n]*｜)(?:此刻状态)?(?:[(（]([^\\n]*?)[)）]|([^\\n]*))$/m",
+  "replaceString": "<div class=\"sz-kv\"><i class=\"w\"><small>身上</small>$2$3</i></div>ⓐ$1无",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "档案·此刻·新",
-  "regex": "/ⓐ([\\s\\S]*)§面板｜着装｜(?:此刻状态)?[(（]?([^)）｜\\n]{0,40})[)）]?$/m",
-  "replaceString": "<div class=\"sz-kv\"><i class=\"w\"><small>身上</small>$2</i></div>ⓐ$1",
+  "regex": "/ⓐ([\\s\\S]*)§面板｜着装｜(?:此刻状态)?(?:[(（]([^｜\\n]{0,160}?)[)）]|([^｜\\n]{0,160}))$/m",
+  "replaceString": "<div class=\"sz-kv\"><i class=\"w\"><small>身上</small>$2$3</i></div>ⓐ$1",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1601,7 +1601,7 @@
  },
  {
   "name": "面板·身份",
-  "regex": "/§面板｜身份｜([^｜\\n]{1,20})｜([^｜\\n]{0,30})｜([^｜\\n]{0,40})｜([^｜\\n]{0,8})｜([^｜\\n]{0,60})｜([^\\n]*)/",
+  "regex": "/§面板｜身份｜([^｜\\n]{1,40})｜([^｜\\n]{0,60})｜([^｜\\n]{0,80})(?:｜([^｜\\n]{0,24})|)(?:｜([^｜\\n]{0,120})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
   "replaceString": "<div class=\"sz-f sz-idc\" data-k=\"身份\"><b class=\"sz-who\">$1</b><span class=\"sz-tags\"><i>$2</i><i>$3</i><i>$4</i><i class=\"vow\">$5</i><i>$6</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1617,7 +1617,7 @@
  },
  {
   "name": "装备·外观·无特效·带栏",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^｜\\n]{1,160})｜(?:无|暂无|—|-)(｜ ?(?:特性|来历|饭技能)[^\\n]*)$/gm",
+  "regex": "/§装备｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,60})｜([^｜\\n\"]{0,40})｜([^｜\\n]{0,200})｜([^｜\\n]{1,300})｜(?:无|暂无|—|-)(｜ ?(?:特性|来历|饭技能)[^\\n]*)$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-a\"><small>外观</small>$5</span><span class=\"sz-tip-b\">$6</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1625,7 +1625,7 @@
  },
  {
   "name": "装备·外观·无特效",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^｜\\n]{1,160})｜(?:无|暂无|—|-)$/gm",
+  "regex": "/§装备｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,60})｜([^｜\\n\"]{0,40})｜([^｜\\n]{0,200})｜([^｜\\n]{1,300})｜(?:无|暂无|—|-)$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-a\"><small>外观</small>$5</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1633,7 +1633,7 @@
  },
  {
   "name": "装备·外观",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^｜\\n]{1,160})｜([^｜\\n]{1,200}(?:｜ ?(?:特性|来历|饭技能)[^\\n]*|))$/gm",
+  "regex": "/§装备｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,60})｜([^｜\\n\"]{0,40})｜([^｜\\n]{0,200})｜([^｜\\n]{1,300})｜([^｜\\n]{1,200}(?:｜ ?(?:特性|来历|饭技能)[^\\n]*|))$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-a\"><small>外观</small>$5</span><span class=\"sz-tip-b\">$6</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1641,7 +1641,7 @@
  },
  {
   "name": "装备",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^｜\\n]{0,50})｜([^\\n]*)/g",
+  "regex": "/§装备｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,60})｜([^｜\\n\"]{0,40})｜([^｜\\n]{0,200})｜([^\\n]*)/g",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-b\">$5</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1649,7 +1649,7 @@
  },
  {
   "name": "装备·四栏",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})｜([^\\n]*)$/gm",
+  "regex": "/§装备｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,60})｜([^｜\\n\"]{0,40})｜([^\\n]*)$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-b\">$4</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1657,7 +1657,7 @@
  },
  {
   "name": "装备·三栏",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜([^｜\\n\"]{1,30})｜([^｜\\n\"]{0,8})$/gm",
+  "regex": "/§装备｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,60})｜([^｜\\n\"]{0,40})$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1665,7 +1665,7 @@
  },
  {
   "name": "装备·只有名",
-  "regex": "/§装备｜([^｜\\n\"]{1,6})｜(?!空置|无|暂无)([^｜\\n\"]{1,30})$/gm",
+  "regex": "/§装备｜([^｜\\n\"]{1,12})｜(?!空置|无|暂无)([^｜\\n\"]{1,60})$/gm",
   "replaceString": "<span class=\"sz-it sz-sl\" data-s=\"$1\" data-q=\"\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-sl\"><i class=\"sz-ic\"></i></label><small class=\"sz-part\">$1</small><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1</small></span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-sl\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1673,7 +1673,7 @@
  },
  {
   "name": "装备·空",
-  "regex": "/§装备｜[^\\n]*/g",
+  "regex": "/§装备｜[^｜\\n]*(?:｜[^｜\\n]*|)$/gm",
   "replaceString": "ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1681,7 +1681,7 @@
  },
  {
   "name": "面板·位阶",
-  "regex": "/§面板｜位阶｜LVL (\\d{1,3}) ([^｜\\n]{1,20})｜EXP (?:EXP )?(\\d{1,9})\\/(\\d{1,9})｜蓄势 (\\d{1,6})\\/(\\d{1,6})(?:｜阅历 ?(\\d{1,9})|)(?:｜历练 ?(\\d{1,3})|)[^\\n]{0,20}/",
+  "regex": "/§面板｜位阶｜LVL ?(\\d{1,3}) ?([^｜\\n]{1,40})｜EXP ?(?:EXP )?(\\d{1,9}) ?\\/ ?(\\d{1,9})[^｜\\n]{0,40}｜蓄势 (\\d{1,6})\\/(\\d{1,6})(?:｜阅历 ?(\\d{1,9})|)(?:｜历练 ?(\\d{1,3})|)[^\\n]{0,20}/",
   "replaceString": "<div class=\"sz-f sz-lv\" data-k=\"位阶\"><span class=\"sz-lvl\"><small>LVL</small><b>$1</b></span><span class=\"sz-lvm\"><b class=\"sz-tier\">$2</b><span class=\"sz-bar ex\" style=\"--v:$3;--m:$4\"><b>EXP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar xu\" style=\"--v:$5;--m:$6\"><b>蓄势</b><em>$5 / $6</em><span class=\"sz-trk\"></span></span><small class=\"sz-lvn sz-yl\"><i data-v=\"$7\">阅历 $7</i><i data-v=\"$8\">历练 $8</i></small></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1689,7 +1689,7 @@
  },
  {
   "name": "面板·位阶·神力",
-  "regex": "/§面板｜位阶｜LVL (\\d{1,3}) ([^｜\\n]{1,20})｜EXP (?:EXP )?(\\d{1,9})\\/(\\d{1,9})｜神力 ?(\\d{1,2}) ?([^·｜\\n]{0,6})[·｜]?([^\\n]{0,160})/",
+  "regex": "/§面板｜位阶｜LVL ?(\\d{1,3}) ?([^｜\\n]{1,40})｜EXP ?(?:EXP )?(\\d{1,9}) ?\\/ ?(\\d{1,9})[^｜\\n]{0,40}｜神力 ?(\\d{1,2}) ?([^·｜\\n]{0,6})[·｜]?([^\\n]{0,160})/",
   "replaceString": "<div class=\"sz-f sz-lv\" data-k=\"位阶\"><span class=\"sz-lvl\"><small>LVL</small><b>$1</b></span><span class=\"sz-lvm\"><b class=\"sz-tier\">$2</b><span class=\"sz-bar ex\" style=\"--v:$3;--m:$4\"><b>EXP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><small class=\"sz-lvn\"><b>神力 $5</b>　$6　$7</small></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1697,7 +1697,7 @@
  },
  {
   "name": "面板·位阶·别的",
-  "regex": "/§面板｜位阶｜LVL (\\d{1,3}) ([^｜\\n]{1,20})｜EXP (?:EXP )?(\\d{1,9})\\/(\\d{1,9})｜([^｜\\n]{0,40})(?:｜阅历 ?(\\d{1,9})|)(?:｜历练 ?(\\d{1,3})|)([^\\n]{0,40})/",
+  "regex": "/§面板｜位阶｜LVL ?(\\d{1,3}) ?([^｜\\n]{1,40})｜EXP ?(?:EXP )?(\\d{1,9}) ?\\/ ?(\\d{1,9})[^｜\\n]{0,40}(?:｜([^｜\\n]{0,120})|)(?:｜阅历 ?(\\d{1,9})|)(?:｜历练 ?(\\d{1,3})|)([^\\n]*)/",
   "replaceString": "<div class=\"sz-f sz-lv\" data-k=\"位阶\"><span class=\"sz-lvl\"><small>LVL</small><b>$1</b></span><span class=\"sz-lvm\"><b class=\"sz-tier\">$2</b><span class=\"sz-bar ex\" style=\"--v:$3;--m:$4\"><b>EXP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><small class=\"sz-lvn\">$5$8</small><small class=\"sz-lvn sz-yl\"><i data-v=\"$6\">阅历 $6</i><i data-v=\"$7\">历练 $7</i></small></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1705,7 +1705,7 @@
  },
  {
   "name": "面板·资源",
-  "regex": "/§面板｜资源｜HP (\\d{1,6})\\/(\\d{1,6}) MP (\\d{1,6})\\/(\\d{1,6}) SP (\\d{1,6})\\/(\\d{1,6}) 架势 (\\d{1,6})\\/(\\d{1,6})｜([^｜\n]{0,40})｜([^｜\n]{0,40})｜([^｜\n]{0,40})｜([^\n]*)/",
+  "regex": "/§面板｜资源｜HP (\\d{1,6})\\/(\\d{1,6}) MP (\\d{1,6})\\/(\\d{1,6}) SP (\\d{1,6})\\/(\\d{1,6}) 架势 (\\d{1,6})\\/(\\d{1,6})[^｜\n]{0,60}(?:｜([^｜\n]{0,160})|)(?:｜([^｜\n]{0,160})|)(?:｜([^｜\n]{0,160})|)(?:｜([^\n]*)|)(?=\n|$)/",
   "replaceString": "<div class=\"sz-f sz-res\" data-k=\"资源\"><span class=\"sz-res-bars\"><span class=\"sz-bar hp\" style=\"--v:$1;--m:$2\"><b>HP</b><em>$1 / $2</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar mp\" style=\"--v:$3;--m:$4\"><b>MP</b><em>$3 / $4</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar sp\" style=\"--v:$5;--m:$6\"><b>SP</b><em>$5 / $6</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar st\" style=\"--v:$7;--m:$8\"><b>架势</b><em>$7 / $8</em><span class=\"sz-trk\"></span></span></span><span class=\"sz-chips\"><i>$9</i><i>$10</i><i>$11</i><i>$12</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1713,7 +1713,7 @@
  },
  {
   "name": "面板·资源·百分",
-  "regex": "/§面板｜资源｜HP (\\d{1,3})% MP (\\d{1,3})% SP (\\d{1,3})% 架势 (\\d{1,3})%｜([^｜\n]{0,40})｜([^｜\n]{0,40})｜([^｜\n]{0,40})｜([^\n]*)/",
+  "regex": "/§面板｜资源｜HP (\\d{1,3})% MP (\\d{1,3})% SP (\\d{1,3})% 架势 (\\d{1,3})%[^｜\n]{0,60}(?:｜([^｜\n]{0,160})|)(?:｜([^｜\n]{0,160})|)(?:｜([^｜\n]{0,160})|)(?:｜([^\n]*)|)(?=\n|$)/",
   "replaceString": "<div class=\"sz-f sz-res\" data-k=\"资源\"><span class=\"sz-res-bars\"><span class=\"sz-bar hp\" style=\"--v:$1;--m:100\"><b>HP</b><em>$1%</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar mp\" style=\"--v:$2;--m:100\"><b>MP</b><em>$2%</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar sp\" style=\"--v:$3;--m:100\"><b>SP</b><em>$3%</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar st\" style=\"--v:$4;--m:100\"><b>架势</b><em>$4%</em><span class=\"sz-trk\"></span></span></span><span class=\"sz-chips\"><i>$5</i><i>$6</i><i>$7</i><i>$8</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1721,7 +1721,7 @@
  },
  {
   "name": "状态·进资源",
-  "regex": "/(<div class=\"sz-f sz-res\"[\\s\\S]*?)<\\/div>ⓔ\\n(?:§状态｜|§面板｜状态｜)(?!(?:无|暂无|没有|正常|一切正常|健康|良好|none|None|-|—)[^·・｜\\n]{0,30}(?:\\n|$))([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)[^\n]*/",
+  "regex": "/(<div class=\"sz-f sz-res\"[\\s\\S]*?)<\\/div>ⓔ\\n(?:§状态｜|§面板｜状态｜)(?!(?:无|暂无|没有|正常|一切正常|健康|良好|none|None|-|—)[^·・｜\\n]{0,30}(?:\\n|$))([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)[^\n]*/",
   "replaceString": "$1<div class=\"sz-buffs\"><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$2\"><b>$2</b><em>$3</em><span class=\"sz-btip\" data-e=\"$4\" data-s=\"$5\"><strong>$2</strong><small>效果</small>$4<small>来源</small>$5</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$6\"><b>$6</b><em>$7</em><span class=\"sz-btip\" data-e=\"$8\" data-s=\"$9\"><strong>$6</strong><small>效果</small>$8<small>来源</small>$9</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$10\"><b>$10</b><em>$11</em><span class=\"sz-btip\" data-e=\"$12\" data-s=\"$13\"><strong>$10</strong><small>效果</small>$12<small>来源</small>$13</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$14\"><b>$14</b><em>$15</em><span class=\"sz-btip\" data-e=\"$16\" data-s=\"$17\"><strong>$14</strong><small>效果</small>$16<small>来源</small>$17</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$18\"><b>$18</b><em>$19</em><span class=\"sz-btip\" data-e=\"$20\" data-s=\"$21\"><strong>$18</strong><small>效果</small>$20<small>来源</small>$21</span></span></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1729,7 +1729,7 @@
  },
  {
   "name": "状态·别处",
-  "regex": "/(?:§状态｜|§面板｜状态｜)(?!(?:无|暂无|没有|正常|一切正常|健康|良好|none|None|-|—)[^·・｜\\n]{0,30}(?:\\n|$))([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)[^\n]*/",
+  "regex": "/(?:§状态｜|§面板｜状态｜)(?!(?:无|暂无|没有|正常|一切正常|健康|良好|none|None|-|—)[^·・｜\\n]{0,30}(?:\\n|$))([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,240})|)(?:[·・]([^｜\\n<>\"]{0,200})|)|)[^\n]*/",
   "replaceString": "<div class=\"sz-f sz-buffs sz-buffs-x\"><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$1\"><b>$1</b><em>$2</em><span class=\"sz-btip\" data-e=\"$3\" data-s=\"$4\"><strong>$1</strong><small>效果</small>$3<small>来源</small>$4</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$5\"><b>$5</b><em>$6</em><span class=\"sz-btip\" data-e=\"$7\" data-s=\"$8\"><strong>$5</strong><small>效果</small>$7<small>来源</small>$8</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$9\"><b>$9</b><em>$10</em><span class=\"sz-btip\" data-e=\"$11\" data-s=\"$12\"><strong>$9</strong><small>效果</small>$11<small>来源</small>$12</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$13\"><b>$13</b><em>$14</em><span class=\"sz-btip\" data-e=\"$15\" data-s=\"$16\"><strong>$13</strong><small>效果</small>$15<small>来源</small>$16</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$17\"><b>$17</b><em>$18</em><span class=\"sz-btip\" data-e=\"$19\" data-s=\"$20\"><strong>$17</strong><small>效果</small>$19<small>来源</small>$20</span></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1737,7 +1737,7 @@
  },
  {
   "name": "状态·无",
-  "regex": "/(?:§状态｜|§面板｜状态｜)[^\\n]*/g",
+  "regex": "/(?:§状态｜|§面板｜状态｜)(?:(?:无|暂无|没有|正常|一切正常|健康|良好|none|None|-|—)[^·・｜\\n]{0,30}|)$/gm",
   "replaceString": "ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1745,7 +1745,7 @@
  },
  {
   "name": "面板·六维",
-  "regex": "/§面板｜六维｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})/",
+  "regex": "/§面板｜六维｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})/",
   "replaceString": "<div class=\"sz-f sz-six\" data-k=\"六维\" style=\"--a1:$2;--a2:$5;--a3:$8;--a4:$11;--a5:$14;--a6:$17\"><span class=\"sz-radar\"><i class=\"r-g\"></i><i class=\"r-v\"></i></span><span class=\"sz-cells\"><i tabindex=\"0\"><b>$1</b><strong>$2</strong><small>$3</small></i><i tabindex=\"0\"><b>$4</b><strong>$5</strong><small>$6</small></i><i tabindex=\"0\"><b>$7</b><strong>$8</strong><small>$9</small></i><i tabindex=\"0\"><b>$10</b><strong>$11</strong><small>$12</small></i><i tabindex=\"0\"><b>$13</b><strong>$14</strong><small>$15</small></i><i tabindex=\"0\"><b>$16</b><strong>$17</strong><small>$18</small></i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1753,23 +1753,23 @@
  },
  {
   "name": "面板·攻防",
-  "regex": "/§面板｜攻防｜ATK (\\d{1,6}) · MAG ([^ ·｜\\n]{1,6}) · PV (\\d{1,6}) · DV (\\d{1,6})｜([^\\n]*)/",
-  "replaceString": "<div class=\"sz-f sz-atk\" data-k=\"攻防\"><span class=\"sz-atks\"><i data-a=\"atk\"><b>ATK</b><strong>$1</strong></i><i data-a=\"mag\"><b>MAG</b><strong>$2</strong></i><i data-a=\"pv\"><b>PV</b><strong>$3</strong></i><i data-a=\"dv\"><b>DV</b><strong>$4</strong></i></span><small class=\"sz-resist\">$5</small></div>ⓔ",
+  "regex": "/§面板｜攻防｜ATK ?(\\d{1,6}) ?[·・] ?MAG ?([^ ·・｜\\n]{1,6}) ?[·・] ?PV ?(\\d{1,6}) ?[·・] ?DV ?(\\d{1,6})([^｜\\n]{0,40})(?:｜([^\\n]*)|)(?=\\n|$)/",
+  "replaceString": "<div class=\"sz-f sz-atk\" data-k=\"攻防\"><span class=\"sz-atks\"><i data-a=\"atk\"><b>ATK</b><strong>$1</strong></i><i data-a=\"mag\"><b>MAG</b><strong>$2</strong></i><i data-a=\"pv\"><b>PV</b><strong>$3</strong></i><i data-a=\"dv\"><b>DV</b><strong>$4</strong></i></span><small class=\"sz-resist\">$5$6</small></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·攻防·没魔",
-  "regex": "/§面板｜攻防｜ATK (\\d{1,6}) · PV (\\d{1,6}) · DV (\\d{1,6})｜([^\\n]*)/",
-  "replaceString": "<div class=\"sz-f sz-atk\" data-k=\"攻防\"><span class=\"sz-atks\"><i data-a=\"atk\"><b>ATK</b><strong>$1</strong></i><i data-a=\"pv\"><b>PV</b><strong>$2</strong></i><i data-a=\"dv\"><b>DV</b><strong>$3</strong></i></span><small class=\"sz-resist\">$4</small></div>ⓔ",
+  "regex": "/§面板｜攻防｜ATK ?(\\d{1,6}) ?[·・] ?PV ?(\\d{1,6}) ?[·・] ?DV ?(\\d{1,6})([^｜\\n]{0,40})(?:｜([^\\n]*)|)(?=\\n|$)/",
+  "replaceString": "<div class=\"sz-f sz-atk\" data-k=\"攻防\"><span class=\"sz-atks\"><i data-a=\"atk\"><b>ATK</b><strong>$1</strong></i><i data-a=\"pv\"><b>PV</b><strong>$2</strong></i><i data-a=\"dv\"><b>DV</b><strong>$3</strong></i></span><small class=\"sz-resist\">$4$5</small></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·命路",
-  "regex": "/§面板｜命路｜(?:命路 )?([^｜\\n]{0,40})｜(?:职业 )?([^｜\\n]{0,40})(?:｜(?:命星 )?([^\\n]*)|)/",
+  "regex": "/§面板｜命路｜(?:命路 )?([^｜\\n]{0,80})｜(?:职业 )?([^｜\\n]{0,80})(?:｜(?:命星 )?([^\\n]*)|)(?=\\n|$)/",
   "replaceString": "<div class=\"sz-f sz-road\" data-k=\"命路\"><span><small><span class=\"lw\"><span class=\"w0\">命路</span><span class=\"wm\">法门</span><span class=\"ws\">命路</span><span class=\"wb\">命路</span></span></small><b>$1</b></span><span><small><span class=\"lw\"><span class=\"w0\">职业</span><span class=\"wm\">兵器·风格</span><span class=\"ws\">兵器·路子</span><span class=\"wb\">兵器·路子</span></span></small><b>$2</b></span><span><small>命星</small><b>$3</b></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1777,7 +1777,7 @@
  },
  {
   "name": "面板·传唱·巴尔",
-  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜传唱 ([^｜\\n]{0,24})(?:｜唱到 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-song\" data-s=\"$5\" data-g=\"$6\"><small>传唱</small><b>$5</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$6</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1785,7 +1785,7 @@
  },
  {
   "name": "面板·传唱·金币",
-  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜传唱 ([^｜\\n]{0,24})(?:｜唱到 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-song\" data-s=\"$5\" data-g=\"$6\"><small>传唱</small><b>$5</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$6</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1793,7 +1793,7 @@
  },
  {
   "name": "面板·传唱·金",
-  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜传唱 ([^｜\\n]{0,24})(?:｜唱到 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-song\" data-s=\"$5\" data-g=\"$6\"><small>传唱</small><b>$5</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$6</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1801,7 +1801,7 @@
  },
  {
   "name": "面板·战报·巴尔",
-  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜战报 ([^｜\\n]{0,24})(?:｜写过 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-song sz-disp\" data-s=\"$5\"><small>战报</small><b>$5</b><em>写过 $6</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1809,7 +1809,7 @@
  },
  {
   "name": "面板·战报·金币",
-  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜战报 ([^｜\\n]{0,24})(?:｜写过 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-song sz-disp\" data-s=\"$5\"><small>战报</small><b>$5</b><em>写过 $6</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1817,7 +1817,7 @@
  },
  {
   "name": "面板·战报·金",
-  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜战报 ([^｜\\n]{0,24})(?:｜写过 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-song sz-disp\" data-s=\"$5\"><small>战报</small><b>$5</b><em>写过 $6</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1825,7 +1825,7 @@
  },
  {
   "name": "面板·碑·巴尔",
-  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜团 ([^｜\\n·]{0,24})·?([^｜\\n·]{0,8})(?:｜碑 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-song sz-troop\" data-s=\"$5\"><small>团</small><b>$5</b><u>$6</u><em>碑背面 · $7</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1833,7 +1833,7 @@
  },
  {
   "name": "面板·碑·金币",
-  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜团 ([^｜\\n·]{0,24})·?([^｜\\n·]{0,8})(?:｜碑 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-song sz-troop\" data-s=\"$5\"><small>团</small><b>$5</b><u>$6</u><em>碑背面 · $7</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1841,7 +1841,7 @@
  },
  {
   "name": "面板·碑·金",
-  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜团 ([^｜\\n·]{0,24})·?([^｜\\n·]{0,8})(?:｜碑 ([^\\n]{0,12})|)/",
+  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-song sz-troop\" data-s=\"$5\"><small>团</small><b>$5</b><u>$6</u><em>碑背面 · $7</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1849,7 +1849,7 @@
  },
  {
   "name": "面板·旅印·巴尔",
-  "regex": "/§面板｜旅印｜([^｜\\n]{0,40})｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜([^｜\\n]{0,40})｜([^\\n]*)/",
+  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-tags\"><i>$5</i><i>$6</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1857,7 +1857,7 @@
  },
  {
   "name": "面板·旅印·金币",
-  "regex": "/§面板｜旅印｜([^｜\\n]{0,40})｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜([^｜\\n]{0,40})｜([^\\n]*)/",
+  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-tags\"><i>$5</i><i>$6</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1865,7 +1865,7 @@
  },
  {
   "name": "面板·旅印·金",
-  "regex": "/§面板｜旅印｜([^｜\\n]{0,40})｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜([^｜\\n]{0,40})｜([^\\n]*)/",
+  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
   "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-tags\"><i>$5</i><i>$6</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1881,7 +1881,7 @@
  },
  {
   "name": "面板·层级",
-  "regex": "/§面板｜层级｜([^｜\\n]{0,30})｜([^｜\\n]{0,30})｜([^｜\\n]{0,30})｜([^\\n]*)/",
+  "regex": "/§面板｜层级｜([^｜\\n]{0,80})｜([^｜\\n]{0,80})(?:｜([^｜\\n]{0,80})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
   "replaceString": "<div class=\"sz-f sz-road sz-floor\" data-k=\"层级\"><span><small>所在</small><b>$1</b></span><span><small>层</small><b>$2</b></span><span><small>距安全层</small><b>$3</b></span><span><small>撤离</small><b>$4</b></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1921,7 +1921,7 @@
  },
  {
   "name": "星页·Art",
-  "regex": "/§能力｜(?:Art|技艺)｜(?!(?:无|暂无|未觉醒)(?:｜|\\s*$))([^｜\\n\"<>]{1,24})｜([^｜\\n\"<>]{0,10})｜ ?(?:第|)(?:([1-5一二三四五]) ?阶|)([^｜\\n\"<>]{0,40})(?:｜([^｜\\n<]*)|)(?:｜ ?(?:招|阶)[ ：:]?([^、，,｜\\n\"<>]{0,16})(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)|)[^\\n<]{0,80}$/gm",
+  "regex": "/§能力｜(?:Art|技艺)｜(?!(?:无|暂无|未觉醒)(?:｜|\\s*$))([^｜\\n\"<>]{1,48})｜([^｜\\n\"<>]{0,30})｜ ?(?:第|)(?:([1-5一二三四五]) ?阶|)([^｜\\n\"<>]{0,160})(?:｜([^｜\\n<]*)|)(?:｜ ?(?:招|阶)[ ：:]?([^、，,｜\\n\"<>]{0,16})(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)(?:[、，,]([^、，,｜\\n\"<>]{0,16})|)|)[^\\n<]{0,80}$/gm",
   "replaceString": "<span class=\"sz-it sz-ab sp-art\" data-c=\"Art\" data-q=\"$2\" data-n=\"$1\" data-lv=\"$3\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$1</b><small class=\"sp-q\">$2</small><span class=\"sp-ch\"><i class=\"lvc\"></i><i class=\"c\">$4</i></span><u class=\"sp-e\"></u><span class=\"sp-tr\"><i><b>$6</b></i><i><b>$7</b></i><i><b>$8</b></i><i><b>$9</b></i><i><b>$10</b></i></span></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$1</b><small>Art · $2</small></span><span class=\"sp-ch big\"><i class=\"lvc\"></i><i class=\"c\">$4</i></span><u class=\"sp-e\"></u><span class=\"sz-tip-b\">$5</span><span class=\"sp-ld\"><i><b>$6</b></i><i><b>$7</b></i><i><b>$8</b></i><i><b>$9</b></i><i><b>$10</b></i></span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1929,7 +1929,7 @@
  },
  {
   "name": "星页·Skill",
-  "regex": "/§能力｜(?:Skill|技能)｜(?!(?:无|暂无|未觉醒)(?:｜|\\s*$))([^｜\\n\"<>]{1,24})｜([^｜\\n\"<>·・ %\\d]{0,6})(?:[·・ ]{0,1}(\\d{1,3})%|)([^｜\\n\"<>]{0,12})(?:｜([^｜\\n\"<>]{0,40})|)(?:｜([^｜\\n<]*)|)(?:｜ ?下一档[ ：:]?(?:[生熟匠名宗][手人匠][：:，, ]|)([^\\n\"<>]{0,80})|)$/gm",
+  "regex": "/§能力｜(?:Skill|技能)｜(?!(?:无|暂无|未觉醒)(?:｜|\\s*$))([^｜\\n\"<>]{1,48})｜([^｜\\n\"<>·・ %\\d]{0,6})(?:[·・ ]{0,1}(\\d{1,3})%|)([^｜\\n\"<>]{0,40})(?:｜([^｜\\n\"<>]{0,160})|)(?:｜([^｜\\n<]*)|)(?:｜ ?下一档[ ：:]?(?:[生熟匠名宗][手人匠][：:，, ]|)([^\\n\"<>]{0,80})|)$/gm",
   "replaceString": "<span class=\"sz-it sz-ab sp-sk\" data-c=\"Skill\" data-q=\"$2\" data-n=\"$1\" data-p=\"$2\" style=\"--pg:0$3\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$1</b><small class=\"sp-q\">$2$4</small><span class=\"sp-cl\"><i></i><i></i><i></i><i></i><i></i></span><em class=\"sp-bn\">$5</em><em class=\"sp-nx\" data-v=\"$7\">$7</em></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$1</b><small>Skill · $2$4</small></span><span class=\"sp-ch big\"><i class=\"c\">$5</i></span><u class=\"sp-e\"></u><span class=\"sp-cl big\"><i><b>生手</b></i><i><b>熟手</b></i><i><b>匠人</b></i><i><b>名匠</b></i><i><b>宗匠</b></i></span><span class=\"sz-tip-b\">$6</span><span class=\"sp-nx\" data-v=\"$7\"><small>下一档</small>$7</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1937,7 +1937,7 @@
  },
  {
   "name": "星页·卡",
-  "regex": "/§能力｜([^｜\\n\"<>]{1,8})｜(?!(?:无|暂无|未觉醒)(?:｜|\\s*$))([^｜\\n\"<>]{1,24})｜([^｜\\n\"<>]{0,14})｜([^｜\\n\"<>]{0,60})｜([^\\n<]*)$/gm",
+  "regex": "/§能力｜([^｜\\n\"<>]{1,8})｜(?!(?:无|暂无|未觉醒)(?:｜|\\s*$))([^｜\\n\"<>]{1,48})｜([^｜\\n\"<>]{0,30})｜([^｜\\n\"<>]{0,160})｜([^\\n<]*)$/gm",
   "replaceString": "<span class=\"sz-it sz-ab sp-cd\" data-c=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$2</b><small class=\"sp-q\">$3</small><span class=\"sp-ch\"><i class=\"c\">$4</i></span><u class=\"sp-e\"></u><em class=\"sp-s\">$5</em></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sp-ch big\"><i class=\"c\">$4</i></span><u class=\"sp-e\"></u><span class=\"sz-tip-b\">$5</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1969,7 +1969,7 @@
  },
  {
   "name": "能力",
-  "regex": "/§能力｜([^｜\\n\"]{1,8})｜([^｜\\n\"]{1,24})｜([^｜\\n\"]{0,10})｜([^｜\\n]{0,40})｜([^\\n]*)/g",
+  "regex": "/§能力｜([^｜\\n\"]{1,8})｜([^｜\\n\"]{1,48})｜([^｜\\n\"]{0,30})｜([^｜\\n]{0,160})｜([^\\n]*)/g",
   "replaceString": "<span class=\"sz-it sz-ab\" data-c=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$2</b></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-s\">$4</span><span class=\"sz-tip-b\">$5</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1977,7 +1977,7 @@
  },
  {
   "name": "能力·无",
-  "regex": "/§能力｜[^｜\\n]{1,8}｜(?:无|暂无|未觉醒)(?=｜|\\s*$)[^\\n]*/gm",
+  "regex": "/§能力｜[^｜\\n]{1,8}｜(?:无|暂无|没有|未觉醒)(?=[｜（(，,。：: ]|\\s*$)[^\\n]*/gm",
   "replaceString": "ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1985,7 +1985,7 @@
  },
  {
   "name": "能力·四栏",
-  "regex": "/§能力｜([^｜\\n\"]{1,8})｜([^｜\\n\"]{1,24})｜([^｜\\n\"]{0,10})｜([^｜\\n]*)$/gm",
+  "regex": "/§能力｜([^｜\\n\"]{1,8})｜([^｜\\n\"]{1,48})｜([^｜\\n\"]{0,30})｜([^｜\\n]*)$/gm",
   "replaceString": "<span class=\"sz-it sz-ab\" data-c=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$2</b></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><span class=\"sz-tip-b\">$4</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -1993,7 +1993,7 @@
  },
  {
   "name": "能力·三栏",
-  "regex": "/§能力｜([^｜\\n\"]{1,8})｜([^｜\\n\"]{1,24})｜([^｜\\n\"]{0,10})$/gm",
+  "regex": "/§能力｜([^｜\\n\"]{1,8})｜([^｜\\n\"]{1,48})(?:｜([^｜\\n\"]{0,30})|)$/gm",
   "replaceString": "<span class=\"sz-it sz-ab\" data-c=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$2</b></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$1 · $3</small></span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2001,7 +2001,7 @@
  },
  {
   "name": "能力·空",
-  "regex": "/§能力｜[^\\n]*/g",
+  "regex": "/§能力｜[^｜\\n]*(?:｜|)$/gm",
   "replaceString": "ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2106,7 +2106,7 @@
  {
   "name": "稳·MOD成块·包",
   "regex": "/^(§MOD｜([^｜\\n]{1,12})｜[^\\n]*)$/gm",
-  "replaceString": "<div class=\"sz-nw sz-mods\" data-k=\"$2\"><b class=\"sz-nwt\"><i class=\"sz-ic\"></i>$2</b>ⓔ\n$1\n</div>ⓔ",
+  "replaceString": "<div class=\"sz-nw sz-mods\" data-k=\"$2\"><b class=\"sz-nwt\"><i class=\"sz-ic\"></i>$2</b>ⓔ\n$1\n<i class=\"sz-me\"></i></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2313,7 +2313,7 @@
  },
  {
   "name": "角色·立绘·地址",
-  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜立绘[:：](https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜])[^｜\\n]{0,14}(?:｜衣着[:：]([^｜\\n]{1,4})|)/g",
+  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜立绘[:：](https?:\\/\\/[^\\s\"\\'<>()\\\\｜]{8,400})(?![^\\s\"\\'<>()\\\\｜])[^｜\\n]{0,80}(?:｜衣着[:：]([^｜\\n]{1,4})|)(?:｜[^\\n]*|)/g",
   "replaceString": "<style>.custom-styles :is(.sz-npc,.sz-say,.sz-pfc,.jg-w)[data-portrait=\"$2\"]{--por:url(\"$4\")!important;--face:url(\"$4\")!important;--art:url(\"$4\")!important;--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--ot:block!important;--pw:auto!important;--p0:50%!important;--pk:0%!important;--oc:0!important}</style></div></div><div class=\"sz-npc\" data-portrait=\"$2\" data-o=\"$5\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$5\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2321,7 +2321,7 @@
  },
  {
   "name": "角色·立绘",
-  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜立绘[:：]([^｜\\n·]{1,8})[^｜\\n]{0,14}(?:｜衣着[:：]([^｜\\n]{1,4})|)/g",
+  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜立绘[:：]([^｜\\n·]{1,8})[^｜\\n]{0,80}(?:｜衣着[:：]([^｜\\n]{1,4})|)(?:｜[^\\n]*|)/g",
   "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$4\" data-o=\"$5\" data-full=\"$1\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$5\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2329,7 +2329,7 @@
  },
  {
   "name": "角色·名牌",
-  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜名牌(?:｜衣着[:：]([^｜\\n]{1,4})|)/g",
+  "regex": "/§角色｜(([^｜\\n·]{1,12})[^｜\\n]{0,20})｜([^｜\\n]{1,90})｜名牌(?:｜衣着[:：]([^｜\\n]{1,4})|)(?:｜[^\\n]*|)/g",
   "replaceString": "</div></div><div class=\"sz-npc\" data-portrait=\"$2\" data-o=\"$4\" data-full=\"$1\"><label class=\"sz-av\"><input type=\"radio\" name=\"sz-np\"><i data-n=\"$1\"></i><b>$2</b></label><div class=\"sz-npc-b\"><div class=\"sz-por\"><i data-n=\"$1\"></i><b class=\"sz-por-t\" data-o=\"$4\"></b><label class=\"sz-por-sw\"><input type=\"checkbox\"><span></span></label><details class=\"sz-zoom\"><summary></summary></details></div><div class=\"sz-npc-name\"><b>$1</b><span>$3</span></div><div class=\"sz-nts\"><label class=\"sz-nt\" data-t=\"形象\"><input type=\"radio\" name=\"sz-nt\"><b>形象</b></label><label class=\"sz-nt\" data-t=\"关系\"><input type=\"radio\" name=\"sz-nt\"><b>关系</b></label><label class=\"sz-nt\" data-t=\"属性\"><input type=\"radio\" name=\"sz-nt\"><b>属性</b></label><label class=\"sz-nt\" data-t=\"行装\"><input type=\"radio\" name=\"sz-nt\"><b>行装</b></label><label class=\"sz-nt\" data-t=\"能力\"><input type=\"radio\" name=\"sz-nt\"><b>能力</b></label></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2361,7 +2361,7 @@
  },
  {
   "name": "角色签",
-  "regex": "/§角色签｜([^｜\\n]{0,60})｜([^｜\\n]{0,40})｜([^｜\\n]{0,20})｜([^｜\\n]{0,30})｜([^｜\\n]{0,40})｜([^｜\\n]{0,16})$/gm",
+  "regex": "/§角色签｜([^｜\\n]{0,120})｜([^｜\\n]{0,80})｜([^｜\\n]{0,40})｜([^｜\\n]{0,60})｜([^｜\\n]{0,80})(?:｜([^｜\\n]{0,40})|)(?:｜[^\\n]*|)$/gm",
   "replaceString": "<div class=\"sz-npc-tags\"><span class=\"lv\" data-v=\"$3\">$3</span><span data-v=\"$4\">$4</span><span data-v=\"$1\">$1</span><span data-v=\"$2\">$2</span><span data-v=\"$5\">$5</span><span class=\"met\" data-v=\"$6\">$6</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2441,7 +2441,7 @@
  },
  {
   "name": "角色·属性",
-  "regex": "/§角色行｜属性｜EXP (\\d{1,9})\\/(\\d{1,9})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,30})/g",
+  "regex": "/§角色行｜属性｜EXP ?(\\d{1,9}) ?\\/ ?(\\d{1,9})[^｜\\n]{0,40}｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})｜([A-Z]{2,4}) (\\d{1,5})([^｜\\n]{0,80})/g",
   "replaceString": "<div class=\"sz-nc\" data-t=\"属性\" data-k=\"六维\"><span class=\"sz-nexp\"><span class=\"sz-bar ex\" style=\"--v:$1;--m:$2\"><b>EXP</b><em>$1 / $2</em><span class=\"sz-trk\"></span></span></span><div class=\"sz-f sz-six\" data-k=\"六维\" style=\"--a1:$4;--a2:$7;--a3:$10;--a4:$13;--a5:$16;--a6:$19\"><span class=\"sz-radar\"><i class=\"r-g\"></i><i class=\"r-v\"></i></span><span class=\"sz-cells\"><i tabindex=\"0\"><b>$3</b><strong>$4</strong><small>$5</small></i><i tabindex=\"0\"><b>$6</b><strong>$7</strong><small>$8</small></i><i tabindex=\"0\"><b>$9</b><strong>$10</strong><small>$11</small></i><i tabindex=\"0\"><b>$12</b><strong>$13</strong><small>$14</small></i><i tabindex=\"0\"><b>$15</b><strong>$16</strong><small>$17</small></i><i tabindex=\"0\"><b>$18</b><strong>$19</strong><small>$20</small></i></span></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2713,7 +2713,7 @@
  },
  {
   "name": "战斗题",
-  "regex": "/§战斗｜([^｜\\n]{1,30})｜([^\\n]{0,20})/",
+  "regex": "/§战斗｜(?!(?:无|暂无|没有)(?:｜|\\n|$))([^｜\\n]{1,80})(?:｜([^\\n]*)|)/",
   "replaceString": "<div class=\"sz-enc\"><small>遭遇</small><b>$1</b><span>$2</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2721,7 +2721,7 @@
  },
  {
   "name": "敌情·兽档",
-  "regex": "/§敌情｜([^｜\\n\"]{1,24})｜((?:杂兽|共鸣兽|灵格兽|极境兽|领主|灾祸|寻常|成队|成群|镇将|有名者|有名有姓|极境|英雄|残火|传奇|魔神)[^｜\\n]{0,8})｜([^｜\\n·]{0,8})·(\\d{1,3})｜([^｜\\n·]{0,8})·(\\d{1,3})｜([^｜\\n\"]{0,6})｜([^\\n]{0,80})/g",
+  "regex": "/§敌情｜([^｜\\n\"]{1,60})｜((?:杂兽|共鸣兽|灵格兽|极境兽|领主|灾祸|寻常|成队|成群|镇将|有名者|有名有姓|极境|英雄|残火|传奇|魔神)[^｜\\n]{0,40})｜([^｜\\n·]{0,24})·(\\d{1,3})%?[^｜\\n]{0,16}｜([^｜\\n·]{0,24})·(\\d{1,3})%?[^｜\\n]{0,16}｜([^｜\\n\"]{0,24})(?:｜([^\\n]*)|)(?=\\n|$)/g",
   "replaceString": "<div class=\"sz-foe\" data-th=\"$7\"><div class=\"f-h\"><b>$1</b><small>$2</small><em>$7</em></div><span class=\"sz-bar hp\" style=\"--v:$4;--m:100\"><b>伤势</b><em>$3</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar st\" style=\"--v:$6;--m:100\"><b>架势</b><em>$5</em><span class=\"sz-trk\"></span></span><p>$8</p></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2729,7 +2729,7 @@
  },
  {
   "name": "敌情",
-  "regex": "/§敌情｜([^｜\\n\"]{1,24})｜(?:LVL )?([^｜\\n]{1,8})｜([^｜\\n·]{0,8})·(\\d{1,3})｜([^｜\\n·]{0,8})·(\\d{1,3})｜([^｜\\n\"]{0,6})｜([^\\n]*)/g",
+  "regex": "/§敌情｜([^｜\\n\"]{1,60})｜(?:LVL|) ?([^｜\\n]{1,40})｜([^｜\\n·]{0,24})·(\\d{1,3})%?[^｜\\n]{0,16}｜([^｜\\n·]{0,24})·(\\d{1,3})%?[^｜\\n]{0,16}｜([^｜\\n\"]{0,24})(?:｜([^\\n]*)|)(?=\\n|$)/g",
   "replaceString": "<div class=\"sz-foe\" data-th=\"$7\"><div class=\"f-h\"><b>$1</b><small>LVL $2</small><em>$7</em></div><span class=\"sz-bar hp\" style=\"--v:$4;--m:100\"><b>伤势</b><em>$3</em><span class=\"sz-trk\"></span></span><span class=\"sz-bar st\" style=\"--v:$6;--m:100\"><b>架势</b><em>$5</em><span class=\"sz-trk\"></span></span><p>$8</p></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2737,7 +2737,7 @@
  },
  {
   "name": "敌情·别的",
-  "regex": "/§敌情｜([^｜\\n]{1,24})｜([^\\n]*)/g",
+  "regex": "/§敌情｜([^｜\\n]{1,60})｜([^\\n]*)/g",
   "replaceString": "<div class=\"sz-foe\"><div class=\"f-h\"><b>$1</b></div><p>$2</p></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",

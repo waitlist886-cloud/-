@@ -261,6 +261,8 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 @L@ .sz-tab:has(input:checked),@L@:not(:has(.sz-tab input:checked)) .t-prose{color:var(--fm-acc2)}
 @L@ .sz-tab:has(input:checked)::after,@L@:not(:has(.sz-tab input:checked)) .t-prose::after{content:"";position:absolute;bottom:0;left:26%;right:26%;height:2px;border-radius:2px;background:var(--fm-acc2);box-shadow:0 0 8px var(--fm-acc2)}
 @R@:not(:has(.p-war)) .t-war{opacity:.32;pointer-events:none}
+/* 12-07 一个人走的时候没有同行页，页签原来照样亮着，点了是一片空白。照交战那一枚暗下去 */
+@R@:not(:has(.p-party)) .t-party{opacity:.32;pointer-events:none}
 @R@:not(:has(.p-map)) .t-map{display:none!important}
 @ICONS@
 /* 几页：平时只露手札；最新一条点了页签，那一页顶上来，手札收起 */

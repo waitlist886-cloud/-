@@ -26,6 +26,11 @@ MAN = os.path.join(HERE, 'qf_manifest.json')
 N = '千风原'
 ROW = '<div class="sz-nw sz-card" data-k="MOD" data-m="%s"><b class="sz-nwt"><span class="sz-modn">%s · <\\/span>' % (N, N)
 F = '([^<]*?)'
+# 12-07 这一块到哪为止：原来只往后找“后头跟着这一页结尾或者下一块的 </div>”，帖子那几行后头跟着别的东西（一段话、魔宠卡）时一路找过头，
+#   找到后面哪一页的结尾去，把当中的几页一起拖进正文。现在本体（12-07d 起）在每一块模组记录的末尾垫一枚记号，照它认；
+#   老的本体没有记号，照旧找后头的接头，可不许越过这一页、不许越过下一块（找不到就不挪，整块留在扩展页，页签还在）
+ME = '<i class="sz-me"><\\/i>'
+IN = '(?:(?!<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\\s\\S])*?'
 
 
 def rx(regex, rep):
@@ -165,7 +170,7 @@ def regexes(css_url):
         rx('/(<div class="sz-choices"><ol>[\\s\\S]*?<\\/ol>)([\\s\\S]*?)<div class="sz-nw sz-mods" data-k="%s"><b class="sz-nwt"><i class="sz-ic"><\\/i>%s<\\/b>'
            # 12-06：这一轮没写开板、没有热帖的时候，原来往后找文末（$），可“不越过这一页的结尾”拦着到不了文末，整条不认，整块留在扩展页。改成停在这一页的结尾
            '(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qn">([^<]*)|<\\/section>))(?=(?:(?!<\\/section>)[\\s\\S])*?(?:class="qh-t">([^<]*)|<\\/section>))'
-           '(<div class="qf-[\\s\\S]*?)<\\/div>(?=<\\/ol><\\/details>|<div class="sz-nw sz-mods")/' % (N, N),
+           '(<div class="qf-%s)(?:%s<\\/div>|<\\/div>(?=<\\/ol><\\/details>|<div class="sz-nw sz-mods"|<div class="jd-book"))/' % (N, N, IN, ME),
            '$1<details class="sz-net qf"><summary><b class="sn-n">%s</b><span class="sn-d">$3</span><span class="sn-h">$4</span><small class="sn-o">展开</small></summary><div class="sn-b">$5</div></details>$2' % N),
         # 有千风原的回复，载样式
         rx('/^(?=[\\s\\S]*?class="sz-net qf")/', '<link rel="stylesheet" data-aldran-qf href="%s">' % css_url),
@@ -290,7 +295,8 @@ CSS = r'''/* 千风原（模组）：收着一行，点开是热帖和别的帖�
 .custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"]){--fm-acc2:#cfd3dc;--fm-acc:#8c93a3;background:color-mix(in srgb,#0e1016 92%,transparent)}
 .custom-styles .sz-net.qf:has(.qf-head[data-mood="肃穆"]) .sn-h::before{content:"念";background:#cfd3dc}
 /* 扩展页只装着千风原、被搬空了，页签藏起来 */
-.custom-styles .rili-markdown-renderer:has(.sz-net.qf):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+/* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
+.custom-styles .rili-markdown-renderer:has(.sz-net.qf):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
 '''
 
 
@@ -430,7 +436,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-05d')
+    ap.add_argument('--ver', default='12-07d')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没推的时候）')
     a = ap.parse_args()

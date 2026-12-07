@@ -59,7 +59,7 @@ RULES = [
     ('浮栏·人·立绘', r'/^§浮｜' + NAME + r'｜[^｜\n]{1,90}｜立绘[:：]([^｜\n·"<>]{1,8})[^\n]*$' + SEE_ST + SEE_NOW + '/gm', opener('$3', 4)),
     ('浮栏·人', r'/^§浮｜' + NAME + r'[^\n]*$' + SEE_ST + SEE_NOW + '/gm', opener('$2', 3)),
     # 平台的显示正则至多五百条（split_card 核的），这一组能并的都并了：签和状态各一条，写得不合六栏、没写伤和异常的走空的那一支
-    ('浮栏·签', r'/^§浮签｜(?:[^｜\n]{0,60}｜[^｜\n]{0,40}｜([^｜\n"<>]{0,20})｜([^｜\n"<>]{0,30})｜[^｜\n]{0,40}｜|[^\n]*｜)([^｜\n"<>]{0,16})$/gm',
+    ('浮栏·签', r'/^§浮签｜(?:[^｜\n]{0,60}｜[^｜\n]{0,40}｜([^｜\n"<>]{0,20})｜([^｜\n"<>]{0,30})｜[^｜\n]{0,40}｜|[^\n]*｜)([^｜\n"<>]{0,40})$/gm',
      '<u class="sz-pfm" data-v="$3"></u><small class="k-lv" data-v="$1">$1 · $2</small>ⓔ'),
     ('浮栏·状态', r'/^' + ST + r'(?: ?｜ ?伤 ([^ ｜\n"<>][^｜\n"<>]{0,40}?) ?｜ ?污染 ([^ ｜\n"<>][^｜\n"<>]{0,16}?) ?｜ ?异常 ([^ ｜\n"<>][^｜\n"<>]{0,60}?) *(?:｜([^\n"<>]{0,160})|)|[^\n]*)$/gm',
      NUMS + '<span class="k-cs">' + COND % ('伤', 9, '伤', 9) + COND % ('污染', 10, '污染', 10) + COND % ('异常', 11, '异常', 11) + '<em class="k-cx">｜$12</em></span>ⓔ'),
@@ -144,7 +144,7 @@ def css():
     w('*:has(.sz-zoom[open]) .sz-pf{visibility:hidden!important}')
     w(P + '.sz-pf-in{position:sticky;top:132px;display:flex;flex-direction:column;gap:12px;width:64px;pointer-events:auto;animation:sz-pf-in .5s ease-out both}')
     w(P + '.sz-pfc{position:relative;display:grid;justify-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}')
-    w(P + '.sz-pfc:not(:has(>.sz-pfk>.sz-pfm:is([data-v="同行"],[data-v="主角"]))){display:none}')
+    w(P + '.sz-pfc:not(:has(>.sz-pfk>.sz-pfm:is([data-v^="同行"],[data-v="主角"]))){display:none}')
     # 主角那一格：排在头一位，头像的圈换成亮一档的颜色，底下一道细线跟队友隔开；卡片里不出那一行空的位阶
     w(P + '.sz-pfc:has(>.sz-pfk>.sz-pfm[data-v="主角"]) .sz-pfa{box-shadow:0 0 0 2px var(--fm-acc2), 0 0 0 4px color-mix(in srgb, var(--fm-base, #0d0d2a) 80%, transparent), 0 6px 14px rgb(0 0 0 / .5)}')
     w(P + '.sz-pfc:has(>.sz-pfk>.sz-pfm[data-v="主角"]) .k-lv{display:none}')
@@ -231,7 +231,7 @@ def css():
     # 手机和窄窗：框里右边没有那一道空，改成正文顶上一横排，贴着楣底下跟着滚
     w('@media (max-width:900px){'
       + P + '.sz-pf{position:sticky;top:54px;right:auto;bottom:auto;width:auto;z-index:6;margin:0 0 6px}'
-      + P + '.sz-pf:not(:has(.sz-pfm[data-v="同行"])){display:none}'
+      + P + '.sz-pf:not(:has(.sz-pfm[data-v^="同行"])){display:none}'
       + P + '.sz-pf-in{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;width:auto;margin:0}'
       + P + '.sz-pfc{position:static;grid-template-columns:30px auto;grid-template-rows:auto auto;align-items:center;justify-items:start;column-gap:5px;row-gap:1px;padding:3px 7px 3px 3px;border-radius:18px;'
             'background:color-mix(in srgb, var(--fm-matc, #15153a) 92%, transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fm-acc) 40%, transparent), 0 4px 10px rgb(0 0 0 / .4)}'
@@ -268,10 +268,10 @@ def css():
     # 这一截高是在正文最底下添的，上头的字不动。一格是头像在左，名字、三条、小标在右；主角打头，后头一道竖线，队友往右排。
     # 一排放不下横着滚，底下一条细滚动条可以拿鼠标拖。横滚的那一层不能带 transform（小卡的定位会认它、被裁掉），所以入场动画在这里关掉；
     # 格子不设定位，小卡认的是外头的壳子，开在这一排上头靠左。
-    HAS = ':has(.sz-pfm:is([data-v="同行"],[data-v="主角"]))'
+    HAS = ':has(.sz-pfm:is([data-v^="同行"],[data-v="主角"]))'
     ME = '.sz-pfc:has(>.sz-pfk>.sz-pfm[data-v="主角"])'
     w('@media (min-width:901px){'
-      + R + ' .sz-page.sz-prose:has(.sz-pf .sz-pfm:is([data-v="同行"],[data-v="主角"])){padding-bottom:104px}'      # :has 里头不能再套 :has，浏览器整条不认
+      + R + ' .sz-page.sz-prose:has(.sz-pf .sz-pfm:is([data-v^="同行"],[data-v="主角"])){padding-bottom:104px}'      # :has 里头不能再套 :has，浏览器整条不认
       + P + '.sz-pf{top:auto;left:0;right:0;bottom:0;width:auto;height:92px;pointer-events:auto}'
       + P + '.sz-pf:not(' + HAS + '){display:none}'
       + P + '.sz-pf-in{position:static;flex-direction:row;align-items:center;gap:10px;width:auto;height:100%;box-sizing:border-box;padding:9px 14px 7px;border-radius:14px;'

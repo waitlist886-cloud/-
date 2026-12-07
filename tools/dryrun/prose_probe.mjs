@@ -32,6 +32,10 @@ const V = {
   '正文跟地点写在一行（长）': (L) => { L[iP] = '§正文｜' + loc + '。' + L[iT]; L.splice(iT, 1); return L; },
   '地点写了一百五十字': (L) => { L[iP] = '§正文｜' + (loc + '的门洞里头靠墙那一堆火旁边').repeat(8).slice(0, 150); return L; },
   '推演也没写、正文那一行也没写': (L) => { L.splice(iD0, iP - iD0 + 1); return L; },
+  // 12-07 上一种一直是坏的：兜底要 §环境 后头紧跟着正文，可 §骰 就写在 §环境 下一行。底子里带 §骰 的才试得出来（越阶那一局、各模组的样本）
+  '推演和正文那一行都没写、头一行是对话': (L) => { L.splice(iD0, iP - iD0 + 1, '§话｜路过的人｜平常｜喂，前头的。'); return L; },
+  '推演和正文那一行都没写、骰后头空两行': (L) => { L.splice(iD0, iP - iD0 + 1, '', ''); return L; },
+  '推演、正文那一行、骰都没写': (L) => { L.splice(iD0, iP - iD0 + 1); return L.filter((l) => !l.startsWith('§骰')); },
   '推演没写、正文那一行有': (L) => { L.splice(iD0, iD1 - iD0 + 1); return L; },
   '正文那一行写在推演前头': (L) => { const x = L.splice(iP, 1)[0]; L.splice(iD0, 0, x); return L; },
   '推演和正文之间空两行': (L) => { L.splice(iP, 0, '', ''); return L; },

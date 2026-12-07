@@ -41,6 +41,11 @@ NAME = r'([^<· ]{1,14})(·[^< ]{1,24}|)'               # 名、姓（立绘照�
 TAIL = r'(?: · ([^<]*)|)'                             # 末一格可有可无
 Q = r'(Normal|Rare|Epic|Legend|Unique|普通|精良|稀有|史诗|传说|唯一)'
 END = r'<div class="sz-nw sz-mods"|<div class="jd-book"|<\/ol><\/details>'      # 这一块的后头：别的模组的那一块（相遇日记留在扩展页时换了类名），或者这一页的结尾
+# 12-07 这一块到哪为止：原来只往后找“后头跟着 END 的 </div>”，这几行后头跟着别的东西（一段话、魔宠卡、写错地方的分支和装备）时一路找过头，
+#   找到后面哪一页的结尾去，把当中的几页一起拖进正文，分支落进了「记忆」页。现在本体（12-07d 起）在每一块模组记录的末尾垫一枚记号，照它认；
+#   老的本体没有记号，照旧找后头的接头，可不许越过这一页、不许越过下一块（找不到就不挪，整块留在扩展页，页签还在）
+ME = r'<i class="sz-me"><\/i>'
+IN = r'(?:(?!<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\s\S])*?'
 ATTR = r'(STR|DEX|MANA|MIND|VGR|FTH)'
 
 
@@ -148,12 +153,12 @@ def regexes(css_url):
         # 外壳
         # 外壳：本体那一层留着（千风原、相遇日记认它当一块的边界），里头套一层 js-box
         rx(r'/<div class="sz-nw sz-mods" data-k="结算"><b class="sz-nwt"><i class="sz-ic"><\/i>结算<\/b>/g', '<div class="sz-nw sz-mods" data-k="结算"><div class="js-box">'),
-        rx(r'/(<div class="sz-nw sz-mods" data-k="结算"><div class="js-box">[\s\S]*?)<\/div>(?=' + END + ')/g', '$1<i class="js-be"></i></div></div>'),
+        rx(r'/(<div class="sz-nw sz-mods" data-k="结算"><div class="js-box">' + IN + r')(?:' + ME + r'<\/div>|<\/div>(?=' + END + '))/g', '$1<i class="js-be"></i></div></div>'),
     ]
     # 主角那一张卡带上建档立绘的键（浮栏里主角那一格写着 data-pc），认两回
     out += [rx(r'/(<label class="sz-pfc" data-pc="([^"]*)" data-portrait="([^"]+)"[\s\S]*?<div class="js-p jg-w") (data-portrait="\3")/', '$1 data-pc="$2" $4')] * 2
     # 整块从扩展页挪到正文页的分支上头（没有分支的回复留在扩展页）。结算行被别的模组的行隔成两截时本体会包成两块，挪两回，再并成一张
-    out += [rx(r'/(<div class="sz-choices"><ol>[\s\S]*?<\/ol>[\s\S]*?)<div class="sz-nw sz-mods" data-k="结算">(<div class="js-box">[\s\S]*?<\/div>)<\/div>(?=' + END + ')/', '$2$1')] * 2
+    out += [rx(r'/(<div class="sz-choices"><ol>[\s\S]*?<\/ol>[\s\S]*?)<div class="sz-nw sz-mods" data-k="结算">(<div class="js-box">' + IN + r'<i class="js-be"><\/i><\/div>)<\/div>/', '$2$1')] * 2
     out += [
         rx(r'/<i class="js-be"><\/i><\/div><div class="js-box">/g', ''),
         # 正文里的装备说明（骨架：【名】品阶·类型｜数值｜特效｜界限｜来历，竖线本体已经换成“ · ”）画成一张器物卡
@@ -329,7 +334,8 @@ CSS = r'''/* 结算（模组）：正文底下一张结算卡（题头徽画、�
 @S@ > .sz-card{order:40;margin:6px 22px;opacity:.9}
 @S@ > .sz-card .sz-modn{display:none}
 /* 扩展页被搬空了，页签藏起来 */
-.custom-styles .rili-markdown-renderer:has(.sz-prose .js-box):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+/* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
+.custom-styles .rili-markdown-renderer:has(.sz-prose .js-box):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
 /* 没有分支的回复，结算卡留在扩展页：本体那一层不排格子，让卡占满 */
 .custom-styles .p-mod .sz-mods[data-k="结算"]{display:block}
 /* 正文里的装备说明：一张器物卡。在手札页上，颜色跟着这一纪的纸和墨走 */
@@ -428,7 +434,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-07')
+    ap.add_argument('--ver', default='12-07d')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没出的时候）')
     a = ap.parse_args()

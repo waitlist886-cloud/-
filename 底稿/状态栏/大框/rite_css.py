@@ -206,6 +206,8 @@ def css():
 ''' + R + r''' .sz-rite .rt-l:nth-of-type(3){animation-delay:calc(.3s + var(--rl-st))}
 ''' + R + r''' .sz-rite .rt-l:nth-of-type(4){animation-delay:calc(.3s + var(--rl-st) * 2)}
 ''' + R + r''' .sz-rite .rt-l:nth-of-type(5){animation-delay:calc(.3s + var(--rl-st) * 3)}
+''' + R + r''' .sz-rite .rt-l:nth-of-type(6){animation-delay:calc(.3s + var(--rl-st) * 4)}
+''' + R + r''' .sz-rite .rt-l:nth-of-type(7){animation-delay:calc(.3s + var(--rl-st) * 5)}
 ''' + R + r''' .rt-n{display:block;margin-top:8px;font-family:var(--fm-serif);font-size:19px!important;font-weight:800!important;letter-spacing:.16em;transform-origin:left center;color:var(--rh, #fff7e6)!important;text-shadow:0 0 12px color-mix(in srgb, var(--rc) 70%, transparent);animation:var(--rn-a)}
 ''' + R + r''' .rt-n::after{content:var(--rn-x);display:inline-block;width:30px;height:30px;margin-left:12px;vertical-align:-6px;background:#b3261e;-webkit-mask:''' + RS.MOTIF['oathseal'] + r''' center/contain no-repeat;mask:''' + RS.MOTIF['oathseal'] + r''' center/contain no-repeat;animation:sz-rt-stamp .4s cubic-bezier(.2,1.6,.4,1) 1.15s both}
 ''' + R + r''' .sz-rite[data-xi] .rt-n::after{content:"";width:calc(var(--xi, 2) * 13px);height:10px;margin-left:14px;vertical-align:2px;background:radial-gradient(circle, var(--rc) 0 3.4px, transparent 4px) 0 50%/13px 10px repeat-x;-webkit-mask:none;mask:none;animation:sz-rt-wipe calc(var(--xi, 2) * .22s) steps(var(--xi, 2)) .5s both}''')

@@ -41,6 +41,11 @@ EOL = r'<\/span><\/div>'
 NAME = r'([^<· ]{1,14})(·[^< ]{1,24}|)'               # 名、姓（立绘照名认）；格子之间是带空格的“ · ”，名字里的“·”不带空格
 KIND = r'(强敌|传奇|楼层主|首领|神性)'
 END = r'<div class="sz-nw sz-mods"|<div class="jd-book"|<\/ol><\/details>'      # 这一块的后头：别的模组的那一块，或者这一页的结尾
+# 12-07 这一块到哪为止：原来只往后找“后头跟着 END 的 </div>”，这几行后头跟着别的东西（一段话、魔宠卡、写错地方的分支和装备）时一路找过头，
+#   找到后面哪一页的结尾去，把当中的几页一起拖进正文，分支落进了「记忆」页。现在本体（12-07d 起）在每一块模组记录的末尾垫一枚记号，照它认；
+#   老的本体没有记号，照旧找后头的接头，可不许越过这一页、不许越过下一块（找不到就不挪，整块留在扩展页，页签还在）
+ME = r'<i class="sz-me"><\/i>'
+IN = r'(?:(?!<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\s\S])*?'
 WAZA = r'<div class="sz-waza" data-c="(?:Active|Special|Art|主动|命星|技艺%s)" data-r="%s" data-k="[^"]*" data-n="%s">'
 HIGH = r'(?:Epic|Legend|Unique|史诗|传说|传奇|唯一|独有)'
 
@@ -89,9 +94,9 @@ def regexes(css_url):
         rx('/' + row('([^<]{1,8})') + r'([^<]*)' + EOL + '/g', '<div class="yc-raw"><b>$1</b>$2</div>'),
         # 外壳：本体那一层留着（别的模组认它当一块的边界），里头套一层 yc-box
         rx(r'/<div class="sz-nw sz-mods" data-k="演出"><b class="sz-nwt"><i class="sz-ic"><\/i>演出<\/b>/g', '<div class="sz-nw sz-mods" data-k="演出"><div class="yc-box">'),
-        rx(r'/(<div class="sz-nw sz-mods" data-k="演出"><div class="yc-box">[\s\S]*?)<\/div>(?=' + END + ')/g', '$1<i class="yc-be"></i></div></div>'),
+        rx(r'/(<div class="sz-nw sz-mods" data-k="演出"><div class="yc-box">' + IN + r')(?:' + ME + r'<\/div>|<\/div>(?=' + END + '))/g', '$1<i class="yc-be"></i></div></div>'),
         # 整块从扩展页挪到正文页的地名牌前头（没有正文的回复留在扩展页）
-        rx(r'/(<div class="sz-sec">[\s\S]*?)<div class="sz-nw sz-mods" data-k="演出">(<div class="yc-box">[\s\S]*?<\/div>)<\/div>(?=' + END + ')/', '$2$1'),
+        rx(r'/(<div class="sz-sec">[\s\S]*?)<div class="sz-nw sz-mods" data-k="演出">(<div class="yc-box">' + IN + r'<i class="yc-be"><\/i><\/div>)<\/div>/', '$2$1'),
         # ---- 招式横幅 ----
         # 垫一层这一路的底图（Skill 那种细条不垫）
         rx('/(' + WAZA % ('|', '[^"]*', '[^"]*') + ')/g', '$1<i class="yc-bg"></i>'),
@@ -295,7 +300,8 @@ CSS = r'''/* 演出（模组）：题牌、登场牌、招式横幅的底图和�
 @Y@ .sz-qc .qc-ml{animation:yc-ink 1.2s cubic-bezier(.2,.7,.2,1) .2s backwards}
 @Y@ .sz-qc .qc-desc{animation:yc-rise .7s ease-out 1s backwards}
 /* 扩展页被搬空了，页签藏起来；没有正文的回复，这一块留在扩展页，本体那一层不排格子 */
-.custom-styles .rili-markdown-renderer:has(.sz-prose > .yc-box):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+/* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
+.custom-styles .rili-markdown-renderer:has(.sz-prose > .yc-box):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
 .custom-styles .p-mod .sz-mods[data-k="演出"]{display:block}
 /* 前传那一纪横幅是羊皮纸底、深色字：底图压成一层淡褐的版画，登场牌和题牌照旧 */
 @Y@ .sz-eram.era-pre ~ * .sz-waza > .yc-bg{opacity:.5;mix-blend-mode:multiply;filter:sepia(.95) saturate(.7) brightness(1.5) contrast(.85)}
@@ -392,7 +398,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-07')
+    ap.add_argument('--ver', default='12-07d')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没出的时候）')
     a = ap.parse_args()

@@ -33,6 +33,11 @@ ROW = '<div class="sz-nw sz-card" data-k="MOD" data-m="%s"><b class="sz-nwt"><sp
 ATT = '(敌对|警戒|中立|认可|友善|尊敬|盟友)'
 GONE = '(已故|阵亡|去世|长眠|下落不明|失踪|失联|)'
 NAME = '([^<·])([^<·]{0,11})(·[^<]{1,16}|)'      # 头一个字（头像认不出时垫着）、名、姓（立绘照名认）
+# 12-07 这一块到哪为止：原来只往后找“后头跟着下一块或者这一页结尾的 </div>”，日记那几行后头跟着别的东西（一段话、魔宠卡）时一路找过头，
+#   找到后面哪一页的结尾去。现在本体（12-07d 起）在每一块模组记录的末尾垫一枚记号，照它认；老的本体没有记号，照旧找后头的接头，
+#   可不许越过这一页、不许越过下一块（找不到就不挪，留在扩展页）
+ME = '<i class="sz-me"><\\/i>'
+IN = '(?:(?!<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\\s\\S])*?'
 
 
 def rx(regex, rep):
@@ -74,11 +79,11 @@ def regexes(css_url):
            '<div class="jd-book"><div class="jd-head"><b class="jd-t">%s</b><small class="jd-s">一路上碰到的人，走散了也记在这里</small></div>'
            '<i class="jd-h jd-hp">人物</i><i class="jd-h jd-hf">势力</i>' % N),
         # 整块从扩展页挪到同行页里头（在场的人底下，样式排次序）；末尾垫一枚记数的（计数器要排在条目后头才数得全）
-        rx('/(<section class="sz-page sz-pane p-party">[\\s\\S]*?<div class="sz-pane-body">)([\\s\\S]*?)(<div class="jd-book">[\\s\\S]*?)<\\/div>'
-           '(?=<div class="sz-nw sz-mods"|<\\/ol><\\/details>)/',
+        rx('/(<section class="sz-page sz-pane p-party">[\\s\\S]*?<div class="sz-pane-body">)([\\s\\S]*?)(<div class="jd-book">' + IN + ')(?:' + ME + '<\\/div>|<\\/div>'
+           '(?=<div class="sz-nw sz-mods"|<\\/ol><\\/details>))/',
            '$1$3<i class="jd-cnt"></i></div>$2'),
         # 没有同行页的回复：留在扩展页，也垫记数的
-        rx('/(<div class="jd-book">(?:(?!<i class="jd-cnt">)[^<]|<(?!i class="jd-cnt">))*?)<\\/div>(?=<div class="sz-nw sz-mods"|<\\/ol><\\/details>)/',
+        rx('/(<div class="jd-book">(?:(?!<i class="jd-cnt">|<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\\s\\S])*?)(?:' + ME + '<\\/div>|<\\/div>(?=<div class="sz-nw sz-mods"|<\\/ol><\\/details>))/',
            '$1<i class="jd-cnt"></i></div>'),
         rx('/^(?=[\\s\\S]*?class="jd-book")/', '<link rel="stylesheet" data-aldran-jd href="%s">' % css_url),
     ]
@@ -162,7 +167,8 @@ CSS = r'''/* 相遇日记（模组）：一本羊皮纸的日记，题头一张�
 .custom-styles .p-party .sz-pane-body:has(> .jd-book) > *{flex-shrink:0}
 .custom-styles .p-party .sz-pane-body > .jd-book{order:99;margin-top:20px}
 /* 扩展页被搬空了，页签藏起来 */
-.custom-styles .rili-markdown-renderer:has(.jd-book):not(:has(.p-mod .sz-mods)) .sz-tab.t-mod{display:none!important}
+/* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
+.custom-styles .rili-markdown-renderer:has(.jd-book):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
 /* 手机：横幅换小图，头像小一号 */
 @media (max-width:640px){
 @S@ .jd-head{min-height:84px;padding:12px 16px 10px;background-image:linear-gradient(90deg,rgba(22,14,6,.88) 0%,rgba(22,14,6,.55) 45%,rgba(22,14,6,0) 80%),linear-gradient(0deg,rgba(22,14,6,.5) 0%,transparent 45%),url("@BANNER_M@")}
@@ -213,7 +219,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-05h')
+    ap.add_argument('--ver', default='12-07d')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     a = ap.parse_args()
     css = build_css(art_urls(a.local))
