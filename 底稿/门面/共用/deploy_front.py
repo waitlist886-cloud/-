@@ -177,17 +177,37 @@ def main():
             continue
         tmp = tempfile.mkdtemp(prefix='front_')
         try:
+            # 12-07：只传这一段里变了的文件（照 状态栏/comfy/gh_img_up.py 同一回的改法）。这一段上回推的提交先不带文件取回来，
+            # 内容没变的照仓库里那一份记进新提交。原来每回整段重传，外壳那一段四十几兆，这条线路上传慢，会回 HTTP 408 断掉。
+            import subprocess
             git(tmp, 'init', '-q')
             git(tmp, 'config', 'core.autocrlf', 'false')          # 文件原样进库（不然 Windows 上带回车的文本会被改成不带的，图床上的大小就跟本地对不上）
-            git(tmp, 'checkout', '-q', '-b', name)
-            for f in fs:
-                t = os.path.join(tmp, f)
-                os.makedirs(os.path.dirname(t), exist_ok=True)
-                shutil.copy2(os.path.join(base, f), t)
-            git(tmp, 'add', '-A')
-            git(tmp, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', '%s：%d 个文件' % (name, len(fs)))
-            commit = git(tmp, 'rev-parse', 'HEAD')
-            git(tmp, 'push', '-q', '--force', 'https://github.com/%s.git' % REPO, 'HEAD:refs/heads/%s' % name)
+            git(tmp, 'remote', 'add', 'origin', 'https://github.com/%s.git' % REPO)
+            git(tmp, 'config', 'remote.origin.promisor', 'true')
+            git(tmp, 'config', 'remote.origin.partialclonefilter', 'blob:none')
+            git(tmp, 'config', 'extensions.partialClone', 'origin')
+            there = set()
+            try:
+                git(tmp, 'fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', name)
+                there.update(l.split('\t', 1)[0].split()[2] for l in git(tmp, 'ls-tree', '-r', 'FETCH_HEAD').splitlines())
+            except RuntimeError:
+                pass          # 头一回推这一段
+            # 喂给 git 的清单一律用字节（文本模式在 Windows 上把换行变成回车换行，git 会把带回车的文件名悄悄跳过）
+            r = subprocess.run(['git', 'hash-object', '--stdin-paths'], cwd=tmp, input='\n'.join(os.path.abspath(os.path.join(base, f)) for f in fs).encode('utf-8'), capture_output=True)
+            assert r.returncode == 0, r.stderr[-300:]
+            blobs = dict(zip(fs, r.stdout.decode('ascii').split()))
+            assert len(blobs) == len(fs), (len(blobs), len(fs))
+            fresh = [f for f in fs if blobs[f] not in there]
+            for f in fresh:
+                assert git(tmp, 'hash-object', '-w', os.path.abspath(os.path.join(base, f))) == blobs[f]
+            r = subprocess.run(['git', 'update-index', '--add', '--index-info'], cwd=tmp, input=''.join('100644 %s\t%s\n' % (blobs[f], f.replace(os.sep, '/')) for f in fs).encode('utf-8'), capture_output=True)
+            assert r.returncode == 0, r.stderr[-300:]
+            tree = git(tmp, 'write-tree', '--missing-ok')
+            listed = git(tmp, '-c', 'core.quotepath=false', 'ls-tree', '-r', '--name-only', tree).splitlines()
+            assert sorted(listed) == sorted(f.replace(os.sep, '/') for f in fs), ('目录里的文件对不上，不推', len(listed), len(fs))
+            commit = git(tmp, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit-tree', tree, '-m', '%s：%d 个文件' % (name, len(fs)))
+            print('%-18s 要真传的 %d 个文件' % (name, len(fresh)), flush=True)
+            git(tmp, '-c', 'http.postBuffer=209715200', 'push', '-q', '--force', 'origin', '%s:refs/heads/%s' % (commit, name))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
         man[name] = {'commit': commit, 'hash': digest, 'files': len(fs), 'bytes': size}
