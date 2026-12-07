@@ -1721,23 +1721,23 @@
  },
  {
   "name": "状态·进资源",
-  "regex": "/(<div class=\"sz-f sz-res\"[\\s\\S]*?)<\\/div>ⓔ\\n§状态｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})(?:｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})|)(?:｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})|)(?:｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})|)[^\n]*/",
-  "replaceString": "$1<div class=\"sz-buffs\"><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$2\"><b>$2</b><em>$3</em><span class=\"sz-btip\"><small>效果</small>$4<small>来源</small>$5</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$6\"><b>$6</b><em>$7</em><span class=\"sz-btip\"><small>效果</small>$8<small>来源</small>$9</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$10\"><b>$10</b><em>$11</em><span class=\"sz-btip\"><small>效果</small>$12<small>来源</small>$13</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$14\"><b>$14</b><em>$15</em><span class=\"sz-btip\"><small>效果</small>$16<small>来源</small>$17</span></span></div></div>ⓔ",
+  "regex": "/(<div class=\"sz-f sz-res\"[\\s\\S]*?)<\\/div>ⓔ\\n(?:§状态｜|§面板｜状态｜)(?!(?:无|暂无|没有|正常|一切正常|健康|良好|none|None|-|—)[^·・｜\\n]{0,30}(?:\\n|$))([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)[^\n]*/",
+  "replaceString": "$1<div class=\"sz-buffs\"><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$2\"><b>$2</b><em>$3</em><span class=\"sz-btip\" data-e=\"$4\" data-s=\"$5\"><strong>$2</strong><small>效果</small>$4<small>来源</small>$5</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$6\"><b>$6</b><em>$7</em><span class=\"sz-btip\" data-e=\"$8\" data-s=\"$9\"><strong>$6</strong><small>效果</small>$8<small>来源</small>$9</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$10\"><b>$10</b><em>$11</em><span class=\"sz-btip\" data-e=\"$12\" data-s=\"$13\"><strong>$10</strong><small>效果</small>$12<small>来源</small>$13</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$14\"><b>$14</b><em>$15</em><span class=\"sz-btip\" data-e=\"$16\" data-s=\"$17\"><strong>$14</strong><small>效果</small>$16<small>来源</small>$17</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$18\"><b>$18</b><em>$19</em><span class=\"sz-btip\" data-e=\"$20\" data-s=\"$21\"><strong>$18</strong><small>效果</small>$20<small>来源</small>$21</span></span></div></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "状态·别处",
-  "regex": "/§状态｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})(?:｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})|)(?:｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})|)(?:｜([^｜·\\n<>\"]{1,10})·([^｜·\\n<>\"]{0,8})·([^｜·\\n<>\"]{0,40})·([^｜\\n<>\"]{0,30})|)[^\n]*/",
-  "replaceString": "<div class=\"sz-f sz-buffs sz-buffs-x\"><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$1\"><b>$1</b><em>$2</em><span class=\"sz-btip\"><small>效果</small>$3<small>来源</small>$4</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$5\"><b>$5</b><em>$6</em><span class=\"sz-btip\"><small>效果</small>$7<small>来源</small>$8</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$9\"><b>$9</b><em>$10</em><span class=\"sz-btip\"><small>效果</small>$11<small>来源</small>$12</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$13\"><b>$13</b><em>$14</em><span class=\"sz-btip\"><small>效果</small>$15<small>来源</small>$16</span></span></div>ⓔ",
+  "regex": "/(?:§状态｜|§面板｜状态｜)(?!(?:无|暂无|没有|正常|一切正常|健康|良好|none|None|-|—)[^·・｜\\n]{0,30}(?:\\n|$))([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)(?:｜([^｜·・\\n<>\"]{1,24})(?:[·・]([^｜·・\\n<>\"]{0,16})(?=[·・])|)(?:[·・]([^｜·・\\n<>\"]{0,120})|)(?:[·・]([^｜\\n<>\"]{0,80})|)|)[^\n]*/",
+  "replaceString": "<div class=\"sz-f sz-buffs sz-buffs-x\"><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$1\"><b>$1</b><em>$2</em><span class=\"sz-btip\" data-e=\"$3\" data-s=\"$4\"><strong>$1</strong><small>效果</small>$3<small>来源</small>$4</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$5\"><b>$5</b><em>$6</em><span class=\"sz-btip\" data-e=\"$7\" data-s=\"$8\"><strong>$5</strong><small>效果</small>$7<small>来源</small>$8</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$9\"><b>$9</b><em>$10</em><span class=\"sz-btip\" data-e=\"$11\" data-s=\"$12\"><strong>$9</strong><small>效果</small>$11<small>来源</small>$12</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$13\"><b>$13</b><em>$14</em><span class=\"sz-btip\" data-e=\"$15\" data-s=\"$16\"><strong>$13</strong><small>效果</small>$15<small>来源</small>$16</span></span><span class=\"sz-buff\" tabindex=\"0\" data-n=\"$17\"><b>$17</b><em>$18</em><span class=\"sz-btip\" data-e=\"$19\" data-s=\"$20\"><strong>$17</strong><small>效果</small>$19<small>来源</small>$20</span></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "状态·无",
-  "regex": "/§状态｜[^\\n]*/g",
+  "regex": "/(?:§状态｜|§面板｜状态｜)[^\\n]*/g",
   "replaceString": "ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2017,7 +2017,7 @@
  },
  {
   "name": "物品·带数",
-  "regex": "/§物品｜([^｜\\n\"]{1,12})｜([^｜\\n×\"]{1,40})×(\\d{1,5})｜([^｜\\n\"]{0,30})｜([^｜\\n]{0,90})｜([^\\n]*)/g",
+  "regex": "/(?:§物品｜|§背包｜物品｜)([^｜\\n\"]{1,24})｜([^｜\\n×\"]{1,80})×(\\d{1,5})｜([^｜\\n\"]{0,40})｜([^｜\\n]{0,240})｜([^\\n]*)/g",
   "replaceString": "<span class=\"sz-it sz-cell\" data-c=\"$1\" data-q=\"$4\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-it\"><span class=\"sz-pad\"><i class=\"sz-ic\"></i><em class=\"sz-ct\">$3</em></span><b class=\"sz-nm\">$2</b></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$4 · $5 · 持有 $3</small></span><span class=\"sz-tip-b\">$6</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-it\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2025,7 +2025,7 @@
  },
  {
   "name": "物品",
-  "regex": "/§物品｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,40})｜([^｜\\n\"]{0,30})｜([^｜\\n]{0,90})｜([^\\n]*)/g",
+  "regex": "/(?:§物品｜|§背包｜物品｜)([^｜\\n\"]{1,24})｜([^｜\\n\"]{1,80})｜([^｜\\n\"]{0,40})｜([^｜\\n]{0,240})｜([^\\n]*)/g",
   "replaceString": "<span class=\"sz-it sz-cell\" data-c=\"$1\" data-q=\"$3\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-it\"><span class=\"sz-pad\"><i class=\"sz-ic\"></i></span><b class=\"sz-nm\">$2</b></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small>$3 · $4</small></span><span class=\"sz-tip-b\">$5</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-it\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2033,7 +2033,7 @@
  },
  {
   "name": "物品·四栏·带数",
-  "regex": "/§物品｜([^｜\\n\"]{1,12})｜([^｜\\n×\"]{1,40})×(\\d{1,5})｜([^｜\\n]{0,90})｜([^｜\\n]*)$/gm",
+  "regex": "/(?:§物品｜|§背包｜物品｜)([^｜\\n\"]{1,24})｜([^｜\\n×\"]{1,80})×(\\d{1,5})(?:｜([^｜\\n]{0,240})|)(?:｜([^｜\\n]*)|)$/gm",
   "replaceString": "<span class=\"sz-it sz-cell\" data-c=\"$1\" data-q=\"\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-it\"><span class=\"sz-pad\"><i class=\"sz-ic\"></i><em class=\"sz-ct\">$3</em></span><b class=\"sz-nm\">$2</b></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small> · $4 · 持有 $3</small></span><span class=\"sz-tip-b\">$5</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-it\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2041,7 +2041,7 @@
  },
  {
   "name": "物品·四栏",
-  "regex": "/§物品｜([^｜\\n\"]{1,12})｜([^｜\\n\"]{1,40})｜([^｜\\n]{0,90})｜([^｜\\n]*)$/gm",
+  "regex": "/(?:§物品｜|§背包｜物品｜)([^｜\\n\"]{1,24})｜(?!(?:无|暂无|没有|空)(?:｜|$))([^｜\\n\"]{1,80})(?:｜([^｜\\n]{0,240})|)(?:｜([^｜\\n]*)|)$/gm",
   "replaceString": "<span class=\"sz-it sz-cell\" data-c=\"$1\" data-q=\"\" data-n=\"$2\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-it\"><span class=\"sz-pad\"><i class=\"sz-ic\"></i></span><b class=\"sz-nm\">$2</b></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$2</b><small> · $3</small></span><span class=\"sz-tip-b\">$4</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-it\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
@@ -2049,7 +2049,7 @@
  },
  {
   "name": "物品·简",
-  "regex": "/§物品｜[^｜\\n]{0,8}｜([^\\n]{0,60})/g",
+  "regex": "/(?:§物品｜|§背包｜物品｜)[^｜\\n]{0,24}｜([^\\n]*)/g",
   "replaceString": "<div class=\"sz-f sz-row\"><span>$1</span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",

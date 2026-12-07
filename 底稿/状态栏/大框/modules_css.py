@@ -680,6 +680,12 @@ MODULES = r'''
 @R@ .sz-btip{position:absolute;left:0;bottom:calc(100% + 8px);z-index:60;display:none;width:max-content;max-width:260px;padding:8px 11px;border-radius:8px;font-size:12px;line-height:1.6;color:#e6dcc4;background:color-mix(in srgb, var(--fm-band, #14143a) 96%, #000);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--bc) 60%, transparent), 0 10px 24px rgb(0 0 0 / .5)}
 @R@ .sz-btip small{display:block;margin-top:4px;font-size:10px;letter-spacing:.12em;color:color-mix(in srgb, var(--bc) 60%, #cfc3a6)}
 @R@ .sz-btip small:first-child{margin-top:0}
+@R@ .sz-btip[data-e=""]>small:first-of-type{display:none}
+@R@ .sz-btip[data-s=""]>small:last-child{display:none}
+@R@ .sz-btip>strong{display:block;font-weight:600;color:color-mix(in srgb, var(--bc) 35%, #fff)}
+@R@ .sz-buff{max-width:100%;box-sizing:border-box}
+@R@ .sz-buff>b{min-width:0;max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@R@ .sz-buff>em{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @R@ .sz-buff:is(:hover,:focus)>.sz-btip{display:block}
 /* 11-28 玩家反馈：说明框原来往下弹，压在底下那一排页签底下只露个头；改成往上弹，层级抬高，下沿一个小尖角指着那颗签 */
 @R@ .sz-btip::after{content:"";position:absolute;left:14px;top:100%;border:6px solid transparent;border-top-color:color-mix(in srgb, var(--bc) 60%, transparent)}
