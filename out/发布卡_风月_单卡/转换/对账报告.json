@@ -1,0 +1,56 @@
+{
+ "made": "2026-12-06 23:32",
+ "step": 1,
+ "copies": 10095,
+ "pieces": 10534,
+ "tests": 159417047,
+ "re2_bad": 0,
+ "anchored_diff": [],
+ "cross_diff": [],
+ "bare_diff": [],
+ "bare_twice": 0,
+ "old_cred": 539,
+ "bare_noseat": 3292,
+ "nolit": 213,
+ "tide_lits": 1096,
+ "uncovered": [],
+ "by_part": {
+  "卡": {
+   "copies": 1909,
+   "anchored": 0,
+   "cross": 0,
+   "bare": 0
+  },
+  "月银纪卷": {
+   "copies": 1920,
+   "anchored": 0,
+   "cross": 0,
+   "bare": 0
+  },
+  "纷争纪卷": {
+   "copies": 1919,
+   "anchored": 0,
+   "cross": 0,
+   "bare": 0
+  },
+  "山铜纪卷": {
+   "copies": 1862,
+   "anchored": 0,
+   "cross": 0,
+   "bare": 0
+  },
+  "前传卷": {
+   "copies": 1944,
+   "anchored": 0,
+   "cross": 0,
+   "bare": 0
+  },
+  "此刻扩展": {
+   "copies": 541,
+   "anchored": 0,
+   "cross": 0,
+   "bare": 0
+  }
+ },
+ "seconds": 985
+}

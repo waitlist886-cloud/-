@@ -60,6 +60,20 @@ ALIAS.update({c['name']: k for k, c in CARDS.items() if sum(1 for x in CARDS.val
 ALIAS.update({'前传': 'pre', '此刻': 'now'})
 
 
+# 五局一本（12-07，用户：“我觉得索性做一个单卡包含全部的吧”）：一张卡加几卷 Mod 带五局。Ctx('all') 的全集是四个纪名底下所有的锚，
+# 每一局占其中一段（Ctx.game_set）。条目照 convert(only=那一局的锚) 收窄成“只在这一局醒”，各卷各带各的，同一条条目在两卷里的钥匙不重。
+# 全集里没有恒真的纪元钥匙：认纪的那一把都写出来。
+UNI = 'all'
+UNI_ERAS = collections.OrderedDict([
+    ('月银纪', dict(years=(1, 12000), yuan=False, null=False)),
+    ('纷争纪', dict(years=(1, 12000), yuan=True, null=False)),
+    ('山铜纪', dict(years=(1, 2000), yuan=True, null=False)),
+    ('迷宫纪', dict(years=(2, 2500), yuan=True, null=True)),
+])
+# “只认玩家开头一句”的写法（11-29b 给 1001 年的门添的）：^(?![\s\S]{0,300}(?:纪元：|§))[\s\S]{0,60}某某。RE2 没有前顾，改成开头那几十个字里没有“：”和“§”
+HEAD_NEG = re.compile(r'^\^\(\?!\[\\s\\S\]\{0,\d+\}(\(\?:纪元：\|§\)|纪元：)\)\[\\s\\S\]\{0,(\d+)\}(.+)$', re.S)
+
+
 def card_of(a):
     if a not in ALIAS:
         raise SystemExit('认不得的卡：%s（认 %s）' % (a, '、'.join(ALIAS)))
@@ -67,7 +81,7 @@ def card_of(a):
 ALWAYS = '[\\s\\S]+'
 LONG_GATE = 260
 SPECIAL = set('\\^$.|?*+()[]{}/')
-NOT_REPLY = re.compile(r'^\^\(\?!\[\\s\\S\]\{0,4000\}\(\?:§底座\|§推演\|hud-meta\|<details\)\)\[\\s\\S\]\{0,3000\}\(\?:(.*)\)$', re.S)
+NOT_REPLY = re.compile(r'^\^\(\?!\[\\s\\S\]\{0,\d+\}\(\?:§底座\|§推演\|hud-meta\|<details(\|命途已确认)?\)\)\[\\s\\S\]\{0,\d+\}\(\?:(.*)\)$', re.S)
 CRED_NEG = re.compile(r'^\^\(\?!\[\\s\\S\]\*(.+?)\)\[\\s\\S\]\*(.+)$', re.S)
 BOOK_ALT = re.compile(r'^\(\?=\[\\s\\S\]\*(.+)\)\[\\s\\S\]\*\(\?:(.*)\)$', re.S)
 ANCH_HEADS = ('纪元：', '(?:<br>|hud-meta">|纪元：|§底座｜)')
@@ -378,6 +392,41 @@ def safe_src(era, year_src, allow_null):
     return '[^纪]*(?:纪%s)*' % seg
 
 
+def no_lit(lit):
+    """任意一段不含 lit 的字。lit 里的字各不相同（头一个字不在后头再出现，半截上碰到头字就从头字重来）。"""
+    assert len(set(lit)) == len(lit) >= 2, lit
+    c0, rest = lit[0], lit[1:]
+    part = ''
+    for ch in reversed(rest[:-1]):
+        part = esc(ch) + ('(?:%s)?' % part if part else '')         # 半截：途(?:已(?:确)?)?
+    loop = '(?:%s%s)*' % (esc(c0), '|%s%s' % (part, esc(c0)) if part else '')
+    ex = ''
+    for k in range(len(rest) - 1, -1, -1):
+        alt = '[^%s%s]' % (cesc(c0), cesc(rest[k]))
+        ex = '(?:%s|%s%s)' % (alt, esc(rest[k]), ex) if ex else alt
+        if k == len(rest) - 1:
+            ex = alt
+    return '(?:[^%s]|%s%s%s)*(?:%s%s%s)?' % (cesc(c0), esc(c0), loop, ex, esc(c0), loop, '(?:%s)?' % part if part else '')
+
+
+def safe_multi(eras, allow):
+    """safe_src 的几纪版：整段文字里，“纪元：某纪”只许是 allow 里的，eras 里别的纪的锚一个也没有。
+    allow[纪] = (年份正则, 许不许旧凭证)；年份正则是 None 就是这一纪的锚都许。"""
+    firsts = ''.join(dict.fromkeys(e[0] for e in eras))
+    ns = '(?:[^纪元][^纪]*|元(?:[^纪：][^纪]*|：(?:[^纪%s][^纪]*)?)?)?' % firsts
+    oks = []
+    for era, (ysrc, null) in allow.items():
+        if ysrc is None:
+            oks.append(era)
+            continue
+        ok = (['(?:%s)年' % ysrc] if ysrc else []) + (['｜'] if null else [])
+        if ok:
+            oks.append(era + (ok[0] if len(ok) == 1 else '(?:%s)' % '|'.join(ok)))
+    if not oks:
+        return '[^纪]*(?:纪%s)*' % ns
+    return '[^纪]*(?:纪(?:元：%s[^纪]*|%s))*' % (oks[0] if len(oks) == 1 else '(?:%s)' % '|'.join(oks), ns)
+
+
 # ---------------- 年份集合 ↔ 正则 ----------------
 def _split_ranges(lo, hi):
     stops = {hi}
@@ -553,9 +602,11 @@ def spread_lookahead(src):
             continue
         if src.startswith('(?:', i):
             j = group_end(src, i)
-            m = re.match(r'\.\{0,(\d+)\}', src[j + 1:])
+            m = re.match(r'(\.|\[\^(?:[^\]\\]|\\.)+\])\{0,(\d+)\}', src[j + 1:])
             body = src[i + 3:j]
-            if m and '(?!' in body and int(m.group(1)) >= 1:
+            if m and '(?!' in body and int(m.group(2)) >= 1:
+                fill = m.group(1)
+                fex = '\\n' if fill == '.' else fill[2:-1]        # 隔的那一截里不许有的字
                 plain, spec = [], []
                 for a in SL.top_alts(body):
                     mm = _LA_END.match(a)
@@ -574,9 +625,9 @@ def spread_lookahead(src):
                     t = q[0]
                     if (t[0] == 'l' and t[1] in bad) or (t[0] == 'c' and bad & set(class_chars(t[1]))) or t[0] == 'e':
                         raise Unsupported('隔零个字的时候后头的头一个字可能就是被否定的那个字')
-                N = int(m.group(1))
-                parts = (['(?:%s).{0,%d}' % ('|'.join(plain), N)] if plain else [])
-                parts += ['%s(?:[^%s\\n]%s)?' % (x, cesc(ch), '.{0,%d}' % (N - 1) if N > 1 else '') for x, ch in spec]
+                N = int(m.group(2))
+                parts = (['(?:%s)%s{0,%d}' % ('|'.join(plain), fill, N)] if plain else [])
+                parts += ['%s(?:[^%s%s]%s)?' % (x, cesc(ch), fex, '%s{0,%d}' % (fill, N - 1) if N > 1 else '') for x, ch in spec]
                 out += '(?:%s)' % '|'.join(parts)
                 i = j + 1 + m.end()
                 n += 1
@@ -591,7 +642,7 @@ def re2ify(src):
     if '(?<' in src:
         raise Unsupported('后顾')
     n0 = 0
-    if '(?!' in src and '.{0,' in src:
+    if '(?!' in src and '{0,' in src:
         try:
             src, n0 = spread_lookahead(src)
         except Unsupported:
@@ -641,13 +692,32 @@ def re2ify(src):
 class Ctx:
     def __init__(self, card):
         self.card = card
-        C = CARDS[card]
-        self.era = C['name']
-        self.cfg = C
-        U = ([(self.era, '∅')] if C['null'] else []) + ([(self.era, '元')] if C['yuan'] else [])
-        U += [(self.era, y) for y in range(C['years'][0], C['years'][1] + 1)]
-        U += list(C['extra'])
+        self.multi = card == UNI
+        self.home = None        # 五局一本：这一条条目的文件夹是哪一纪的（“自己报年份”的开局照它认年份），convert 填
+        if self.multi:
+            self.era = None
+            self.cfg = dict(name=None, has1001=True, extra=[])
+            U, ymax = [], {}
+            for era, E in UNI_ERAS.items():
+                U += ([(era, '∅')] if E['null'] else []) + ([(era, '元')] if E['yuan'] else [])
+                U += [(era, y) for y in range(E['years'][0], E['years'][1] + 1)]
+                ymax[era] = E['years'][1]
+        else:
+            C = CARDS[card]
+            self.era = C['name']
+            self.cfg = C
+            U = ([(self.era, '∅')] if C['null'] else []) + ([(self.era, '元')] if C['yuan'] else [])
+            U += [(self.era, y) for y in range(C['years'][0], C['years'][1] + 1)]
+            U += list(C['extra'])
+            ymax = {self.era: C['ymax']}
         self.U = U
+        # 每个纪名底下的锚（一张卡一纪的时候只有一个；交界那一个月借来的别纪的锚不算在里头，照旧走 _extra_segs）
+        self.eras = collections.OrderedDict()
+        for era in (list(UNI_ERAS) if self.multi else [self.era]):
+            allv = frozenset(i for i, (e, t) in enumerate(U) if e == era)
+            nul = frozenset(i for i in allv if U[i][1] == '∅')
+            self.eras[era] = dict(all=allv, null=nul, years=allv - nul, ymax=ymax[era])
+        self._free = {}
         self.ALL = frozenset(range(len(U)))
         self.idx = {u: i for i, u in enumerate(U)}
         lines = [('纪元：%s｜开局时段：' % e) if t == '∅' else ('纪元：%s%s年' % (e, t)) for e, t in U]
@@ -656,19 +726,35 @@ class Ctx:
             self._starts.append(pos)
             pos += len(ln) + 1
         self._text = '\n'.join(lines) + '\n'
-        prim = [(i, t) for i, (e, t) in enumerate(U) if e == self.era and t not in ('∅',)]
-        self._fstarts, pos = [], 0
-        flines = []
-        for i, t in prim:
-            self._fstarts.append((pos, i))
-            ln = '年份：%s' % t
-            flines.append(ln)
-            pos += len(ln) + 1
-        self._ftext = '\n'.join(flines) + '\n'
         self._cache = {}
         self.null = frozenset(i for i, (e, t) in enumerate(U) if t == '∅')
-        self.prim = frozenset(i for i, (e, t) in enumerate(U) if e == self.era)
+        self.prim = frozenset(i for i, (e, t) in enumerate(U) if e in self.eras)
         self.years = frozenset(i for i in self.prim if i not in self.null)
+
+    def game_set(self, card):
+        """五局一本：某一局（CARDS 里的一张）在全集里占哪些锚。五局合起来正好是全集，互不相交。"""
+        C = CARDS[card]
+        out = set()
+        for i, (e, t) in enumerate(self.U):
+            if e == C['name']:
+                ok = C['null'] if t == '∅' else (C['yuan'] if t == '元' else C['years'][0] <= t <= C['years'][1])
+            else:
+                ok = (e, t) in C['extra']
+            if ok:
+                out.add(i)
+        return frozenset(out)
+
+    def _free_of(self, era):
+        """“年份：N”逐年排开的一段字（凭证里年份那一格跟纪元的年份是同一个数），era 这一纪的。"""
+        if era not in self._free:
+            starts, flines, pos = [], [], 0
+            for i in sorted(self.eras[era]['years']):
+                starts.append((pos, i))
+                ln = '年份：%s' % self.U[i][1]
+                flines.append(ln)
+                pos += len(ln) + 1
+            self._free[era] = ('\n'.join(flines) + '\n', starts)
+        return self._free[era]
 
     known_tides = None      # fy_lore 填：这张卡里每条主线各幕的潮汐写法（主线名·幕）和各页的自由
     known_opens = None      # fy_lore 填：凭证“开局时段：”后头会写的东西
@@ -732,24 +818,29 @@ class Ctx:
 
     def eval_free(self, src):
         """“年份：(…)(?!\\d)”那一截，中哪些年份（凭证里年份那一格跟纪元的年份是同一个数）。"""
-        key = ('f', src)
+        era = self.home if self.multi else self.era
+        if era is None:
+            raise Unsupported('自己报年份的开局不知道是哪一纪的')
+        key = ('f', era, src)
         if key not in self._cache:
+            ftext, fstarts = self._free_of(era)
             rx = re.compile(src)
-            ps = [p for p, _ in self._fstarts]
+            ps = [p for p, _ in fstarts]
             hit = set()
-            for m in rx.finditer(self._ftext):
-                hit.add(self._fstarts[bisect.bisect_right(ps, m.start()) - 1][1])
+            for m in rx.finditer(ftext):
+                hit.add(fstarts[bisect.bisect_right(ps, m.start()) - 1][1])
             self._cache[key] = frozenset(hit)
         return self._cache[key]
 
     # ---- 集合写回正则 ----
-    def years_src(self, S):
+    def years_src(self, S, era=None):
         """S 里这一纪带年份的那些 → 年份那一截的正则（不带“年”）。碰到 ymax 的那一段当“往上都算”，写到五位数。全都在就写 \\d+。"""
-        toks = [self.U[i][1] for i in sorted(S & self.years)]
+        E = self.eras[era or self.era]
+        toks = [self.U[i][1] for i in sorted(S & E['years'])]
         if not toks:
             return ''
         yuan = ['元'] if '元' in toks else []
-        if len(toks) == len(self.years):
+        if len(toks) == len(E['years']):
             return '|'.join(yuan + ['\\d+'])
         ranges = []
         for y in (t for t in toks if isinstance(t, int)):
@@ -757,12 +848,40 @@ class Ctx:
                 ranges[-1][1] = y
             else:
                 ranges.append([y, y])
-        if ranges and ranges[-1][1] == self.cfg['ymax']:
+        if ranges and ranges[-1][1] == E['ymax']:
             ranges[-1][1] = 99999
         return '|'.join(yuan + ([ranges_src(ranges)] if ranges else []))
 
     def _extra_segs(self, S):
         return ['%s%s年' % self.U[i] for i in sorted(S - self.prim)]
+
+    def era_segs(self, S):
+        """S 写成“纪元：”后头的几支，一个纪名一支（整纪都在就只写纪名）。"""
+        segs = []
+        for era, E in self.eras.items():
+            Se = S & E['all']
+            if not Se:
+                continue
+            if Se == E['all']:
+                segs.append(era)
+                continue
+            ysrc, null = self.years_src(Se, era), bool(Se & E['null'])
+            if ysrc and null:
+                segs.append('%s(?:(?:%s)年|｜开局时段：)' % (era, ysrc))
+            elif ysrc:
+                segs.append('%s%s年' % (era, wrap(ysrc)))
+            elif null:
+                segs.append('%s｜开局时段：' % era)
+        return segs + self._extra_segs(S)
+
+    def allow_of(self, S):
+        """safe_multi 要的那张表：S 里每个纪名许哪些锚。"""
+        allow = collections.OrderedDict()
+        for era, E in self.eras.items():
+            Se = S & E['all']
+            if Se:
+                allow[era] = (None, False) if Se == E['all'] else (self.years_src(Se, era), bool(Se & E['null']))
+        return allow
 
     def gate(self, S, neg=None):
         """集合 S（加上行内的否定 neg）写成认锚的正则。S 是全集而且没有否定，返回 None（恒真）。返回 (正则或 None, 提醒单子)。
@@ -773,21 +892,8 @@ class Ctx:
         og, lits, dates = bool(neg.get('og')), list(neg.get('lits') or []), {i: s for i, s in (neg.get('date') or {}).items() if i in S}
         if S == self.ALL and not og and not lits and not dates:
             return None, notes
-        e = self.era
-        null = bool(S & self.null)
         if not og and not lits and not dates:
-            segs = []
-            if S >= self.prim:
-                segs.append(e)
-            else:
-                ysrc = self.years_src(S)
-                if ysrc and null:
-                    segs.append('%s(?:(?:%s)年|｜开局时段：)' % (e, ysrc))
-                elif ysrc:
-                    segs.append('%s%s年' % (e, wrap(ysrc)))
-                elif null:
-                    segs.append('%s｜开局时段：' % e)
-            segs += self._extra_segs(S)
+            segs = self.era_segs(S)
             if not segs:
                 return '', notes
             src = '纪元：' + (segs[0] if len(segs) == 1 else '(?:%s)' % '|'.join(segs))
@@ -858,9 +964,11 @@ class Ctx:
                 alts.append('｜(?:%s)' % '|'.join(pos))
             return alts[0] if len(alts) == 1 else '(?:%s)' % '|'.join(alts)
         heads = []
-        ysrc = self.years_src(frozenset(i for i in S if i not in dates))
-        if ysrc:
-            heads.append('%s%s年' % (e, wrap(ysrc)))
+        snd = frozenset(i for i in S if i not in dates)
+        for era in self.eras:
+            ysrc = self.years_src(snd, era)
+            if ysrc:
+                heads.append('%s%s年' % (era, wrap(ysrc)))
         heads += self._extra_segs(S)
         segs = []
         if heads:
@@ -872,11 +980,11 @@ class Ctx:
                 np_ = None
                 notes.append('日期的黑名单没建成（%s），整年不醒' % ex)
             if np_:
-                segs.append('%s%s年%s' % (e, self.U[i][1], tail(np_)))
+                segs.append('%s%s年%s' % (self.U[i][0] if self.multi else e, self.U[i][1], tail(np_)))
         alts = []
         if segs:
             alts.append('纪元：' + (segs[0] if len(segs) == 1 else '(?:%s)' % '|'.join(segs)))
-        if null and not og:
+        for e in ([era for era, E in self.eras.items() if S & E['null']] if (null and not og) else []):
             a = '纪元：%s｜开局时段：%s' % (e, open_np)
             if PW:
                 a += '[\\s\\S]*' + PW
@@ -1022,10 +1130,12 @@ class Ctx:
         return out
 
     # ---- 一条条目 ----
-    def convert(self, e, foreign=False):
-        """返回 ([(钥匙, 范围位), …], info)。info：kinds（用到哪几样改法）、flags（要人看的）、skip（没进卡的缘故）。"""
+    def convert(self, e, foreign=False, only=None, home=None, weighted=False):
+        """返回 ([(钥匙, 范围位), …], info)。info：kinds（用到哪几样改法）、flags（要人看的）、skip（没进卡的缘故）。
+        only：五局一本里某一局的锚（game_set），钥匙收窄成只在这一局醒；home：条目的文件夹是哪一纪的；weighted：加权条目照样算钥匙（正文由调用的人写成概率模式）。"""
         info = dict(kinds=set(), flags=[], skip=None)
-        if e.get('contentMethod') == 'weighted' or 'content' not in e:
+        self.home = home
+        if (e.get('contentMethod') == 'weighted' or 'content' not in e) and not weighted:
             info['skip'] = '加权条目（风月没有对应的写法）'
             return [], info
         words = [w for w in e.get('triggerWords') or [] if w]
@@ -1044,7 +1154,11 @@ class Ctx:
                 info['skip'] = '只认玩家那一支落在“同时满足”里，拆不了'
                 return [], info
             info['kinds'].add('拆两条')
-            uw = [('/' + NOT_REPLY.match(p[0]).group(1) + '/') if f else w for w, p, f in zip(words, parsed, nr)]
+            # 前顾里带“命途已确认”的那一种（凭证里提到也不算）：题前头的字里不许有“命途已确认”
+            uw = [(('/^%s(?:%s)/' % (no_lit('命途已确认'), NOT_REPLY.match(p[0]).group(2))) if NOT_REPLY.match(p[0]).group(1)
+                   else ('/' + NOT_REPLY.match(p[0]).group(2) + '/')) if f else w for w, p, f in zip(words, parsed, nr)]
+            if any(f and NOT_REPLY.match(p[0]).group(1) for p, f in zip(parsed, nr)):
+                info['kinds'].add('题前头不许有凭证的头')
             aw = [w for w, f in zip(words, nr) if not f]
             if full & 2:
                 jobs.append((2, uw))
@@ -1055,7 +1169,7 @@ class Ctx:
         outs = []
         for region, ws in jobs:
             try:
-                key = self._key(ws, typ, bl, info, foreign)
+                key = self._key(ws, typ, bl, info, foreign, only)
             except Unsupported as ex:
                 info['skip'] = '转不了：%s' % ex
                 return [], info
@@ -1118,6 +1232,13 @@ class Ctx:
                 books.append((self.eval_anchor(m.group(1)), m.group(2)))
             info['kinds'].add('书目')
             return A, Ps, books
+        if p and p[0].startswith('^(?=[\\s\\S]*') and len(SL.top_alts(p[0])) == 1:
+            # 书目那一种只有一支、外头没包一层的（大图书馆的目录条：有这一纪的锚，又有 §底座 或凭证）
+            m = BOOK_ALT.match(p[0][1:])
+            if m:
+                books.append((self.eval_anchor(m.group(1)), m.group(2)))
+                info['kinds'].add('书目')
+                return A, Ps, books
         for is_re, a in self.alts_of(w):
             k, src, v = self.classify(is_re, a)
             if k == 'A':
@@ -1125,6 +1246,10 @@ class Ctx:
             else:
                 if k == 'D':
                     info['kinds'].add('带日期的触发')
+                hm = HEAD_NEG.match(src) if is_re else None
+                if hm:
+                    src = '^[^%s：]{0,%s}%s' % ('§' if '§' in hm.group(1) else '', hm.group(2), hm.group(3))
+                    info['kinds'].add('开头的前顾改成不含')
                 s2, n = re2ify(src)
                 if n:
                     info['kinds'].add('末尾的前后顾')
@@ -1141,9 +1266,19 @@ class Ctx:
             return '%s[\\s\\S]*%s' % (wrap(g), wrap(p))
         return '%s[\\s\\S]*%s|%s[\\s\\S]*%s' % (wrap(g), wrap(p), wrap(p), wrap(g))
 
-    def _key(self, words, typ, bl, info, foreign=False):
+    def _key(self, words, typ, bl, info, foreign=False, only=None):
         # foreign：文件夹是别纪的条目。认得到这张卡的锚才带（活过纪元交界的人），认不到的返回 None
         BA, neg, vac = self._bl(bl, info)
+        BA0 = BA
+        if only is not None:
+            # 只在这一局醒：别的局的锚都当黑名单
+            BA = BA | (self.ALL - only)
+            neg['date'] = {i: s for i, s in neg['date'].items() if i not in BA}
+        raw2 = []       # 触发里“(?:<br>|hud-meta">|纪元：|§底座｜)迷宫纪…年”那一种锚的原样（线上老卡的回复没有“纪元：”三个字，靠它认）
+        for w in words:
+            for is_re, a in self.alts_of(w):
+                if is_re and a.startswith(ANCH_HEADS[1]) and '年·' not in a:
+                    raw2.append(a)
         has_neg = bool(neg['og'] or neg['lits'] or neg['date'])
         W = [self._word(w, info) for w in words]
         okU = self.ALL - BA
@@ -1173,7 +1308,7 @@ class Ctx:
                 return []
             if not (BA or has_neg):
                 return [(None, '', list(P))]
-            self_anch = [x for x in P if x.startswith(ANCH_HEADS)]      # 自己带着“纪元：”的（带日期的触发）
+            self_anch = [x for x in P if x.startswith(ANCH_HEADS) or x.startswith('^')]      # 自己带着“纪元：”的（带日期的触发），和只认开头一句的
             tags = [x for x in P if x not in self_anch]
             out = [(None, '', self_anch)] if self_anch else []
             if tags:
@@ -1204,7 +1339,8 @@ class Ctx:
                 if g is None:
                     out.append((None, '', tags))
                 elif g:
-                    out.append((g, '[^\\n]*' if anchored_side else '[\\s\\S]*', tags))
+                    same_line = anchored_side and bool(BA0 or has_neg or only is None)
+                    out.append((g, '[^\\n]*' if same_line else '[\\s\\S]*', tags))
                     if not anchored_side:
                         info['flags'].append('没有锚的词带着年份黑名单：只认“锚在前、题在后”')
             return out
@@ -1264,11 +1400,22 @@ class Ctx:
 
         for x, y in vac:
             # “没有某纪的锚、又有某词”的黑名单：这张卡里带锚的消息都有这一纪的锚，挡不到；只有玩家裸打的那一句碰得上
-            if self.eval_anchor(x) != self.ALL and not self.cfg['has1001']:
+            if self.multi:
+                info['kinds'].add('老凭证的黑名单没处放')
+            elif self.eval_anchor(x) != self.ALL and not self.cfg['has1001']:
                 info['flags'].append('“没有某纪的锚又有某词”的黑名单没处放：%s／%s' % (x[:30], y[:20]))
 
         alts, always = [], False
         if typ == 'AND':
+            if len(W) == 3:
+                anch = [w for w in W if w[0] is not None or w[2]]
+                rest = [w for w in W if w[0] is None and not w[2]]
+                if len(anch) != 1 or any(not w[1] for w in rest):
+                    raise Unsupported('同时满足三个词，带锚的不是正好一个')
+                px, py = (wrap('|'.join(w[1])) for w in rest)
+                both = overlap(rest[0][1], rest[1][1])
+                W = [anch[0], (None, ['(?:%s)' % '|'.join(['%s[\\s\\S]*%s|%s[\\s\\S]*%s' % (px, py, py, px)] + both)], [])]
+                info['kinds'].add('三个词并成两个')
             if len(W) != 2:
                 raise Unsupported('同时满足不是两个词')
             (A1, P1, B1), (A2, P2, B2) = W
@@ -1307,7 +1454,7 @@ class Ctx:
                     # 不带锚的潮汐（页名、主线名）：写在底座那一行靠后，题可以在它前头的地点那一格里，所以前后两支都写。
                     # 锚：题总在它后头；短的才连“题在前”那一支一起写（风月把往回几条消息连起来扫，题可以在更早的一条里）。
                     bare = [s for g, _, srcs in items if g is None for s in srcs]
-                    first, second = list(bare), list(bare)
+                    first, second = list(bare), [x for x in bare if not x.startswith('^')]
                     if ga and has_neg:
                         # 带行内否定的锚又长又要连题一起写，只写“锚在前”（一条消息之内题总在锚后头；日里也是回复里写到了才醒）
                         alts.append(gate_t(Sa - BA, Pb))
@@ -1354,6 +1501,11 @@ class Ctx:
                     always = True
                 elif g:
                     alts.append(g)
+                if not has_neg:
+                    for r in raw2:
+                        if self.eval_anchor(r) <= (A - BA):
+                            alts.append(r)
+                            info['kinds'].add('老回复的锚照留')
             bygate = collections.OrderedDict()
             for S, titles in books:
                 if S - BA:
@@ -1381,18 +1533,30 @@ class Ctx:
                     if BA - self.prim:
                         info['flags'].append('黑名单里纪元交界那一个月的锚（%s）没挡' % '、'.join('%s%s年' % self.U[i] for i in sorted(BA - self.prim)))
                     S = self.prim - BA
-                    ysrc, nul = self.years_src(S), bool(S & self.null)
-                    sf = safe_src(self.era, ysrc, nul)
+                    if self.multi:
+                        ysrc = ''
+                        sf = safe_multi(list(self.eras), self.allow_of(S))
+                    else:
+                        ysrc, nul = self.years_src(S), bool(S & self.null)
+                        sf = safe_src(self.era, ysrc, nul)
                     # 题本身就是这一纪的名字的（“迷宫纪”）：它会去配“纪元：”后头那三个字，把不许的锚拆散了混过去。
                     # 这样的题前头不许紧挨着“：”；许的那种锚里的它，另列一支（整个锚算一支）。
-                    P2, stole = [], False
+                    P2, stole, named = [], False, set()
                     for x in P:
-                        if re.match(x, self.era + '5年｜开局时段：'):
+                        hit = [era for era in self.eras if re.match(x, era + '5年｜开局时段：')]
+                        if x.startswith('^'):
+                            P2.append(x)        # 只认开头一句的题，不会落在“纪元：”后头
+                        elif hit:
                             P2.append('(?:^|[^：])' + wrap(x))
                             stole = True
+                            named.update(hit)
                         else:
                             P2.append(x)
-                    if stole and ysrc:
+                    if stole and self.multi:
+                        segs = self.era_segs(frozenset(i for era in named for i in S & self.eras[era]['all']))
+                        if segs:
+                            P2.append('纪元：' + wrap('|'.join(segs)))
+                    elif stole and ysrc:
                         P2.append('纪元：%s(?:%s)年' % (self.era, ysrc))
                     alts.append('^%s(?:%s)%s$' % (sf, '|'.join(P2), sf))
                     info['kinds'].add('整段没有不许的锚')
