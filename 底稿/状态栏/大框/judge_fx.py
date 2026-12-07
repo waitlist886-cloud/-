@@ -46,10 +46,17 @@ WHO = r' ?((' + r'[^｜\n"<> ·・]{1,12})[^｜\n"<> ]{0,16})(?: (' + F + r'{0,3
 #   简版另认两样：结果那一栏没写、骰后头直接是一句十个字以上的后果的（不出绶带）；末尾多出来的栏并进后果那一句。
 # 定档认不出、只写了半截的照旧落到「记录兜底」。流式写到一半时这几样都对不上（骰那一栏不会是结果词，结果词不会过十个字），不会先闪一张简版。
 RW = '大成功|大失手|大失败|暴击|打实|擦中|落空|成了|险成|差一点|没成|大成|砸了|成功|失败|命中|未中'
-DICE = r'｜[ 骰：:]{0,3}(' + F + r'{0,14}?)(\d{1,2}|)([^｜\n\d"<>]{0,10})'
-TAIL = (r'｜[ 定档：:]{0,4}' + TIER + F + r'{0,4}(?:' + DICE + r'|(?=｜(?:' + RW + r')(?:｜|$)))｜(' + F + r'{1,10})(?:｜(' + F + r'{1,160})|)$')
-TAIL_S = (TIER + F + r'{0,4}(?:' + DICE + r'|(?=｜ ?(?:' + RW + r')' + F + r'{0,2}｜))(?:｜(' + F + r'{1,10})|(?=｜' + F + r'{11}))｜(' + F + r'{1,160}(?:｜[^\n"<>]{0,200}|))$')
-HEAD = r'^§判｜ ?(?:([^｜\n·・"<>]{1,6})[·・]|)(' + F + r'{1,40})'
+# 12-07 群里截图：一条检定的骰那一栏写了两颗骰（第二颗 1（……大失手）→第三颗 12），整行落成一行字。拿二十八种写法试（样本_检定行_写歪.json），原来九种不对：
+#   骰那一栏：前头可以有一截带箭头的（前一颗骰 → 这一颗骰，箭头后头要跟着 第 或数字，取最后一个箭头后头的那一颗）；点数后头的 ✗ 单占一组（骰对不上的记号，
+#   原来点数后头只要有字就当成对不上、划掉）；再后头的字不显示，没带数字的至多十个字，括号注里可以带数字（第三颗 12（6到15照定），原来认成 15）。
+#   定档后头的注放到二十四个字，事放到八十个字，后果放到四百个字；「判」那一条的类和事可以分成两栏写（类｜事，栏数多一栏，原来落成简版）。
+#   组号没变。「判」正好 25 个量词（平台的 safe-regex 一条至多 25 个），往后别再往这一条里添量词。
+DICE = (r'｜[ 骰：:]{0,3}(?:' + F + r'{0,40}[→＞>](?=第| 第|\d| \d)|)(' + F + r'{0,14}?)(\d{1,2}|)(✗|)'
+        r'(?:[^｜\n\d"<>（(]{0,10}(?:[（(]' + F + r'{0,40}|))')
+TAIL = (r'｜[ 定档：:]{0,4}' + TIER + F + r'{0,24}(?:' + DICE + r'|(?=｜(?:' + RW + r')(?:｜|$)))｜(' + F + r'{1,10})(?:｜(' + F + r'{1,400})|)$')
+TAIL_S = (TIER + F + r'{0,24}(?:' + DICE + r'|(?=｜ ?(?:' + RW + r')' + F + r'{0,2}｜))(?:｜(' + F + r'{1,10})|(?=｜' + F + r'{11}))｜(' + F + r'{1,400}(?:｜[^\n"<>]{0,200}|))$')
+HEAD = r'^§判｜ ?(?:([^｜\n·・"<>]{1,6})[·・]|)(' + F + r'{1,80})'
+HEAD2 = r'^§判｜ ?(?:([^｜\n·・"<>]{1,6})[·・｜]|)(' + F + r'{1,80})'   # 只给「判」：类｜事 分两栏的也认，十栏对不上会退回去照 类·事 认
 
 SHELL_L, SHELL_R = '<s class="jg-f">', '<del class="jg-f">'
 CORNERS = '<i class="jg-fl"></i><i class="jg-co a"></i><i class="jg-co b"></i><i class="jg-co c"></i><i class="jg-co d"></i>'
@@ -75,7 +82,7 @@ NUM = r'[ ：:]?(\d{1,6})(' + MK + '?)'
 TXT = r'[ ：:]?([^、，,<\n↑↓▲▼+＋－−ⓕ]{1,24})(' + MK + '?)'
 
 RULES = [
-    ('判', r'/' + HEAD + '｜' + WHO + '｜ ?(' + F + '{0,200})｜' + WHO + '｜ ?(' + F + '{0,200})' + TAIL + '/gm',
+    ('判', r'/' + HEAD2 + '｜' + WHO + '｜ ?(' + F + '{0,200})｜' + WHO + '｜ ?(' + F + '{0,200})' + TAIL + '/gm',
      '<div class="sz-judge" data-c="$1" data-t="$11" data-d="$13" data-o="$15">' + CORNERS
      + '<span class="jg-hd"><b>$1</b><span>$2</span></span>' + _who('l', 3) + '<i class="jg-vs"></i>' + _who('r', 7)
      + 'ⓗ' + SHELL_L + '、$6ⓕ</s>' + SHELL_R + '、$10ⓕ</del>' + _tail(11)),
@@ -294,7 +301,7 @@ animation:sz-jg-enter .5s cubic-bezier(.2,.9,.3,1) both}
 @R@ .jg-hd::after{background:linear-gradient(270deg, transparent, var(--fm-acc))}
 @R@ .jg-hd b{flex:none;padding:1px 9px 1px 11px;border-radius:999px;font-size:11px!important;font-weight:700!important;line-height:18px;letter-spacing:.2em;color:var(--fm-matc, #191842)!important;background:linear-gradient(180deg, var(--fm-acc2), var(--fm-acc));box-shadow:0 0 10px color-mix(in srgb, var(--fm-glow) 40%, transparent)}
 @R@ .jg-hd b:empty{display:none}
-@R@ .jg-hd span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:var(--fm-serif);font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--fm-head)}
+@R@ .jg-hd span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;text-align:center;font-family:var(--fm-serif);font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--fm-head)}
 /* 两边是谁 */
 @R@ .jg-w{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-content:center;min-width:0}
 @R@ .jg-w.l{grid-area:wl;--jg-sc:var(--jl);animation:sz-jg-inl .45s cubic-bezier(.2,.9,.3,1) .12s both}

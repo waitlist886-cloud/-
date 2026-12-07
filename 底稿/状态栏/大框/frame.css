@@ -3689,7 +3689,7 @@ animation:sz-jg-enter .5s cubic-bezier(.2,.9,.3,1) backwards}
 .rili-markdown-renderer:has(.sz-hud) .jg-hd::after{background:linear-gradient(270deg, transparent, var(--fm-acc))}
 .rili-markdown-renderer:has(.sz-hud) .jg-hd b{flex:none;padding:1px 9px 1px 11px;border-radius:999px;font-size:11px!important;font-weight:700!important;line-height:18px;letter-spacing:.2em;color:var(--fm-matc, #191842)!important;background:linear-gradient(180deg, var(--fm-acc2), var(--fm-acc));box-shadow:0 0 10px color-mix(in srgb, var(--fm-glow) 40%, transparent)}
 .rili-markdown-renderer:has(.sz-hud) .jg-hd b:empty{display:none}
-.rili-markdown-renderer:has(.sz-hud) .jg-hd span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:var(--fm-serif);font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--fm-head)}
+.rili-markdown-renderer:has(.sz-hud) .jg-hd span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;text-align:center;font-family:var(--fm-serif);font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--fm-head)}
 /* 两边是谁 */
 .rili-markdown-renderer:has(.sz-hud) .jg-w{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-content:center;min-width:0}
 .rili-markdown-renderer:has(.sz-hud) .jg-w.l{grid-area:wl;--jg-sc:var(--jl);animation:sz-jg-inl .45s cubic-bezier(.2,.9,.3,1) .12s backwards}
