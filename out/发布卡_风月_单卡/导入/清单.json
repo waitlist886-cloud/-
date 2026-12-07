@@ -1,0 +1,255 @@
+{
+ "ver": "12-07",
+ "made": "2026-12-07 00:14",
+ "shell": "out/发布卡_风月_单卡/外壳/外壳_单卡.json",
+ "shell_fallback": false,
+ "shell_sha256": "63f2bcfb47110f059dc311cf631e80e7eabda661f642c212ae691716df5fdfce",
+ "src": "out/发布卡_四纪大框/奥尔德兰_四纪大框_原介绍页_全本.json",
+ "src_sha256": "88243a3de10429068a463301bca04c19f07db7edb8e6b54e28e15fcf2522d191",
+ "split": false,
+ "prob": true,
+ "card": {
+  "resident": 7,
+  "lore": 2348,
+  "total": 2355,
+  "whole": "单卡_整卡.json",
+  "whole_bytes": 11214780,
+  "regex_rp": 938,
+  "css_chars": 420,
+  "descr_chars": 28912,
+  "name": "（重制版）【日式史诗西幻·JRPG】自初火至门扉｜奥尔德兰年代记",
+  "weighted": 50
+ },
+ "mods": [
+  {
+   "file": "Mod_月银纪卷.json",
+   "name": "奥尔德兰年代记｜月银纪卷",
+   "short": "月银纪卷",
+   "entries": 1921,
+   "bytes": 9516517,
+   "css_chars": 557591,
+   "game": "moon",
+   "role": "卷",
+   "css": "内嵌"
+  },
+  {
+   "file": "Mod_纷争纪卷.json",
+   "name": "奥尔德兰年代记｜纷争纪卷",
+   "short": "纷争纪卷",
+   "entries": 1920,
+   "bytes": 9923962,
+   "css_chars": 149,
+   "game": "strife",
+   "role": "卷",
+   "css": "外链"
+  },
+  {
+   "file": "Mod_山铜纪卷.json",
+   "name": "奥尔德兰年代记｜山铜纪卷",
+   "short": "山铜纪卷",
+   "entries": 1863,
+   "bytes": 9462498,
+   "css_chars": 149,
+   "game": "bronze",
+   "role": "卷",
+   "css": "外链"
+  },
+  {
+   "file": "Mod_迷宫纪前传卷.json",
+   "name": "奥尔德兰年代记｜迷宫纪前传卷",
+   "short": "迷宫纪前传卷",
+   "entries": 1945,
+   "bytes": 11431047,
+   "css_chars": 146,
+   "game": "pre",
+   "role": "卷",
+   "css": "外链"
+  },
+  {
+   "file": "Mod_此刻·扩展.json",
+   "name": "奥尔德兰年代记｜此刻·扩展",
+   "short": "此刻·扩展",
+   "entries": 541,
+   "bytes": 2097077,
+   "css_chars": 0,
+   "game": "now",
+   "role": "扩展"
+  },
+  {
+   "file": "Mod_结算.json",
+   "name": "奥尔德兰年代记｜结算",
+   "short": "结算",
+   "entries": 1,
+   "bytes": 3458,
+   "css_chars": 0,
+   "game": null,
+   "role": "模组",
+   "src": "奥尔德兰模组_结算_12-07.json",
+   "css": null
+  },
+  {
+   "file": "Mod_千风原.json",
+   "name": "奥尔德兰年代记｜千风原",
+   "short": "千风原",
+   "entries": 7,
+   "bytes": 33664,
+   "css_chars": 0,
+   "game": null,
+   "role": "模组",
+   "src": "奥尔德兰模组_千风原_12-06.json",
+   "css": null
+  },
+  {
+   "file": "Mod_相遇日记.json",
+   "name": "奥尔德兰年代记｜相遇日记",
+   "short": "相遇日记",
+   "entries": 1,
+   "bytes": 2910,
+   "css_chars": 0,
+   "game": null,
+   "role": "模组",
+   "src": "奥尔德兰模组_相遇日记_12-05h.json",
+   "css": null
+  },
+  {
+   "file": "Mod_跨纪的人.json",
+   "name": "奥尔德兰年代记｜跨纪的人",
+   "short": "跨纪的人",
+   "entries": 947,
+   "bytes": 8344447,
+   "css_chars": 830432,
+   "game": null,
+   "role": "模组",
+   "src": "奥尔德兰模组_跨纪的人_12-07.json",
+   "css": "内嵌"
+  }
+ ],
+ "files": [
+  {
+   "file": "单卡_整卡.json",
+   "kind": "卡",
+   "what": "整卡（外壳加卡里的世界书）",
+   "entries": 2355,
+   "bytes": 11214780,
+   "sha256": "a0102586524eb8441a2bf20138e43bc1d6ca4d38f9c220a9f1496b08c72c1d3a"
+  },
+  {
+   "file": "单卡_小底卡.json",
+   "kind": "卡·退路",
+   "what": "小底卡（外壳，常驻 7 条）",
+   "entries": 7,
+   "bytes": 835526,
+   "sha256": "63f2bcfb47110f059dc311cf631e80e7eabda661f642c212ae691716df5fdfce"
+  },
+  {
+   "file": "单卡_世界书_第1份.json",
+   "kind": "卡·退路",
+   "what": "卡的世界书第 1 份（导完累计 1218 条）",
+   "entries": 1211,
+   "bytes": 4818969,
+   "sha256": "d75f1071d396bd9e19af06839fead13d2733a3dcd34d437ad979bc9cde685f04"
+  },
+  {
+   "file": "单卡_世界书_第2份.json",
+   "kind": "卡·退路",
+   "what": "卡的世界书第 2 份（导完累计 2210 条）",
+   "entries": 992,
+   "bytes": 4821833,
+   "sha256": "2e791651804150c13f0ed108bb3c97279d7824300a1b79e41b6b64f7a8f0002a"
+  },
+  {
+   "file": "单卡_世界书_第3份.json",
+   "kind": "卡·退路",
+   "what": "卡的世界书第 3 份（导完累计 2355 条）",
+   "entries": 145,
+   "bytes": 738500,
+   "sha256": "f62c1add0487f2fd9d1ca791482b2ebe286f556bbba35d43a4597f24e446605b"
+  },
+  {
+   "file": "Mod_月银纪卷.json",
+   "kind": "Mod",
+   "what": "月银纪（最早的一万年：祭火、万兽、诸国、萨尔维斯）",
+   "entries": 1921,
+   "bytes": 9516517,
+   "sha256": "36b1b34e724b47dff07bf904ba44b69aa8e1c7c62dc52b7c1b17e82144c104d2"
+  },
+  {
+   "file": "Mod_纷争纪卷.json",
+   "kind": "Mod",
+   "what": "纷争纪（神与魔神的一万年，长垒）",
+   "entries": 1920,
+   "bytes": 9923962,
+   "sha256": "2a23b5763c0124b19138385c3fb83574a318a3ac3cba4f46b0556943573be02b"
+  },
+  {
+   "file": "Mod_山铜纪卷.json",
+   "kind": "Mod",
+   "what": "山铜纪（双王与七城的九百年）",
+   "entries": 1863,
+   "bytes": 9462498,
+   "sha256": "923487f3071b9223cbf4e4115aa5d07ee5fba2c88ac8b4f61bdf6e097b7b98af"
+  },
+  {
+   "file": "Mod_迷宫纪前传卷.json",
+   "kind": "Mod",
+   "what": "迷宫纪前传（2 到 1000 年：探井到黑潮）",
+   "entries": 1945,
+   "bytes": 11431047,
+   "sha256": "4e6d40d3b11097ea6360fd64f32032735f015362db91dcf17cb4a1e4b5bfd578"
+  },
+  {
+   "file": "Mod_此刻·扩展.json",
+   "kind": "Mod",
+   "what": "迷宫纪 1001 年的扩展（命星详录、支线、羁绊、志书、生活技能）。不开也能玩，开了内容更全",
+   "entries": 541,
+   "bytes": 2097077,
+   "sha256": "48e632c94f1d91298db19f9eea431aebbc17463308906d55ad9b3f9a276908e6"
+  },
+  {
+   "file": "Mod_结算.json",
+   "kind": "Mod",
+   "what": "模组「结算」的世界书（显示正则在卡里，样式也在卡里）",
+   "entries": 1,
+   "bytes": 3458,
+   "sha256": "9dfc88b58bbd475b6948ea0e104ecc3b5df7cd79026ac6d48c06c727bd920ff9"
+  },
+  {
+   "file": "Mod_千风原.json",
+   "kind": "Mod",
+   "what": "模组「千风原」的世界书（显示正则在卡里，样式也在卡里）",
+   "entries": 7,
+   "bytes": 33664,
+   "sha256": "d18b602f62f6e583c423c8cc27d38582b64afe4549c0fdd35168372f670f5b6b"
+  },
+  {
+   "file": "Mod_相遇日记.json",
+   "kind": "Mod",
+   "what": "模组「相遇日记」的世界书（显示正则在卡里，样式也在卡里）",
+   "entries": 1,
+   "bytes": 2910,
+   "sha256": "ade5bf11a34c4dd20dbcaa18dcea07231d6e6545267be0c9594ded5bb71c03d1"
+  },
+  {
+   "file": "Mod_跨纪的人.json",
+   "kind": "Mod",
+   "what": "模组「跨纪的人」的世界书（显示正则在卡里，立绘表在这个 Mod 的样式里）",
+   "entries": 947,
+   "bytes": 8344447,
+   "sha256": "f20ebba12c331e9ee43f6416179ca8a9c3e18927de5533e3b15864e4a0672e4d"
+  }
+ ],
+ "sim": {
+  "made": "2026-12-06 23:32",
+  "step": 1,
+  "copies": 10095,
+  "tests": 159417047,
+  "anchored_diff": 0,
+  "cross_diff": 0,
+  "bare_diff": 0,
+  "uncovered": 0,
+  "re2_bad": 0
+ },
+ "skipped": 0,
+ "notes": [],
+ "problems": []
+}

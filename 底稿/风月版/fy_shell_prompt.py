@@ -160,6 +160,72 @@ def build(card_key, eras, rili_card):
     return {'pre_pt': pre_pt, 'ptx': rili_card['prompt']['headPrompt'], 'posttxt': rear, 'wb': wb, 'heads': heads, 'acct': acct}
 
 
+# ---- 12-07 单卡（五纪都认的那一张，键 all） ----
+# 主提示词的源稿 11-28 重写成八节（01 角色声明 到 08 单轮协议），本来就是五纪通用的写法：01 进 pre_pt，02 到 08 各一条常驻世界书（钥匙怎么都中）。
+# 各纪的常驻不放进外壳：切卷那一头（fy_uni.py）把文件夹「40·X纪｜常驻与时钟」里的条目照纪带进来，纪元的锚在它们的钥匙里。
+# 只做风月这个平台的改动，不做“单纪的卡里说别纪”的那一类改写。
+CONST_ALL = [('02', '# 世界与知情', 12, 1, '[\\s\\S]+'), ('03', '# 统一运行驱动', 18, 1, '[\\s\\S]{1,}'), ('04', '# 检定、结算与记忆', 20, 1, '[\\s\\S]{2,}'),
+             ('05', '# 输出驱动·骨架（常驻·内部规格）', 24, 1, '[\\s\\S]{2,}'), ('06', '# 正文输出档位（常驻·三档）', 48, 2, '[\\s\\S]{3,}'),
+             ('07', '# 正文怎么写', 49, 2, '[\\s\\S]{4,}'), ('08', '# 单轮协议（承接·口径）', 66, 2, '[\\s\\S]{5,}')]
+PT_LIMIT = 30000      # 平台：卡的提示词（pre_pt）至多三万字
+WB_LIMIT = 40000      # 世界书一条内容至多四万字
+# 平台的改动：（哪一节, 说明, 原句, 新句）
+EDITS_ALL = [('05', '分支点不了（这个平台回复里的东西点不动）', '玩家点击后就会直接填入输入框，因此要写成主角自己会说出口的那句话', '玩家会照着说或者自己改，因此要写成主角自己会说出口的那句话')]
+# --no-dice：世界书那一头不带加权的骰条目（平台的概率模式不管用的时候）。源稿里本来就有“提示里没有命运骰的回合不写 §骰、直接按实力判定”那一句，
+# 11-28 那五张就是靠它（没改过提示词）；这里把头一句“每一轮都会附上”改实，免得模型等骰
+EDITS_NODICE = [('04', '这一张不掷命运骰', '每一轮的提示里都会附上六颗命运骰（d20，写成 本轮第一颗命运骰：n）。',
+                 '这一张卡的提示里平时不附命运骰，照下面“提示里没有命运骰的回合”那一句办：不写 §骰 那一行，直接按实力判定，不自行编造点数。哪一轮的提示里真带着六颗命运骰（d20，写成 本轮第一颗命运骰：n），才照下面抄骰的规矩办。')]
+REAR_OLD = ('面板、角色、见闻和记忆也是这样。', '面板、角色、见闻和记忆也是这样，历史里带标签的旧回复不要照抄。')      # 线上老档里还有带标签的旧回复，发给模型的历史里是原样的 HTML
+
+
+def build_all(rili_card, dice=True):
+    """单卡的提示词。返回 {pre_pt, ptx, posttxt, wb, heads, acct}，跟 build() 一个样子"""
+    names = PSRC.parts()
+    sec = {n[:2]: PSRC._read(n) for n in names}
+    assert sorted(sec) == ['01', '02', '03', '04', '05', '06', '07', '08'], sorted(sec)
+    assert ''.join(sec[k] for k in sorted(sec)) == PSRC.system()
+    assert sec['01'].startswith('# 角色声明\n'), sec['01'][:20]
+    for k, head, _, _, _ in CONST_ALL:
+        assert sec[k].startswith(head + '\n'), (k, sec[k][:30])
+    acct = {'改': [], '提醒': []}
+    for k, what, a, b in EDITS_ALL + ([] if dice else EDITS_NODICE):
+        sec[k] = once(sec[k], a, b, what)
+        acct['改'].append(what)
+    rear = PSRC.rear()
+    if rear.count(REAR_OLD[0]) == 1:
+        rear = rear.replace(*REAR_OLD)
+        acct['改'].append('后置词：历史里带标签的旧回复不要照抄')
+    else:
+        acct['提醒'].append('后置词里那一句认不出了，“旧回复不要照抄”没添上')
+    ptx = PSRC.head()
+    if ptx.strip() != (rili_card['prompt'].get('headPrompt') or '').strip():
+        acct['提醒'].append('前置词照源稿，跟日里全本那张卡里的不一样（源稿在打卡以后改过）')
+    wb, heads = [], []
+    for k, head, sort, depth, key in CONST_ALL:
+        wb.append(entry(key, sec[k].strip(), sort, depth))
+        heads.append(head)
+    pre_pt = sec['01'].strip()
+    allt = pre_pt + '\n' + '\n'.join(e['value'] for e in wb)
+    lost = [f for f in PSRC.formats(PSRC.system()) if f not in allt]
+    assert not lost, ('格式串少了', lost[:3])
+    tags = re.compile(r'<div|<details|<span|class=|data-arc|arc-(?:hud|prose|panel|boss|npc|memory|daily|bag|deed)|hud-meta')
+    for nm, t in [('pre_pt', pre_pt), ('posttxt', rear), ('ptx', ptx)] + [(h, e['value']) for h, e in zip(heads, wb)]:
+        assert not tags.search(t), ('提示词里有旧写法', nm, tags.search(t).group(0))
+    assert len(pre_pt) <= PT_LIMIT, ('pre_pt 过了平台的上限', len(pre_pt))
+    over = [(h, len(e['value'])) for h, e in zip(heads, wb) if len(e['value']) > WB_LIMIT]
+    assert not over, ('常驻条目过了一条四万字', over)
+    for w in ('点击', '点一下', '填入输入框', '填进输入框'):
+        for k in sorted(sec):
+            if w in sec[k]:
+                acct['提醒'].append('%s 节里还有「%s」（这个平台回复里的东西点不动）' % (k, w))
+    core = len(pre_pt) + len(ptx) + len(rear) + sum(len(e['value']) for e in wb)
+    acct.update({'pre_pt': len(pre_pt), 'pre_pt上限': PT_LIMIT, '常驻': [len(e['value']) for e in wb], '前置词': len(ptx), '后置词': len(rear),
+                 '每轮常驻合计': core, '每轮常驻合计说明': '外壳这几样加起来（pre_pt、前后置词、七条常驻）；这一局那一纪的常驻（切卷那一头带的）另算',
+                 '命运骰': ('真掷：提示词照日里原样（骰是平台掷的，模型只抄）。六颗骰和骰表那几条加权条目由切卷那一头写成概率模式带进卡' if dice
+                           else '不掷（--no-dice）：04 头一句改成平时不附骰点、照“没有命运骰的回合”直接判；世界书那一头别带加权的骰条目')})
+    return {'pre_pt': pre_pt, 'ptx': ptx, 'posttxt': rear, 'wb': wb, 'heads': heads, 'acct': acct}
+
+
 # ---- 钥匙自己验一遍（Python 的 re 跟 RE2 在这几条用到的写法上是一个意思；RE2 不认的前后顾、反向引用这里没有） ----
 def selftest():
     import random

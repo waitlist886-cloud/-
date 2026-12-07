@@ -5,6 +5,9 @@
 #     --ver      版本记号，写进文件名和清单
 #     --split    各纪的卷拆成“本篇”“扩展”两个 Mod（Mod 传不了九兆上下的大文件时用；扩展是 fy_uni.EXT 那几个文件夹）
 #     --no-prob  不带加权条目（平台的概率模式不通的时候用；外壳那一头要照 --no-dice 出）
+#     --css auto|inline|import   各卷的样式（那一纪的立绘表和地图页，外壳那一头出的 卷样式_<纪>.css）怎么带：
+#                inline 原文嵌进 Mod 的 custom_css；import 只写一行 @import（同一份内容外壳已经推上图床，地址在接口文件里）；
+#                auto（默认）嵌了以后这个 Mod 不过 MOD_INLINE 就嵌，过了写 @import
 #     --shell    外壳，默认 out/发布卡_风月_单卡/外壳/外壳_单卡.json；不在的时候拿 11-28 迷宫纪此刻那一张的外壳垫着把流水线跑通（清单里写明是垫的）
 # 出在 out/发布卡_风月_单卡/导入/：
 #   单卡_整卡.json                外壳加卡里的世界书，整张不过 11MB 才出
@@ -20,6 +23,7 @@ import json
 import os
 import re
 import sys
+import zipfile
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +39,7 @@ SHELL = os.path.join(BASE, '外壳', '外壳_单卡.json')
 SHELL_FALLBACK = os.path.join(ROOT, 'out', '发布卡_风月_四纪', '迷宫纪此刻', '外壳_迷宫纪此刻.json')
 DLC_DIR = os.path.join(ROOT, 'out', '发布卡_四纪大框', 'DLC')
 PART = int(4.6 * 1048576)
+MOD_INLINE = 10 * 1000 * 1000
 WHOLE = 11 * 1048576
 FIELDS = ['group', 'match_type', 'key', 'key_region', 'value_type', 'value', 'value_configs', 'value_region', 'sort', 'depth', 'probability', 'enable']
 SERIES = '奥尔德兰年代记'
@@ -84,9 +89,18 @@ def mod_obj(wb, css=''):
     return collections.OrderedDict(pre_text='', post_text='', pre_prompt='', custom_css=css, world_book=wb, regex_replaces=[])
 
 
-def vol_css(tag):
-    p = os.path.join(BASE, '外壳', '卷样式_%s.css' % tag)
-    return open(p, encoding='utf-8').read() if os.path.exists(p) else None
+def vol_css(tag, iface=None, mode='auto', body=0):
+    """这一卷的样式。返回 (写进 custom_css 的字, 怎么带的)；外壳那一头没出这一份就是 (None, None)。body 是这个 Mod 不算样式的大小。"""
+    name = '卷样式_%s.css' % tag
+    p = os.path.join(BASE, '外壳', name)
+    if not os.path.exists(p):
+        return None, None
+    css = open(p, encoding='utf-8').read()
+    url = (((iface or {}).get('卷样式') or {}).get(name) or {}).get('地址')
+    if mode == 'import' or (mode == 'auto' and body + len(css.encode('utf-8')) > MOD_INLINE):
+        assert url, ('接口文件里没有这一份卷样式的图床地址', name)
+        return '@import url("%s");\n' % url, '外链'
+    return css, '内嵌'
 
 
 def convert_mod(ctx, path, probs):
@@ -118,6 +132,8 @@ def main():
         return dflt
     ver = opt('--ver', datetime.datetime.now().strftime('%m-%d'))
     shell_p = opt('--shell', SHELL)
+    css_mode = opt('--css', 'auto')
+    assert css_mode in ('auto', 'inline', 'import'), '用法见文件头'
     split = '--split' in argv
     no_prob = '--no-prob' in argv
     probs, notes = [], []
@@ -208,6 +224,12 @@ def main():
     # 各纪的卷
     mods = []
 
+    def css_for(tag, name, wbk):
+        css, how = vol_css(tag, iface, css_mode, nbytes(mod_obj(wbk)))
+        if css is None:
+            notes.append('《%s》没带样式（外壳那一头的 卷样式_%s.css 还没出）：这一纪的立绘和地图页样式要靠卡里带（外壳 --por-in-card）。' % (name, tag))
+        return css, how
+
     def put_mod(fname, name, wbk, css, what, extra=None):
         if len(wbk) > L.LIMIT_N:
             probs.append('%s 的世界书 %d 条，过了 5000 条' % (name, len(wbk)))
@@ -223,26 +245,25 @@ def main():
         marker = collections.OrderedDict(group='40·载卷', match_type=3, key=mk['key'], key_region=mk['key_region'], value_type=0, value=MARK_VALUE % (vol, vol),
                                          value_configs=[], value_region=1, sort=mk['sort'], depth=mk['depth'], probability=100, enable=True)
         ents = [x for x in parts[part] if not (no_prob and x['value_type'] == 1)]
-        css = vol_css(tag)
-        if css is None:
-            notes.append('《%s》没带样式（外壳那一头的 卷样式_%s.css 还没出）：这一纪的立绘和地图页样式要靠卡里带（外壳 --por-in-card）。' % (vol, tag))
         if split:
-            main_ = [clean(x) for x in ents if L.folder_no(x_src(lb, x)) not in U.EXT]
+            main_ = [marker] + [clean(x) for x in ents if L.folder_no(x_src(lb, x)) not in U.EXT]
             ext_ = [clean(x) for x in ents if L.folder_no(x_src(lb, x)) in U.EXT]
-            put_mod('Mod_%s_本篇.json' % vol, vol + '·本篇', [marker] + main_, css, '%s（本篇：常驻以外的骨干）' % blurb, dict(game=g, role='本篇'))
+            css, how = css_for(tag, vol, main_)
+            put_mod('Mod_%s_本篇.json' % vol, vol + '·本篇', main_, css, '%s（本篇：常驻以外的骨干）' % blurb, dict(game=g, role='本篇', css=how))
             put_mod('Mod_%s_扩展.json' % vol, vol + '·扩展', ext_, '', '%s（扩展：命星详录、支线、羁绊、神谱、志书）' % blurb, dict(game=g, role='扩展'))
         else:
-            put_mod('Mod_%s.json' % vol, vol, [marker] + [clean(x) for x in ents], css, blurb, dict(game=g, role='卷'))
+            wbk = [marker] + [clean(x) for x in ents]
+            css, how = css_for(tag, vol, wbk)
+            put_mod('Mod_%s.json' % vol, vol, wbk, css, blurb, dict(game=g, role='卷', css=how))
     put_mod('Mod_此刻·扩展.json', '此刻·扩展', [clean(x) for x in parts[U.NOWX]], '', '迷宫纪 1001 年的扩展（命星详录、支线、羁绊、志书、生活技能）。不开也能玩，开了内容更全',
             dict(game='now', role='扩展'))
     # 日里那四个模组的世界书
     for name, head, tag in MODS:
         path = newest(head)
         wbk = convert_mod(ctx, path, probs)
-        css = vol_css(tag) if tag else ''
-        if tag and css is None:
-            notes.append('《%s》没带样式（卷样式_%s.css 还没出）。' % (name, tag))
-        put_mod('Mod_%s.json' % name, name, wbk, css, '模组「%s」的世界书（显示正则和样式在卡里）' % name, dict(game=None, role='模组', src=os.path.basename(path)))
+        css, how = css_for(tag, name, wbk) if tag else ('', None)
+        put_mod('Mod_%s.json' % name, name, wbk, css, '模组「%s」的世界书（显示正则在卡里%s）' % (name, '，立绘表在这个 Mod 的样式里' if tag else '，样式也在卡里'),
+                dict(game=None, role='模组', src=os.path.basename(path), css=how))
 
     man = collections.OrderedDict(
         ver=ver, made=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), shell=os.path.relpath(shell_p, ROOT).replace(os.sep, '/'), shell_fallback=fallback,
@@ -258,6 +279,13 @@ def main():
         json.dump(man, f, ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, '导入说明.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(readme(man))
+    # 头一批（卡和月银纪卷，用户：先出这两样，导进去玩一段再出别的）
+    if whole_name and not probs and not fallback and not split:
+        zp = os.path.join(OUT, '单卡加月银纪卷_%s.zip' % ver)
+        with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for fn in [whole_name, 'Mod_月银纪卷.json', '单卡_小底卡.json'] + [f['file'] for f in files if f['file'].startswith('单卡_世界书_')] + ['导入说明.md']:
+                z.write(os.path.join(OUT, fn), fn)
+        print('头一批的包：%s %.2f MB' % (os.path.relpath(zp, ROOT).replace(os.sep, '/'), os.path.getsize(zp) / 1048576))
     mb = lambda b: b / 1048576
     print('卡：常驻 %d ＋ 世界书 %d ＝ %d 条，整卡 %.2f MB%s；显示正则 %d 条' % (len(res), len(card_lore), total, mb(wb), '' if whole_name else '（过 11MB，没出整卡）',
                                                                  man['card']['regex_rp']))
@@ -286,7 +314,8 @@ def readme(m):
     W += ['## 这一包里有什么', '', '| 文件 | 是什么 | 条数 | 大小 |', '|---|---|---|---|']
     for f in m['files']:
         W.append('| `%s` | %s | %d | %s MB |' % (f['file'], f['what'], f['entries'], mb(f['bytes'])))
-    W += ['', '卡的世界书 %d 条（外壳常驻 %d、内容 %d，其中概率模式 %d 条），显示正则 %d 条。' % (c['total'], c['resident'], c['lore'], c['weighted'], c['regex_rp']), '']
+    W += ['', '卡的世界书 %d 条（外壳常驻 %d、内容 %d，其中概率模式 %d 条），显示正则 %d 条。' % (c['total'], c['resident'], c['lore'], c['weighted'], c['regex_rp']),
+          '卡名眼下是草稿：`%s`。简介也是草稿（开头一段说这一张带什么、别的纪开哪一卷，后头照日里那一张的题诗）。你定了在平台上直接改就行。' % (c.get('name') or ''), '']
     W += ['## 先后（照这个试）', '',
           '1. **先在一张私有的新卡上试**，别直接动线上那张。新建私有卡，导入 `%s`，保存。' % (c['whole'] or '单卡_小底卡.json'),
           ('   存不住（超时）的话换退路：导 `单卡_小底卡.json`，再到世界书里【导入模板】把 `单卡_世界书_第N份.json` 照号一份一份导，导一份存一回。' if c['whole'] else
@@ -297,10 +326,12 @@ def readme(m):
           '4. 在 Mod 里启用《月银纪卷》，新开一段对话，从简介页翻月银纪那一本建档开局。回复正常、人物地点醒得了，就通了。',
           '5. 故意不开《月银纪卷》再开一局月银纪：头一轮正文最前头应当有一句提醒去启用它（载卷检查）。',
           '6. 都对了，再覆盖线上那张卡、把别的卷传上去。', '',
-          '## 各个 Mod', '', '| 文件 | 建议的名字 | 条数 | 大小 | 什么时候开 |', '|---|---|---|---|---|']
+          '## 各个 Mod', '', '| 文件 | 建议的名字 | 条数 | 大小 | 样式 | 什么时候开 |', '|---|---|---|---|---|---|']
     when = {'卷': '玩这一纪的时候开', '本篇': '玩这一纪的时候开（必开）', '扩展': '想要更全的内容再开', '模组': '想要这个功能就开，五纪通用'}
     for x in m['mods']:
-        W.append('| `%s` | %s | %d | %s MB | %s |' % (x['file'], x['name'], x['entries'], mb(x['bytes']), when[x['role']]))
+        W.append('| `%s` | %s | %d | %s MB | %s | %s |' % (x['file'], x['name'], x['entries'], mb(x['bytes']), x.get('css') or '没有', when[x['role']]))
+    W += ['', '- 样式那一栏：各纪的立绘表和地图页样式跟着那一纪的卷走（卡里只带通用的大框和 1001 年的）。“内嵌”是原文写在 Mod 的样式格里；'
+          '“外链”是只写一行 @import、内容在图床上（嵌进去这个 Mod 就过十兆的才这样）。Mod 的样式要是挂不上，那一纪的立绘和地图页出不来，别的不受影响，告诉我换成全并进卡的那一种。']
     W += ['', '- 玩哪一纪开哪一卷，不用全开。卷跟卷的钥匙互不相交，同时开着几卷也不会串纪、不会重。',
           '- 迷宫纪 1001 年不用开卷，卡自己带着；《此刻·扩展》开了内容更全。',
           '- 平台的规矩：作品已有显示正则时，Mod 里的正则不生效。所以结算、千风原、相遇日记、跨纪的人这四个的显示正则和样式都在卡里，Mod 里只有世界书（教模型怎么写的那一条）。没开对应的 Mod，卡里那几组正则碰不到东西，不碍事。',
@@ -313,7 +344,12 @@ def readme(m):
             '细目在 out/发布卡_风月_单卡/转换/对账.md。', '']
     else:
         W += ['还没跑。', '']
-    W += ['## 没在真平台上验过的', '',
+    W += ['## 覆盖线上那张卡的时候', '',
+          '- 先把线上那张导出一份留底。私有新卡上都走通了，再到线上那张的编辑页导入整卡覆盖，导完看一眼世界书是不是正好 %d 条（原来的还在、重了份就清掉重导）。' % c['total'],
+          '- 线上那张卡上你自己改过的地方这一包没有并进来（提示词里拿掉的身份那一句和成年那两节、九位旅伴体态那一行）。要的话覆盖以后在新卡上再改一回。',
+          '- 老玩家的存档跟着卡走，接着聊就行；头一轮点快捷指令「旧档转换」让模型照新样子重写状态。老凭证（头一行没有“纪元：”）照旧认，算 1001 年的局。',
+          '- 原来按纪拆的另外四张（月银纪、纷争纪、山铜纪、前传）要是发过，存档拿到这一张里读档、开对应的卷接着走。', '',
+          '## 没在真平台上验过的', '',
           '- Mod 的世界书认不认正则钥匙、跟卡是不是连着扫（探针第一轮在测）。不认的话各卷整个不醒，要换分法。',
           '- Mod 能传多大（探针第二轮）。传不上去就用 `--split` 重打，一纪拆成“本篇”“扩展”两个。',
           '- 卡的世界书“概率模式”（命运骰、种子、骰表 %d 条）。不通的话用 `--no-prob` 重打，外壳照 `--no-dice` 出。' % c['weighted'],

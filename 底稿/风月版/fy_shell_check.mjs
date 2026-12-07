@@ -21,12 +21,15 @@ const LWRE = /<span class="lw"><span class="w0">([^<]*)<\/span><span class="wm">
 const normO = (t) => t
   .replace(/<style>[\s\S]*?<\/style>/g, '')
   .replace(UP, (m, a) => '--' + a.toUpperCase())
-  .replace(/ data-action="set-textinput" data-value="[^"]*"/g, '')
-  .replace(LWRE, (...g) => g[D.lw]);
+  .replace(/<link[^>]*>/g, '')
+  .replace(/ data-action="(?:set|append)-textinput" data-value="[^"]*"/g, '')
+  .replace(LWRE, (...g) => (D.lw ? g[D.lw] : g[0]));      // 单卡（lw 空着）四格照留
 const normA = (t) => t
   .replace(/<i class="sz-hh" data-h="[^"]*"><\/i>/g, '')
-  .replace(/ data-pc="[^"]*"/g, '')
-  .replace(/ data-pcu="1" style="--U[^"]*"/g, '');
+  .replace(/<div class="sz-eram [^>]*><\/div>/g, '')                                    // 单卡：认纪的旁记（日里那头是打卡时添的，原样的规则里没有）
+  .replace(/ data-pcu="1" style="--UFC:url\('[^']*'\);--UAR:url\('[^']*'\);/g, ' style="')    // 浮栏那一格本来就有行内样式，地址写在它前头
+  .replace(/ data-pcu="1" style="--U[^"]*"/g, '')
+  .replace(/ data-npu="1" style="--UNP[^"]*"/g, '');
 const MARK = /[ⒽⓁⓃⓅⒸⓎⓆⓔⓩ]/;
 const firstDiff = (a, b, x, y) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return `@${i} ${x}「${a.slice(Math.max(0, i - 50), i + 70)}」 ${y}「${b.slice(Math.max(0, i - 50), i + 70)}」`; };
 let cuts = 0, maxMs = 0, maxFile = '', nA = 0, nB = 0, leak = 0, nSkip = 0;
@@ -42,7 +45,7 @@ for (let f of inputs) {
   if (ms > maxMs) { maxMs = ms; maxFile = name; }
   const b = run(ref, src, 'front-end');
   if (a !== b) { bad++; console.log('甲 显示不一样', name, firstDiff(a, b, '风月', '日里写法')); }
-  if (/§(?:底座|面板|角色|记忆|见闻|物品|能力|伟业|装备)｜/.test(a) || /[ⓔⓩⓟⓛⓚⓜⓝⓠⓨⓑⓓⓖⓡⓙⓐⓒⓦⓧ]/.test(a)) { leak++; console.log('甲 展开以后还剩记录或记号', name, (a.match(/.{0,30}(?:§(?:底座|面板|角色|记忆|见闻|物品|能力|伟业|装备)｜|[ⓔⓩⓟⓛⓚⓜⓝⓠⓨⓑⓓⓖⓡⓙⓐⓒⓦⓧ]).{0,30}/) || [''])[0].replace(/\n/g, '⏎')); }
+  if (/§(?:底座|面板|角色|记忆|见闻|物品|能力|伟业|装备|MOD|家业|宠|判|在场)｜/.test(a) || /[ⓔⓩⓟⓛⓚⓜⓝⓠⓨⓑⓓⓖⓡⓙⓐⓒⓦⓧ]/.test(a)) { leak++; console.log('甲 展开以后还剩记录或记号', name, (a.match(/.{0,30}(?:§(?:底座|面板|角色|记忆|见闻|物品|能力|伟业|装备)｜|[ⓔⓩⓟⓛⓚⓜⓝⓠⓨⓑⓓⓖⓡⓙⓐⓒⓦⓧ]).{0,30}/) || [''])[0].replace(/\n/g, '⏎')); }
   if (/<style|data-action|<link/.test(a)) { bad++; console.log('甲 展开出来有平台会拿掉的东西', name); }
   const p = runFy(src, 'persist');
   const q = run(ref, src, 'back-end');

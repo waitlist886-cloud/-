@@ -34,8 +34,16 @@ import old_css_trim as OT       # noqa: E402
 
 REPO = 'waitlist886-cloud/aldran-img'
 BRANCH = 'fy_css'
+# 12-07 单卡：fy_css 那一支攒到 44.8MB 了（三十五份旧文件都留着），再添就过镜像一个包 50MB 的线（过了线没人取过的新文件回 403，见 CLAUDE.md 12-07 图床那一条），
+# 单卡的样式另开一支。这一支再满了照样往后换（fy_css3…），老卡钉在老提交上照旧取得到。
+BRANCH_UNI = 'fy_css2'
+CAP = 45 * 1024 * 1024
 MAN = os.path.join(HERE, 'fy_css_manifest.json')
 PFX = '#installedBuiltInCss'
+SAFE = ':not(#__z)'      # 卷样式的权重：见 scoped() 的说明
+CDN = os.path.join(ROOT, '底稿', '状态栏', '外链样式')
+VOLS = ('moon', 'strife', 'bronze', 'pre')
+MAP_OF = {'moon': 'moon', 'strife': 'strife', 'bronze': 'bronze', 'pre': 'maze'}      # 这一纪的地图页样式 大框/era_map/map_<键>.css（前传那一张的键是 maze）
 ERAS = ('moon', 'strife', 'bronze', 'pre', 'maze')
 R_FY = '.markdown-body:has(.sz-hud)'
 FY_BASE = os.path.join(ROOT, 'src', 'fengyue_底卡_20261104.json')    # 线上那张卡原来带的旧样式从这里取（跟 make_fy_card.py 一个底）
@@ -198,16 +206,56 @@ def pager_css():
 
 # ---------------- 主角立绘：预设表（回复里挂 data-pc="族属-性别-体格"），自己贴的图读行内的变量 ----------------
 def pc_css():
+    """12-03 起日里那头预设的立绘一个预设一条规则认 data-pc（pc_portrait.css_lines，打卡时接在样式末尾），四处都挂：对话框、浮栏那一格、检定面板、面板人形，这里原样用。
+    自己贴图地址的：日里是往回复里写一段 <style>（照名字认主角），风月不许，显示正则改成给那四处挂 data-pcu 和行内变量（fy_shell_rules.PC_URL、PC_DOLL），
+    这里照日里那一段的声明给图。同行者自己贴地址的同理（data-npu，只有同行页那张卡）。行内变量在后头统一换成大写"""
     import pc_portrait as PC
-    out = []
-    for nm, u in sorted(PC.presets().items()):
-        k = nm.replace('·', '-')
-        art = ';--art:url("%s")' % u['art'] if u['art'] else ''
-        out.append('%s :is(.sz-say,.jg-w.jg-pc)[data-pc="%s"]{--face:url("%s")%s;--por:url("%s");--init:none}' % (R_FY, k, u['face'], art, u['por']))
-        out.append('%s .sz-doll-fig[data-pc="%s"]{--pcd:url("%s");--pcsz:auto 100%%;--pcon:1%s;--por:url("%s");--pczd:block}' % (R_FY, k, u['por'], art, u['por']))
-    out.append('%s :is(.sz-say,.jg-w.jg-pc)[data-pcu]{--face:var(--ufc);--fsz:cover;--fx:1!important;--fy:0!important;--init:none;--art:var(--uar);--por:none}' % R_FY)
-    out.append('%s .sz-doll-fig[data-pcu]{--pcd:var(--udl);--pcsz:contain;--pcon:0;--art:var(--udl);--por:none;--pczd:block}' % R_FY)
-    return '\n'.join(out), len(out) // 2 - 1
+    out = list(PC.css_lines())
+    n = len(out)
+    assert n > 100 and all(x.startswith(':is(.sz-say,.sz-pfc,.jg-w,.sz-doll-fig)[data-pc="') for x in out), '预设立绘那几行的写法变了'
+    out.append(':is(.sz-say,.sz-pfc,.jg-w)[data-pcu]{--face:var(--ufc)!important;--fsz:cover!important;--fx:1!important;--fy:0!important;--init:none!important;--art:var(--uar)!important;--por:none!important}')
+    out.append('.sz-doll-fig[data-pcu]{--pcd:var(--udl)!important;--pcsz:contain!important;--pcon:0!important;--art:var(--udl)!important;--por:none!important;--pczd:block!important}')
+    out.append('.sz-npc[data-npu]{--por:var(--unp)!important;--face:var(--unp)!important;--art:var(--unp)!important;--fsz:cover!important;--fx:1!important;--fy:0!important;'
+               '--init:none!important;--ot:block!important;--pw:auto!important;--p0:50%!important;--pk:0%!important;--oc:0!important}')
+    return '\n'.join(out), n
+
+
+# ---------------- 12-01 以后日里那一份多出来的几种整页写法 ----------------
+def newforms(t):
+    """has_scope.py（12-05）把挂在整页外壳上、后头还往下选的 :has() 改写过，入局页、功能轮另有几条写成 :root #conversation … 的，这里换成风月的结构；
+    settle_anim.py 给日里自己那层外壳的入场动画补的收尾那一条不要（风月的外壳是 shell_four 自己画的，带上它会把那一层的图挪了位置）"""
+    t = re.sub(r':root:has\(#conversation\):has\(\.sz-hud\)::before\{background-position:[^{}]*\}', '', t)
+    assert not re.search(r':root:has\(#conversation\)[^{},]*::(?:before|after)', re.sub(r'url\("data:[^"]*"\)', 'url()', t)), '日里外壳那一层的伪元素规则漏进来了'
+    t = t.replace(':root #conversation:has(.sz-hud) ', MF.ON + ' ')
+    t = t.replace(':root #conversation:not(:has(.sz-hud)) ', MF.SH + ':not(:has(.sz-hud)) ')
+    t = t.replace(':where(#conversation):has(.sz-zoom[open]) ', ':where(.chat-container):has(.sz-zoom[open]) ')
+    t = re.sub(r':root((?::not\(#__z\))+) ', lambda m: MF.SH + m.group(1) + ' ', t)
+    return t
+
+
+# ---------------- 日里那几个模组的样式（图床上那一份是照日里的规矩加过 .custom-styles 作用域的） ----------------
+def mod_css_text(item):
+    """item：{'文件': 名, '地址': 图床地址}（fy_shell_rules.mod_rules 从模组插 link 的那一条里读的）。本机 外链样式/out/ 有就读本机的（那个目录不进库），没有照地址取"""
+    p = os.path.join(CDN, 'out', item['文件'])
+    if os.path.exists(p):
+        return read(p)
+    req = urllib.request.Request(item['地址'], headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read().decode('utf-8').replace('\r\n', '\n')
+
+
+def unscope(css, what=''):
+    """拿掉日里的作用域前缀（每条选择器前头的 .custom-styles ），剩下的照 frame.css 那样再走一遍风月的换法"""
+    css = re.sub(r'/\*[\s\S]*?\*/', '', css)
+
+    def fn(sel, body):
+        out = []
+        for s in OT.split_sel(sel):
+            s = s.strip()
+            assert s.startswith('.custom-styles '), ('模组样式里有没带日里作用域的选择器', what, s[:120])
+            out.append(s[len('.custom-styles '):])
+        return (','.join(out), body)
+    return dump(walk(rules_of(css), fn))
 
 
 # ---------------- 外壳那一层：make_fy_css.shell() 是照迷宫纪一纪写的，四纪要用的另外几层在这里补 ----------------
@@ -237,13 +285,18 @@ def shell_four():
 
 
 # ---------------- 一张卡的样式（还没加前缀） ----------------
-def build(card_key, eras, names, ref_rules, keep_old=None):
-    """card_key：pre／now／moon／strife／bronze（拆以前的迷宫纪是 maze）；eras：这一张里的纪（头一个是默认的）；names：行内 style 里要换大写的变量；
+def build(card_key, eras, names, ref_rules, keep_old=None, uni=None):
+    """card_key：pre／now／moon／strife／bronze（拆以前的迷宫纪是 maze），单卡是 all；eras：这一张里的纪（头一个是默认的）；names：行内 style 里要换大写的变量；
     ref_rules：这一张卡的规则（日里写法，清旧样式时认活着的类名）；keep_old：线上那张卡的旧样式整段留着（顶替线上老卡的那一张，
-    11-25 夜起是此刻；不写照原来的认法，maze 留着）。返回 (样式, 账)"""
+    11-25 夜起是此刻；不写照原来的认法，maze 留着）。返回 (样式, 账)。
+    uni（只给单卡）：{'模组样式': {模组键: [{文件, 地址}]}（fy_shell_rules.mod_rules 给的，空着就是不带模组）, 'por_in_card': 各纪的立绘表、地图页、跨纪的人都并进卡,
+      'gate': 'mark'（各纪的立绘表认状态栏前头那枚 .sz-eram 记号，日里 12-04 的做法）或 'has'（照旧 :has(.sz-era.era-x)，11-25 那五张用的写法）}。
+      账里多 '卷'：{moon|strife|bronze|pre: 这一纪的立绘表加地图页样式}、'跨纪'：跨纪的人五份立绘表合起来（都还没加前缀；并进卡的时候是空的）"""
     import four_era_art as FA
     import mod_page as MP
     import fy_shell_rules as FR
+    ALL = card_key == 'all'
+    assert ALL == bool(uni is not None), '单卡要带 uni，别的卡不带'
     acct = {}
     frame = read(BIG, 'frame.css')
     banner = re.search(r'header>div:nth-child\(2\)::before\{[^}]*background:(url\("[^"]*"\))', frame).group(1)
@@ -260,26 +313,73 @@ def build(card_key, eras, names, ref_rules, keep_old=None):
     assert a < m0 < b < lab < art
     head = '\n'.join(ln.replace(MF.SH_OLD + '{', MF.SHF + '{') for ln in full[:a].split('\n'))
     k0 = eras[0]
-    parts = [head, '%s{%s}' % (MF.SHF, fm_vars(k0)), pager_css(), shell_four(), full[m0:b], full[lab:art], full[art:]]
+    art_sec = full[art:]
+    vols, xera = {}, ''
+    if ALL:
+        # 立绘那一段照纪拆开（css_cdn.split_era：整行带 :has(.sz-era…) 的规则照纪分，两纪共用的两边各放一份）。卡里留不认纪的（执政、认全名那一条）和 1001 年的；
+        # 别的四纪各跟自己那一纪的地图页样式出成一份“卷样式”，由那一纪的卷带着。认纪的写法：mark 是 .sz-eram 那枚同级记号，has 照旧
+        if CDN not in sys.path:
+            sys.path.insert(0, CDN)
+        import css_cdn as CC
+        art_main, art_era, n_era = CC.split_era(art_sec)
+        assert n_era > 2000 and all(art_era[e] for e in ERAS), n_era
+        assert ':has(.sz-era' not in art_main, '立绘那一段里还有没照纪分出去的规则'
+        gate = (lambda t, e: CC.era_strip(t, e)) if uni['gate'] == 'mark' else (lambda t, e: t)
+        assert uni['gate'] in ('mark', 'has'), uni['gate']
+        maps = {e: read(BIG, 'era_map', 'map_%s.css' % MAP_OF[e]) for e in VOLS}
+        acct['立绘照纪'] = {e: art_era[e].count('\n') + 1 for e in ERAS}
+        if uni['por_in_card']:
+            art_sec = (art_sec if uni['gate'] == 'has' else art_main + '\n' + '\n'.join(gate(art_era[e], e) for e in ERAS)) + '\n' + '\n'.join(maps[e] for e in VOLS)
+        else:
+            art_sec = art_main + '\n' + gate(art_era['maze'], 'maze')
+            vols = {e: gate(art_era[e], e) + '\n' + maps[e] for e in VOLS}
+    parts = [head, '%s{%s}' % (MF.SHF, fm_vars(k0)), pager_css(), shell_four(), full[m0:b], full[lab:art], art_sec]
     out = '\n'.join(parts)
     gx = 'calc(50% + var(--fm-win) / 2)'
-    for k, v in [('@THEME@', theme(k0, colors)), ('@IDLE@', MF.IDLE), ('@ONF@', MF.ONF), ('@ON@', MF.ON), ('@SC@', MF.SC), ('@CO@', MF.CO), ('@FT@', MF.FT), ('@FI@', MF.FI),
-                 ('@HD@', MF.HD), ('@AN@', MF.AN), ('@KB@', str(MF.KB)), ('@BOTH@', str(MF.BOTH)),
-                 ('@GEMFROM@', 'left %s top calc(var(--fm-hdr) + var(--fm-ftop) + 70px)' % gx), ('@GEMTO@', 'left %s bottom calc(var(--fm-dock) + 64px)' % gx),
-                 ('@BANNER@', banner), ('@R@', '.rili-markdown-renderer:has(.sz-hud)'), ('@L@', MF.L_NEW)]:
-        out = out.replace(k, v)
-    out = out.replace(MF.L_NEW, MF.L_ALL).replace(MF.L_REND, MF.L_ALL).replace(MF.R_OLD, MF.L).replace(MF.O_OLD, MF.O)
-    out = out.replace('.rili-markdown-renderer', MF.MD)
-    out = out.replace(MF.SH_OLD, MF.SH)
-    out = out.replace('.is-assistant', MF.AN)
+    place = [('@THEME@', theme(k0, colors)), ('@IDLE@', MF.IDLE), ('@ONF@', MF.ONF), ('@ON@', MF.ON), ('@SC@', MF.SC), ('@CO@', MF.CO), ('@FT@', MF.FT), ('@FI@', MF.FI),
+             ('@HD@', MF.HD), ('@AN@', MF.AN), ('@KB@', str(MF.KB)), ('@BOTH@', str(MF.BOTH)),
+             ('@GEMFROM@', 'left %s top calc(var(--fm-hdr) + var(--fm-ftop) + 70px)' % gx), ('@GEMTO@', 'left %s bottom calc(var(--fm-dock) + 64px)' % gx),
+             ('@BANNER@', banner), ('@R@', '.rili-markdown-renderer:has(.sz-hud)'), ('@L@', MF.L_NEW)]
+
+    def conv(t):
+        """日里的选择器换成风月的页面结构"""
+        for k, v in place:
+            t = t.replace(k, v)
+        t = newforms(t)
+        t = t.replace(MF.L_NEW, MF.L_ALL).replace(MF.L_REND, MF.L_ALL).replace(MF.R_OLD, MF.L).replace(MF.O_OLD, MF.O)
+        t = t.replace('.rili-markdown-renderer', MF.MD)
+        t = t.replace(MF.SH_OLD, MF.SH)
+        return t.replace('.is-assistant', MF.AN)
+
+    rx = FR.upvar_re(names)
+
+    def finish(t, what):
+        """行内变量换大写、去注释、图的占位换地址，再核一遍没有日里那一头的选择器"""
+        t = FR.upvar(t, rx)
+        t = re.sub(r'/\*[\s\S]*?\*/', '', t)
+        for fn, u in FA.URL.items():
+            if '__ART__/' + fn in t:
+                t = t.replace('__ART__/' + fn, u)
+        assert '__ART__' not in t, re.findall(r'__ART__/[^"]*', t)[:5]
+        bare = re.sub(r'url\("data:[^"]*"\)', 'url()', t)
+        for bad in [':root', '#conversation', '.is-user', 'rili-markdown', 'contain: layout', 'contain: size', 'header>', 'custom-styles']:
+            hit = [m.start() for m in re.finditer(re.escape(bad), bare)]
+            assert not hit, (what, bad, len(hit), bare[max(0, hit[0] - 80):hit[0] + 80])
+        assert not re.search(r'@[A-Z]{1,8}@', bare), (what, '还有没换掉的占位')
+        hit = MF_BAN.search(bare)
+        assert not hit, (what, '样式里有平台的屏蔽词', bare[max(0, hit.start() - 40):hit.end() + 40])
+        return t
+
+    out = conv(out)
     out = once(out, 'bottom:calc(var(--fm-dock) + 6px)', 'bottom:var(--fm-stk)', '页签的 sticky')
     out += '\n' + MF.hours('[data-item-index]', '.chat-container > .pt-24 > #customized-answer') + '\n'
-    # 迷宫纪那一张：前传的回复换前传的材质和主题
+    # 一张卡里不止一纪（单卡五纪；拆以前的迷宫纪那一张两纪）：默认照头一个纪；最新一对问答里的空记号（.sz-era.era-x，显示正则认年份落的）是哪一纪就换哪一纪的材质和主题，
+    # 最新一对没有状态栏（功能轮）的看列表里的（列表里只有一种纪才认；两种以上认不准，照默认）。跟认钟点一个路子。最新一对那几条带着 ID，权重高过看列表的
     if len(eras) > 1:
-        assert eras == ['maze', 'pre'], eras
         last = '.chat-container > .pt-24 > #customized-answer .sz-era.era-%s'
         sw = []
-        for k, sel in (('pre', '%s:has([data-item-index] .sz-era.era-pre):not(:has(.sz-era.era-maze))' % MF.SH), ('pre', '%s:has(%s)' % (MF.SH, last % 'pre')), ('maze', '%s:has(%s)' % (MF.SH, last % 'maze'))):
+        for k, sel in ([(k, '%s:has([data-item-index] .sz-era.era-%s):not(:has(.sz-era:not(.era-%s)))' % (MF.SH, k, k)) for k in eras[1:]]
+                       + [(k, '%s:has(%s)' % (MF.SH, last % k)) for k in eras]):
             sw.append('%s,%s ~ %s{%s;%s}' % (sel, sel, MF.FOOT, fm_vars(k), theme(k, colors)))
         out += '\n'.join(sw) + '\n'
     out += MP.css(MP.L_FY, MP.R_FY) + '\n'
@@ -290,27 +390,28 @@ def build(card_key, eras, names, ref_rules, keep_old=None):
     import dice_fx as DZ
     out += DZ.fy_css()
     acct['主角预设'] = n_pc
-    # 行内 style 的自定义属性：大写
-    rx = FR.upvar_re(names)
-    out = FR.upvar(out, rx)
+    # 12-07 单卡：日里那几个模组的样式。结算、千风原、相遇日记不分纪，并进卡；跨纪的人那五份立绘表另出一份（由「跨纪的人」那个小 Mod 带着），并进卡的时候接在最后
+    if ALL:
+        acct['模组样式'] = {}
+        for key, items in (uni.get('模组样式') or {}).items():
+            text = '\n'.join(conv(unscope(mod_css_text(it), it['文件'])) for it in items)
+            acct['模组样式'][key] = {'文件': [it['文件'] for it in items], '字': len(text)}
+            if key == 'xera':
+                xera = text
+            else:
+                out += '\n' + text + '\n'
+        if uni['por_in_card']:
+            out += '\n' + xera + '\n'
+            xera = ''
+    out = finish(out, '卡')
     # 平台把行内 style 重写过一遍，属性名和值之间多一个空格，照属性值认的那一处两种都认
     out = once(out, '[style*="--V:0;"]', ':is([style*="--V:0;"],[style*="--V: 0;"])', '血条见底')
     assert not re.search(r'\[style[*^$~|]?="--', out.replace(':is([style*="--V:0;"],[style*="--V: 0;"])', '')), '还有别的照行内变量的值认的选择器'
-    out = re.sub(r'/\*[\s\S]*?\*/', '', out)
-    for fn, u in FA.URL.items():
-        if '__ART__/' + fn in out:
-            out = out.replace('__ART__/' + fn, u)
-    assert '__ART__' not in out, re.findall(r'__ART__/[^"]*', out)[:5]
-    for bad in [':root', '#conversation', '.is-user', 'rili-markdown', 'contain: layout', 'contain: size', 'header>', 'custom-styles']:
-        t = re.sub(r'url\("data:[^"]*"\)', 'url()', out)
-        hit = [m.start() for m in re.finditer(re.escape(bad), t)]
-        assert not hit, (bad, len(hit), t[max(0, hit[0] - 80):hit[0] + 80])
-    assert not re.search(r'@[A-Z]{1,8}@', re.sub(r'url\("data:[^"]*"\)', 'url()', out)), '还有没换掉的占位'
     rules = rules_of(out)
     rules, n_drop = era_filter(rules, eras)
     acct['别纪拿掉'] = n_drop
     new_css = dump(rules)
-    # 线上那张卡原来带的旧样式：顶替它的那一张（此刻）照旧整段留着（老档里转不干净的旧回复还要它），另外几张是新卡，只留用得上的
+    # 线上那张卡原来带的旧样式：顶替它的那一张（此刻、单卡）照旧整段留着（老档里转不干净的旧回复还要它），另外几张是新卡，只留用得上的
     old = json.load(open(FY_BASE, encoding='utf-8'))['built_in_css']
     n = old.count('details:not([open])>summary')
     old = old.replace('details:not([open])>summary', 'details:not([open],.sz-hud)>summary')
@@ -326,17 +427,37 @@ def build(card_key, eras, names, ref_rules, keep_old=None):
     hit = MF_BAN.search(re.sub(r'url\("data:[^"]*"\)', 'url()', css))
     assert not hit, ('样式里有平台的屏蔽词', css[max(0, hit.start() - 40):hit.end() + 40])
     acct['字'] = len(css)
+    if ALL:
+        def side(t, what):
+            t = finish(conv(t), what)
+            assert not re.search(r'\[style[*^$~|]?="--', t), (what, '照行内变量的值认的选择器')
+            return dump(rules_of(t)) + '\n'
+        acct['卷'] = {e: side(t, '卷样式 ' + e) for e, t in vols.items()}
+        acct['跨纪'] = side(xera, '跨纪的人') if xera else ''
     return css, acct
 
 
 MF_BAN = re.compile('rili|fengyue', re.I)
 
 
-def scoped(css):
-    """照平台的规矩给每条选择器加 #installedBuiltInCss（@import 载进来的样式平台不管，先加好）"""
-    out = dump(prefixed(rules_of(css)))
+def scoped(css, how='id'):
+    """照平台的规矩给每条选择器加 #installedBuiltInCss（@import 载进来的样式平台不管，先加好）。
+    how='safe'（12-07，给 Mod 内嵌的卷样式用）：每条选择器前头垫一截 :not(#__z)（“随便哪个祖先”，权重跟一个 ID 一样）。
+      Mod 的样式平台挂的时候替不替它加 #installedBuiltInCss 还没测出来：要是替它加，先加好的那种会叠成两层、一条都认不上；
+      垫 :not(#__z) 的两种情形都认得上（平台不加：权重跟卡里的规则一样是一个 ID；平台加：多一个 ID，照样认）。不带 @charset（要嵌进 Mod 的样式格）。
+    how='none'：不加，原样"""
+    if how == 'id':
+        out = dump(prefixed(rules_of(css)))
+    elif how == 'safe':
+        def fn(sel, body):
+            ss = [s.strip() for s in OT.split_sel(sel)]
+            assert not any(re.match(r'(?:html|body|\.dark)\b', s) for s in ss), ('卷样式里有认整页的选择器', sel[:80])
+            return (','.join(SAFE + ' ' + s for s in ss), body)
+        out = dump(walk(rules_of(css), fn))
+    else:
+        out = dump(rules_of(css))
     assert out.count('{') == css.count('{'), (out.count('{'), css.count('{'))
-    return '@charset "UTF-8";\n' + out + '\n'
+    return ('@charset "UTF-8";\n' if how == 'id' else '') + out + '\n'
 
 
 # ---------------- 推图床：fy_css 分支，照内容起名，不强推，旧文件留着 ----------------
@@ -347,66 +468,97 @@ def git(cwd, *a, check=True):
     return r
 
 
-def push(files):
-    """files：{文件名: 字节}。返回提交号"""
+def push(files, branch=None):
+    """files：{文件名: 字节}。返回提交号。branch 不写就是 fy_css（那五张）；单卡走 BRANCH_UNI。
+    这条线路上传慢：推不上去隔一会儿再推，一共试四回。推以前数一遍这一支上的文件加起来过没过镜像一个包的线"""
+    branch = branch or BRANCH
     tmp = tempfile.mkdtemp(prefix='ghfy_')
     try:
         url = 'https://github.com/%s.git' % REPO
         wd = os.path.join(tmp, 'r')
-        if git(tmp, 'ls-remote', '--heads', url, BRANCH).stdout.strip():
-            git(tmp, 'clone', '-q', '--depth', '1', '--branch', BRANCH, url, 'r')
+        if git(tmp, 'ls-remote', '--heads', url, branch).stdout.strip():
+            git(tmp, 'clone', '-q', '--depth', '1', '--branch', branch, url, 'r')
         else:
             os.makedirs(wd)
             git(wd, 'init', '-q')
-            git(wd, 'checkout', '-q', '-b', BRANCH)
+            git(wd, 'checkout', '-q', '-b', branch)
             with open(os.path.join(wd, '.gitattributes'), 'w', newline='\n') as fh:
                 fh.write('* -text\n')
         for fn, data in files.items():
             with open(os.path.join(wd, fn), 'wb') as fh:
                 fh.write(data)
+        total = sum(os.path.getsize(os.path.join(wd, f)) for f in os.listdir(wd) if os.path.isfile(os.path.join(wd, f)))
+        if total > CAP:
+            raise SystemExit('图床 %s 这一支加上这一回的要 %.1f MB，过了镜像一个包的线（%d MB）。换一支新的分支（fy_shell_css.py 的 BRANCH_UNI 往后挪一号）再推。' % (branch, total / 1048576, CAP // 1048576))
         git(wd, 'add', '-A')
         if not git(wd, 'status', '--porcelain').stdout.strip():
             return git(wd, 'rev-parse', 'HEAD').stdout.strip()
-        git(wd, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', 'fy_css：%s' % '、'.join(sorted(files)))
+        git(wd, '-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-q', '-m', '%s：%s' % (branch, '、'.join(sorted(files))))
         commit = git(wd, 'rev-parse', 'HEAD').stdout.strip()
-        git(wd, 'push', '-q', url, 'HEAD:refs/heads/%s' % BRANCH)
-        return commit
+        import time
+        for i in range(4):
+            r = git(wd, 'push', '-q', url, 'HEAD:refs/heads/%s' % branch, check=False)
+            if not r.returncode:
+                return commit
+            print('  第 %d 回没推上去：%s' % (i + 1, (r.stderr or r.stdout).strip()[-200:]))
+            time.sleep(20 * (i + 1))
+        raise SystemExit('图床推了四回都没上去，停。等线路好了整条命令重跑（已经推上去的照清单不重推）。')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
 def fetch_check(url, size):
-    for i in range(4):
+    import time
+    for i in range(5):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 body = r.read()
             if len(body) == size:
                 return True
             print('  大小对不上', len(body), size)
         except Exception as ex:
             print('  第', i + 1, '回没取到：', ex)
+        time.sleep(6 * (i + 1))
     return False
 
 
 def publish(card_key, css_scoped, do_push=True):
     """返回 (地址, 账)。同一份内容推过了就照清单用原来那个地址"""
-    data = css_scoped.encode('utf-8')
-    fname = 'fy_%s_%s.css' % (card_key, hashlib.sha256(data).hexdigest()[:12])
+    return publish_many([(card_key, css_scoped)], do_push)[0]
+
+
+def publish_many(items, do_push=True, branch=None):
+    """items：[(起名用的键, 加好前缀的样式)]。文件名 fy_<键>_<内容的 sha 前十二位>.css；清单里有的不重推，没有的并成一回提交推上去，再一份一份取回来核大小。
+    返回 [(地址, 账)]，次序同 items"""
     man = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
-    if fname in man:
-        commit, how = man[fname]['commit'], '推过了'
-    elif not do_push:
-        commit, how = 'NOPUSH', '没推'
-    else:
-        commit = push({fname: data})
-        man[fname] = {'commit': commit, 'bytes': len(data), 'card': card_key}
+    rows, new = [], {}
+    for key, text in items:
+        data = text.encode('utf-8')
+        fname = 'fy_%s_%s.css' % (key, hashlib.sha256(data).hexdigest()[:12])
+        rows.append((key, fname, data))
+        if fname not in man:
+            new[fname] = data
+    commit = None
+    if new and do_push:
+        commit = push(new, branch)
+        for key, fname, data in rows:
+            if fname in new:
+                man[fname] = {'commit': commit, 'bytes': len(data), 'card': key}
+                if branch:
+                    man[fname]['branch'] = branch
         json.dump(man, open(MAN, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
-        how = '新推'
-    url = 'https://cdn.jsdelivr.net/gh/%s@%s/%s' % (REPO, commit, fname)
-    ok = None
-    if commit != 'NOPUSH':
-        ok = fetch_check(url, len(data))
-        if not ok:
-            raise SystemExit('图床上的样式取不到或者大小不对：' + url)
-    return url, {'文件': fname, '字节': len(data), '提交': commit, '怎么来的': how, '取回核过': ok}
+    out = []
+    for key, fname, data in rows:
+        if fname in man:
+            c, how = man[fname]['commit'], ('新推' if fname in new else '推过了')
+        else:
+            c, how = 'NOPUSH', '没推'
+        url = 'https://cdn.jsdelivr.net/gh/%s@%s/%s' % (REPO, c, fname)
+        ok = None
+        if c != 'NOPUSH':
+            ok = fetch_check(url, len(data))
+            if not ok:
+                raise SystemExit('图床上的样式取不到或者大小不对：' + url)
+        out.append((url, {'文件': fname, '字节': len(data), '提交': c, '怎么来的': how, '取回核过': ok}))
+    return out
