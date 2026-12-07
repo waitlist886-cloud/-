@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+# 模组「时刻」的世界书条目（sk_mod.py 调 entries()）。
+#   一条常亮的核心规矩（下面 CORE）；五张小单子（月银纪、纷争纪、山铜纪、前传、此刻，局在那一纪就醒，只给模型）；
+#   二十六条时刻条（带另一支年份窗的四条各多一条抄件）（年份窗和地方词同在一条消息里才醒，照 底稿/时刻/交稿/ 五份稿子末行的「条目设置」转）。
+# 改时刻条改 底稿/时刻/交稿/<纪>.md，再跑 sk_mod.py。交稿里的（★）和 > 起头的行不进条目。
+#   python -I -X utf8 底稿/时刻/sk_lore.py        列每一条醒在哪、多长
+import io
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILES = ['月银纪', '纷争纪', '山铜纪', '前传_上', '前传_下与此刻']
+
+CORE = '''# 时刻（模组）
+【调用】一直在。装了这一卷，这一局的历史分三层走。下面的规矩排在各纪常驻里“玩家插了手就顺着改动走，不回头硬凑正史”那一句前头，那一句照旧管大势和涟漪。
+
+**时刻。** 少数几件事，世界早就记住了。它们到了时候就会来，谁在场都一样。各纪有哪几件，照那一纪的时刻条。
+- 时刻的周围可以乱。经手的人不在了，世界换一个人。路断了，世界换一条路。早几年晚几年、换一处地方都行，那件事照样落下来。每一条时刻里写着哪些是定的，哪些是活的，周围乱了怎么补位。
+- 你不替世界改时刻。没有主角动手，时刻照条目里定的那几样发生。世上的人改不了它，也没有人说得出为什么。
+- 主角改得了。主角是桌上没有摆出来的那一张，不在册子上。要改一处时刻，三样都要齐。人在那一刻的现场，明说了或者明摆着是冲这件事来的，做成那一条改刻一栏里写的那件事。顺手做的、不知情做的、隔着几百里做的都不算，落到补位里。
+- 改成了，是一件世界认了的伟业，照伟业结算。往后照那一条改了以后一栏走，别的时刻照旧。
+
+**大势。** 一国的兴亡，一场仗的输赢，一个人的生死。主角花力气掰得动，照各条主线玩家能改那一栏走。掰动了的后果留在这一纪、这一片地方，后面的时刻不因为它挪动。
+
+**涟漪。** 主角随手做的事，救一个路人、多杀一头兽、帮一家店、改一个人的主意这一类。这些都作数，救下的人照活着写，往后碰上还认得他。可它们不往上连，不拿一件小事当理由，把大势和时刻写歪。主角没有冲着去的事，不因为他路过就变了样。
+
+**后世的人。** 后面几纪有名有姓的人照旧出生，照旧是那个人，带着那颗命星。主角搅动了他的祖上、他的故乡、他成名的那件事，世界换一条路把他送到，换一户人家，换一处地方，成名换一件分量一样的事。只有主角明着冲这个人去，才照大势算。
+
+**兆头。** 一处时刻近了，同一片地方会有兆头，正文里写一笔，不解释。影子比日头该投的地方偏一点，水声晚半拍，远处山头上站着一个看不清脸的人，有人说出一句预言，都是这一类。世上的人不知道什么是时刻，他们只觉得这一天不对。
+
+**记一笔。** 平时不写。有事的那一轮在 §记忆 前头写一行，照下面的样子，一轮至多两行。
+- `§MOD｜时刻｜兆｜刻名｜兆头一句`：主角所在的地方有一处时刻在一年以内，头一回写兆头的那一轮。
+- `§MOD｜时刻｜临｜刻名｜纪年｜落下来的是什么，一句｜主角 在场`：它落下来的那一轮，末一格写 主角 在场 或者 主角 不在场。
+- `§MOD｜时刻｜过｜刻名｜如常｜一句`：过了以后的那一轮，第三格写 如常、补位、改写 三样之一。
+- `§MOD｜时刻｜世界线｜大势 一句｜改写 一句`：主角掰动了大势或者改了刻的那一轮。只掰动了大势的只写大势那一格，只有涟漪的那一轮不写这一行。
+刻名照时刻条标题竖线后头那几个字写。掰动的大势、补位、改刻，各在长期记忆里记一条，开头写〔世界线〕，核心归纳时原样留着。
+
+玩家的口令有两个。【世界线】这一轮是功能命令轮，列这一局到现在跟正史不一样的地方，大势和时刻分开列，涟漪不列，末尾给一个代码块，里头是能贴进别的局的〔世界线〕凭证。【时刻：关】这一局不用这一卷，照常驻原来的走，【时刻：开】接着用。
+
+读进来的旧档、接续的旅印里带着〔世界线〕的，照它改过的走，对着那几处时刻看改了以后一栏。没有带的照正史。
+'''
+
+NUM = r'[0-9]'
+
+
+def _same_len(a, b):
+    """a、b 位数一样的两个数，回一组不带括号的写法，合起来正好认 a 到 b"""
+    if a == b:
+        return [a]
+    if len(a) == 1:
+        return ['[%s-%s]' % (a, b)]
+    if a[0] == b[0]:
+        return [a[0] + x for x in _same_len(a[1:], b[1:])]
+    n = len(a) - 1
+    out = []
+    lo, hi = int(a[0]), int(b[0])
+    if a[1:] != '0' * n:
+        out += [a[0] + x for x in _same_len(a[1:], '9' * n)]
+        lo += 1
+    tail = None
+    if b[1:] != '9' * n:
+        tail = [b[0] + x for x in _same_len('0' * n, b[1:])]
+        hi -= 1
+    if lo <= hi:
+        out.append(('%d' % lo if lo == hi else '[%d-%d]' % (lo, hi)) + r'\d' * n)
+    return out + (tail or [])
+
+
+def range_alts(lo, hi):
+    out = []
+    for n in range(len(str(lo)), len(str(hi)) + 1):
+        a, b = max(lo, 10 ** (n - 1)), min(hi, 10 ** n - 1)
+        if a <= b:
+            out += _same_len(str(a), str(b))
+    return out
+
+
+def year_rx(era, lo, hi, tail=True):
+    """底座上「纪元：某纪 n 年」落在 lo 到 hi 的正则（不带两头的斜线）。元年那一个月照本体的规矩归前一纪：山铜纪元年算纷争纪，迷宫纪元年算山铜纪"""
+    alts = (['元'] if lo <= 1 and era in ('月银纪', '纷争纪') else []) + range_alts(max(lo, 1 if era in ('月银纪', '纷争纪') else 2 if era == '迷宫纪' else 1), hi)
+    body = '%s(?:%s)年' % (era, '|'.join(alts))
+    if era == '纷争纪' and hi >= 11034 and tail:
+        return '纪元：(?:%s|山铜纪元年)' % body
+    if era == '山铜纪' and hi >= 947 and tail:
+        return '纪元：(?:%s|迷宫纪元年)' % body
+    return '纪元：' + body
+
+
+ERA_ON = {      # 局在这一纪就醒（小单子用），照本体各纪常驻的门
+    '月银纪': '/纪元：月银纪/', '纷争纪': '/纪元：(?:纷争纪|山铜纪元年)/', '山铜纪': '/纪元：(?:山铜纪(?!元年)|迷宫纪元年)/',
+    '前传': r'/纪元：迷宫纪(?:[2-9]|[1-9]\d|[1-9]\d\d|1000)年|纪元：迷宫纪｜开局时段：/', '此刻': r'/纪元：迷宫纪(?:100[1-9]|10[1-9]\d)年/',
+}
+LISTS = {'这一纪的刻': None, '前传这一千年的刻': '前传', '此刻这一局的刻': '此刻'}       # 小单子的标题
+
+
+def words_rx(ws):
+    return '/' + '|'.join(re.escape(w).replace('\\·', '·') for w in ws) + '/'
+
+
+def parse(name):
+    s = io.open(os.path.join(HERE, '交稿', name + '.md'), encoding='utf-8').read().replace('\r\n', '\n')
+    out = []
+    for blk in re.split(r'^## ', s, flags=re.M)[1:]:
+        head, _, rest = blk.partition('\n')
+        m = re.match(r'(月银纪|纷争纪|山铜纪|迷宫纪)·时刻｜(.+)$', head.strip())
+        assert m, head
+        st = re.search(r'^> 条目设置：(.*)$', rest, re.M)
+        assert st, head
+        body = '\n'.join(l for l in rest.split('\n') if not l.startswith('>')).replace('（★）', '').strip()
+        body = re.sub(r'\n{3,}', '\n\n', body)
+        out.append({'era': m.group(1), 'name': m.group(2), 'title': head.strip(), 'body': body, 'set': st.group(1)})
+    return out
+
+
+def branches(e):
+    """回 [(年份正则或 None, 地方词表或 None)]。None 的年份正则是「局在这一纪就醒」"""
+    if e['name'] in LISTS:
+        return [(ERA_ON[LISTS[e['name']] or e['era']], None)]
+    st = e['set']
+    m = re.match(r'年份窗 (\d+) 到 (\d+)', st)
+    assert m, (e['title'], st)
+    w = re.search(r'地方词：([^；。]+)', st)
+    assert w, (e['title'], st)
+    NEXT = {'纷争纪': '山铜纪', '山铜纪': '迷宫纪'}
+    more = list(re.finditer(r'另一支：(月银纪|纷争纪|山铜纪|迷宫纪) ?(元年|\d+)(?: ?年| ?到 ?(\d+) ?年|)，词：([^；。]+)', st))
+    # 另一支单认下一纪元年的：主支不再顺带认那一个月，免得同一条醒两份
+    own = any(b.group(1) == NEXT.get(e['era']) and b.group(2) == '元年' and not b.group(3) for b in more)
+    lo, hi = int(m.group(1)), int(m.group(2))
+    out = [('/' + year_rx(e['era'], lo, hi, tail=not own) + '/', [x.strip() for x in w.group(1).split('、') if x.strip()])]
+    covered = not own and ((e['era'] == '纷争纪' and hi >= 11034) or (e['era'] == '山铜纪' and hi >= 947))       # 主支已经认了下一纪元年
+    for b in more:
+        era, a, bhi, ws = b.groups()
+        ws = [x.strip() for x in ws.split('、') if x.strip()]
+        first = 1 if era in ('月银纪', '纷争纪') else 2
+        if a == '元年' and not bhi:
+            yr = '/纪元：%s元年/' % era
+        elif a == '元年':
+            skip = covered and era == NEXT.get(e['era'])
+            yr = '/纪元：%s(?:%s)年/' % (era, '|'.join(([] if skip else ['元']) + range_alts(first, int(bhi))))
+        else:
+            yr = '/' + year_rx(era, int(a), int(bhi)) + '/'
+        out.append((yr, ws))
+    return out
+
+
+def entry(content, trig, ttype='OR', depth=2, prio=7830):
+    return {'enabled': True, 'triggerWords': trig, 'triggerWordsType': ttype, 'blackListWords': [], 'blackListWordsType': 'OR',
+            'folder': '94·时刻', 'priority': prio, 'probability': 100, 'scanDepth': depth, 'triggerRange': ['user', 'assistant'],
+            'impactRange': ['system'], 'contentMethod': 'single', 'content': content.strip()}
+
+
+def all_parsed():
+    return [e for n in FILES for e in parse(n)]
+
+
+def entries():
+    out = [entry(CORE, ['/^/'], depth=1, prio=7850)]
+    for e in all_parsed():
+        text = '# ' + e['title'] + '\n' + e['body']
+        for yr, ws in branches(e):
+            if ws is None:
+                out.append(entry(text, [yr], 'OR', 2, 7840))
+            else:
+                out.append(entry(text, [yr, words_rx(ws)], 'AND', 2, 7830))
+    return out
+
+
+def names():
+    """时刻条的刻名（显示那一头认它）"""
+    return [e['name'] for e in all_parsed() if e['name'] not in LISTS]
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    tot = 0
+    for x in entries():
+        t = x['content'].split('\n')[0]
+        tot += len(x['content'])
+        print('%-4s %5d字｜%s｜%s' % (x['triggerWordsType'], len(x['content']), t, '  且  '.join(w[:110] for w in x['triggerWords'])))
+        for w in x['triggerWords']:
+            re.compile(w.strip('/'))
+    print(len(entries()), '条，合计', tot, '字')

@@ -1,0 +1,55 @@
+# 模组「演出」：招式横幅的专属底图一共四十张，一条路子一张。
+# 每一项：编号（文件名 yc_bg_<编号>.webp）、认它的字（本体横幅 data-k 里「路·元素」那一格带这几个字的用这一张，跟 rite_css.KINDS 的认法一样，后写的盖先写的）、
+# 主色（照 rite_css.KINDS 那一行）、画什么（英文，给出图用）。
+# 前十七张是前几纪照兵器、法门写的路子，后二十三张是二十三条命路（照底卡「命路倾向」各条的核心定位和玩法关键词写）。
+PATHS = [
+    ('sword', ['剑', '刀'], '#e9e2cf', 'one clean sweeping sword slash: a long arc of white steel light cutting across the darkness from the lower centre to the upper right, a spray of sparks where it passes'),
+    ('spear', ['枪', '矛', '戟'], '#e9e2cf', 'a spear thrust: one perfectly straight piercing line of pale light shooting to the right, wrapped by a spiral shock ring, splinters of light flying off'),
+    ('smash', ['斧', '锤', '拳'], '#e9e2cf', 'a heavy impact on stone ground: a crater with radial shock rings, slabs of rock and dust thrown up, a pale flash at the centre'),
+    ('bow', ['弓', '弩'], '#e9e2cf', 'a volley of arrows streaking in long pale trails across a deep twilight sky above the dark line of a fortress wall'),
+    ('shield', ['盾'], '#e9e2cf', 'the face of a great round iron shield taking a blow: a ripple of sparks and a ring of pale light spreading from the boss, scratched steel and rivets'),
+    ('spell', ['术', '咏', '七课', '第八课', '大术'], '#9fc0ff', 'a classic layered magic circle of soft blue light turning slowly in the dark, concentric rings and geometric figures, motes of light rising from it'),
+    ('host', ['同念', '落火', '兵团'], '#efeadc', 'ranks of raised banners along a wall top and a volley of many small fireballs arcing together in formation across the night sky'),
+    ('breath', ['呼吸', '调息', '岩息', '长气', '冥想'], '#9fe0d8', 'concentric rings of calm teal aura spreading over still dark water, a thin vertical line of light in the centre, drifting mist'),
+    ('oath', ['誓', '立誓', '缄火', '圣钉'], '#f2d08a', 'a sword planted upright in the ground inside a glowing golden seal ring, ribbons of light winding around the blade, small embers'),
+    ('blood', ['饮血', '血誓'], '#e0344a', 'a ring of dark crimson liquid spinning in the air with red lightning crawling over it, drops flying outward, black and deep red'),
+    ('pray', ['祷告', '祈祷', '祷', '奇迹', '神迹', '回话', '神言'], '#ffe9a8', 'shafts of warm golden light falling through the tall window of a quiet sanctuary, rows of small candle flames, dust motes glowing'),
+    ('hymn', ['圣歌', '歌'], '#ffe6a0', 'flowing ribbons of golden light like waves of sound rising through the air, a great bronze bell half seen in the glow, tiny sparks on every wave'),
+    ('star', ['调曜', '曜', '结环', '铭环', '环印'], '#e8e0ff', 'a slow wheel of silver rings and small bright stars joined by thin constellation lines, pale violet and silver on deep night blue'),
+    ('fire', ['祭火', '守火', '交火', '高座之火', '魔神之火', '借火', '残火'], '#ffb36b', 'a great bonfire in the night, its flames leaning in the wind and a river of sparks climbing into the dark sky'),
+    ('dragon', ['古龙祷告', '龙语', '龙息', '吐息', '真龙', '龙裔', '龙血'], '#ff9a4a', 'a torrent of golden-red draconic fire laced with crimson lightning pouring from the upper right, the shadow of one enormous scaled wing at the edge of the picture'),
+    ('gun', ['铳', '晶匣'], '#ffd28a', 'the muzzle flash of an arcane brass firearm: a cone of blue-white fire, glowing crystal cartridges spinning in the air, blue mana smoke'),
+    ('veil', ['灰帷'], '#c8c4d0', 'heavy grey veils of mist falling like curtains across the picture, a few pale shards of mirror glinting inside them'),
+    # ---- 二十三条命路 ----
+    ('cuifeng', ['摧锋'], '#ff8a3d', 'a colossal greatsword-shaped shockwave smashing down from the upper right into a stone rampart, the wall bursting apart into flying slabs and dust, orange-white impact light and radial cracks'),
+    ('feixue', ['沸血'], '#e0344a', 'a berserk storm of crimson mist and ember-red flame whirling like a living aura, torn iron chains whipping through it, a white-hot core, black and blood red'),
+    ('rongxin', ['熔心'], '#ff6a2a', 'the glowing core of an arcane furnace set inside heavy dark armour plates: concentric molten rings, magma-orange circuits running along the steel, sparks, heat haze and a crackle of lightning'),
+    ('hongliu', ['洪流'], '#7fb8ff', 'an enormous layered magic circle high in the sky pouring a torrent of blue-white elemental light downward like a waterfall of stars, many smaller circles orbiting around it'),
+    ('zhenli', ['真理'], '#7fd0ff', 'a crystalline lattice of thin cyan light lines and transparent geometric planes folding space, the grid bending toward one bright vanishing point, small prisms floating'),
+    ('jiguang', ['极光'], '#ffe08a', 'a blazing golden aura bursting outward like sunrise, one thick beam of gold light cutting across the picture, ribbons of aurora in the sky behind it'),
+    ('beimin', ['悲悯', '慈悯'], '#ffe9a8', 'soft warm light descending from above through drifting white feathers and petals, a great translucent dome of light, gentle gold and cream, quiet and kind'),
+    ('duanzui', ['断罪'], '#fff0c0', 'a giant blade of white-gold holy light falling straight down like a verdict, a radiant circular seal stamped in the air around it, shards of light, stark white against deep navy'),
+    ('wuxing', ['无形'], '#9a8cff', 'a dim stone passage filled with drifting violet smoke, thin tripwires glinting, a few small throwing knives hanging in the air and a little vial of poison glowing faintly; indigo and violet'),
+    ('jueying', ['绝影'], '#b08cff', 'one razor-thin crescent slash of violet-white light cutting diagonally through pitch darkness, black feathers and smoke torn apart along its path'),
+    ('guiren', ['诡刃'], '#d48cff', 'shattered mirror shards floating in the dark, each one reflecting a different violet dagger, ghostly afterimages and a ripple running through space'),
+    ('jingxian', ['惊弦'], '#9fe0ff', 'one enormous arrow of pale blue light streaking from left to right across the whole picture, a ring-shaped shockwave where it breaks the air, a faint aiming reticle, a distant fortress wall'),
+    ('xinglie', ['行猎'], '#8fd07a', 'a deep green forest at dusk, a shower of leaves, a glowing green hunting mark burning on a tree trunk, the light trails of an arrow and of a curved blade crossing'),
+    ('mosuo', ['魔梭'], '#c08cff', 'arrows of different elemental light, fire, frost and lightning, weaving through the air like threads on a loom and leaving a woven pattern of glowing trails; violet tone'),
+    ('yuanlei', ['渊垒'], '#9fb8d8', 'a towering wall of translucent steel-blue hexagonal shields rising from cracked earth, heavy and immovable, dust and gravity ripples pressing down around it'),
+    ('siwu', ['死舞'], '#ff7aa0', 'a whirl of rose-coloured blade trails drawn like the ribbons of a dance, petals and bright sparks at each point where blades met, elegant and fast'),
+    ('zhenjian', ['阵剑'], '#7fd8ff', 'a ring of floating translucent swords arranged like a formation, glowing cyan geometric figures on the ground beneath them, frost mist curling'),
+    ('tianping', ['天平'], '#ffd36e', 'a great golden balance scale in the dark, a cascade of gold coins and glowing parchment contracts with wax seals swirling around it'),
+    ('dinghuo', ['鼎镬'], '#ffb070', 'a huge iron cauldron over a roaring cooking fire, fragrant golden steam curling upward, a big ladle, herbs, mushrooms and vegetables tumbling in the air, warm orange light'),
+    ('qianchui', ['千锤'], '#ff9a4a', 'a mighty smith hammer striking a white-hot blade on an anvil, a fountain of sparks, faint glowing marks on the anvil, the dark red depth of a forge behind'),
+    ('kurong', ['枯荣'], '#9fe08a', 'alchemical flasks and vials in the dark: from one spills a green mist where small flowers bloom, from another a pale mist where leaves wither and fall; half the picture flourishing, half fading'),
+    ('tielv', ['铁律'], '#d0d8e8', 'heavy silver chains shooting out from every side and locking around a glowing seal, an open law book and a hammer of light above it, cold steel and white'),
+    ('jiegou', ['解构'], '#8fe0d0', 'an ancient brass mechanism taken apart in mid-air into floating gears and plates, a compass and thin measuring lines of teal light between the parts, a faint blueprint grid behind'),
+]
+# 登场牌的五枚徽记（透明底）
+EMBLEMS = [
+    ('warn', 'a menacing warning sigil: a sharp downward-pointing triangle of dark crimson metal with one slit-pupil eye glowing in its centre and jagged spikes along its edges'),
+    ('legend', 'a golden laurel wreath encircling a bright five-pointed star, with a small simple crown resting above the star; noble and bright'),
+    ('floor', 'a round stone well seen from above with a spiral stair winding down into darkness, a faint violet glow rising from its depth, and a small horned crown set on its rim'),
+    ('boss', 'a black iron crown with tall curved horns and a single red gem burning at its front'),
+    ('divine', 'a radiant halo ring with seven long rays, and inside the ring the small silhouette of an empty high-backed throne'),
+]
