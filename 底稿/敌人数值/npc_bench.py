@@ -128,7 +128,7 @@ def panel(k, role='重甲近战', grade='好手', lvl=None):
     poise = math.floor(10 + st['VGR'] * 2 + st['STR'] + L * H / 4)
     pv = round((base + ARMOR_BASE[gear] + st['VGR'] * R['armor']) * (1 + PASSIVE_PCT[star]))
     dv = round(base + st['DEX'] * R['dodge'])
-    hit = base + st['DEX']
+    hit = base + (st['MIND'] if R.get('magic') else st['DEX'])   # 12-07 定了：施术的命中认 MIND（#149 ⑦），别的照旧认 DEX
     return dict(k=k, rank=rn, sl=sn, lvl=L, N=N, st=st, gear=gear, art=art, art_t=at, art_s=ast,
                 jobs=jobs, act=best_act, pool=self_pool, star=star, insight=insight, marks=marks,
                 hp=hp, sp=sp, mp=mp, poise=poise, pv=pv, dv=dv, hit=hit, base=base,
@@ -142,7 +142,7 @@ def rank_diff(a, d):
 
 
 def hit_of(a, d, aoe=False):
-    """#149 ⑦：命中 ≥ DV 打实；DV 高出三成以内擦中 ×0.5；高出三成以上闪开，范围攻击余波 ×0.3。法术没有另写，照命中算。"""
+    """#149 ⑦：命中 ≥ DV 打实；DV 高出三成以内擦中 ×0.5；高出三成以上闪开，范围攻击余波 ×0.3。法术的命中 12-07 定成位阶底＋MIND（make 里照路数算好了），躲的那一边照旧是 DV。"""
     if a['hit'] >= d['dv']:
         return 1.0, '打实'
     if d['dv'] <= a['hit'] * 1.3:
