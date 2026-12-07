@@ -129,12 +129,14 @@ def regexes(css_url):
         # 楼：ID：一句（热帖和别的帖都用；不用 ol、li：千风原插在分支那一块里，本体给分支的 li 画成大按钮）
         # 旅伴、主角写成 ID（名字）：括号那一截只给玩家看，另起一个小签
         # 先认带括号名字的（这时候几楼都还是字，往后看得见 qh-e），再认不带的（往后看到的可能是已经换好的那一楼）
-        rx('/ · ([^<·：:（(]{1,16})[（(]([^）)<·]{1,12})[）)][：:]([^<]*?)(?=( · [^<]*|)<i class="qh-e">)/g',
+        # 12-07 括号里的名字带间隔号的（卡麦莉加·夜绯、米娅·灰巷）原来不认（名字那一截不许有“·”），这一楼就成了一行原样的字、没有头像，
+        # 后头几楼的楼号也跟着少一。楼与楼之间隔的是带空格的“ · ”，名字里的“·”不带空格，放开
+        rx('/ · ([^<·：:（(]{1,16})[（(]([^）)<]{1,20})[）)][：:]([^<]*?)(?=( · [^<]*|)<i class="qh-e">)/g',
            '<span class="qr"><b>$1</b><em class="qi">$2</em><i class="qc">：</i>$3</span>'),
         rx('/ · ([^<·：:（(]{1,16})[：:]([^<]*?)(?=( · [^<]*|)<(i class="qh-e"|span class="qr"))/g',
            '<span class="qr"><b>$1</b><em class="qi"></em><i class="qc">：</i>$2</span>'),
         # 楼主、发帖人是旅伴或主角的，ID（名字）拆开
-        rx('/(<b class="q[hp]-who">)([^<（(]{1,16})[（(]([^）)<]{1,12})[）)]<\\/b>/g', '$1$2</b><em class="qi">$3</em>'),
+        rx('/(<b class="q[hp]-who">)([^<（(]{1,16})[（(]([^）)<]{1,20})[）)]<\\/b>/g', '$1$2</b><em class="qi">$3</em>'),
         # 板块：地方最后一个“·”后头那一截记成 data-b，样式照它挂小图标（BOARDS）
         rx('/<b class="q([hp])-w">([^<]*)·([^<·]{1,8})<\\/b>/g', '<b class="q$1-w" data-b="$3">$2·$3</b>'),
         # 热度分三档：千以上狂风、百以上劲风、别的微风
@@ -150,6 +152,12 @@ def regexes(css_url):
         # 首字头像（璐璐薇的另有祂的表情图）
         rx('/<b class="q([hp])-who">([^<])/g', '<b class="q$1-who"><i class="qav">$2</i>$2'),
         rx('/<span class="qr"><b>([^<])/g', '<span class="qr"><i class="qav">$1</i><b>$1'),
+        # 12-07 括号里写了是谁的（旅伴、主角、有名字的人）：头像借本体的立绘表（.jg-w 加 data-portrait，照名字“·”前头那一截认），
+        # 有立绘的出她的脸，没有的照旧是 ID 的头一个字（那个字包一层 s，立绘表配上了就藏）
+        rx('/<i class="qav">([^<])<\\/i>(<b>[^<]*(?:<i class="qop">楼主<\\/i>|)<\\/b><em class="qi">)([^<·]{1,12})(?=[·<])/g',
+           '<i class="qav jg-w" data-portrait="$3"><s>$1</s></i>$2$3'),
+        rx('/(<b class="q[hp]-who">)<i class="qav">([^<])<\\/i>([^<]*<\\/b><em class="qi">)([^<·]{1,12})(?=[·<])/g',
+           '$1<i class="qav jg-w" data-portrait="$4"><s>$2</s></i>$3$4'),
         # 关了：这一行不显示
         rx('/%s关<\\/b><span class="sz-arct">[^<]*<\\/span><\\/div>/g' % ROW, ''),
         rx('/%s关<\\/b><\\/div>/g' % ROW, ''),
@@ -239,6 +247,22 @@ CSS = r'''/* 千风原（模组）：收着一行，点开是热帖和别的帖�
 .custom-styles .sz-net.qf .qh-r .qav{width:19px;height:19px;font-size:.72em;margin-right:5px;vertical-align:-3px}
 .custom-styles .sz-net.qf :is(.qh-who,.qp-who){display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .custom-styles .sz-net.qf :is(.qh-who,.qp-who) .qav{margin-right:0}
+/* 12-07 括号里写了是谁的：头像大一号、带一圈金边；有立绘的是她的脸（表情图第一格），没有的是 ID 的头一个字。
+   本体的 .jg-w 是检定面板里“两边是谁”的那一格（两列的格子），这里叠类名压回去 */
+.custom-styles .sz-net.qf .qav.qav.jg-w{display:inline-grid;grid-template:none;column-gap:0;min-width:0;place-items:center;align-content:normal;text-align:center;animation:none;width:28px;height:28px;font-size:.8em;
+  background:var(--face,none) calc(var(--fx,0) * 50%) calc(var(--fy,0) * 50%)/var(--fsz,300% 300%) no-repeat,hsl(var(--qh,38) 72% 74%);
+  box-shadow:0 0 0 1.5px color-mix(in srgb,var(--fm-acc2,#f0d48c) 85%,transparent),0 2px 5px rgba(0,0,0,.35)}
+.custom-styles .sz-net.qf .qav s{display:var(--init,block);text-decoration:none}
+.custom-styles .sz-net.qf .qh-r .qav.qav.jg-w{width:26px;height:26px}
+/* 12-07 楼里头像单排一列，名字和话都在它右边对齐（原来头像夹在名字前头，话一折行就顶到头像底下，手机上尤其乱） */
+.custom-styles .sz-net.qf .qh-r .qr{--pt:0px;padding-left:34px;min-height:26px}
+.custom-styles .sz-net.qf .qh-r .qr+.qr{--pt:4px}
+.custom-styles .sz-net.qf .qh-r .qr>.qav{position:absolute;left:3px;top:calc(var(--pt) + 3px);margin:0;vertical-align:0}
+.custom-styles .sz-net.qf .qh-r .qr>.qav.qav.jg-w{left:0;top:calc(var(--pt) + 1px);margin:0}
+.custom-styles .sz-net.qf .qh-r .qr:has(>.jg-w){min-height:32px}
+.custom-styles .sz-net.qf .qh-r .qr.qlu{min-height:32px}
+.custom-styles .sz-net.qf .qh-r .qr.qlu::before{display:none}
+.custom-styles .sz-net.qf .qh-r .qr.qlu b::before{position:absolute;left:0;top:calc(var(--pt) + 1px);width:26px;height:26px}
 /* 标题一个颜色（能点开的那几帖本体会染成金色） */
 .custom-styles .sz-net.qf :is(.qh-t,.qp-t){color:#f4ecd8!important;font-weight:700}
 /* 璐璐薇那一楼：楼层号照常在右边，金羽挪到祂名字后头 */
