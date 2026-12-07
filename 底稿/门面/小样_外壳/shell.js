@@ -763,6 +763,89 @@
   const giftsDrawn = () => { const D = F.drawG; if (!D) return []; const P = giftPool(); return D.ns.map((n) => P.find((g) => g.n === n)).filter(Boolean); };
   const giftOf = () => (F.giftN && F.giftN !== '-' ? giftPool().find((g) => g.n === F.giftN) || null : null);
 
+  /* ---------- 地图放大（12-07，玩家：建档选出生地的地图太小，容易误触）----------
+     box 是裁边的那一层，lay 是跟着放大的那一层（图和钉），st 存 {s,x,y}（倍数和偏移，重画以后还在），pick(钉) 是选中一枚钉以后做什么。
+     触屏：两指捏合放大，放大以后一指拖动；没放大时一指照旧滚页面。鼠标：角上的钮或者双击放大，放大以后滚轮接着缩放、按住拖动；Ctrl 加滚轮随时能用。
+     钉的大小不跟着变（样式里拿 --mz 缩回去）。手指点下去，附近挤着两枚差不多远的钉，先放大不选；分得清才选。
+     小样_外壳/shell.js 和 样张_树/tree_src.html 各抄了一份，改了两边一起改。 */
+  function mapZoom(box, lay, st, pick) {
+    const MAX = 5; let moved = 0, kind = 'mouse', t0 = null, m0 = null, tp = null;
+    const fit = () => {
+      const w = box.clientWidth, h = box.clientHeight; if (!w || !h || !box.isConnected) return;          // 重画以后旧的那一块已经摘掉，它的尺寸回调不许动存着的位置
+      st.s = Math.min(MAX, Math.max(1, st.s || 1));
+      st.x = Math.min(0, Math.max(w - w * st.s, st.x || 0));
+      st.y = Math.min(0, Math.max(h - h * st.s, st.y || 0));
+      lay.style.transform = st.s > 1.001 ? `translate(${st.x.toFixed(1)}px,${st.y.toFixed(1)}px) scale(${st.s.toFixed(3)})` : '';
+      box.style.setProperty('--mz', st.s.toFixed(3));
+      box.classList.toggle('zoomed', st.s > 1.05); box.classList.toggle('zfar', st.s >= 3);
+    };
+    const at = (cx, cy, s1, glide) => {          // 以 box 里的 (cx,cy) 为不动点放到 s1 倍
+      const s0 = st.s; s1 = Math.min(MAX, Math.max(1, s1));
+      st.x = cx - (cx - st.x) * s1 / s0; st.y = cy - (cy - st.y) * s1 / s0; st.s = s1;
+      lay.classList.toggle('glide', !!glide); fit();
+    };
+    const loc = (x, y) => { const r = box.getBoundingClientRect(); return [x - r.left, y - r.top]; };
+    const tin = (e) => {
+      const a = e.touches[0], b = e.touches[1]; if (!a) return null;
+      const [ax, ay] = loc(a.clientX, a.clientY); if (!b) return { n: 1, x: ax, y: ay, d: 0 };
+      const [bx, by] = loc(b.clientX, b.clientY); return { n: 2, x: (ax + bx) / 2, y: (ay + by) / 2, d: Math.hypot(ax - bx, ay - by) };
+    };
+    box.addEventListener('touchstart', (e) => { if (e.target.closest('[data-mz]')) return; kind = 'touch'; t0 = tin(e); tp = [e.touches[0].clientX, e.touches[0].clientY]; moved = e.touches.length > 1 ? 99 : 0; lay.classList.remove('glide'); }, { passive: true });
+    box.addEventListener('touchmove', (e) => {
+      const t = tin(e); if (!t0 || !t) return;
+      if (t.n === 2) { e.preventDefault(); if (t0.n === 2 && t0.d > 0) { st.x += t.x - t0.x; st.y += t.y - t0.y; at(t.x, t.y, st.s * t.d / t0.d); } moved = 99; t0 = t; return; }
+      moved += Math.abs(t.x - t0.x) + Math.abs(t.y - t0.y);
+      if (st.s > 1.05 && t0.n === 1) { e.preventDefault(); st.x += t.x - t0.x; st.y += t.y - t0.y; fit(); }
+      t0 = t;
+    }, { passive: false });
+    box.addEventListener('touchend', (e) => { t0 = tin(e); }, { passive: true });
+    box.addEventListener('touchcancel', () => { t0 = null; moved = 99; }, { passive: true });
+    box.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' || e.button || e.target.closest('[data-mz]')) return; kind = e.pointerType || 'mouse'; m0 = [e.clientX, e.clientY]; moved = 0; lay.classList.remove('glide'); });
+    box.addEventListener('pointermove', (e) => {
+      if (!m0 || e.pointerType === 'touch') return; if (!(e.buttons & 1)) { m0 = null; return; }
+      const dx = e.clientX - m0[0], dy = e.clientY - m0[1]; moved += Math.abs(dx) + Math.abs(dy); m0 = [e.clientX, e.clientY];
+      if (st.s > 1.05 && moved > 5) { try { box.setPointerCapture(e.pointerId); } catch (_) {} st.x += dx; st.y += dy; fit(); }
+    });
+    box.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') m0 = null; });
+    box.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey) && st.s <= 1.05) return;          // 没放大时滚轮照旧滚页面
+      e.preventDefault(); const [cx, cy] = loc(e.clientX, e.clientY), dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+      at(cx, cy, st.s * Math.exp(-dy * (e.ctrlKey ? .012 : .0022)));
+    }, { passive: false });
+    box.addEventListener('dblclick', (e) => { if (kind === 'touch' || e.target.closest('[data-mz],.pin')) return; const [cx, cy] = loc(e.clientX, e.clientY); at(cx, cy, st.s * 2, true); });
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('[data-mz]')) return;
+      if (!e.isTrusted || e.detail === 0) return;          // 自己派出去的那一下、键盘按下的，照常往外走
+      e.preventDefault(); e.stopPropagation();
+      if (moved > 8) return;          // 拖过了，不算点
+      const on = kind !== 'touch' && e.target.closest('.pin'); if (on) return pick(on);
+      // 手指点的地方照按下去的那一点算：安卓上的浏览器会把点击的坐标挪到最近一枚钮上，照点击事件的坐标量，挤着的两枚就分不出来了
+      const [X, Y] = kind === 'touch' && tp ? tp : [e.clientX, e.clientY], R = kind === 'touch' ? 26 : 14, hit = [];
+      for (const p of lay.querySelectorAll('.pin')) { const r = p.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - X, r.top + r.height / 2 - Y); if (d <= R) hit.push([d, p]); }
+      if (!hit.length) return;
+      hit.sort((a, b) => a[0] - b[0]);
+      if (kind === 'touch' && hit.length > 1 && hit[1][0] - hit[0][0] < 12 && st.s < MAX - .05) { const [cx, cy] = loc(X, Y); return at(cx, cy, Math.max(2.4, st.s * 1.9), true); }
+      pick(hit[0][1]);
+    }, true);
+    for (const b of box.querySelectorAll('[data-mz]')) b.addEventListener('click', (e) => {
+      e.stopPropagation(); const k = b.dataset.mz;
+      if (k === 'fit') { st.s = 1; st.x = st.y = 0; lay.classList.add('glide'); fit(); } else at(box.clientWidth / 2, box.clientHeight / 2, st.s * (k === 'in' ? 1.8 : 1 / 1.8), true);
+    });
+    const focus = (px, py, s1) => { const w = box.clientWidth, h = box.clientHeight; st.s = Math.max(st.s, s1 || 1); st.x = w / 2 - px / 100 * w * st.s; st.y = h / 2 - py / 100 * h * st.s; lay.classList.add('glide'); fit(); };
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+    fit();
+    return { fit, focus };
+  }
+  const MZ = { s: 1, x: 0, y: 0, key: '', go: null, q: '' };
+  function mzMount(MP) {
+    const box = $b('.bx-map'); if (!box || !MP) return;
+    const key = BS.book + '|' + MP.per.img; if (MZ.key !== key) { MZ.key = key; MZ.s = 1; MZ.x = MZ.y = 0; MZ.q = ''; }
+    const z = mapZoom(box, box.querySelector('.mz'), MZ, (pin) => pin.click());
+    if (MZ.go != null) { const p = MP.pins.find((q) => q.i === MZ.go); MZ.go = null; if (p && (isM() || MZ.s > 1.05)) z.focus(p.x, p.y, isM() ? 2.6 : MZ.s); }          // 点底下的名字：地图转到那一处
+    const qi = $b('.bx-mzq'), filt = () => { for (const c of $$b('.bx-mzl .pins button')) c.hidden = !!MZ.q && !c.textContent.includes(MZ.q); };
+    if (qi) qi.addEventListener('input', () => { MZ.q = qi.value.trim(); filt(); });
+    filt();
+  }
   /* ---------- 落在哪 ---------- */
   function mapNow() {
     const M = DATA.maps[BS.book], P = curP(); if (!M || !M.periods) return null;
@@ -846,7 +929,7 @@
       reset: ['落星都归叠了。', '留下的和候着的，我一颗没动。'], reset0: ['落星是空的，没有星可以归叠。'], dry: ['这一叠抽空了。', '让落星归叠，才有牌再抽。'], dry0: ['这一叠的星都在你手边了。', '没有可抽的，就从这几颗里留。'],
       swapHold: '原先那一颗，替你压进候星了。', swapBack: '候星满了，原先那一颗放回台面了。', swapTable: '原先那一颗还在台面上。' },
     9: { in: ['誓心不拦你做什么，只记你待人行事的样子。', '再把册子上那几栏填了。'], idle: ['不挑誓心也行，我照你往后做的事替你记。'] },
-    10: { in: ['从哪里开始，你在书里已经挑好了。', '再说一句，你为什么上路。'], free: ['你要落在哪一处？', '点一处，我替你按一枚印。'], idle: ['地图不会变大，你看得再久也一样。'] },
+    10: { in: ['从哪里开始，你在书里已经挑好了。', '再说一句，你为什么上路。'], free: ['你要落在哪一处？', '点一处，我替你按一枚印。'], idle: ['看不清就放大些，地图不会跑。'] },
     11: { in: ['名字按进印里，就改不回去了。', '想好了，就按下去。'], idle: ['手按在印上，用不着发抖。'],
       // 11-26 入局：先听前半生，还是径直推门（★，一样一句）
       life: ['那就先听我把你的前半生念完，再推门。'], open: ['不听也行。门一推开，就是第一幕。'] },
@@ -1653,8 +1736,9 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
     if (MP) {
       const pins = MP.pins;
       const on = BS.free && F.placeI != null ? pins.find((p) => p.i === F.placeI) : null;
-      map = `<div class="bx-map${MP.per.night ? ' night' : ''}" data-deal><div class="in" style="aspect-ratio:${MP.M.w || 2200}/${MP.M.h || 1400}"><img src="${A('common/assets/map/' + MP.per.img + '.webp')}" alt="${esc(MP.per.name)}" loading="lazy">${pins.map((p) => `<button type="button" class="pin${p.hot ? ' hot' : ''}${on && on.i === p.i ? ' on' : ''}" style="left:${p.x}%;top:${p.y}%" data-a="pin" data-v="${p.i}" title="${esc(p.name)}"><i></i><span>${esc(p.name)}</span></button>`).join('')}${on ? `<span class="bx-pinseal" style="left:${on.x}%;top:${on.y}%"></span>` : ''}</div><span class="cap">${esc(MP.per.name)}　${esc(MP.per.sub || '')}</span></div>
-<div class="b2-chips pins">${pins.filter((p) => p.hot).concat(pins.filter((p) => !p.hot)).slice(0, 40).map((p) => `<button type="button" data-a="pin" data-v="${p.i}" aria-pressed="${F.placeI === p.i && BS.free}" class="${p.hot ? 'hot' : ''}">${esc(p.name)}</button>`).join('')}</div>`;
+      map = `<div class="bx-map${MP.per.night ? ' night' : ''}" data-deal><div class="in" style="aspect-ratio:${MP.M.w || 2200}/${MP.M.h || 1400}"><div class="mz"><img src="${A('common/assets/map/' + MP.per.img + '.webp')}" alt="${esc(MP.per.name)}" loading="lazy">${pins.map((p) => `<button type="button" class="pin${p.hot ? ' hot' : ''}${on && on.i === p.i ? ' on' : ''}" style="left:${p.x}%;top:${p.y}%" data-a="pin" data-v="${p.i}" title="${esc(p.name)}"><i></i><span>${esc(p.name)}</span></button>`).join('')}${on ? `<span class="bx-pinseal" style="left:${on.x}%;top:${on.y}%"></span>` : ''}</div></div><div class="bx-mzb"><button type="button" data-mz="in" aria-label="放大">＋</button><button type="button" data-mz="out" aria-label="缩小">－</button><button type="button" data-mz="fit" aria-label="看全图">全图</button></div>${on ? `<span class="bx-mzon">落在<b>${esc(on.name)}</b></span>` : ''}<span class="cap">${esc(MP.per.name)}　${esc(MP.per.sub || '')}</span></div>
+<p class="b2-note bx-mzh"><span class="m">两指捏合可以放大地图，放大以后拖着看。点到挤在一起的地方，会先放大再让你挑。</span><span class="d">点角上的 ＋ 或者双击，可以放大地图；放大以后滚轮缩放，按住拖动。</span></p>
+<div class="bx-mzl">${pins.length > 24 ? `<input type="search" class="bx-mzq" placeholder="按名字找一处" aria-label="按名字找一处" autocomplete="off" value="${esc(MZ.q)}">` : ''}<div class="b2-chips pins">${pins.filter((p) => p.hot).concat(pins.filter((p) => !p.hot)).map((p) => `<button type="button" data-a="pin" data-v="${p.i}" aria-pressed="${F.placeI === p.i && BS.free}" class="${p.hot ? 'hot' : ''}">${esc(p.name)}</button>`).join('')}</div></div>`;
     }
     const where = BS.free
       ? `<p class="b2-note">${esc(clean((BS.FR || {}).note || ''))}</p>${map}<div class="b2-f"><label for="b2-place">或者自己写一处<small>可不填，不填落在那一年一处寻常的地方</small></label><input id="b2-place" type="text" maxlength="40" data-f="place" value="${esc(F.placeI == null ? (F.place || '') : '')}" placeholder="想从哪一处睁眼，一句"></div>`
@@ -1670,6 +1754,7 @@ ${isk && S.blank && S.blank.line ? `<p class="blank">${esc(clean(S.blank.line))}
 <h3 class="bx-gh">初心<small>为什么上路，可不选</small></h3><div class="bx-wish">${wishes.map(([n, d]) => `<button type="button" class="bx-tag${F.wishPick === n ? ' picked' : ''}" data-deal data-a="wish" data-v="${esc(n)}"><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('')}</div>
 <div class="b2-f"><input type="text" maxlength="80" data-f="wish" value="${esc(F.wish || '')}" placeholder="或者自己写一句，写了的照这一句"></div>
 <h3 class="bx-gh">旅印<small>${esc(BS.era)}拿什么认你</small></h3><div class="bx-paper">${seal}</div>`,
+      after: () => mzMount(MP),
       primary: '往下走',
     };
   };
@@ -2325,7 +2410,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
         case 'skill': { const s = F.skills = F.skills || []; const i = s.indexOf(v); if (i >= 0) s.splice(i, 1); else { if (s.length >= skLim()) { flashErr(`本事至多挑${skLim() === 6 ? '六' : '两'}样，先取消一样再选。`); return; } s.push(v); } t.setAttribute('aria-pressed', String(i < 0)); return; }
         case 'regift': drawGifts(); F.giftN = ''; F.giftCus = null; keep(null); return;
         case 'gift': F.giftN = v; F.giftCus = null; keep('gift', v); tapAfter(a, v); return;
-        case 'pin': if (BS.free) { F.placeI = +v; F.place = ''; } keep('pin', v); if (BS.free) { const s = $b('.bx-pinseal'); if (s && !RMo()) s.classList.add('drop'); } return;
+        case 'pin': if (BS.free) { F.placeI = +v; F.place = ''; } MZ.go = t.closest('.bx-mzl') ? +v : null; keep('pin', v); if (BS.free) { const s = $b('.bx-pinseal'); if (s && !RMo()) s.classList.add('drop'); } return;
         case 'wish': F.wishPick = F.wishPick === v ? '' : v; keep('wish', v); return;
         case 'grade': F.grade = v; refresh(); return;
         case 'rank': F.rank = v; refresh(); return;

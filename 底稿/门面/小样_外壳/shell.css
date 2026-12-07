@@ -901,7 +901,7 @@ body:has(#acts:not([hidden])) #oldBtn,body:has(#acts:not([hidden])) #liteBtn{opa
 .bx-map .in{position:relative;width:100%}
 .bx-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .bx-map.night img{filter:brightness(.7) saturate(.8)}
-.bx-map .pin{all:unset;position:absolute;cursor:pointer;width:0;height:0}
+.bx-map .pin{all:unset;position:absolute;cursor:pointer;width:0;height:0;transform:scale(calc(1/var(--mz,1)));transform-origin:0 0}
 .bx-map .pin i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:rgba(236,229,214,.75);box-shadow:0 0 0 2px rgba(7,8,12,.6)}
 .bx-map .pin.hot i{background:rgb(var(--amber));box-shadow:0 0 0 2px rgba(7,8,12,.6),0 0 12px rgba(var(--amber),.9)}
 .bx-map .pin span{position:absolute;left:9px;top:-9px;white-space:nowrap;font-size:11.5px;letter-spacing:.06em;color:#f6efe0;text-shadow:0 1px 4px #000,0 0 8px #000;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -915,7 +915,33 @@ body:has(#acts:not([hidden])) #oldBtn,body:has(#acts:not([hidden])) #liteBtn{opa
 .bx[data-era=bronze] .bx-pinseal{background:radial-gradient(circle at 40% 36%,#f3eee2,#bfb8aa 70%)}
 .bx[data-era=now] .bx-pinseal{background:radial-gradient(circle at 38% 32%,#f6d58c,#c08a3a 55%,#6b4614)}
 .bx-pinseal.drop{animation:bxDrop .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes bxDrop{0%{transform:translateY(-120px) scale(1.6);opacity:0}60%{transform:translateY(4px) scale(.94);opacity:1}100%{transform:none}}
+@keyframes bxDrop{0%{transform:translateY(-120px) scale(calc(1.6/var(--mz,1)));opacity:0}60%{transform:translateY(4px) scale(calc(.94/var(--mz,1)));opacity:1}100%{transform:scale(calc(1/var(--mz,1)))}}
+/* 12-07 地图放大（mapZoom）：.mz 是跟着放大的那一层，钉和印拿 --mz 缩回原来的大小；没放大时一指照旧滚页面，放大了才归地图 */
+.bx-map{touch-action:pan-x pan-y}
+.bx-map.zoomed{touch-action:none;cursor:grab}
+.bx-map .mz{position:absolute;inset:0;transform-origin:0 0}
+.bx-map .mz.glide,.bx-map .mz.glide .pin,.bx-map .mz.glide .bx-pinseal{transition:transform .28s ease}
+.bx-pinseal{transform:scale(calc(1/var(--mz,1)));transform-origin:22px 50px}
+.bx-map.zfar .pin span{opacity:.95}
+.bx-mzb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.bx-mzb button{all:unset;box-sizing:border-box;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:19px;line-height:1;color:#f6efe0;background:rgba(10,11,18,.74);box-shadow:inset 0 0 0 1px rgba(217,192,140,.5);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bx-mzb button:hover{background:rgba(40,32,18,.86)}
+.bx-mzb button:focus-visible{outline:2px solid rgb(var(--amber));outline-offset:1px}
+.bx-mzb button[data-mz=fit]{font-size:11px;letter-spacing:.06em}
+.bx-map:not(.zoomed) .bx-mzb button:not([data-mz=in]){opacity:.38}
+.bx-mzon{position:absolute;left:10px;top:9px;z-index:4;padding:3px 10px;border-radius:9px;font-size:12px;letter-spacing:.1em;color:#f6efe0;background:rgba(10,11,18,.74);box-shadow:inset 0 0 0 1px rgba(217,192,140,.4);pointer-events:none;max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx-mzon b{margin-left:.5em;font-weight:600;color:rgb(var(--amber))}
+.bx-mzh{margin:8px 0 6px}
+.bx-mzh .m{display:none}
+@media (pointer:coarse){.bx-mzh .m{display:inline}.bx-mzh .d{display:none}}
+.bx-mzl{max-width:1000px}
+.bx-mzq{all:unset;box-sizing:border-box;display:block;width:min(100%,280px);margin:0 0 8px;padding:6px 12px;border-radius:9px;font-size:13.5px;color:#f3ead6;background:rgba(10,12,20,.6);box-shadow:inset 0 0 0 1px rgba(214,176,112,.45)}
+.bx-mzq::placeholder{color:rgba(243,234,214,.5)}
+.bx-mzq:focus-visible{box-shadow:inset 0 0 0 1px rgb(var(--amber))}
+.bx-mzl .b2-chips.pins{max-height:172px;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.bx-mzl .b2-chips.pins button[hidden]{display:none}
+/* 手机上钮横着排成一小条：竖着一列在三百来像素宽的图上会盖住右边一排钉 */
+@media (max-width:860px){.bx-mzb{flex-direction:row;right:6px;top:6px;gap:5px}.bx-mzb button{width:36px;height:32px}.bx-mzon{top:44px;max-width:calc(100% - 20px)}.bx-mzl .b2-chips.pins{max-height:132px}}
 
 /* 十一、铸印 */
 .bx-mint{display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(240px,.85fr);gap:26px;align-items:center;min-height:100%}
