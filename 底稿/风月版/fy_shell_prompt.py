@@ -164,14 +164,20 @@ def build(card_key, eras, rili_card):
 # 主提示词的源稿 11-28 重写成八节（01 角色声明 到 08 单轮协议），本来就是五纪通用的写法：01 进 pre_pt，02 到 08 各一条常驻世界书（钥匙怎么都中）。
 # 各纪的常驻不放进外壳：切卷那一头（fy_uni.py）把文件夹「40·X纪｜常驻与时钟」里的条目照纪带进来，纪元的锚在它们的钥匙里。
 # 只做风月这个平台的改动，不做“单纪的卡里说别纪”的那一类改写。
-CONST_ALL = [('02', '# 世界与知情', 12, 1, '[\\s\\S]+'), ('03', '# 统一运行驱动', 18, 1, '[\\s\\S]{1,}'), ('04', '# 检定、结算与记忆', 20, 1, '[\\s\\S]{2,}'),
-             ('05', '# 输出驱动·骨架（常驻·内部规格）', 24, 1, '[\\s\\S]{1,2}'), ('06', '# 正文输出档位（常驻·三档）', 48, 2, '[\\s\\S]{3,}'),
-             ('07', '# 正文怎么写', 49, 2, '[\\s\\S]{4,}'), ('08', '# 单轮协议（承接·口径）', 66, 2, '[\\s\\S]{5,}')]
+CONST_ALL = [('02', '# 世界与知情', 9912, 1, '[\\s\\S]+'), ('03', '# 统一运行驱动', 9918, 1, '[\\s\\S]{1,}'), ('04', '# 检定、结算与记忆', 9920, 1, '[\\s\\S]{2,}'),
+             ('05', '# 输出驱动·骨架（常驻·内部规格）', 9924, 1, '[\\s\\S]{1,2}'), ('06', '# 正文输出档位（常驻·三档）', 9948, 2, '[\\s\\S]{3,}'),
+             ('07', '# 正文怎么写', 9949, 2, '[\\s\\S]{4,}'), ('08', '# 单轮协议（承接·口径）', 9966, 2, '[\\s\\S]{5,}')]
 PT_LIMIT = 30000      # 平台：卡的提示词（pre_pt）至多三万字
+# 12-07c：骨架（05）跟 01 一起进 pre_pt。月银纪开着《月银纪卷》的局里，12-07、12-07b 两版模型都没照骨架写（同行页没开出来、检定和面板是普通的行），
+# 12-07b 把骨架切成两条也没用，所以不是一条太长。本地照卡和卷的钥匙模拟，月银纪一轮叫醒一百条上下、十五万八千字，
+# 常驻这几条的插入顺序原来是 12 到 66，排在最末尾。眼下的判断（没在平台上证实）：一轮装不下的时候平台从插入顺序小的砍起。
+# 所以：骨架进 pre_pt（每轮必送，不走世界书）；别的常驻的插入顺序挪到最大的一段（平台的范围是 0 到 9999）。
+# pre_pt 放不下骨架的那一天（留 PT_ROOM 字的余量），骨架照旧切成常驻条目。
+PRE_ALSO = ('05',)
+PT_ROOM = 1500
 WB_LIMIT = 40000      # 世界书一条内容至多四万字
-# 12-07 用户在平台上开月银纪的局：模型没照骨架写（推演十行、面板、角色的栏位都是照后置词和「格式刷新」那一条猜的），
-# 骨架那一条 23265 字（63.6KB）没送到模型手里；11-28 那几张 17158 字的送得到，别的条目最长也不过一万七。
-# 所以常驻条目一条不过 ENTRY_SAFE 字，过了的照节切成几条，次序接着排，钥匙各不一样。
+# 12-07b 起常驻条目一条不过 ENTRY_SAFE 字，过了的照节切成几条，次序接着排，钥匙各不一样。
+# （起因是当时推断“骨架 23265 字太长没送到”，12-07b 切开以后照样没送到，那个推断不对；这一道留着当骨架放不进 pre_pt 时的退路。）
 ENTRY_SAFE = 14000
 SPLIT_AT = re.compile(r'(?m)^(?=[①-⑳]|家业（|MOD 面板)')
 SPLIT_KEYS = ['[\\s\\S]{1,%d}' % n for n in range(3, 9)]
@@ -233,7 +239,19 @@ def build_all(rili_card, dice=True):
         acct['提醒'].append('前置词照源稿，跟日里全本那张卡里的不一样（源稿在打卡以后改过）')
     wb, heads = [], []
     spare = list(SPLIT_KEYS)
+    pre_pt = sec['01'].strip()
+    in_pre = []
+    for k in PRE_ALSO:
+        t = sec[k].strip()
+        if len(pre_pt) + 2 + len(t) <= PT_LIMIT - PT_ROOM:
+            pre_pt += chr(10) * 2 + t
+            in_pre.append(k)
+            acct['改'].append('%s 节进了提示词（pre_pt %d 字），不占世界书' % (k, len(pre_pt)))
+        else:
+            acct['提醒'].append('%s 节放不进提示词了（放进去 %d 字，上限 %d 留 %d），照旧切成常驻条目' % (k, len(pre_pt) + 2 + len(t), PT_LIMIT, PT_ROOM))
     for k, head, sort, depth, key in CONST_ALL:
+        if k in in_pre:
+            continue
         parts = split_entry(head, sec[k].strip())
         for j, (h, t) in enumerate(parts):
             wb.append(entry(key if not j else spare.pop(0), t, sort + j, depth))
@@ -242,7 +260,6 @@ def build_all(rili_card, dice=True):
             acct['改'].append('%s 切成 %d 条（%s 字）' % (head.lstrip('# '), len(parts), '、'.join(str(len(t)) for _, t in parts)))
     assert len(set(e['key'] for e in wb)) == len(wb), '常驻条目的钥匙重了'
     assert len(set(e['sort'] for e in wb)) == len(wb), '常驻条目的次序重了'
-    pre_pt = sec['01'].strip()
     allt = pre_pt + '\n' + '\n'.join(e['value'] for e in wb)
     lost = [f for f in PSRC.formats(PSRC.system()) if f not in allt]
     assert not lost, ('格式串少了', lost[:3])
@@ -258,7 +275,7 @@ def build_all(rili_card, dice=True):
                 acct['提醒'].append('%s 节里还有「%s」（这个平台回复里的东西点不动）' % (k, w))
     core = len(pre_pt) + len(ptx) + len(rear) + sum(len(e['value']) for e in wb)
     acct.update({'pre_pt': len(pre_pt), 'pre_pt上限': PT_LIMIT, '常驻': [len(e['value']) for e in wb], '前置词': len(ptx), '后置词': len(rear),
-                 '每轮常驻合计': core, '每轮常驻合计说明': '外壳这几样加起来（pre_pt、前后置词、七条常驻）；这一局那一纪的常驻（切卷那一头带的）另算',
+                 '每轮常驻合计': core, '每轮常驻合计说明': '外壳这几样加起来（pre_pt、前后置词、常驻那几条）；这一局那一纪的常驻（切卷那一头带的）另算',
                  '命运骰': ('真掷：提示词照日里原样（骰是平台掷的，模型只抄）。六颗骰和骰表那几条加权条目由切卷那一头写成概率模式带进卡' if dice
                            else '不掷（--no-dice）：04 头一句改成平时不附骰点、照“没有命运骰的回合”直接判；世界书那一头别带加权的骰条目')})
     return {'pre_pt': pre_pt, 'ptx': ptx, 'posttxt': rear, 'wb': wb, 'heads': heads, 'acct': acct}

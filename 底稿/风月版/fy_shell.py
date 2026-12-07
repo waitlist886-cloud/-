@@ -508,7 +508,7 @@ def make_uni(rili_card, opt, fp=None, sync='', outdir=None):
                               'id': '#installedBuiltInCss（--vol-prefix=id；平台要是也替 Mod 的样式加前缀就会叠成两层认不上）', 'none': '不加（--vol-prefix=none）'}[vp],
                  '推图床': '推了' if opt['push'] else '没推（--no-push，卡里的地址取不到）'},
         '日里源稿': dict(fp or src_fp(), 跟日里全本=sync),
-        '说明': ('外壳里 world_bk 只有提示词切出来的常驻条目（下面列的七条，文件夹 00·核心运行，钥匙都是怎么都中的正则）。并世界书的时候这几条照留。'
+        '说明': ('外壳里 world_bk 只有提示词切出来的常驻条目（下面列的几条，文件夹 00·核心运行，钥匙都是怎么都中的正则；骨架 12-07c 起在 pre_pt 里）。并世界书的时候这几条照留。'
                  '各纪的常驻由世界书那一头带（日里全本里文件夹「40·X纪｜常驻与时钟」的条目照纪带进来，纪元的锚在它们的钥匙里），外壳没带，所以“别再并进来”是空的。'),
         '常驻条目': [{'下标': i, '标题': h, '钥匙': e['key'], '深度': e['depth'], '次序': e['sort'], '字': len(e['value'])} for i, (h, e) in enumerate(zip(P['heads'], P['wb']))],
         '别再并进来': [],

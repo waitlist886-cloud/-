@@ -1,19 +1,19 @@
 {
- "ver": "12-07b",
- "made": "2026-12-07 10:15",
+ "ver": "12-07c",
+ "made": "2026-12-07 15:01",
  "shell": "out/发布卡_风月_单卡/外壳/外壳_单卡.json",
  "shell_fallback": false,
- "shell_sha256": "5598de3402642893fc27b175f531cfda4285ae5c2c8f26985fd72c8647d62348",
+ "shell_sha256": "ecc47f851f65b6932484ff959f48c8aba92a9754f2897f7c047f283a5b602edf",
  "src": "out/发布卡_四纪大框/奥尔德兰_四纪大框_原介绍页_全本.json",
- "src_sha256": "88243a3de10429068a463301bca04c19f07db7edb8e6b54e28e15fcf2522d191",
+ "src_sha256": "751634eaa4e0d22dd08e9dd332841118d8664e3c84c3bc3a7271822aa9102e80",
  "split": false,
  "prob": true,
  "card": {
-  "resident": 8,
+  "resident": 6,
   "lore": 2348,
-  "total": 2356,
+  "total": 2354,
   "whole": "单卡_整卡.json",
-  "whole_bytes": 11215706,
+  "whole_bytes": 11219910,
   "regex_rp": 940,
   "css_chars": 420,
   "descr_chars": 28912,
@@ -84,7 +84,7 @@
    "css_chars": 0,
    "game": null,
    "role": "模组",
-   "src": "奥尔德兰模组_结算_12-07.json",
+   "src": "奥尔德兰模组_结算_12-07d.json",
    "css": null
   },
   {
@@ -96,7 +96,7 @@
    "css_chars": 0,
    "game": null,
    "role": "模组",
-   "src": "奥尔德兰模组_千风原_12-07.json",
+   "src": "奥尔德兰模组_千风原_12-07d.json",
    "css": null
   },
   {
@@ -108,7 +108,7 @@
    "css_chars": 0,
    "game": null,
    "role": "模组",
-   "src": "奥尔德兰模组_相遇日记_12-05h.json",
+   "src": "奥尔德兰模组_相遇日记_12-07d.json",
    "css": null
   },
   {
@@ -129,41 +129,41 @@
    "file": "单卡_整卡.json",
    "kind": "卡",
    "what": "整卡（外壳加卡里的世界书）",
-   "entries": 2356,
-   "bytes": 11215706,
-   "sha256": "1c100fe691f45fa6036f29024dfed8356431662f5a11d86fc0a6735815dfd9f3"
+   "entries": 2354,
+   "bytes": 11219910,
+   "sha256": "1be06a9c82c832d13a3e42f5c193f8cebd2606da7db2e12b46c1f06bab4d8e82"
   },
   {
    "file": "单卡_小底卡.json",
    "kind": "卡·退路",
-   "what": "小底卡（外壳，常驻 8 条）",
-   "entries": 8,
-   "bytes": 836452,
-   "sha256": "5598de3402642893fc27b175f531cfda4285ae5c2c8f26985fd72c8647d62348"
+   "what": "小底卡（外壳，常驻 6 条）",
+   "entries": 6,
+   "bytes": 840652,
+   "sha256": "ecc47f851f65b6932484ff959f48c8aba92a9754f2897f7c047f283a5b602edf"
   },
   {
    "file": "单卡_世界书_第1份.json",
    "kind": "卡·退路",
-   "what": "卡的世界书第 1 份（导完累计 1219 条）",
+   "what": "卡的世界书第 1 份（导完累计 1217 条）",
    "entries": 1211,
-   "bytes": 4818969,
-   "sha256": "d75f1071d396bd9e19af06839fead13d2733a3dcd34d437ad979bc9cde685f04"
+   "bytes": 4818973,
+   "sha256": "8dc52d78f08968a7ad76ba314292cc32b4239e3d5fc12157733fad9efd6781ed"
   },
   {
    "file": "单卡_世界书_第2份.json",
    "kind": "卡·退路",
-   "what": "卡的世界书第 2 份（导完累计 2211 条）",
+   "what": "卡的世界书第 2 份（导完累计 2209 条）",
    "entries": 992,
    "bytes": 4821833,
-   "sha256": "2e791651804150c13f0ed108bb3c97279d7824300a1b79e41b6b64f7a8f0002a"
+   "sha256": "47eb38763fe54260a131344ff5d60adbb194ce475c6ef0a7dd81bda6d722ff17"
   },
   {
    "file": "单卡_世界书_第3份.json",
    "kind": "卡·退路",
-   "what": "卡的世界书第 3 份（导完累计 2356 条）",
+   "what": "卡的世界书第 3 份（导完累计 2354 条）",
    "entries": 145,
    "bytes": 738500,
-   "sha256": "f62c1add0487f2fd9d1ca791482b2ebe286f556bbba35d43a4597f24e446605b"
+   "sha256": "158c5a9c816d81113230f602fcb84ac1ec2fc2549fdecf4acf3d08e25f298e72"
   },
   {
    "file": "Mod_月银纪卷.json",
