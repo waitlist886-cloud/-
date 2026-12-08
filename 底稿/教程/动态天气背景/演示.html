@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动态天气背景·演示</title>
+<!-- 这一页只是在本机模拟日里的聊天页：卡里的“样式”照平台的规矩加作用域，回复照“显示正则”一条一条套。
+     卡里本身没有脚本，这里的脚本只做两件事：模拟平台、点按钮换天气。 -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a0a0a;color:#e8e8e8;font:15px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+nav.custom-styles{position:sticky;top:0;z-index:50;height:52px;display:flex;align-items:center;justify-content:center;background:rgb(24 24 27 / .5);backdrop-filter:blur(8px);border-bottom:1px solid #222;font-size:13px;color:#999}
+main{height:calc(100% - 52px)}
+div.custom-styles{width:100%;height:100%;position:relative;overflow:hidden}
+#conversation{height:100%;overflow-y:auto;padding:24px 16px 160px}
+.msg{max-width:640px;margin:0 auto 18px;padding:14px 18px;border-radius:12px;background:rgb(20 22 28 / .55);backdrop-filter:blur(2px)}
+.msg.user{background:rgb(120 120 120 / .25);max-width:420px;margin-right:max(16px, calc(50% - 320px))}
+.msg p{margin:0 0 .7em}
+#panel{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:94vw;padding:10px 12px;border-radius:14px;background:#111;border:1px solid #2a2a2a}
+#panel button{font:inherit;font-size:13px;color:#ddd;background:#1c1c1c;border:1px solid #333;border-radius:999px;padding:4px 14px;cursor:pointer}
+#panel button.on{background:#2f3b55;border-color:#56688f;color:#fff}
+#panel small{flex:0 0 100%;text-align:center;color:#777;font-size:11.5px}
+</style>
+<style id="card"></style>
+</head>
+<body>
+<nav class="custom-styles">动态天气背景 · 演示（模拟日里聊天页）</nav>
+<main>
+  <div class="custom-styles">
+    <div id="conversation">
+      <div class="msg user">我把斗篷拉紧，顶着风往钟楼走。</div>
+      <div class="msg" id="older"></div>
+      <div class="msg user">继续走，看看钟楼上有没有人。</div>
+      <div class="msg" id="latest"></div>
+    </div>
+  </div>
+</main>
+<div id="panel">
+  <button data-w="晴">晴</button>
+  <button data-w="小雨">小雨</button>
+  <button data-w="暴雨">暴雨</button>
+  <button data-w="雷雨·夜">雷雨·夜</button>
+  <button data-w="大雪·夜">大雪·夜</button>
+  <button data-w="">这一条没写天气</button>
+  <small>按钮换的是最新那一条回复里的〔天气：…〕；上一条回复写的是“阴”。整页跟着最新一条走。</small>
+</div>
+<script>
+(async () => {
+  // 1. 卡的样式：照平台的规矩，:root 换成 .custom-styles（别的选择器平台会在前头加 .custom-styles，这里的样式都以 :root 起头，用不着）
+  const css = await fetch('天气.css').then(r => r.text());
+  document.getElementById('card').textContent = css.split(':root').join('.custom-styles');
+  // 2. 显示正则：照卡里的次序一条一条套
+  const rules = (await fetch('天气_显示正则.json').then(r => r.json())).map(r => {
+    const m = r.regex.match(/^\/([\s\S]*)\/([a-z]*)$/);
+    return { re: new RegExp(m[1], m[2]), rep: r.replaceString };
+  });
+  const render = (text) => rules.reduce((t, r) => t.replace(r.re, r.rep), text);
+  const body = '<p>钟楼的影子压在广场上。守钟人提着灯从拱门里探出半个身子，冲你喊了一声，风把后半句吹散了。</p><p>“上来吧！再晚些路就看不清了！”</p>';
+  document.getElementById('older').innerHTML = render('〔天气：阴〕\n' + body);
+  const show = (w) => {
+    document.getElementById('latest').innerHTML = render((w ? '〔天气：' + w + '〕\n' : '') + body);
+    document.querySelectorAll('#panel button').forEach(b => b.classList.toggle('on', b.dataset.w === w));
+  };
+  document.querySelectorAll('#panel button').forEach(b => b.onclick = () => show(b.dataset.w));
+  show(new URLSearchParams(location.search).get('w') ?? '雷雨·夜');
+})();
+</script>
+</body>
+</html>

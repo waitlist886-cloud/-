@@ -142,6 +142,20 @@
         "8776"
       ],
       "port": 8776
+    },
+    {
+      "name": "tutorial-weather",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8781",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "E:/aldran_art/底稿/教程/动态天气背景"
+      ],
+      "port": 8781
     }
   ]
 }

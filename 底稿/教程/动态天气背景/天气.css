@@ -1,0 +1,101 @@
+/* ===== 动态天气背景（贴进卡的“样式”那一格）=====
+   开关都是变量，由显示正则塞进回复里的 <style> 来拨（见教程第三步）：
+     --wx-rain  0／1  下雨
+     --wx-heavy 0／1  雨大（暴雨、雷雨）
+     --wx-snow  0／1  下雪
+     --wx-night 0／1  夜里
+     --wx-thunder none／block  打雷闪电
+   平台会把 :root 换成 .custom-styles；页面上有两个 .custom-styles（顶栏和对话区），
+   带 :has(#conversation) 的那个才是对话区，所以下面都这样写。 */
+
+/* —— 一、天色：对话区自己的底色。夜里压暗，下雨发灰，暴雨的地面起一层雾 —— */
+:root:has(#conversation){
+  background-color:#0d1017 !important;
+  background-image:
+    radial-gradient(120% 40% at 50% 100%, rgb(120 135 160 / calc(var(--wx-heavy,0) * .22)), transparent 70%),
+    linear-gradient(rgb(3 5 12 / calc(var(--wx-night,0) * .85)), rgb(10 14 24 / calc(var(--wx-night,0) * .6))),
+    linear-gradient(rgb(70 80 95 / calc(var(--wx-rain,0) * .45)), rgb(40 46 58 / calc(var(--wx-rain,0) * .45))),
+    linear-gradient(#2b3242, #161a24);
+}
+/* 对话垫在天气上面，字不会被雨盖住 */
+:root #conversation{position:relative;z-index:1}
+
+/* —— 二、闪电：平时看不见，隔几秒亮两下。一道雷劈下来、天边一片白，两次落在不同地方 —— */
+:root:has(#conversation)::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  display:var(--wx-thunder,none);
+  opacity:0;
+  mix-blend-mode:screen;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 420'%3E%3Cdefs%3E%3Cfilter id='g' x='-50%25' y='-10%25' width='200%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='4'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke-linejoin='miter' stroke-linecap='round'%3E%3Cg stroke='%23b9c8ff' stroke-width='9' opacity='.55' filter='url%28%23g%29'%3E%3Cpath d='M92 0 L84 38 L97 61 L78 104 L88 131 L63 182 L74 205 L52 262 L61 290 L38 352 L44 380 L30 420'/%3E%3C/g%3E%3Cpath d='M92 0 L84 38 L97 61 L78 104 L88 131 L63 182 L74 205 L52 262 L61 290 L38 352 L44 380 L30 420' stroke='%23f4f7ff' stroke-width='2.6'/%3E%3Cpath d='M88 131 L110 158 L104 176 L126 214' stroke='%23e6ecff' stroke-width='1.4'/%3E%3Cpath d='M74 205 L56 226 L60 241 L40 268' stroke='%23e6ecff' stroke-width='1.2'/%3E%3Cpath d='M61 290 L80 318 L74 334 L92 366' stroke='%23dfe7ff' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(60% 45% at var(--wx-bx,72%) 0%, rgb(190 205 255 / .55), transparent 70%),
+    linear-gradient(rgb(170 185 230 / .28), rgb(170 185 230 / .12));
+  background-repeat:no-repeat;
+  background-size:auto 88%, 100% 100%, 100% 100%;   /* 雷占屏幕高的九成 */
+  background-position:72% 0, 0 0, 0 0;
+  animation:wxFlash 7.3s linear infinite;
+}
+@keyframes wxFlash{
+  0%,58%{opacity:0;background-position:72% 0,0 0,0 0}
+  59%{opacity:.95}            /* 一道雷 */
+  60%{opacity:.15}
+  61.5%{opacity:.8}           /* 回闪一下，真的闪电常常是这样 */
+  64%{opacity:0}
+  80%{opacity:0;background-position:-500px 0,0 0,0 0}   /* 第二回只是云里亮，不见雷：把雷挪出画面 */
+  81%{opacity:.45}
+  83%{opacity:0;background-position:-500px 0,0 0,0 0}
+  100%{opacity:0}
+}
+
+/* —— 三、雨和雪：一层往下落的图。雨是一根根斜的细线，雨大就更密、更亮、更快；雪是圆点，落得慢 ——
+   画法：一小块“瓦片”里画几滴雨，铺满整层，整层往下挪一块瓦片的高度再跳回来，看上去就一直在下 */
+:root:has(#conversation)::after{
+  content:"";position:absolute;left:-25%;right:-25%;top:-560px;bottom:-80px;z-index:0;pointer-events:none;   /* 比屏幕大一圈：斜过来、往下挪的时候四角不露空 */
+  opacity:max(var(--wx-rain,0), var(--wx-snow,0));
+  --rd:rgb(190 205 225 / calc(.32 + var(--wx-heavy,0) * .3));   /* 雨滴的颜色，雨大更亮 */
+  --rf:rgb(170 185 210 / calc(.16 + var(--wx-heavy,0) * .2));   /* 远处的雨更淡 */
+  --sn:rgb(240 244 250 / .85);
+  background-image:
+    /* 近处的雨：6 滴 */
+    radial-gradient(.8px 15px at 12px 20px, var(--rd), transparent),
+    radial-gradient(.8px 18px at 47px 95px, var(--rd), transparent),
+    radial-gradient(.8px 13px at 83px 40px, var(--rd), transparent),
+    radial-gradient(.8px 16px at 101px 130px, var(--rd), transparent),
+    radial-gradient(.8px 12px at 30px 140px, var(--rd), transparent),
+    radial-gradient(.8px 17px at 66px 70px, var(--rd), transparent),
+    /* 雨大才有的那一批（不下暴雨时瓦片宽度算成 0，就不画） */
+    radial-gradient(.7px 14px at 20px 60px, var(--rd), transparent),
+    radial-gradient(.7px 16px at 58px 15px, var(--rd), transparent),
+    radial-gradient(.7px 13px at 92px 100px, var(--rd), transparent),
+    /* 远处的雨：细、淡、小瓦片 */
+    radial-gradient(.5px 8px at 10px 30px, var(--rf), transparent),
+    radial-gradient(.5px 9px at 40px 70px, var(--rf), transparent),
+    radial-gradient(.5px 7px at 62px 10px, var(--rf), transparent),
+    /* 雪：两层圆点 */
+    radial-gradient(2.4px 2.4px at 30px 40px, var(--sn), transparent),
+    radial-gradient(1.8px 1.8px at 110px 120px, var(--sn), transparent),
+    radial-gradient(1.4px 1.4px at 70px 20px, var(--sn), transparent);
+  background-size:
+    calc(var(--wx-rain,0) * 120px) 160px, calc(var(--wx-rain,0) * 120px) 160px, calc(var(--wx-rain,0) * 120px) 160px,
+    calc(var(--wx-rain,0) * 120px) 160px, calc(var(--wx-rain,0) * 120px) 160px, calc(var(--wx-rain,0) * 120px) 160px,
+    calc(var(--wx-heavy,0) * 120px) 160px, calc(var(--wx-heavy,0) * 120px) 160px, calc(var(--wx-heavy,0) * 120px) 160px,
+    calc(var(--wx-rain,0) * 75px) 80px, calc(var(--wx-rain,0) * 75px) 80px, calc(var(--wx-rain,0) * 75px) 80px,
+    calc(var(--wx-snow,0) * 160px) 160px, calc(var(--wx-snow,0) * 140px) 160px, calc(var(--wx-snow,0) * 90px) 80px;
+  transform:rotate(var(--wx-tilt,10deg));
+  animation:wxFall var(--wx-speed,.8s) linear infinite;
+  will-change:transform;
+}
+/* 往下挪 160px（瓦片的高度）再跳回来。雨斜 10 度，暴雨斜 16 度、更快；雪几乎直着、很慢 */
+@keyframes wxFall{
+  from{transform:rotate(var(--wx-tilt,10deg)) translateY(0)}
+  to{transform:rotate(var(--wx-tilt,10deg)) translateY(160px)}
+}
+
+/* 嫌晃的人：系统里开了“减少动态效果”的，雨停在原地、不闪电 */
+@media (prefers-reduced-motion:reduce){
+  :root:has(#conversation)::after{animation:none}
+  :root:has(#conversation)::before{display:none}
+}
+
+/* —— 四、回复里那一行〔天气：…〕显示成一枚小签 —— */
+:root .wx-tag{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;font-size:12px;letter-spacing:.08em;color:#cfd8ea;background:rgb(255 255 255 / .06);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14)}

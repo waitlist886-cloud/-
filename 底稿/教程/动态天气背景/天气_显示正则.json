@@ -1,0 +1,9 @@
+[
+  {"name": "天气·先全关", "regex": "/(?=〔天气：)/", "replaceString": "<style>.custom-styles{--wx-rain:0;--wx-heavy:0;--wx-snow:0;--wx-night:0;--wx-thunder:none;--wx-speed:.8s;--wx-tilt:10deg}</style>", "enabled": true, "messageRole": "assistant", "applyMode": "front-end"},
+  {"name": "天气·雪", "regex": "/(?=〔天气：[^〕]{0,12}雪)/", "replaceString": "<style>.custom-styles{--wx-snow:1;--wx-speed:7s;--wx-tilt:4deg}</style>", "enabled": true, "messageRole": "assistant", "applyMode": "front-end"},
+  {"name": "天气·雨", "regex": "/(?=〔天气：[^〕]{0,12}雨)/", "replaceString": "<style>.custom-styles{--wx-rain:1}</style>", "enabled": true, "messageRole": "assistant", "applyMode": "front-end"},
+  {"name": "天气·雨大", "regex": "/(?=〔天气：[^〕]{0,12}(?:暴雨|大雨|雷雨|倾盆))/", "replaceString": "<style>.custom-styles{--wx-rain:1;--wx-heavy:1;--wx-speed:.42s;--wx-tilt:16deg}</style>", "enabled": true, "messageRole": "assistant", "applyMode": "front-end"},
+  {"name": "天气·打雷", "regex": "/(?=〔天气：[^〕]{0,12}(?:雷|闪电))/", "replaceString": "<style>.custom-styles{--wx-thunder:block}</style>", "enabled": true, "messageRole": "assistant", "applyMode": "front-end"},
+  {"name": "天气·夜", "regex": "/(?=〔天气：[^〕]{0,12}夜)/", "replaceString": "<style>.custom-styles{--wx-night:1}</style>", "enabled": true, "messageRole": "assistant", "applyMode": "front-end"},
+  {"name": "天气·那一行显示成小签", "regex": "/〔天气：([^〕]{1,12})〕/", "replaceString": "<div class=\"wx-tag\">$1</div>", "enabled": true, "messageRole": "assistant", "applyMode": "front-end"}
+]
