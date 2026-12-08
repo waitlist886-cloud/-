@@ -6584,6 +6584,18 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .p-panel:not(:has(.sz-sl:is([data-s="甲"],[data-s="外层"],[data-s="足"]))) .sz-ak[data-s="格7"]{--x:1;--y:2}
 .rili-markdown-renderer:has(.sz-hud) .p-panel:not(:has(.sz-sl:is([data-s="甲"],[data-s="外层"],[data-s="足"]))) .sz-ak[data-s="格8"]{--x:1;--y:3}
 
+
+/* ==== 12-08b 写完再展开（stream_gate.py）：状态栏写完以前，正文页分支上头的那一行 ==== */
+.rili-markdown-renderer:has(.sz-hud) .sz-prose .sz-row[data-k="写入"]{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 8px;max-width:600px;margin:16px auto 8px;padding:8px 16px;border-radius:10px;font-size:12.5px;line-height:1.7;letter-spacing:.06em;color:var(--fm-ink2);background:var(--fm-slot, rgb(255 255 255 / .05));box-shadow:inset 0 0 0 1px var(--fm-line, rgb(214 178 106 / .32))}
+.rili-markdown-renderer:has(.sz-hud) .sz-prose .sz-row[data-k="写入"]>b{font-size:0;font-weight:600;color:var(--fm-acc)}
+.rili-markdown-renderer:has(.sz-hud) .sz-prose .sz-row[data-k="写入"]>b::before{content:"状态栏写入中";font-size:12.5px}
+.rili-markdown-renderer:has(.sz-hud) .sz-prose .sz-row[data-k="写入"]>span{font-size:12px;color:var(--fm-ink2);opacity:.8}
+.rili-markdown-renderer:has(.sz-hud) .sz-prose .sz-row[data-k="写入"]>span:not(:empty)::before{content:"· "}
+.rili-markdown-renderer:has(.sz-hud) .sz-prose .sz-row[data-k="写入"]::after{content:"写完自动展开。一直停在这里，就是这条回复没写完：重新生成，或者下一轮点【格式刷新】";flex:0 0 100%;text-align:center;font-size:11px;letter-spacing:0;line-height:1.6;opacity:.62}
+/* 还没搭出来的页，页签先暗着、点不动。写完以前（和没写完的回复）面板这几页都还没有，页签原来照样亮着，点了是一片空白。
+   交战、同行两枚原来就是这么写的（make_css_frame.py），地图那一枚没有页就不出 */
+.rili-markdown-renderer:has(.sz-hud):not(:has(.p-panel)) .t-panel,.rili-markdown-renderer:has(.sz-hud):not(:has(.p-deed)) .t-deed,.rili-markdown-renderer:has(.sz-hud):not(:has(.p-bag)) .t-bag,.rili-markdown-renderer:has(.sz-hud):not(:has(.p-news)) .t-news,.rili-markdown-renderer:has(.sz-hud):not(:has(.p-mem)) .t-mem{opacity:.32;pointer-events:none}
+
 /* ==== settle_anim.py（12-05）：一次性动画播完以后的样子写回元素，动画不再停在末一帧占着合成层 ==== */
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .sz-pane{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){.rili-markdown-renderer:has(.sz-hud) .sz-tip-in{opacity:1;transform:none}}

@@ -427,6 +427,9 @@ out += '\n' + pane_cap.CSS_ADD
 # 12-03 同行页丰富化（npc_rich.py）和主角面板的装备三层（gear3.py）。用 @R@，排在换前缀那一串前头
 import npc_rich, gear3
 out += '\n' + npc_rich.CSS + '\n' + gear3.css3()
+# 12-08b 写完再展开（stream_gate.py）：状态栏那一大段写完以前，正文页分支上头的那一行。用 @R@，排在换前缀那一串前头
+import stream_gate
+out += '\n' + stream_gate.CSS
 for a, b in [('@MODULES@', modules_css.build()), ('@SHOW@', SHOW), ('@ICONS@', ICONS), ('@BUST@', BUST), ('@BANNER@', BANNER),
              ('@MODSEL@', ','.join('.t-' + k for k in MODS)), ('@STAR@', ic('star4')), ('@HP@', ic('hp')), ('@MP@', ic('mp')), ('@SP@', ic('sp')),
              ('@GRAIN@', noise('.07', '1', '1', '1', '.9')), ('@TOPLAYERS@', TOPLAYERS), ('@GEMFROM@', GEMFROM), ('@GEMTO@', GEMTO), ('@IDLE@', IDLE), ('@IB@', IB), ('@IP@', IP), ('@PN@', PN), ('@CH@', CH), ('@TA@', TA), ('@TB@', TB), ('@L@', L), ('@O@', O), ('@IN@', IN), ('@SH@', SH), ('@R@', R), ('@RM@', '.rili-markdown-renderer:has(.era-moon)'), ('@RS@', '.rili-markdown-renderer:has(.era-strife)'), ('@RB@', '.rili-markdown-renderer:has(.era-bronze)')]:

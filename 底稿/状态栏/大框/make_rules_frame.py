@@ -101,17 +101,16 @@ rule('主线·无', r'/ⓠ(?=[\s\S]*§见闻｜在办｜[^\n]*当前任务[ ：:
 rule('主线·前缀', r'/ⓠ(?=[\s\S]*§见闻｜在办｜当前委托[^｜\n]*｜ ?当前任务[ ：:]*([^：｜\n]{1,16})：【([^】\n]{1,30})】([^\n]*))/', '<span class="sz-quest"><small>$1</small><b>$2$3</b></span>')
 rule('主线·篇名', r'/ⓠ(?=[\s\S]*§见闻｜在办｜当前委托[^｜\n]*｜ ?当前任务[ ：:]*([^：｜\n]{1,16})｜([^\n]+))/', '<span class="sz-quest"><small>$1</small><b>$2</b></span>')
 rule('主线', r'/ⓠ(?=[\s\S]*§见闻｜在办｜当前委托[^｜\n]*｜ ?当前任务[ ：:]*([^\n]+))/', '<span class="sz-quest"><b>$1</b></span>')
-rule('主线·没有', r'/ⓠ/', '')
+# 12-08b 腾位子：原来「主线·没有」「Boss条·没有」「三条·没有」各一条，各拿掉自己那一枚没用上的记号（ⓠ、ⓨ、ⓑ）。并成下面「三条·没有」一条（三枚一起拿），省两条
 # 史诗战时头上多一道 Boss 条，翻到哪一页都看得见
 PIPS = '<span class="sz-pips" data-p="%s" data-t="%s">' + '<i></i>' * 6 + '</span>'
 rule('Boss条', r'/ⓨ(?=[\s\S]*§史诗｜([^｜\n]{1,30})｜(?:阶段)? ?([IVX\d]{1,4})\/([IVX\d]{1,4})[\s\S]*§史诗势｜([^｜\n·]{0,8})·(\d{1,3}))/',
      '<span class="sz-bar sz-bbar" style="--v:$5;--m:100"><b>$1</b>' + PIPS % ('$2', '$3') + '<em>$4</em><span class="sz-trk"></span></span>')
-rule('Boss条·没有', r'/ⓨ/', '')
 rule('三条', r'/ⓑ(?=[\s\S]*§面板｜资源｜HP (\d{1,6})\/(\d{1,6}) MP (\d{1,6})\/(\d{1,6}) SP (\d{1,6})\/(\d{1,6}))/',
      '<span class="sz-bars">' + BAR % ('hp', 1, '$2', 'HP', '$1 / $2') + BAR % ('mp', 3, '$4', 'MP', '$3 / $4') + BAR % ('sp', 5, '$6', 'SP', '$5 / $6') + '</span>')
 rule('三条·百分', r'/ⓑ(?=[\s\S]*§面板｜资源｜HP (\d{1,3})% MP (\d{1,3})% SP (\d{1,3})%)/',
      '<span class="sz-bars">' + BAR % ('hp', 1, '100', 'HP', '$1%') + BAR % ('mp', 2, '100', 'MP', '$2%') + BAR % ('sp', 3, '100', 'SP', '$3%') + '</span>')
-rule('三条·没有', r'/ⓑ/', '')
+rule('三条·没有', r'/[ⓠⓨⓑ]/g', '')
 # ---- 11-27 命运骰先掷（dice_fx.py，备注_命运骰与等待_11-27.md）：§环境 下一行的 §骰｜六颗，在 <details class="sz-hud"> 前头放一块骰盘，那一行拿掉 ----
 import dice_fx as _DZ
 for _n, _rx, _rep in _DZ.TRAY_RULES:
@@ -851,5 +850,17 @@ import npc_rich as _NR
 _n0 = len(R)
 _NR.patch_rules(R)
 print('同行页丰富化、装备三层：添 %d 条' % (len(R) - _n0))
+# ---- 12-08b 写完再展开（stream_gate.py）：状态栏那一大段写完以前不展开。要看得见 §预载，所以排在「预载藏起来」前头；
+#      前头那几条补底座、理底座的已经跑过，这时候 §底座 是齐的 ----
+import stream_gate as _SG
+_j = next(i for i, r in enumerate(R) if r['name'] == '预载藏起来')
+R[_j:_j] = [{"name": _n, "regex": _rx, "replaceString": _rep, "enabled": True, "messageRole": "assistant", "applyMode": "front-end"} for _n, _rx, _rep in _SG.RULES]
+# 地图页（五纪各一条）同样等写完：§记忆 冒头以前不搭。地图页一千五百多个节点，不管写到哪儿它都垫在页面里，
+# WebKit 上样式里那一千多条 :has() 每刷新一次都要把它翻一遍（量出来正文那一段每刷新一次多 70 毫秒）。写完的回复照旧。
+_maps = [r for r in R if r['name'] == '地图页' or r['name'].startswith('地图页·')]
+assert len(_maps) == 5, [r['name'] for r in _maps]
+for r in _maps:
+    assert r['regex'].startswith('/^('), r['regex'][:40]
+    r['regex'] = '/^' + _SG.DONE_AHEAD + r['regex'][2:]
 json.dump(R, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(R))
