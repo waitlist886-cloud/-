@@ -152,6 +152,17 @@
   qkBtn.addEventListener('click', () => { quickOpen(null); });
   setTimeout(() => qkBtn.classList.add('on'), 1600);
 
+  /* ---------- 更新日记（12-07，common/changelog.js）：牌桌上常在的一枚，横屏排在快速建档底下（左边一列第三枚），竖屏在右上角、挨着大图书馆左边（右边那一列再往下会压到“此刻”那张牌）。
+     点开盖一层整页，一条时间轴。数据（common/data/changelog.json）一开就取，取到了往钮上写最新那一天。样子在 common/changelog.css 的 #clBtn ---------- */
+  if (window.ChangeLog) {
+    const clBtn = mk('button', 'clBtn', ChangeLog.entryHTML());
+    clBtn.type = 'button'; clBtn.setAttribute('aria-label', '更新日记');
+    ChangeLog.init({ A: window.A, entry: clBtn,
+      onOpen: () => { window.__tbPause = true; }, onClose: () => { if (!cur && buildEl.hidden && !libOpen() && !(window.Codex && Codex.isOpen()) && !(window.RuleBook && RuleBook.isOpen())) window.__tbPause = false; } });
+    clBtn.addEventListener('click', () => ChangeLog.open());
+    setTimeout(() => clBtn.classList.add('on'), 1700);
+  }
+
   /* ---------- 装书 ---------- */
   const abs = (u) => new URL(u, HERE).href;
   // 图床的几个镜像（跟薄壳那一份一样）：书里一张图载不下来，换下一个镜像再载（11-17 夜）

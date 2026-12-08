@@ -434,7 +434,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-07d')
+    ap.add_argument('--ver', default='12-08')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没出的时候）')
     a = ap.parse_args()
