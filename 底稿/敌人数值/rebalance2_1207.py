@@ -1,14 +1,18 @@
-"""矛与盾对表·第二版（12-07，用户：“不太想要有所谓的封顶”“真实性、逻辑性、自由度”）。
+"""矛与盾对表·第二版起用这一支，现在是第三版（12-07）。
+第二版：用户“不太想要有所谓的封顶”“真实性、逻辑性、自由度”。第三版：用户“不想一次性强制消费强者百分比体力”，
+消耗改成“满威力的消耗＝印的数 × 位阶档数，控制魔法收、魔力极限超限”，添了持久力和位阶碾压两节；别的参数跟第二版一样。
+（第二版那张全表 矛与盾_试算表_第二版_12-07.md 是提交 a765ad33 时的脚本出的，留档。）
 矛这一边不封顶、不削（池子照加、进阶照旧的复利、时机照乘，印的数不改），改的是盾：条乘位阶容器和职业的底子，守做成跟加伤一样能叠的，
-甲线看出手方的位阶；再照卡里已有的承载律把兵器和甲的品阶折到持有者的位阶上，位阶差那一格拿掉，砸架势认分量，处决照原文。只算不改卡。
-方向稿：根目录 数值全面调整_矛与盾_方向稿_第二版.md。十一节：一 条和甲、二 矛的出手数、三 同阶同档、四 不同档、五 架势处决、
-六 越阶和传奇四样死法、七 治疗消耗首领、八 标准面板、九 路数、十 两种没取的做法、十一 传奇那一格的三种取法。
+甲线看出手方的位阶；再照卡里已有的承载律把兵器和甲的品阶折到持有者的位阶上，位阶差那一格拿掉。架势、处决照原文（上限乘容器、砸架势的数除对方的守，
+传奇位阶的架势 ×2 照留）。只算不改卡。
+方向稿：根目录 数值全面调整_矛与盾_方向稿_第三版.md。十三节：一 条和甲、二 矛的出手数、三 同阶同档、四 不同档、五 架势处决、
+六 越阶和传奇四样死法、七 治疗消耗首领、八 标准面板、九 路数、十 没取的四种做法、十一 传奇那一格的四种取法、十二 持久力、十三 位阶的碾压。
 
   python -I -X utf8 底稿/敌人数值/rebalance2_1207.py              全部的表（markdown）
   python -I -X utf8 底稿/敌人数值/rebalance2_1207.py --md 路径     另写进文件
   python -I -X utf8 底稿/敌人数值/rebalance2_1207.py --only 3,4    只印第几节
 
-现行（CUR）照 #140、#143、#147、#148、#149、#554、#116；第二版的参数全在 V2 里，改了重跑。
+现行（CUR）照 #140、#143、#147、#148、#149、#554、#116；第三版的参数全在 V2 里，改了重跑。
 标准面板的拍法（本阶值走到哪、哪一档配什么兵器、Art、职业）照 npc_bench.py。Art 自带的主动也算上（#149 ④）。
 """
 import io
@@ -27,21 +31,29 @@ B.ROLES.setdefault('祷者', dict(main=('FTH', 'MIND'), sec=('VGR',), atk='FTH',
 # 承载率（#583 九，卡里现成的表）：持有者位阶 启源、共鸣、灵格、极境、英雄、传奇；凡极另算 100%
 CARRY = {2: [0.04, 0.10, 0.24, 0.50, 1.0, 1.0], 3: [0.025, 0.06, 0.15, 0.30, 0.60, 1.0], 4: [0.02, 0.05, 0.12, 0.25, 0.50, 0.80]}
 
-# 路数：职业被动里落在出手上的占几成，余下的落在守上（第二版的拍法；现行是“四分之三出手、减伤只取最高”）
+# 路数：职业被动里落在出手上的占几成，余下的落在守上（第三版的拍法；现行是“四分之三出手、减伤只取最高”）
 ROLE_FO = {'重甲近战': 0.5, '轻甲游斗': 0.6, '射手': 0.7, '法师': 0.75, '祷者': 0.5}
+
+# 资源（第三版，用户：“不想一次性强制消费强者百分比体力”“单次消耗随突破提升，是这个位阶完全威力的消耗”“控制魔法收、魔力极限超限”）
+# 满威力的消耗＝印的消耗 × 位阶档数；收到几成力就花几成；超限 x 倍花 x² 份。
+RANK_G = [1, 2, 3, 4, 5, 6]                 # 位阶档数：启源、共鸣、灵格、极境、英雄、传奇
+COST_SP = [8, 15, 25, 35, 45]               # 职业谱上带倍率的主动印的 SP 中位数：Normal、Rare、Epic、Legend；Unique 谱上没有，拍 45
+COST_MP = [10, 18, 30, 50, 65]              # MP 同上；Unique 拍 65
 
 CUR = dict(name='现行', C=[1, 1, 1, 1, 1, (1, 1, 1, 1)], K=lambda N: 100, carry=False, guard=False, rd=True,
            poise_act=True, poise_leg=2.0, jobc=False)
-V2 = dict(name='第二版',
-          C=[1, 1, 1.2, 1.3, 1.5, (3, 4, 5, 6)],     # 位阶容器：HP、架势上限整条乘它（位阶是生命的容器，#114）；传奇那一格的别的取法见第十一节
+C_V2 = [1, 1, 1.2, 1.3, 1.5, (3, 4, 5, 6)]          # 第二版的位阶容器（留着对照）
+V2 = dict(name='第三版',
+          C=[1, 1, 1.5, 2, 3, (6, 7, 8, 9)],         # 位阶容器：HP、架势上限整条乘它（位阶是生命的容器，#114）。第三版加厚了：
+                                                 # 有了超限以后一条资源放得出二三十下，条得跟着持久力一起涨，不然全压进一下就秒同档
           jobc=True,                             # 职业的底子：再乘职业各层里最高的那个主动倍率（照进阶、传奇化涨），没就职是 1
           K=lambda N: max(100, 50 * N),          # 甲线：受到的伤害 × K ÷（K＋PV），K 看出手方的位阶
           carry=True,                            # 兵器、甲的品阶修正照承载律折到持有者的位阶上
-          guard=True,                            # 守的被动进守池相加，受到的伤害 ÷（1＋合计），跟加伤的池子是一对
+          guard=True,                            # 守的被动进守池相加，受到的伤害 ÷（1＋合计），HP 和架势都除
           rd=False,                              # 位阶差那一格拿掉（连同它的上下限），压制落在条、甲线、命中、承载上
-          poise_act=False,                       # 砸在架势上的数认这一下的分量，不乘主动倍率
-          poise_leg=1.0)                         # 传奇位阶那个架势 ×2 并进容器（英雄 1.5 → 撼世 3）
-# 处决两版都照 #148 的原文：×3、无视 PV 和 DV。第二版里守照算（守不是甲）。
+          poise_act=True,                        # 架势伤害照原文（整下的数 × 冲击系数；架住的整次伤害）。第二版是“认分量”，条加厚以后不用改了
+          poise_leg=2.0)                         # #140“楼层主与传奇位阶：PoiseMax ×2”照原文留着，不并进容器
+# 处决两版都照 #148 的原文：×3、无视 PV 和 DV。第三版里守照算（守不是甲）。
 
 
 def cval(R, ri, si):
@@ -147,7 +159,9 @@ def make(k, who, R, role='重甲近战', fo=None):
     C = cval(R, ri, si) * (job_act if R['jobc'] else 1.0)
     boss = who.startswith('首领')
     hp = math.floor((20 + st['VGR'] * 5 + st['STR'] * 2 + st['DEX'] * 0.5 + L * H) * C)
-    poise = math.floor((10 + st['VGR'] * 2 + st['STR'] + L * H / 4) * C * (R['poise_leg'] if legend else 1) * (2 if boss else 1))
+    # #140：楼层主与传奇位阶 PoiseMax ×2。是同一个 ×2，楼层主又是传奇的不叠
+    pmul = max(R['poise_leg'] if legend else 1, 2 if boss else 1)
+    poise = math.floor((10 + st['VGR'] * 2 + st['STR'] + L * H / 4) * C * pmul)
     sp = math.floor(10 + st['VGR'] * 3 + st['STR'] * 1.5 + st['DEX'] * 0.5 + L * H / 2)
     mp = math.floor(10 + st['MIND'] * 5 + L * H / 2)
     ab = abase(gear, ri, si, R)
@@ -157,7 +171,17 @@ def make(k, who, R, role='重甲近战', fo=None):
     magic = Rr.get('magic', False)
     hit = base + (st['MIND'] if magic else st['DEX'])
     w = wmod(gear, ri, si, R) * Rr['wtype']
+    # 最强的那一招主动是哪一档的（照它印的消耗算资源）
+    if cv and job_act >= art_act:
+        top_r = jobs[max(range(len(cv)), key=lambda i: cv[i][0])][0]
+    elif at:
+        top_r = at
+    else:
+        top_r = None
+    pool = mp if magic else sp
+    c0 = ((COST_MP if magic else COST_SP)[top_r]) if top_r is not None else 0
     return dict(k=k, ri=ri, si=si, rank=rn, sl=sn, lvl=L, N=N, C=C, st=st, who=who, role=role, magic=magic,
+                top_r=top_r, c0=c0, full=c0 * RANK_G[ri], pool=pool,
                 atk=st[Rr['atk']], w=w, gear=gear, art=art, at=at, ast=ast, act=act, off=off, dfn=dfn, outer=outer,
                 hp=hp, poise=poise, sp=sp, mp=mp, pv=pv, mdef=mdef, dv=dv, hit=hit, jobs=jobs, cv=cv, psum=psum, R=R,
                 impact=1.0 if Rr['wtype'] >= 1.4 else 0.5)
@@ -194,29 +218,38 @@ def ttk(a, d, **kw):
     return d['hp'] / land(a, d, **kw)
 
 
-def poise_hits(a, d):
-    """重武器（或这一路惯用的兵器）普攻几下打空对方的架势。"""
+def poise_dmg(a, d, active=False, mul=None, x=1.0):
+    """砸掉对方多少架势。原文：过了 DV、没减 PV 的整下 × 冲击系数（架住的是整次伤害，盾 ×1、兵器硬架 ×1.5）。
+    poise_act=False 是“认分量”那种做法（不乘主动倍率）。有守池的再 ÷ 对方的守。x 是出力（几成或几倍）。"""
     R = a['R']
-    if R['poise_act']:
-        dmg = raw(a, active=False) * a['impact']
-    else:
-        dmg = weight(a) * a['impact'] / (1 + d['dfn'])
-    return d['poise'] / dmg
+    base = raw(a, active=active) if R['poise_act'] else weight(a)
+    v = base * x * (a['impact'] if mul is None else mul)
+    return v / (1 + d['dfn']) if R['guard'] else v
 
 
-def exec_pct(a, d):
-    """处决：×3，无视 PV（照原文）。守照算。"""
-    return land(a, d, pvmul=0.0, timing=3.0) / d['hp']
+def poise_hits(a, d, active=False):
+    """重武器（或这一路惯用的兵器）几下打空对方的架势：active=False 是普攻，True 是最强主动。"""
+    return d['poise'] / poise_dmg(a, d, active=active)
 
 
-def block_pct(a, d, mul=1.0):
-    """架住的那一下掉架势几成：盾 ×1、兵器硬架 ×1.5。现行是整次伤害（带主动倍率），第二版认分量。"""
-    R = a['R']
-    dmg = raw(a) if R['poise_act'] else weight(a) / (1 + d['dfn'])
-    return dmg * mul / d['poise']
+def exec_pct(a, d, x=1.0):
+    """处决：×3，无视 PV（照原文）。守照算。x 是这一下的出力。"""
+    return land(a, d, pvmul=0.0, timing=3.0) * x / d['hp']
+
+
+def block_pct(a, d, mul=1.0, active=True):
+    """架住的那一下掉架势几成：盾 ×1、兵器硬架 ×1.5。"""
+    return poise_dmg(a, d, active=active, mul=mul) / d['poise']
+
+
+def casts(m):
+    """一条资源照满威力放得出几下最强主动（第三版的消耗）。"""
+    return m['pool'] / m['full'] if m['full'] else float('inf')
 
 
 def f(x):
+    if x == float('inf'):
+        return '不限'
     return '%.0f' % x if x >= 10 else '%.1f' % x if x >= 1 else '%.2f' % x
 
 
@@ -234,7 +267,7 @@ def nm(x):
 
 # ---------- 各节 ----------
 def s1_bars(out):
-    out('## 一、条和甲：现行 → 第二版（好手，重甲近战）\n')
+    out('## 一、条和甲：现行 → 第三版（好手，重甲近战）\n')
     out('| 小能级 | LVL | 容器 | HP | 架势 | 兵器修正（品阶×类型） | PV | 同阶来打甲挡几成 | 守（受到的伤害 ÷） | 轻甲挡几成（新） | 布袍挡几成（新） |')
     out('|---|---|---|---|---|---|---|---|---|---|---|')
     for k in PICK:
@@ -252,7 +285,7 @@ WHO_P = ['普通玩家', '强玩家·全攻', '强玩家·均衡', '拉满·全�
 
 
 def s2_offense(out):
-    out('## 二、矛：一下最强主动的出手数（现行 → 第二版；第二版只多了承载律那一处）\n')
+    out('## 二、矛：一下最强主动的出手数（现行 → 第三版；第三版只多了承载律那一处）\n')
     out('| 小能级 | 好手 | 精英 | 普通玩家 | 强玩家·全攻 | 强玩家·均衡 | 拉满·全攻（带暴击打弱点 ×2.25） |')
     out('|---|---|---|---|---|---|---|')
     for k in PICK:
@@ -267,7 +300,7 @@ def s2_offense(out):
 
 
 def s3_same(out):
-    out('## 三、同阶同档对打（第二版）：一下最强主动没架住，几下打倒；括号里是普攻几下\n')
+    out('## 三、同阶同档对打（第三版）：一下最强主动没架住，几下打倒；括号里是普攻几下\n')
     out('| 小能级 | 好手↔好手 | 精英↔精英 | 首领档↔首领档（职业每层 Legend，攻守各半） | 绝世↔绝世（每层 Unique，攻守各半） | 强玩家·全攻↔全攻 | 强玩家·全守↔全守 |')
     out('|---|---|---|---|---|---|---|')
     for k in PICK:
@@ -306,16 +339,28 @@ def s4_cross(out):
 
 
 def s5_poise(out):
-    out('## 五、架势、处决（同阶同档；处决两版都照原文 ×3、无视 PV）\n')
-    out('| 小能级 | 重武器普攻几下破防：现行 → 第二版 | 处决占对方 HP：现行 → 第二版 | 持盾架住一下最强主动掉架势几成：现行 → 第二版 | 精英：几下破防 | 精英：处决占 HP | 首领档：几下破防 | 首领档：处决占 HP | 首领档：持盾架住一下掉架势几成 |')
-    out('|---|---|---|---|---|---|---|---|---|')
+    out('## 五、架势、处决（同阶同档，重武器；架势伤害和处决两版都照原文，第三版只是上限乘了容器、再除对方的守）\n')
+    out('### 好手对好手：现行 → 第三版\n')
+    out('| 小能级 | 普攻几下破防 | 最强主动几下破防 | 处决占对方 HP | 持盾架住一下普攻掉架势几成 | 持盾架住一下最强主动掉架势几成 |')
+    out('|---|---|---|---|---|---|')
     for k in PICK:
         o, x = make(k, '好手', CUR), make(k, '好手', V2)
-        e, b = make(k, '精英', V2), make(k, '强玩家·均衡', V2)
-        out('| %s | %s → %s | %s → %s | %s → %s | %s | %s | %s | %s | %s |' % (
-            nm(x), f(poise_hits(o, o)), f(poise_hits(x, x)), pct(exec_pct(o, o)), pct(exec_pct(x, x)),
-            pct(block_pct(o, o)), pct(block_pct(x, x)),
-            f(poise_hits(e, e)), pct(exec_pct(e, e)), f(poise_hits(b, b)), pct(exec_pct(b, b)), pct(block_pct(b, b))))
+        out('| %s | %s → %s | %s → %s | %s → %s | %s → %s | %s → %s |' % (
+            nm(x), f(poise_hits(o, o)), f(poise_hits(x, x)), f(poise_hits(o, o, True)), f(poise_hits(x, x, True)),
+            pct(exec_pct(o, o)), pct(exec_pct(x, x)),
+            pct(block_pct(o, o, active=False)), pct(block_pct(x, x, active=False)), pct(block_pct(o, o)), pct(block_pct(x, x))))
+    out('')
+    out('### 精英、首领档（第三版）\n')
+    out('| 小能级 | 精英：普攻／最强主动几下破防 | 精英：处决占 HP（满威力／两倍／三倍） | 精英：持盾架住一下普攻／最强主动 | 首领档：普攻／最强主动几下破防 | 首领档：处决占 HP（满威力／两倍／三倍） | 首领档：持盾架住一下普攻／最强主动 |')
+    out('|---|---|---|---|---|---|---|')
+    for k in PICK[2:]:
+        cells = []
+        for who in ('精英', '强玩家·均衡'):
+            m = make(k, who, V2)
+            cells += ['%s／%s' % (f(poise_hits(m, m)), f(poise_hits(m, m, True))),
+                      '%s／%s／%s' % (pct(exec_pct(m, m)), pct(exec_pct(m, m, 2)), pct(exec_pct(m, m, 3))),
+                      '%s／%s' % (pct(block_pct(m, m, active=False)), pct(block_pct(m, m)))]
+        out('| %s | %s |' % (nm(make(k, '好手', V2)), ' | '.join(cells)))
     out('')
 
 
@@ -333,7 +378,7 @@ def s6_rank(out):
             pl = make(pk, '强玩家·全攻', R)
             out('| %s | %s %s | %s | %s |' % (nm(pl), nm(e), who, ' | '.join(cells), pct(land(e, pl) / pl['hp'])))
         out('')
-    out('### 传奇的四样死法（第二版；首领档＝职业每层 Legend、攻守各半，这里照一条命算，不分阶段）\n')
+    out('### 传奇的四样死法（第三版；首领档＝职业每层 Legend、攻守各半，这里照一条命算，不分阶段）\n')
     out('| 谁打谁 | 一下最强主动占对方 HP | 要几下落实 |')
     out('|---|---|---|')
 
@@ -362,21 +407,27 @@ def s6_rank(out):
 
 
 def s7_misc(out):
-    out('## 七、治疗、消耗、首领（第二版）\n')
+    out('## 七、治疗、消耗、首领（第三版）\n')
     out('### 治疗一回占 HP 几成（祷者好手，一下最强主动的倍率拿来治）\n')
-    out('| 小能级 | 现行：占自己 HP | 第二版：占自己 HP | 第二版：占重甲好手 HP |')
+    out('| 小能级 | 现行：占自己 HP | 第三版：占自己 HP | 第三版：占重甲好手 HP |')
     out('|---|---|---|---|')
     for k in PICK:
         o, x, t = make(k, '好手', CUR, '祷者'), make(k, '好手', V2, '祷者'), make(k, '好手', V2)
         out('| %s | %s | %s | %s |' % (nm(x), pct(raw(o) / o['hp']), pct(raw(x) / x['hp']), pct(raw(x) / t['hp'])))
     out('')
-    out('### 消耗：职业谱上印的 SP 占 SP 上限几成（好手重甲；Rare 主动印 SP 15，Epic 28，Legend 45）\n')
-    out('| 小能级 | SP 上限 | 现行 Rare／Epic／Legend | 第二版（印的数 × 位阶乘区）Rare／Epic／Legend |')
-    out('|---|---|---|---|')
-    for k in PICK[2:]:
-        x = make(k, '好手', V2)
-        out('| %s | %s | %s／%s／%s | %s／%s／%s |' % (nm(x), n(x['sp']), pct(15 / x['sp']), pct(28 / x['sp']), pct(45 / x['sp']),
-                                              pct(15 * x['N'] / x['sp']), pct(28 * x['N'] / x['sp']), pct(45 * x['N'] / x['sp'])))
+    out('### 消耗：满威力放一下占资源上限几成（Rare／Epic／Legend 的主动；印的数取职业谱的中位数，SP 15／25／35，MP 18／30／50）\n')
+    out('| 小能级 | 位阶档数 | 好手重甲的 SP 上限 | 现行（印的死数） | 第二版（× 位阶乘区，作废） | 第三版（× 位阶档数） | 第三版：Legend 主动放得出几下 | 法师好手的 MP 上限 | 第三版 MP：Rare／Epic／Legend | 第三版：Legend 法术放得出几下 |')
+    out('|---|---|---|---|---|---|---|---|---|---|')
+    for k in PICK[1:]:
+        x, xm = make(k, '好手', V2), make(k, '好手', V2, '法师')
+        g = RANK_G[x['ri']]
+        cs, cm = COST_SP[1:4], COST_MP[1:4]
+        out('| %s | ×%d | %s | %s | %s | %s | %s | %s | %s | %s |' % (
+            nm(x), g, n(x['sp']),
+            '／'.join(pct(c / x['sp']) for c in cs),
+            '／'.join(pct(c * x['N'] / x['sp']) for c in cs),
+            '／'.join(('%.1f%%' % (100 * c * g / x['sp'])) for c in cs), f(x['sp'] / (cs[2] * g)),
+            n(xm['mp']), '／'.join(('%.1f%%' % (100 * c * g / xm['mp'])) for c in cm), f(xm['mp'] / (cm[2] * g))))
     out('')
     out('### 首领·给强玩家的队伍（职业每层 Legend、攻守各半，分阶段，溢出不带进下一阶段）\n')
     out('| 小能级 | 阶段 | 一个阶段的 HP | 强玩家·均衡打一个阶段 | 强玩家·全攻打一个阶段 | 四个强玩家（两个均衡、两个全攻）各出一下主动打掉一个阶段几成 | 首领一下主动占 强玩家·均衡／强玩家·全攻 HP | 拉满·全攻一发（暴击打弱点）占一个阶段 | 几下重击打空首领的架势（强玩家·均衡） |')
@@ -424,7 +475,7 @@ def s8_panel(out):
                 n(m['hp']), n(m['poise']), m['pv'], pct(m['pv'] / (Kn + m['pv'])), 1 + m['dfn'], m['dv'], m['hit'],
                 n(raw(m, active=False)), n(raw(m))))
         out('')
-    out('**别的路数（好手，第二版）：HP ／ 同阶挡几成 ／ 守 ÷ ／ 一下最强主动**\n')
+    out('**别的路数（好手，第三版）：HP ／ 同阶挡几成 ／ 守 ÷ ／ 一下最强主动**\n')
     out('| 小能级 | 轻甲游斗 | 射手 | 法师 | 祷者 |')
     out('|---|---|---|---|---|')
     for k in PICK:
@@ -438,7 +489,7 @@ def s8_panel(out):
 
 
 def s9_roles(out):
-    out('## 九、不同路数（第二版，好手对好手，一下最强主动几下打倒）\n')
+    out('## 九、不同路数（第三版，好手对好手，一下最强主动几下打倒）\n')
     out('| 小能级 | 近战→重甲 | 近战→轻甲 | 近战→法师 | 法师→重甲 | 法师→法师 | 射手→重甲 | 射手→法师 |')
     out('|---|---|---|---|---|---|---|---|')
     for k in PICK:
@@ -449,41 +500,113 @@ def s9_roles(out):
 
 
 def s10_alt(out):
-    out('## 十、两种没取的做法（别的都照第二版）\n')
-    alts = [dict(V2, name='兵器和甲不走承载律', carry=False),
+    out('## 十、没取的几种做法（别的都照第三版）\n')
+    alts = [dict(V2, name='位阶容器照第二版的小数（1／1／1.2／1.3／1.5，传奇 3／4／5／6）', C=C_V2, poise_leg=1.0),
+            dict(V2, name='兵器和甲不走承载律', carry=False),
             dict(V2, name='容器只跟位阶走、不要职业的底子（位阶容器 1／1.5／2.5／4／6，传奇 12／16／22／30）', jobc=False,
-                 C=[1, 1.5, 2.5, 4, 6, (12, 16, 22, 30)])]
+                 C=[1, 1.5, 2.5, 4, 6, (12, 16, 22, 30)]),
+            dict(V2, name='砸架势认分量（不乘主动倍率，第二版的做法）', poise_act=False)]
     for A in alts:
         out('### %s\n' % A['name'])
-        out('| 小能级 | 好手↔好手 | 精英↔精英 | 首领档↔首领档 | 绝世↔绝世 | 强玩家·全攻→精英 | 精英→强玩家·全攻 | 强玩家·全攻打首领一个阶段 | 首领一下占强玩家·全攻 HP |')
-        out('|---|---|---|---|---|---|---|---|---|')
+        out('| 小能级 | 好手↔好手 | 精英↔精英 | 首领档↔首领档 | 绝世↔绝世 | 强玩家·全攻→精英 | 精英→强玩家·全攻 | 强玩家·全攻打首领一个阶段 | 首领一下占强玩家·全攻 HP | 首领档：全压进一下占同档 HP | 首领档：最强主动几下破防｜处决占 HP |')
+        out('|---|---|---|---|---|---|---|---|---|---|---|')
         for k in PICK[2:]:
             g, e, b, u, pa, bo = (make(k, w, A) for w in ('好手', '精英', '强玩家·均衡', '拉满·均衡', '强玩家·全攻', '首领'))
-            out('| %s | %s | %s | %s | %s | %s | %s | %s | %s |' % (nm(g), f(ttk(g, g)), f(ttk(e, e)), f(ttk(b, b)), f(ttk(u, u)),
-                                                           f(ttk(pa, e)), f(ttk(e, pa)), f(ttk(pa, bo)), pct(land(bo, pa) / pa['hp'])))
+            out('| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s｜%s |' % (
+                nm(g), f(ttk(g, g)), f(ttk(e, e)), f(ttk(b, b)), f(ttk(u, u)),
+                f(ttk(pa, e)), f(ttk(e, pa)), f(ttk(pa, bo)), pct(land(bo, pa) / pa['hp']),
+                pct(math.sqrt(casts(b)) / ttk(b, b)), f(poise_hits(b, b, True)), pct(exec_pct(b, b))))
         out('')
 
 
 def s11_legend(out):
-    out('## 十一、传奇那一格的三种取法（位阶容器 撼世／天灾／圣座／凡极，别的都照第二版；各格四个数是这四个小能级）\n')
-    out('| 取法 | 精英↔精英 | 首领档↔首领档 | 绝世↔绝世 | 强玩家·全攻→精英 | 三位首领档围一位，几轮 | 天灾精英→撼世精英｜反过来 | 英雄·铸史的精英→撼世（首领档，一条命）要几下 | 极境·峙岳的精英→撼世／天灾（首领档）要几下 |')
+    out('## 十一、传奇那一格的三种取法（位阶容器 撼世／天灾／圣座／凡极，别的都照第三版；各格四个数是这四个小能级）\n')
+    out('| 取法 | 精英↔精英 | 首领档↔首领档 | 首领档：全压进一下占同档 HP | 强玩家·全攻→精英 | 三位首领档围一位，几轮 | 天灾精英→撼世精英｜反过来 | 英雄·铸史的精英→撼世（首领档，一条命）要几下满威力｜几发全压 | 极境·峙岳的精英→撼世／天灾（首领档）要几下满威力 |')
     out('|---|---|---|---|---|---|---|---|---|')
     KS = (15, 16, 17, 18)
-    for leg in ((3, 4, 5, 6), (4, 5, 6, 7), (4, 6, 8, 10)):
-        A = dict(V2, C=[1, 1, 1.2, 1.3, 1.5, leg])
+    for leg in ((6, 7, 8, 9), (6, 8, 10, 12), (4, 5, 6, 7), (3, 4, 5, 6)):
+        A = dict(V2, C=V2['C'][:5] + [leg])
 
         def four(w1, w2=None, div=1):
             return '／'.join(f(ttk(make(k, w1, A), make(k, w2 or w1, A)) / div) for k in KS)
         t, s = make(16, '精英', A), make(15, '精英', A)
         he, ex = make(13, '精英', A), make(10, '精英', A)
         b15, b16 = make(15, '首领', A), make(16, '首领', A)
-        out('| %s | %s | %s | %s | %s | %s | %s｜%s | %s | %s／%s |' % (
-            '／'.join('%g' % c for c in leg), four('精英'), four('强玩家·均衡'), four('拉满·均衡'), four('强玩家·全攻', '精英'),
-            four('首领', div=3), f(ttk(t, s)), f(ttk(s, t)), f(ttk(he, b15)), f(ttk(ex, b15)), f(ttk(ex, b16))))
+        burst = '／'.join(pct(math.sqrt(casts(make(k, '强玩家·均衡', A))) / ttk(make(k, '强玩家·均衡', A), make(k, '强玩家·均衡', A))) for k in KS)
+        out('| %s | %s | %s | %s | %s | %s | %s｜%s | %s｜%s | %s／%s |' % (
+            '／'.join('%g' % c for c in leg), four('精英'), four('强玩家·均衡'), burst, four('强玩家·全攻', '精英'),
+            four('首领', div=3), f(ttk(t, s)), f(ttk(s, t)), f(ttk(he, b15)), f(ttk(he, b15) / math.sqrt(casts(he))),
+            f(ttk(ex, b15)), f(ttk(ex, b16))))
     out('')
 
 
-SECTIONS = [s1_bars, s2_offense, s3_same, s4_cross, s5_poise, s6_rank, s7_misc, s8_panel, s9_roles, s10_alt, s11_legend]
+WHO_E = (('好手', '好手'), ('精英', '精英'), ('强玩家·均衡', '首领档'))
+RES = {True: 'MP', False: 'SP'}
+
+
+def s12_endure(out):
+    out('## 十二、持久力：收和超限（第三版）\n')
+    out('规矩：满威力的消耗＝印的消耗 × 位阶档数。只出几成力，效果和消耗同比例折。超限打 x 倍，花 x² 份满威力的消耗。\n')
+    out('### 同档\n')
+    out('| 小能级 | 谁 | 最强主动满威力的消耗 | 占资源上限 | 放得出几下 | 同档要几下打倒 | 一条资源照满威力打，打得掉同档几条命 | 两倍／三倍／四倍的一下各占资源 | 全压进一下是满威力的几倍 | 全压的一下占同档 HP |')
+    out('|---|---|---|---|---|---|---|---|---|---|')
+    for k in PICK[2:]:
+        for who, label in WHO_E:
+            m = make(k, who, V2)
+            c, t = casts(m), ttk(m, m)
+            fr = 1 / c
+            out('| %s | %s | %s %s | %s | %s | %s | %s | %s／%s／%s | ×%.1f | %s |' % (
+                nm(m), label, RES[m['magic']], n(m['full']), '%.1f%%' % (100 * fr), f(c), f(t), f(c / t),
+                pct(4 * fr), pct(9 * fr), pct(16 * fr), math.sqrt(c), pct(math.sqrt(c) / t)))
+    out('')
+    out('### 法师（好手）：满威力一下占 MP、放得出几下、全压进一下是几倍\n')
+    out('| 小能级 | 最强法术满威力的消耗 | 占 MP 上限 | 放得出几下 | 全压进一下是几倍 |')
+    out('|---|---|---|---|---|')
+    for k in PICK[2:]:
+        m = make(k, '好手', V2, '法师')
+        c = casts(m)
+        out('| %s | MP %s | %.1f%% | %s | ×%.1f |' % (nm(m), n(m['full']), 100 / c, f(c), math.sqrt(c)))
+    out('')
+
+
+GAPS = ((4, 7), (7, 10), (10, 13), (14, 15), (4, 10), (7, 13), (10, 15))
+
+
+def s13_gap(out):
+    out('## 十三、位阶的碾压：同档，差一个、两个大位阶（第三版）\n')
+    out('没算命中对闪避：低一个大位阶的人打高位阶的重甲多半只是擦中（×0.5），打轻甲的多半被闪开，实际比表里更悬殊。\n')
+    out('| 低的 → 高的 | 档 | 杀伤：高的一下最强主动占低的 HP | 高的普攻一下占低的 HP | 耐受：低的一下最强主动占高的 HP | 低的要几下打倒高的 | 持久：高的打倒一个低的花资源几成 | 高的一条资源打得倒几个低的 | 低的一条资源全照满威力打出去，占高的 HP | 低的全压进一下，占高的 HP |')
+    out('|---|---|---|---|---|---|---|---|---|---|')
+    for lo, hi in GAPS:
+        for who, label in WHO_E:
+            a, b = make(lo, who, V2), make(hi, who, V2)
+            dn = land(b, a) / a['hp']
+            dn_n = land(b, a, active=False) / a['hp']
+            up = land(a, b) / b['hp']
+            per_kill = (1 / dn) / casts(b)          # 打倒一个花高的资源几成（几成力花几成，线性）
+            out('| %s → %s | %s | %s | %s | %.1f%% | %s | %.1f%% | %s | %s | %s |' % (
+                nm(a), nm(b), label, pct(dn), pct(dn_n), 100 * up, f(1 / up), 100 * per_kill, f(1 / per_kill),
+                pct(up * casts(a)), pct(up * math.sqrt(casts(a)))))
+    out('')
+    out('### 天才对上高一阶的人（低的是全攻的强玩家，职业每层 Legend）\n')
+    out('| 低的 → 高的 | 他一下占高一阶好手 HP｜好手一下占他 | 他一下占高一阶精英 HP｜精英一下占他 | 他一下占高一阶首领档 HP｜首领档一下占他 | 他的命中对高一阶好手的闪避：重甲／轻甲 |')
+    out('|---|---|---|---|---|')
+
+    def hitword(h, dv):
+        return '打实' if h >= dv else ('擦中' if dv <= h * 1.3 else '闪开')
+    for lo, hi in GAPS[:4]:
+        p = make(lo, '强玩家·全攻', V2)
+        cells = []
+        for who in ('好手', '精英', '强玩家·均衡'):
+            e = make(hi, who, V2)
+            cells.append('%s｜%s' % (pct(land(p, e) / e['hp']), pct(land(e, p) / p['hp'])))
+        eh, el = make(hi, '好手', V2), make(hi, '好手', V2, '轻甲游斗')
+        out('| %s → %s | %s | %s／%s |' % (nm(p), nm(eh), ' | '.join(cells), hitword(p['hit'], eh['dv']), hitword(p['hit'], el['dv'])))
+    out('')
+
+
+SECTIONS = [s1_bars, s2_offense, s3_same, s4_cross, s5_poise, s6_rank, s7_misc, s8_panel, s9_roles, s10_alt, s11_legend,
+            s12_endure, s13_gap]
 
 
 def main():
