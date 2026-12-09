@@ -398,6 +398,16 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 .sz-book:not(:has(.sz-cat input:checked)):not(:has(.sz-ab[data-c="命星"])):not(:has(.sz-ab[data-c="Art"])):not(:has(.sz-ab[data-c="Passive"])):not(:has(.sz-ab[data-c="Active"])):not(:has(.sz-ab[data-c="Skill"])):has(.sz-ab[data-c="职业能力"]) .sz-chap::before{content:"职业能力"}
 .sz-book:not(:has(.sz-cat input:checked)):not(:has(.sz-ab[data-c="命星"])):not(:has(.sz-ab[data-c="Art"])):not(:has(.sz-ab[data-c="Passive"])):not(:has(.sz-ab[data-c="Active"])):not(:has(.sz-ab[data-c="Skill"])):has(.sz-ab[data-c="职业能力"]) .sz-cat[data-c="职业能力"]{--act:1}
 @media (min-width:1100px){.sz-book:not(:has(.sz-cat input:checked)):not(:has(.sz-ab[data-c="命星"])):not(:has(.sz-ab[data-c="Art"])):not(:has(.sz-ab[data-c="Passive"])):not(:has(.sz-ab[data-c="Active"])):not(:has(.sz-ab[data-c="Skill"])):has(.sz-ab[data-c="职业能力"]):not(:has(.sz-ab[data-c="职业能力"] .sz-face input:checked)):not(:has(.sz-ab[data-c="职业能力"]:hover)) .sz-ab[data-c="职业能力"]:nth-child(1 of .sz-ab[data-c="职业能力"]) .sz-tip{display:block}}
+.sz-book:not(:has(.sz-ab[data-c="心得"])) .sz-cat[data-c="心得"]{display:none}
+.sz-it[data-c="心得"],.sz-cat[data-c="心得"]{--ai:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c5 6 9 10 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9c0 3 1 5 3 6c0-5 1-9 2-14z'/%3E%3C/svg%3E")}
+.sz-book:has(.sz-cat[data-c="心得"] input:checked) .sz-ab[data-c="心得"]{display:contents}
+.sz-book:has(.sz-cat[data-c="心得"] input:checked) .sz-chap::before{content:"心得"}
+.sz-book:has(.sz-cat[data-c="心得"] input:checked) .sz-cat[data-c="心得"]{--act:1}
+@media (min-width:1100px){.sz-book:has(.sz-cat[data-c="心得"] input:checked):not(:has(.sz-ab[data-c="心得"] .sz-face input:checked)):not(:has(.sz-ab[data-c="心得"]:hover)) .sz-ab[data-c="心得"]:nth-child(1 of .sz-ab[data-c="心得"]) .sz-tip{display:block}}
+.sz-book:not(:has(.sz-cat input:checked)):not(:has(.sz-ab[data-c="命星"])):not(:has(.sz-ab[data-c="Art"])):not(:has(.sz-ab[data-c="Passive"])):not(:has(.sz-ab[data-c="Active"])):not(:has(.sz-ab[data-c="Skill"])):not(:has(.sz-ab[data-c="职业能力"])):has(.sz-ab[data-c="心得"]) .sz-ab[data-c="心得"]{display:contents}
+.sz-book:not(:has(.sz-cat input:checked)):not(:has(.sz-ab[data-c="命星"])):not(:has(.sz-ab[data-c="Art"])):not(:has(.sz-ab[data-c="Passive"])):not(:has(.sz-ab[data-c="Active"])):not(:has(.sz-ab[data-c="Skill"])):not(:has(.sz-ab[data-c="职业能力"])):has(.sz-ab[data-c="心得"]) .sz-chap::before{content:"心得"}
+.sz-book:not(:has(.sz-cat input:checked)):not(:has(.sz-ab[data-c="命星"])):not(:has(.sz-ab[data-c="Art"])):not(:has(.sz-ab[data-c="Passive"])):not(:has(.sz-ab[data-c="Active"])):not(:has(.sz-ab[data-c="Skill"])):not(:has(.sz-ab[data-c="职业能力"])):has(.sz-ab[data-c="心得"]) .sz-cat[data-c="心得"]{--act:1}
+@media (min-width:1100px){.sz-book:not(:has(.sz-cat input:checked)):not(:has(.sz-ab[data-c="命星"])):not(:has(.sz-ab[data-c="Art"])):not(:has(.sz-ab[data-c="Passive"])):not(:has(.sz-ab[data-c="Active"])):not(:has(.sz-ab[data-c="Skill"])):not(:has(.sz-ab[data-c="职业能力"])):has(.sz-ab[data-c="心得"]):not(:has(.sz-ab[data-c="心得"] .sz-face input:checked)):not(:has(.sz-ab[data-c="心得"]:hover)) .sz-ab[data-c="心得"]:nth-child(1 of .sz-ab[data-c="心得"]) .sz-tip{display:block}}
 .p-deed:has(.sz-goal[data-t^="启源"]) .sz-path i:nth-child(-n+1){--on:1}
 .p-deed:has(.sz-goal[data-t^="启源"]) .sz-path i:nth-child(1){--cur:1}
 .p-deed:has(.sz-goal[data-t^="共鸣"]) .sz-path i:nth-child(-n+2){--on:1}
@@ -4403,6 +4413,136 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .sz-it.sp-sk[data-p^="宗匠"]{--q:#e0a63c;--tg:var(--spm-t5)}
 .rili-markdown-renderer:has(.sz-hud) .sp-sk[data-p^="宗匠"] .sp-cl>i:nth-child(-n+5){--f:1}
 .rili-markdown-renderer:has(.sz-hud) .sp-cl.big>i:nth-child(5){--g:var(--spm-t5)}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="铁胃"]{--q:#c8693a;--xk:"体 · ";--xe:"料理过补往上挪一档，吃高一档的料不燥，高两档的照高一档算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="厚血"]{--q:#c8693a;--xk:"体 · ";--xe:"成长骰 H +1，资源上限里 LVL 那一项照新的 H 重算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="好得快"]{--q:#c8693a;--xk:"体 · ";--xe:"伤势好得快一档，轻伤一夜就好，重伤的日子减三成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="能扛药"]{--q:#c8693a;--xk:"体 · ";--xe:"喝得下的药多一瓶，同一种药第二瓶照满效算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="不倒"]{--q:#c8693a;--xk:"体 · ";--xe:"架势上限 +10%。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="长气"]{--q:#c8693a;--xk:"体 · ";--xe:"SP 上限 +10%，SP 回得快一成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="寒暑不侵"]{--q:#c8693a;--xk:"体 · ";--xe:"酷寒、酷热、高处稀薄的空气，这一类的减益晚一档上身，上了身也轻一档。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="硬骨"]{--q:#c8693a;--xk:"体 · ";--xe:"受到的坠落、撞击和被击飞落地的伤害 −20%。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="浅眠"]{--q:#c8693a;--xk:"体 · ";--xe:"守夜、赶夜路只睡了半宿，第二天照睡足算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="清血"]{--q:#c8693a;--xk:"体 · ";--xe:"中毒、流血、灼烧、冻伤这一类一拍一拍掉血的减益，每一拍少一层，或者早一拍退掉。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="本行精熟"]{--q:#3d87bd;--xk:"技 · ";--xe:"挑一门 Skill，熟练的上限往上一档。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="拿手"]{--q:#3d87bd;--xk:"技 · ";--xe:"挑一种检定（攀爬、开锁、潜行、交涉、追踪、驾驭这一类），这一种常带一项有利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="看得见破绽"]{--q:#3d87bd;--xk:"技 · ";--xe:"对首领和精英的架势伤害 +15%。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="快手"]{--q:#3d87bd;--xk:"技 · ";--xe:"换兵器、取药、拔剑不占那一拍。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="匠心"]{--q:#3d87bd;--xk:"技 · ";--xe:"做饭、打铁、做东西多留一条特性。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="抢先"]{--q:#3d87bd;--xk:"技 · ";--xe:"交战头一拍的先手检定常带一项有利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="留力"]{--q:#3d87bd;--xk:"技 · ";--xe:"收着打的时候，最细收到哪一档照熟练高一档算，生手照熟手收，熟手照匠人收。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="找缝"]{--q:#3d87bd;--xk:"技 · ";--xe:"瞄甲缝、关节和要害的那一下，检定常带一项有利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="巧架"]{--q:#3d87bd;--xk:"技 · ";--xe:"完美招架的判定常带一项有利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="远射"]{--q:#3d87bd;--xk:"技 · ";--xe:"弓、弩和投掷的射程远一截，射得远的那一档少一项不利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="好胃口"]{--q:#8c67cf;--xk:"心 · ";--xe:"吃饭推的潜力多一成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="定得住"]{--q:#8c67cf;--xk:"心 · ";--xe:"潜力超过 100% 的那一截每睡一觉只掉三成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="学得快"]{--q:#8c67cf;--xk:"心 · ";--xe:"练习和实战里涨的属性经验和 Skill 熟练多得两成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="定神"]{--q:#8c67cf;--xk:"心 · ";--xe:"挑一种抗性 +1 级。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="心如明镜"]{--q:#8c67cf;--xk:"心 · ";--xe:"意志一类的检定常带一项有利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="余裕"]{--q:#8c67cf;--xk:"心 · ";--xe:"MP 上限 +10%。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="不怯"]{--q:#8c67cf;--xk:"心 · ";--xe:"惧和震慑一类的检定常带一项有利，头一回照面比自己高一个大位阶的人，不吃那一下震慑。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="稳咏"]{--q:#8c67cf;--xk:"心 · ";--xe:"咏唱、攒力的时候被打断，投进去的消耗退回一半。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="澄心"]{--q:#8c67cf;--xk:"心 · ";--xe:"MP 回得快一成，仗以外坐下静半个钟点回一成 MP。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="背后眼"]{--q:#8c67cf;--xk:"心 · ";--xe:"被偷袭的那一拍有一回察觉的检定，察觉了就不算偷袭。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="识途"]{--q:#4c9b57;--xk:"行 · ";--xe:"赶路少累，整天的路程不扣 SP，阅历里路程那一项 ×1.5。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="带队"]{--q:#4c9b57;--xk:"行 · ";--xe:"队伍能多带一个同伴。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="野宿"]{--q:#4c9b57;--xk:"行 · ";--xe:"野外扎营也算半个歇脚处，阅历在那里结算一半。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="有人缘"]{--q:#4c9b57;--xk:"行 · ";--xe:"生人的头一面好一档。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="眼尖"]{--q:#4c9b57;--xk:"行 · ";--xe:"剥取、采集多出一样。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="归心"]{--q:#4c9b57;--xk:"行 · ";--xe:"阅历的结算加成至多 ×2.5。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="识货"]{--q:#4c9b57;--xk:"行 · ";--xe:"鉴定、估价的检定常带一项有利，买卖的价钱往自己这边挪一成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="兽缘"]{--q:#4c9b57;--xk:"行 · ";--xe:"魔宠和坐骑的好感涨得快一档，驯它、喂它花的少一成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="夜路"]{--q:#4c9b57;--xk:"行 · ";--xe:"夜里和暗处看得清一截，没有光的地方少一项不利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="消息灵"]{--q:#4c9b57;--xk:"行 · ";--xe:"打听消息、问路的检定常带一项有利，问得出别人问不出的那一句。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="磐身"]{--q:#c8693a;--xk:"体·淬炼 · ";--xe:"架势上限再 +15%，破防以后早一拍站起来。（从不倒长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="硬撑"]{--q:#c8693a;--xk:"体·淬炼 · ";--xe:"HP 低于三成以后受到的伤害 −15%，这一场落下的伤势轻一档。（从厚血长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="复原"]{--q:#c8693a;--xk:"体·淬炼 · ";--xe:"歇一夜 HP 和 SP 回满，重伤的日子再减三成。（从好得快长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="药体"]{--q:#c8693a;--xk:"体·淬炼 · ";--xe:"药的效果 +25%，猛药的后劲不上身。（从能扛药长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="回气"]{--q:#c8693a;--xk:"体·淬炼 · ";--xe:"一场仗里头一回 SP 见底，当场回两成。（从长气长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="识破"]{--q:#3d87bd;--xk:"技·淬炼 · ";--xe:"对首领和精英的架势伤害再 +15%，这一场头一回打在要害上必定打实。（从看得见破绽长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="利落"]{--q:#3d87bd;--xk:"技·淬炼 · ";--xe:"一拍里多出一个小动作（取药、换兵器、推门、拽人一把），不耽误这一拍出手。（从快手长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="先机"]{--q:#3d87bd;--xk:"技·淬炼 · ";--xe:"交战头一拍照先手算（对方也有这一类本事的照检定），先手那一拍的伤害 +20%。（从抢先长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="专精"]{--q:#3d87bd;--xk:"技·淬炼 · ";--xe:"本行精熟挑的那一门，熟练涨得快一倍，用它的检定多一项有利。（从本行精熟长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="点化"]{--q:#3d87bd;--xk:"技·淬炼 · ";--xe:"做饭、打铁、做东西，做成的那一样多一条功能特性，照那一行的功能特性表挑。（从匠心长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="镜心"]{--q:#8c67cf;--xk:"心·淬炼 · ";--xe:"意志一类的检定再多一项有利，幻术、魅惑头一回落在身上当场看破。（从心如明镜长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="博闻"]{--q:#8c67cf;--xk:"心·淬炼 · ";--xe:"读书、听人讲、看人示范学东西照两倍快算，学得快那两成也翻成四成。（从学得快长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="守心"]{--q:#8c67cf;--xk:"心·淬炼 · ";--xe:"挑一类伤害（火、冰、雷、神圣、暗影这一类），受到的这一类伤害 −20%。（从定神长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="深潭"]{--q:#8c67cf;--xk:"心·淬炼 · ";--xe:"MP 上限再 +15%，拿命垫 MP 的时候少垫三成。（从余裕长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="余韵"]{--q:#8c67cf;--xk:"心·淬炼 · ";--xe:"咏唱、攒力被打断不散，这一下照五成力放出去。（从稳咏长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="长路"]{--q:#4c9b57;--xk:"行·淬炼 · ";--xe:"一天赶的路多三成，背着重物赶路也不扣 SP。（从识途长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="主心骨"]{--q:#4c9b57;--xk:"行·淬炼 · ";--xe:"同行的队友受惧、震慑一类的检定常带一项有利，一场仗一回把昏过去的队友叫醒，回一成 HP。（从带队长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="篝火"]{--q:#4c9b57;--xk:"行·淬炼 · ";--xe:"野外扎下的地方算一个完整的歇脚处，夜里有东西靠近，守夜的人必定先察觉。（从野宿长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="人望"]{--q:#4c9b57;--xk:"行·淬炼 · ";--xe:"生人的头一面再好一档，熟人的好感涨得快一成。（从有人缘长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="拾珍"]{--q:#4c9b57;--xk:"行·淬炼 · ";--xe:"剥取、采集的时候，出稀有那一样的机会大一档。（从眼尖长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="坚城"]{--q:#c8693a;--xk:"体·极意 · ";--xe:"一天一回，本该破防的那一下照架住算，架势不掉，架势上限再 +15%。（从磐身长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="犹立"]{--q:#c8693a;--xk:"体·极意 · ";--xe:"一天一回，本该倒下的那一下留 1 点 HP 站着，下一拍受到的伤害减半。（从硬撑长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="活泉"]{--q:#c8693a;--xk:"体·极意 · ";--xe:"一场仗一回，喘一口气回三成 HP，断了的骨头接上，这一场的重伤轻一档。（从复原长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="点睛"]{--q:#3d87bd;--xk:"技·极意 · ";--xe:"一天一回，看准的那一下必定打实、算暴击，过甲时对方的 PV 照一半算。（从识破长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="神速"]{--q:#3d87bd;--xk:"技·极意 · ";--xe:"一场仗一回，一拍里出手两回，第二下照五成力。（从利落长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="登峰"]{--q:#3d87bd;--xk:"技·极意 · ";--xe:"专精那一门熟练的上限再往上一档，用它的检定再多一项有利。（从专精长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="照返"]{--q:#8c67cf;--xk:"心·极意 · ";--xe:"一天一回，把落在身上的一道术、诅咒或者魅惑原样弹回去。（从镜心长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="瀚海"]{--q:#8c67cf;--xk:"心·极意 · ";--xe:"MP 上限再 +20%，一天一回放一道术不花 MP。（从深潭长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="通晓"]{--q:#8c67cf;--xk:"心·极意 · ";--xe:"一天一回，看着一样东西、一个人或者一道机关问一句它是什么、怕什么，照世上本有的说法答，没人知道的答不出。（从博闻长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="风行"]{--q:#4c9b57;--xk:"行·极意 · ";--xe:"一天赶两天的路，同行的人跟得上。（从长路长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="号旗"]{--q:#4c9b57;--xk:"行·极意 · ";--xe:"同行的队友受到的伤害 −10%，一天一回把倒下的队友叫起来，回三成 HP。（从主心骨长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="宝光"]{--q:#4c9b57;--xk:"行·极意 · ";--xe:"一天一回，感应得到附近最值钱的那样东西在哪个方向。（从拾珍长出来）"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="沉肩"]{--q:#b08a3c;--xk:"摧锋 · ";--xe:"双手重兵器砸在架势上的伤害 +20%，跳劈和冲撞落地的那一下震退身边的寻常敌人。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="摧城"]{--q:#b08a3c;--xk:"摧锋 · ";--xe:"一天一回，蓄满的一击打在盾、墙、门或者甲上，这一下对方的 PV 照零算，那一样当场开裂。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="赤雾"]{--q:#b08a3c;--xk:"沸血 · ";--xe:"HP 每少一成，伤害 +4%，照少了几成叠。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="敛火"]{--q:#b08a3c;--xk:"沸血 · ";--xe:"HP 三成以下受到的伤害 −20%，一场仗打完，这一场掉的 HP 回来三成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="回路"]{--q:#b08a3c;--xk:"熔心 · ";--xe:"穿着重甲放术不吃不利，冲锋的那一下可以拿 MP 顶 SP。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="炉甲"]{--q:#b08a3c;--xk:"熔心 · ";--xe:"一天一回，把 MP 灌进甲里，这一场 PV 和术防 +30%，撞上去的那一下带着雷音，震退寻常敌人。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="收咏"]{--q:#b08a3c;--xk:"洪流 · ";--xe:"放完一道大术还站得稳，下一拍照常出手，不吃放完以后的不利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="铺天"]{--q:#b08a3c;--xk:"洪流 · ";--xe:"一天一回，一道范围术的范围扩一倍，消耗照旧。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="分类"]{--q:#b08a3c;--xk:"真理 · ";--xe:"头一回见的术式、机关和魔物，看一拍就分得出它属哪一类、怕什么。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="反证"]{--q:#b08a3c;--xk:"真理 · ";--xe:"一天一回，见过一回的术式照它的路子拆掉，对方这一道当场失效，自己花它一半的消耗。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="看伤"]{--q:#b08a3c;--xk:"悲悯 · ";--xe:"治疗量 +15%，一道治疗落在几个人身上时，伤最重的那一个先满。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="挽留"]{--q:#b08a3c;--xk:"悲悯 · ";--xe:"一天一回，身边一位本该倒下的人留 1 点 HP 站着，这一拍他受到的伤害减半。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="拦刀"]{--q:#b08a3c;--xk:"断罪 · ";--xe:"打在这一拍正在伤人的那个人身上，伤害 +20%。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="神判"]{--q:#b08a3c;--xk:"断罪 · ";--xe:"一天一回，在一个人身上落一道审判印记，这一场他受到的神圣伤害 ×1.5，他撒的谎当面看得出来。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="过客"]{--q:#b08a3c;--xk:"无形 · ";--xe:"潜行、易容、混进人群的检定常带一项有利，见过他一面的人事后记不清他的脸。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="无迹"]{--q:#b08a3c;--xk:"无形 · ";--xe:"一天一回，走过的地方不留脚印、气味和残响，这一天追他的检定照最难的一档算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="轻步"]{--q:#b08a3c;--xk:"绝影 · ";--xe:"偷袭那一下的伤害 +25%，脚步声寻常人听不见。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="斩影"]{--q:#b08a3c;--xk:"绝影 · ";--xe:"一天一回，从对方的影子里出手，这一下照偷袭算，对方正跟人打着也算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="后发"]{--q:#b08a3c;--xk:"诡刃 · ";--xe:"一场仗头一回挨的那一下伤害减半，挨完以后下一拍对他出手常带一项有利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="残像"]{--q:#b08a3c;--xk:"诡刃 · ";--xe:"一天一回，留一道残像在原地挨下一击，自己现身在对方背后。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="养弦"]{--q:#b08a3c;--xk:"惊弦 · ";--xe:"自己养过的那张弓射出去的箭，过甲时对方的 PV 照八成算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="贯列"]{--q:#b08a3c;--xk:"惊弦 · ";--xe:"一天一回，蓄满三拍的一箭穿过一条直线上所有的人，每穿过一个伤害少一成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="旧迹"]{--q:#b08a3c;--xk:"行猎 · ";--xe:"追踪的检定常带一项有利，三天以内的踪迹都认得出。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="猎印"]{--q:#b08a3c;--xk:"行猎 · ";--xe:"一天一回，在一个猎物身上落印，这一天里他往哪个方向走心里有数，对他的伤害 +20%。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="共狩"]{--q:#b08a3c;--xk:"魔梭 · ";--xe:"魔宠的 HP 和伤害 +20%，一场仗一回，它替主人挡下一下要命的。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="围场"]{--q:#b08a3c;--xk:"魔梭 · ";--xe:"一天一回，布好的陷阱和魔宠一起动，对方踩进来的那一拍，陷阱和魔宠同时出手。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="立墙"]{--q:#b08a3c;--xk:"渊垒 · ";--xe:"站定不动的那几拍受到的伤害 −15%，身后的队友吃到的余波减半。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="人墙"]{--q:#b08a3c;--xk:"渊垒 · ";--xe:"一天一回，喊一声，这一拍冲着身后队友去的攻击都转到自己身上，架势这一拍不会掉到零。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="刀尖"]{--q:#b08a3c;--xk:"死舞 · ";--xe:"完美招架的判定常带一项有利，架住以后下一拍的反击伤害 +25%。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="旋舞"]{--q:#b08a3c;--xk:"死舞 · ";--xe:"一天一回，接连三下攻击都照闪开算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="刻字"]{--q:#b08a3c;--xk:"阵剑 · ";--xe:"兵器上多刻得下一道符文，拆解术式的检定常带一项有利。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="列锋"]{--q:#b08a3c;--xk:"阵剑 · ";--xe:"一天一回，展开一座剑阵，这一场站在阵里的敌人每一拍挨一下，照普通攻击的五成算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="漏光"]{--q:#b08a3c;--xk:"极光 · ";--xe:"近战出手的伤害 +15%，攥紧的拳头和兵器上带着光，照得亮暗处。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="倾光"]{--q:#b08a3c;--xk:"极光 · ";--xe:"一天一回，超限的那一下照魔力极限的安全线多推一倍，不落反噬。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="砝码"]{--q:#b08a3c;--xk:"天平 · ";--xe:"交涉、谈价的检定常带一项有利，谈崩了也总留得出一条走出去的路。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="立约"]{--q:#b08a3c;--xk:"天平 · ";--xe:"一天一回，跟一个人当面立一道约，这一天里谁先违约，谁身上落一处反噬。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="下锅"]{--q:#b08a3c;--xk:"鼎镬 · ";--xe:"毒菇、魔物的器官下锅也煮得熟、吃得下，自己煮的饭多一段特性。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="吞术"]{--q:#b08a3c;--xk:"鼎镬 · ";--xe:"一天一回，把打在身上的一道术吃下去，这一场那一类伤害 −30%，下一拍的出手带上那一种元素。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="图纸"]{--q:#b08a3c;--xk:"千锤 · ";--xe:"造东西的检定常带一项有利，自己打的兵器和甲耐久多三成。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="重铸"]{--q:#b08a3c;--xk:"千锤 · ";--xe:"一天一回，当场修好一件坏了的兵器、甲或者机关，修过的比原来多一条特性。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="摸根"]{--q:#b08a3c;--xk:"枯荣 · ";--xe:"药和毒的效果 +20%，一样草木是药是毒，摸一下就认得出。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="生死瓶"]{--q:#b08a3c;--xk:"枯荣 · ";--xe:"一天一回，一瓶药雾里同时放药和毒，自己人回 HP，敌人吃毒。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="罪证"]{--q:#b08a3c;--xk:"铁律 · ";--xe:"记下对方做过的一桩事算一层，每一层对他的伤害 +5%，至多十层。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="宣读"]{--q:#b08a3c;--xk:"铁律 · ";--xe:"一天一回，对一个记满三层以上的人宣读，他这一拍动弹不得（照意志的检定），这一拍受到的伤害 ×1.5。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="接缝"]{--q:#b08a3c;--xk:"解构 · ";--xe:"看一拍就找得出机关、魔物、阵和甲的接缝，打在接缝上的那一下过甲时 PV 照七成算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-n="图解"]{--q:#b08a3c;--xk:"解构 · ";--xe:"一天一回，把对面一处弱点揭给全队看，这一场全队打它都照打在弱点上算。"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd :is(.sp-s,.sz-tip-b)::before{content:var(--xe,"")}
+.rili-markdown-renderer:has(.sz-hud) .sz-abs .sp-xd .sp-s:empty{display:block}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd :is(.sp-q,.sz-tip-h small)::before{content:var(--xk,"")}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-x="2"]{--xx:" ×2"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-x="3"]{--xx:" ×3"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-x="4"]{--xx:" ×4"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd[data-x="5"]{--xx:" ×5"}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd .sz-nm::after{content:var(--xx,"");margin-left:2px;font-size:.78em;font-weight:800;color:var(--q)}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd .sp-o:empty{display:none}
+.rili-markdown-renderer:has(.sz-hud) .sp-xd .sp-o{font-style:normal;display:inline-block;margin-left:5px;padding:0 6px;border-radius:8px;font-size:.72em;font-weight:700;line-height:1.55;vertical-align:2px;color:var(--q);background:color-mix(in srgb,var(--q) 14%,transparent);border:1px solid color-mix(in srgb,var(--q) 45%,transparent)}
+.rili-markdown-renderer:has(.sz-hud) .sz-it.sp-mk{--ai:var(--spm-seal)}
+.rili-markdown-renderer:has(.sz-hud) .sz-abs .sz-row[data-k="心得"]{display:none}
 
 /* ==== 家业页和魔宠坐骑（estate_page.py，11-23 状态栏第三轮） ==== */
 .rili-markdown-renderer:has(.sz-hud) :is(.t-estate,.p-estate){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 29V13h3V9h4v4h8V9h4v4h3v16h-8v-7a3 3 0 0 0-6 0v7z'/%3E%3Cpath d='M15 9V1.500h8l-2.200 2.600L23 6.700h-6V9z'/%3E%3C/svg%3E")}

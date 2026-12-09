@@ -98,6 +98,84 @@ RULES_AB = [
 ]
 RULES = RULES_UP + RULES_AB
 # 接在哪：RULES_UP 整组插在「伟业·目标」前头（要在各页开页以后、§面板｜位阶 展开以前），RULES_AB 整组插在「能力」前头
+
+# ---- 12-08e 心得和突破印记进技能书，第七枚书签「心得」（用户：“我在想要不要给心得做一个专门的位置来存放显示效果”）----
+# 原来 §伟业｜心得、§伟业｜突破印记 两行挪到职业底下画成两行字（「伟业·心得与印记」，12-05），效果哪儿都看不到。
+# 现在留在书里：心得一枚一个徽章（名字后头挑过两回的写 ×2），效果、属于体技心行哪一类，照卡里「成长·心得」那张二十四枚的表在样式里配（xinde_css），
+# 模型照旧只写名字；突破印记一枚一张卡，品阶上色，效果是模型写的那一句。
+# 接在哪：XD_SPLIT、MK_RULE 插在「伟业各行」前头；XD_ONE 插在「拆行」以后（「能·别的」后头），一行一枚。
+# 12-08f 本行精熟、拿手、定神、守心这几枚挑定的那一样写在名字后头的括号里（用户：“卡中类似这种‘挑一种’的……让ai自己挑然后记好”），
+# 原来括号认得出、不显示，现在画成名字后头一枚小签（$2，空的藏掉），次数挪到 $3
+XO = '$1<i class="sp-o">$2</i>'
+XD = (HEAD % ('sp-xd', '心得', '', '$1', ' data-x="$3"', XO, '心得') + '<em class="sp-s"></em>'
+      + TIPH % (XO, '心得') + '<span class="sz-tip-b"></span>' + TIPE)
+MK = (HEAD % ('sp-cd sp-mk', '心得', '$2', '$1', '', '$1', '$2 · $3') + '<em class="sp-s">$4</em>'
+      + TIPH % ('$1', '突破印记 · $2 · $3') + '<span class="sz-tip-b">$4</span>' + TIPE)
+XD_SPLIT = ('心得·拆', r'/§伟业｜心得｜(?!(?:无|暂无|没有|未挑)[ 。]*(?:\n|$))([^\n]*)/g', 'ⓔ\n§得 $1ⓝ得')
+MK_RULE = ('突破印记', r'/§伟业｜突破印记｜([^｜\n(（"<>]{1,24})[(（]([^)）\n"<>]{1,12})[)）][·・ ]{0,2}([^｜\n"<>]{0,12})(?:｜([^\n"<>]*)|)/g', MK)
+XD_ONE = ('心得·一枚', r'/^§得 ([^×xX（(\n<>"]{1,12}?) ?(?:[（(]([^）)\n<>"]{0,12})[）)]|)(?: ?[×xX] ?(\d)|)[ 。]*$/gm', XD)
+
+XD_SRC = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '通用条目', '成长_心得与突破印记.md'))
+XD_COL = {'体': '#c8693a', '技': '#3d87bd', '心': '#8c67cf', '行': '#4c9b57'}
+XD_PATH_COL = '#b08a3c'      # 命路心得一律金色
+
+
+def xinde_table():
+    """心得那几张表：名 → (标签, 颜色, 效果)。照 通用条目/成长_心得与突破印记.md：
+    「成长·心得」的 **体** **技** **心** **行**（寻常，一行「- 名｜效果」），
+    「成长·心得·淬炼与极意」的 **淬炼·体** …（一行「- 名｜从哪一枚长出来｜效果」），
+    「成长·命路心得｜某路」各一节（一行「- 名｜共鸣起或极境起｜效果」）。12-08e 用户嫌二十四枚少，扩成一百一十八枚"""
+    import io
+    import re
+    text = io.open(XD_SRC, encoding='utf-8').read().split('## 奥尔德兰·规则｜成长·突破印记', 1)[0]
+    t, cat, tier, col = {}, None, None, None
+    for line in text.split('\n'):
+        line = line.strip()
+        m = re.match(r'^## 奥尔德兰·规则｜成长·命路心得｜(\S{2,4})$', line)
+        if m:
+            cat, tier, col = m.group(1), '命路', XD_PATH_COL
+            continue
+        if line.startswith('## '):
+            cat = None
+            continue
+        m = re.match(r'^\*\*(?:(淬炼|极意)·)?(体|技|心|行)\*\*$', line)
+        if m:
+            cat, tier, col = m.group(2), m.group(1) or '寻常', XD_COL[m.group(2)]
+            continue
+        m = re.match(r'^- ([^｜\s]{1,8})｜(.+)$', line)
+        if m and cat:
+            parts = [p.strip() for p in m.group(2).split('｜')]
+            eff = parts[-1]
+            if tier in ('淬炼', '极意') and len(parts) == 2:
+                eff += '（从%s长出来）' % parts[0]
+            label = cat if tier in ('寻常', '命路') else '%s·%s' % (cat, tier)
+            assert m.group(1) not in t, ('心得重名', m.group(1))
+            t[m.group(1)] = (label, col, eff)
+    assert len(t) >= 24, ('心得那张表认出来不到二十四枚', len(t))      # 往后会添，这里只拦“少认了”
+    return t
+
+
+def xinde_css():
+    P = R + ' '
+    q = lambda s: s.replace('\\', '\\\\').replace('"', '\\"')
+    o = []
+    for n, (label, col, eff) in xinde_table().items():
+        o.append(P + '.sp-xd[data-n="%s"]{--q:%s;--xk:"%s · ";--xe:"%s"}' % (n, col, label, q(eff)))
+    o.append(P + '.sp-xd :is(.sp-s,.sz-tip-b)::before{content:var(--xe,"")}')
+    o.append(P + '.sz-abs .sp-xd .sp-s:empty{display:block}')      # 效果是样式里配的，这一格本身空着，「.sp-s:empty」那一条会把它藏掉
+    o.append(P + '.sp-xd :is(.sp-q,.sz-tip-h small)::before{content:var(--xk,"")}')
+    # 挑过几回：次数记在外层的 data-x 上（attr() 只认自己那个元素的属性，名字那一格读不到），照次数写死
+    for k in range(2, 6):
+        o.append(P + '.sp-xd[data-x="%d"]{--xx:" ×%d"}' % (k, k))
+    o.append(P + '.sp-xd .sz-nm::after{content:var(--xx,"");margin-left:2px;font-size:.78em;font-weight:800;color:var(--q)}')
+    # 12-08f 挑定的那一样：名字后头一枚小签，没写括号的空着藏掉
+    o.append(P + '.sp-xd .sp-o:empty{display:none}')
+    o.append(P + '.sp-xd .sp-o{font-style:normal;display:inline-block;margin-left:5px;padding:0 6px;border-radius:8px;font-size:.72em;font-weight:700;line-height:1.55;'
+             'vertical-align:2px;color:var(--q);background:color-mix(in srgb,var(--q) 14%,transparent);border:1px solid color-mix(in srgb,var(--q) 45%,transparent)}')
+    o.append(P + '.sz-it.sp-mk{--ai:@SEAL@}')
+    # 写成「无」的、写歪了认不出的那一行，「伟业各行」画成一行字落在书里，每一枚书签底下都露着，藏掉
+    o.append(P + '.sz-abs .sz-row[data-k="心得"]{display:none}')
+    return '\n'.join(o)
 BEFORE = [('伟业·目标', RULES_UP), ('能力', RULES_AB)]
 
 
@@ -473,6 +551,7 @@ def css():
             w(P + '.sp-sk[data-p^="%s"] .sp-cl:not(.big)>i:nth-child(%d){--f:calc(var(--pg) / 100)}' % (t, i + 2))
             w(P + '.sp-sk[data-p^="%s"] .sp-cl.big>i:nth-child(%d){--nxt:1}' % (t, i + 2))
             w(P + '.sp-sk[data-p^="%s"]{--nx:" · %s";--nq:%s}' % (t, TIERS5[i + 1], SKQ[i + 1]))
+    w(xinde_css())      # 12-08e 心得的效果和类，突破印记的图标
     out = '\n'.join(o) + '\n'
     masks = [('STAR', M_STAR), ('CHECK', M_CHECK), ('LOCK', M_LOCK), ('HOUR', M_HOUR), ('DROP', M_DROP), ('BOLT', M_BOLT), ('FLAME', M_FLAME),
              ('ARROWH', _mask('<path d="M8 5l8 7-8 7"/>')), ('BOOK', M_BOOK), ('SEAL', M_SEAL)] + [('T%d' % (i + 1), m) for i, m in enumerate(M_TIER)]

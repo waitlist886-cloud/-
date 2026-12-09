@@ -1274,7 +1274,7 @@
  {
   "name": "deed开页",
   "regex": "/^§((?:伟业|能力))｜/m",
-  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-deed\"><div class=\"sz-pane-head\"><i></i><b><span class=\"lw\"><span class=\"w0\">成长与伟业</span><span class=\"wm\">铸名</span><span class=\"ws\">守过哪一段，挡下过谁</span><span class=\"wb\">够刻一块碑的事</span></span></b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\"><div class=\"sz-path\"><i data-t=\"启源\"><b>启源</b></i><i data-t=\"共鸣\"><b>共鸣</b></i><i data-t=\"灵格\"><b>灵格</b></i><i data-t=\"极境\"><b>极境</b></i><i data-t=\"英雄\"><b>英雄</b></i><i data-t=\"传奇\"><b>传奇</b></i><i data-t=\"凡极\"><b>凡极</b></i></div>ⓖⓡⓙⓧ<div class=\"sz-book\"><div class=\"sz-marks\"><label class=\"sz-cat\" data-c=\"命星\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>命星</b></label><label class=\"sz-cat\" data-c=\"Art\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Art</b></label><label class=\"sz-cat\" data-c=\"Passive\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Passive</b></label><label class=\"sz-cat\" data-c=\"Active\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Active</b></label><label class=\"sz-cat\" data-c=\"Skill\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Skill</b></label><label class=\"sz-cat\" data-c=\"职业能力\"><input type=\"radio\" name=\"sz-ac\"><i></i><b><span class=\"lw\"><span class=\"w0\">职业能力</span><span class=\"wm\">风格本事</span><span class=\"ws\">路子上的本事</span><span class=\"wb\">路子上的本事</span></span></b></label></div><div class=\"sz-abs\"><b class=\"sz-chap\"></b>§$1｜",
+  "replaceString": "</ol></details></div></div></div></div></section><section class=\"sz-page sz-pane p-deed\"><div class=\"sz-pane-head\"><i></i><b><span class=\"lw\"><span class=\"w0\">成长与伟业</span><span class=\"wm\">铸名</span><span class=\"ws\">守过哪一段，挡下过谁</span><span class=\"wb\">够刻一块碑的事</span></span></b><label class=\"sz-x\"><input type=\"radio\" name=\"sz-tab\"><span class=\"lw\"><span class=\"w0\">返回手札</span><span class=\"wm\">返回长歌</span><span class=\"ws\">返回战记</span><span class=\"wb\">返回碑记</span></span></label></div><div class=\"sz-pane-body\"><div class=\"sz-path\"><i data-t=\"启源\"><b>启源</b></i><i data-t=\"共鸣\"><b>共鸣</b></i><i data-t=\"灵格\"><b>灵格</b></i><i data-t=\"极境\"><b>极境</b></i><i data-t=\"英雄\"><b>英雄</b></i><i data-t=\"传奇\"><b>传奇</b></i><i data-t=\"凡极\"><b>凡极</b></i></div>ⓖⓡⓙ<div class=\"sz-book\"><div class=\"sz-marks\"><label class=\"sz-cat\" data-c=\"命星\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>命星</b></label><label class=\"sz-cat\" data-c=\"Art\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Art</b></label><label class=\"sz-cat\" data-c=\"Passive\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Passive</b></label><label class=\"sz-cat\" data-c=\"Active\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Active</b></label><label class=\"sz-cat\" data-c=\"Skill\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>Skill</b></label><label class=\"sz-cat\" data-c=\"职业能力\"><input type=\"radio\" name=\"sz-ac\"><i></i><b><span class=\"lw\"><span class=\"w0\">职业能力</span><span class=\"wm\">风格本事</span><span class=\"ws\">路子上的本事</span><span class=\"wb\">路子上的本事</span></span></b></label><label class=\"sz-cat\" data-c=\"心得\"><input type=\"radio\" name=\"sz-ac\"><i></i><b>心得</b></label></div><div class=\"sz-abs\"><b class=\"sz-chap\"></b>§$1｜",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1442,22 +1442,6 @@
  {
   "name": "伟业·职业没有",
   "regex": "/ⓙ/",
-  "replaceString": "",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "伟业·心得与印记",
-  "regex": "/ⓧ([\\s\\S]*?)(§伟业｜(?:心得|突破印记)｜[\\s\\S]{0,6000}?(?:\\n|$))(?!§伟业｜(?:心得|突破印记)｜)/",
-  "replaceString": "<div class=\"sz-deedx\">\n$2</div>$1",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "伟业·心得与印记没有",
-  "regex": "/ⓧ/",
   "replaceString": "",
   "enabled": true,
   "messageRole": "assistant",
@@ -1995,6 +1979,22 @@
   "name": "能力·空",
   "regex": "/§能力｜[^｜\\n]*(?:｜|)$/gm",
   "replaceString": "ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "心得·拆",
+  "regex": "/§伟业｜心得｜(?!(?:无|暂无|没有|未挑)[ 。]*(?:\\n|$))([^\\n]*)/g",
+  "replaceString": "ⓔ\n§得 $1ⓝ得",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "突破印记",
+  "regex": "/§伟业｜突破印记｜([^｜\\n(（\"<>]{1,24})[(（]([^)）\\n\"<>]{1,12})[)）][·・ ]{0,2}([^｜\\n\"<>]{0,12})(?:｜([^\\n\"<>]*)|)/g",
+  "replaceString": "<span class=\"sz-it sz-ab sp-cd sp-mk\" data-c=\"心得\" data-q=\"$2\" data-n=\"$1\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$1</b><small class=\"sp-q\">$2 · $3</small><em class=\"sp-s\">$4</em></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$1</b><small>突破印记 · $2 · $3</small></span><span class=\"sz-tip-b\">$4</span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3363,6 +3363,14 @@
   "name": "能·别的",
   "regex": "/^§能 ([^\\n]*)$/gm",
   "replaceString": "<span class=\"sz-ga\"><span><em>$1</em></span></span>ⓔ",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
+  "name": "心得·一枚",
+  "regex": "/^§得 ([^×xX（(\\n<>\"]{1,12}?) ?(?:[（(]([^）)\\n<>\"]{0,12})[）)]|)(?: ?[×xX] ?(\\d)|)[ 。]*$/gm",
+  "replaceString": "<span class=\"sz-it sz-ab sp-xd\" data-c=\"心得\" data-q=\"\" data-n=\"$1\" data-x=\"$3\"><label class=\"sz-face\"><input type=\"radio\" name=\"sz-ab\"><i class=\"sz-hx\"></i><b class=\"sz-nm\">$1<i class=\"sp-o\">$2</i></b><small class=\"sp-q\">心得</small><em class=\"sp-s\"></em></label><span class=\"sz-tip\"><span class=\"sz-tip-in\"><span class=\"sz-tip-h\"><i class=\"sz-ic\"></i><b>$1<i class=\"sp-o\">$2</i></b><small>心得</small></span><span class=\"sz-tip-b\"></span><label class=\"sz-tip-x\"><input type=\"radio\" name=\"sz-ab\"></label></span></span></span>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

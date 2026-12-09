@@ -221,9 +221,9 @@ BAGTOP = ('<div class="sz-bagtop">ⓒⓦ</div><div class="sz-filter"><label data
           ''.join('<label data-f="%s"><input type="radio" name="sz-fc"><i class="sz-ic"></i><b>%s</b></label>' % c for c in CATS) +
           '</div><div class="sz-gridit">')
 TIERS = ['启源', '共鸣', '灵格', '极境', '英雄', '传奇', '凡极']
-ABC = ['命星', 'Art', 'Passive', 'Active', 'Skill', '职业能力']
+ABC = ['命星', 'Art', 'Passive', 'Active', 'Skill', '职业能力', '心得']      # 12-08e 心得和突破印记进书，第七枚书签（star_page.XD）
 # 伟业：七境一条路、目标、职业，底下一本技能书。上头一排书签，一次翻开一类；左页一枚一枚，右页是选中那一枚
-DEEDTOP = ('<div class="sz-path">' + ''.join('<i data-t="%s"><b>%s</b></i>' % (t, t) for t in TIERS) + '</div>ⓖⓡⓙⓧ<div class="sz-book"><div class="sz-marks">' +
+DEEDTOP = ('<div class="sz-path">' + ''.join('<i data-t="%s"><b>%s</b></i>' % (t, t) for t in TIERS) + '</div>ⓖⓡⓙ<div class="sz-book"><div class="sz-marks">' +
            ''.join('<label class="sz-cat" data-c="%s"><input type="radio" name="sz-ac"><i></i><b>%s</b></label>' % (c, c) for c in ABC) +
            '</div><div class="sz-abs"><b class="sz-chap"></b>')
 opener('战斗', 'war', '交战')
@@ -263,10 +263,8 @@ rule('伟业·职业',r'/ⓙ([\s\S]*)§伟业｜职业｜([^｜\n]{0,60})｜([^�
 rule('伟业·职业·简',r'/ⓙ([\s\S]*)§伟业｜职业｜([^｜\n]{0,60})$/m', '<div class="sz-f sz-job" data-k="职业"><span><small>职业</small><b>$2</b></span></div>$1ⓔ')
 rule('伟业·职业没有', r'/ⓙ/', '')
 # 12-05 群里截图：心得、突破印记两行（12-05b 添的）没有预留位，原地落进了底下的技能书里（“心得也是……跑下面了”）。
-#   照职业那几行的做法，页头职业底下留一个位置（ⓧ），连着的几行 §伟业｜心得、§伟业｜突破印记 挪上来，再由「伟业各行」画成一行一行
-# 量词不许套量词：连着的几行写成从头一行起懒着吃到某个行尾、下一行不再是心得或印记就停
-rule('伟业·心得与印记', r'/ⓧ([\s\S]*?)(§伟业｜(?:心得|突破印记)｜[\s\S]{0,6000}?(?:\n|$))(?!§伟业｜(?:心得|突破印记)｜)/', '<div class="sz-deedx">\n$2</div>$1')
-rule('伟业·心得与印记没有', r'/ⓧ/', '')
+#   那时照职业那几行的做法挪到职业底下画成两行字（「伟业·心得与印记」）。12-08e 用户要给心得一个专门的位置、看得见效果：
+#   两条拿掉，心得、突破印记留在书里，画成第七枚书签「心得」底下的徽章和卡（star_page.XD_SPLIT、MK_RULE、XD_ONE，下面「伟业各行」前头和「能·别的」后头）
 # 入场卡：开战那一轮，手札页头上亮一下名号
 rule('入场卡', r'/ⓓ([\s\S]*)§首领｜([^｜\n]{1,30})｜([^\n]*)/', '<div class="sz-bintro"><small>BOSS ENCOUNTER</small><b>$2</b><span>$3</span></div>$1ⓔ')
 rule('入场卡·没有', r'/ⓓ/', '')
@@ -429,6 +427,8 @@ rule('能力·四栏', r'/§能力｜([^｜\n"]{1,8})｜([^｜\n"]{1,48})｜([^�
 rule('能力·三栏', r'/§能力｜([^｜\n"]{1,8})｜([^｜\n"]{1,48})(?:｜([^｜\n"]{0,30})|)$/gm', ABT % tip('$2', '$1 · $3', '', '', 'sz-ab'))
 # 12-07 原来是整行都拿掉。「能力·三栏」放成只写了名字也出一枚；这一条收窄成只拿掉不到两栏的半截（和正停在第二道竖线上的），别的落到「记录兜底」
 rule('能力·空', r'/§能力｜[^｜\n]*(?:｜|)$/gm', 'ⓔ')
+rule(*_SP.XD_SPLIT)      # 12-08e 心得一枚一行（「拆行·顿号」拆开，「心得·一枚」画成徽章）
+rule(*_SP.MK_RULE)       # 12-08e 突破印记一枚一张卡
 rule('伟业各行', r'/§伟业｜([^｜\n]{1,8})｜([^\n]*)/g', '<div class="sz-f sz-row" data-k="$1"><b>$1</b><span>$2</span></div>ⓔ')
 # ---- 背包：一样东西一格 ----
 ITT = ('<span class="sz-it sz-cell" data-c="$1" data-q="$%d" data-n="$2"><label class="sz-face"><input type="radio" name="sz-it"><span class="sz-pad"><i class="sz-ic"></i>%s</span><b class="sz-nm">$2</b></label>%s</span>ⓔ')
@@ -679,6 +679,7 @@ rule('能·阶', r'/^§能 ([^(（：\n]{1,20})[(（]([^)）\n"]{1,20})[)）] *$
 # 12-06 同行页职业能力一条一张：专长／被动／主动【名】×倍率：一句·数
 rule('能·职业', r'/^§能 (专长|被动|主动|独有机制)[／/ ]?【([^】\n]{1,24})】([×x][0-9.]{1,5}|)[：:｜ ]?([^\n]*)$/gm', GA % ('职业能力', '$1', '$2', '$1$3', '<em>$4</em>'))
 rule('能·别的', r'/^§能 ([^\n]*)$/gm', '<span class="sz-ga"><span><em>$1</em></span></span>ⓔ')
+rule(*_SP.XD_ONE)        # 12-08e 心得一枚一个徽章（书里第七枚书签）
 # ---- 收尾：写歪了、哪一条都没认的记录，落成一行「栏名 内容」，不露 § 也不丢字 ----
 rule('记录兜底', r'/^§([^｜\s]{1,8})｜([^\n]*)$' + G + '/gm', '<div class="sz-f sz-row" data-k="$1"><b>$1</b><span>$2</span></div>ⓔ')
 # 11-26：一页头一行记录认不出的时候，它前头接着「开页」放的那一串标签（同一行），上面那一条认行首认不到，§ 和竖线原样露在页上。接在 > 后头的也收

@@ -18,6 +18,13 @@ def find(o):
 
 host = find(card)
 n0 = len(host['assistantRegexReplace'])
-for m in mods: host['assistantRegexReplace'] += json.load(io.open(m, encoding='utf-8'))['assistantRegexReplace']
+# 12-08e 模组的世界书也接上（原来只接显示正则，拿它出的卡干跑，模组那几条规矩模型看不到）
+lb = (card.get('prompt') or {}).get('lorebook')
+l0 = len(lb) if lb is not None else 0
+for m in mods:
+    mod = json.load(io.open(m, encoding='utf-8'))
+    host['assistantRegexReplace'] += mod['assistantRegexReplace']
+    if lb is not None:
+        lb += (mod.get('prompt') or {}).get('lorebook') or []
 json.dump(card, io.open(out, 'w', encoding='utf-8'), ensure_ascii=False)
-print(out.replace(chr(92), '/').split('/')[-1], n0, '→', len(host['assistantRegexReplace']))
+print(out.replace(chr(92), '/').split('/')[-1], '正则', n0, '→', len(host['assistantRegexReplace']), '｜世界书', l0, '→', len(lb) if lb is not None else '（卡里没有世界书）')
