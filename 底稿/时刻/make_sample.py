@@ -46,6 +46,12 @@ S = [
     ('同装', ('底稿', '演出', '样本_演出_战斗.txt'), ['§MOD｜时刻｜兆｜十兆｜钟声第三下落定的时候，积水里的倒影比人慢了半拍'], None),
     ('写歪', BIG + ('样本_对话_坡口.txt',), ['§MOD｜历史时刻｜降临｜归还门｜1019年｜门开了', '§MOD｜时刻｜过｜十兆｜如常', '§MOD｜时刻｜世界线｜如常', '§MOD｜时刻｜预兆｜归还门'], MEM_WRONG),
     ('册', BIG + ('样本_纷争纪_墙前.txt',), [], MEM_STRIFE),        # 平常的一轮：没有牌，只有记忆区里的册子
+    # 12-08f 近了的演出：近（牌）、将临和分歧（带子，挪到分支上头）、分支末尾的〔刻〕〔势〕
+    ('近', BIG + ('样本_月银纪_焚原.txt',), ['§MOD｜时刻｜近｜焚原｜还有十二日｜三十里外的井水发温，苇叶从尖上发黄'], None),
+    ('将临', BIG + ('样本_山铜纪_长阶.txt',), ['§MOD｜时刻｜将临｜黎明篡位｜山铜纪668年花信月上旬九日｜长阶顶上的火把一齐朝这边偏过来，旧冠就要落下来'], None, {0: '〔刻〕'}),
+    ('分歧', BIG + ('样本_纷争纪_墙前.txt',), ['§MOD｜时刻｜分歧｜南门的火｜第九批还在门外，门一落闸，外头的人就回不来了'], None, {0: '〔势〕', 1: '〔势〕'}),
+    ('将临分歧', BIG + ('样本_山铜纪_长阶.txt',), ['§MOD｜时刻｜将临｜黎明篡位｜山铜纪668年花信月上旬九日｜她走到了长阶的最后一级',
+                                          '§MOD｜时刻｜分歧｜卖鱼的孩子｜铳口一响，阶下这几十个人谁站在前头，谁就回不了家'], None, {0: '〔刻〕', 1: '（势）'}),
 ]
 
 HEAD = ('§底座｜纪元：纷争纪10899年·夏·蝉鸣月·中旬七日 · 05:40 天刚发白 · 长垒南段·南门外上弦场 · 号角的年月·墙前的早晨·一幕 · 防抢话 开 · 档位 很长\n'
@@ -62,7 +68,8 @@ FN = [      # 【世界线】那一轮
 
 
 def main():
-    for name, src, lines, mem in S:
+    for name, src, lines, mem, *rest in S:
+        marks = rest[0] if rest else {}
         p = os.path.join(ROOT, *src)
         if not os.path.exists(p):
             print('没有', src[-1])
@@ -76,6 +83,12 @@ def main():
             m = re.search(r'^§记忆', s, re.M)
             assert m, src
             s = s[:m.start()] + '\n'.join(lines) + '\n' + s[m.start():]
+        if marks:       # 分支末尾的记号，照第几条（不算自定义那一条）添
+            br = [x for x in re.finditer(r'^§分支｜(?!自定义)[^\n]*', s, re.M)]
+            for i in sorted(marks, reverse=True):
+                e = br[i].end()
+                t = s[br[i].start():e].rstrip('。')
+                s = s[:br[i].start()] + t + marks[i] + s[e:]
         io.open(os.path.join(HERE, '样本_时刻_%s.txt' % name), 'w', encoding='utf-8', newline='\n').write(s)
         print('样本_时刻_%s.txt' % name, len(s))
     for name, s in FN:

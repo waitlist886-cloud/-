@@ -5,6 +5,11 @@
 #   §MOD｜时刻｜临｜刻名｜纪年｜落下来的是什么，一句｜主角 在场
 #   §MOD｜时刻｜过｜刻名｜如常／补位／改写｜一句
 #   §MOD｜时刻｜世界线｜大势 一句｜改写 一句
+# 12-08f 添了“近了”的演出（用户试了一局没拦下登神术那一夜：“可以在正文里面通过dlc加入一些演出，让玩家知道时刻或者大势要来了”）：
+#   §MOD｜时刻｜近｜刻名｜还有多久｜兆头一句              一个月以内，针比兆又近半格，带倒数
+#   §MOD｜时刻｜将临｜刻名｜纪年｜就要落下来的是什么，一句  下一轮就落，正文停在那一口气上；画成一道带子，挪到分支上头
+#   §MOD｜时刻｜分歧｜题｜这一下掰得动什么，一句           大势的岔口；同样一道带子挪到分支上头
+#   分支末尾带〔刻〕〔势〕的，记号拿掉（送进输入框的字里也拿掉），换成刻盘、浪纹的小标
 # 本体展开成 <div class="sz-nw sz-card" data-k="MOD" data-m="时刻"><b class="sz-nwt"><span class="sz-modn">时刻 · </span>兆</b><span class="sz-arct">格 · 格</span></div>，
 # 几行包在 <div class="sz-nw sz-mods" data-k="时刻"> 里。这里拼成四种牌，整块挪到正文页的地名牌前头（跟「演出」同一个位置，两卷同装各排各的）。
 # 徽记是样式画的一只二十二格的刻盘（桌上那二十二刻），不用图。
@@ -49,6 +54,15 @@ FALL = ('<div class="sk-fall" data-p="%s"><i class="sk-beam"></i>' + DIAL + '<sp
         '<span class="sk-d">%s</span><i class="sk-p"></i></span></div>')
 PAST = '<div class="sk-past" data-r="%s">' + DIAL + '<small class="sk-k"></small><b class="sk-n">%s</b><i class="sk-r"></i><span class="sk-d">%s</span></div>'
 LINE = '<div class="sk-line"><small class="sk-k"></small><span class="sk-l1">%s</span><span class="sk-l2">%s</span></div>'
+# 12-08f 近了的演出：近（牌，跟兆同排在地名牌前头）；将临、分歧（带子，挪到分支上头，sk-ee 是带子的收尾记号）
+NEAR = '<div class="sk-omen sk-near">' + DIAL + '<small class="sk-k"></small><b class="sk-n">%s</b><em class="sk-cd">%s</em><span class="sk-d">%s</span></div>'
+EVE = ('<div class="sk-eve" data-k="刻"><i class="sk-halo"></i>' + DIAL + '<span class="sk-x"><small class="sk-k"></small><b class="sk-n">%s</b><em class="sk-y">%s</em>'
+       '<span class="sk-d">%s</span><i class="sk-last"></i></span><i class="sk-ee"></i></div>')
+FORK = ('<div class="sk-eve sk-fork" data-k="势"><i class="sk-halo"></i><i class="sk-wv"></i><span class="sk-x"><small class="sk-k"></small><b class="sk-n">%s</b>'
+        '<span class="sk-d">%s</span><i class="sk-last"></i></span><i class="sk-ee"></i></div>')
+# 分支末尾的记号：〔刻〕直冲一处时刻，〔势〕掰得动眼下的大势（括号写成【】[]（）的、写成改刻、大势的也认）
+OPEN, CLOSE = '[〔【\\[（(]', '[〕】\\]）)]'
+MARK = {'刻': '(?:改刻|时刻|刻)', '势': '(?:大势|分歧|势)'}
 
 # 12-07b 世界线的册子（玩家羽毛提灯：【世界线】那一轮是纯字、没有专门的栏可以看；用户：让它在记忆栏里追加记录玩家造成的涟漪、浪潮、时刻变动）。
 # 记忆区多一类 §记忆｜世界线｜改写|补位|大势|涟漪｜题｜纪年，地点｜一句，本体照「记忆各行」展开成
@@ -103,16 +117,47 @@ def ledger():
     ]
 
 
+def options():
+    """12-08f 分支的记号：末尾（或开头）带〔刻〕〔势〕的那一条换上刻盘、浪纹的小标。送进输入框的 data-value 和看得见的字里都拿掉记号"""
+    out = []
+    for k, w in MARK.items():
+        m = OPEN + w + CLOSE
+        out += [
+            rx(r'/<li data-action="append-textinput" data-value="([^"]*?) ?' + m + r'">/g', '<li class="sk-opt" data-sk="%s" data-action="append-textinput" data-value="$1">' % k),
+            rx(r'/<li data-action="append-textinput" data-value="' + m + r' ?([^"]*)">/g', '<li class="sk-opt" data-sk="%s" data-action="append-textinput" data-value="$1">' % k),
+            # 字里带引号、尖括号的那一种本体画成点不了的一条
+            rx(r'/<li><span>((?:(?!<\/li>)[\s\S])*?) ?' + m + r'<\/span><\/li>/g', '<li class="sk-opt" data-sk="%s"><span>$1</span></li>' % k),
+        ]
+    allm = OPEN + '(?:改刻|时刻|刻|大势|分歧|势)' + CLOSE
+    out += [
+        rx(r'/(<li class="sk-opt"[^>]*><span>)' + allm + r' ?/g', '$1'),
+        rx(r'/(<li class="sk-opt"[^>]*><span>(?:(?!<\/li>)[\s\S])*?) ?' + allm + r'(<\/span><\/li>)/g', '$1$2'),
+    ]
+    return out
+
+
 def regexes(css_url):
     # 平台给显示正则过一道 safe-regex：一条至多 25 个量词，量词不套量词。可有可无的写 (?:X|)。出模组时自动核（safe_regex_py）
     syn = lambda words, to: rx('/(' + SP + ')(?:' + words + r')<\/b>/g', '$1' + to + '</b>')
     return [
         rx(r'/(data-[mk]="|<span class="sz-modn">|<i class="sz-ic"><\/i>)(?:历史|命运|世界|)时刻(?:面板|栏|记录|)(?=[" <])/g', '$1时刻'),
         rx('/(' + SP + ') +/g', '$1'),
-        syn('兆头|预兆|征兆|前兆', '兆'), syn('降临|落下|来临|到来|临近|至', '临'), syn('已过|过后|之后|过去', '过'), syn('世界线变动|世界线收束|世界线分歧|分歧|变动', '世界线'),
+        # 12-08f：临近、迫近原来并进“临”，现在各归近、将临；分歧原来并进“世界线”，现在自己是一种
+        syn('兆头|预兆|征兆|前兆|远兆', '兆'), syn('近兆|临近|逼近|渐近|将近', '近'), syn('将至|迫近|临头|即临|将落|将要降临', '将临'),
+        syn('降临|落下|来临|到来|至', '临'), syn('已过|过后|之后|过去', '过'), syn('岔口|分岔|岔路|分歧点|大势岔口', '分歧'),
+        syn('世界线变动|世界线收束|世界线分歧|变动', '世界线'),
         # 兆
         rx('/' + row('兆') + r'([^<]*?) · ([^<]*)' + EOL + '/g', OMEN % ('$1', '$2')),
         rx('/' + row('兆') + r'([^<]*)' + EOL + '/g', OMEN % ('$1', '')),
+        # 近：刻名、还有多久、兆头；只写两格的，第二格是“还有……”就当倒数
+        rx('/' + row('近') + r'([^<]*?) · ([^<]*?) · ([^<]*)' + EOL + '/g', NEAR % ('$1', '$2', '$3')),
+        rx('/' + row('近') + r'([^<]*?) · (还有[^<·]{1,14})' + EOL + '/g', NEAR % ('$1', '$2', '')),
+        rx('/' + row('近') + r'([^<]*?)(?: · ([^<]*)|)' + EOL + '/g', NEAR % ('$1', '', '$2')),
+        # 将临：刻名、纪年、就要落下来的是什么
+        rx('/' + row('将临') + r'([^<]*?) · ([^<]*?) · ([^<]*)' + EOL + '/g', EVE % ('$1', '$2', '$3')),
+        rx('/' + row('将临') + r'([^<]*?)(?: · ([^<]*)|)' + EOL + '/g', EVE % ('$1', '', '$2')),
+        # 分歧：题、掰得动什么（多写的格子并进后一句）
+        rx('/' + row('分歧') + r'([^<]*?)(?: · ([^<]*)|)' + EOL + '/g', FORK % ('$1', '$2')),
         # 临：刻名、纪年、一句、主角在不在场；少写的也认
         rx('/' + row('临') + r'([^<]*?) · ([^<]*?) · ([^<]*?) · (?:主角 ?|)(在场|不在场)[^<]*' + EOL + '/g', FALL % ('$4', '$1', '$2', '$3')),
         rx('/' + row('临') + r'([^<]*?) · ([^<]*?) · ([^<]*)' + EOL + '/g', FALL % ('', '$1', '$2', '$3')),
@@ -137,6 +182,10 @@ def regexes(css_url):
         rx(r'/(<div class="sz-nw sz-mods" data-k="时刻"><div class="sk-box">' + IN + r')(?:' + ME + r'<\/div>|<\/div>(?=' + END + '))/g', '$1<i class="sk-be"></i></div></div>'),
         # 整块从扩展页挪到正文页的地名牌前头（没有正文的回复留在扩展页）
         rx(r'/(<div class="sz-sec">[\s\S]*?)<div class="sz-nw sz-mods" data-k="时刻">(<div class="sk-box">' + IN + r'<i class="sk-be"><\/i><\/div>)<\/div>/', '$2$1'),
+        # 12-08f 将临、分歧两道带子从这一块里拿出来，挪到分支上头（一轮至多两道；没有分支的回复留在原处）
+        *[rx(r'/(<div class="sk-box">(?:(?!<i class="sk-be">)[\s\S])*?)(<div class="sk-eve[^>]*>[\s\S]*?<i class="sk-ee"><\/i><\/div>)([\s\S]*?)(<div class="sz-choices">)/',
+             '$1$3$2$4')] * 2,
+        *options(),
         *ledger(),
         # 载样式（【世界线】那一轮不带 sz-hud，照这一卷自己的牌认）
         rx(r'/^(?=[\s\S]*?class="(?:sz-hud|sk-plate|sk-wl|sk-none))/', '<link rel="stylesheet" data-aldran-sk href="%s">' % css_url),
@@ -154,8 +203,10 @@ CSS = r'''/* 时刻（模组）：兆、临、过、世界线四种牌。徽记�
 @keyframes sk-ink{from{clip-path:inset(0 100% 0 0);opacity:.2;filter:blur(2px)}}
 @keyframes sk-beam{0%{opacity:0;transform:scaleY(.2)}30%{opacity:1}100%{opacity:.55;transform:none}}
 @keyframes sk-jolt{0%,100%{transform:none;filter:none}15%{transform:translateX(-4px);filter:hue-rotate(40deg)}30%{transform:translateX(3px)}45%{transform:translateX(-2px);filter:hue-rotate(-30deg)}60%{transform:translateX(1px)}}
+@keyframes sk-breath{0%{opacity:0;transform:scale(.55)}45%{opacity:1}100%{opacity:.7;transform:none}}
+@keyframes sk-tick{50%{transform:rotate(calc(var(--ha) + 4deg))}}
 @Y@ .sk-box{display:block;margin:2px 0 6px;text-indent:0;text-align:left}
-@Y@ .sk-box:not(:has(.sk-omen,.sk-fall,.sk-past,.sk-line,.sk-raw)){display:none}
+@Y@ .sk-box:not(:has(.sk-omen,.sk-fall,.sk-past,.sk-line,.sk-raw,.sk-eve)){display:none}
 @Y@ .sk-box :is(i,em,b,small,span){font-style:normal;text-decoration:none}
 @Y@ .sk-be{display:none}
 @Y@ .sk-raw{margin:4px 0;font-size:13px;color:var(--fm-ink2,#b9b2a2)}
@@ -226,6 +277,53 @@ CSS = r'''/* 时刻（模组）：兆、临、过、世界线四种牌。徽记�
 @Y@ .sk-line .sk-l2::before{content:"改写";background:#e58cff}
 @Y@ .sk-line :is(.sk-l1,.sk-l2):empty{display:none}
 @Y@ .sk-line:has(.sk-l2:not(:empty)){--sc:#c7a6ff;animation:sk-rise .5s ease-out backwards,sk-jolt .6s linear .5s backwards}
+/* ---------- 12-08f 近了的演出 ----------
+   近：跟兆同一种牌，针又近半格，带一枚倒数。
+   将临、分歧：一道带子，横在分支上头。将临是金的，针停在正上方前头一点、颤两下；分歧是蓝的，三道浪。
+   上下两道细齿像刻度，后头一团光呼一口气就停。动画都只播一回。 */
+@Y@ .sk-omen.sk-near{--sc:#d4dcf2}
+@Y@ .sk-omen.sk-near .sk-dial{--ha:172deg;--h0:120deg}
+@Y@ .sk-omen.sk-near .sk-k::before{content:"近"}
+@Y@ .sk-omen.sk-near .sk-k::after{content:"DRAWING NEAR"}
+@Y@ .sk-cd{padding:0 9px 1px;border-radius:99px;font:700 11.5px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;color:#10111c;background:var(--sc)}
+@Y@ .sk-cd:empty{display:none}
+@Y@ .sk-eve{--sc:#f2e3b4;position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:18px;margin:18px -4px 14px;padding:18px 20px 18px 18px;overflow:hidden;border-radius:6px;
+  text-indent:0;text-align:left;color:#efe9da;background:linear-gradient(90deg,#1e1a30 0,#110f1c 60%,#0a0a13 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 55%,transparent),inset 0 0 60px rgb(242 227 180 / .08),0 10px 28px rgb(0 0 0 / .42);animation:sk-open .7s cubic-bezier(.2,.9,.2,1) backwards}
+@Y@ .sk-eve :is(i,em,b,small,span){font-style:normal;text-decoration:none}
+@Y@ .sk-eve::before,@Y@ .sk-eve::after{content:"";position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--sc) 0 1.5px,transparent 1.5px 9px);opacity:.3}
+@Y@ .sk-eve::before{top:0}
+@Y@ .sk-eve::after{bottom:0}
+@Y@ .sk-halo{position:absolute;left:-4px;top:50%;z-index:-1;width:136px;height:136px;margin-top:-68px;border-radius:50%;background:radial-gradient(circle,rgb(242 227 180 / .24),transparent 66%);animation:sk-breath 2.4s ease-in-out backwards}
+@Y@ .sk-eve>.sk-dial{--ds:58px;--ha:175deg;--h0:110deg;filter:drop-shadow(0 0 8px rgb(242 227 180 / .55))}
+@Y@ .sk-eve>.sk-dial::after{width:2.5px;animation:sk-hand 1.6s cubic-bezier(.2,.8,.2,1) .2s backwards,sk-tick .45s ease-in-out 1.9s 2}
+@Y@ .sk-eve .sk-x{display:grid;justify-items:start;row-gap:3px;min-width:0}
+@Y@ .sk-eve .sk-k{font-size:12px;letter-spacing:.42em}
+@Y@ .sk-eve .sk-k::before{content:"将临"}
+@Y@ .sk-eve .sk-k::after{content:"THE HOUR APPROACHES"}
+@Y@ .sk-eve b.sk-n{font-family:var(--fm-serif,serif);font-size:23px!important;font-weight:800!important;line-height:1.35;letter-spacing:.2em;color:#fff!important;
+  text-shadow:0 0 16px rgb(242 227 180 / .55),0 2px 4px rgb(0 0 0 / .6);animation:sk-ink .9s cubic-bezier(.2,.7,.2,1) .5s backwards}
+@Y@ .sk-eve .sk-y{font:600 12px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.2em;color:color-mix(in srgb,var(--sc) 80%,#fff)}
+@Y@ .sk-eve :is(.sk-y,.sk-d):empty{display:none}
+@Y@ .sk-eve .sk-d{font-family:var(--fm-serif,serif);font-size:14.5px;line-height:1.7;letter-spacing:.04em;color:#ece5d4;animation:sk-rise .6s ease-out 1s backwards}
+@Y@ .sk-last{margin-top:6px;padding:1px 12px 2px;border-radius:99px;font-size:11.5px;letter-spacing:.14em;color:#12111f;background:var(--sc);animation:sk-rise .5s ease-out 1.4s backwards}
+@Y@ .sk-eve .sk-last::before{content:"要改它，就在这一刻"}
+@Y@ .sk-eve.sk-fork{--sc:#8fc4ff;background:linear-gradient(90deg,#131b2e 0,#0e1220 60%,#0a0b14 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 50%,transparent),inset 0 0 60px rgb(143 196 255 / .08),0 10px 28px rgb(0 0 0 / .42)}
+@Y@ .sk-fork .sk-halo{background:radial-gradient(circle,rgb(143 196 255 / .22),transparent 66%)}
+@Y@ .sk-wv{display:block;width:52px;height:52px;background:var(--sc);-webkit-mask:@WAVE@ center/contain no-repeat;mask:@WAVE@ center/contain no-repeat;animation:sk-rise .6s ease-out .2s backwards}
+@Y@ .sk-fork .sk-k::before{content:"分歧"}
+@Y@ .sk-fork .sk-k::after{content:"DIVERGENCE"}
+@Y@ .sk-fork b.sk-n{text-shadow:0 0 16px rgb(143 196 255 / .5),0 2px 4px rgb(0 0 0 / .6)}
+@Y@ .sk-fork .sk-last::before{content:"这一步掰得动"}
+/* 分支的记号：直冲时刻的金色刻盘，掰得动大势的蓝色浪纹，末尾一枚小签 */
+@Y@ .sz-choices li.sk-opt[data-sk="刻"]{--oc:#f2c96b}
+@Y@ .sz-choices li.sk-opt[data-sk="势"]{--oc:#8fc4ff}
+@Y@ .sz-choices li.sk-opt{border-color:color-mix(in srgb,var(--oc) 70%,transparent);box-shadow:inset 3px 0 0 var(--oc),0 0 14px color-mix(in srgb,var(--oc) 22%,transparent)}
+@Y@ .sz-choices li.sk-opt::before{width:16px;height:16px;background:var(--oc);-webkit-mask:@DIALI@ center/contain no-repeat;mask:@DIALI@ center/contain no-repeat}
+@Y@ .sz-choices li.sk-opt[data-sk="势"]::before{-webkit-mask-image:@WAVE@;mask-image:@WAVE@}
+@Y@ .sz-choices li.sk-opt::after{content:"改刻";flex:none;padding:0 8px 1px;border-radius:99px;font:700 11px/1.6 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;color:#10111c;background:var(--oc)}
+@Y@ .sz-choices li.sk-opt[data-sk="势"]::after{content:"大势"}
 /* ---------- 世界线的册子：记忆页里的一类，和【世界线】那一轮 ----------
    一行一张小牌。底色是这一种的颜色淡淡地垫一层，字用这一页自己的墨色，深色浅色的页上都看得清。
    改写紫红、补位青（都是刻盘）、大势蓝（三道浪）、涟漪灰蓝（几圈水纹）。牌上的刻盘不转。 */
@@ -324,7 +422,7 @@ CSS = r'''/* 时刻（模组）：兆、临、过、世界线四种牌。徽记�
 /* 12-07 原来只看扩展页里还有没有别的模组的块；模组的行后头跟着一段话、相遇日记留在扩展页时，页签藏了那些字就点不到了。改成扩展页里一样东西都不剩才藏 */
 .custom-styles .rili-markdown-renderer:has(.sz-prose > .sk-box):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
 .custom-styles .p-mod .sz-mods[data-k="时刻"]{display:block}
-@media (prefers-reduced-motion:reduce){@Y@ :is(.sk-box *,.sk-box *::before,.sk-box *::after){animation:none!important}}
+@media (prefers-reduced-motion:reduce){@Y@ :is(.sk-box *,.sk-box *::before,.sk-box *::after,.sk-eve,.sk-eve *,.sk-eve *::before,.sk-eve *::after){animation:none!important}}
 @media (max-width:639px){
 @Y@ :is(.sk-omen,.sk-past,.sk-line){margin:5px 0;padding:6px 10px 6px 9px;gap:3px 8px}
 @Y@ .sk-dial{--ds:26px}
@@ -344,6 +442,14 @@ CSS = r'''/* 时刻（模组）：兆、临、过、世界线四种牌。徽记�
 @Y@ .sk-big{width:76px;height:76px}
 @Y@ .sk-big b.sk-bn{font-size:22px!important}
 @Y@ .sk-plate b.sk-pn{font-size:18px!important;letter-spacing:.14em}
+@Y@ .sk-eve{column-gap:12px;margin:14px 0 12px;padding:15px 12px 15px 11px}
+@Y@ .sk-eve>.sk-dial{--ds:44px}
+@Y@ .sk-wv{width:42px;height:42px}
+@Y@ .sk-halo{width:104px;height:104px;margin-top:-52px;left:-8px}
+@Y@ .sk-eve .sk-k{letter-spacing:.3em}
+@Y@ .sk-eve .sk-k::after{display:none}
+@Y@ .sk-eve b.sk-n{font-size:19px!important;letter-spacing:.14em}
+@Y@ .sk-eve .sk-d{font-size:13.5px}
 }
 '''
 
@@ -353,16 +459,22 @@ WAVE_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='n
             "<path d='M2 18.2c2.5-2.6 5-2.6 7.5 0s5 2.6 7.5 0 3.3-1.9 5-1.9'/></svg>")
 
 
+# 12-08f 分支上那一枚小刻盘（当遮罩用，颜色照这一条的 --oc）：一圈刻度，一根针指着正上方
+DIAL_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'>"
+            "<circle cx='12' cy='12' r='9.6' stroke-dasharray='1.1 2.9'/><path d='M12 12V4.6'/><circle cx='12' cy='12' r='1.7' fill='black' stroke='none'/></svg>")
+
+
 def build_css():
     from urllib.parse import quote
     wave = 'url("data:image/svg+xml,' + quote(WAVE_SVG, safe="/:=' ") + '")'
-    return CSS.replace('@WAVE@', wave).replace('@Y@', Y)
+    dial = 'url("data:image/svg+xml,' + quote(DIAL_SVG, safe="/:=' ") + '")'
+    return CSS.replace('@WAVE@', wave).replace('@DIALI@', dial).replace('@Y@', Y)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-07d')
+    ap.add_argument('--ver', default='12-08f')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     a = ap.parse_args()
     css = build_css()
