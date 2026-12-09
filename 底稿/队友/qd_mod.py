@@ -16,7 +16,7 @@
 #   4. 样式：主角的技能书在宽屏上是左列表、右详情；挪进人物卡以后一律用窄屏那一版（列表，点开在条目底下展开），照 frame.css 窄屏那几条抄
 # 要本体 12-07d 以后（每一块模组记录末尾有 sz-me 记号）。本体的条目、技能书规则改了，重跑这一支出新版。
 #
-#   python -I -X utf8 底稿/队友/qd_mod.py [--push] [--ver 12-08f] [--local]
+#   python -I -X utf8 底稿/队友/qd_mod.py [--push] [--ver 12-09] [--local]
 import argparse
 import hashlib
 import io
@@ -181,6 +181,9 @@ CSS = r'''/* 队友能力簿（模组）：同行页里每一位队友一本能�
 @S@ .sz-npc-b>.qd-in{grid-column:1 / -1;order:12}
 @S@ .sz-npc-b:has(>.qd-in)>.sz-nc[data-k="职业"]{grid-column:1 / -1}
 @S@ .sz-npc-b:has(>.qd-in)>.sz-nc:is([data-k="命星·能力"],[data-k="职业能力"]){display:none!important}
+/* 12-09：本体的立绘和装备那一列是 sticky（top:116px），粘的范围是整张卡（不是它那几格），书一长，往下滚时立绘、装备、外层饰品内层那一排就压在书上。
+   点开「能力」那一页时这两样不粘，照常跟着卡往上走；别的页签照旧粘着 */
+@S@ .sz-npc-b:has(>.qd-in):has(.sz-nt[data-t="能力"] input:checked)>:is(.sz-por,.sz-nc[data-k="装备"],.sz-nc[data-k="饰品"],.sz-nc[data-k="内层"]){position:relative!important;top:auto!important}
 /* 扩展页被搬空了，页签藏起来（扩展页里一样东西都不剩才藏） */
 @S@:has(.qd-in):not(:has(.p-mod .sz-pane-body > *)) .sz-tab.t-mod{display:none!important}
 '''
@@ -193,7 +196,7 @@ def build_css():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-08f')
+    ap.add_argument('--ver', default='12-09')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     a = ap.parse_args()
     css = build_css()
