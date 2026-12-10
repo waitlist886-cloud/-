@@ -2614,7 +2614,16 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     if (!BS || TREE.el) return;
     let html;
     const TE = treeEra();
-    try { html = await preGet(absA(TE ? TE.file : 'tree/index.html')); }          // 12-05 载入页一开就把它取进内存（build_gate 第二层头一个）
+    let src = absA(TE ? TE.file : 'tree/index.html');
+    // 12-10 别纪的树页在图床上另放一段（front_tree，deploy_front.py 推完写 data/tree_cdn.json：{repo, commit}）：外壳在图床上时把提交号换成那一段的；本地照相对地址取
+    if (TE) {
+      try {
+        const tc = await fetch(absA('data/tree_cdn.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        const m = src.match(/^(.*\/gh\/[^/]+\/[^/@]+)@[0-9a-f]{40}\/(.*)$/);
+        if (tc && m && /^[0-9a-f]{40}$/.test(tc.commit || '')) src = m[1] + '@' + tc.commit + '/' + m[2];
+      } catch (e) {}
+    }
+    try { html = await preGet(src); }          // 12-05 1001 那一页载入页一开就取进内存（build_gate 第二层头一个）
     catch (e) { flashErr('那一棵树没能加载出来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
     html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
     // 12-05 叶子画在图床上另放几段（front_leaf_<段>，deploy_front.py 推完写 data/leaf_cdn.json：{repo, parts: {l1: 提交, …}}）：

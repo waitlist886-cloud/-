@@ -49,7 +49,12 @@ sys.path.insert(0, HERE)
 import leaf_seg  # noqa: E402
 for sg in leaf_seg.SEGS:
     UNITS['front_leaf_' + sg] = {'src': '小样_外壳', 'take': ['assets/bx/leaf_*'], 'skip': ['*/_*'], 'pick': (lambda s: (lambda rel: leaf_seg.seg_of_file(rel) == s))(sg)}
-UNITS['front_shell'] = {'src': '小样_外壳', 'take': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/*', 'data/*', 'assets/*', 'tree/*'], 'skip': ['local.html', '*/_*', 'common/assets/lib/plates/*', 'assets/bgm/*', 'assets/bx/leaf_*']}
+# 各纪的前半生树页（12-10）：tree/ 下除了 1001 那一页（index.html，载入页预载它）以外的 *.html 另放一段 front_tree，外壳那一段不带。
+#   推完把它的提交号写进 小样_外壳/data/tree_cdn.json（跟着外壳走，openTree 开别纪的树时照它换地址）。只改了别纪的树页也要连外壳一起推、再挪指针。
+_ERA_TREE = lambda rel: fnmatch.fnmatch(rel, 'tree/*.html') and rel != 'tree/index.html'
+UNITS['front_tree'] = {'src': '小样_外壳', 'take': ['tree/*.html'], 'skip': ['*/_*'], 'pick': _ERA_TREE}
+UNITS['front_shell'] = {'src': '小样_外壳', 'take': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/*', 'data/*', 'assets/*', 'tree/*'], 'skip': ['local.html', '*/_*', 'common/assets/lib/plates/*', 'assets/bgm/*', 'assets/bx/leaf_*'],
+                        'pick': lambda rel: not _ERA_TREE(rel)}
 for b, d in BOOKS.items():
     UNITS['front_' + b] = {'src': d, 'take': ['index.html', 'data/*', 'assets/*'], 'skip': SKIP + [p + '*' for p in SPLIT[b]]}
     for p in SPLIT[b]:
@@ -132,19 +137,33 @@ def write_leaf_cdn(man):
     print('leaf_cdn.json', ' '.join('%s=%s' % (k, v[:10]) for k, v in parts.items()))
 
 
+def write_tree_cdn(man):
+    """别纪树页那一段的提交号写进 小样_外壳/data/tree_cdn.json（外壳那一段要带上新的这一份）。没有别纪的树页就不写。"""
+    if not files_of(UNITS['front_tree']):
+        return
+    assert 'front_tree' in man, '别纪的树页那一段还没推过，先推它：front_tree'
+    body = json.dumps({'repo': REPO, 'commit': man['front_tree']['commit']}, ensure_ascii=False, indent=1)
+    p = os.path.join(FRONT, '小样_外壳', 'data', 'tree_cdn.json')
+    old = open(p, encoding='utf-8').read() if os.path.exists(p) else None
+    if old != body:
+        open(p, 'w', encoding='utf-8', newline='\n').write(body)
+    print('tree_cdn.json', man['front_tree']['commit'][:10])
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry, only_list = '--dry' in sys.argv, '--list' in sys.argv
     todo = args or list(UNITS)
     man_path = os.path.join(HERE, 'front_manifest.json')
     man = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
-    todo = sorted(todo, key=lambda n: 0 if n.startswith(('front_plates_', 'front_leaf_')) or n == 'front_bgm' else 1)          # 插图、叶子画、背景音乐那几段排在外壳前头
+    todo = sorted(todo, key=lambda n: 0 if n.startswith(('front_plates_', 'front_leaf_')) or n in ('front_bgm', 'front_tree') else 1)          # 插图、叶子画、背景音乐那几段排在外壳前头
     for name in todo:
         if name == 'front_shell' and PLATE_SEGS and not (dry or only_list):
             write_plates_cdn(man)
         if name == 'front_shell' and not (dry or only_list):
             write_bgm_cdn(man)
             write_leaf_cdn(man)
+            write_tree_cdn(man)
         u = UNITS[name]
         base = os.path.join(FRONT, u['src'])
         fs = files_of(u)
@@ -156,7 +175,7 @@ def main():
         assert not big, ('单个文件过 19 MB', big[:5])
         assert size <= CAP, ('%s 这一段 %.0f MB，过了 120 MB，要再拆' % (name, size / 1048576))
         assert fs, name + ' 一个文件也没有'
-        need = {'front_shell': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/codex.js', 'common/codex.css', 'common/data/wb.json', 'data/build.json', 'data/bgm.json'], 'front_bgm': ['assets/bgm/gate.mp3']}.get(name, ['index.html'] if name.count('_') == 1 else [])
+        need = {'front_shell': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/codex.js', 'common/codex.css', 'common/data/wb.json', 'data/build.json', 'data/bgm.json'], 'front_bgm': ['assets/bgm/gate.mp3'], 'front_tree': []}.get(name, ['index.html'] if name.count('_') == 1 else [])
         lack = [f for f in need if f not in fs]
         assert not lack, ('%s 少了要紧的文件（old1001.html 是 make_old1001.py 出的，common/ 是 sync.py 拷的）' % name, lack)
         h = hashlib.sha1()
