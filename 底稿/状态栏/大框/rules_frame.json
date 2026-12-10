@@ -3193,8 +3193,8 @@
  },
  {
   "name": "已完成·条·别的",
-  "regex": "/^§成 ([^\\n]*)$/gm",
-  "replaceString": "<div class=\"sz-mm\" data-k=\"已完成\"><b>$1</b></div>ⓔ",
+  "regex": "/^§成 (〔[^〕\\n]{1,16}〕|)([^\\n]*)$/gm",
+  "replaceString": "<div class=\"sz-mm\" data-k=\"已完成\"><i>$1</i><b>$2</b></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

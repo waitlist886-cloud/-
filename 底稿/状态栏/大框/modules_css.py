@@ -935,6 +935,9 @@ MODULES = r'''
 @R@ .sz-mm[data-k="已完成"]::before{content:"";position:absolute;left:4px;top:11px;width:10px;height:5px;border-left:2px solid var(--mc);border-bottom:2px solid var(--mc);transform:rotate(-45deg)}
 @R@ .sz-mm[data-k="已完成"] b{font-weight:600!important;color:var(--fm-ink)!important}
 @R@ .sz-mm[data-k="已完成"] em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mc)}
+@R@ .sz-mm[data-k="已完成"] i:empty{display:none}
+@R@ .sz-mm[data-k="已完成"] i{font-style:normal;font-size:11.5px;line-height:1.5;padding:0 8px;border-radius:9px;white-space:nowrap;color:var(--mc);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--mc) 50%, transparent)}
+@R@ .sz-mm[data-k="已完成"] i:not(:empty)+b{font-weight:400!important;color:var(--fm-ink2)!important}
 @R@ .sz-mm[data-k="修正"]{order:4001;font-size:12.5px}
 
 /* ---------- 普通战斗：遭遇题、敌人一张张，威胁一色 ---------- */
