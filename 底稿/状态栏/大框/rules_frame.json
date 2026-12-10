@@ -1153,8 +1153,8 @@
  },
  {
   "name": "膳",
-  "regex": "/^§膳｜ ?([^｜\\n\"<>]{1,40})｜ ?([^｜\\n\"<>]{0,12})(?:｜ ?特性[ ：:]{0,2}([^｜\\n\"<>]{0,400})|)(?:｜ ?饭技能[ ：:]{0,2}([^｜\\n\"<>]{0,160})|)(?:｜ ?管到[ ：:]{0,2}([^｜\\n\"<>]{0,80})|)[^\\n]*$/gm",
-  "replaceString": "<div class=\"sz-meal\" data-g=\"$2\" data-n=\"$1\"><i class=\"ml-fx\"></i><span class=\"ml-art\"><i class=\"ml-st\"></i><i class=\"sz-ic\"></i></span><span class=\"ml-b\"><small class=\"ml-k\">开饭</small><b class=\"ml-n\">$1</b><span class=\"ml-g\"><i class=\"ml-pip\"></i><em>$2</em></span><span class=\"ml-tr\">ⓔ\n§特性 $3ⓝ特性\n</span><span class=\"ml-sk\">ⓔ\n§饭技能 $4ⓝ饭技能\n</span><span class=\"ml-to\" data-v=\"$5\"><small>管到</small>$5</span></span></div>ⓔ",
+  "regex": "/^§膳｜ ?([^｜\\n\"<>]{1,80})｜ ?([^｜\\n\"<>]{0,40})(?=(?:[^\\n]*?｜ ?(?:特性词条|特性|词条|味道词|味道)[ ：:]{0,2}([^\\n\"<>]{0,600}?)(?=｜ ?[^【\\s]|$)|[^\\n]*?｜ ?(【[^\\n\"<>]{0,600}?)(?=｜ ?[^【\\s]|$)|))(?=(?:[^\\n]*?｜ ?饭技能[ ：:]{0,2}([^｜\\n\"<>]{0,200})|))(?=(?:[^\\n]*?｜ ?(?:管到|持续)[ ：:]{0,2}([^｜\\n\"<>]{0,80})|))[^\\n]*(?:\\n[ 　]{0,2}(?:特性词条|特性|词条)[ ：:]{0,2}(【[^\\n\"<>]{0,600})|)$/gm",
+  "replaceString": "<div class=\"sz-meal\" data-g=\"$2\" data-n=\"$1\"><i class=\"ml-fx\"></i><span class=\"ml-art\"><i class=\"ml-st\"></i><i class=\"sz-ic\"></i></span><span class=\"ml-b\"><small class=\"ml-k\">开饭</small><b class=\"ml-n\">$1</b><span class=\"ml-g\"><i class=\"ml-pip\"></i><em>$2</em></span><span class=\"ml-tr\">ⓔ\n§特性 $3$4$7ⓝ特性\n</span><span class=\"ml-sk\">ⓔ\n§饭技能 $5ⓝ饭技能\n</span><span class=\"ml-to\" data-v=\"$6\"><small>管到</small>$6</span></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -3033,8 +3033,8 @@
  },
  {
   "name": "拆行·顿号",
-  "regex": "/、(?=[^\\n]*ⓝ([^\\n｜]{1,4})$)/gm",
-  "replaceString": "\n§$1 ",
+  "regex": "/(?:、|(】[^【\\n、｜]{0,120}?)(?:[，；;,]|[ 　]+|｜ ?|)(?=【))(?=[^\\n]*ⓝ([^\\n｜]{1,4})$)/gm",
+  "replaceString": "$1\n§$2 ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
