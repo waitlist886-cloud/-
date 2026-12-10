@@ -1752,7 +1752,7 @@ function endPage() {
 }
 /* 12-05 交回建档、写进凭证【六】本事后头的那几行（玩家的口气，写“我”）。命星、命路、六维、本事、誓心由建档那几步写，这里不重抄 */
 function treeCred(c, F, P, T, book, orgT) {
-  const me = (s) => clean(String(s == null ? '' : s).replace(/[｜|]/g, '，').replace(/\s*[\r\n]+\s*/g, ' ')).replace(/你/g, '我');
+  const me = (s) => clean(String(s == null ? '' : s).replace(/[｜|]/g, '，').replace(/\s*[\r\n]+\s*/g, ' ')).replace(/“[^”]*”|你/g, (m) => (m === '你' ? '我' : m));   // 12-10 引号里别人对我说的“你”照留
   const out = [], isk = isIsk(c), bl = (picks.blood || {}).id;
   if (isk) {
     out.push(`嫁接：连人带身落在${c.placeN ? me(c.placeN.t) : '这片土上'}，剪下来的这一截接在那里的一棵老树上｜接口上系的：${c.gift && c.gift !== '-' ? me(c.gift) + '（就是神殿赐物那一件）' : '她给的赐物一样没要'}`);

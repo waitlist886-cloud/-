@@ -380,7 +380,7 @@
      做法写在 底稿/门面/建档第二版_做法.md。 */
   const loadBuild = () => BUILD ? Promise.resolve(BUILD) : fetch(A('data/build.json')).then((r) => r.json()).then((d) => (BUILD = d));
   const getJSON = (p, dflt) => fetch(A(p)).then((r) => (r.ok ? r.json() : dflt)).catch(() => dflt);
-  const DATA = { gold: null, gifts: null, stars: null, maps: {}, life: null, art: null, land: null, pc: null };
+  const DATA = { gold: null, gifts: null, stars: null, maps: {}, life: null, art: null, land: null, pc: null, treeEras: null };
   const loadAll = (book) => Promise.all([
     loadBuild().catch(() => (BUILD = { format: {}, eras: {} })),
     DATA.land || getJSON('data/land.json', null).then((d) => (DATA.land = d && d.eras ? d : { eras: {} })),          // 身穿的人照主线开局落在哪（11-25）
@@ -390,6 +390,7 @@
     DATA.gold || getJSON('data/gold.json', null).then((d) => (DATA.gold = d && d.eras ? d : { eras: {} })),
     DATA.gifts || getJSON('data/gifts.json', null).then((d) => (DATA.gifts = d && d.gifts ? d : { gifts: [], relics: [] })),
     DATA.stars || getJSON('data/stars.json', null).then((d) => (DATA.stars = d && d.stars ? d : { stars: [] })),
+    DATA.treeEras || getJSON('data/tree_eras.json', null).then((d) => (DATA.treeEras = d && typeof d === 'object' ? d : {})),          // 12-10 一棵树长到别的纪（第二轮/建档/转生模拟/铺开四纪/前传/引擎说明.md）：哪一本、哪几年开哪一页
     book in DATA.maps ? DATA.maps[book] : getJSON('common/data/map_' + book + '.json', null).then((d) => (DATA.maps[book] = d)),
   ]);
   const yearOf = (s) => { const t = String(s || '').replace(/\s/g, ''); const m = t.match(/(\d{1,5})/); return m ? +m[1] : (/元年|^元$/.test(t) ? 1 : null); };
@@ -1167,7 +1168,7 @@
     for (const k of STAR_KINDS) if (F['star' + k] && F['star' + k] !== '*' && !starPool(k).some((t) => t.id === F['star' + k])) F['star' + k] = '';
     if (F.giftN && F.giftN !== '-' && !giftPool().some((g) => g.n === F.giftN)) F.giftN = '';
     const MP = mapNow(), mk = MP ? MP.per.id : ''; if (F.placeMap !== mk) { F.placeMap = mk; F.placeI = null; }
-    if (F.skills) { const ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s); F.skills = F.skills.filter((s) => ok.includes(s)); }
+    if (F.skills) { const ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s).concat(treeOn() && F._tree ? genSk().map((s) => s.s) : []); F.skills = F.skills.filter((s) => ok.includes(s)); }
   }
   const byText = (by) => (by == null ? '' : by < 1 ? ({ moon: '月银纪以前', strife: '月银纪末年', bronze: '纷争纪末年', maze: '山铜纪末年' }[BS.book]) : (by < 2 && BS.book !== 'moon' && BS.book !== 'strife' ? { bronze: '纷争纪末年', maze: '山铜纪末年' }[BS.book] : yText(by)));
   function pathShort() {
@@ -1698,7 +1699,7 @@ ${F['star' + k] === '*' ? `<div class="bx-sact"><span class="at">留下的</span
   // 九、誓心与出身：九张誓心牌，一张一句誓词；底下是这一纪的册子
   STEP[9] = () => {
     const P = curP(), S = sheetOf(P), y = oyear(), isk = F.soul === 'isekai';
-    const sks = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)), skG = sks.some((k) => k.g) ? [...new Set(sks.map((k) => k.g || ''))] : [];
+    const sks0 = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)), sks = sks0.concat(treeOn() && F._tree ? genSk().filter((k) => !sks0.some((x) => x.s === k.s) && (F.skills || []).includes(k.s)).map((k) => ({ s: k.s, d: k.d })) : []), skG = sks.some((k) => k.g) ? [...new Set(sks.map((k) => k.g || ''))] : [];
     const skBtn = (k) => `<button type="button" class="bx-sk${k.d ? ' d' : ''}" data-a="skill" data-v="${esc(k.s)}" aria-pressed="${(F.skills || []).includes(k.s)}"><b>${esc(k.s)}</b>${k.d ? `<small>${esc(clean(k.d))}</small>` : ''}</button>`;          // 11-24 第二轮起一项可以带 d（一句说明）：挑上的那一项按钮里多一行小字，电脑上悬停也浮出来；凭证照旧只写短名
     const cols = (S.cols || []).map((c) => {
       let v = (F.sheet || {})[c] || '', ro = '', ph = '';
@@ -2605,12 +2606,15 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
      长完了发 tree-done，带回魂、种族支系、金血、命星三颗、命路、六维、本事、誓心、身穿的赐物，和写进凭证【六】的几行（lines）。
      带回来以后替后面几步先填上（照前半生那一套 F._pre），从第二步（名字和样子）接着走；身份牌底下“一棵树”那一格、顶上那一枚都能回去换一枝。
      身穿的人也走这一条：连人带身接到落脚那一处的老树上，接口系她给的赐物（嫁接）。 */
-  const treeOn = () => !!(BS && BS.vis === 'now');
+  /* 12-10 迷宫纪那一本开局年份落在前传那几年、又出了前传那一页（data/tree_eras.json，mk_tree.py --era maze_pre 写的），沉浸人生也换成一棵树 */
+  const treeEra = () => { if (!BS || BS.vis === 'now') return null; const T = DATA.treeEras || {}, y = oyear(); for (const k in T) { const e = T[k]; if (e && e.book === BS.book && y != null && y >= e.from && y <= e.to) return e; } return null; };
+  const treeOn = () => !!(BS && (BS.vis === 'now' || treeEra()));
   const TREE = { el: null, fr: null };
   async function openTree() {
     if (!BS || TREE.el) return;
     let html;
-    try { html = await preGet(absA('tree/index.html')); }          // 12-05 载入页一开就把它取进内存（build_gate 第二层头一个）
+    const TE = treeEra();
+    try { html = await preGet(absA(TE ? TE.file : 'tree/index.html')); }          // 12-05 载入页一开就把它取进内存（build_gate 第二层头一个）
     catch (e) { flashErr('那一棵树没能加载出来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
     html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
     // 12-05 叶子画在图床上另放几段（front_leaf_<段>，deploy_front.py 推完写 data/leaf_cdn.json：{repo, parts: {l1: 提交, …}}）：
@@ -2635,7 +2639,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     const m = ev.data || {};
     if (m.aldran !== 1 || !TREE.fr || ev.source !== TREE.fr.contentWindow) return;
     if (m.t === 'tree-ready') {
-      try { TREE.fr.contentWindow.postMessage({ aldran: 1, t: 'tree-init', site: BS.m.site || '', year: 1001, state: F._treeState || null }, '*'); } catch (e) {}
+      try { TREE.fr.contentWindow.postMessage({ aldran: 1, t: 'tree-init', site: BS.m.site || '', year: BS.vis === 'now' ? 1001 : oyear(), state: F._treeState || null }, '*'); } catch (e) {}
       const v = TREE.el.querySelector('.bx-tree-veil'); if (v) setTimeout(() => v.classList.add('off'), 300);
     } else if (m.t === 'tree-cancel') { if (m.state) F._treeState = m.state; closeTree(); if (BS.mode === 'gate') speak(LINES.gate.in); }
     else if (m.t === 'tree-done' && m.p) { closeTree(); applyTree(m.p); }
@@ -2662,7 +2666,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     if (isGoldSoul()) { if (!p.gold) F.goldN = ''; else if (!F.goldN) F.goldN = '*'; } else F.goldN = '';
     // 起点、六维、本事
     F.tier = '启源·初识'; F.statMode = 'manual'; F.stats = treeStats(p.stats); F.statKey = statKey(); F._lean = null;
-    const P = curP(), y = oyear(), ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s);
+    const P = curP(), y = oyear(), ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s).concat(genSk().map((s) => s.s));
     F.skills = (p.skills || []).map((x) => x[0]).filter((s) => ok.includes(s)).slice(0, skLim());
     // 命路（兵器到第七步再挑）
     F.path = p.path && ((BS.D.paths || []).some((x) => x.name === p.path)) ? p.path : '';
@@ -2934,7 +2938,9 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   }
   function lifeFinish(n) { F.lifeOn = true; F._life = F._life || { i: 0, max: 0, picks: {} }; lifeLeave(n); }          // 走查用（__bd.finish）
   /* 选了的几页落到十一步上：出身那几栏、本事、起点、六维往哪边偏、誓心、初心、落在哪 */
-  const skLim = () => ((curP().skills || []).some((s) => s && s.g) ? 6 : 2);          // 12-03 带分组的名册（卡里的正式 Skill 名）起步至多六样
+  const skLim = () => ((curP().skills || []).some((s) => s && s.g) || (treeOn() && F._tree) ? 6 : 2);          // 12-03 带分组的名册（卡里的正式 Skill 名）起步至多六样；12-10 从一棵树带回来的也是六样
+  /* 12-10 通用 Skill 名册：迷宫纪 1001 年那一段带分组的四十门（卡里 #564、武器熟练度、#584），前传那一棵树的叶子也从这里挑本事 */
+  const genSk = () => { const E = (BS && BS.E) || {}, p = (E.periods || []).find((x) => x.id === '1001'); return p ? (p.skills || []).filter((s) => s && s.g) : []; };
   function lifeSkills(opts) {
     const P = curP(), y = oyear(), ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s), out = [];
     for (const o of opts) for (const h of o.sk || []) { const hit = ok.includes(h) ? (out.includes(h) ? '' : h) : o.own ? '' : ok.find((s) => s.indexOf(h) >= 0 && !out.includes(s)); if (hit && out.length < skLim()) out.push(hit); }          // 先找一字不差的；自述认出来的只照整名

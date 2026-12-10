@@ -729,6 +729,11 @@ for _k, _n, _d in [('lg', '守序善良', '重视承诺、公正与他人的安�
                    ('ln', '守序中立', '看重职责、程序和守约，分歧照大家认的准则办。'), ('tn', '绝对中立', '审慎衡量各方立场，看重自己的处境和局势的平衡，不急着许下阵营。'), ('cn', '混乱中立', '照自己的意思挑路，喜欢自由和新鲜事，不愿长久叫一个身份拴住。'),
                    ('le', '守序邪恶', '熟悉秩序和权力怎么运转，借规矩替自己扩张，护着对自己有利的位置。'), ('ne', '中立邪恶', '自己的好处排在头一位，等得起，也可能为了目的把别人推下去。'), ('ce', '混乱邪恶', '放任欲望和暴力，轻视约束和别人的安危，靠人怕你撑住自己的分量。')]:
     NODES_OUT.append(dict(id='oa_' + _k, L='heart', t=_n, d=_d, img='oath_' + _k, need={}))
+if '--era' in _sysL.argv:          # 12-10 别的纪那一页（python -I -X utf8 mk_tree.py --era maze_pre）：铺开四纪/前传/引擎说明.md；不带参数照旧出 1001 那一页
+    _sysL.path.insert(0, HERE)
+    import era_page as _EP
+    _EP.run(globals(), _sysL.argv[_sysL.argv.index('--era') + 1])
+    raise SystemExit(0)
 data = 'const PINS = %s;%sconst GIFTS = %s;%sconst GOLD = %s;%sconst FOLK = %s;%sconst BODIES = %s;%sconst KIN = %s;%sconst ADOPT = %s;%s' % (js(_PINS), NL, js(GIFTS), NL, js(GOLD), NL, js(FOLK), NL, js(BODIES), NL, js(KIN), NL, js(ADOPT), NL) + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst LEGEND_BY = %s;%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;' % (
     js(NODES_OUT), NL, js(paths), NL, js(guide_by), NL, js(LEGEND_BY), NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(PATH_ARTS), NL, js(RATES))
 src = io.open(os.path.join(HERE, 'tree_src.html'), encoding='utf-8').read()
