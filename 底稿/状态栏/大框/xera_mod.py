@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(HERE, '..', '外链样式'))
 import four_era_art as fa
 
 CARD = os.path.join(ROOT, 'out', '发布卡_四纪大框', '奥尔德兰_四纪大框_原介绍页.json')
+FULL = os.path.join(ROOT, 'out', '发布卡_四纪大框', '奥尔德兰_四纪大框_全本.json')   # 12-11 神谱在 DLC 里，从全本取
 OUT = os.path.join(ROOT, 'out', '发布卡_四纪大框', 'DLC')
 CSSOUT = os.path.join(HERE, '..', '外链样式', 'out')
 MAN = os.path.join(HERE, 'xera_manifest.json')
@@ -71,8 +72,84 @@ def portrait_tables():
             css[era].append('%s:has(.sz-npc:is(%s)[data-portrait="%s"]) %s[data-portrait="%s"]{%s}' % (G, sel_x, nm, SEL, nm, imp(pv)))
             css[era].append('%s:has(.sz-npc:is(%s)[data-portrait="%s"]) %s[data-portrait="%s"]{%s}' % (G, sel_l, nm, SEL, nm, imp(lv)))
         count[era] += 1
+    god_tables(css, count)
     head = '/* 奥尔德兰·跨纪的人（模组）：%s 那一纪的人在别的纪登场时用的立绘，xera_mod.py 出的 */\n'
     return {e: head % e + '\n'.join(v) + '\n' for e, v in css.items()}, count
+
+
+# ---------------- 两纪的神（12-11） ----------------
+# 用户：“神谱或者跨纪元的人我觉得可以考虑加上月银纪和纷争纪的神明”。神谱那一包只在月银纪、纷争纪醒，别的纪叫不醒，放进这个模组：
+# 一百四十四位一位一条（档案取纷争纪那一版，月银纪那七十二位全在里头），立绘接神明那一套（行走三格、魔神座、显像）。
+# 叫醒：“月银纪·名”“纷争纪的名”，或者直接写神号全名。还在世的、正史里山铜纪还在场的几位和不点名的那一位，只认带纪名的（ONLY_ERA）。
+ONLY_ERA = ('璐璐薇', '欧巴德斯', '伊兹帕鲁特', '库米罗妮', '艾赫卡托尔', '朱亚', '耶万',   # 七位柱神，今天还在，全名到处在写
+            '阿斯维尔', '葛摩恩', '莫罗赫',                                                    # 山铜纪拆权的三尊，山铜纪正在场
+            '薇瑟兰')                                                                          # 名字不许说破
+
+
+def god_tables(css, count):
+    """神明那一套立绘接进月银纪、纷争纪两张表：名字和神号全名都认；衣着写 正装、显像 换那一格"""
+    _, bares = fa.god_names()
+    show = {}
+    for f in ('gods_zheng.json', 'gods_mo.json'):
+        for g in json.load(open(os.path.join(fa.COMFY, 'epic', 'prompts', f), encoding='utf-8')):
+            show[g['name']] = fa.URL.get(g['key'] + '.webp')
+    got = {}
+    for f in ('行走_上.json', '行走_下.json', '神座.json'):
+        for e in json.load(open(os.path.join(fa.CAST, '神明', f), encoding='utf-8')):
+            if 'por_%s.webp' % e['en'] in fa.URL:
+                got.setdefault(e['name'], []).append(e)
+    imp = lambda v: ';'.join(x + '!important' for x in v.split(';'))
+    for name, vs in sorted(got.items()):
+        keys = sorted({name, fa.bare_of(name, bares)})
+        for era, nm in (('moon', '月银纪'), ('strife', '纷争纪')):
+            e = ([v for v in vs if v.get('era') == nm] or [v for v in vs if not v.get('era')] or vs)[-1]
+            en = e['en']
+            if en.startswith('gt_'):
+                v = '--por:url("%s");--init:none;--ot:block;--face:url("%s");--fsz:100%% auto' % (fa.URL['por_%s.webp' % en], fa.URL['art_%s.webp' % en]) + fa.ONE
+            else:
+                v = fa.por_vals(en, fa.THREE)
+            xe = ':is(%s)' % ','.join('[data-xe="%s"],[data-xe="%s传奇"]' % (t, t) for t in TOK[era])
+            nms = ':is(%s)' % ','.join('[data-portrait="%s"]' % k for k in keys)
+            pre = '%s:has(.sz-npc%s%s)' % (G, xe, nms)
+            css[era].append('%s %s%s{%s}' % (pre, SEL, nms, imp(v)))
+            if not en.startswith('gt_'):
+                css[era].append('%s .sz-npc%s%s:is([data-o^="正"],[data-o*="礼"]){--oc:2!important}' % (pre, xe, nms))
+            if show.get(name):
+                css[era].append('%s .sz-npc%s%s:is([data-o^="显"],[data-o^="战"],[data-o^="冒"]){%s}' % (pre, xe, nms, imp('--por:url("%s")%s' % (show[name], fa.ONE))))
+            count[era] += 1
+
+
+GOD_HEAD = ('【跨纪的人】下面是%s在月银纪、纷争纪的神谱（模组「跨纪的人」带来的）。这一局本来就在月银纪、纷争纪的，照那一纪自己的神谱和眼下的事，不看这一条。在别的纪，分两种：\n'
+            '- 只是有人提起祂，读到祂的书，走进祂的旧殿、旧座，碰上祂留下的东西：照这一局的年份看。祂在这以前倒下的，照早已陨落的神写，凡人只知道传下来的那一点，不让祂开口、显灵，也不让祂平白聚回来；这个年份祂还在的，照这一纪自己的条目写，往后的事不提前说。\n'
+            '- 祂真的来到这一局了（玩家改了历史、复活了祂，或者带着旧档一起过来）：样子、性子、权柄照这一条演，正史里后来怎么倒下的这一局不作数。神力还剩几成看祂怎么回来的；没有交代的照残缺的写，比原来低，权柄先用得动一份，要信众、神骸或者够分量的事才补得回去。祂看这一纪的人和事，照祂那一纪的眼光。\n'
+            '标着只给 AI 的、写着 NPC 不知道的，只拿来裁定，不写进叙述，也不让旁人说破。\n\n')
+
+
+def god_entries():
+    L = [e for e in json.load(open(FULL, encoding='utf-8'))['prompt']['lorebook'] if e.get('content')]
+    _, bares = fa.god_names()
+    out = []
+    for e in L:
+        m = re.match(r'# 纷争纪·神谱｜(\S+)\n', e['content'])
+        if not m:
+            continue
+        full = m.group(1)
+        bare = fa.bare_of(full, bares)
+        trig = ['/(?:月银纪|纷争纪)(?:传奇)?[·・的](?:%s)/' % '|'.join(re.escape(x) for x in dict.fromkeys([full, bare]))]
+        if bare not in ONLY_ERA:
+            trig.append('/%s/' % re.escape(full))
+        body = e['content']
+        if bare != '薇瑟兰':      # 【调用】写的是“纷争纪的局里怎么用”，到了别的纪不对；薇瑟兰那一条的【调用】带着不许说破的规矩，留着
+            body = re.sub(r'\n【调用】[^\n]*', '', body, count=1)
+        out.append({
+            'enabled': True, 'triggerWords': trig, 'triggerWordsType': 'OR',
+            'blackListWords': ['/纪元：(?:月银纪|纷争纪|山铜纪元年)/'], 'blackListWordsType': 'OR',
+            'folder': '90·跨纪的人｜神明', 'priority': e.get('priority', 7000), 'probability': 100, 'scanDepth': 4,
+            'triggerRange': ['user', 'assistant'], 'impactRange': e.get('impactRange') or ['system'], 'contentMethod': 'single',
+            'content': GOD_HEAD % full + body,
+        })
+    assert len(out) == 144, len(out)
+    return out
 
 
 # ---------------- 档案 ----------------
@@ -146,16 +223,17 @@ GUIDE = '''# 跨纪的人（模组）
 【调用】一直在。管前几纪、别的纪的人在这一局登场时立绘栏怎么写。
 前几纪的人（正史里早已死了的、玩家改了历史救下来的、复活的、跟着旧档从别的纪一路过来的）在这一局登场时，§角色 那一行的立绘栏写 `立绘:原来那一纪·短名`，纪名写月银纪、纷争纪、山铜纪、前传、此刻其中一个，例如 `立绘:纷争纪·塔妮丝`。他在原来那一纪名字已经凝住、成了传奇，要露那一版的，写 `立绘:纷争纪传奇·塔妮丝`。只给真是从别的纪过来的那一个人这样写，这一纪本来就有的人照旧写 `立绘:短名`。他出场的每一轮都这样写，§话 里照旧只写他的短名。
 写了以后，下一轮起他原来那一纪的档案会醒：性子、声口、本事照档案。档案里写到的他后来的下场是正史，这一局他在，照这一局发生过的事走。他看这一纪的人和事，照他那一纪的眼光去认，隔了几百上千年，国、钱、规矩、他认得的人都变了。
+月银纪、纷争纪的神和魔神也一样。祂真的来到这一局、站在场上的，立绘栏写 `立绘:纷争纪·贝奥尔`（神号不写，只写名字），平常走动写 `衣着:常服`，露出神的本相写 `衣着:显像`。只是有人提起祂、碰上祂的旧殿旧物的，祂不在场，不立 §角色，正文里写出神号全名（城门的脊梁贝奥尔），下一轮祂的档案就到。
 '''
 
 
 def mod_regex(urls):
     rx = [{'enabled': True, 'applyMode': 'front-end', 'messageRole': 'assistant',
-           'regex': '/<div class="sz-npc" data-portrait="(%s)(传奇)?" data-o="([^"]*)" data-full="([^"·・（(]{1,12})([^"]*)"/g' % '|'.join(sorted(ALL_TOK, key=len, reverse=True)),
+           'regex': '/<div class="sz-npc" data-portrait="(%s)(传奇)?" data-o="([^"]*)" data-full="([^"·・（(]{1,16})([^"]*)"/g' % '|'.join(sorted(ALL_TOK, key=len, reverse=True)),
            'replaceString': '<div class="sz-npc" data-portrait="$4" data-xe="$1$2" data-o="$3" data-full="$4$5"'}]
     # 队友浮栏那一格也是照立绘栏取名字的（拿到的是纪名），名字在后头的 data-n 里
     rx.append({'enabled': True, 'applyMode': 'front-end', 'messageRole': 'assistant',
-               'regex': '/<label class="sz-pfc" data-portrait="(%s)(传奇)?"([^>]*)><input type="checkbox"><i class="sz-pfa" data-n="([^"·・（(]{1,12})/g' % '|'.join(sorted(ALL_TOK, key=len, reverse=True)),
+               'regex': '/<label class="sz-pfc" data-portrait="(%s)(传奇)?"([^>]*)><input type="checkbox"><i class="sz-pfa" data-n="([^"·・（(]{1,16})/g' % '|'.join(sorted(ALL_TOK, key=len, reverse=True)),
                'replaceString': '<label class="sz-pfc" data-portrait="$4" data-xe="$1$2"$3><input type="checkbox"><i class="sz-pfa" data-n="$4'})
     for era in TOK:
         rx.append({'enabled': True, 'applyMode': 'front-end', 'messageRole': 'assistant',
@@ -167,7 +245,7 @@ def mod_regex(urls):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-05d')
+    ap.add_argument('--ver', default='12-10e')
     a = ap.parse_args()
     card = json.load(open(CARD, encoding='utf-8'))
     tables, count = portrait_tables()
@@ -193,7 +271,7 @@ def main():
             man[fn] = url
             urls[re.match(r'aldran_xpor_([a-z]+)_', fn).group(1)] = url
         json.dump(man, open(MAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    ents = entries(card)
+    ents = entries(card) + god_entries()
     by = {}
     for e in ents:
         by[e['folder']] = by.get(e['folder'], 0) + 1
