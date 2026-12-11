@@ -2873,7 +2873,7 @@
  },
  {
   "name": "家业·卡",
-  "regex": "/^§家业｜(势力|冒险团|据点|产业|领地|祝福之田|发酵工房|酿酒所|料理店|工房)｜([^｜\\n·\"<>]{1,20})(?:·([^｜\\n\"<>]{1,30})|)(?:｜([^\\n]*)|)$/gm",
+  "regex": "/^§家业｜(势力|冒险团|据点|产业|领地|祝福之田|发酵工房|酿酒所|料理店|工房|商会)｜([^｜\\n·\"<>]{1,20})(?:·([^｜\\n\"<>]{1,30})|)(?:｜([^\\n]*)|)$/gm",
   "replaceString": "<div class=\"sz-es\" data-k=\"$1\"><div class=\"es-h\"><i class=\"es-ic\" data-n=\"$2\"></i><small class=\"es-k\">$1</small><b class=\"es-n\">$2</b><em class=\"es-s\" data-v=\"$3\">$3</em></div><ul class=\"es-b\">ⓔ\n§业 $4\n</ul></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",

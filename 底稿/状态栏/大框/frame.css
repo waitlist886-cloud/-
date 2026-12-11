@@ -4713,6 +4713,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="酿酒所"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 4h12M6 20h12M7 4c-2 3-2 13 0 16M17 4c2 3 2 13 0 16M5.500 9h13M5.500 15h13%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="料理店"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12h18a9 9 0 01-18 0zM9 8c-1-1.500 1-2.500 0-4M13 8c-1-1.500 1-2.500 0-4M17 8c-1-1.500 1-2.500 0-4%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="工房"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 15l9-9 3 3-9 9H3zM13.500 4.500l2-2 6 6-2 2M14 14l6 6M17 17l2-2%22/%3E%3C/svg%3E")}
+.rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="商会"] .es-ic{--g:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 16V8h11v8M13 11h4.500l3 3v2h-7.500M2 16h19%22/%3E%3Ccircle cx=%226.500%22 cy=%2217.500%22 r=%222%22/%3E%3Ccircle cx=%2216.500%22 cy=%2217.500%22 r=%222%22/%3E%3Cpath d=%22M4 8c0-2.500 2-4 4.500-4S13 5.500 13 8%22/%3E%3C/svg%3E")}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"]{--ec:var(--fm-acc2);padding-top:18px;background:radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--ec) 20%, transparent), transparent 60%), linear-gradient(180deg, color-mix(in srgb, var(--ec) 7%, transparent), transparent), var(--fm-panel)}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"] .es-h{column-gap:16px;margin-bottom:15px}
 .rili-markdown-renderer:has(.sz-hud) .sz-es[data-k="冒险团"] .es-ic{width:56px;height:66px;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 4px 8px rgb(0 0 0 / .45))}
@@ -4833,6 +4834,12 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 .rili-markdown-renderer:has(.era-moon) .sz-es[data-k="工房"] .es-k::after{content:"匠棚";font-size:10.5px}
 .rili-markdown-renderer:has(.era-strife) .sz-es[data-k="工房"] .es-k{font-size:0!important}
 .rili-markdown-renderer:has(.era-strife) .sz-es[data-k="工房"] .es-k::after{content:"匠作";font-size:10.5px}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="商会"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-moon) .sz-es[data-k="商会"] .es-k::after{content:"商队";font-size:10.5px}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="商会"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-strife) .sz-es[data-k="商会"] .es-k::after{content:"商队";font-size:10.5px}
+.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="商会"] .es-k{font-size:0!important}
+.rili-markdown-renderer:has(.era-bronze) .sz-es[data-k="商会"] .es-k::after{content:"车行";font-size:10.5px}
 
 /* ---------- 魔宠和坐骑：同行页里排在队友底下，一只一张 ---------- */
 .rili-markdown-renderer:has(.sz-hud) .sz-pz{display:none}
