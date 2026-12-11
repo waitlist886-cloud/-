@@ -1038,6 +1038,7 @@ MODULES = r'''
   @R@ .sz-idc{grid-column:1;grid-row:2}
   @R@ .sz-lv{grid-column:1;grid-row:3}
   @R@ .sz-res{grid-column:1;grid-row:4}
+  @R@ .sz-buffs-x{grid-column:1}
   @R@ .sz-seal{grid-column:1;grid-row:5}
   @R@ .sz-six{grid-column:1;grid-row:6;width:300px;max-width:100%;margin:0 auto}
   @R@ .sz-atk{grid-column:1;grid-row:7}

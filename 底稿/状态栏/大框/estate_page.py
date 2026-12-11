@@ -89,7 +89,7 @@ BY_PLAIN = '</div></div><div class="sz-by"><i class="by-a" data-n="$1"></i><div 
 PB = '<span class="sz-bar %s" style="--v:$%d;--m:$%d"><b>%s</b><em>$%d / $%d</em><span class="sz-trk"></span></span>'
 PET_BARS = '<div class="pt-bars sz-res-bars">' + PB % ('hp', 5, 6, 'HP', 5, 6) + PB % ('mp', 7, 8, 'MP', 7, 8) + PB % ('sp', 9, 10, 'SP', 9, 10) + PB % ('st', 11, 12, '架势', 11, 12) + '</div>'
 PET_HEAD = r'｜([^｜\n·"<>]{1,12})｜(' + V + r'{1,24})｜([^｜\n·"<>]{1,6})(?:·(' + V + r'{1,8})|)'
-PET_ST = r'｜HP (\d{1,6})\/(\d{1,6}) MP (\d{1,6})\/(\d{1,6}) SP (\d{1,6})\/(\d{1,6}) 架势 (\d{1,6})\/(\d{1,6}) ?'
+PET_ST = r'｜HP (\d{1,9})\/(\d{1,9}) MP (\d{1,9})\/(\d{1,9}) SP (\d{1,9})\/(\d{1,9}) 架势 (\d{1,9})\/(\d{1,9}) ?'
 FB = '<i class="%s" style="--v:$%d;--m:$%d"></i>'
 FNUM = '<span class="k-r"><b>%s</b><em>$%d / $%d</em></span>'
 PET_FLOAT = ('</span></label><label class="sz-pfc sz-pfp" data-pet="$2" style="--hv:$5;--hm:$6"><input type="checkbox"><i class="sz-pfa" data-n="$1"></i><b class="sz-pfn">$1</b>'

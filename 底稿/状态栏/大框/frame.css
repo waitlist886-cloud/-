@@ -2728,6 +2728,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
   .rili-markdown-renderer:has(.sz-hud) .sz-idc{grid-column:1;grid-row:2}
   .rili-markdown-renderer:has(.sz-hud) .sz-lv{grid-column:1;grid-row:3}
   .rili-markdown-renderer:has(.sz-hud) .sz-res{grid-column:1;grid-row:4}
+  .rili-markdown-renderer:has(.sz-hud) .sz-buffs-x{grid-column:1}
   .rili-markdown-renderer:has(.sz-hud) .sz-seal{grid-column:1;grid-row:5}
   .rili-markdown-renderer:has(.sz-hud) .sz-six{grid-column:1;grid-row:6;width:300px;max-width:100%;margin:0 auto}
   .rili-markdown-renderer:has(.sz-hud) .sz-atk{grid-column:1;grid-row:7}

@@ -106,7 +106,7 @@ rule('主线', r'/ⓠ(?=[\s\S]*§见闻｜在办｜当前委托[^｜\n]*｜ ?当
 PIPS = '<span class="sz-pips" data-p="%s" data-t="%s">' + '<i></i>' * 6 + '</span>'
 rule('Boss条', r'/ⓨ(?=[\s\S]*§史诗｜([^｜\n]{1,30})｜(?:阶段)? ?([IVX\d]{1,4})\/([IVX\d]{1,4})[\s\S]*§史诗势｜([^｜\n·]{0,8})·(\d{1,3}))/',
      '<span class="sz-bar sz-bbar" style="--v:$5;--m:100"><b>$1</b>' + PIPS % ('$2', '$3') + '<em>$4</em><span class="sz-trk"></span></span>')
-rule('三条', r'/ⓑ(?=[\s\S]*§面板｜资源｜HP (\d{1,6})\/(\d{1,6}) MP (\d{1,6})\/(\d{1,6}) SP (\d{1,6})\/(\d{1,6}))/',
+rule('三条', r'/ⓑ(?=[\s\S]*§面板｜资源｜HP (\d{1,9})\/(\d{1,9}) MP (\d{1,9})\/(\d{1,9}) SP (\d{1,9})\/(\d{1,9}))/',
      '<span class="sz-bars">' + BAR % ('hp', 1, '$2', 'HP', '$1 / $2') + BAR % ('mp', 3, '$4', 'MP', '$3 / $4') + BAR % ('sp', 5, '$6', 'SP', '$5 / $6') + '</span>')
 rule('三条·百分', r'/ⓑ(?=[\s\S]*§面板｜资源｜HP (\d{1,3})% MP (\d{1,3})% SP (\d{1,3})%)/',
      '<span class="sz-bars">' + BAR % ('hp', 1, '100', 'HP', '$1%') + BAR % ('mp', 2, '100', 'MP', '$2%') + BAR % ('sp', 3, '100', 'SP', '$3%') + '</span>')
@@ -355,7 +355,7 @@ rule('面板·位阶·别的',r'/§面板｜位阶｜LVL ?(\d{1,3}) ?([^｜\n]{1
 CH4 = '<span class="sz-chips"><i>$%d</i><i>$%d</i><i>$%d</i><i>$%d</i></span>'
 F4 = '[^｜\n]{0,60}(?:｜([^｜\n]{0,160})|)(?:｜([^｜\n]{0,160})|)(?:｜([^｜\n]{0,160})|)(?:｜([^\n]*)|)(?=\n|$)'
 RB = '<span class="sz-bar %s" style="--v:$%d;--m:$%d"><b>%s</b><em>$%d / $%d</em><span class="sz-trk"></span></span>'
-rule('面板·资源', r'/§面板｜资源｜HP (\d{1,6})\/(\d{1,6}) MP (\d{1,6})\/(\d{1,6}) SP (\d{1,6})\/(\d{1,6}) 架势 (\d{1,6})\/(\d{1,6})' + F4 + '/',
+rule('面板·资源', r'/§面板｜资源｜HP (\d{1,9})\/(\d{1,9}) MP (\d{1,9})\/(\d{1,9}) SP (\d{1,9})\/(\d{1,9}) 架势 (\d{1,9})\/(\d{1,9})' + F4 + '/',
      '<div class="sz-f sz-res" data-k="资源"><span class="sz-res-bars">' + RB % ('hp', 1, 2, 'HP', 1, 2) + RB % ('mp', 3, 4, 'MP', 3, 4) + RB % ('sp', 5, 6, 'SP', 5, 6) + RB % ('st', 7, 8, '架势', 7, 8) + '</span>' + CH4 % (9, 10, 11, 12) + '</div>ⓔ')
 RP = '<span class="sz-bar %s" style="--v:$%d;--m:100"><b>%s</b><em>$%d%%</em><span class="sz-trk"></span></span>'
 rule('面板·资源·百分', r'/§面板｜资源｜HP (\d{1,3})% MP (\d{1,3})% SP (\d{1,3})% 架势 (\d{1,3})%' + F4 + '/',
@@ -386,9 +386,9 @@ def six(base):
     av = ';'.join('--a%d:$%d' % (k + 1, base + 3 * k + 2) for k in range(6))
     return '<div class="sz-f sz-six" data-k="六维" style="%s"><span class="sz-radar"><i class="r-g"></i><i class="r-v"></i></span><span class="sz-cells">%s</span></div>' % (av, out)
 rule('面板·六维', r'/§面板｜六维｜' + '｜'.join([CELL] * 6) + '/', six(0) + 'ⓔ')
-rule('面板·攻防', r'/§面板｜攻防｜ATK ?(\d{1,6}) ?[·・] ?MAG ?([^ ·・｜\n]{1,6}) ?[·・] ?PV ?(\d{1,6}) ?[·・] ?DV ?(\d{1,6})([^｜\n]{0,40})(?:｜([^\n]*)|)(?=\n|$)/',
+rule('面板·攻防', r'/§面板｜攻防｜ATK ?(\d{1,9}) ?[·・] ?MAG ?([^ ·・｜\n]{1,6}) ?[·・] ?PV ?(\d{1,9}) ?[·・] ?DV ?(\d{1,9})([^｜\n]{0,40})(?:｜([^\n]*)|)(?=\n|$)/',
      '<div class="sz-f sz-atk" data-k="攻防"><span class="sz-atks"><i data-a="atk"><b>ATK</b><strong>$1</strong></i><i data-a="mag"><b>MAG</b><strong>$2</strong></i><i data-a="pv"><b>PV</b><strong>$3</strong></i><i data-a="dv"><b>DV</b><strong>$4</strong></i></span><small class="sz-resist">$5$6</small></div>ⓔ')
-rule('面板·攻防·没魔', r'/§面板｜攻防｜ATK ?(\d{1,6}) ?[·・] ?PV ?(\d{1,6}) ?[·・] ?DV ?(\d{1,6})([^｜\n]{0,40})(?:｜([^\n]*)|)(?=\n|$)/',
+rule('面板·攻防·没魔', r'/§面板｜攻防｜ATK ?(\d{1,9}) ?[·・] ?PV ?(\d{1,9}) ?[·・] ?DV ?(\d{1,9})([^｜\n]{0,40})(?:｜([^\n]*)|)(?=\n|$)/',
      '<div class="sz-f sz-atk" data-k="攻防"><span class="sz-atks"><i data-a="atk"><b>ATK</b><strong>$1</strong></i><i data-a="pv"><b>PV</b><strong>$2</strong></i><i data-a="dv"><b>DV</b><strong>$3</strong></i></span><small class="sz-resist">$4$5</small></div>ⓔ')
 rule('面板·命路', r'/§面板｜命路｜(?:命路 )?([^｜\n]{0,80})｜(?:职业 )?([^｜\n]{0,80})(?:｜(?:命星 )?([^\n]*)|)(?=\n|$)/',
      '<div class="sz-f sz-road" data-k="命路"><span><small>命路</small><b>$1</b></span><span><small>职业</small><b>$2</b></span><span><small>命星</small><b>$3</b></span></div>ⓔ')
@@ -538,7 +538,7 @@ def nc(tab, k, inner):
 # 状态：几条在头上，伤、污染、异常拆成小牌，没有的不出
 COND = '<span class="sz-cond">ⓔ\n§况 $%dⓚ况\n</span></div>ⓔ'
 NB = '<span class="sz-bar %s" style="--v:$%d;--m:$%d"><b>%s</b><em>$%d / $%d</em><span class="sz-trk"></span></span>'
-rule('角色·状态', r'/§角色行｜状态｜HP (\d{1,6})\/(\d{1,6}) MP (\d{1,6})\/(\d{1,6}) SP (\d{1,6})\/(\d{1,6}) 架势 (\d{1,6})\/(\d{1,6}) ?｜? ?([^\n]*)/g',
+rule('角色·状态', r'/§角色行｜状态｜HP (\d{1,9})\/(\d{1,9}) MP (\d{1,9})\/(\d{1,9}) SP (\d{1,9})\/(\d{1,9}) 架势 (\d{1,9})\/(\d{1,9}) ?｜? ?([^\n]*)/g',
      '<div class="sz-npc-st"><span class="sz-res-bars">' + NB % ('hp', 1, 2, 'HP', 1, 2) + NB % ('mp', 3, 4, 'MP', 3, 4) + NB % ('sp', 5, 6, 'SP', 5, 6) + NB % ('st', 7, 8, '架势', 7, 8) + '</span>' + COND % 9)
 NP = '<span class="sz-bar %s" style="--v:$%d;--m:100"><b>%s</b><em>$%d%%</em><span class="sz-trk"></span></span>'
 rule('角色·状态·百分', r'/§角色行｜状态｜HP (\d{1,3})% MP (\d{1,3})% SP (\d{1,3})% 架势 (\d{1,3})% ?｜? ?([^\n]*)/g',
@@ -559,9 +559,9 @@ rule('角色·属性·拆', r'/(§角色行｜属性｜[^\n]*\))[ ｜]*(ATK [^\n
 rule('角色·属性', r'/§角色行｜属性｜EXP ?(\d{1,9}) ?\/ ?(\d{1,9})[^｜\n]{0,40}｜' + '｜'.join([CELL] * 6) + '/g',
      nc('属性', '六维', '<span class="sz-nexp">' + BX % ('ex', 1, 2, 'EXP', 1, 2) + '</span>' + six(2)))
 ATKI = '<i data-a="%s"><b>%s</b><strong>$%d</strong></i>'
-rule('角色·攻防', r'/§角色攻防｜ATK (\d{1,6}) · MAG (\d{1,6}) · PV (\d{1,6}) · DV (\d{1,6}) ?｜? ?([^\n]*)/g',
+rule('角色·攻防', r'/§角色攻防｜ATK (\d{1,9}) · MAG (\d{1,9}) · PV (\d{1,9}) · DV (\d{1,9}) ?｜? ?([^\n]*)/g',
      nc('属性', '攻防', '<span class="sz-atks">' + ATKI % ('atk', 'ATK', 1) + ATKI % ('mag', 'MAG', 2) + ATKI % ('pv', 'PV', 3) + ATKI % ('dv', 'DV', 4) + '</span><small class="sz-resist">$5</small>'))
-rule('角色·攻防·没魔', r'/§角色攻防｜ATK (\d{1,6}) · PV (\d{1,6}) · DV (\d{1,6}) ?｜? ?([^\n]*)/g',
+rule('角色·攻防·没魔', r'/§角色攻防｜ATK (\d{1,9}) · PV (\d{1,9}) · DV (\d{1,9}) ?｜? ?([^\n]*)/g',
      nc('属性', '攻防', '<span class="sz-atks">' + ATKI % ('atk', 'ATK', 1) + ATKI % ('pv', 'PV', 2) + ATKI % ('dv', 'DV', 3) + '</span><small class="sz-resist">$4</small>'))
 rule('角色·攻防·别的', r'/§角色攻防｜([^\n]*)/g', nc('属性', '攻防', '<span class="sz-arct">$1</span>'))
 # 关系页
