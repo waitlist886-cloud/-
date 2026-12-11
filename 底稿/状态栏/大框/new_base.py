@@ -121,6 +121,9 @@ def entries(lorebook, dir_=DIR):
         # 12-01 生活技能 DLC 开了文件夹 68（底卡里没有）：底卡里没有的文件夹，从条目自己写的优先级起，没写的从 7650 起往后排
         if st['folder'] not in folders and re.match(r'^68·', st['folder']):
             folders[st['folder']] = [st.get('prio', 7650) - 1]
+        # 12-10 DLC 钱与账开了文件夹 69：排在 68 两段之间的空当（7630 起）
+        if st['folder'] not in folders and re.match(r'^69·', st['folder']):
+            folders[st['folder']] = [st.get('prio', 7630) - 1]
         assert st['folder'] in folders, ('文件夹在底卡里没有', st['folder'], title)
         bump[st['folder']] = bump.get(st['folder'], 0) + 1
         prio = st.get('prio', max(folders[st['folder']]) + bump[st['folder']])
