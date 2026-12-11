@@ -1,8 +1,14 @@
 {
- "om_q6_yantan_咸血": {
+ "maze_pre": {
   "book": "maze",
   "from": 2,
   "to": 1000,
   "file": "tree/maze_pre.html"
+ },
+ "bronze": {
+  "book": "bronze",
+  "from": 2,
+  "to": 947,
+  "file": "tree/bronze.html"
  }
 }

@@ -2949,7 +2949,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
   /* 选了的几页落到十一步上：出身那几栏、本事、起点、六维往哪边偏、誓心、初心、落在哪 */
   const skLim = () => ((curP().skills || []).some((s) => s && s.g) || (treeOn() && F._tree) ? 6 : 2);          // 12-03 带分组的名册（卡里的正式 Skill 名）起步至多六样；12-10 从一棵树带回来的也是六样
   /* 12-10 通用 Skill 名册：迷宫纪 1001 年那一段带分组的四十门（卡里 #564、武器熟练度、#584），前传那一棵树的叶子也从这里挑本事 */
-  const genSk = () => { const E = (BS && BS.E) || {}, p = (E.periods || []).find((x) => x.id === '1001'); return p ? (p.skills || []).filter((s) => s && s.g) : []; };
+  const genSk = () => { const E = (BS && BS.E) || {}, p = (E.periods || []).find((x) => x.id === '1001') || (((BUILD || {}).eras || {}).maze ? (BUILD.eras.maze.periods || []).find((x) => x.id === '1001') : null); return p ? (p.skills || []).filter((s) => s && s.g) : []; };          // 12-10 山铜纪那一页的树带回来的本事也收通用名册（名册写在迷宫纪 1001 那一段）
   function lifeSkills(opts) {
     const P = curP(), y = oyear(), ok = (P.skills || []).map((s) => (typeof s === 'string' ? { s } : s)).filter((s) => visible(s, y)).map((s) => s.s), out = [];
     for (const o of opts) for (const h of o.sk || []) { const hit = ok.includes(h) ? (out.includes(h) ? '' : h) : o.own ? '' : ok.find((s) => s.indexOf(h) >= 0 && !out.includes(s)); if (hit && out.length < skLim()) out.push(hit); }          // 先找一字不差的；自述认出来的只照整名
