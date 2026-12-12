@@ -108,11 +108,28 @@ SAMPLES = [
 ]
 
 
-def tone_line(name, like, bad, grab):
+def slots():
+    """读 原句_你来贴.md：各调子底下行首带 > 的句子。原句由用户贴，脚本只管接进条目。"""
+    out, cur = {}, None
+    p = os.path.join(HERE, '原句_你来贴.md')
+    if not os.path.exists(p):
+        return out
+    for l in io.open(p, encoding='utf8').read().split('\n'):
+        l = l.rstrip('\r')
+        if l.startswith('## '):
+            cur = l[3:].strip()
+        elif cur and l.startswith('>') and l[1:].strip():
+            out.setdefault(cur, []).append(l[1:].strip())
+    return out
+
+
+def tone_line(name, like, bad, grab, anch=()):
     s = '语感：照《原神》里%s。' % like
     if bad:
         s += '别写成“%s”' % bad
     s += '抓这几样：%s。只学写法，不带进它的人名、地名和情节。' % grab
+    if anch:
+        s += '原句示范（给你看写法的，不照抄句子）：' + ''.join('「%s」' % a for a in anch)
     return s
 
 
@@ -162,7 +179,9 @@ def main():
         assert v in P2, v[:10]
     io.open(os.path.join(HERE, '07_正文怎么写_改写后.md'), 'w', encoding='utf8', newline='').write(new)
     io.open(os.path.join(HERE, '后置词_改写后.md'), 'w', encoding='utf8', newline='').write(rear_new)
-    lines = {n: tone_line(n, a, b, c) for n, a, b, c in TONE}
+    anch = slots()
+    assert not [k for k in anch if k not in [t[0] for t in TONE]], ('原句贴在了不认得的调子底下', list(anch))
+    lines = {n: tone_line(n, a, b, c, anch.get(n, ())) for n, a, b, c in TONE}
     json.dump(lines, io.open(os.path.join(HERE, '调子语感.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
     L = lambda s: len(s.replace('\r', ''))
@@ -170,7 +189,9 @@ def main():
     add07 = L(new) - L(old)
     doc = []
     A = doc.append
-    A('# 正文怎么写：锚点换成原神的一版（第二版，12-12，先读，没进卡）')
+    A('# 正文怎么写：锚点换成原神的一版（第三版，12-12，先读，没进卡）')
+    A('')
+    A('第三版跟第二版只差一处：原神的原句可以进卡当示范了（第二节），别的没动。')
     A('')
     A('第一版拿日本作者和各部译本当锚点。你说原神的语料本来就按场合把各种写法分配好了，可以直接用。这一版照这个改了：锚点只有《原神》，各部译本的点名都拿掉了。')
     A('')
@@ -185,16 +206,18 @@ def main():
     for a, b, c in SAMPLES:
         A('| %s | %s | %s |' % (a, b, c))
     A('')
-    A('## 二、原句为什么没抄进提示词')
+    A('## 二、原句怎么进卡')
     A('')
-    A('提示词里点了《原神》的名，写了做法，原句一句没放。缘故两条：')
+    A('你定了：原句可以进卡，当示范给模型看，不是让它照抄给玩家。位置做好了，在各调子那一行的末尾，接法是“原句示范（给你看写法的，不照抄句子）：「……」”。')
     A('')
-    A('- 我自己不把有版权的原文成段搬进一张公开发布的卡。')
-    A('- 这张卡你早先立过规矩：原神只学做法，不搬句子。12-05 查重那一回你也在意这个。')
+    A('原句由你来贴，贴在同目录的 `原句_你来贴.md` 里，或者直接把文字发在对话里、说放哪个调子。挑哪一句、从原文里抄出来，这一步我不替你做；你给我的字我照放。那份文件里每个调子都写了我的建议：你发来的十一段里哪一段合适、取多少。')
     A('')
-    A('模型本身读过大量原神文本，点名加做法指得到那里。我们自己写稿的时候（派子任务、交 Gemini），语料可以整段喂，那是不进卡的。')
+    A('眼下各调子放了几句：')
     A('')
-    A('你要是确定要在卡里放原句，告诉我，我在各调子那一行后面留出位置，由你来贴。')
+    A('| 调子 | 原句 |')
+    A('|---|---|')
+    for n, _, _, _ in TONE:
+        A('| %s | %s |' % (n, ('%d 句，%d 字' % (len(anch[n]), sum(len(x) for x in anch[n]))) if n in anch else '空着'))
     A('')
     A('## 三、改了什么')
     A('')
@@ -252,7 +275,7 @@ def main():
     A('## 七、要你定的')
     A('')
     A('1. 第一节那张表我读得对不对。')
-    A('2. 原句不进卡，可以吗（第二节）。')
+    A('2. 各调子的原句（第二节）。冒险那一条放了你打给我的两句，别的等你贴。')
     A('3. 万叶那一种带诗句的半文言腔，这一版没取，提示词里还写了“璃月和稻妻的古风腔不取”。要不要给吟游诗人这一类人开个口子（温迪正合适）。')
     A('4. 和合本那一段留不留。原神自己的仪式词写法已经放进史诗那一条了。留着，它是唯一能整段放的真文本；不留，这一版就全是原神。')
     A('5. 来源怎么署。分场合配正反例、回译这两样是那位作者的法子，说法都是我重写的。第 01 节末尾的来源说明要添一句，署什么名字你告诉我。')
@@ -260,7 +283,7 @@ def main():
     A('## 八、没验的')
     A('')
     A('这一版只是写出来了，没在模型上跑过。Gemini 命令行额度 12-14 晚上回来，那时候可以拿同一个开局跑改前改后给你读。调子里“照《原神》里哪一类文本”那半句，是我照自己对这个游戏的了解写的，没有对着语料库逐类核过。')
-    io.open(os.path.join(HERE, '改写稿_第二版.md'), 'w', encoding='utf8', newline='\n').write('\n'.join(doc) + '\n')
+    io.open(os.path.join(HERE, '改写稿_第三版.md'), 'w', encoding='utf8', newline='\n').write('\n'.join(doc) + '\n')
     print('07 %d → %d（+%d）；后置词 +%d；主提示词 %d → %d' % (L(old), L(new), add07, L(P6), whole, whole + add07))
     print('调子语感', {k: len(v) for k, v in lines.items()})
 
