@@ -5,12 +5,12 @@
 用法（仓库根上，先跑 patch_0405.py）：python -X utf8 底稿/主提示词/整理稿_12-12/mk.py
 （它要 import 同目录上一层 译本锚定_12-12/mk_draft.py，所以不加 -I。）
 出：源稿/07_正文怎么写.md、世界书_调子.md、世界书_调子.json、整理稿_全文.md，末了印核对结果。
-只写本目录，不动现行源稿，不动卡。
+只写本目录，不动现行源稿，不动卡。12-12c 这一版进了卡：现行源稿在 底稿/状态栏/大框/主提示词/，往后改提示词直接改那里，这一支留着当记录。
 """
 import glob, io, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OLD = os.path.join(HERE, '..', '..', '状态栏', '大框', '主提示词')
+OLD = os.path.join(HERE, '改前_现行源稿')   # 12-12c 进卡以后现行源稿就是整理稿了，改前（12-11）的那一份存在这里
 NEW = os.path.join(HERE, '源稿')
 ANCHOR = os.path.join(HERE, '..', '译本锚定_12-12')
 sys.path.insert(0, ANCHOR)
@@ -69,12 +69,7 @@ MORE = {
 }
 # 格式示范是我们自己那十一段（tone_demo.json，现行的卡也读它，这里不动它，只在整理稿里换）。
 # 两处收尾正是「不要的写法」第二类里的冷笔，换掉；段落和 §话 之间照首轮模板空一行。
-DEMO_FIX = {
-    '阴郁': ('旅伴乙全名把自己那半块饼掰开，推过去一半，没说话。棚外的雨还在下。',
-             '旅伴乙全名把自己那半块饼掰开，推过去一半。\n§话｜旅伴乙全名｜平常｜先吃。风一来我就叫你，不会让你多等。'),
-    '悬疑': ('老太太没有回答。她把头绳解下来看了看，转身去数崖边剩下的花苞。',
-             '老太太没有答话，把头绳解下来看了看，转身去数崖边剩下的花苞。'),
-}
+DEMO_FIX = {}   # 12-12c 进卡时，阴郁、悬疑两段的冷笔收尾写回 tone_demo.json 了，这里不用再换
 ORDER = ['史诗', '冒险', '热血', '权谋', '温情', '悬疑', '日常', '民谣', '阴郁', '歌剧', '荒诞']
 
 
@@ -90,11 +85,12 @@ def tones():
             L.append('这一轮的调子里有 %s，就按这一条写（只在玩家锁定时用）。规则、数值、人物和设定不变，只换口气和取材。' % n)
             L.append('怎么写：' + HOW[n])
         else:
-            L.append('这一轮的调子里有 %s，就带着这一条。什么场面用、大致怎么写，在主提示词「调子」一节；这里是它落到字句上的做法。' % n)
+            L.append('这一轮的调子里有 %s，就带着这一条。什么场面用、大致怎么写，在主提示词「调子」一节。这里写的是它落到字句上的做法。' % n)
         L.append('照哪一类文本：《原神》里%s。只学写法，不带进它的人名、地名和情节。' % like)
         if bad:
             L.append('别写成：“%s”' % bad)
-        L.append('抓这几样：%s。' % (grab + ('；' + MORE[n] if n in MORE else '')))
+        # 12-12c：这一栏是一样一样并排的做法，原来拿分号隔开，进卡时换成句号（提示词里少用分号）
+        L.append('抓这几样：%s。' % (grab + ('；' + MORE[n] if n in MORE else '')).replace('；', '。'))
         if anch.get(n):
             L.append('原句示范（给你看写法的，不照抄句子）：')
             for _, note, text in anch[n]:
@@ -184,16 +180,9 @@ def check(tone):
 
 
 def old_tones():
-    """成卡里现行的十一条（照 features_1110.switch_entries 的拼法：标题、一句说明、示范）。只为了算字数。"""
-    p = os.path.join(HERE, '..', '..', '..', 'out', '发布卡_四纪大框', '奥尔德兰_四纪大框.json')
-    out = {}
-    if os.path.exists(p):
-        for e in json.load(io.open(p, encoding='utf8'))['prompt']['lorebook']:
-            c = e.get('content') or ''
-            m = re.match(r'# 调子·(\S+)\n', c)
-            if m:
-                out[m.group(1)] = c
-    return out
+    """改前的十一条（12-11 那张卡里的：标题、一句说明、示范）。只为了算字数。12-12c 进卡以前从成卡里抄出来存的。"""
+    p = os.path.join(OLD, '调子条目_现行.json')
+    return json.load(io.open(p, encoding='utf8')) if os.path.exists(p) else {}
 
 
 OLDTONE = old_tones()

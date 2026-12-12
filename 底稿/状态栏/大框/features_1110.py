@@ -223,6 +223,20 @@ def _tone_demo():
     return _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), 'tone_demo.json'), encoding='utf-8'))
 
 
+def _tone_entries():
+    """12-12c：十一条调子条目的正文。一条从「# 调子·名」那一行起，到下一条以前，原样进卡。"""
+    import os as _o, re as _r
+    p = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '主提示词', '调子条目.md')
+    t = open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')
+    out = {}
+    for s in _r.split(r'(?m)^(?=# 调子·)', t):
+        m = _r.match(r'# 调子·(\S+)\n', s)
+        if m:
+            assert m.group(1) not in out, m.group(1)
+            out[m.group(1)] = s.strip('\n')
+    return out
+
+
 def _tone(name):
     tr = ['/调子[ ：:]{0,2}[^｜·\\n]{0,14}%s/' % name]
     if name == '冒险':      # 头一轮还没有上一轮的推演，开局先带冒险那一段
@@ -263,12 +277,14 @@ def switch_entries():
            _entry('节奏·慢速', _sw('节奏', '慢速'), SLOW, rng=('user', 'assistant'), depth=2, prio=21),
            _entry('节奏·快速', _sw('节奏', '快速'), FAST, rng=('user', 'assistant'), depth=2, prio=22),
            _entry('节奏·大纲', _sw('节奏', '大纲'), OUTLINE, rng=('user', 'assistant'), depth=2, prio=23)]
-    demos = _tone_demo()
+    # 12-12c 主提示词整理稿进卡：十一条调子条目的正文整条读 主提示词/调子条目.md（照哪一类文本、别写成、抓这几样、原句示范、格式示范五栏，
+    #   来历见 底稿/主提示词/整理稿_12-12/ 和 译本锚定_12-12/）。原来是在这里拿 TONES 的一句说明加 tone_demo.json 的示范拼的，
+    #   那五条旧说明跟现行的规矩相抵（阴郁“短句，少比喻，写账”，日常“常改口”），不用了；TONES、TONE_TAIL、TONE_DEMO_HEAD、_tone_demo 留着没删，这里不读。
+    #   触发、深度、优先级没变。往后改调子条目，直接改那一份 md。
+    texts = _tone_entries()
+    assert sorted(texts) == sorted(TONE_ORDER), ('调子条目.md 里的条目跟十一种调子对不上', sorted(texts))
     for k, name in enumerate(TONE_ORDER):
-        if name in TONES:
-            txt = '# 调子·%s\n这一轮的调子里有 %s 就照这一条（玩家锁定了，或者随场挑到了）。%s%s%s%s' % (name, name, TONES[name][0], TONE_TAIL, TONE_DEMO_HEAD, demos[name])
-        else:
-            txt = '# 调子·%s\n这一轮的调子里有 %s 就带这一段，口气照主提示词「各种调子的写法」里 %s 那一条。\n%s%s' % (name, name, name, TONE_DEMO_HEAD, demos[name])
+        txt = texts[name]
         assert PRIO0 + 24 + k <= 8192, name      # 12-03：十一条从 30 起排会排到 8198，过了平台的上限 8192，卡导不进去（12-03e、12-03f 两版就是这样）
         out.append(_entry('调子·' + name, _tone(name), txt, rng=('user', 'assistant'), depth=2, prio=24 + k))
     return out
