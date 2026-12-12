@@ -416,6 +416,10 @@ MODULES = r'''
 @R@ .sz-coins i::before{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff8d8, #e4b94e 55%, #8f6a1f);box-shadow:0 0 6px rgb(228 185 78 / .45)}
 @R@ .sz-coins i.c-s::before{background:radial-gradient(circle at 35% 30%, #fff, #bfc6d0 55%, #6d7480);box-shadow:0 0 6px rgb(191 198 208 / .35)}
 @R@ .sz-coins i.c-p::before{background:radial-gradient(circle at 35% 30%, #ffe2c4, #c47f4c 55%, #6f3f1f);box-shadow:0 0 6px rgb(196 127 76 / .35)}
+@R@ .sz-coins i.c-r::before{background:radial-gradient(circle at 35% 30%, #ffe9d2, #e7653a 50%, #7d1e12);box-shadow:0 0 7px rgb(231 101 58 / .65), 0 0 2px rgb(255 214 170 / .9) inset}
+@R@ .sz-coins i.c-r[data-n=""]{display:none}
+@R@ .sz-coins{flex-wrap:wrap;row-gap:4px}
+@R@ .sz-seal .sz-coins:has(> .c-r:not([data-n=""])){display:grid;grid-template-columns:repeat(2,max-content);gap:5px 18px}
 @R@ .sz-coins b{font-size:10.5px!important;font-weight:500!important;color:var(--fm-ink2)!important}
 /* 六维的盘，攻防四个大数 */
 @R@ .sz-six{grid-column:1;grid-row:5 / span 3;position:relative;height:266px;--M:max(var(--a1),var(--a2),var(--a3),var(--a4),var(--a5),var(--a6),1)}

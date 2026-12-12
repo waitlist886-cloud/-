@@ -238,10 +238,22 @@ rule('同行开页', r'/^§角色｜/m',
 # 背包页头的钱和负重在面板那一行，趁它还没展开先抄过去
 # 钱的三格：迷宫纪写巴尔、索恩、便士，月银纪 8081 年以后写金币、银币、铜币，以前世上没有通行的钱，写金、银、铜，是秤上的折算（月银纪·钱与兑那一条）
 COIN_NAMES = [('巴尔', '索恩', '便士'), ('金币', '银币', '铜币'), ('金', '银', '铜')]
-def coins(n):
-    return '<span class="sz-coins"><i class="c-b"><b>%s</b>$2</i><i class="c-s"><b>%s</b>$3</i><i class="c-p"><b>%s</b>$4</i></span>' % n
+# 12-12e 赤金单占一格（群里烤鹅：“所以我现在手上的，显示的金银铜，金币变普通金币了？”“赤金是单独显示的？”）。
+#   12-11 钱与账以后巴尔分两样：账上的白巴尔（一百索恩折的，汇票、存单、账纹）和真的赤金（赤巴尔）。钱袋里原来只有 巴尔、索恩、便士 三格，赤金没处放。
+#   现在三种钱前头可以多写一格 赤金 n（§面板｜旅印｜铜印｜赤金 3 巴尔 12 索恩 40 便士 7｜…），写在后头的、叫成赤巴尔的、带“枚”字的也认。
+#   没写这一格的照旧三格：那一格是空的（data-n=""），样式里藏掉。规则条数没添，认钱的几条各多两截可有可无的。
+_RED = r'(?:赤金巴尔|赤巴尔|赤金)'
+RED_A = r'(?:' + _RED + r'[ ：:]?(\d{1,9}) ?枚?[ ，、]{0,2}|)'      # 写在三种钱前头的
+RED_B = r'(?:[ ，、]{0,2}' + _RED + r'[ ：:]?(\d{1,9})|)'           # 写在三种钱后头的
+def money(n):
+    """认钱的那一截：赤金（前）、三种钱、赤金（后），一共五组"""
+    return RED_A + r'%s (\d{1,9}) %s (\d{1,9}) %s (\d{1,9})' % n + RED_B
+def coins(n, g=2):
+    """g 是赤金（前）那一组的组号，三种钱是 g+1 到 g+3，赤金（后）是 g+4"""
+    return ('<span class="sz-coins"><i class="c-r" data-n="$%d$%d"><b>赤金</b>$%d$%d</i>' % (g, g + 4, g, g + 4)
+            + '<i class="c-b"><b>%s</b>$%d</i><i class="c-s"><b>%s</b>$%d</i><i class="c-p"><b>%s</b>$%d</i></span>' % (n[0], g + 1, n[1], g + 2, n[2], g + 3))
 for n in COIN_NAMES:
-    rule('背包·钱·' + n[0], r'/(§面板｜旅印｜[^｜\n]{0,80}｜%s (\d{1,9}) %s (\d{1,9}) %s (\d{1,9})[\s\S]*)ⓒ/' % n, '$1' + coins(n))
+    rule('背包·钱·' + n[0], r'/(§面板｜旅印｜[^｜\n]{0,80}｜' + money(n) + r'[\s\S]*)ⓒ/', '$1' + coins(n))
 rule('背包·钱没有', r'/ⓒ/', '')
 rule('背包·负重', r'/(§面板｜资源｜[^\n]{0,200}负重 ?(\d{1,6}(?:\.\d{1,2}|))\/(\d{1,6}(?:\.\d{1,2}|)) ?(?:kg|公斤|)[\s\S]*)ⓦ/', '$1<span class="sz-bar wt" style="--v:$2;--m:$3"><b>负重</b><em>$2 / $3 kg</em><span class="sz-trk"></span></span>')
 rule('背包·负重没有', r'/ⓦ/', '')
@@ -394,19 +406,19 @@ rule('面板·命路', r'/§面板｜命路｜(?:命路 )?([^｜\n]{0,80})｜(?:
      '<div class="sz-f sz-road" data-k="命路"><span><small>命路</small><b>$1</b></span><span><small>职业</small><b>$2</b></span><span><small>命星</small><b>$3</b></span></div>ⓔ')
 # 月银纪没有旅印，名号是诗人唱出来的，唱到第三个国就定了（月银纪·神眷与名望）：旅印一格写无印，后两栏写 传唱 谁在唱｜唱到 第几个国，还没人唱写 传唱 无
 for n in COIN_NAMES:
-    rule('面板·传唱·' + n[0], r'/§面板｜旅印｜(无印)｜%s (\d{1,9}) %s (\d{1,9}) %s (\d{1,9})｜传唱 ([^｜\n]{0,60})(?:｜唱到 ([^\n]{0,40})|)/' % n,
-         '<div class="sz-f sz-seal" data-k="传唱">' + coins(n) + '<span class="sz-song" data-s="$5" data-g="$6"><small>传唱</small><b>$5</b><span class="sz-song-t"><i></i><i></i><i></i></span><em>$6</em></span></div>ⓔ')
+    rule('面板·传唱·' + n[0], r'/§面板｜旅印｜(无印)｜' + money(n) + r'｜传唱 ([^｜\n]{0,60})(?:｜唱到 ([^\n]{0,40})|)/',
+         '<div class="sz-f sz-seal" data-k="传唱">' + coins(n) + '<span class="sz-song" data-s="$7" data-g="$8"><small>传唱</small><b>$7</b><span class="sz-song-t"><i></i><i></i><i></i></span><em>$8</em></span></div>ⓔ')
 # 纷争纪也没有旅印，墙上量一个人，看战报上写过他几回（纷争纪常驻）：后两栏写 战报 哪一段墙的战报｜写过 几回，还没有写 战报 无
 for n in COIN_NAMES:
-    rule('面板·战报·' + n[0], r'/§面板｜旅印｜(无印)｜%s (\d{1,9}) %s (\d{1,9}) %s (\d{1,9})｜战报 ([^｜\n]{0,60})(?:｜写过 ([^\n]{0,40})|)/' % n,
-         '<div class="sz-f sz-seal" data-k="战报">' + coins(n) + '<span class="sz-song sz-disp" data-s="$5"><small>战报</small><b>$5</b><em>写过 $6</em></span></div>ⓔ')
+    rule('面板·战报·' + n[0], r'/§面板｜旅印｜(无印)｜' + money(n) + r'｜战报 ([^｜\n]{0,60})(?:｜写过 ([^\n]{0,40})|)/',
+         '<div class="sz-f sz-seal" data-k="战报">' + coins(n) + '<span class="sz-song sz-disp" data-s="$7"><small>战报</small><b>$7</b><em>写过 $8</em></span></div>ⓔ')
 # 山铜纪也没有旅印：行会量一个人看档次，碑上量一个人看他的名字刻在几块碑的背面（山铜纪常驻）。后两栏写 团 团名·档次｜碑 刻过几块，没有团写 团 无，还没有写 碑 一块也没有
 for n in COIN_NAMES:
-    rule('面板·碑·' + n[0], r'/§面板｜旅印｜(无印)｜%s (\d{1,9}) %s (\d{1,9}) %s (\d{1,9})｜团 ([^｜\n·]{0,60})·?([^｜\n·]{0,24})(?:｜碑 ([^\n]{0,40})|)/' % n,
-         '<div class="sz-f sz-seal" data-k="团">' + coins(n) + '<span class="sz-song sz-troop" data-s="$5"><small>团</small><b>$5</b><u>$6</u><em>碑背面 · $7</em></span></div>ⓔ')
+    rule('面板·碑·' + n[0], r'/§面板｜旅印｜(无印)｜' + money(n) + r'｜团 ([^｜\n·]{0,60})·?([^｜\n·]{0,24})(?:｜碑 ([^\n]{0,40})|)/',
+         '<div class="sz-f sz-seal" data-k="团">' + coins(n) + '<span class="sz-song sz-troop" data-s="$7"><small>团</small><b>$7</b><u>$8</u><em>碑背面 · $9</em></span></div>ⓔ')
 for n in COIN_NAMES:
-    rule('面板·旅印·' + n[0], r'/§面板｜旅印｜([^｜\n]{0,80})｜%s (\d{1,9}) %s (\d{1,9}) %s (\d{1,9})[^｜\n]{0,40}(?:｜([^｜\n]{0,160})|)(?:｜([^\n]*)|)(?=\n|$)/' % n,
-         '<div class="sz-f sz-seal" data-k="旅印"><span class="sz-sealb"><i></i><b>$1</b></span>' + coins(n) + '<span class="sz-tags"><i>$5</i><i>$6</i></span></div>ⓔ')
+    rule('面板·旅印·' + n[0], r'/§面板｜旅印｜([^｜\n]{0,80})｜' + money(n) + r'[^｜\n]{0,40}(?:｜([^｜\n]{0,160})|)(?:｜([^\n]*)|)(?=\n|$)/',
+         '<div class="sz-f sz-seal" data-k="旅印"><span class="sz-sealb"><i></i><b>$1</b></span>' + coins(n) + '<span class="sz-tags"><i>$7</i><i>$8</i></span></div>ⓔ')
 rule('面板·层级·无', r'/§面板｜层级｜(?:无|暂无)(?=｜|\s*$)[^\n]*/m', 'ⓔ')
 rule('面板·层级', r'/§面板｜层级｜([^｜\n]{0,80})｜([^｜\n]{0,80})(?:｜([^｜\n]{0,80})|)(?:｜([^\n]*)|)(?=\n|$)/',
      '<div class="sz-f sz-road sz-floor" data-k="层级"><span><small>所在</small><b>$1</b></span><span><small>层</small><b>$2</b></span><span><small>距安全层</small><b>$3</b></span><span><small>撤离</small><b>$4</b></span></div>ⓔ')
@@ -454,8 +466,9 @@ rule(*_LF.TIP_RULE)
 #   认得的写法：新的 公款 … ｜ 保管人：名 ｜ 最近一笔 一句；旧的 公款 …（某某保管）、公款 …（单人）、东西 ｜ 公款 … ｜ 保管人：名（东西那一截照旧出一行字）
 #   平台的 safe-regex 检查（一条至多 25 个量词、量词不许套量词）：拆两条，先把三种钱换成钱袋里的三格、夹在两枚 Ⓣ 中间，再认整行；可有可无的几截写成 (?:…|)，不写 (?:…)?
 _CN = r'([^\d｜\n（(、，<>" ]{1,3}) ?(\d{1,9})'
-rule('背包·队伍共用·钱', r'/(§背包｜队伍共用｜[^\n]*?公款) ?' + _CN + ' ?' + _CN + ' ?' + _CN + '/m',
-     '$1Ⓣ<i class="c-b"><b>$2</b>$3</i><i class="c-s"><b>$4</b>$5</i><i class="c-p"><b>$6</b>$7</i>Ⓣ')
+# 12-12e 公款里的赤金同样单占一格（前头后头都认），没写的那一格空着、样式里藏掉
+rule('背包·队伍共用·钱', r'/(§背包｜队伍共用｜[^\n]*?公款) ?' + RED_A + _CN + ' ?' + _CN + ' ?' + _CN + RED_B + '/m',
+     '$1Ⓣ<i class="c-r" data-n="$2$9"><b>赤金</b>$2$9</i><i class="c-b"><b>$3</b>$4</i><i class="c-s"><b>$5</b>$6</i><i class="c-p"><b>$7</b>$8</i>Ⓣ')
 rule('背包·队伍共用', r'/§背包｜队伍共用｜ ?(?:([^｜\n]*?) ?｜ ?|)公款Ⓣ([^Ⓣ\n]*)Ⓣ ?(?:[（(]([^）)\n]{1,16}?) ?保管[）)]|)([^｜\n]*)(?:｜ ?保管人?[：: ]?([^｜\n]{1,16}?) ?|)(?:｜ ?(?:最近一笔|进出|记账|)[：: ]?([^\n]*)|)$/m',
      '<div class="sz-f sz-team" data-k="队伍共用"><span class="sz-team-h"><i class="sz-ic"></i><b>队伍共用</b><em class="tk">$3$5</em></span>'
      '<span class="sz-coins">$2</span>'
@@ -569,8 +582,10 @@ rule('角色·因果', r'/§角色行｜关系因果｜([^\n]*)/g', '<div class=
 # 行装页
 rule('角色·私产', r'/§角色行｜私产｜' + F + r'｜ ?([^\n]*)/g',
      '<div class="sz-nc" data-t="行装" data-k="私产"><b class="sz-ht">私产</b><span class="sz-coins sz-purse">$2</span><div class="sz-owns">ⓔ\n§产 $1ⓝ产\n</div></div>ⓔ')
-for cn, cl in [('巴尔', 'c-b'), ('索恩', 'c-s'), ('便士', 'c-p'), ('金币', 'c-b'), ('银币', 'c-s'), ('铜币', 'c-p'), ('金', 'c-b'), ('银', 'c-s'), ('铜', 'c-p')]:
-    rule('私产·' + cn, r'/(<span class="sz-coins sz-purse">[^\n]*)%s (\d{1,9})/g' % cn, '$1<i class="%s"><b>%s</b>$2</i>' % (cl, cn))
+# 12-12e：原来一种钱名一条（九条），并成一种币一条，前头添赤金，一共四条。赤金要排在金前头（“赤金 3”里有“金 3”）。
+rule('私产·赤金', r'/(<span class="sz-coins sz-purse">[^\n]*)' + _RED + r'[ ：:]?(\d{1,9})/g', '$1<i class="c-r"><b>赤金</b>$2</i>')
+for cn, cl in [('巴尔|金币|金', 'c-b'), ('索恩|银币|银', 'c-s'), ('便士|铜币|铜', 'c-p')]:
+    rule('私产·' + cn.split('|')[0], r'/(<span class="sz-coins sz-purse">[^\n]*)(%s) (\d{1,9})/g' % cn, '$1<i class="%s"><b>$2</b>$3</i>' % cl)
 rule('角色·装备', r'/§角色细｜装备｜([^\n]*)/g', '<div class="sz-nc" data-t="行装" data-k="装备"><b class="sz-ht">装备</b><div class="sz-gears">ⓔ\n§装 $1ⓚ装\n</div></div>ⓔ')
 # 能力页
 rule('角色·能力', r'/§角色细｜命星·能力｜([^\n]*)/g', '<div class="sz-nc" data-t="能力" data-k="命星·能力"><b class="sz-ht">命星与能力</b><div class="sz-gabs">ⓔ\n§能 $1ⓚ能\n</div></div>ⓔ')

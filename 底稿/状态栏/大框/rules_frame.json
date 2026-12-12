@@ -1313,24 +1313,24 @@
  },
  {
   "name": "背包·钱·巴尔",
-  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})[\\s\\S]*)ⓒ/",
-  "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span>",
+  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)[\\s\\S]*)ⓒ/",
+  "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>巴尔</b>$3</i><i class=\"c-s\"><b>索恩</b>$4</i><i class=\"c-p\"><b>便士</b>$5</i></span>",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "背包·钱·金币",
-  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})[\\s\\S]*)ⓒ/",
-  "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span>",
+  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)[\\s\\S]*)ⓒ/",
+  "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金币</b>$3</i><i class=\"c-s\"><b>银币</b>$4</i><i class=\"c-p\"><b>铜币</b>$5</i></span>",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "背包·钱·金",
-  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})[\\s\\S]*)ⓒ/",
-  "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span>",
+  "regex": "/(§面板｜旅印｜[^｜\\n]{0,80}｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)[\\s\\S]*)ⓒ/",
+  "replaceString": "$1<span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金</b>$3</i><i class=\"c-s\"><b>银</b>$4</i><i class=\"c-p\"><b>铜</b>$5</i></span>",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -1753,96 +1753,96 @@
  },
  {
   "name": "面板·传唱·巴尔",
-  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-song\" data-s=\"$5\" data-g=\"$6\"><small>传唱</small><b>$5</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$6</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>巴尔</b>$3</i><i class=\"c-s\"><b>索恩</b>$4</i><i class=\"c-p\"><b>便士</b>$5</i></span><span class=\"sz-song\" data-s=\"$7\" data-g=\"$8\"><small>传唱</small><b>$7</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$8</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·传唱·金币",
-  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-song\" data-s=\"$5\" data-g=\"$6\"><small>传唱</small><b>$5</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$6</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金币</b>$3</i><i class=\"c-s\"><b>银币</b>$4</i><i class=\"c-p\"><b>铜币</b>$5</i></span><span class=\"sz-song\" data-s=\"$7\" data-g=\"$8\"><small>传唱</small><b>$7</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$8</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·传唱·金",
-  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-song\" data-s=\"$5\" data-g=\"$6\"><small>传唱</small><b>$5</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$6</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜传唱 ([^｜\\n]{0,60})(?:｜唱到 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"传唱\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金</b>$3</i><i class=\"c-s\"><b>银</b>$4</i><i class=\"c-p\"><b>铜</b>$5</i></span><span class=\"sz-song\" data-s=\"$7\" data-g=\"$8\"><small>传唱</small><b>$7</b><span class=\"sz-song-t\"><i></i><i></i><i></i></span><em>$8</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·战报·巴尔",
-  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-song sz-disp\" data-s=\"$5\"><small>战报</small><b>$5</b><em>写过 $6</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>巴尔</b>$3</i><i class=\"c-s\"><b>索恩</b>$4</i><i class=\"c-p\"><b>便士</b>$5</i></span><span class=\"sz-song sz-disp\" data-s=\"$7\"><small>战报</small><b>$7</b><em>写过 $8</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·战报·金币",
-  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-song sz-disp\" data-s=\"$5\"><small>战报</small><b>$5</b><em>写过 $6</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金币</b>$3</i><i class=\"c-s\"><b>银币</b>$4</i><i class=\"c-p\"><b>铜币</b>$5</i></span><span class=\"sz-song sz-disp\" data-s=\"$7\"><small>战报</small><b>$7</b><em>写过 $8</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·战报·金",
-  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-song sz-disp\" data-s=\"$5\"><small>战报</small><b>$5</b><em>写过 $6</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜战报 ([^｜\\n]{0,60})(?:｜写过 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"战报\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金</b>$3</i><i class=\"c-s\"><b>银</b>$4</i><i class=\"c-p\"><b>铜</b>$5</i></span><span class=\"sz-song sz-disp\" data-s=\"$7\"><small>战报</small><b>$7</b><em>写过 $8</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·碑·巴尔",
-  "regex": "/§面板｜旅印｜(无印)｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-song sz-troop\" data-s=\"$5\"><small>团</small><b>$5</b><u>$6</u><em>碑背面 · $7</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>巴尔</b>$3</i><i class=\"c-s\"><b>索恩</b>$4</i><i class=\"c-p\"><b>便士</b>$5</i></span><span class=\"sz-song sz-troop\" data-s=\"$7\"><small>团</small><b>$7</b><u>$8</u><em>碑背面 · $9</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·碑·金币",
-  "regex": "/§面板｜旅印｜(无印)｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-song sz-troop\" data-s=\"$5\"><small>团</small><b>$5</b><u>$6</u><em>碑背面 · $7</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金币</b>$3</i><i class=\"c-s\"><b>银币</b>$4</i><i class=\"c-p\"><b>铜币</b>$5</i></span><span class=\"sz-song sz-troop\" data-s=\"$7\"><small>团</small><b>$7</b><u>$8</u><em>碑背面 · $9</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·碑·金",
-  "regex": "/§面板｜旅印｜(无印)｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-song sz-troop\" data-s=\"$5\"><small>团</small><b>$5</b><u>$6</u><em>碑背面 · $7</em></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜(无印)｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)｜团 ([^｜\\n·]{0,60})·?([^｜\\n·]{0,24})(?:｜碑 ([^\\n]{0,40})|)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"团\"><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金</b>$3</i><i class=\"c-s\"><b>银</b>$4</i><i class=\"c-p\"><b>铜</b>$5</i></span><span class=\"sz-song sz-troop\" data-s=\"$7\"><small>团</small><b>$7</b><u>$8</u><em>碑背面 · $9</em></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·旅印·巴尔",
-  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-b\"><b>巴尔</b>$2</i><i class=\"c-s\"><b>索恩</b>$3</i><i class=\"c-p\"><b>便士</b>$4</i></span><span class=\"sz-tags\"><i>$5</i><i>$6</i></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)巴尔 (\\d{1,9}) 索恩 (\\d{1,9}) 便士 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>巴尔</b>$3</i><i class=\"c-s\"><b>索恩</b>$4</i><i class=\"c-p\"><b>便士</b>$5</i></span><span class=\"sz-tags\"><i>$7</i><i>$8</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·旅印·金币",
-  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-b\"><b>金币</b>$2</i><i class=\"c-s\"><b>银币</b>$3</i><i class=\"c-p\"><b>铜币</b>$4</i></span><span class=\"sz-tags\"><i>$5</i><i>$6</i></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金币 (\\d{1,9}) 银币 (\\d{1,9}) 铜币 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金币</b>$3</i><i class=\"c-s\"><b>银币</b>$4</i><i class=\"c-p\"><b>铜币</b>$5</i></span><span class=\"sz-tags\"><i>$7</i><i>$8</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "面板·旅印·金",
-  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
-  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-b\"><b>金</b>$2</i><i class=\"c-s\"><b>银</b>$3</i><i class=\"c-p\"><b>铜</b>$4</i></span><span class=\"sz-tags\"><i>$5</i><i>$6</i></span></div>ⓔ",
+  "regex": "/§面板｜旅印｜([^｜\\n]{0,80})｜(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)金 (\\d{1,9}) 银 (\\d{1,9}) 铜 (\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)[^｜\\n]{0,40}(?:｜([^｜\\n]{0,160})|)(?:｜([^\\n]*)|)(?=\\n|$)/",
+  "replaceString": "<div class=\"sz-f sz-seal\" data-k=\"旅印\"><span class=\"sz-sealb\"><i></i><b>$1</b></span><span class=\"sz-coins\"><i class=\"c-r\" data-n=\"$2$6\"><b>赤金</b>$2$6</i><i class=\"c-b\"><b>金</b>$3</i><i class=\"c-s\"><b>银</b>$4</i><i class=\"c-p\"><b>铜</b>$5</i></span><span class=\"sz-tags\"><i>$7</i><i>$8</i></span></div>ⓔ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2057,8 +2057,8 @@
  },
  {
   "name": "背包·队伍共用·钱",
-  "regex": "/(§背包｜队伍共用｜[^\\n]*?公款) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9})/m",
-  "replaceString": "$1Ⓣ<i class=\"c-b\"><b>$2</b>$3</i><i class=\"c-s\"><b>$4</b>$5</i><i class=\"c-p\"><b>$6</b>$7</i>Ⓣ",
+  "regex": "/(§背包｜队伍共用｜[^\\n]*?公款) ?(?:(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9}) ?枚?[ ，、]{0,2}|)([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9}) ?([^\\d｜\\n（(、，<>\" ]{1,3}) ?(\\d{1,9})(?:[ ，、]{0,2}(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})|)/m",
+  "replaceString": "$1Ⓣ<i class=\"c-r\" data-n=\"$2$9\"><b>赤金</b>$2$9</i><i class=\"c-b\"><b>$3</b>$4</i><i class=\"c-s\"><b>$5</b>$6</i><i class=\"c-p\"><b>$7</b>$8</i>Ⓣ",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
@@ -2480,73 +2480,33 @@
   "applyMode": "front-end"
  },
  {
+  "name": "私产·赤金",
+  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)(?:赤金巴尔|赤巴尔|赤金)[ ：:]?(\\d{1,9})/g",
+  "replaceString": "$1<i class=\"c-r\"><b>赤金</b>$2</i>",
+  "enabled": true,
+  "messageRole": "assistant",
+  "applyMode": "front-end"
+ },
+ {
   "name": "私产·巴尔",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)巴尔 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-b\"><b>巴尔</b>$2</i>",
+  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)(巴尔|金币|金) (\\d{1,9})/g",
+  "replaceString": "$1<i class=\"c-b\"><b>$2</b>$3</i>",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "私产·索恩",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)索恩 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-s\"><b>索恩</b>$2</i>",
+  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)(索恩|银币|银) (\\d{1,9})/g",
+  "replaceString": "$1<i class=\"c-s\"><b>$2</b>$3</i>",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"
  },
  {
   "name": "私产·便士",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)便士 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-p\"><b>便士</b>$2</i>",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "私产·金币",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)金币 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-b\"><b>金币</b>$2</i>",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "私产·银币",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)银币 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-s\"><b>银币</b>$2</i>",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "私产·铜币",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)铜币 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-p\"><b>铜币</b>$2</i>",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "私产·金",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)金 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-b\"><b>金</b>$2</i>",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "私产·银",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)银 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-s\"><b>银</b>$2</i>",
-  "enabled": true,
-  "messageRole": "assistant",
-  "applyMode": "front-end"
- },
- {
-  "name": "私产·铜",
-  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)铜 (\\d{1,9})/g",
-  "replaceString": "$1<i class=\"c-p\"><b>铜</b>$2</i>",
+  "regex": "/(<span class=\"sz-coins sz-purse\">[^\\n]*)(便士|铜币|铜) (\\d{1,9})/g",
+  "replaceString": "$1<i class=\"c-p\"><b>$2</b>$3</i>",
   "enabled": true,
   "messageRole": "assistant",
   "applyMode": "front-end"

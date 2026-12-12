@@ -269,6 +269,25 @@ TONES = {
 }
 
 
+def _fight_entries():
+    """12-12e：打起来怎么写，按主角的位阶醒的两条。一条从「# 战斗的写法·名」那一行起，到下一条以前，原样进卡（主提示词/战斗条目.md）。"""
+    import os as _o, re as _r
+    p = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '主提示词', '战斗条目.md')
+    t = open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')
+    out = {}
+    for s in _r.split(r'(?m)^(?=# 战斗的写法·)', t):
+        m = _r.match(r'# 战斗的写法·(\S+)\n', s)
+        if m:
+            assert m.group(1) not in out, m.group(1)
+            out[m.group(1)] = s.strip('\n')
+    return out
+
+
+# 12-12e：认上一轮回复里主角面板的位阶那一行（§面板｜位阶｜LVL n 位阶·能级），同行的人和对手的位阶不认。
+#   头一轮还没有面板，这两条不醒，靠主提示词「打起来」那一段。优先级用 15、16（8173、8174），调子那一组已经排到 8192。
+FIGHT = [('启源与共鸣', '(?:启源|共鸣)', 15), ('灵格与极境', '(?:灵格|极境)', 16)]
+
+
 def switch_entries():
     out = [_entry('数值·轻快', _sw('数值', '轻快'), QUICK, rng=('user', 'assistant'), depth=2, prio=17),          # 12-08c
            _entry('路人·热闹', _sw('路人', '热闹'), NPC_LIVELY, rng=('user', 'assistant'), depth=2, prio=18),          # 12-05
@@ -287,6 +306,10 @@ def switch_entries():
         txt = texts[name]
         assert PRIO0 + 24 + k <= 8192, name      # 12-03：十一条从 30 起排会排到 8198，过了平台的上限 8192，卡导不进去（12-03e、12-03f 两版就是这样）
         out.append(_entry('调子·' + name, _tone(name), txt, rng=('user', 'assistant'), depth=2, prio=24 + k))
+    ft = _fight_entries()
+    assert sorted(ft) == sorted(n for n, _, _ in FIGHT), ('战斗条目.md 里的条目对不上', sorted(ft))
+    for name, tier, pr in FIGHT:
+        out.append(_entry('战斗的写法·' + name, ['/§面板｜位阶｜[^｜\\n]{0,12}%s/' % tier], ft[name], rng=('user', 'assistant'), depth=2, prio=pr))
     return out
 
 
