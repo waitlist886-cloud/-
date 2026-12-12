@@ -47,6 +47,11 @@ END = r'<div class="sz-nw sz-mods"|<div class="jd-book"|<\/ol><\/details>'      
 ME = r'<i class="sz-me"><\/i>'
 IN = r'(?:(?!<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\s\S])*?'
 ATTR = r'(STR|DEX|MANA|MIND|VGR|FTH)'
+ASEP = r'(?: · |、|，|,|；|;| |)'                       # 属性一项一项之间的分隔
+ANOTE = r'(?:[（(]([^（()）<→]{1,16})[）)]|)'            # 名字后头的括号注：MANA(光原力)
+ANUM = r'(\d{1,7})(\+\d{1,6}|)'                        # 数，可以带装备加成：1966+20
+ADELTA = r'(?:[（(][+\-]?\d{1,6}[）)]|)'                # 数后头只写涨了多少的括号：（+33），不显示
+AEND = r'(?=[^<]*<i class="js-ae">)'
 
 
 def row(kind):
@@ -101,6 +106,8 @@ def regexes(css_url):
         rx('/ ?' + AR + ' ?(?=(?:[^<]|' + AR + r')*<i class="js-e">)/g', '→'),
         rx(r'/ ?(?:-&gt;|->|=&gt;|=>|➜|➔|⇒|＞) ?(?=[^<]*<i class="js-e">)/g', '→'),
         rx(r'/＋(?=[^<]*<i class="js-e">)/g', '+'),
+        # 12-12 格子里带 > 的那一行（箭头写成 =>），本体不拆它前头那道竖线，整行就认不出格数：这里把剩下的竖线理成格子的分隔
+        rx(r'/ ?｜ ?(?=[^<]*<i class="js-e">)/g', ' · '),
         # 题：这一回是哪一种（战斗胜利、委托完成……）、在哪打了谁、一句评语
         rx('/' + row('题') + r'([^<]*?) · ([^<]*?) · ([^<]*)' + E + '/g', HEAD % ('$2', '$3')),
         rx('/' + row('题') + r'([^<]*?) · ([^<]*)' + E + '/g', HEAD % ('$2', '')),
@@ -114,8 +121,11 @@ def regexes(css_url):
         rx('/' + row('突破') + NAME + r' · ([^<→]*?) ?→ ?([^<]*?)' + TAIL + E + '/g', P(BK)),
         # 属性：一行里几项，先整格收下，再一项一项认（STR 46→48，或者 STR +2）
         rx('/' + row('属性') + NAME + r' · ([^<]*)' + E + '/g', P('<span class="js-r js-at">$3<i class="js-ae"></i></span>')),
-        rx('/(?: · |、|，|,|；| |)' + ATTR + r' ?(\d{1,4}) ?→ ?(\d{1,4})(?=[^<]*<i class="js-ae">)/g', '<span class="js-a" data-k="$1"><b>$1</b><i>$2</i><em>$3</em></span>'),
-        rx('/(?: · |、|，|,|；| |)' + ATTR + r' ?\+ ?(\d{1,4})(?=[^<]*<i class="js-ae">)/g', '<span class="js-a" data-k="$1"><b>$1</b><em>+$2</em></span>'),
+        # 12-12 玩家截图：MANA(光原力) 1671→1704、MIND 1966+20→1999+20 两项没认上，留成了原样的字。放宽：名字后头可以带一个括号注（玩家给属性起的叫法），
+        #   名字和数之间可以有冒号，数可以带装备加成（1966+20），数后头只是涨了多少的括号（+33）拿掉，位数放到七位
+        rx('/' + ASEP + ATTR + ANOTE + r'[ ：:]{0,2}' + ANUM + ADELTA + r' ?→ ?' + ANUM + ADELTA + AEND + '/g',
+           '<span class="js-a" data-k="$1"><b>$1</b><u>$2</u><i>$3<small>$4</small></i><em>$5<small>$6</small></em></span>'),
+        rx('/' + ASEP + ATTR + ANOTE + r'[ ：:]{0,2}\+ ?(\d{1,7})' + AEND + '/g', '<span class="js-a" data-k="$1"><b>$1</b><u>$2</u><em>+$3</em></span>'),
         # 技能、技艺：名字、前一档→后一档、一句；写成一格的（长剑 熟手→匠人）、没写前一档的也认
         rx('/' + row('(技能|技艺)') + NAME + r' · ([^<]*?) · ([^<→]*?) ?→ ?([^<]*?)' + TAIL + E + '/g', P(SK % ('$6', '$5', '$6', '$7'), 2)),
         rx('/' + row('(技能|技艺)') + NAME + r' · ([^<→ ]{1,24}) ([^<→ ]{1,8}) ?→ ?([^<]*?)' + TAIL + E + '/g', P(SK % ('$6', '$5', '$6', '$7'), 2)),
@@ -266,6 +276,9 @@ CSS = r'''/* 结算（模组）：正文底下一张结算卡（题头徽画、�
 @S@ .js-a i{color:var(--js-ink2);font-variant-numeric:tabular-nums}
 @S@ .js-a i::after{content:"▸";margin-left:6px;font-size:.78em;color:var(--ak)}
 @S@ .js-a em{font-weight:800;font-size:13.5px;color:#fff;font-variant-numeric:tabular-nums}
+@S@ .js-a u{text-decoration:none;font-size:11.5px;color:var(--js-ink2);margin-left:-2px}
+@S@ .js-a u:empty,@S@ .js-a small:empty{display:none}
+@S@ .js-a small{margin-left:1px;font-size:.8em;font-weight:600;opacity:.72}
 @ATTR_CSS@
 /* 技能、技艺：名字、前一档到后一档、五颗点 */
 @S@ .js-sk{--i:@I_技能@;--n:0}
@@ -434,7 +447,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-08')
+    ap.add_argument('--ver', default='12-12')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没出的时候）')
     a = ap.parse_args()
