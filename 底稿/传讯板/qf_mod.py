@@ -4,8 +4,9 @@
 #
 # 记录行（模型写，本体照 §MOD 收进扩展页，模组的正则在本体之后接手）：
 #   §MOD｜千风原｜开板｜迷宫纪1001年萌芽月上旬一日｜第 3 天｜风势 稳            （风势 稳/弱/断续，后头可加 ｜肃穆）
-#   §MOD｜千风原｜热｜#12｜阿卡迪亚·井环｜铁刃团罗德｜标题｜热度 87｜ID：一句｜ID：一句   （当期热门，带最新两三楼）
-#   §MOD｜千风原｜帖｜烬灭之都｜站台广播｜标题｜一句正文｜回 3                       （别的帖）
+#   §MOD｜千风原｜热｜#12｜阿卡迪亚·井环｜铁刃团罗德｜标题｜热度 87｜赞 n 踩 n 转 n｜41楼 ID：一句｜42楼 ID：一句   （当期热门，带最新几楼）
+#   §MOD｜千风原｜帖｜烬灭之都｜站台广播｜标题｜一句正文｜回 3｜赞 n 踩 n 转 n｜2楼 ID：一句｜3楼 ID：一句       （别的帖）
+#   12-12d 每一楼前头带楼号（41楼 ID：一句），同一帖下一轮接着数。没写楼号的旧回复照旧由样式从 1 楼数起。
 #   §MOD｜千风原｜关                                                                  （玩家关了，只留这一行）
 #
 #   python -I -X utf8 底稿/传讯板/qf_mod.py [--push] [--ver 12-05d]
@@ -31,6 +32,8 @@ F = '([^<]*?)'
 #   老的本体没有记号，照旧找后头的接头，可不许越过这一页、不许越过下一块（找不到就不挪，整块留在扩展页，页签还在）
 ME = '<i class="sz-me"><\\/i>'
 IN = '(?:(?!<section|<div class="sz-nw sz-mods"|<div class="jd-book")[\\s\\S])*?'
+# 12-12d 一楼前头可有可无的楼号：41楼、第41楼、41F、41L（后头的空格可有可无）
+NUM = '(?:(?:第|#|)(\\d{1,6}) ?[楼Ff层Ll] {0,2}|)'
 
 
 def rx(regex, rep):
@@ -136,10 +139,18 @@ def regexes(css_url):
         # 先认带括号名字的（这时候几楼都还是字，往后看得见 qh-e），再认不带的（往后看到的可能是已经换好的那一楼）
         # 12-07 括号里的名字带间隔号的（卡麦莉加·夜绯、米娅·灰巷）原来不认（名字那一截不许有“·”），这一楼就成了一行原样的字、没有头像，
         # 后头几楼的楼号也跟着少一。楼与楼之间隔的是带空格的“ · ”，名字里的“·”不带空格，放开
-        rx('/ · ([^<·：:（(]{1,16})[（(]([^）)<]{1,20})[）)][：:]([^<]*?)(?=( · [^<]*|)<i class="qh-e">)/g',
-           '<span class="qr"><b>$1</b><em class="qi">$2</em><i class="qc">：</i>$3</span>'),
-        rx('/ · ([^<·：:（(]{1,16})[：:]([^<]*?)(?=( · [^<]*|)<(i class="qh-e"|span class="qr"))/g',
-           '<span class="qr"><b>$1</b><em class="qi"></em><i class="qc">：</i>$2</span>'),
+        # 12-12d 用户：“每一轮都是从1楼开始 - 如果帖子是同一个的话楼层不应该重新计数”。原来楼号是样式里的计数器，每条回复每一帖都从 1 数。
+        # 现在模型在每一楼前头写楼号（41楼 ID：一句），这两条把它认出来放进这一楼末尾的 <u class="qfn">（放末尾是因为后头几条都认
+        # <span class="qr"><b> 紧挨着的样子）。没写楼号的那一格是空的，样式照旧拿计数器数。
+        # 楼号那一截写成 (?:…|)，不写 (?:…)?：平台的 safe-regex 不许量词套量词
+        # ID 里带间隔号的（双生铃·左）原来整楼认不出：楼与楼之间隔的是带空格的“ · ”，ID 里的“·”后头不跟空格，放开
+        rx('/ · %s((?:[^<·：:（(]|·(?! )){1,16})[（(]([^）)<]{1,20})[）)][：:]([^<]*?)(?=( · [^<]*|)<i class="qh-e">)/g' % NUM,
+           '<span class="qr"><b>$2</b><em class="qi">$3</em><i class="qc">：</i>$4<u class="qfn">$1</u></span>'),
+        rx('/ · %s((?:[^<·：:（(]|·(?! )){1,16})[：:]([^<]*?)(?=( · [^<]*|)<(i class="qh-e"|span class="qr"))/g' % NUM,
+           '<span class="qr"><b>$2</b><em class="qi"></em><i class="qc">：</i>$3<u class="qfn">$1</u></span>'),
+        # 头一楼不是 1 楼的（接着前几轮数下来的帖）：楼那一块记下从第几楼看起，样式在上头写一行小字
+        rx('/<div class="qh-r">(?=<span class="qr">(?:(?!<\\/span>)[\\s\\S])*?<u class="qfn">(?!1<)(\\d{1,6})<)/g',
+           '<div class="qh-r" data-from="$1">'),
         # 楼主、发帖人是旅伴或主角的，ID（名字）拆开
         rx('/(<b class="q[hp]-who">)([^<（(]{1,16})[（(]([^）)<]{1,20})[）)]<\\/b>/g', '$1$2</b><em class="qi">$3</em>'),
         # 板块：地方最后一个“·”后头那一截记成 data-b，样式照它挂小图标（BOARDS）
@@ -278,6 +289,13 @@ CSS = r'''/* 千风原（模组）：收着一行，点开是热帖和别的帖�
 .custom-styles .sz-net.qf .qh-r{counter-reset:qfl}
 .custom-styles .sz-net.qf .qh-r .qr{counter-increment:qfl;position:relative;padding-right:40px}
 .custom-styles .sz-net.qf .qh-r .qr::after{content:counter(qfl) "楼";position:absolute;right:0;top:3px;font-size:.78em;opacity:.42;font-variant-numeric:tabular-nums}
+/* 12-12d 模型写了楼号的：照它写（接着前几轮数下来），不用计数器。一帖里只要有一楼写了楼号，没写的那几楼不显示楼号，免得两套数混在一起 */
+.custom-styles .sz-net.qf .qh-r .qr .qfn{position:absolute;right:0;top:calc(var(--pt,0px) + 3px);font-size:.78em;line-height:1.55;opacity:.42;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.custom-styles .sz-net.qf .qh-r .qr .qfn:empty{display:none}
+.custom-styles .sz-net.qf .qh-r .qr .qfn::after{content:"楼"}
+.custom-styles .sz-net.qf .qh-r:has(.qfn:not(:empty)) .qr::after{content:none!important;display:none!important}
+.custom-styles .sz-net.qf .qh-r:has(.qfn:not(:empty)) .qr{padding-right:46px}
+.custom-styles .sz-net.qf .qh-r[data-from]::before{content:"前面的楼收起来了 · 从 " attr(data-from) " 楼看起";display:block;margin:0 0 4px;font-size:.74em;letter-spacing:.04em;opacity:.5}
 .custom-styles .qh-r{margin:2px 0 0;padding:0 0 0 10px;border-left:1px dashed color-mix(in srgb,var(--fm-acc,#c9a86a) 35%,transparent);display:flex;flex-direction:column;gap:2px}
 .custom-styles .qh-r:not(:has(.qr)){display:none}
 .custom-styles .qh-r .qr{display:block;font-size:.86em;line-height:1.55;opacity:.9}
@@ -436,7 +454,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-07d')
+    ap.add_argument('--ver', default='12-12d')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没推的时候）')
     a = ap.parse_args()
