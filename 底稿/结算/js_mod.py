@@ -74,6 +74,7 @@ XP = ('<span class="js-r js-xp"><b class="js-rk">EXP</b><i class="js-bar" style=
 XP2 = '<span class="js-r js-xp"><b class="js-rk">EXP</b><em class="js-add">+$3</em><span class="js-why">$4</span></span>'
 YL = '<span class="js-r js-yl"><b class="js-rk">阅历</b><em class="js-add">+$3</em><span class="js-why">$4</span></span>'
 LV = '<span class="js-r js-lv"><b class="js-rk">LEVEL UP</b><i class="js-from">$3</i><em class="js-to">$4</em><span class="js-why">$5</span></span>'
+GODLV = '<span class="js-r js-lv js-gh"><b class="js-rk">神力</b><i class="js-from">$3</i><em class="js-to">$4</em><span class="js-why">$5</span></span>'
 BK = '<span class="js-r js-bk"><b class="js-rk">位阶突破</b><i class="js-from">$3</i><em class="js-to">$4</em><span class="js-why">$5</span></span>'
 SK = '<span class="js-r js-sk" data-k="$1" data-to="%s"><b class="js-rk">$4</b><i class="js-from">%s</i><em class="js-to">%s</em><span class="js-why">%s</span></span>'
 GEN = '<span class="js-r js-g" data-k="$1"><b class="js-rk">$4</b><span class="js-why">$5</span></span>'
@@ -118,6 +119,8 @@ def regexes(css_url):
         rx('/' + row('阅历') + NAME + r' · \+? ?(\d{1,9})[^<·\d]{0,8}' + TAIL + E + '/g', P(YL)),
         # 升级、位阶突破
         rx('/' + row('升级') + NAME + r' · (?:LVL|Lv\.|Lv|等级|) ?(\d{1,3}) ?→ ?(?:LVL|Lv\.|Lv|) ?(\d{1,3})(?:级|)' + TAIL + E + '/g', P(LV)),
+        # 12-12 成神以后 LVL 停在 300，升的是神力（骨架：神力 n 档，EXP 积累的是下一级神力）：神力 5→6、神力 5级→6级、神力 燃火·6→燃火·7、LVL 300｜神力 5→6
+        rx('/' + row('升级') + NAME + r' · (?:LVL ?300 · |)(?:神力|GH)[ ：:]{0,2}([^<→]{1,12}?) ?→ ?(?:神力|GH|) ?([^<]*?)' + TAIL + E + '/g', P(GODLV)),
         rx('/' + row('突破') + NAME + r' · ([^<→]*?) ?→ ?([^<]*?)' + TAIL + E + '/g', P(BK)),
         # 属性：一行里几项，先整格收下，再一项一项认（STR 46→48，或者 STR +2）
         rx('/' + row('属性') + NAME + r' · ([^<]*)' + E + '/g', P('<span class="js-r js-at">$3<i class="js-ae"></i></span>')),
@@ -265,6 +268,7 @@ CSS = r'''/* 结算（模组）：正文底下一张结算卡（题头徽画、�
 @S@ .js-to{font-family:var(--fm-serif,serif);font-size:24px;font-weight:800;line-height:1.1;color:#fff3cc;text-shadow:0 0 14px rgba(243,210,127,.7)}
 @S@ .js-lv .js-from::before{content:"LVL ";font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;letter-spacing:.12em;color:var(--js-ink2)}
 @S@ .js-lv .js-why,@S@ .js-bk .js-why{flex:1 1 180px;color:#d8d0bd}
+@S@ .js-lv.js-gh .js-from::before{content:none}
 @S@ .js-bk{--i:@I_突破@;background:linear-gradient(90deg,rgba(190,170,255,.26),rgba(243,210,127,.16) 50%,transparent);box-shadow:inset 0 0 0 1px rgba(214,196,255,.5),0 0 18px rgba(170,150,255,.18)}
 @S@ .js-bk .js-from{font-size:14.5px}
 @S@ .js-bk .js-to{font-size:19px;letter-spacing:.06em}
@@ -447,7 +451,7 @@ def art_urls(local):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--push', action='store_true')
-    ap.add_argument('--ver', default='12-12')
+    ap.add_argument('--ver', default='12-12b')
     ap.add_argument('--local', action='store_true', help='样式地址写成本地文件名，给 render.mjs 测')
     ap.add_argument('--noart', action='store_true', help='不带美术（图还没出的时候）')
     a = ap.parse_args()
