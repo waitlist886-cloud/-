@@ -16,5 +16,18 @@
   "from": 2,
   "to": 11034,
   "file": "tree/strife.html"
+ },
+ "moon": {
+  "book": "moon",
+  "from": 1,
+  "to": 10081,
+  "file": "tree/moon.html"
+ },
+ "moon_s1": {
+  "book": "strife",
+  "from": 1,
+  "to": 1,
+  "off": 10080,
+  "file": "tree/moon.html"
  }
 }

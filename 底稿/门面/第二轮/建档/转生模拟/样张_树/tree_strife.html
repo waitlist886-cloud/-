@@ -1036,7 +1036,7 @@ const chips = (n) => {
   if (n.tier) o.push(`<span class="chip star">${n.tier}</span>`);
   for (const [k, nm] of STAT) if (n.st && n.st[k]) o.push(`<span class="chip st"><i>${k}</i>${nm}+${n.st[k]}</span>`);
   for (const s of n.sk || []) o.push(`<span class="chip sk"><i>会</i>${esc(s)}</span>`);
-  for (const p in n.mk || {}) o.push(`<span class="chip mk"><i>痕</i>${esc(p)}${n.mk[p] > 1 ? '×' + n.mk[p] : ''}</span>`);
+  for (const p in n.mk || {}) o.push(`<span class="chip mk"><i>痕</i>${esc(PNM(p))}${n.mk[p] > 1 ? '×' + n.mk[p] : ''}</span>`);
   if (n.miao) o.push(`<span class="chip p">苗·${({ fire: '火', light: '光', wind: '风', dark: '暗', ear: '耳', nose: '鼻', hand: '手', earth: '地', beast: '兽', mind: '记', body: '身', heart: '人' })[n.miao]}</span>`);
   if (n.xp >= 2) o.push(`<span class="chip st">阅历+${n.xp}</span>`);
   for (const x of String(n.ox || '')) if (OX_CN[x]) o.push(`<span class="chip ox ox-${x}">${OX_CN[x]}</span>`);

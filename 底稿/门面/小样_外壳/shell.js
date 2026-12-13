@@ -2648,7 +2648,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     const m = ev.data || {};
     if (m.aldran !== 1 || !TREE.fr || ev.source !== TREE.fr.contentWindow) return;
     if (m.t === 'tree-ready') {
-      try { TREE.fr.contentWindow.postMessage({ aldran: 1, t: 'tree-init', site: BS.m.site || '', year: BS.vis === 'now' ? 1001 : oyear(), state: F._treeState || null }, '*'); } catch (e) {}
+      try { TREE.fr.contentWindow.postMessage({ aldran: 1, t: 'tree-init', site: BS.m.site || '', year: BS.vis === 'now' ? 1001 : oyear() + (((treeEra() || {}).off) || 0), book: BS.book, state: F._treeState || null }, '*'); } catch (e) {}
       const v = TREE.el.querySelector('.bx-tree-veil'); if (v) setTimeout(() => v.classList.add('off'), 300);
     } else if (m.t === 'tree-cancel') { if (m.state) F._treeState = m.state; closeTree(); if (BS.mode === 'gate') speak(LINES.gate.in); }
     else if (m.t === 'tree-done' && m.p) { closeTree(); applyTree(m.p); }
@@ -2712,8 +2712,9 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     if (p.guar && (S9.cols || []).includes('谁担保')) F.sheet['谁担保'] = p.guar;
     if (isGoldSoul() && p.gold && p.goldGod) { const g = godsNow().find((x) => x.n === p.goldGod && !x.off); if (g) F.goldN = g.n; }
     if (p.weapon) F.weapon = p.weapon;
+    if (p.style) F.style = p.style; if (p.marts) F.marts = p.marts; if (p.school) F.school = p.school;          // 12-13 月银纪那一页：风格（这一手在这一段的叫法）、法门、哪一家教的；别的纪的树不交这几样
     if (p.wish) { if ((WISH[BS.book] || []).concat(WISH_ALL).some((w) => w[0] === p.wish)) { F.wishPick = p.wish; F.wish = ''; } else { F.wish = p.wish; F.wishPick = ''; } }
-    F._pre = { 2: 1, 5: 1, 6: 1, 8: 1, 9: 1 }; if (F.path) F._pre[7] = 1; if (isGoldSoul() && p.gold) F._pre[4] = 1; if (p.wish) F._pre[10] = 1;
+    F._pre = { 2: 1, 5: 1, 6: 1, 8: 1, 9: 1 }; if (F.path || p.style || p.marts) F._pre[7] = 1; if (isGoldSoul() && p.gold) F._pre[4] = 1; if (p.wish) F._pre[10] = 1;
     // 树里都定了：一步一步标成走过了，直接到铸印那一页对一遍（哪一步还缺东西就停在那一步）；铸印那一页点哪一栏都回得去
     for (let n = 1; n <= 10; n++) markDone(n);
     F._max = 11;
