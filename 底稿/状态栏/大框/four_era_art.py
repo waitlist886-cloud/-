@@ -106,6 +106,9 @@ def _page(era, f, src):
 MAZE_BORROW = {'玛丽贝尔': 'q1_maribel', '露希亚': 'q6_lucia', '桑托': 'q6x_santo'}
 
 
+BARE = '（真容）'
+
+
 def people():
     """[(纪, 名字, 键, 这一页从哪年起, 凝名以后的那一套)]"""
     out = []
@@ -118,7 +121,7 @@ def people():
                     continue
                 nm = re.split(r'[·（(]', e['name'])[0].strip()
                 if e['en'].endswith('_bare'):
-                    nm += '（真容）'       # 诺伦摘了盔的那一套，模型写 立绘:诺伦（真容） 才露
+                    nm += BARE           # 诺伦摘了盔的那一套，模型写 立绘:诺伦（真容） 才露（这一句写在她的旅伴条和凡世至强条的裁定锁里，12-12 才补上）
                 out.append((era, nm, e['en'], _page(era, f, e.get('src', '')), str(e.get('legend')) == 'True'))
     roster = json.load(open(os.path.join(HERE, 'roster.json'), encoding='utf-8'))
     for k, en in roster.items():
@@ -272,8 +275,18 @@ def people_css(w, log):
             legend = [v for v in here if v[1] and v not in plain[:1]]
             hi = (starts[i + 1] - 1) if i + 1 < len(starts) else END[era]
             sc = scope(era) if i == 0 else scope(era, s, hi)
-            w('%s %s{%s}' % (sc, keysel([nm]), por_vals(plain[0][2])))
+            keys = [nm]
+            if nm.endswith(BARE):
+                keys.append(nm[:-len(BARE)] + '(真容)')     # 12-12 半角括号也认（原来写成半角的，同行卡和浮栏上连戴盔那一套都不出）
+            w('%s %s{%s}' % (sc, keysel(keys), por_vals(plain[0][2])))
             n_rule += 1
+            if nm.endswith(BARE):
+                # 12-12 玩家问诺伦有没有摘了盔的立绘。同行卡、浮栏照 §角色 那一行的 立绘: 认，对话框和检定头像照名字认，
+                # 认到的总是戴盔那一套。同行卡上写着真容那一套的回复里，这个人的对话框、检定头像跟着换。
+                # 多挂的这一个条件在每条回复自己的外壳上（跟守门同一个元素），不跨回复；权重比照名字认的那一条高，先后不论
+                w('%s %s{%s}' % (sc.replace(R, R + ':has(%s)' % keysel(keys, '.sz-npc'), 1),
+                                 keysel([nm[:-len(BARE)]], ':is(.sz-say,.jg-w)'), por_vals(plain[0][2])))
+                n_rule += 1
             if len(plain) > 1:
                 log.append('同一页两套都不是传奇，只用了头一套：%s %s' % (nm, [v[2] for v in plain]))
             if legend:
