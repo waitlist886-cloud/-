@@ -65,16 +65,21 @@
   "src": "异界来客",
   "sex": "m",
   "tier": "youth",
-  "who": "Sora, one half of the undefeated gaming pair Blank, a human young man summoned from another world, an adult of about eighteen: tall and gangly, long-limbed and thin from never exercising. Messy, unruly dark brown hair, nearly black, sticking out at all angles. Red-brown eyes with permanent dark circles under them. Human ears, no jewellery and no glasses. He always keeps a deck of playing cards at hand. Hopeless and tongue-tied with strangers when his little sister is not beside him; with her, a cocky, theatrical schemer with the presence of a born commander who reads people like an open book.",
-  "face": "FACE, as in the references: a young man's face of about eighteen: narrow, slightly droopy eyes of red-brown with dark shadows beneath them; thin brows; a sharp nose; a confident, crooked smirk. Pale skin, NOT tanned. ",
-  "build": "Tall and gangly: narrow shoulders, long thin arms and legs, a slightly hunched posture. ",
-  "palette": "white, black, red, a little gold",
-  "casual": "His signature look in local cloth: a loose white linen short-sleeved tunic-shirt with a single red heart stitched on the chest, no lettering; over it a short black jacket with red lining, open; slim black trousers and black leather shoes with red laces. He fans a hand of playing cards in one hand, the other in his pocket, a cocky, crooked smirk.",
-  "private": "At home with his sister: a baggy grey long-sleeved wool shirt, loose black trousers and soft socks, the hair a mess. He holds a small folded wooden chess board in dark and light squares (western chess, NOT a go board, no round stones) under one arm and a mug in the other hand, a sleepy, satisfied look.",
-  "battle": "As the commander of a game: a long black field coat with red lining and a stand collar, closing down the front with buttons, over the white heart tunic, a red sash, black trousers and boots. He holds a spread of playing cards high in his left hand and points forward with his right, giving an order. A bold, theatrical, all-knowing grin.",
+  "who": "Sora, one half of the undefeated gaming pair Blank, a human young man of eighteen summoned from another world: tall, slim and lanky. Wild spiky hair of deep plum red, dark maroon-violet in the shadows and wine red in the lights, big pointed locks bursting upward and outward in every direction, shorter at the nape, one thin strand arching at the crown, pointed fringe locks between the eyes. Wine-red eyes. Human ears, no earrings, no glasses. With his little sister beside him, a cocky, theatrical schemer who reads people like an open book.",
+  "face": "FACE, as in the anime design: a fresh, handsome young man's face of eighteen with a clean pointed chin: medium, sharp, upturned wine-red eyes, only a faint shadow under the lower lid, thin straight brows, a small straight nose, a cocky grin. NOT gaunt, NOT haggard, no heavy dark eye circles, no sunken cheeks, NOT older than eighteen. Fair healthy skin. ",
+  "build": "Tall, slim and lanky, with youthful, healthy proportions; relaxed, slightly slouching posture. ",
+  "palette": "bright yellow, wine red, deep violet, indigo",
+  "casual": "Exactly his anime outfit: a loose bright-yellow short-sleeved T-shirt with dark violet collar, sleeve hems and bottom hem, printed on the chest in dark hand-brushed characters with \"I\", a red heart, and below them \"人類\"; a red wristband on one wrist and a violet one on the other; a brown belt, slim indigo trousers, pink-red lace-up shoes with white toes. One hand raised beside his face with the palm half turned, a cocky grin.",
+  "private": "At home with his sister: a loose pale-grey sweatshirt-like wool jumper with violet cuffs, loose dark trousers and soft socks. He holds a small folded wooden chess board in dark and light squares (western chess) under one arm and a mug in the other hand, a lazy, amused smile.",
+  "battle": "As the commander of a game: a long deep-violet field coat with wine-red lining worn open over the same yellow T-shirt, a small gold crown worn as an armband on the left upper arm, a brown belt, indigo trousers, dark red boots. He holds a spread of playing cards high in his left hand and points forward with his right. A bold, theatrical grin.",
   "battle_pose": "3) the commander outfit: standing tall and theatrical, the left hand holding up a fanned spread of playing cards, the right arm thrown forward with the finger pointing as he calls out a move, a bold, crooked grin; he carries no weapon. ",
-  "formal": "As the envoy of the human kind at a royal court: a black frock coat with red facings, a high collar and a straight row of gold buttons, a red waistcoat, a white shirt with a black cravat, a short red cape on one shoulder, black trousers and boots. He stands with one hand on his chest in a showy bow, a confident smile.",
-  "art": "A waist-up portrait, Sora leaning toward the viewer with a smirk, holding a single playing card up beside his face between two fingers, the red-brown eyes gleaming. Warm red light from one side, cool shadow on the other. Foreground blur: scattered tumbling playing cards and a chess piece."
+  "formal": "As a king at court who does not take it seriously: a deep-violet tailcoat with wine-red facings and gold buttons, a yellow waistcoat, a white shirt with a loosely tied dark red cravat, a short red cape on one shoulder, the small gold crown as an armband on the left upper arm, dark trousers and boots. One hand on his chest in a showy bow, a confident smile.",
+  "art": "A chest-up portrait, Sora leaning toward the viewer with a cocky grin, holding a single playing card up beside his face between two fingers, the wine-red eyes gleaming, the yellow T-shirt bright. Warm golden light from one side, violet shadow on the other. Foreground blur: tumbling playing cards and a chess piece.",
+  "refs": [
+   "k_sora_body.png",
+   "k_sora_heads.png"
+  ],
+  "ref_lead": "The LAST %d attached pictures are this exact character's official anime design: he must be instantly recognisable as that anime character. Copy the face shape, the eyes, the spiky hair silhouette, the hair colour, the build and the yellow T-shirt outfit closely; ignore their flat colouring, the red outlines, the printed captions and the background. "
  },
  {
   "name": "白",
@@ -108,7 +113,7 @@
   "private": "Resting at a campfire: a loose white linen shirt with long sleeves rolled to the elbow, a brown leather vest, black trousers and soft boots, the choker with the sun emblem at his neck. He holds a cup of warm tea in both hands, a gentle, tired smile.",
   "battle": "An Aldran adventurer's heavy kit worn his way: a fitted brown-and-white long coat over a white-gold breastplate, a white-gold pauldron on the right shoulder, brown gauntlets, a sword belt, black trousers and armoured brown boots, the sun-emblem choker at his neck. In both hands a huge straight greatsword with a broad white-steel blade, a plain straight crossguard and a small round gold sun disc at the centre of the guard, held ready at his side. A steady, burning look.",
   "formal": "At a royal ceremony: a long white dress coat with brown and gold facings, a high collar and a straight row of gold buttons, a brown sash, a short white-gold half-cape on the right shoulder, white gloves, black trousers and polished brown boots, the sun-emblem choker at his neck. He stands tall with one hand over his heart, a calm, warm smile.",
-  "art": "A waist-up portrait from slightly below, Phainon looking at the viewer with a warm, steady smile, the greatsword planted point-down before him with both hands on the hilt, the two-tone eyes bright. Golden sunrise light from behind, a soft blue fill from the front. Foreground blur: drifting golden embers and the yellow edge of his coat lining."
+  "art": "照 hsr/crop/baie.png（用户 11-05 给的卡面）的构图和光重画，提示词在 redo_phainon_art.py"
  },
  {
   "name": "贝尔·克朗尼",
