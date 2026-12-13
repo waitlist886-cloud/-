@@ -106,6 +106,11 @@ def check(path, verbose=False):
                 hard.append('%s 在第 %d 格却接在 %s 上' % (i, s, f))
         if not fr:
             hard.append('%s 没有 from' % i)
+        if not n.get('need'):
+            for f in set(fr):
+                pn = ids.get(f)
+                if pn and isinstance(pn.get('need'), dict) and pn['need'].get('race') == ['truedragon']:
+                    hard.append('%s 是寻常叶子，却接在只给真龙幼体的 %s 上：真龙那一串自己往下长，别接到寻常叶子上' % (i, f))
         for side, m in (('', n), ('b.', n.get('b') or None)):
             if m is None:
                 continue
@@ -189,8 +194,9 @@ def check(path, verbose=False):
             thin.setdefault('出生地直接长的根不到三片', []).append(Y)
         for n in N:
             if n.get('slot') in (0, 1, 2, 3, 4) and avail(n, Y):
-                ks = [k for k in kids.get(n['id'], []) if avail(k, Y) and not k.get('need')]
-                if len(ks) < 2:
+                ks = [k for k in kids.get(n['id'], []) if avail(k, Y) and (not k.get('need') or k.get('need') == n.get('need'))]
+                cnt = len(ks) + (sum(1 for k in ks if k.get('b')) if n.get('need') else 0)  # 只给某一族的一串里，两面牌算两枝
+                if cnt < 2:
                     thin.setdefault('%s（第 %d 格）往下不到两枝' % (n['id'], n['slot']), []).append(Y)
     for k, v in thin.items():
         hard.append('%s：开局 %s 年%s' % (k, '、'.join(str(x) for x in v[:6]), '……共 %d 个年份' % len(v) if len(v) > 6 else ''))
