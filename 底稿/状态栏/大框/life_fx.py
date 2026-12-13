@@ -123,6 +123,23 @@ FUNC = ('回血 回魔 回架势 止血 接骨 退烧 安眠 醒神 解乏 回�
 FUNC_CODE = {'回血': 'HP', '回魔': 'MP', '回架势': '架势'}     # 别的照名字写
 CN_N = '一二三四五六七'
 KEY_ALIAS = {'睡一夜长一截功力': '睡一夜长一岁的功力'}     # 规则层里是“一截”，方向稿和派给 Gemini 的键是“一岁的”，显示照规则层认
+# 12-13 每条特性底下再添一行白话的解释（群里千叶琉璃：“很多词条都没解释”“我做了食物，然后食物词条看不懂了”）。
+# 左边那一句是这样东西的样子（它一咬爆汁），右边 STR ++++ 是代号，都没说吃下去到底给什么。解释照规则层原话拼：
+# 吃的特性照「吃下去给多少」（给经验的三段以下少量、四五段中量、六段大量、七段海量；给潜力的一成、两三成、五成、一倍），
+# 功能特性照“一段管一顿饭的工夫，四段起管到这一仗打完，六段起管到下一回睡醒以后还剩一点”，器物照各维那半句。
+# 拼法：段那一头的规则给 --x1（经验给多少）、--x2（潜力给多少）、--x3（功能管多久）、--xn（几段），管哪一样的规则给 --ex，行尾 ::after 画出来。
+X1 = ['少量', '少量', '少量', '中量', '中量', '大量', '海量']
+X2 = ['一成', '一成', '一成', '两三成', '两三成', '五成', '一倍']
+X3 = ['管一顿饭的工夫', '管一顿饭的工夫', '管一顿饭的工夫', '管到这一仗打完', '管到这一仗打完', '睡醒以后还剩一点', '睡醒以后还剩一点']
+GEAR_SAY = {'坚': '更耐用，PV 更高', '锐': '刃器的 ATK 更高', '韧': '不容易断、不容易裂', '轻': '省负重，DV 更高', '导魔': '当法器、施法更顺', '蓄魔': '存得住魔力',
+            '绝渊': '挡渊染和残响', '共鸣': '跟主人、跟成套的东西呼应', '记忆': '记得打过什么、做过什么', '生长': '活的材料，自己会长', '静': '动静小',
+            '香': '带香气', '安眠': '睡在上头恢复得好', '耐火': '不怕火', '耐寒': '不怕冻', '耐雷': '不怕雷', '耐蚀': '不怕锈蚀', '温': '冬天暖和', '凉': '夏天凉快'}
+NEG_SAY = {'渊染': '吃多了会异化', '残响': '吃了会梦见它的过去', '诅': '被诅咒的东西做的', '躁': '吃了脾气差', '沉': '吃了犯困', '胀': '吃撑了',
+           '禁忌': '信那位神的人吃了掉信仰', '焦': '别的味道盖不掉', '毒': '别的味道盖不掉，只能解或者去掉'}
+EX_FOOD = lambda dim, pot: ('--ex:"吃一顿加%s潜力" var(--x2, "") var(--xn, "")' if pot else '--ex:"吃一顿涨%s经验" var(--x1, "") var(--xn, "")') % dim
+EX_FUNC = '--ex:var(--x3, "没写几段") var(--xn, "")'
+EX_GEAR = lambda d: '--ex:%s var(--xn, "")' % _q(GEAR_SAY[d])
+EX_NEG = lambda x: '--ex:%s var(--xn, "")' % _q('负特性' + ('｜' + NEG_SAY[x] if x in NEG_SAY else ''))
 TRAIT_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'trait_lines.json')
 
 
@@ -141,6 +158,8 @@ def _tables():
     o = []
     w = o.append
     T = trait_lines()
+    w('@R@ .sz-tr[data-k=""]{--ex:"只是风味，没写它管哪一项"}')
+    w('@R@ .sz-tr[data-k*="负"]{--ex:"负特性" var(--xn, "")}')
     said = lambda grp, key, word: (T.get(grp) or {}).get(key) or '它' + word
     known = lambda sent, code: '--es:%s;--ea:"";--ek:0;--ec:%s' % (_q(sent), _q(code))
     food = {}
@@ -151,7 +170,7 @@ def _tables():
     lv = {}
     for x, n in food.items():
         lv.setdefault(n, []).append('[data-w="%s"]' % x)
-    pm = lambda n: '--ep:"%s";--em:"%s"' % ('+' * n, '−' * n)
+    pm = lambda n: '--ep:"%s";--em:"%s";--x1:"｜%s";--x2:"｜%s";--x3:"%s";--xn:"（%s段）"' % ('+' * n, '−' * n, X1[n - 1], X2[n - 1], X3[n - 1], CN_N[n - 1])
     for n in sorted(lv):
         w('@R@ .sz-tr:is(%s){--tl:%d;--tb:block;%s}' % (','.join(lv[n]), n, pm(n)))
     # 器物的词：五段。跟食材的词、功能特性撞了的（淡香、净），只在右边写了那一维时算器物
@@ -170,17 +189,20 @@ def _tables():
         w('@R@ .sz-tr[data-k*="%s"]{--kk:0}' % t)
     # ---- 右边那一栏：写了哪一维的换成代号（原来的字收掉）
     for dim, code in CODE.items():
-        w('@R@ .sz-tr[data-k^="%s"]{--ec:%s;--kk:0;--es:"它";--ea:""}' % (dim, _q(code)))      # 表上没有的词写了哪一维的（【外酥里嫩】力量），也接成“它……”
-        w('@R@ .sz-tr[data-k^="%s潜力"]{--ec:%s;--kk:0}' % (dim, _q(code + '潜')))
+        w('@R@ .sz-tr[data-k^="%s"]{--ec:%s;--kk:0;--es:"它";--ea:"";%s}' % (dim, _q(code), EX_FOOD(dim, 0)))      # 表上没有的词写了哪一维的（【外酥里嫩】力量），也接成“它……”
+        w('@R@ .sz-tr[data-k^="%s潜力"]{--ec:%s;--kk:0;%s}' % (dim, _q(code + '潜'), EX_FOOD(dim, 1)))
     for d, code in GEAR_CODE.items():
-        w('@R@ .sz-tr[data-k^="%s"]{--ec:%s;--kk:0}' % (d, _q(code)))
+        w('@R@ .sz-tr[data-k^="%s"]{--ec:%s;--kk:0;%s}' % (d, _q(code), EX_GEAR(d)))
         w('@R@ .sz-tr[data-k^="%s"]{--es:"它";--ea:""}' % d)      # 右边写了器物那一维、词又不在表里的（【烧不穿】耐火），多半是一句形容，前头接“它”就成句
     w('@R@ .sz-tr[data-k^="负"]{--kk:0}')
     # ---- 左边那一句：先照味道词（一段一句），再照“特性名加几段”的写法（【醇厚】七段、【锐】三段，两样撞了名字的照后头这一种）
     late = []
+    grp = []       # 12-13 解释那一行：一类一条（吃的十二类、器物一维一条、功能一条、负的一条加几样单说的），排在一词一句的后头
     for dim, f1, w1, f2, w2 in FOOD:
-        for f, words, code in ((f1, w1, CODE[dim]), (f2, w2, CODE[dim] + '潜')):
-            w('@R@ .sz-tr[data-w="%s"]{--ec:%s;--es:"它带有【";--ea:"】"}' % (f, _q(code)))     # 只写了特性名、没写几段的（【清冽】精神潜力）：名字是个名词，接不成句，照旧写 它带有【清冽】
+        for pot, (f, words, code) in enumerate(((f1, w1, CODE[dim]), (f2, w2, CODE[dim] + '潜'))):
+            ex = EX_FOOD(dim, pot)
+            w('@R@ .sz-tr[data-w="%s"]{--ec:%s;--es:"它带有【";--ea:"】"}' % (f, _q(code)))
+            grp.append('@R@ .sz-tr:is(%s,[data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (','.join('[data-w="%s"]' % x for x in words.split('｜')), f, f, ex))     # 只写了特性名、没写几段的（【清冽】精神潜力）：名字是个名词，接不成句，照旧写 它带有【清冽】
             for i, x in enumerate(words.split('｜')):
                 sent = said('food', x, x)
                 w('@R@ .sz-tr[data-w="%s"]{%s}' % (x, known(sent, code)))
@@ -188,20 +210,30 @@ def _tables():
     for d, words in GEAR:
         code = GEAR_CODE[d]
         w('@R@ .sz-tr[data-w="%s"]{--ec:%s}' % (d, _q(code)))
+        gsel = ['[data-w="%s"]' % d, '[data-w^="%s"][data-w$="段"]' % d]
         for i, x in enumerate(words.split('｜')):
             key = x if x not in food else d + '·' + x
             sent = said('gear', KEY_ALIAS.get(key, key), x)
             sel = '[data-w="%s"]' % x if x not in clash else '[data-w="%s"][data-k^="%s"]' % (x, d)
             w('@R@ .sz-tr%s{%s}' % (sel, known(sent, code)))
+            gsel.append(sel)
             if d not in FUNC:       # 【安眠】三段 这种写法床和饭都会用，分不出是哪一样，照功能特性那一句（它带来安眠）；床的五句只认味道词
                 late.append('@R@ .sz-tr:is([data-w="%s"][data-k*="%s段"],[data-w="%s%s段"]){%s}' % (d, CN_N[i], d, CN_N[i], known(sent, code)))
+        grp.append('@R@ .sz-tr:is(%s){%s}' % (','.join(gsel), EX_GEAR(d)))
     for d in ('耐火', '耐寒', '耐雷', '耐蚀', '温', '凉'):
         w('@R@ .sz-tr:is([data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (d, d, known(said('gear_plain', d, d), GEAR_CODE[d])))
+        grp.append('@R@ .sz-tr:is([data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (d, d, EX_GEAR(d)))
     for x in FUNC:
         w('@R@ .sz-tr:is([data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (x, x, known(said('func', x, x), FUNC_CODE.get(x, x))))
     for x in NEG:
         w('@R@ .sz-tr:is([data-w="%s"],[data-w^="%s"][data-w$="段"]){%s}' % (x, x, known(said('neg', x, x), x)))
+    two = lambda xs: ','.join('[data-w="%s"],[data-w^="%s"][data-w$="段"]' % (x, x) for x in xs)
+    grp.append('@R@ .sz-tr:is(%s){%s}' % (two(FUNC), EX_FUNC))
+    grp.append('@R@ .sz-tr:is(%s){--ex:"负特性" var(--xn, "")}' % two(NEG))
+    for x in NEG_SAY:
+        grp.append('@R@ .sz-tr:is(%s){%s}' % (two([x]), EX_NEG(x)))
     o += late
+    o += grp
     w('@R@ .sz-tr:is(%s,[data-k*="负"]){--tc:#c8544a;--tw:#ee8a7c}' % ','.join('[data-w="%s"]' % x for x in NEG))
     w('@R@ .sz-tr:is(%s,[data-k*="负"])>i::after{content:var(--em, "−")}' % ','.join('[data-w="%s"]' % x for x in NEG))
     w('@R@ .sz-tr[data-k*="稀有"]{--kk:1;--ec:""}')     # 稀有的那一栏照原样写出来（带一颗星）
@@ -269,6 +301,9 @@ CSS = r'''
 @R@ .sz-tr>small::before{content:var(--ec, "");font-size:11.5px;letter-spacing:.05em;color:#d9cfb6}
 @R@ .sz-tr>i{font-style:normal;font-size:13px;font-weight:700;line-height:1;letter-spacing:.03em;color:var(--tc);white-space:nowrap}
 @R@ .sz-tr>i::after{content:var(--ep, "")}
+/* 12-13 每条底下一行白话的解释（--ex 由下面那张表给；没有的是空的，不占地方） */
+@R@ .sz-tr::after{content:var(--ex, "");grid-column:1 / -1;margin-top:-1px;font-size:11.5px;line-height:1.5;letter-spacing:.02em;color:#a9a08a;overflow-wrap:anywhere}
+@R@ .sz-tr[data-k*="稀有"]::after{content:""}
 @R@ .sz-tr[data-k*="稀有"]>b{color:#fff3cf!important;text-shadow:0 0 6px rgb(255 214 120 / .9), 0 0 14px rgb(240 170 60 / .55)}
 @R@ .sz-tr[data-k*="稀有"]>small{color:#f6d68a}
 @R@ .sz-tr[data-k*="稀有"]>small::before{content:"";display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:#f6d68a;-webkit-mask:@SPARK@ center/contain no-repeat;mask:@SPARK@ center/contain no-repeat;animation:ml-tw 2.4s ease-in-out infinite}
