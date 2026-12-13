@@ -2625,7 +2625,7 @@ ${STAR_KINDS.map(qkStarHTML).join('')}
     }
     try { html = await preGet(src); }          // 12-05 1001 那一页载入页一开就取进内存（build_gate 第二层头一个）
     catch (e) { flashErr('那一棵树没能加载出来（' + (e && e.message ? e.message : '取不到') + '），先走常规建档。'); return; }
-    html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(absA('tree/')).split('@@EMBED@@').join('1');
+    html = html.split('@@BX@@').join(absA('assets/bx/')).split('@@TR@@').join(TE ? src.replace(/[^/]*$/, '') : absA('tree/')).split('@@EMBED@@').join('1');          // 12-13 别纪的树页连它的底图都在 front_tree 那一段：照这一页实际取的地址找同一个文件夹
     // 12-05 叶子画在图床上另放几段（front_leaf_<段>，deploy_front.py 推完写 data/leaf_cdn.json：{repo, parts: {l1: 提交, …}}）：
     //   外壳在图床上时把 assets/bx/ 那一截的提交号换成那一段的；本地（地址里没有 gh/…@提交）各段都照本地的 assets/bx/ 取
     try {

@@ -1397,6 +1397,8 @@ def extra_patches(E):
                 ("ET('pl') + '：' + P.n", "ET('pl') + '：' + PNM(P.n)", 1),
                 ("命路缘起：${P.n}", "命路缘起：${PNM(P.n)}", 1),
                 ("命路：${P.n}，落地以后", "命路：${PNM(P.n)}，落地以后", 1)]
+        if E.get('key') == 'bronze':          # 12-13 山铜纪：叶子牌上“痕”那一枚小签也过 PNM（862 年以前不露“铁律”）；纷争纪、月银纪在各自那一档里换
+            out += [("<i>痕</i>${esc(p)}", "<i>痕</i>${esc(PNM(p))}", 1)]
     if E.get('e18_tief') is not None:          # 纷争纪
         out += [('src="img/map_now.webp"', 'src="${MAPD}${MAPI()}"', 1),
                 ("GOLD.map((g) =>", "GOLD.filter(yOk).map((g) =>", 1),

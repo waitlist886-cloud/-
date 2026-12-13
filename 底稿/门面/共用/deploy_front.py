@@ -51,8 +51,10 @@ for sg in leaf_seg.SEGS:
     UNITS['front_leaf_' + sg] = {'src': '小样_外壳', 'take': ['assets/bx/leaf_*'], 'skip': ['*/_*'], 'pick': (lambda s: (lambda rel: leaf_seg.seg_of_file(rel) == s))(sg)}
 # 各纪的前半生树页（12-10）：tree/ 下除了 1001 那一页（index.html，载入页预载它）以外的 *.html 另放一段 front_tree，外壳那一段不带。
 #   推完把它的提交号写进 小样_外壳/data/tree_cdn.json（跟着外壳走，openTree 开别纪的树时照它换地址）。只改了别纪的树页也要连外壳一起推、再挪指针。
-_ERA_TREE = lambda rel: fnmatch.fnmatch(rel, 'tree/*.html') and rel != 'tree/index.html'
-UNITS['front_tree'] = {'src': '小样_外壳', 'take': ['tree/*.html'], 'skip': ['*/_*'], 'pick': _ERA_TREE}
+# 12-13 别纪树页的底图（tree/map_<纪>*.webp）也跟着树页进 front_tree：外壳那一段贴着镜像一个包 50 MB 的线，再添底图就过了。
+# 留在外壳里的只有 1001 那一页和它的底图 map_now.webp。
+_ERA_TREE = lambda rel: rel.startswith('tree/') and rel not in ('tree/index.html', 'tree/map_now.webp')
+UNITS['front_tree'] = {'src': '小样_外壳', 'take': ['tree/*'], 'skip': ['*/_*'], 'pick': _ERA_TREE}
 UNITS['front_shell'] = {'src': '小样_外壳', 'take': ['index.html', 'shell.js', 'shell.css', 'old1001.html', 'common/*', 'data/*', 'assets/*', 'tree/*'], 'skip': ['local.html', '*/_*', 'common/assets/lib/plates/*', 'assets/bgm/*', 'assets/bx/leaf_*'],
                         'pick': lambda rel: not _ERA_TREE(rel)}
 for b, d in BOOKS.items():
