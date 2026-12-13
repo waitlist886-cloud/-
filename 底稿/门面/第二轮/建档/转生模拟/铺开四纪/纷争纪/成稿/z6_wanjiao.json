@@ -784,6 +784,11 @@
   },
   {
    "id": "C4",
+   "not": {
+    "race": [
+     "tiefling"
+    ]
+   },
    "slot": 4,
    "from": [
     "c3a",
@@ -843,6 +848,11 @@
   },
   {
    "id": "y7520",
+   "not": {
+    "race": [
+     "tiefling"
+    ]
+   },
    "slot": 4,
    "from": [
     "a3a",
@@ -887,6 +897,11 @@
   },
   {
    "id": "y_ask",
+   "not": {
+    "race": [
+     "tiefling"
+    ]
+   },
    "slot": 4,
    "from": [
     "a3a",

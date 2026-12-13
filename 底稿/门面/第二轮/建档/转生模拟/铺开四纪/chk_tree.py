@@ -200,6 +200,24 @@ def check(path, verbose=False):
                     thin.setdefault('%s（第 %d 格）往下不到两枝' % (n['id'], n['slot']), []).append(Y)
     for k, v in thin.items():
         hard.append('%s：开局 %s 年%s' % (k, '、'.join(str(x) for x in v[:6]), '……共 %d 个年份' % len(v) if len(v) > 6 else ''))
+    # 叶子可以带 not（写法跟 need 一样，眼下只认 race）：被排除的那一族那一条走法再走一遍，往下还够不够两枝。
+    # 不算硬问题（排除以后不够枝是牌面的事，交主会话定），另列在 race_thin 里；没有 not 的树一个字不变。
+    race_thin = {}
+    for R in sorted({r for n in N for r in ((n.get('not') or {}).get('race') or [])}):
+        out = lambda m: R in ((m.get('not') or {}).get('race') or []) or (isinstance(m.get('need'), dict) and m['need'].get('race') and R not in m['need']['race'])
+        for Y in Ys:
+            roots = [n for n in N if n['slot'] == 0 and avail(n, Y) and not out(n) and (not n.get('need') or R in (n['need'].get('race') or []))
+                     and any(f.startswith('p_') for f in n.get('from', []))]
+            if len(roots) < 3:
+                race_thin.setdefault('%s：出生地直接长的根不到三片' % R, []).append(Y)
+            for n in N:
+                if n.get('slot') in (0, 1, 2, 3, 4) and avail(n, Y) and not out(n):
+                    ks = [k for k in kids.get(n['id'], []) if avail(k, Y) and not out(k) and (not k.get('need') or k.get('need') == n.get('need'))]
+                    cnt = len(ks) + (sum(1 for k in ks if k.get('b')) if n.get('need') else 0)
+                    if cnt < 2 and any(R in ((k.get('not') or {}).get('race') or []) for k in kids.get(n['id'], [])):
+                        race_thin.setdefault('%s：%s（第 %d 格）去掉排除的枝以后往下不到两枝' % (R, n['id'], n['slot']), []).append(Y)
+    for k, v in race_thin.items():
+        look.append('排除｜%s：开局 %s 年%s' % (k, '、'.join(str(x) for x in v[:6]), '……共 %d 个年份' % len(v) if len(v) > 6 else ''))
     # 第 5 格都走得到
     for n in N:
         if n.get('slot') == 5 and not any(avail(n, Y) for Y in Ys):
@@ -227,9 +245,13 @@ def main():
         print('%s　%d 片　硬 %d　看 %d　养大人家的根 %d 种　窗 %s' % (pid, n, len(hard), len(look), len(orgs), d.get('years')))
         for h in hard:
             print('  硬｜' + h)
+        for h in look:
+            if h.startswith('排除｜'):
+                print('  ' + h)
         if v:
             for h in look:
-                print('  看｜' + h)
+                if not h.startswith('排除｜'):
+                    print('  看｜' + h)
     print('合计：%d 棵，硬问题 %d' % (len(files), tot))
 
 

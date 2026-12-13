@@ -753,6 +753,11 @@
   },
   {
    "id": "F4",
+   "not": {
+    "race": [
+     "tiefling"
+    ]
+   },
    "slot": 4,
    "from": [
     "f3a",

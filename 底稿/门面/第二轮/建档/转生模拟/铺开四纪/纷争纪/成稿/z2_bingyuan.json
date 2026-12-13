@@ -804,6 +804,11 @@
   },
   {
    "id": "r4f",
+   "not": {
+    "race": [
+     "tiefling"
+    ]
+   },
    "slot": 4,
    "from": [
     "r3a",

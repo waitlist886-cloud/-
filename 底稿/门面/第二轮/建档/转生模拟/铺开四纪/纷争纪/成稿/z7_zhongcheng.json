@@ -804,6 +804,11 @@
   },
   {
    "id": "feast",
+   "not": {
+    "race": [
+     "tiefling"
+    ]
+   },
    "slot": 4,
    "from": [
     "a3a",

@@ -15,7 +15,7 @@ import os
 import re
 import shutil
 
-ERA_DIR = {'maze_pre': '前传', 'bronze': '山铜纪'}
+ERA_DIR = {'maze_pre': '前传', 'bronze': '山铜纪', 'strife': '纷争纪'}
 
 
 def _read(p):
@@ -102,6 +102,8 @@ def own_pools(G, book, SYS):
 def legends_of(SHELL, E):
     """老传奇的名单（short、full、title、rose、died，年份是这一纪的）。前传照迷宫纪那一本的 legends.json；
     山铜纪那一本没有这一份，照它的图鉴（atlas.json 里在哪几页是传奇）和 life.json（哪一年到传奇、哪一年死）推"""
+    if E.get('legends') == 'strife_list':
+        return strife_legends(SHELL, E)
     if E.get('legends') != 'bronze_atlas':
         return json.load(io.open(os.path.join(SHELL, '..', '小样_迷宫纪书', 'legends.json'), encoding='utf-8'))['legends']
     BK = os.path.join(SHELL, '..', '小样_山铜纪书', 'data')
@@ -127,10 +129,53 @@ def legends_of(SHELL, E):
     return out
 
 
+STRIFE_KINGS = {'诺伦·晨曦', '乌尔德·缪恩米洛', '诗蔻蒂·罗森戴尔', '薇儿丹蒂·岚身'}          # 四位开国之君不当“老传奇捡回去的孩子”的人选（纪元表第十一节）
+
+
+def strife_legends(SHELL, E):
+    """纷争纪：名单照 tools/strife_legends.py 的 L（名号·名字、族、起头那一张、末一张），到传奇、死的年份先照 小样_纷争纪书/data/life.json，
+    那里没有的照牌的年份（strife.json 的 eras[].years）"""
+    import runpy
+    root = os.path.normpath(os.path.join(SHELL, '..', '..', '..'))
+    L = runpy.run_path(os.path.join(root, 'tools', 'strife_legends.py'), run_name='strife_legends')['L']
+    BK = os.path.join(SHELL, '..', '小样_纷争纪书', 'data')
+    cards = json.load(io.open(os.path.join(BK, 'strife.json'), encoding='utf-8'))['eras']
+    LF = json.load(io.open(os.path.join(BK, 'life.json'), encoding='utf-8'))['people']
+    AT = {p['n'] for p in json.load(io.open(os.path.join(BK, 'atlas.json'), encoding='utf-8'))['people']}
+    win = []
+    for e in cards:
+        y = e['years']
+        nums = [int(x) for x in re.findall(r'\d+', y)]
+        if y.startswith('元年'):
+            a, b = 1, (nums[-1] if nums else 1)
+        else:
+            a, b = nums[0], (E['to'] if '山铜纪' in y else nums[-1])
+        win.append((a, b))
+    out = []
+    for nm, race, c0, c1 in L:
+        base = re.sub(r'（[^）]*）', '', nm)
+        parts = base.split('·')
+        if base in LF or base in AT or len(parts) == 1:
+            title, full = '', base
+        else:
+            title, full = parts[0], '·'.join(parts[1:])
+        if full in STRIFE_KINGS:
+            continue
+        lf = LF.get(full) or {}
+        kr = [y - E['abs'] for y, k in lf.get('k') or [] if k == '传奇']
+        rose = kr[0] if kr else win[c0 - 1][0]
+        died = (lf['d'] - E['abs']) if lf.get('d') else (None if c1 is None else win[c1 - 1][1])
+        if died is not None and died >= E['to']:
+            died = None
+        out.append({'short': full.split('·')[0], 'full': full, 'title': title or '传奇', 'rose': rose, 'died': died, 'race': race})
+    return out
+
+
 def run(G, key):
     HERE, SHELL, NL, js = G['HERE'], G['SHELL'], G['NL'], G['js']
     ED = os.path.normpath(os.path.join(HERE, '..', '铺开四纪', ERA_DIR[key]))
     E = json.load(io.open(os.path.join(ED, '纪元表.json'), encoding='utf-8'))
+    BIG = E.get('big', 9999)          # 纷争纪：年份过了 9999，“没有上限”换成 99999（别的纪照旧 9999，一个字节不变）
     LIAO, GAO = os.path.join(ED, '料'), os.environ.get('ERA_GAO') or os.path.join(ED, '成稿')          # ERA_GAO：走查时拿一份试验的成稿目录顶上
     B = G['B']
     RACES = B['eras'][E['book']]['races']
@@ -220,6 +265,62 @@ def run(G, key):
             b = int(m.group(1))
         return a, b
 
+    def org_years(note):
+        first = re.split(r'[，。；（(｜]', note.strip())[0].strip()
+        m = re.match(r'^(?:只在)?\s*约?\s*(\d+)\s*年?\s*(?:到|至)\s*约?\s*(\d+)', first)
+        if m:
+            return int(m.group(1)), int(m.group(2))
+        m = re.match(r'^到\s*约?\s*(\d+)', first)
+        if m:
+            return None, int(m.group(1))
+        if re.match(r'^约?\s*\d', first):
+            return years_of(first)
+        return None, None
+
+    def e18_cond(pl, S):
+        """纷争纪的十八岁那一刻：[起, 止, 一句, 条件]；条件是 {'race': […]} 或 {'sub': […]}，空的是这一处谁都算"""
+        got = []
+        SUBN = sorted({s for v in SUBS.values() for s in v}, key=len, reverse=True)
+        for ln in _sec(S, '十八岁那一刻').splitlines():
+            m = re.match(r'^- ([^：:]{1,24})[：:](.+)$', ln.strip())
+            if not m:
+                continue
+            head, txt = m.group(1).strip(), re.sub(r'\s+', '', _noparen(m.group(2))).replace('★', '').strip('，；。 ')
+            BADW = r'卡里没写|不编|拿不准|主会话|纪元表|引擎|倾向写|照留|叶子'
+            if re.search(BADW, txt):          # 一句里夹着写给人看的话：去掉那几句，剩下的照收
+                txt = ''.join(x for x in re.split(r'(?<=。)', txt + '。') if x and not re.search(BADW, x)).strip('，；。 ')
+            if len(txt) < 3:
+                REP['e18'].append((pl, '读着是写给人看的话，没收：' + ln.strip()[:50]))
+                continue
+            if _noparen(head).strip() in ('全程', '全窗', '全段', '全纪') or head.startswith(('照', '或者')):
+                got.append([-9999, BIG, txt + '。', {}])
+                continue
+            a, b = years_of(head)
+            h0 = _noparen(head)
+            cond = {}
+            rr = [k for k, v in RN.items() if k in h0 and len(k) >= 2]
+            if '生角' in h0:
+                rr.append('魔族')
+            ss = [x for x in SUBN if x in h0 or (len(x) >= 3 and re.sub(r'(的孩子|的人家|的|家)$', '', h0) and x.startswith(re.sub(r'(的孩子|的人家|的|家)$', '', h0)))]
+            if re.match(r'^(墙那边|营里|魔族那边|魔族那一边)', h0):
+                cond['race'] = ['demon', 'tiefling']
+            elif re.match(r'^墙这边', h0):
+                cond['race'] = [x for x in ALLR if x not in ('demon',)]
+            elif ss:
+                cond['sub'] = ss[:1]
+            elif rr:
+                rk = sorted({RN[x] for x in rr})
+                cond['race'] = rk
+            if a is None and b is None and not cond:
+                REP['e18'].append((pl, '头一截不是年份、也不是族和支系，没收：' + ln.strip()[:50]))
+                continue
+            a = a if a is not None else -9999
+            b = b if b is not None else BIG
+            if cond:
+                REP['e18'].append((pl, '照%s收：%s' % ('支系 ' + '、'.join(cond['sub']) if cond.get('sub') else '族 ' + '、'.join(cond['race']), ln.strip()[:50])))
+            got.append([a, b, txt + '。', cond])
+        return got
+
     # ---------------- 地图上的钉：era_map 那一纪的 map_<纪>.json（跟 1001 同一张底图、同一套坐标） ----------------
     EM = os.path.normpath(os.path.join(SHELL, '..', '..', '状态栏', '大框', 'era_map'))
     MAPJ = json.load(io.open(os.path.join(EM, 'map_%s.json' % E['book']), encoding='utf-8'))
@@ -256,7 +357,7 @@ def run(G, key):
         if o['L'] in keep_L:
             o2 = dict(o)
             if o['L'] == 'sub' and (o2.get('sub') in SUBFROM or o2.get('sub') in SUBTO):
-                o2['ys'] = [SUBFROM.get(o2['sub'], -9999), SUBTO.get(o2['sub'], 9999)]
+                o2['ys'] = [SUBFROM.get(o2['sub'], -9999), SUBTO.get(o2['sub'], BIG)]
             NODES.append(o2)
         elif o['L'] == 'blood' and o['id'] in E['blood_keep']:
             o2 = dict(o)
@@ -268,7 +369,7 @@ def run(G, key):
             if var:          # 山铜纪：这一纪的说法，照开局年份分几段（头一段用原来的 id）
                 for j, (a, b, d) in enumerate(var):
                     o3 = dict(o2, d=d, id=o['id'] if j == 0 else '%s%d' % (o['id'], j + 1))
-                    if (a, b) != (-9999, 9999):
+                    if (a, b) != (-9999, BIG):
                         o3['ys'] = [a, b]
                     NODES.append(o3)
                 continue
@@ -295,9 +396,24 @@ def run(G, key):
                 o['id'], o['d'] = 's_%s_%d' % (rk, j), sb.get('note') or o.get('d', '')
                 o.pop('ys', None)
                 if sb.get('from') is not None or sb.get('to') is not None:
-                    o['ys'] = [sb.get('from') if sb.get('from') is not None else -9999, sb.get('to') if sb.get('to') is not None else 9999]
+                    o['ys'] = [sb.get('from') if sb.get('from') is not None else -9999, sb.get('to') if sb.get('to') is not None else BIG]
+                for q, (a0, b0_, t0, d0) in enumerate((E.get('sub_alias') or {}).get(sb['name']) or []):          # 纷争纪：系名叫开以前照样子叫
+                    o2 = dict(o, id='s_%s_%d%s' % (rk, j, chr(97 + q)), t=t0, d=d0, ys=[a0, b0_])
+                    new.append(o2)
+                    lo, hi = o.get('ys') or [-9999, BIG]
+                    o['ys'] = [max(lo, b0_ + 1), hi]
                 new.append(o)
         NODES[at:at] = new
+    for o in [o for o in NODES if o['L'] == 'race']:          # 纷争纪：哪一族哪几年长得出（真龙幼体 200 到 296），叫法哪一年起（提夫林 1051 起）
+        rk = o.get('race')
+        if rk in (E.get('race_ys') or {}):
+            o['ys'] = list(E['race_ys'][rk])
+        if rk in (E.get('race_alias') or {}):
+            y1, t0, d0 = E['race_alias'][rk]
+            lo, hi = o.get('ys') or [-9999, BIG]
+            NODES.insert(NODES.index(o), dict(o, id=o['id'] + '_a', t=t0, d=d0, ys=[lo, y1 - 1]))
+            o['ys'] = [max(lo, y1), hi]
+    MIAO_OK = set(G.get('MIAO', {}).values()) | {'fire', 'light', 'wind', 'dark', 'ear', 'nose', 'hand', 'earth', 'beast', 'mind', 'body', 'heart'}
     # 生月：一月一样事，年份不到的那一句换成这个月的节（照出生那一年 = 开局年份 − 18 算）
     mo0 = {o['id']: o for o in OUT0 if o['L'] == 'month'}
     if E.get('month_fmt'):          # 山铜纪：挂节不挂神；一月几段（出生那一年的窗），东西两套（西边照魔族那一边的节，出生地认出来以后再挂 need）
@@ -306,8 +422,8 @@ def run(G, key):
                 base = mo0['mo_%d' % j]
                 for k, (ev, a, b) in enumerate(vs):
                     o = dict(base, d=E['month_fmt'] % ev, id='mo_%d%s%s' % (j, '' if side == 'e' else 'w', '' if k == 0 else chr(97 + k)))
-                    if (a, b) != (-9999, 9999):
-                        o['ys'] = [a + 18 if a > -9999 else -9999, b + 18 if b < 9999 else 9999]
+                    if (a, b) != (-9999, BIG):
+                        o['ys'] = [a + 18 if a > -9999 else -9999, b + 18 if b < BIG else BIG]
                     if E.get('months_west'):
                         MONTH_EW.append((side, o))
                     NODES.append(o)
@@ -317,7 +433,7 @@ def run(G, key):
         mk_d = lambda e: '%s。家里小神坛供%s，小名照祂的名字起个谐音。' % (e, base['god'])
         a = dict(base, d=mk_d(ev))
         if frm:
-            a['ys'] = [frm + 18, 9999]
+            a['ys'] = [frm + 18, BIG]
             b2 = dict(base, id='mo_%dx' % j, d=mk_d(fb), ys=[-9999, frm + 17])
             NODES.extend([a, b2])
         else:
@@ -327,7 +443,7 @@ def run(G, key):
     for st in G['STARS']['stars']:
         e = (st.get('eras') or {}).get(E['book'])
         if isinstance(e, dict) and (e.get('from') is not None or e.get('to') is not None):
-            SYS[str(st['id'])] = [e.get('from') if e.get('from') is not None else -9999, e.get('to') if e.get('to') is not None else 9999]
+            SYS[str(st['id'])] = [e.get('from') if e.get('from') is not None else -9999, e.get('to') if e.get('to') is not None else BIG]
     def with_ys(lst):
         out = []
         for x in lst:
@@ -358,6 +474,7 @@ def run(G, key):
     LEG = legends_of(SHELL, E)
     LEG = sorted(LEG, key=lambda r: -len(r['full']))
     ADOPT, PINS, GUIDE, XUE, PEND = {}, {}, {}, {}, []
+    DUPORG = {}
     WEST, E18_BY = [], {}
     places = []
     liao_files = sorted(f[:-3] for f in os.listdir(LIAO) if f.endswith('.md'))
@@ -403,13 +520,22 @@ def run(G, key):
         if pin:
             PINS[pl] = pin
             REP['cover'].append((pl, title, pin['land'], art[1], art[2], bool(art[0])))
+        if pl in (E.get('west_fixed') or []):          # 纷争纪：出生地单子备注写着“魔族那一边”的
+            WEST.append(pl)
+            REP['west'].append((pl, title, '出生地单子的备注写着“魔族那一边”' + ('（链船那一头是墙这边，混住）' if pl in (E.get('mix_places') or []) else '')))
         if E.get('west_kw'):          # 山铜纪：墙那边的出生地（生月挂魔族那一边的节，十八岁那一刻照西边的）
             wtxt = title + about1[:120]
             hit = [k for k in E['west_kw'] if k in wtxt]
             if hit and '墙东' not in wtxt:
                 WEST.append(pl)
                 REP['west'].append((pl, title, '标题或“这一处”头一句里有：' + '、'.join(hit)))
-        if E.get('e18_west'):          # 山铜纪：料里 ## 十八岁那一刻 一行一段，照开局年份挑
+        if E.get('e18_tief'):          # 纷争纪：头一截可以是族、支系（提夫林、暗精灵、白鸢（46 起）……），写成第四格的条件
+            got = e18_cond(pl, S)
+            if got:
+                E18_BY[pl] = got
+            else:
+                REP['e18'].append((pl, '料里没有“十八岁那一刻”，照年份档'))
+        elif E.get('e18_west'):          # 山铜纪：料里 ## 十八岁那一刻 一行一段，照开局年份挑
             got = []
             for ln in _sec(S, '十八岁那一刻').splitlines():
                 m = re.match(r'^- ([^：:]{1,24})[：:](.+)$', ln.strip())
@@ -420,14 +546,14 @@ def run(G, key):
                     REP['e18'].append((pl, '读着是写给人看的话，没收：' + ln.strip()[:50]))
                     continue
                 if '全程' in m.group(1):
-                    a, b = -9999, 9999
+                    a, b = -9999, BIG
                 else:
                     a, b = years_of(m.group(1))
                     if a is None and b is None:
                         REP['e18'].append((pl, '头一截不是年份，没收：' + ln.strip()[:50]))
                         continue
                     a = a if a is not None else -9999
-                    b = b if b is not None else 9999
+                    b = b if b is not None else BIG
                 got.append([a, b, txt + '。'])
             if got:
                 E18_BY[pl] = got
@@ -436,8 +562,19 @@ def run(G, key):
         NODES.append(P)
         places.append(pl)
         # 养大的人家：料里 ## 谁把你养大，id 照成稿里 o_ 开头的根；同 id 的照 1001 那一家给的东西
-        for ln in _sec(S, '谁把你养大').splitlines():
+        ORG_LINES = _sec(S, '谁把你养大').splitlines()
+        for li, ln in enumerate(ORG_LINES):
             m = re.match(r'^- ([a-z][a-z0-9_]*)｜(.+)$', ln.strip())
+            if m and E.get('legends') == 'strife_list' and m.group(1) == 'legend_pupil':          # 纷争纪：“点开挑：”后头一行一位写在下面几行
+                more = []
+                for ln2 in ORG_LINES[li + 1:]:
+                    if re.match(r'^- ([a-z][a-z0-9_]*)｜', ln2.strip()) or ln2.startswith('#'):
+                        break
+                    if ln2.strip().startswith('- '):
+                        more.append(ln2.strip()[2:])
+                if more:
+                    ln = ln.rstrip() + '；' + '；'.join(more)
+                    m = re.match(r'^- ([a-z][a-z0-9_]*)｜(.+)$', ln.strip())
             if not m:
                 if ln.strip().startswith('- '):
                     REP['org_bad'].append((pl, ln.strip()[:70]))
@@ -447,11 +584,18 @@ def run(G, key):
                 REP['org_bad'].append((pl, ln.strip()[:70]))
                 continue
             nm, d, note = parts[0].strip(), parts[1].strip(), '｜'.join(parts[2:]).strip()
+            nm_raw = nm
+            if E.get('org_only_name'):          # 纷争纪：“（只给真龙幼体）”写在名字的括号里，名字上不给玩家看
+                nm = _noparen(nm).replace('★', '').strip()
             if not re.search(r'\d', note):                     # 年份写在说明的括号里的，拿来当年份
                 note = ' '.join(x for x in re.findall(r'（[^（）]*）', d) if re.search(r'\d+ ?年', x)) or note
             d = _noparen(d).replace('★', '').strip()          # 出处、拿不准这些括号注不给玩家看
             base = O1001.get(ok) or {}
             o = {'id': 'o_%s__%s' % (pl, ok), 'L': 'org', 't': nm, 'd': d, 'ok': ok, 'src': 'pre'}
+            if E.get('key') == 'strife' and any(x['id'] == o['id'] for x in NODES):          # 纷争纪：一处料里墙这边、墙那边各写了一家同名的（z8_elsewhere 两家 legend_pupil），后一家另起 id，叶子两家都接
+                o['id'] += '_2'
+                DUPORG.setdefault(pl, {}).setdefault(ok, []).append(o['id'])
+                REP.setdefault('dup_org', []).append((pl, ok))
             for f in ('st', 'sk', 'mk', 'fl', 'star'):          # 人和债是 1001 那一家的，不搬
                 if base.get(f):
                     o[f] = base[f]
@@ -465,13 +609,22 @@ def run(G, key):
             nd = {'anyplace': [pl]}
             if base.get('need', {}).get('notrace'):
                 nd['notrace'] = base['need']['notrace']
-            a, b = years_of(note)
+            if E.get('key') == 'strife':          # 纷争纪：只认说明头一截写的年份（“233年起”“约 60 起”“到 168”“只在 9631 到 9752”），括号里、后半句里提到的年份不算；捡孩子那一家照各位传奇自己的
+                a, b = (None, None) if ok == 'legend_pupil' else org_years(note)
+            else:
+                a, b = years_of(note)
             if a is not None or b is not None:
-                o['ys'] = [(a if a is not None else -9999) + 12, (b if b is not None else 9999) + 12]
-                REP['org_year'].append((pl, ok, note[:50], o['ys']))
+                o['ys'] = [(a if a is not None else -9999) + 12, (b if b is not None else BIG) + 12]
+                if E.get('key') == 'strife' and yrs and (o['ys'][0] > yrs[1] or o['ys'][1] < yrs[0]):
+                    REP['org_note'].append((pl, ok, '说明头一截的年份 %s 跟这一处的窗 %s 叠不上，照全程：%s' % (o['ys'], yrs, note[:50])))
+                    o.pop('ys')
+                else:
+                    REP['org_year'].append((pl, ok, note[:50], o['ys']))
             elif re.search(r'\d', note):
                 REP['org_note'].append((pl, ok, '年份没认出来，照全程：' + note[:60]))
             m2 = re.search(r'只给([^。；，]+)', note)
+            if not m2 and E.get('org_only_name'):
+                m2 = re.search(r'只给([^。；，（）]+)', nm_raw)
             if m2:
                 rr, ssb = [], []
                 for seg in _split_top(_noparen(m2.group(1))):
@@ -489,6 +642,8 @@ def run(G, key):
                     nd['anysub'] = ssb
             elif note and not re.search(r'\d', note):
                 REP['org_note'].append((pl, ok, '没管：' + note[:60]))
+            if E.get('key') == 'strife' and ok == 'legend_pupil' and re.search(r'只在魔族|魔族林子|只挑魔族|魔族的传奇|魔族传奇', nm + d + note):
+                nd['race'] = ['demon', 'tiefling']
             o['need'] = nd
             if ok == 'legend_pupil':          # 老传奇捡回去的：料里点到的那几位（照迷宫纪那一本的传奇名单认名字，年份照他成传奇、故去的那一年挡）
                 txt = d + '；' + note
@@ -508,21 +663,49 @@ def run(G, key):
                         continue
                     k = r['full']
                     if k not in ADOPT:
-                        b0 = ADB.get(r['full']) or ADB.get(r['short']) or {}
+                        b0 = {} if E.get('legends') == 'strife_list' else (ADB.get(r['full']) or ADB.get(r['short']) or {})
                         par = re.match(r'^（([^）]*)）', txt[i1:nx])
-                        ADOPT[k] = dict(k=k, n=k, title=b0.get('title') or r['title'], d=b0.get('d') or (par.group(1) if par else r['title'] + '，一位不上名录的老传奇。'),
-                                        need=b0.get('need'), ys=[(r['rose'] if r.get('rose') else -9999) + 12, (r['died'] if r.get('died') else 9999) + 12])
+                        ADOPT[k] = dict(k=k, n=k, title=b0.get('title') or r['title'], d=b0.get('d') or (_noparen(par.group(1)).replace('★', '').strip('，；。 ') if par and E.get('legends') == 'strife_list' else par.group(1) if par else r['title'] + ('，这一段在世的传奇。' if E.get('legends') == 'strife_list' else '，一位不上名录的老传奇。')),
+                                        need=b0.get('need'), ys=[(r['rose'] if r.get('rose') else -9999) + 12, (r['died'] if r.get('died') else BIG) + 12])
                         if '她' in win and '他' not in win:
                             ADOPT[k]['f'] = 1
                     if k not in ks:
                         ks.append(k)
                 if ks:
                     o['ad'] = ks
+                elif E.get('legends') == 'strife_list' and re.search(r'不给|没有住在|没有老传奇|没有在世', txt):          # 纷争纪：料里写了这一段没有、不给的，这一枝不长
+                    REP['adopt'].append((pl, '料里写了这一段没有在世的传奇、不给，这一家不长'))
+                    REP.setdefault('_dropped_org', []).append({'pl': pl, 'ok': ok})
+                    continue
+                elif E.get('legends') == 'strife_list':          # 纷争纪：没点名的照这一纪那一年在世的全部名单（四位开国之君除外）
+                    REP['adopt_all'].append(pl)
+                    for r in LEG:
+                        k = r['full']
+                        if k not in ADOPT:
+                            ADOPT[k] = dict(k=k, n=k, title=r['title'], d=r['title'] + '，这一段在世的传奇。', need=(['demon', 'tiefling'] if r.get('race') == '魔族' else [x for x in ALLR if x != 'demon']),
+                                            ys=[(r['rose'] if r.get('rose') is not None else -9999) + 12, (r['died'] if r.get('died') is not None else BIG) + 12])
+                        ks.append(k)
+                    o['ad'] = ks
                 else:
                     REP['adopt_all'].append(pl)
                 o['d'] = E.get('pupil_d') or '没有那一份血。一位不上名录的老传奇把你捡了回去。点开挑是谁。'
                 PEND.append(o)
             NODES.append(o)
+        if E.get('key') == 'strife':
+            have_o = {o['ok'] for o in NODES if o['L'] == 'org' and o['id'].startswith('o_%s__' % pl)} | {o['ok'] for o in REP.get('_dropped_org', []) if o['pl'] == pl}
+            roots = sorted({f[2:] for n in T.get('nodes') or [] for f in n.get('from') or [] if f.startswith('o_')})
+            for r0 in roots:
+                fx = (E.get('org_fix') or {}).get(pl, {}).get(r0)
+                if fx:
+                    REP.setdefault('o_fix', []).append((pl, r0, fx))
+                elif r0 not in have_o:
+                    REP.setdefault('o_bad', []).append((pl, r0, sum(1 for n in T.get('nodes') or [] if 'o_' + r0 in (n.get('from') or []))))
+            ry = (E.get('race_ys') or {}).get('truedragon') or [-9999, BIG]
+            if 'truedragon' in (need.get('race') or []) and (not yrs or (yrs[0] <= ry[1] and yrs[1] >= ry[0])) and not any(o['L'] == 'org' and o['id'].startswith('o_%s__' % pl) and 'truedragon' in ((o.get('need') or {}).get('race') or []) for o in NODES):
+                o = {'id': 'o_%s__dragon' % pl, 'L': 'org', 't': '雪坡上那一枚卵', 'd': '没有谁把你孵出来。你在山腹的热里自己破了壳，龙裔的人家远远看着，不敢走近。', 'ok': 'dragon', 'src': 'pre',
+                     'st': {'VGR': 2, 'FTH': 2}, 'star': 1, 'need': {'anyplace': [pl], 'race': ['truedragon']}}
+                NODES.append(o)
+                REP.setdefault('dragon_org', []).append(pl)
         # 认得出命路的人、去哪里学：头一截是一条命路名的才收，引路人和学处都写头一句
         PNS = {p['n'] for p in G['paths']}
         for ln in _sec(S, '认得出命路').splitlines():
@@ -616,12 +799,24 @@ def run(G, key):
             fr = []
             for f in n.get('from') or []:
                 if f.startswith('o_'):
-                    fr.append('o_%s__%s' % (pl, f[2:]))
+                    f2 = (E.get('org_fix') or {}).get(pl, {}).get(f[2:], f[2:])          # 纷争纪：成稿根上写的编号跟料对不上、看得出是同一家的
+                    fr.append('o_%s__%s' % (pl, f2))
+                    fr.extend(DUPORG.get(pl, {}).get(f2, []))
                 elif f.startswith(('p_', 'm_')):
                     fr.append(f)
                 else:
                     fr.append('c_' + pre + f)
             need = dict(n.get('need') or {})
+            for k0, v0 in (n.get('not') or {}).items():          # 纷争纪起：叶子可以带 not（写法跟 need 一样），race→notrace、place→notplace、fl→notfl
+                need['not' + k0] = v0
+                REP.setdefault('not', []).append((pl, n['id'], n.get('t', ''), json.dumps(v0, ensure_ascii=False)))
+            for k0, v0 in (n.get('need') or {}).items():
+                if k0 not in ('race', 'fl', 'sub', 'anysub'):
+                    REP.setdefault('need_bad', []).append((pl, n['id'], '%s %s' % (k0, v0)))
+                elif k0 == 'fl':
+                    for f0 in v0:
+                        if not (f0 == 'earth' or f0.startswith('bd_') or (f0.startswith('m_') and f0[2:] in MIAO_OK)):
+                            REP.setdefault('need_bad', []).append((pl, n['id'], 'fl ' + f0))
             need['anyplace'] = [pl]
             c = {'id': 'c_' + pre + n['id'], 'L': 'slot', 't': n['t'], 'd': n.get('d', ''), 'at': [s, s], 'need': need, 'fr': fr,
                  'st': n.get('st'), 'sk': n.get('sk'), 'mk': n.get('mk'), 'mem': n.get('mem') or n['t'], 'tr': pl, 'src': 'tree'}
@@ -647,7 +842,17 @@ def run(G, key):
                 c['ys'] = [a + 12 - 2 * s, b + 12 - 2 * s]
             NODES.append({k: v for k, v in c.items() if v not in (None, [], {}, '')})
             n_leaf += 1
+    MIX = [p0 for p0 in (E.get('mix_places') or []) if p0 in places]
+    PURE = [p0 for p0 in WEST if p0 not in MIX]
     for side, o in MONTH_EW:          # 生月东西两套：西边那一套只给墙那边的出生地
+        if E.get('mix_places') is not None:          # 纷争纪：墙那边的照西边的；混住的几处两套都给，西边那一套只给魔族和提夫林的孩子
+            if side == 'w':
+                o['need'] = dict(o.get('need') or {}, anyplace=list(PURE))
+                if MIX:
+                    NODES.insert(NODES.index(o) + 1, dict(o, id=o['id'] + 'm', need=dict(o.get('need') or {}, anyplace=list(MIX), race=['demon', 'tiefling'])))
+            elif PURE:
+                o['need'] = dict(o.get('need') or {}, notplace=list(PURE))
+            continue
         if side == 'w':
             if WEST:
                 o['need'] = dict(o.get('need') or {}, anyplace=list(WEST))
@@ -660,11 +865,11 @@ def run(G, key):
         if a['n'] in ADOPT:
             continue
         r = next((r for r in LEG if a['n'] in (r['full'], r['short'])), None)
-        ADOPT[a['n']] = dict(a, ys=[(r['rose'] if r and r.get('rose') else -9999) + 12, (r['died'] if r and r.get('died') else 9999) + 12] if r else [983, 9999])
+        ADOPT[a['n']] = dict(a, ys=[(r['rose'] if r and r.get('rose') else -9999) + 12, (r['died'] if r and r.get('died') else BIG) + 12] if r else [983, BIG])
     for o in PEND:
         pool = [ADOPT[k] for k in (o.get('ad') or ADOPT)]
         lo, hi = min(a['ys'][0] for a in pool), max(a['ys'][1] for a in pool)
-        y0 = o.get('ys') or [-9999, 9999]
+        y0 = o.get('ys') or [-9999, BIG]
         lo, hi = max(lo, y0[0]), min(hi, y0[1])
         P0 = next(x for x in NODES if x['id'] == 'p_' + o['need']['anyplace'][0])
         if P0.get('ys'):
@@ -674,6 +879,46 @@ def run(G, key):
             REP['adopt'].append((o['need']['anyplace'][0], '这一处这几年一位也挑不着，这一家不长'))
         elif (lo, hi) != tuple(y0):
             o['ys'] = [lo, hi]
+    PATHS_E, GOLD_E = G['paths'], G['GOLD']
+    if E.get('path_merge'):          # 纷争纪：铁律、解构整纪没走成路，痕并进断罪、真理，页面上只摆二十一条
+        PM = E['path_merge']
+        PATHS_E = [p0 for p0 in G['paths'] if p0['n'] not in PM]
+        def _mk(m):
+            if not isinstance(m, dict):
+                return m
+            out = {}
+            for k0, v0 in m.items():
+                out[PM.get(k0, k0)] = out.get(PM.get(k0, k0), 0) + v0
+            return out
+        for o in NODES:
+            if o.get('mk'):
+                o['mk'] = _mk(o['mk'])
+            if isinstance(o.get('b'), dict) and o['b'].get('mk'):
+                o['b'] = dict(o['b'], mk=_mk(o['b']['mk']))
+        for lst in (SPECIALS, PASSIVES, ARTS):
+            for x in lst:
+                if x.get('path') in PM:
+                    x['path'] = PM[x['path']]
+        for D0 in (GUIDE, XUE):
+            for k0 in list(D0):
+                h0, pl0 = k0.split('|', 1)
+                if h0 in PM:
+                    v0 = D0.pop(k0)
+                    D0.setdefault(PM[h0] + '|' + pl0, v0)
+    if E.get('path_alias'):
+        E['alias'] = E['path_alias']
+    if E.get('path_who'):          # 纷争纪：料里没写引路人、学处的，二十一条照这一纪的老兵、残卷术士、夜医、领路人……（1001 那一套写着公会、星坠、高岚城）
+        PATHS_E = [dict(p0, who=E['path_who'][p0['n']][0], xue=E['path_who'][p0['n']][1]) if p0['n'] in E['path_who'] else p0 for p0 in PATHS_E]
+    if E.get('gold'):          # 纷争纪：神亲照 gold.json 纷争纪那一段，挑出生那一年还没倒下的（开局年份 < 倒下那一年 + 18）
+        GD = json.load(io.open(os.path.join(SHELL, 'data', 'gold.json'), encoding='utf-8'))['eras'][E['gold']]['gods']
+        GOLD_E = []
+        for g in GD:
+            if g.get('off'):
+                continue
+            x = dict(n=g['n'], tag=g.get('tag', ''), star=g.get('star', ''), rule=g.get('rule', ''))
+            if g.get('fell'):
+                x['ys'] = [-9999, g['fell'] + 17]
+            GOLD_E.append(x)
     # 1001 那几处出生地的 id 撞不撞（不该撞）
     ids = [o['id'] for o in NODES]
     dup = sorted({i for i in ids if ids.count(i) > 1})
@@ -688,17 +933,19 @@ def run(G, key):
             continue
         g2 = dict(g, kind='relic' if g in G['_G'].get('relics', []) else 'gift')
         if av:
-            g2['ys'] = [av[E['book']], 9999]
+            g2['ys'] = [av[E['book']], BIG]
         GIFTS.append(g2)
     KIN = {}
     for rk, rv in RACES.items():
         for s in rv.get('subs') or []:
-            k2 = [dict(n=k['name'], d=k.get('note', ''), blood=k.get('blood', ''), **({'ys': [k['from'], 9999]} if k.get('from') else {})) for k in (s.get('kin') or [])]
+            k2 = [dict(n=k['name'], d=k.get('note', ''), blood=k.get('blood', ''), **({'ys': [k['from'], BIG]} if k.get('from') else {})) for k in (s.get('kin') or [])]
             if k2:
                 KIN[rk + '|' + s['name']] = k2
     # ---------------- 页面 ----------------
     if E.get('e18_west'):          # 山铜纪：十八岁那一刻照出生地（料里那一段）、墙那边照西边的年份档
         E['e18_by'], E['west_places'] = E18_BY, WEST
+    if E.get('maps'):          # 纷争纪：底图照开局年份换（约 3600 年那一张到 4500，以后是约 7000 年那一张）
+        E['maps_js'] = [[m0[0], m0[1], m0[2]] for m0 in E['maps']]
     pre_js = ('const ERA = %s;%slet YR = ERA.y0, WISH_ON = false;%s' % (js(E), NL, NL)
               + 'const yOk = (n) => !n || !n.ys || (YR >= n.ys[0] && YR <= n.ys[1]);' + NL
               + 'const ET = (k) => { for (const t of ERA.tiers) if (YR >= t.from && YR <= t.to && t[k] != null) return t[k]; return ERA.tx[k] != null ? ERA.tx[k] : \'\'; };' + NL
@@ -707,12 +954,12 @@ def run(G, key):
               + 'function setYR(y) { y = Math.round(+y); YR = y >= ERA.from && y <= ERA.to ? y : ERA.y0; if (WISH_ON) WISHES = wishesOf(); }' + NL
               + "try { const q = new URLSearchParams(location.search).get('y'); if (q) setYR(q); } catch (e) {}" + NL
               + 'window.__setYR = setYR; window.__YR = () => YR;' + NL
-              + (EXTRA_JS if E.get('e18_west') or E.get('alias') else ''))
+              + (EXTRA_JS2 if E.get('e18_tief') else EXTRA_JS if E.get('e18_west') or E.get('alias') else ''))
     gp = lambda D: 'new Proxy(%s, { get: (t, k) => { const v = t[k]; return v && (!v[1] || YR >= v[1]) ? v[0] : undefined; } })' % js(D)
     data = pre_js + ('const PINS = %s;%sconst GIFTS = %s;%sconst GOLD = %s;%sconst FOLK = %s;%sconst BODIES = %s;%sconst KIN = %s;%sconst ADOPT = %s;%s'
-                     % (js(PINS), NL, js(GIFTS), NL, js(G['GOLD']), NL, js(G['FOLK']), NL, js(G['BODIES']), NL, js(KIN), NL, js(list(ADOPT.values())), NL)
+                     % (js(PINS), NL, js(GIFTS), NL, js(GOLD_E), NL, js(G['FOLK']), NL, js(G['BODIES']), NL, js(KIN), NL, js(list(ADOPT.values())), NL)
                      + 'const NODES = %s;%sconst PATHS = %s;%sconst GUIDE_BY = %s;%sconst XUE_BY = %s;%sconst LEGEND_BY = {};%sconst SPECIALS = %s;%sconst PASSIVES = %s;%sconst ARTS = %s;%sconst PATH_ARTS = %s;%sconst RATES = %s;%s'
-                     % (js(NODES), NL, js(G['paths']), NL, gp(GUIDE), NL, gp(XUE), NL, NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(G['PATH_ARTS']), NL, js(G['RATES']), NL))
+                     % (js(NODES), NL, js(PATHS_E), NL, gp(GUIDE), NL, gp(XUE), NL, NL, js(SPECIALS), NL, js(PASSIVES), NL, js(ARTS), NL, js(G['PATH_ARTS']), NL, js(G['RATES']), NL))
     src = _read(os.path.join(HERE, 'tree_src.html'))
     UI_FILE = os.path.join(HERE, '洗稿', '界面字.json')
     if os.path.exists(UI_FILE):
@@ -739,12 +986,17 @@ def run(G, key):
     TD = os.path.join(SHELL, 'tree')
     os.makedirs(TD, exist_ok=True)
     MI = E.get('map_img') or 'map_now.webp'          # 底图：前传借 1001 那一张，山铜纪用 era_map 那一纪的（拷进 img/ 和 tree/）
+    for m0 in E.get('maps') or []:          # 纷争纪：几张都拷
+        msrc = os.path.normpath(os.path.join(SHELL, '..', m0[3]))
+        for dst in (os.path.join(HERE, 'img', m0[0]), os.path.join(TD, m0[0])):
+            if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(msrc):
+                shutil.copyfile(msrc, dst)
     if E.get('map_src'):
         msrc = os.path.normpath(os.path.join(SHELL, '..', E['map_src']))
         for dst in (os.path.join(HERE, 'img', MI), os.path.join(TD, MI)):
             if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(msrc):
                 shutil.copyfile(msrc, dst)
-    emb = page.replace('img/' + MI, '@@TR@@' + MI).replace('img/', '@@BX@@')
+    emb = page.replace('img/' + MI, '@@TR@@' + MI).replace("const MAPD = 'img/';", "const MAPD = '@@TR@@';").replace('img/', '@@BX@@')
     io.open(os.path.join(TD, E['file']), 'w', encoding='utf-8', newline=NL).write(emb)
     if not os.path.exists(os.path.join(TD, 'map_now.webp')):
         shutil.copyfile(os.path.join(HERE, 'img', 'map_now.webp'), os.path.join(TD, 'map_now.webp'))
@@ -817,6 +1069,25 @@ def write_report(ED, E, REP, places, liao_files, NODES, RACES, n_leaf, miss):
         L += ['- 这一纪另起的：tx 各句（%s）；十八岁那一刻西边三段；血两句（%s）；%s；老传奇那一家一句“%s”' % (
             '、'.join(E['tx'][k] for k in ('starq', 'clerk', 'yin1', 'why') if E['tx'].get(k)), '、'.join(v[2][:12] + '……' for vs in (E.get('blood_var') or {}).values() for v in vs),
             '、'.join('%s 在 %d 年以前叫“%s”' % (k, v[1], v[0]) for k, v in (E.get('alias') or {}).items()), E.get('pupil_d') or ''), '']
+    if E.get('key') == 'strife':          # 纷争纪多出来的几样
+        L += ['## 七、纷争纪：成稿那一头对不上的', '', '### 成稿根上的 o_ 编号，料里没有这一家（那一串叶子长不出来）', '']
+        L += (['- %s｜o_%s｜根上接着它的叶子 %d 片' % x for x in REP.get('o_bad', [])] or ['- 没有']) + ['']
+        L += ['对得上同一家、引擎那一头照料改了编号接上的（成稿没动）：', ''] + (['- %s｜o_%s → %s' % x for x in REP.get('o_fix', [])] or ['- 没有']) + ['']
+        L += ['### 引擎认不得的 need', '', '认得的：race、fl（earth 是胎穿，bd_<旧识> 是先认得那一位，m_<苗> 是带着那一样苗的星），sub、anysub。', '']
+        L += (['- %s｜%s｜%s' % x for x in REP.get('need_bad', [])] or ['- 没有']) + ['']
+        L += ['### 加了 not 的叶子（not 认成 notrace 这一类）', ''] + (['- %s｜%s｜%s｜not %s' % x for x in REP.get('not', [])] or ['- 没有']) + ['']
+        L += ['### 真龙幼体：料里没有只给真龙的人家，引擎补了一家“雪坡上那一枚卵”', '', '、'.join(REP.get('dragon_org', [])) or '没有', '']
+        L += ['### 一处料里同名的两家（后一家另起 id，叶子两家都接）', '', '、'.join('%s（%s）' % x for x in REP.get('dup_org', [])) or '没有', '']
+        L += ['## 八、纷争纪：新写的界面字、拿不准的', '', '### 新写的界面字（都在 纪元表.json，往后交 Gemini 洗）', '',
+              '- 二十一条路叫开以前的叫法：' + '、'.join('%s→%s（%d 起）' % (k, v[0], v[1]) for k, v in E['path_alias'].items()),
+              '- 定下命路那一页“这时候”那一格的说明：二十一句，在 path_alias 第三栏',
+              '- 魔族各系叫开以前的叫法：' + '、'.join('%s→%s' % (k, v[0][2]) for k, v in E['sub_alias'].items()) + '；提夫林 1051 年以前叫“%s”' % E['race_alias']['tiefling'][1],
+              '- 1104 年以前“命路”换成“%s”；定下命路那一层的标题、按钮照 tiers 的 daoh' % E['ming'][1],
+              '- 十八岁那一刻：墙这边 tiers 十档、墙那边 e18_west 三档、提夫林 e18_tief 三档',
+              '- 初心十四条（wishes），生月东西两套（months、months_west）',
+              '- 血两句（blood_var）、老传奇那一家一句（pupil_d）、引擎补的真龙那一家（“雪坡上那一枚卵”和一句说明）',
+              '- tx 和 tiers 里的担保、书记、书名几句（上路那天谁替你说一声、领头的书记、今天跟着队伍上了路……）', '']
+        L += ['### 拿不准、留给主会话的', ''] + ['- ' + x for x in E.get('_拿不准') or []] + ['']
     if miss:
         L += ['## 六、缺图', '', '、'.join(miss), '']
     io.open(os.path.join(ED, '引擎_单子.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
@@ -830,6 +1101,22 @@ EXTRA_JS = (
     " if ((ERA.west_places || []).includes(pl)) { const w = pick(ERA.e18_west); if (w) return w[2]; } return ET('e18'); };\n"
     "const PNM = (n) => { const a = ERA.alias && ERA.alias[n]; return a && YR < a[1] ? a[0] : n; };\n"
     "const PNA = (n) => { const a = ERA.alias && ERA.alias[n]; return a && YR < a[1] ? `<dt>这时候</dt><dd>${a[2]}</dd>` : ''; };\n")
+
+
+EXTRA_JS2 = (
+    "const E18 = (c) => { const ok = (r) => YR >= r[0] && YR <= r[1] && (!r[3] || ((!r[3].race || r[3].race.includes(c && c.race)) && (!r[3].sub || r[3].sub.includes(c && c.sub))));"
+    " const best = (A) => A.reduce((b, r) => (!b || r[0] >= b[0] ? r : b), null), full = (r) => r[0] <= -9999 && r[1] >= ERA.big, has = (r) => r[3] && (r[3].race || r[3].sub);"
+    " const pl = c && c.place, L = ((ERA.e18_by || {})[pl] || []).filter(ok), own = best(L.filter(has)) || best(L.filter((r) => !has(r) && !full(r))), all = best(L.filter((r) => !has(r) && full(r)));"
+    " if (own) return own[2] + (all ? '或者：' + all[2] : ''); if (all) return all[2];"
+    " const w = (ERA.west_places || []).includes(pl) && !(ERA.mix_places || []).includes(pl), mx = (ERA.mix_places || []).includes(pl), yk = (A) => best((A || []).filter((r) => YR >= r[0] && YR <= r[1]));"
+    " if (c && c.race === 'tiefling' && (w || mx)) { const t = yk(ERA.e18_tief); if (t) return t[2]; }"
+    " if (w || (mx && c && c.race === 'demon')) { const t = yk(ERA.e18_west); if (t) return t[2]; } return ET('e18'); };\n"
+    "const PNM = (n) => { const a = ERA.alias && ERA.alias[n]; return a && YR < a[1] ? a[0] : n; };\n"
+    "const PNA = (n) => { const a = ERA.alias && ERA.alias[n]; return a && YR < a[1] ? `<dt>这时候</dt><dd>${a[2]}</dd>` : ''; };\n"
+    "const PDIM = (n, c) => { const a = ERA.alias && ERA.alias[n]; return a && YR < a[1] && !((ERA.path_lit_demon || []).includes(n) && c && c.race === 'demon') ? ' dim' : ''; };\n"
+    "const MW = (s) => (ERA.ming && YR < ERA.ming[0] ? String(s).split('命路').join(ERA.ming[1]) : s);\n"
+    "const MAPD = 'img/';\n"
+    "const MAPI = () => { for (const m of ERA.maps_js || []) if (YR >= m[1] && YR <= m[2]) return m[0]; return (ERA.maps_js || [['map_now.webp']])[0][0]; };\n")
 
 
 def extra_patches(E):
@@ -854,6 +1141,30 @@ def extra_patches(E):
                 ("ET('pl') + '：' + P.n", "ET('pl') + '：' + PNM(P.n)", 1),
                 ("命路缘起：${P.n}", "命路缘起：${PNM(P.n)}", 1),
                 ("命路：${P.n}，落地以后", "命路：${PNM(P.n)}，落地以后", 1)]
+    if E.get('e18_tief'):          # 纷争纪
+        out += [('src="img/map_now.webp"', 'src="${MAPD}${MAPI()}"', 1),
+                ("GOLD.map((g) =>", "GOLD.filter(yOk).map((g) =>", 1),
+                ("$('#lay').innerHTML = h;", "$('#lay').innerHTML = MW(h);", 1),
+                ("fruitH += '</div>';", "fruitH = MW(fruitH + '</div>');", 1),
+                ("t: '命路初显：' + PNM(n),", "t: MW('命路初显：') + PNM(n),", 1),
+                ("n.kind === 'xian' ? '命路萌芽'", "n.kind === 'xian' ? MW('命路萌芽')", 1),
+                ("h: '定下命路'", "get h() { return ET('daoh'); }", 1),
+                ("class=\"pe${sel === p.n ? ' on' : ''}\"", "class=\"pe${sel === p.n ? ' on' : ''}${PDIM(p.n, c)}\"", 1),
+                ("class=\"pe${F.path === p.n ? ' on' : ''}\"", "class=\"pe${F.path === p.n ? ' on' : ''}${PDIM(p.n, c)}\"", 1),
+                ("c.who.push('未入名录的传奇（你的'", "c.who.push(ET('unlisted') + '传奇（你的'", 1),
+                ("是一位不上名录的传奇 ★", "是一位${ET('unlisted')}传奇 ★", 1),
+                ("为什么不上名录（", "为什么${ET('unlisted')}（", 1),
+                ("'那一位的家名不上名录，填你自己常用的吧'", "'那一位的家名歌里没唱过，填你自己常用的吧'", 1),
+                ("${esc(x.path)}", "${esc(PNM(x.path))}", 8),
+                ("plate(x, y - 34, P ? P.n : '未定命路',", "plate(x, y - 34, P ? PNM(P.n) : MW('未定命路'),", 1),
+                ("window.__tree.cred = Lc.join('\\n');", "window.__tree.cred = MW(Lc.join('\\n'));", 1),
+                ("n.b.t + '（' + n.path + '）'", "n.b.t + '（' + PNM(n.path) + '）'", 1),
+                ("'｜兼修方向：' + F.second", "'｜兼修方向：' + PNM(F.second)", 1),
+                ("if (L.k === 'dao') me = F.path || '未定命路';", "if (L.k === 'dao') me = F.path ? PNM(F.path) : MW('未定命路');", 1),
+                ("window.__tree.lines = lines;", "window.__tree.lines = lines.map(MW);", 1),
+                ("<dd>${second ? second[0] : '—'}</dd>", "<dd>${second ? PNM(second[0]) : '—'}</dd>", 1),
+                ("data-tie=\"${n}\">${n}</button>", "data-tie=\"${n}\">${PNM(n)}</button>", 1),
+                ("</style>", ".pe.dim{filter:grayscale(1);opacity:.55}.pe.dim.on{filter:none;opacity:1}\n</style>", 1)]
     return out
 
 
