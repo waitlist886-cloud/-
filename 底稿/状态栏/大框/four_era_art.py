@@ -293,6 +293,11 @@ def people_css(w, log):
                 sc2 = scope(era) if i == 0 else scope(era, s, hi)
                 w('%s %s:has(.sz-npc-tags [data-v^="传奇"]){%s}' % (sc2, keysel([nm], '.sz-npc'), por_vals(legend[0][2])))
                 n_rule += 1
+                # 12-12 凝名以后那一套原来只在同行卡上换（卡上位阶那一格写着传奇才认），对话框、浮栏、检定头像照名字认，
+                # 还是凝名以前那一套（用户：“一起接上”）。同一条回复的同行卡上这个人写着传奇时，这几处跟着换；条件跟同行卡那一条一样
+                w('%s %s{%s}' % (sc2.replace(R, R + ':has(%s .sz-npc-tags [data-v^="传奇"])' % keysel([nm], '.sz-npc'), 1),
+                                 keysel([nm], ':is(.sz-say,.sz-pfc,.jg-w)'), por_vals(legend[0][2])))
+                n_rule += 1
     n_rule += atlas_fill(w, log, set(groups) | borrowed)
     return n_rule, len(groups)
 
