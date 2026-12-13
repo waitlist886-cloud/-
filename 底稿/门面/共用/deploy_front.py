@@ -154,6 +154,8 @@ def write_tree_cdn(man):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    bad = [a for a in sys.argv[1:] if a.startswith('--') and a not in ('--dry', '--list')]          # 12-13 不认识的开关直接停：原来 --help 这类会被悄悄丢掉，等于不带参数全推
+    assert not bad, ('不认识的开关 %s；只认 --dry、--list，不带段名就是全推' % bad)
     dry, only_list = '--dry' in sys.argv, '--list' in sys.argv
     todo = args or list(UNITS)
     man_path = os.path.join(HERE, 'front_manifest.json')
