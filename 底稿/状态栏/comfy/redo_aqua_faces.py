@@ -3,7 +3,7 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gpt_cast as G, gpt_gen, gpt_sheet
-D = os.path.join(HERE, 'out', '立绘_v3', 'k_aqua')
+D = os.path.join(HERE, 'out', '立绘_异界来客', 'k_aqua')
 F = gpt_sheet.FACES
 i, j = F.index('Top row, left to right:'), F.index('Transparent background')
 P = (F[:i].replace('The attached pictures show this character, full figure and a close-up of the head:', 'The FIRST attached picture shows this character in full figure, the SECOND a close-up of her head:')
