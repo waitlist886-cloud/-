@@ -107,6 +107,10 @@ def entries(common=None):
             trig = ['/%s/' % (re.escape(kind) + '：(?:%s)' % '|'.join(filter(None, [who, short])) + ('(?!厄)' if who == '白' else '') if kind else re.escape(title))]
             if kind == '旅途同行·背景' and who not in ('空', '白'):
                 trig.append('/(?:%s)[^\\n]{0,10}(?:的来历|从哪里?来|的过去|的身世|的故乡)/' % PEOPLE[who])
+            if kind == '羁绊':          # 章名单说就醒，问起他的个人线也醒
+                trig.append('/%s/' % next(w for w in words if w.endswith('之章')))
+                if who not in ('空', '白'):
+                    trig.append('/(?:%s)[^\\n]{0,10}(?:羁绊|个人线|私人请求|传说任务)/' % PEOPLE[who])
             keep = []
             for w in words:
                 if w in PEOPLE or w in alias or w in ('昴', '和真', '克朗尼', '贝尔·克朗尼', '协战', '记忆区', '命运骰') or (common and common(w)):
