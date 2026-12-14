@@ -48,7 +48,7 @@ def main():
         if key == '白厄':
             pf.insert(3, ['半神之躯', '等级从 LVL 0 起，柜台的人照了三回，以为面板坏了。血是金的，从前他徒手拽着锁链，把盘在天上的天空泰坦硬拉下了地。比力气，扛重物，挨重手，他不跟人讲等级。'])
             pf.append(['剧透', '他身子里装得下火。神陨荒漠里没烧尽的余火，他能一份一份收进来。哪天心口有了一整粒火种，他就变得回从前那具神躯，天会亮得像正午，七神全都看过来。麦草堆上睡觉的那个少年，其实是收获之神请来看看他的。', 1])
-        out.append({'n': name, 'key': en, 'at': {'now': '来客'}, 'from': frm, 'tag': t['tag'], 'who': t['who'], 'where': at, 'first': t['first'], 'bond': '%s｜%s' % (Q[key]['ch'], Q[key]['t']), 'arc': Q[key], 'stars': t['stars'], 'pf': pf, **({'egg': '彩蛋'} if key == '白厄' else {})})
+        out.append({'n': name, 'key': en, 'at': {'now': '来客'}, 'from': frm, 'tag': t['tag'], 'who': t['who'], 'where': at, 'first': t['first'], 'bond': '%s｜%s' % (Q[key]['ch'], Q[key]['t']), 'stars': t['stars'], 'pf': pf, **({'egg': '彩蛋'} if key == '白厄' else {})})
         for sub, size in (('art', (600, 900)),):
             im = Image.open(os.path.join(SRC, 'art_%s.webp' % en)).convert('RGB')
             w, h = im.size; nw = min(w, h * 2 // 3); nh = nw * 3 // 2

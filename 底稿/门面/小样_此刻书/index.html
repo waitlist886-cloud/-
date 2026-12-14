@@ -387,20 +387,6 @@ body.spoil-on #ln li.sp-txt{display:none}
 #pf .gst b{font-weight:600;font-size:16.5px;letter-spacing:.08em;color:var(--pale)}
 #pf .gst i{margin-left:auto;font-style:normal;font-size:12.5px;letter-spacing:.06em;color:var(--q)}
 #pf .gst p{flex:1 0 100%;font-size:14px;line-height:1.8}
-#pf .arc{margin-top:.6em;background:linear-gradient(180deg,rgba(20,24,64,.9),rgba(9,11,32,.85));box-shadow:inset 0 0 0 1px rgba(var(--brass),.5),inset 0 0 0 5px rgba(8,10,28,.9),inset 0 0 0 6px rgba(var(--brass),.22)}
-#pf .ah{padding:26px 26px 18px;text-align:center}
-#pf .ah span{font-size:13.5px;letter-spacing:.3em;text-indent:.3em;color:rgba(var(--brass),1)}
-#pf .ah b{display:block;margin-top:5px;font-weight:600;font-size:24px;letter-spacing:.14em;text-indent:.14em;color:var(--pale)}
-#pf .ah p{max-width:30em;margin:10px auto 0;font-size:14.5px;line-height:1.9;text-wrap:balance;color:#c6c9ee}
-#pf .arc ol{list-style:none;margin:0;padding:2px 26px 24px}
-#pf .arc li{position:relative;padding:13px 0 13px 28px}
-#pf .arc li::before{content:"";position:absolute;left:5px;top:21px;width:8px;height:8px;transform:rotate(45deg);background:rgba(var(--brass),1);box-shadow:0 0 0 4px rgba(var(--brass),.18)}
-#pf .arc li::after{content:"";position:absolute;left:8.5px;top:38px;bottom:-12px;width:1px;background:rgba(var(--brass),.4)}
-#pf .arc li:last-child::after{display:none}
-#pf .arc li span{margin-right:.9em;font-size:13px;letter-spacing:.08em;color:rgba(var(--brass),.95)}
-#pf .arc li b{font-weight:600;font-size:16.5px;letter-spacing:.08em;color:var(--pale)}
-#pf .arc li p{margin-top:3px;font-size:14px;line-height:1.85}
-@media (max-width:720px){#pf .ah{padding:22px 18px 12px}#pf .ah b{font-size:21px}#pf .arc ol{padding:2px 18px 20px}}
 #pf .spoil{display:none}body.spoil-on #pf .spoil{display:block}
 #pf .nospoil{margin-top:1.4em;font-size:12.5px;letter-spacing:.14em;color:var(--dim)}body.spoil-on #pf .nospoil{display:none}
 #sheet .box{width:min(460px,100%);text-align:center}
@@ -747,7 +733,6 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
     pf.querySelector('.art img').alt = x.n;
     pf.querySelector('.art img').style.visibility = x.key ? '' : 'hidden';
     const stars = (x.stars || []).length ? '<h5>命星</h5><div class="gst">' + x.stars.map((q) => `<div data-r="${esc(q.r)}"><span>${esc(q.k)}</span><b>${esc(q.n)}</b><i>${esc(q.r)}</i><p>${esc(q.t)}</p></div>`).join('') + '</div>' : '';          // 来客的命星一颗一张
-    const arc = x.arc ? `<h5>羁绊剧情</h5><div class="arc"><div class="ah"><span>${esc(x.arc.ch)}</span><b>${esc(x.arc.t)}</b><p>${esc(x.arc.in)}</p></div><ol>` + x.arc.a.map(([t, d], i) => `<li><span>第${'一二三四五'[i]}幕</span><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join('') + '</ol></div>' : '';          // 一人一章，照传说任务的样子
     const ps = !!x.key && (PSK.has(x.key) || x.at.now === '来客'), sheet = ps ? A('assets/ps/' + x.key + '.webp') : '';
     pf.querySelector('.art .spr').style.backgroundImage = ps ? `url(${sheet})` : 'none';
     pf.querySelector('.otabs').innerHTML = ps ? OUTFITS.map((n, k) => `<button type="button" data-o="${k}" aria-pressed="${k === 0}">${n}</button>`).join('') + (x.egg ? `<button type="button" data-o="5" aria-pressed="false">${esc(x.egg)}</button>` : '') : '';
@@ -756,7 +741,7 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
     const kind = x.at.now;
     pf.querySelector('.in').innerHTML = `<span class="k">${esc(kind === '来客' ? '异界来客' : kind === '旅伴' ? '同行' : kind === '相遇' ? '相遇' : '凡世至强 · ' + (x.grp || ''))}</span><h3>${esc(x.n)}</h3>`
       + `<div class="tags">${x.from ? `<span>${esc(x.from)}</span>` : ''}${x.title ? `<span>${esc(x.title)}</span>` : ''}${x.tier ? `<span>${esc(x.tier)}</span>` : ''}${x.race ? `<span>${esc(x.race)}</span>` : ''}${x.bond ? `<span>${esc(x.bond.replace('｜', ' · '))}</span>` : ''}</div>`
-      + `<p class="who">${esc(x.who || '')}</p>` + (x.pf || []).map(([h, t, sp]) => { const tt = esc(t).replace(/\n/g, '<br>'); return (stars && h === '往后' ? stars : '') + (arc && /^[他她]说$/.test(h) ? arc : '') + (sp ? `<div class="spoil"><h5>${esc(h)}</h5><p>${tt}</p></div>` : `<h5>${esc(h)}</h5><p>${tt}</p>`); }).join('')          // 11-28 小习惯一条一行
+      + `<p class="who">${esc(x.who || '')}</p>` + (x.pf || []).map(([h, t, sp]) => { const tt = esc(t).replace(/\n/g, '<br>'); return (stars && h === '往后' ? stars : '') + (sp ? `<div class="spoil"><h5>${esc(h)}</h5><p>${tt}</p></div>` : `<h5>${esc(h)}</h5><p>${tt}</p>`); }).join('')          // 11-28 小习惯一条一行
       + ((x.pf || []).some((q) => q[2]) ? '<p class="nospoil">这一位的底细归剧透开关管。</p>' : '')
       + (ps ? '<h5>表情</h5><div class="faces">' + FACES9.map((n, k) => `<figure><i style="background-image:url(${sheet});background-position:${(k * 100 / 9).toFixed(3)}% 100%"></i><figcaption>${n}</figcaption></figure>`).join('') + '</div>' : '');
     openDlg(pf); pf.querySelector('.box').scrollTop = 0;
