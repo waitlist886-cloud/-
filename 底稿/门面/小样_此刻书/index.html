@@ -209,6 +209,31 @@ body.spoil-on #far .nospoil{display:none}
 .pc b{font-weight:600;font-size:15.5px;letter-spacing:.1em;color:var(--pale)}
 .pc small{font-size:12px;letter-spacing:.06em;line-height:1.6;color:rgba(var(--brass),.95)}
 .pc:focus-visible{outline:none}
+/* 别处来的人（模组「异界来客」，12-13） */
+#guests{overflow:hidden;background:radial-gradient(60% 34% at 50% 0,rgba(96,78,190,.3),transparent 70%),radial-gradient(50% 40% at 88% 70%,rgba(40,120,170,.16),transparent 70%),linear-gradient(180deg,#070a1a,#0b0d26 40%,#070a18)}
+#guests .rift{position:absolute;left:50%;top:0;width:min(900px,92%);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(176,160,255,.9),#fff,rgba(150,220,255,.9),transparent);box-shadow:0 0 26px 5px rgba(140,130,255,.5)}
+#guests .head p.dlc{margin-top:1.3em;font-size:13px;letter-spacing:.1em;color:#cfd0f4}
+#guests .dlc b{display:inline-block;margin-right:.9em;padding:.25em .8em;font-weight:600;font-size:12px;letter-spacing:.2em;color:#0b0d26;background:linear-gradient(90deg,#c9bcff,#a9dcff)}
+#guests .row{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 20px}
+.gc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;min-width:0}
+.gc .im{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;background:#10122e;box-shadow:0 0 0 1px rgba(176,164,255,.55),0 0 0 5px rgba(8,10,28,.95),0 0 0 6px rgba(176,164,255,.2),0 18px 38px rgba(0,0,0,.55);transition:transform .35s,box-shadow .35s}
+.gc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gc .im::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(7,9,26,.6) 45%,rgba(7,9,26,.95))}
+.gc .nm{position:absolute;left:14px;right:12px;bottom:12px;z-index:1}
+.gc .nm small{display:block;font-size:12px;line-height:1.5;letter-spacing:.04em;color:#c4c8f2}
+.gc .nm b{display:block;margin-top:2px;font-weight:600;font-size:21px;letter-spacing:.12em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.gc .wr{margin-top:15px;font-size:14px;line-height:1.85;color:var(--pale)}
+.gc .at{margin-top:8px;font-size:12.5px;line-height:1.6;color:#b9b6ee}
+.gc .at::before{content:"";display:inline-block;width:6px;height:6px;margin:0 .7em .12em 1px;transform:rotate(45deg);background:#b3a6ff}
+.gc:hover .im,.gc:focus-visible .im{transform:translateY(-4px);box-shadow:0 0 0 1.5px #d4caff,0 0 0 5px rgba(8,10,28,.95),0 0 0 6px rgba(190,180,255,.5),0 24px 44px rgba(0,0,0,.6),0 0 36px rgba(140,130,255,.35)}
+.gc:hover img{transform:scale(1.035)}
+#guests .inn{max-width:760px;margin:64px auto 0;padding:30px 34px;text-align:center;border:1px solid rgba(176,164,255,.35);background:rgba(16,18,46,.6)}
+#guests .inn h3{margin:.4em 0 .5em;font-weight:600;font-size:22px;letter-spacing:.14em;color:var(--pale)}
+#guests .inn p{margin:0;font-size:14.5px;line-height:2;color:var(--stone)}
+#guests .fan{margin:26px 0 0;text-align:center;font-size:12px;letter-spacing:.1em;color:var(--dim)}
+@media (max-width:1100px){#guests .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){#guests .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.gc .nm{left:10px;bottom:9px}.gc .nm b{font-size:17px;letter-spacing:.06em}.gc .wr{font-size:13px;line-height:1.75;margin-top:12px}#guests .inn{margin-top:44px;padding:24px 18px}#guests .dlc b{display:table;margin:0 auto .7em}}
+@media (prefers-reduced-motion:reduce){.gc .im,.gc img{transition:none}}
 #people .more{max-width:1240px;margin:44px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 
 /* ---------- 大陆全图 ---------- */
@@ -481,7 +506,21 @@ body.spoil-on #ln li.sp-txt{display:none}
       <i class="orn"></i>
     </div>
     <div class="row"></div>
-    <div class="more"><button class="go bx" type="button" data-atlas="1">翻开图鉴　在世的传奇、七神与魔王</button></div>
+    <div class="more"><button class="go bx" type="button" data-atlas="1">翻开图鉴　在世的传奇、七神与魔王</button><button class="go bx" type="button" data-to="guests" id="gsgo">另册　别处来的人</button></div>
+  </section>
+
+  <section id="guests" class="sec" aria-label="别处来的人" hidden>
+    <i class="rift" aria-hidden="true"></i>
+    <div class="head">
+      <div class="k">另册 · 异界来客</div>
+      <h2>别处来的人</h2>
+      <p>有十个人，本来该在别的故事里。某一天他们睁开眼，脚下踩着的是奥尔德兰。旅印从头办，本事从头练，想找谁，去他待着的地方就好。</p>
+      <p class="dlc"><b>扩展模组</b>装上「异界来客」，才会在路上碰见他们</p>
+      <i class="orn"></i>
+    </div>
+    <div class="row"></div>
+    <div class="inn"><span class="k">每旬一回</span><h3>晚灯靠里的那张桌子</h3><p>几个从别的日本来的人凑成了一桌。每个人都知道旁人本来的故事，唯独不知道自己的。桌上只有一条规矩，不许剧透，说漏嘴的请全桌喝一轮。</p></div>
+    <p class="fan">同人二创，角色归各自的原作所有。</p>
   </section>
 
   <section id="map" class="sec grid-bg" aria-label="大陆全图">
@@ -540,13 +579,14 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const book = $('#book'), ov = $('#ov');
 const ZN = { center: '大陆中央', east: '东方', west: '西方', town: '城镇与据点', geo: '山川与地貌', polar: '极地', old: '古迹' };
 const ZC = { center: '255,214,150', east: '255,198,120', west: '232,120,110', town: '236,226,196', geo: '140,206,196', polar: '200,218,255', old: '186,160,232' };
-let D = null, AT = null, CG = {}, SPOIL = false, PSK = new Set();
+let D = null, AT = null, GUESTS = [], CG = {}, SPOIL = false, PSK = new Set();
 const OUTFITS = ['艺术照', '常服', '私服', '战斗', '正装'], FACES9 = ['平常', '微笑', '大笑', '认真', '生气', '难过', '惊讶', '害羞', '吃痛'];
 requestAnimationFrame(() => requestAnimationFrame(() => book.classList.add('on')));          // 首屏的字不等数据
 
 fetch('data/now.json').then((r) => r.json()).then((d) => { D = d; return fetch('data/atlas.json').then((r) => r.json()).catch(() => null); })
   .then((a) => { AT = a; return fetch('data/have.json').then((r) => r.json()).catch(() => ({})).then((h) => { PSK = new Set((h && h.ps) || []); return fetch('data/cg.json').then((r) => r.json()).catch(() => ({})); }); })
-  .then((c) => { CG = c || {}; main(); })
+  .then((c) => { CG = c || {}; return fetch('data/guests.json').then((r) => r.json()).catch(() => null); })
+  .then((g) => { GUESTS = (g && g.people) || []; main(); })
   .catch((e) => { console.error(e); const p = document.createElement('p'); p.textContent = '这一本的数据没有载下来，刷新一下再试。'; p.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;margin:0;background:#05060c;color:#e9e8f2;font-size:14px;letter-spacing:.2em'; document.body.appendChild(p); });
 
 function main() {
@@ -569,9 +609,14 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
 
   /* ---------- 同行的人 ---------- */
   const PA = (AT && AT.pa) || {};
+  if (GUESTS.length) {
+    $('#guests').hidden = false;
+    $('#guests .row').innerHTML = GUESTS.map((x) => `<button class="gc" type="button" data-p="${esc(x.n)}" aria-label="${esc(x.n)}，翻开档案"><span class="im"><img loading="lazy" alt="" src="${A('assets/art/' + x.key + '.webp')}"><span class="nm"><small>${esc(x.from)}</small><b>${esc(x.n)}</b></span></span><span class="wr">${esc(x.who)}</span><span class="at">${esc(x.where)}</span></button>`).join('');
+    $('#guests .row').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) openProf(b.dataset.p); });
+  }
   const sprite = (x) => { const d = x && x.pa && PA[x.pa[0]]; if (!d) return ''; const c = d[0], r = d[1], i = x.pa[1], cx = i % c, cy = Math.floor(i / c);
     return `background-image:url(${A('assets/pa/' + x.pa[0] + '.webp')});background-size:${c * 100}% ${r * 100}%;background-position:${c > 1 ? (cx / (c - 1)) * 100 : 0}% ${r > 1 ? (cy / (r - 1)) * 100 : 0}%`; };
-  const PEOPLE = (AT && AT.people) || [];
+  const PEOPLE = ((AT && AT.people) || []).concat(GUESTS);
   $('#people .row').innerHTML = PEOPLE.filter((x) => x.at.now === '旅伴').map((x) => `<button class="pc" type="button" data-p="${esc(x.n)}"><span class="im"><i style="${sprite(x)}"></i></span><b>${esc(x.n)}</b><small>${esc((x.bond || '').replace('｜', ' · '))}</small></button>`).join('');
 
   /* ---------- 大陆全图 ---------- */
@@ -679,13 +724,13 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
     pf.querySelector('.art img').src = x.key ? A('assets/art/' + x.key + '.webp') : '';
     pf.querySelector('.art img').alt = x.n;
     pf.querySelector('.art img').style.visibility = x.key ? '' : 'hidden';
-    const ps = !!x.key && PSK.has(x.key), sheet = ps ? A('assets/ps/' + x.key + '.webp') : '';
+    const ps = !!x.key && (PSK.has(x.key) || x.at.now === '来客'), sheet = ps ? A('assets/ps/' + x.key + '.webp') : '';
     pf.querySelector('.art .spr').style.backgroundImage = ps ? `url(${sheet})` : 'none';
     pf.querySelector('.otabs').innerHTML = ps ? OUTFITS.map((n, k) => `<button type="button" data-o="${k}" aria-pressed="${k === 0}">${n}</button>`).join('') : '';
     setOutfit(0);
     const kind = x.at.now;
-    pf.querySelector('.in').innerHTML = `<span class="k">${esc(kind === '旅伴' ? '同行' : kind === '相遇' ? '相遇' : '凡世至强 · ' + (x.grp || ''))}</span><h3>${esc(x.n)}</h3>`
-      + `<div class="tags">${x.title ? `<span>${esc(x.title)}</span>` : ''}${x.tier ? `<span>${esc(x.tier)}</span>` : ''}${x.race ? `<span>${esc(x.race)}</span>` : ''}${x.bond ? `<span>${esc(x.bond.replace('｜', ' · '))}</span>` : ''}</div>`
+    pf.querySelector('.in').innerHTML = `<span class="k">${esc(kind === '来客' ? '异界来客' : kind === '旅伴' ? '同行' : kind === '相遇' ? '相遇' : '凡世至强 · ' + (x.grp || ''))}</span><h3>${esc(x.n)}</h3>`
+      + `<div class="tags">${x.from ? `<span>${esc(x.from)}</span>` : ''}${x.title ? `<span>${esc(x.title)}</span>` : ''}${x.tier ? `<span>${esc(x.tier)}</span>` : ''}${x.race ? `<span>${esc(x.race)}</span>` : ''}${x.bond ? `<span>${esc(x.bond.replace('｜', ' · '))}</span>` : ''}</div>`
       + `<p class="who">${esc(x.who || '')}</p>` + (x.pf || []).map(([h, t, sp]) => { const tt = esc(t).replace(/\n/g, '<br>'); return sp ? `<div class="spoil"><h5>${esc(h)}</h5><p>${tt}</p></div>` : `<h5>${esc(h)}</h5><p>${tt}</p>`; }).join('')          // 11-28 小习惯一条一行
       + ((x.pf || []).some((q) => q[2]) ? '<p class="nospoil">这一位的底细归剧透开关管。</p>' : '')
       + (ps ? '<h5>表情</h5><div class="faces">' + FACES9.map((n, k) => `<figure><i style="background-image:url(${sheet});background-position:${(k * 100 / 9).toFixed(3)}% 100%"></i><figcaption>${n}</figcaption></figure>`).join('') + '</div>' : '');
