@@ -40,11 +40,14 @@ def main():
               [his + '说', '\n'.join('“%s”' % q for q in t['say'])]]
         if key == '菜月昴':
             pf.append(['剧透', '那一颗叫死亡回归。他会死，也会在上一回安稳睡下的地方醒来，记得的只有他一个人。', 1])
+        if key == '阿库娅':
+            pf.append(['剧透', '她在原来那个世界是主神，到了这边一个信众也没有，神力使不出来。想动这个世界的水，得管水的那一位点头，或者从祂手里抢，她从来没想过抢。南边那片沙子底下的味道，天上那七位有多累，她隐约都知道，只是不说。等她走完凡人的路，踏进传奇，七神会把她当成自家人。', 1])
         if key == '温迪':
-            pf.append(['剧透', '他是时之千风的一缕，神力封着，跟你一起从头练。只有真正要命的关头，他才会抬一下手。', 1])
+            pf.append(['剧透', '他是时之千风的一缕，原来那边的风神。上面三颗星是他自己压过的，本来全是 Unique。神力也封着，跟你一起从头练，只有真正要命的关头，他才会抬一下手。', 1])
         if key == '白厄':
-            pf.append(['剧透', '他身子里装得下火。走到神陨荒漠，他能把没烧尽的余火一份一份收进来，替那片地方减一点苦。', 1])
-        out.append({'n': name, 'key': en, 'at': {'now': '来客'}, 'from': frm, 'tag': t['tag'], 'who': t['who'], 'where': at, 'first': t['first'], 'bond': '', 'stars': t['stars'], 'pf': pf})
+            pf.insert(3, ['半神之躯', '等级从 LVL 0 起，柜台的人照了三回，以为面板坏了。血是金的，从前他徒手拽着锁链，把盘在天上的天空泰坦硬拉下了地。比力气，扛重物，挨重手，他不跟人讲等级。'])
+            pf.append(['剧透', '他身子里装得下火。神陨荒漠里没烧尽的余火，他能一份一份收进来。哪天心口有了一整粒火种，他就变得回从前那具神躯，天会亮得像正午，七神全都看过来。麦草堆上睡觉的那个少年，其实是收获之神请来看看他的。', 1])
+        out.append({'n': name, 'key': en, 'at': {'now': '来客'}, 'from': frm, 'tag': t['tag'], 'who': t['who'], 'where': at, 'first': t['first'], 'bond': '', 'stars': t['stars'], 'pf': pf, **({'egg': '彩蛋'} if key == '白厄' else {})})
         for sub, size in (('art', (600, 900)),):
             im = Image.open(os.path.join(SRC, 'art_%s.webp' % en)).convert('RGB')
             w, h = im.size; nw = min(w, h * 2 // 3); nh = nw * 3 // 2
@@ -53,6 +56,9 @@ def main():
         s = Image.new('RGBA', (2560, 1216), (0, 0, 0, 0)); s.paste(row, (0, 0))
         for i in range(9):
             s.paste(face.crop((i % 3 * 256, i // 3 * 256, i % 3 * 256 + 256, i // 3 * 256 + 256)), (i * 256, 960))
+        if key == '白厄':          # 彩蛋私服单出一张
+            g = Image.open(os.path.join(SRC, 'por_k_phainon_egg.webp')).convert('RGBA').crop((640, 0, 1280, 960))
+            g.save(os.path.join(B, 'assets', 'ps', en + '_egg.webp'), 'WEBP', quality=88, method=6)
         s.save(os.path.join(B, 'assets', 'ps', en + '.webp'), 'WEBP', quality=86, method=6)
     json.dump({'people': out}, open(os.path.join(B, 'data', 'guests.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
     print(len(out), '位', [p['n'] for p in out])

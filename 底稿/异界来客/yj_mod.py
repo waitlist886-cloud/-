@@ -15,14 +15,15 @@ OUT = os.path.join(ROOT, 'out', '发布卡_四纪大框', 'DLC')
 CSSOUT = os.path.join(ROOT, '底稿', '状态栏', '外链样式', 'out')
 MAN = os.path.join(HERE, 'yj_manifest.json')
 KEY = {'k_kazuma': ['和真', '佐藤和真'], 'k_aqua': ['阿库娅'], 'k_subaru': ['昴', '菜月昴'], 'k_kirito': ['桐人', '桐谷和人'], 'k_sora': ['空'], 'k_shiro': ['白'],
-       'k_phainon': ['白厄'], 'k_bell': ['贝尔', '贝尔·克朗尼'], 'k_venti': ['温迪'], 'k_rudeus': ['鲁迪', '路迪乌斯', '路迪乌斯·格雷拉特']}
+       'k_phainon': ['白厄'], 'k_phainon_egg': ['白厄（黄紫）', '白厄(黄紫)'], 'k_bell': ['贝尔', '贝尔·克朗尼'], 'k_venti': ['温迪'], 'k_rudeus': ['鲁迪', '路迪乌斯', '路迪乌斯·格雷拉特']}
 
 
 def css_text():
     U = {k: v['url'] for k, v in json.load(open(os.path.join(ROOT, '底稿/状态栏/comfy/out/图床/gh_st12_yj.json'), encoding='utf-8')).items()}
     L = ['/* 奥尔德兰·异界来客（模组）：十位的立绘，yj_mod.py 出的 */']
     for en, ns in KEY.items():
-        v = '--por:url("%s")!important;--init:none!important;--ot:block!important;--face:url("%s")!important;--art:url("%s")!important;--artsw:inline-flex!important' % tuple(U['%s_%s.webp' % (p, en)] for p in ('por', 'face', 'art'))
+        src = {'por': en, 'face': en.replace('_egg', ''), 'art': en.replace('_egg', '')}      # 彩蛋私服只换衣着那一排，脸和艺术照还是他
+        v = '--por:url("%s")!important;--init:none!important;--ot:block!important;--face:url("%s")!important;--art:url("%s")!important;--artsw:inline-flex!important' % tuple(U['%s_%s.webp' % (p, src[p])] for p in ('por', 'face', 'art'))
         L.append('.custom-styles .rili-markdown-renderer :is(.sz-npc,.sz-say,.sz-pfc,.jg-w):is(%s){%s}' % (','.join('[data-portrait="%s"]' % n for n in ns), v))
     return '\n'.join(L) + '\n'
 

@@ -13,6 +13,19 @@ for i in range(1, len(P), 2):
         k, t = l.split(': ', 1)
         v['say'].append(t) if k == '说' else v.__setitem__(k, t)
     V[P[i]] = v; T[P[i]].update({k: v[k] for k in ('tag', 'who', 'nature', 'say')})
+# 命星的稀有度跟 条目/ 对齐；三位带神格的那几句（12-13 夜）
+TXT = {
+ ('白厄', '永劫回归'): '同一条路他走过三千多万遍，打法全在手上。看对方一抬肩，就知道刀从哪边来，没见过的招也像见过。',
+ ('白厄', '逐火剑技'): '拿来搏杀神明的剑。大剑抡满一圈落下，剑上拖着一道发白的热光。眼下只使得出最前面的两式，已经够吓人了。',
+ ('阿库娅', '阿克西斯之主'): '治疗，祝福，解咒，别的祭司背一辈子的东西，她张口就来。信众替她喊得越响，下一道神术就越灵。',
+ ('阿库娅', '水之神术'): '祭司们向神求来的术，源头就在她身上。断骨接上，亡灵散去，宴会上的花草戏法还能换一顿饭钱。',
+}
+for n in T:
+    f = next(k for k, v in W.items() if n in v); s = open(os.path.join(D, f + '.md'), encoding='utf-8').read(); b = s[s.index('\n## 旅途同行：' + n + '\n'):][:9000]
+    for q in T[n]['stars']:
+        nm = '死亡回归' if q['n'] == '说不出口的那一颗' else q['n']
+        q['r'] = re.search(r'^- \w+【%s】\s*\((\w+)\)' % re.escape(nm), b, re.M).group(1); q['t'] = TXT.get((n, q['n']), q['t'])
+T['白厄']['look'] = T['白厄']['look'].replace('背上是村里铁匠打的大剑', '歇着的日子，他穿一件向日葵黄的上衣配紫裤子，自己觉得好看极了。背上是村里铁匠打的大剑')
 json.dump(T, open(os.path.join(H, '定稿.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 for f, names in W.items():
     p = os.path.join(D, f + '.md'); s = open(p, encoding='utf-8').read()

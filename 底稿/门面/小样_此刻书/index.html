@@ -735,7 +735,8 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
     const stars = (x.stars || []).length ? '<h5>命星</h5><div class="gst">' + x.stars.map((q) => `<div data-r="${esc(q.r)}"><span>${esc(q.k)}</span><b>${esc(q.n)}</b><i>${esc(q.r)}</i><p>${esc(q.t)}</p></div>`).join('') + '</div>' : '';          // 来客的命星一颗一张
     const ps = !!x.key && (PSK.has(x.key) || x.at.now === '来客'), sheet = ps ? A('assets/ps/' + x.key + '.webp') : '';
     pf.querySelector('.art .spr').style.backgroundImage = ps ? `url(${sheet})` : 'none';
-    pf.querySelector('.otabs').innerHTML = ps ? OUTFITS.map((n, k) => `<button type="button" data-o="${k}" aria-pressed="${k === 0}">${n}</button>`).join('') : '';
+    pf.querySelector('.otabs').innerHTML = ps ? OUTFITS.map((n, k) => `<button type="button" data-o="${k}" aria-pressed="${k === 0}">${n}</button>`).join('') + (x.egg ? `<button type="button" data-o="5" aria-pressed="false">${esc(x.egg)}</button>` : '') : '';
+    pf.dataset.egg = x.egg ? A('assets/ps/' + x.key + '_egg.webp') : ''; pf.dataset.sheet = sheet;
     setOutfit(0);
     const kind = x.at.now;
     pf.querySelector('.in').innerHTML = `<span class="k">${esc(kind === '来客' ? '异界来客' : kind === '旅伴' ? '同行' : kind === '相遇' ? '相遇' : '凡世至强 · ' + (x.grp || ''))}</span><h3>${esc(x.n)}</h3>`
@@ -751,9 +752,11 @@ ${g.lines.map((id) => { const x = L[id], big = x.kind === '五幕', th = CG[id] 
     window.SFX && SFX('cloth'); /*sfx*/ 
     const pf = $('#pf'), art = pf.querySelector('.art');
     art.classList.toggle('o', k > 0);
-    if (k > 0) art.querySelector('.spr').style.backgroundPosition = ((k - 1) * 100 / 3).toFixed(3) + '% 0';
+    const spr = art.querySelector('.spr');
+    if (k === 5) { spr.style.backgroundImage = `url(${pf.dataset.egg})`; spr.style.backgroundSize = '100% auto'; spr.style.backgroundPosition = '0 0'; }          // 彩蛋那一身单独一张图
+    else if (k > 0) { spr.style.backgroundImage = `url(${pf.dataset.sheet})`; spr.style.backgroundSize = ''; spr.style.backgroundPosition = ((k - 1) * 100 / 3).toFixed(3) + '% 0'; }
     for (const b of pf.querySelectorAll('.otabs button')) b.setAttribute('aria-pressed', String(+b.dataset.o === k));
-    const n = pf.querySelector('h3'); art.querySelector('.spr').setAttribute('aria-label', (n ? n.textContent : '') + '，' + OUTFITS[k]);
+    const n = pf.querySelector('h3'); art.querySelector('.spr').setAttribute('aria-label', (n ? n.textContent : '') + '，' + (OUTFITS[k] || '彩蛋私服'));
   }
   $('#pf').addEventListener('click', (e) => { const b = e.target.closest('.otabs [data-o]'); if (b) { e.stopPropagation(); setOutfit(+b.dataset.o); } });
 
