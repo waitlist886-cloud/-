@@ -42,10 +42,10 @@
   "bytes": 87584980
  },
  "front_shell": {
-  "commit": "4023aa568df60e9f98d93e483e1a263738334622",
-  "hash": "85a1b712cb6851b9dd882eefa3bc4e07a9447cf7",
+  "commit": "a33d123a6ffb50a6bdf18b09165d2b5a95a7f9dd",
+  "hash": "7d2bc403536da9fe930bbfea0a43712291cc203b",
   "files": 857,
-  "bytes": 49094027
+  "bytes": 49094606
  },
  "front_moon": {
   "commit": "dc17a191e677d71c809d82a6a033f55e5473ea25",
@@ -78,10 +78,10 @@
   "bytes": 58628248
  },
  "front_now": {
-  "commit": "492c6dfd2b5c3ca2f894981aa6af82d21d25b3a0",
-  "hash": "a1ae362cf417ffa6dad17a834e0ab4fe839fbfbf",
-  "files": 458,
-  "bytes": 72869800
+  "commit": "098016a52caebbd8bef3c5a464e73a68267dd137",
+  "hash": "d5c845409274d84762dfe8d79a7d0da3d1c13f47",
+  "files": 340,
+  "bytes": 37231196
  },
  "front_plates_p1": {
   "commit": "bbb3f215c377cdb034497f3dffa00de80d9b02ba",
@@ -108,10 +108,10 @@
   "bytes": 60427320
  },
  "front_now_ps": {
-  "commit": "d9c5d9ad9b91e903c274ed582a9ca65a9d55f24b",
-  "hash": "fb3f1231fce892e52a3405cafd4f5c511d6431c3",
-  "files": 74,
-  "bytes": 29080506
+  "commit": "68b0bee4d5889a03d7ca94102b94a04ba271dbbe",
+  "hash": "395e3c7c7713f5b1bd518af3d82a1ac98e3fdca2",
+  "files": 85,
+  "bytes": 32716678
  },
  "front_bgm": {
   "commit": "c6305cd6492540d1870bab5c22f8fdc6b41d057c",
@@ -142,5 +142,11 @@
   "hash": "062bf8ade8cf8e4a727a95c9f58b458317be8499",
   "files": 9,
   "bytes": 15840392
+ },
+ "front_now_cg": {
+  "commit": "3d233b6a9f87daea3e211c935bd0588ed81b92c9",
+  "hash": "cee61fac2d31e7efa28d5fd2b60eadb12fd895cf",
+  "files": 129,
+  "bytes": 36443548
  }
 }

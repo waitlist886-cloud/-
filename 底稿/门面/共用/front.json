@@ -1,6 +1,6 @@
 {
  "repo": "waitlist886-cloud/aldran-img",
- "shell": "4023aa568df60e9f98d93e483e1a263738334622",
+ "shell": "a33d123a6ffb50a6bdf18b09165d2b5a95a7f9dd",
  "books": {
   "moon": {
    "core": "dc17a191e677d71c809d82a6a033f55e5473ea25",
@@ -32,12 +32,13 @@
    }
   },
   "now": {
-   "core": "492c6dfd2b5c3ca2f894981aa6af82d21d25b3a0",
+   "core": "098016a52caebbd8bef3c5a464e73a68267dd137",
    "parts": {
-    "assets/ps/": "d9c5d9ad9b91e903c274ed582a9ca65a9d55f24b"
+    "assets/cg/": "3d233b6a9f87daea3e211c935bd0588ed81b92c9",
+    "assets/ps/": "68b0bee4d5889a03d7ca94102b94a04ba271dbbe"
    }
   }
  },
- "n": 1797162167,
- "g": 107
+ "n": 1797227435,
+ "g": 108
 }
