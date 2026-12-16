@@ -229,6 +229,10 @@ print('11-26 入局两轮：建档那一层扫描深度提到 3 的 %d 条；若
 import relic_alias as RA  # noqa: E402
 _ra = RA.apply(card['prompt']['lorebook'])
 assert not _ra[2], ('改了名的器物有新名一条触发也没挂上', _ra[2])
+
+# 12-16 玩家反馈：自由着过到 2899 年，主线没人提醒；在往后的纪问老传奇从前的人和事，条目叫年份门挡着（old_days.py）
+import old_days as OD  # noqa: E402
+print('12-16 ' + OD.apply(card['prompt']['lorebook']))
 print('12-03 器物改名：%d 条的触发添了新名，%d 处' % _ra[:2])
 _n_idx, _idx_miss, _idx_diff = _g25['目录条']
 print('目录条：卡里 %d 条%s' % (_n_idx, '，跟这张卡现在该出的一样' if not (_idx_miss or _idx_diff) else
