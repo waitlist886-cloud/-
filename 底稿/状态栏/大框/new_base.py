@@ -124,6 +124,9 @@ def entries(lorebook, dir_=DIR):
         # 12-10 DLC 钱与账开了文件夹 69：排在 68 两段之间的空当（7630 起）
         if st['folder'] not in folders and re.match(r'^69·', st['folder']):
             folders[st['folder']] = [st.get('prio', 7630) - 1]
+        # 12-22 DLC 异兽志开了文件夹 70（本地卷）、71（来客卷）：从 7560 起
+        if st['folder'] not in folders and re.match(r'^7[01]·', st['folder']):
+            folders[st['folder']] = [st.get('prio', 7560) - 1]
         assert st['folder'] in folders, ('文件夹在底卡里没有', st['folder'], title)
         bump[st['folder']] = bump.get(st['folder'], 0) + 1
         prio = st.get('prio', max(folders[st['folder']]) + bump[st['folder']])
