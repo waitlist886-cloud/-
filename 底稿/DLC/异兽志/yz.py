@@ -343,7 +343,7 @@ def cmd_place(a):
         es = re.split(r'(?m)^(?=## )', out['规则'])
         for i, e in enumerate(es):
             if e.split(NL)[0].endswith(head):
-                es[i], n = re.subn(r'(> 条目设置：文件夹 [^，]+，触发 `/[^`]*/`)', lambda m: m.group(1) + '、`/' + '|'.join(re.escape(w) for w in ws) + '/`', e, count=1)
+                es[i], n = re.subn(r'(> 条目设置：文件夹 [^，]+，触发 `/[^`]*/`)', lambda m: m.group(1) + '、`/' + '|'.join('(?:%s)' % w[2:-2] if w.startswith('`/') else re.escape(w) for w in ws) + '/`', e, count=1)
                 assert n == 1
         out['规则'] = ''.join(es)
         print(v, '总规则添了', len(ws), '个词')
