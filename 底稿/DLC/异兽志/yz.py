@@ -337,8 +337,10 @@ def cmd_place(a):
             if k in SCENE:
                 continue
             for h, b in entries(read(os.path.join(OUT, k + '.md'))):
-                ws += [x.strip() for x in b.rpartition('> 触发：')[2].split('、') if x.strip()]
+                ws.append(next(x.strip() for x in b.rpartition('> 触发：')[2].split('、') if x.strip()))   # 一种只取头一个，平台一个触发词不能过 1024 字
         ws = sorted(set(ws), key=lambda x: (-len(x), x))
+        ws = [w for w in ws if not any(v2 != w and v2 in w for v2 in ws)]   # 史莱姆 盖得住 金属史莱姆
+        assert sum(len(w) + 1 for w in ws) < 760, '总规则的触发太长'
         head = '规则·考察' if v == '本地卷' else '规则·来客'
         es = re.split(r'(?m)^(?=## )', out['规则'])
         for i, e in enumerate(es):
