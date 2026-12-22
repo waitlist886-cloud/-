@@ -41,6 +41,11 @@ def cut():
     open(PACK, 'w', encoding='utf-8', newline=NL).write(s); print(len(s), '字')
 
 
+def run2():
+    global PACK
+    PACK = os.path.join(HERE, '包', '书_第二稿.md'); run()
+
+
 def run():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     msg = '读 %s 这一个文件，照里头的派活说明把书写出来，写到 %s。不许运行任何终端命令，只读这一个文件，只写这一个文件。写完只回一句“写好了”。' % (PACK.replace(os.sep, '/'), OUT.replace(os.sep, '/'))
@@ -59,4 +64,4 @@ def recv():
     print(NL.join(x for x in t.split(NL) if x.startswith('#')))
 
 
-{'cut': cut, 'run': run, 'recv': recv}[sys.argv[1]]()
+{'cut': cut, 'run': run, 'run2': run2, 'recv': recv}[sys.argv[1]]()

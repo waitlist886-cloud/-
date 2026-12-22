@@ -331,6 +331,22 @@ def cmd_place(a):
                 es.append('## %s%s%s%s> 条目设置：文件夹 %s，触发 %s，黑名单 无，范围 用户与AI，深度 2。'
                           % (h, NL * 2, body.strip(), NL * 2, folder, trig([x.strip() for x in tail.split('、') if x.strip()])))
             out[k] = (NL * 2).join(es)
+        # 总规则（考察、来客）跟着这一卷任何一种兽醒：把兽条的触发词并一条接在它自己的触发后头
+        ws = []
+        for k in keys:
+            if k in SCENE:
+                continue
+            for h, b in entries(read(os.path.join(OUT, k + '.md'))):
+                ws += [x.strip() for x in b.rpartition('> 触发：')[2].split('、') if x.strip()]
+        ws = sorted(set(ws), key=lambda x: (-len(x), x))
+        head = '规则·考察' if v == '本地卷' else '规则·来客'
+        es = re.split(r'(?m)^(?=## )', out['规则'])
+        for i, e in enumerate(es):
+            if e.split(NL)[0].endswith(head):
+                es[i], n = re.subn(r'(> 条目设置：文件夹 [^，]+，触发 `/[^`]*/`)', lambda m: m.group(1) + '、`/' + '|'.join(re.escape(w) for w in ws) + '/`', e, count=1)
+                assert n == 1
+        out['规则'] = ''.join(es)
+        print(v, '总规则添了', len(ws), '个词')
         for k, t in out.items():
             p = os.path.join(DEST, '%s_%s.md' % (stem, k))
             t = '# %s｜%s%s> 这一份由 底稿/DLC/异兽志/yz.py place 写出，改内容改 成稿/ 或者 规则层.md 再重跑，别直接改这里。%s%s%s' % (stem, k, NL * 2, NL * 2, t, NL)
