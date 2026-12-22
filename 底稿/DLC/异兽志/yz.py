@@ -171,11 +171,12 @@ OUT2 = os.path.join(HERE, '成稿_改')
 def cmd_rev(a):
     """rev [份…]：审稿/<卷>.md 里这一份的几行，加现在的稿子，交 Gemini 改，写到 成稿_改/<份>.md"""
     L, keys = pick(a); os.makedirs(OUT2, exist_ok=True)
-    note = read(os.path.join(HERE, '审稿', '定法.md')) if os.path.exists(os.path.join(HERE, '审稿', '定法.md')) else ''
     todo = []
     for k in keys:
         v, nt, rows = L[k]
-        sh = [l for l in read(os.path.join(HERE, '审稿', v + '.md')).split(NL) if re.match(r'^(重|中|轻)｜%s·' % re.escape(k), l) and '设计备注' not in l]
+        np_ = os.path.join(HERE, '审稿', '定法_%s.md' % v)
+        note = read(np_) if os.path.exists(np_) else ''
+        sh = [l for l in read(os.path.join(HERE, '审稿', v + '.md')).split(NL) if re.match(r'^(重|中|轻)｜%s·' % re.escape(k), l) and '设计备注' not in l and not re.search(r'考察栏.{0,8}[补标].{0,8}牌', l)]   # 补牌子的脚本补过了
         if not sh:
             print(k, '没有要改的'); continue
         ref = k in SCENE
