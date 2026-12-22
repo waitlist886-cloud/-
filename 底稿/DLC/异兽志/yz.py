@@ -155,6 +155,71 @@ def cmd_run(a):
             print(k, r, flush=True)
 
 
+REV = """# 改稿说明
+
+下面依次是：审稿单（只列这一份的）、主会话的几句定法、现在的稿子、名单上定死的、规则层%s。照审稿单一条一条改现在的稿子。
+
+- 审稿单上“建议怎么改”是方向，句子由你写，口气照稿子原来那样明亮好笑，别改平了。改掉的句子连着的上下文要通。
+- **只动审稿单点到的句子和被它牵着走的句子，别的一个字不动。** 条目次序、标题、栏目名、触发行照旧（点名要改的除外）。
+- 卡面标点照旧：叙述里不用破折号、分号、省略号、感叹号，冒号只在栏名后头和引语前。钱、名字照稿子现在的。
+- 改完把**整份稿子**（从 `# 异兽志｜` 那一行到末尾，设计备注那一节不要了）写到指定的文件。不许运行终端命令，只读这一个文件，只写那一个文件。
+
+"""
+OUT2 = os.path.join(HERE, '成稿_改')
+
+
+def cmd_rev(a):
+    """rev [份…]：审稿/<卷>.md 里这一份的几行，加现在的稿子，交 Gemini 改，写到 成稿_改/<份>.md"""
+    L, keys = pick(a); os.makedirs(OUT2, exist_ok=True)
+    note = read(os.path.join(HERE, '审稿', '定法.md')) if os.path.exists(os.path.join(HERE, '审稿', '定法.md')) else ''
+    todo = []
+    for k in keys:
+        v, nt, rows = L[k]
+        sh = [l for l in read(os.path.join(HERE, '审稿', v + '.md')).split(NL) if re.match(r'^(重|中|轻)｜%s·' % re.escape(k), l) and '设计备注' not in l]
+        if not sh:
+            print(k, '没有要改的'); continue
+        ref = k in SCENE
+        s = [REV % ('、同一卷别的条目（对得上用，不改它们）' if ref else ''), '=================== 审稿单 ===================', ''] + sh + ['', '=================== 主会话的定法 ===================', '', note, '',
+             '=================== 现在的稿子 ===================', '', read(os.path.join(OUT, k + '.md')).split(NL + '## 设计备注')[0], '',
+             '=================== 名单上定死的 ===================', ''] + ['- %s｜%s｜牌子 %s｜%s｜%s' % (r[0], r[2], r[3], r[4], r[5]) for r in rows] + ['', '=================== 规则层 ===================', '', rules_of(v)]
+        if ref:
+            for x in L:
+                if L[x][0] == v and x not in SCENE:
+                    s += ['', '=================== 同卷：%s ===================' % x, '', read(os.path.join(OUT, x + '.md')).split(NL + '## 设计备注')[0]]
+        open(os.path.join(PACK, '改_' + k + '.md'), 'w', encoding='utf-8', newline=NL).write(NL.join(s)); todo.append(k)
+        print(k, len(sh), '条')
+
+    def go(k):
+        o = os.path.join(OUT2, k + '.md')
+        if os.path.exists(o):
+            return k, '已有'
+        msg = '读 %s 这一个文件，照里头的改稿说明改，改好的整份写到 %s 这一个文件。不许运行任何终端命令。写完只回一句“写好了”。' % (os.path.join(PACK, '改_' + k + '.md').replace(os.sep, '/'), o.replace(os.sep, '/'))
+        r = subprocess.run(['agy', '--model', os.environ.get('GEMINI_MODEL', 'gemini-4-carbon-high'), '--mode', 'accept-edits', '--print-timeout', '40m', '-p', msg], cwd=HERE, shell=True, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        open(os.path.join(LOG, '改_' + k + '.txt'), 'w', encoding='utf-8').write((r.stdout or '') + NL + (r.stderr or ''))
+        return k, '写了' if os.path.exists(o) else '没写出来'
+    with cf.ThreadPoolExecutor(3) as ex:
+        for k, r in ex.map(go, todo):
+            print(k, r, flush=True)
+
+
+def cmd_take(a):
+    """take [份…] [--write]：改稿逐条跟原稿比，看动了几句；--write 收进 成稿/"""
+    import difflib
+    L, keys = pick(a)
+    for k in keys:
+        o = os.path.join(OUT2, k + '.md')
+        if not os.path.exists(o):
+            continue
+        A, B = dict(entries(read(os.path.join(OUT, k + '.md')))), entries(read(o))
+        same = sum(1 for h, b in B if A.get(h) == b)
+        n = sum(1 for h, b in B if h in A for x in difflib.ndiff(re.split(r'(?<=[。\n])', A[h]), re.split(r'(?<=[。\n])', b)) if x[0] == '+')
+        print('%s｜原 %d 条，改后 %d 条，一字没动 %d 条，换了 %d 句' % (k, len(A), len(B), same, n))
+        if '--write' in a:
+            old = read(os.path.join(OUT, k + '.md'))
+            open(os.path.join(OUT, k + '.md'), 'w', encoding='utf-8', newline=NL).write(read(o).rstrip() + NL)
+            os.replace(o, o + '.收了')
+
+
 def entries(t):
     """[(标题, 正文)]，设计备注以后不算"""
     t = t.split(NL + '## 设计备注')[0]
@@ -275,7 +340,7 @@ def cmd_place(a):
 
 if __name__ == '__main__':
     c = sys.argv[1] if len(sys.argv) > 1 else ''
-    f = {'cut': cmd_cut, 'run': cmd_run, 'recv': cmd_recv, 'show': cmd_show, 'place': cmd_place}.get(c)
+    f = {'cut': cmd_cut, 'run': cmd_run, 'recv': cmd_recv, 'show': cmd_show, 'rev': cmd_rev, 'take': cmd_take, 'place': cmd_place}.get(c)
     if not f:
         sys.exit('cut | run | recv | show | place')
     f(sys.argv[2:])
