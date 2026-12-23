@@ -134,7 +134,7 @@ T = r'''
 /* 军册左边那一道红线，窄屏上会压字，推到窗外 */
 @media (max-width:1099px){@SH@{--fm-rl:-8px}}
 @SH@:has(.sz-hud){
-  isolation:isolate;--fm-dock:148px;--fm-topband:46px;--fm-colw:672px;
+  isolation:isolate;--fm-dock:max(148px, 9.25rem);--fm-hd:max(64px, 4rem);--fm-topband:46px;--fm-colw:672px;
   --sz-t:calc(var(--sz-h, 12) + var(--sz-m, 0) / 60);
   --sz-day:clamp(0, sin(calc((var(--sz-t) - 6) * 15deg)), 1);
   background:var(--fm-base)!important;
@@ -297,11 +297,16 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
   @SH@:has(.sz-hud) #conversation{scroll-timeline:--fm-scroll y}
   /* 滚动条只占右边的话内容列会往左偏，两边留一样宽的槽（滚动条盖在右扇底下，看不见） */
   @SH@:has(.sz-hud) #conversation{scrollbar-gutter:stable both-edges}
+  /* 12-23 玩家的字被两扇浮雕盖住：平台的正文栏、顶栏、输入栏都是跟着浏览器默认字号走的（42rem、4rem、40rem），窗口是写死的像素，
+     把默认字号调到特大（24）的人正文栏宽到一千像素，两头就伸到浮雕底下。栏里的内容一律收成 640 宽（16 号字时本来就是这么宽，一个像素不变），
+     顶栏高 --fm-hd、输入栏高 --fm-dock 也跟着字号走。头一条管整列，后一条是平台换了外头那几层时的保险 */
+  @SH@:has(.sz-hud) #conversation>*{max-width:calc(640px + 2rem)!important;margin-left:auto!important;margin-right:auto!important}
+  @SH@ .is-assistant.is-assistant:has(.sz-hud){max-width:min(100%, 640px)!important;margin-left:auto!important;margin-right:auto!important}
   @SH@:has(.sz-hud)::after{content:"";position:absolute;left:calc(50% - var(--fm-win) / 2);width:var(--fm-win);top:var(--fm-ftop);bottom:calc(var(--fm-dock) - 6px);z-index:2;pointer-events:none;
     border:var(--fm-bw) solid var(--fm-edge);border-image:var(--fm-bimg);border-radius:16px;
     box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--fm-band) 85%, transparent), inset 0 0 0 4px var(--fm-edge2), inset 0 14px 20px -6px rgb(0 0 0 / .45), 0 0 0 1px rgb(0 0 0 / .5),
-      0 -60px 0 48px var(--fm-band2), 0 calc(var(--fm-dock) - 46px) 0 48px var(--fm-band2)}
-  @IN@::before,@IN@::after{content:"";position:absolute;top:-64px;bottom:0;width:calc(50% - var(--fm-win) / 2 + var(--fm-bite));z-index:3;pointer-events:none;
+      0 calc(4px - var(--fm-hd)) 0 48px var(--fm-band2), 0 calc(var(--fm-dock) - 46px) 0 48px var(--fm-band2)}
+  @IN@::before,@IN@::after{content:"";position:absolute;top:calc(0px - var(--fm-hd));bottom:0;width:calc(50% - var(--fm-win) / 2 + var(--fm-bite));z-index:3;pointer-events:none;
     background-repeat:no-repeat;filter:brightness(calc(.55 + .45 * var(--sz-day))) drop-shadow(0 4px 9px rgb(2 4 12 / .62))}
   @IN@::before{left:0;background-image:linear-gradient(90deg, rgb(0 0 0 / .34), transparent 30%), var(--fm-l), linear-gradient(var(--fm-pl), var(--fm-pl));
     background-size:calc(100% - var(--fm-bite)) 100%, auto 100%, var(--fm-fw) 100%;background-position:left top, right center, left top}
@@ -317,7 +322,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 @keyframes fm-gem{from{background-position:@GEMFROM@}to{background-position:@GEMTO@}}
 /* ---------- 手机：不挂浮雕，框只留一圈细边，上下各一道窄纹 ---------- */
 @media (max-width:1099px){
-  @SH@:has(.sz-hud){--fm-dock:134px;--fm-colw:100%}
+  @SH@:has(.sz-hud){--fm-dock:max(134px, 8.375rem);--fm-colw:100%}
   @SH@:has(.sz-hud)::after{content:"";position:absolute;left:5px;right:5px;top:4px;bottom:calc(var(--fm-dock) - 4px);z-index:2;pointer-events:none;border:1.5px solid var(--fm-edge);border-image:var(--fm-bimg);border-radius:12px;box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--fm-band) 70%, transparent), inset 0 0 0 4px var(--fm-edge2);
     background:var(--fm-sep) center top 4px/150px 14px no-repeat, var(--fm-sep) center bottom 4px/150px 14px no-repeat,
       linear-gradient(var(--fm-matc) 55%, transparent) center top/100% 24px no-repeat, linear-gradient(0deg, var(--fm-matc) 55%, transparent) center bottom/100% 24px no-repeat}

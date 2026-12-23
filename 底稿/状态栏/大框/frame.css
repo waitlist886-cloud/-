@@ -9,7 +9,7 @@
 /* 军册左边那一道红线，窄屏上会压字，推到窗外 */
 @media (max-width:1099px){:root:has(#conversation){--fm-rl:-8px}}
 :root:has(#conversation):has(.sz-hud){
-  isolation:isolate;--fm-dock:148px;--fm-topband:46px;--fm-colw:672px;
+  isolation:isolate;--fm-dock:max(148px, 9.25rem);--fm-hd:max(64px, 4rem);--fm-topband:46px;--fm-colw:672px;
   --sz-t:calc(var(--sz-h, 12) + var(--sz-m, 0) / 60);
   --sz-day:clamp(0, sin(calc((var(--sz-t) - 6) * 15deg)), 1);
   background:var(--fm-base)!important;
@@ -2999,11 +2999,16 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
   :root:not(#__z) #conversation:has(.sz-hud){scroll-timeline:--fm-scroll y}
   /* 滚动条只占右边的话内容列会往左偏，两边留一样宽的槽（滚动条盖在右扇底下，看不见） */
   :root:not(#__z) #conversation:has(.sz-hud){scrollbar-gutter:stable both-edges}
+  /* 12-23 玩家的字被两扇浮雕盖住：平台的正文栏、顶栏、输入栏都是跟着浏览器默认字号走的（42rem、4rem、40rem），窗口是写死的像素，
+     把默认字号调到特大（24）的人正文栏宽到一千像素，两头就伸到浮雕底下。栏里的内容一律收成 640 宽（16 号字时本来就是这么宽，一个像素不变），
+     顶栏高 --fm-hd、输入栏高 --fm-dock 也跟着字号走。头一条管整列，后一条是平台换了外头那几层时的保险 */
+  :root:not(#__z) #conversation:has(.sz-hud)>*{max-width:calc(640px + 2rem)!important;margin-left:auto!important;margin-right:auto!important}
+  :root:not(#__z) .is-assistant.is-assistant:has(.sz-hud){max-width:min(100%, 640px)!important;margin-left:auto!important;margin-right:auto!important}
   :root:has(#conversation):has(.sz-hud)::after{content:"";position:absolute;left:calc(50% - var(--fm-win) / 2);width:var(--fm-win);top:var(--fm-ftop);bottom:calc(var(--fm-dock) - 6px);z-index:2;pointer-events:none;
     border:var(--fm-bw) solid var(--fm-edge);border-image:var(--fm-bimg);border-radius:16px;
     box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--fm-band) 85%, transparent), inset 0 0 0 4px var(--fm-edge2), inset 0 14px 20px -6px rgb(0 0 0 / .45), 0 0 0 1px rgb(0 0 0 / .5),
-      0 -60px 0 48px var(--fm-band2), 0 calc(var(--fm-dock) - 46px) 0 48px var(--fm-band2)}
-  :root:not(#__z) > div:has(#conversation)::before,:root:not(#__z) > div:has(#conversation)::after{content:"";position:absolute;top:-64px;bottom:0;width:calc(50% - var(--fm-win) / 2 + var(--fm-bite));z-index:3;pointer-events:none;
+      0 calc(4px - var(--fm-hd)) 0 48px var(--fm-band2), 0 calc(var(--fm-dock) - 46px) 0 48px var(--fm-band2)}
+  :root:not(#__z) > div:has(#conversation)::before,:root:not(#__z) > div:has(#conversation)::after{content:"";position:absolute;top:calc(0px - var(--fm-hd));bottom:0;width:calc(50% - var(--fm-win) / 2 + var(--fm-bite));z-index:3;pointer-events:none;
     background-repeat:no-repeat;filter:brightness(calc(.55 + .45 * var(--sz-day))) drop-shadow(0 4px 9px rgb(2 4 12 / .62))}
   :root:not(#__z) > div:has(#conversation)::before{left:0;background-image:linear-gradient(90deg, rgb(0 0 0 / .34), transparent 30%), var(--fm-l), linear-gradient(var(--fm-pl), var(--fm-pl));
     background-size:calc(100% - var(--fm-bite)) 100%, auto 100%, var(--fm-fw) 100%;background-position:left top, right center, left top}
@@ -3019,7 +3024,7 @@ header>div:nth-child(2)::before{content:"";width:200px;height:30px;opacity:var(-
 @keyframes fm-gem{from{background-position:left calc(50% - var(--fm-win) / 2 + 29px) top calc(64px + var(--fm-ftop) + 2px), left calc(50% + var(--fm-win) / 2 - 29px) top calc(64px + var(--fm-ftop) + 2px), left calc(50% - var(--fm-win) / 2 + 29px) bottom calc(var(--fm-dock) - 4px), left calc(50% + var(--fm-win) / 2 - 29px) bottom calc(var(--fm-dock) - 4px), left calc(50% + var(--fm-win) / 2) top calc(64px + var(--fm-ftop) + 70px), left calc(50% + var(--fm-win) / 2) top 6dvh, center top, left var(--fm-hx, 0px) bottom -8dvh, right var(--fm-hx, 0px) bottom -8dvh, center bottom}to{background-position:left calc(50% - var(--fm-win) / 2 + 29px) top calc(64px + var(--fm-ftop) + 2px), left calc(50% + var(--fm-win) / 2 - 29px) top calc(64px + var(--fm-ftop) + 2px), left calc(50% - var(--fm-win) / 2 + 29px) bottom calc(var(--fm-dock) - 4px), left calc(50% + var(--fm-win) / 2 - 29px) bottom calc(var(--fm-dock) - 4px), left calc(50% + var(--fm-win) / 2) bottom calc(var(--fm-dock) + 64px), left calc(50% + var(--fm-win) / 2) top 6dvh, center top, left var(--fm-hx, 0px) bottom -8dvh, right var(--fm-hx, 0px) bottom -8dvh, center bottom}}
 /* ---------- 手机：不挂浮雕，框只留一圈细边，上下各一道窄纹 ---------- */
 @media (max-width:1099px){
-  :root:has(#conversation):has(.sz-hud){--fm-dock:134px;--fm-colw:100%}
+  :root:has(#conversation):has(.sz-hud){--fm-dock:max(134px, 8.375rem);--fm-colw:100%}
   :root:has(#conversation):has(.sz-hud)::after{content:"";position:absolute;left:5px;right:5px;top:4px;bottom:calc(var(--fm-dock) - 4px);z-index:2;pointer-events:none;border:1.5px solid var(--fm-edge);border-image:var(--fm-bimg);border-radius:12px;box-shadow:inset 0 0 0 3px color-mix(in srgb, var(--fm-band) 70%, transparent), inset 0 0 0 4px var(--fm-edge2);
     background:var(--fm-sep) center top 4px/150px 14px no-repeat, var(--fm-sep) center bottom 4px/150px 14px no-repeat,
       linear-gradient(var(--fm-matc) 55%, transparent) center top/100% 24px no-repeat, linear-gradient(0deg, var(--fm-matc) 55%, transparent) center bottom/100% 24px no-repeat}
@@ -6591,7 +6596,7 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 }
 
 /* ---------- 固定栏高（11-28）：每一页的身子封顶一屏，超出来的在页里滚 ---------- */
-.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(clamp(260px, calc(100dvh - 200px), 440px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px));overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--fm-edge2) 75%, transparent) transparent;margin-right:-8px;padding-right:8px;padding-bottom:18px;-webkit-mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%);mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%)}
+.rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(clamp(260px, calc(100dvh - 200px), 440px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - var(--fm-hd, 64px) - 282px));overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--fm-edge2) 75%, transparent) transparent;margin-right:-8px;padding-right:8px;padding-bottom:18px;-webkit-mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%);mask-image:linear-gradient(180deg, #000 0, #000 calc(100% - 18px), transparent 100%)}
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar{width:6px}
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar-thumb{border-radius:3px;background:color-mix(in srgb, var(--fm-edge2) 75%, transparent)}
 .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body::-webkit-scrollbar-track{background:transparent}
@@ -6599,16 +6604,16 @@ background:linear-gradient(90deg, transparent, var(--fm-line, rgb(214 178 106 / 
 /* 11-29 面板的装备小卡：整张落在页里（电脑开在右栏顶上，手机开在头一排底下），卡自己至多跟页一样高 */
 @media (min-width:1100px){
   .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip{left:calc(318px - var(--x, 0) * 242px);top:calc(0px - var(--y, 0) * 84px)}
-  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip-in,.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-gridit .sz-tip-in{max-height:calc(max(clamp(260px, calc(100dvh - 200px), 440px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px)) - 44px);overflow-y:auto;scrollbar-width:thin}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip-in,.rili-markdown-renderer:has(.sz-hud) .sz-pane-body .sz-gridit .sz-tip-in{max-height:calc(max(clamp(260px, calc(100dvh - 200px), 440px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - var(--fm-hd, 64px) - 282px)) - 44px);overflow-y:auto;scrollbar-width:thin}
   .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x{display:block;position:absolute;z-index:3;right:6px;top:6px;width:24px;height:24px;border-radius:50%;background:rgb(0 0 0 / .42);cursor:pointer}
   .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x input{display:none!important}
   .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x::before,.rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x::after{content:"";position:absolute;left:6px;right:6px;top:11px;height:2px;background:#fff;transform:rotate(45deg)}
   .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl:has(>.sz-face input:checked) .sz-tip-x::after{transform:rotate(-45deg)}
 }
 @media (max-width:1099px){
-  .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane.p-panel>.sz-pane-body{max-height:max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px))}
+  .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane.p-panel>.sz-pane-body{max-height:max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - var(--fm-hd, 64px) - 282px))}
   .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip{--tw:min(280px, calc(100vw - 76px));width:var(--tw);left:calc(var(--x, 0) * (58px - var(--tw)));right:auto;top:calc(62px - var(--y, 0) * 84px)}
-  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip-in{max-height:calc(max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px)) - 82px);overflow-y:auto;scrollbar-width:thin}
+  .rili-markdown-renderer:has(.sz-hud) .p-panel .sz-pane-body .sz-sl .sz-tip-in{max-height:calc(max(clamp(300px, calc(100dvh - 200px), 480px), calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - var(--fm-hd, 64px) - 282px)) - 82px);overflow-y:auto;scrollbar-width:thin}
 }
 @media (max-width:639px){
   .rili-markdown-renderer:has(.sz-hud) .sz-page.sz-pane>.sz-pane-body{max-height:max(240px, calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px));margin-right:-4px;padding-right:4px}

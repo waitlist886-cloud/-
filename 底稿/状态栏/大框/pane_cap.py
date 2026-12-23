@@ -34,7 +34,7 @@
 # 苹果那两张（主手的小卡右半截被裁、饰品的小卡左边裁掉半个字）量下来是 11-28i 的样式在 320 宽的屏上（放大显示的 iPhone）：页的身子 240px 高、
 #   小卡挂在自己那一格底下、272 宽比身子的 252 还宽。11-29c 改过以后在 320 宽上是整张看得见的，这一回没再动它的位置。
 
-INNER = 'calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - 346px)'
+INNER = 'calc(100dvh - var(--fm-dk0, var(--fm-dock, 134px)) - var(--fm-hd, 64px) - 282px)'
 INNER_M = 'calc(100dvh - var(--fm-dk0, var(--fm-dock, 68px)) - 250px)'
 FLOOR = 'clamp(260px, calc(100dvh - 200px), 440px)'
 CAP = 'max(%s, %s)' % (FLOOR, INNER)
